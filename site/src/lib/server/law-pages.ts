@@ -22,7 +22,7 @@
  */
 import { error } from '@sveltejs/kit';
 import type { DocumentFile } from '../document-text.ts';
-import { readingLinksHtml } from '../reading-links.ts';
+import { whereToReadHtml } from '../reading-links.ts';
 import { signersOfTreaty } from './biographies.ts';
 import { boxSections, citationLine, type BoxSection, essaysCiting, type CaseMention } from './case-pages.ts';
 import { nations, sources, type SourceRecord } from './content.ts';
@@ -313,7 +313,7 @@ function lawContent(key: string): LawPage {
 		boxSections: box.sections,
 		topics: box.topics,
 		accounts,
-		readingHtml: readingLinksHtml(where.readingLinks, where.first).replace(/<button[\s\S]*?<\/button>/, ''),
+		readingHtml: whereToReadHtml(where.readingLinks, where.first),
 		readingCount: where.count,
 		essays: essaysCiting(key, named.name),
 		nations: nationsCited,

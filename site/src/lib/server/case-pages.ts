@@ -34,7 +34,7 @@ import { savedCopyFor, savedCopyLink } from './markdown.ts';
 import { publicCopyByKey, recordDocument, whereToRead } from './record-document.ts';
 import { documentFile, type DocumentFile } from '../document-text.ts';
 import { displayName } from '../nation-labels.ts';
-import { officialReportLinks, readingLinksHtml } from '../reading-links.ts';
+import { officialReportLinks, whereToReadHtml } from '../reading-links.ts';
 import { copyPagePath, type PublicCopy } from '../public-copies.ts';
 import { opinionTitle, surname, type OpinionEntry } from '../case-opinions.ts';
 import { opinionTextsOf } from './case-opinion-texts.ts';
@@ -104,7 +104,7 @@ export interface CasePage {
 	people: { name: string; link: string; role: string }[];
 	/** A note every nation shares, shown once under the list instead of on each line. */
 	nationNote?: string;
-	/** The same lines as the list behind a citation's book icon (reading-links.ts), shown open. */
+	/** "Where to read it", open, in its groups: On this site, Other websites and Further reading (reading-links.ts). */
 	readingHtml: string;
 	readingCount: number;
 	/** The decision's text as this site keeps it, in the Text card (DocumentText.svelte), when the record has a stored copy of its own (an agency decision's PDF). */
@@ -429,7 +429,7 @@ export function casePage(key: string): CasePage {
 		people: peopleInCase(key),
 		nationNote: shared,
 		// The list a citation's book icon opens, shown open here, without the icon.
-		readingHtml: readingLinksHtml(where.readingLinks, where.first).replace(/<button[\s\S]*?<\/button>/, ''),
+		readingHtml: whereToReadHtml(where.readingLinks, where.first),
 		readingCount: where.count,
 		text,
 		essays: essaysCiting(key, name),

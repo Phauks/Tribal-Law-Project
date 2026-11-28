@@ -12,6 +12,8 @@
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import DocumentText from '#lib/components/DocumentText.svelte';
 	import RecordPage from '#lib/components/RecordPage.svelte';
+	import { escapeHtml } from '#lib/escape-html.ts';
+	import { markOffsiteLinks } from '#lib/reading-links.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -19,6 +21,7 @@
 	const opinion = $derived(details?.opinion);
 	const italic = $derived(Boolean(opinion || details?.isCase));
 	const nations = $derived(details?.nations ?? []);
+	const originalName = $derived((data.original?.name ?? '').replace(/^the /, '').replace(/^./, (first) => first.toUpperCase()));
 </script>
 
 <svelte:head>
@@ -57,7 +60,8 @@
 
 	{#if data.original}
 		<Collapsible heading="Where to read it" identifier="where-to-read" count={1}>
-			<p class="reading-list copy-reading"><span class="reading-line"><a href={data.original.link} rel="noopener noreferrer">{data.original.name.replace(/^the /, '').replace(/^./, (first) => first.toUpperCase())}</a></span></p>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped here; the original opens in a new tab with the external-link icon (reading-links.ts) -->
+			<p class="reading-list copy-reading"><span class="reading-line">{@html markOffsiteLinks(`<a href="${escapeHtml(data.original.link)}">${escapeHtml(originalName)}</a>`)}</span></p>
 		</Collapsible>
 	{/if}
 </RecordPage>
