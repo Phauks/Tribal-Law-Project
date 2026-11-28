@@ -1694,6 +1694,33 @@ a.external::after {
 	margin-top: var(--space-1);
 }
 
+/* A link to another website ends with the external-link icon, kept on the line of its last word (src/lib/reading-links.ts). */
+.reading-external {
+	white-space: nowrap;
+}
+
+.reading-external-icon {
+	display: inline;
+	margin-left: 0.2em;
+	vertical-align: -0.1em;
+	color: var(--color-ink-muted);
+}
+
+/* "Where to read it" on a case or law page: On this site, Other websites and Further reading, each under a small label (Trevor, Nov. 28, 2026). */
+.reading-group-label {
+	display: block;
+	margin-top: var(--space-3);
+	color: var(--color-ink-muted);
+	font-size: 0.8em;
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.reading-group-label:first-child {
+	margin-top: 0;
+}
+
 /* At the head of a case or law box the list sits a full gap under the citation and above the facts. */
 .essay-case-citation .reading-list {
 	margin: var(--space-3) 0;

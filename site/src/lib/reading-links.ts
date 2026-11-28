@@ -70,8 +70,27 @@ const bookIcon =
 const chevronIcon =
 	'<svg class="reading-chevron" xmlns="http://www.w3.org/2000/svg" width="0.9em" height="0.9em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
 
+// Lucide 1.77.0 (ISC; LICENSES/Lucide.txt): external-link, the mark every link to another website carries (NationServices.svelte, FactGroups.svelte).
+const externalIcon =
+	'<svg class="reading-external-icon" xmlns="http://www.w3.org/2000/svg" width="0.95em" height="0.95em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+/**
+ * Every link to another website in a place to read it opens in a new tab, says so when pointed at and to screen
+ * readers, and carries the external-link icon after it (Trevor, Nov. 28, 2026: "where to read links that lead offsite
+ * should show offsite button popup for new tab"). A word joiner and an unbreakable span keep the icon on the line of
+ * the link's last word. Links within this site are left as they are.
+ */
+export function markOffsiteLinks(html: string): string {
+	return html.replace(
+		/<a href="(https?:\/\/[^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
+		(_, href: string, rest: string, text: string) =>
+			`<a href="${href}"${rest} target="_blank" rel="noopener noreferrer" title="Opens in a new tab">${text}<span class="visually-hidden"> (opens in a new tab)</span></a>` +
+			`<span class="reading-external">\u2060${externalIcon}</span>`
+	);
+}
+
 function linkHtml(link: ReadingLink): string {
-	return `<a href="${escapeHtml(link.link)}" data-reading-site="${escapeHtml(link.site)}">${escapeHtml(link.label)}</a>`;
+	return markOffsiteLinks(`<a href="${escapeHtml(link.link)}" data-reading-site="${escapeHtml(link.site)}">${escapeHtml(link.label)}</a>`);
 }
 
 /**
@@ -116,6 +135,42 @@ export function readingLinksHtml(readingLinks: ReadingLinks | undefined, saved: 
 		`<button type="button" class="reading-toggle needs-scripts" aria-expanded="false" aria-label="Where to read it, ${places}" title="Where to read it">` +
 		`${bookIcon}<span class="reading-count" aria-hidden="true">${count}</span>${chevronIcon}</button>`;
 	return ` <span class="reading-links">${button}<span class="reading-list">${lines.join('')}</span></span>`;
+}
+
+/** Whether a line of a place to read it leads to a page of this site, by the address of its first link. */
+function onThisSite(line: string): boolean {
+	return /^(?:(?!<a )[\s\S])*<a href="\/(?!\/)/.test(line);
+}
+
+/**
+ * The "Where to read it" section of a case or law page, open, in groups: "On this site" (the site's saved copy),
+ * "Other websites" (the original publisher first, then the official and free texts, then Westlaw and Lexis) and
+ * "Further reading" (Wikipedia), each with a label in one style (Trevor, Nov. 28, 2026: "segment between on-site and
+ * off-site resources"; "further reading should be same style as on this site"). The labels show when there is more
+ * than one group, or when further reading is all there is. `first` is the page's own first lines
+ * (src/lib/server/record-document.ts). Empty when there is nothing to list.
+ */
+export function whereToReadHtml(readingLinks: ReadingLinks | undefined, first: string[] = []): string {
+	const own = first.filter(Boolean).map(markOffsiteLinks);
+	const groups: [string, string[]][] = [
+		['On this site', own.filter(onThisSite)],
+		['Other websites', own.filter((line) => !onThisSite(line))],
+		['Further reading', []]
+	];
+	for (const group of readingLinkGroups(readingLinks?.links)) {
+		for (const link of group.links) {
+			if (group.access === 'background') groups[2][1].push(linkHtml(link));
+			else if (group.access === 'subscription') groups[1][1].push(`<span class="reading-item">${linkHtml(link)}<span class="visually-hidden"> (subscription)</span></span>`);
+			else groups[1][1].push(linkHtml(link));
+		}
+	}
+	const shown = groups.filter(([, lines]) => lines.length > 0);
+	if (shown.length === 0) return '';
+	const labeled = shown.length > 1 || shown[0][0] === 'Further reading';
+	const body = shown
+		.map(([label, lines]) => (labeled ? `<span class="reading-group-label">${label}</span>` : '') + lines.map((line) => `<span class="reading-line">${line}</span>`).join(''))
+		.join('');
+	return `<span class="reading-list reading-grouped">${body}</span>`;
 }
 
 /** Opens or closes the list after a reading links button; the site's layout listens for clicks on any page. */

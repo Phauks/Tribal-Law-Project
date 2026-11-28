@@ -36,7 +36,8 @@ export function citationHtml(entry: Element, { newTab = false } = {}): string {
 	for (const toggle of note.querySelectorAll('.reading-toggle')) toggle.setAttribute('aria-expanded', 'false');
 	if (newTab) {
 		for (const link of note.querySelectorAll<HTMLAnchorElement>('a[href]')) {
-			if (link.origin === location.origin) continue;
+			// A place to read it already opens in a new tab and says so (src/lib/reading-links.ts).
+			if (link.origin === location.origin || link.target === '_blank') continue;
 			link.target = '_blank';
 			link.rel = 'noopener noreferrer';
 			const hint = document.createElement('span');
