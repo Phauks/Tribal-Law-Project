@@ -1,0 +1,63 @@
+# Temporary (thread "Host the remaining government documents", Nov. 28, 2026): download the public documents whose
+# sites refuse cloud sessions (the Wisconsin Statutes' chapter PDFs, Indian Health Service pages and reports) and keep
+# them as run artifacts, which the session stores in the bucket with scripts/law/host_no_copy.py. Uses no secrets.
+# Removed before the branch's pull request.
+name: Fetch blocked sources
+
+on:
+  push:
+    branches: [claude/project-thread-ea5thq]
+    paths: [.github/workflows/fetch-blocked-sources.yml, .github/fetch-blocked-sources.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  wisconsin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - run: pip install -q pyyaml
+      - name: Download every chapter PDF and take its text
+        run: python3 scripts/law/state_statutes/run.py fetch WI --work "$RUNNER_TEMP/state-statutes" || true
+      - name: Pack the chapter texts
+        run: |
+          ls "$RUNNER_TEMP/state-statutes"
+          cd "$RUNNER_TEMP/state-statutes/WI/raw"
+          ls text | wc -l
+          tar -czf "$RUNNER_TEMP/wisconsin-text.tar.gz" text index-*.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wisconsin-text
+          path: ${{ runner.temp }}/wisconsin-text.tar.gz
+          retention-days: 5
+
+  indian-health-service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download each listed address
+        run: |
+          mkdir -p "$RUNNER_TEMP/ihs"
+          n=0
+          while read -r link; do
+            [ -z "$link" ] && continue
+            n=$((n+1))
+            name=$(printf '%04d' "$n")
+            code=$(curl -sL -m 300 --retry 3 -A "model-tribal-adr-code research copy (public documents)" -o "$RUNNER_TEMP/ihs/$name" -w '%{http_code} %{content_type}' "$link" || echo "000 failed")
+            printf '%s\t%s\t%s\n' "$name" "$code" "$link" >> "$RUNNER_TEMP/ihs/manifest.tsv"
+            sleep 2
+          done < .github/fetch-blocked-sources.txt
+          cut -f2 "$RUNNER_TEMP/ihs/manifest.tsv" | sort | uniq -c
+          tar -czf "$RUNNER_TEMP/ihs.tar.gz" -C "$RUNNER_TEMP" ihs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indian-health-service
+          path: ${{ runner.temp }}/ihs.tar.gz
+          retention-days: 5
