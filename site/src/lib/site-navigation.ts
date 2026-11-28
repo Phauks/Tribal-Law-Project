@@ -69,6 +69,7 @@ export const navigationIconNames = [
 	'pen-line',
 	'pen-tool',
 	'radar',
+	'route',
 	'receipt',
 	'scale',
 	'scroll',
@@ -183,6 +184,7 @@ export const navigationSections: NavigationSection[] = [
 				picture: { src: '/pictures/nations/explore.jpg', alt: '', width: 720, height: 400, credit: 'Smithsonian National Museum of the American Indian, Washington, D.C., photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011633096' },
 				links: [
 					{ label: 'Timeline', link: '/nations/timeline', icon: 'history' },
+					{ label: 'Removals', link: '/nations/removals', icon: 'route' },
 					{ label: 'Data and Charts', link: '/nations/data', icon: 'chart-column', count: 'charts' },
 					{ label: 'Federal Offices', link: '/nations/federal-offices', icon: 'landmark' },
 					{ label: 'Self-Governance and Federal Programs', link: '/nations/federal-programs', icon: 'handshake' },
