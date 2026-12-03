@@ -10,27 +10,12 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import CSL from 'citeproc';
-import { escapeHtml } from '../escape-html.ts';
-import { savedCopyLink } from './markdown.ts';
-import { readingLinksHtml } from '../reading-links.ts';
 import type { OpinionEntry } from '../case-opinions.ts';
 import type { RecordBox } from '../essays/record-boxes.ts';
 import { glossary, nationNameVariants, nationNamesAndKinds, repositoryRoot, sources, type SourceRecord } from './content.ts';
-import { sectionWithSymbol } from './citations.ts';
+import { citationItems, citationStyle, linkedCitation, smallCapitalsAsClass } from './citations.ts';
 import { report } from './report.ts';
-import { caseItem } from './case-citations.ts';
 import { caseFacts, lawFacts, type CaseRecord, type FactLine } from './case-facts.ts';
-
-/** Turns the plain web addresses citeproc-js prints into links (as citations.ts does). */
-function linkAddresses(html: string): string {
-	return html.replace(/https?:\/\/[^\s<"]+/g, (address) => {
-		const trailing = /[.,;)]+$/.exec(address)?.[0] ?? '';
-		const bare = trailing ? address.slice(0, -trailing.length) : address;
-		const target = bare.replaceAll('&#38;', '&');
-		if (!URL.canParse(target)) return address;
-		return `<a href="${escapeHtml(target)}">${bare}</a>${trailing}`;
-	});
-}
 
 /**
  * The citation of each source record as citeproc-js prints it in the project's
@@ -41,19 +26,8 @@ function linkAddresses(html: string): string {
  * takes for five thousand records. A record the style cannot cite is left out.
  */
 export function citationTexts(records: SourceRecord[] = [...sources().values()]): Map<string, string> {
-	const styleFolder = path.join(repositoryRoot, 'pdf', 'styles');
-	const style = readFileSync(path.join(styleFolder, 'project-law-review.csl'), 'utf8');
-	const locale = readFileSync(path.join(styleFolder, 'locales-en-US.xml'), 'utf8');
-	const items = new Map(
-		records.map((record) => {
-			const citation = caseItem(record.citation as Record<string, unknown>);
-			const section = citation.section;
-			return [
-				record.key,
-				{ ...citation, id: record.key, ...(typeof section === 'string' ? { section: sectionWithSymbol(section) } : {}) }
-			];
-		})
-	);
+	const { style, locale } = citationStyle();
+	const items = citationItems(records);
 	const engine = new CSL.Engine(
 		{ retrieveLocale: () => locale, retrieveItem: (id: string) => items.get(id) },
 		style,
@@ -76,7 +50,7 @@ export function citationTexts(records: SourceRecord[] = [...sources().values()])
 			text = undefined;
 		}
 		if (!text || /CSL STYLE ERROR/.test(text)) continue;
-		texts.set(record.key, text.replaceAll('<span style="font-variant:small-caps;">', '<span class="small-capitals">'));
+		texts.set(record.key, smallCapitalsAsClass(text));
 	}
 	return texts;
 }
@@ -92,13 +66,7 @@ export function everyFullCitation(records: SourceRecord[] = [...sources().values
 	for (const record of records) {
 		const text = texts.get(record.key);
 		if (!text) continue;
-		let html = linkAddresses(text);
-		const link = record.original_link ?? record.citation.URL;
-		if (!html.includes('<a ') && link && URL.canParse(link)) {
-			const address = new URL(link);
-			html = `${html} <a href="${escapeHtml(address.href)}">${escapeHtml(address.hostname)}</a>`;
-		}
-		citations[record.key] = html + readingLinksHtml(record.reading_links, savedCopyLink(record));
+		citations[record.key] = linkedCitation(record, text);
 	}
 	return citations;
 }

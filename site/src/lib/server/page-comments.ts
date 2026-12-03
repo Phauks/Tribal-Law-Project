@@ -19,9 +19,9 @@ import { activityStatement } from './activity-log.ts';
 import { grantsOf } from './access.ts';
 import { placeAsGrant, type TeamLevel } from '../nation-teams.ts';
 import { newIdentifier, now } from './identifiers.ts';
-import { commentsForYou, latestAssignment, readAsks, readAssignee, type AssignTo, type CommentForYou } from './essay-comments.ts';
+import { assigneeOf, commentWords, commentsForYou, shortQuote, latestAssignment, readAsks, readAssignee, type AssignTo, type CommentForYou } from './essay-comments.ts';
 import { pageAddress, pagePath } from '../page-comment-paths.ts';
-import { askSentence, commentHelpers, type CommentAsk, type EssayComment } from '../essays/comments.ts';
+import type { CommentAsk, EssayComment } from '../essays/comments.ts';
 import {
 	atLeast,
 	documentAccess,
@@ -121,7 +121,6 @@ export async function pageComments(database: D1Database, path: string): Promise<
 	}));
 }
 
-const short = (words: string) => (words.length > 60 ? `${words.slice(0, 57)}...` : words);
 const target = (path: string) => ({ targetKind: 'document' as const, targetIdentifier: `page:${path}` });
 
 /** The first comment of a thread on a page, or null. */
@@ -151,10 +150,7 @@ export interface NewPageComment {
 
 /** Adds a comment or a reply to a page, and answers its identifier. */
 export async function addPageComment(database: D1Database, input: NewPageComment): Promise<string> {
-	const asks = input.thread ? [] : [...new Set(input.asks ?? [])];
-	const body = input.body.trim() || (asks.length ? askSentence(asks) : '');
-	if (!body) throw new Error('Write the comment first.');
-	if (body.length > 5000) throw new Error('A comment can be at most 5,000 characters.');
+	const { asks, body } = commentWords(input);
 	let excerpt: string;
 	if (input.thread) {
 		const first = await threadStart(database, input.path, input.thread);
@@ -191,7 +187,7 @@ export async function addPageComment(database: D1Database, input: NewPageComment
 			.map((person) => database.prepare('INSERT INTO page_comment_mentions (comment_identifier, person_identifier) VALUES (?, ?)').bind(identifier, person)),
 		activityStatement(database, {
 			personIdentifier: input.personIdentifier,
-			action: input.thread ? `Replied to a comment on "${short(excerpt)}"` : `Commented on "${short(excerpt)}"`,
+			action: input.thread ? `Replied to a comment on "${shortQuote(excerpt)}"` : `Commented on "${shortQuote(excerpt)}"`,
 			...target(input.path)
 		})
 	]);
@@ -216,7 +212,7 @@ export async function setPageThreadResolved(
 			.bind(input.resolved ? now() : null, input.resolved ? input.personIdentifier : null, input.thread),
 		activityStatement(database, {
 			personIdentifier: input.personIdentifier,
-			action: input.resolved ? `Marked the comment on "${short(first.quote)}" done` : `Reopened the comment on "${short(first.quote)}"`,
+			action: input.resolved ? `Marked the comment on "${shortQuote(first.quote)}" done` : `Reopened the comment on "${shortQuote(first.quote)}"`,
 			...target(input.path)
 		})
 	]);
@@ -234,13 +230,7 @@ export async function assignPageThread(
 ): Promise<boolean> {
 	const first = await threadStart(database, input.path, input.thread);
 	if (!first || (!input.mayAssignAny && first.personIdentifier !== input.personIdentifier)) return false;
-	const person = input.to && 'person' in input.to ? input.to.person : null;
-	const helper = input.to && 'helper' in input.to ? input.to.helper : null;
-	const name = person
-		? ((await database.prepare('SELECT display_name AS name FROM people WHERE identifier = ?').bind(person).first<{ name: string }>())?.name ?? 'someone')
-		: helper
-			? commentHelpers[helper]
-			: null;
+	const { person, helper, name } = await assigneeOf(database, input.to);
 	await database.batch([
 		database
 			.prepare(
@@ -250,7 +240,7 @@ export async function assignPageThread(
 			.bind(newIdentifier(), input.thread, person, helper, input.personIdentifier, now()),
 		activityStatement(database, {
 			personIdentifier: input.personIdentifier,
-			action: name ? `Assigned the comment on "${short(first.quote)}" to ${name}` : `Took back the assignment of the comment on "${short(first.quote)}"`,
+			action: name ? `Assigned the comment on "${shortQuote(first.quote)}" to ${name}` : `Took back the assignment of the comment on "${shortQuote(first.quote)}"`,
 			...target(input.path)
 		})
 	]);
