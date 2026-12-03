@@ -1,7 +1,7 @@
 // Cloudflare Worker that serves the website.
 //
 // Workers Builds deploys it from the GitHub repository (root directory:
-// site, build command: npm ci && npm run build, deploy command:
+// site, build command: bun install --frozen-lockfile && bun run build, deploy command:
 // npx wrangler deploy). No secret is stored in GitHub (decision record 0006).
 //
 // There is no "main" or "assets" setting here: @sveltejs/adapter-cloudflare

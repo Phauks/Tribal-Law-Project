@@ -4,7 +4,7 @@
 // file_scans table, which the website checks before it serves a file.
 //
 // Workers Builds deploys it from the GitHub repository (root directory:
-// site/scanner, build command: cd .. && npm ci, deploy command:
+// site/scanner, build command: cd .. && bun install --frozen-lockfile, deploy command:
 // npx wrangler deploy). Deploying builds the engine's image from
 // engine/Dockerfile, so it takes ten minutes or so. No secret is stored in
 // GitHub (decision record 0006).

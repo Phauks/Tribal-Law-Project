@@ -3,7 +3,7 @@
  * Starts a new database migration named for the current UTC time and what it
  * does (site/migrations/README.md):
  *
- *   npm run database:new-migration -- "add file scans"
+ *   bun run database:new-migration -- "add file scans"
  *   -> migrations/20261123T0430_add_file_scans.sql
  *
  * The file opens with TODO comments for you to replace: say what the
@@ -24,7 +24,7 @@ const words = description
 	.filter(Boolean);
 
 if (words.length < 2) {
-	console.error('Say what the migration does in at least two words, such as: npm run database:new-migration -- "add file scans"');
+	console.error('Say what the migration does in at least two words, such as: bun run database:new-migration -- "add file scans"');
 	process.exit(1);
 }
 

@@ -221,26 +221,26 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      # setup-node brings the npm that ships with Node; the packageManager
-      # field names the npm the project uses (Cloudflare builds read it too).
-      - name: Install the npm named in package.json
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
-      - run: npm ci
+      # Bun installs the packages (bun.lock); Node runs the build, checks and
+      # tests. The Bun version is the packageManager field, which Cloudflare's
+      # builds read too.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: site/package.json
+      - run: bun install --frozen-lockfile
       # Reads only the source, so it runs before the build and fails fast.
       - name: Pick-one fields and data tables use the shared components
-        run: npm run check:shared-components
+        run: bun run check:shared-components
       # Reads only the source. Fails when a file drops more errors silently than tools/silent-catches-baseline.json allows (site/ERRORS.md).
       - name: No new silent catches
-        run: npm run check:silent-catches
+        run: bun run check:silent-catches
       - name: Build
-        run: npm run build
+        run: bun run build
       - name: Check that the Worker fits Cloudflare's size limits, with room to spare (tools/check-worker-size.mjs)
-        run: npm run check:worker-size
+        run: bun run check:worker-size
       - name: Check that the patched Worker starts and its handlers answer (tools/check-built-worker.mjs)
         timeout-minutes: 5
-        run: npm run check:built-worker
+        run: bun run check:built-worker
       # The pages the accessibility jobs open (tools/accessibility-scope.mjs)
       # and how many jobs share them: one job for every 300 pages, at most
       # six. A job checks about 330 pages in 5 minutes.
@@ -299,11 +299,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      - name: Install the npm named in package.json
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
-      - run: npm ci
+      # Bun installs the packages (bun.lock); Node runs the build, checks and
+      # tests. The Bun version is the packageManager field, which Cloudflare's
+      # builds read too.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: site/package.json
+      - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           pattern: built-*
@@ -316,7 +318,7 @@ jobs:
       - uses: ./.github/actions/install-chromium
       - name: Accessibility check of the Worker's pages and open menus (tools/check-accessibility-live.mjs)
         timeout-minutes: 10
-        run: npm run check:accessibility:live
+        run: bun run check:accessibility:live
 
   site:
     name: Website type check and tests
@@ -332,31 +334,31 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      # setup-node brings the npm that ships with Node; the packageManager
-      # field names the npm the project uses (Cloudflare builds read it too).
-      - name: Install the npm named in package.json
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
-      - run: npm ci
+      # Bun installs the packages (bun.lock); Node runs the build, checks and
+      # tests. The Bun version is the packageManager field, which Cloudflare's
+      # builds read too.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: site/package.json
+      - run: bun install --frozen-lockfile
       - name: Type check
-        run: npm run check
+        run: bun run check
       - name: Type check the scanner Worker (scanner/worker.ts)
-        run: npx tsc -p scanner/tsconfig.json
+        run: bunx tsc -p scanner/tsconfig.json
       - name: Type check the Wayback Worker (wayback/worker.ts)
-        run: npx tsc -p wayback/tsconfig.json
+        run: bunx tsc -p wayback/tsconfig.json
       - name: Type check the source watch Worker (watch/worker.ts)
-        run: npx tsc -p watch/tsconfig.json
+        run: bunx tsc -p watch/tsconfig.json
       - name: Type check the live editing Worker (live/worker.ts)
-        run: npx tsc -p live/tsconfig.json
+        run: bunx tsc -p live/tsconfig.json
       - name: Unit tests
-        run: npm test
+        run: bun run test
       - name: Colors come only from design-tokens.json
-        run: npm run check:colors
+        run: bun run check:colors
       - name: Motion timing comes only from design-tokens.json
-        run: npm run check:motion
+        run: bun run check:motion
       - name: Colors stay apart for readers with color vision deficiency
-        run: npm run check:color-vision
+        run: bun run check:color-vision
 
   site-browser:
     name: Website browser checks
@@ -372,13 +374,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      # setup-node brings the npm that ships with Node; the packageManager
-      # field names the npm the project uses (Cloudflare builds read it too).
-      - name: Install the npm named in package.json
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
-      - run: npm ci
+      # Bun installs the packages (bun.lock); Node runs the build, checks and
+      # tests. The Bun version is the packageManager field, which Cloudflare's
+      # builds read too.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: site/package.json
+      - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           name: built-pages
@@ -386,16 +388,16 @@ jobs:
       - name: Unpack the built pages
         run: tar --zstd -xf "$RUNNER_TEMP/built-pages.tar.zst"
       - name: Check the built pages, manifest and service worker
-        run: npm run check:built-site
+        run: bun run check:built-site
       - uses: ./.github/actions/install-chromium
       - name: Check the section bar and side column in a browser (tools/check-sidebar.mjs)
-        run: npm run check:sidebar
+        run: bun run check:sidebar
       - name: Check the timeline's layout buttons in a browser (tools/check-timeline.mjs)
-        run: npm run check:timeline
+        run: bun run check:timeline
       - name: Check that tables stay within the screen in a browser (tools/check-wide-tables.mjs)
-        run: npm run check:wide-tables
+        run: bun run check:wide-tables
       - name: Check the tables' filters, columns and Sum row in a browser (tools/check-table-tools.mjs)
-        run: npm run check:table-tools
+        run: bun run check:table-tools
 
   accessibility:
     # The prerendered pages in both themes, split between up to six jobs that
@@ -420,13 +422,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      # setup-node brings the npm that ships with Node; the packageManager
-      # field names the npm the project uses (Cloudflare builds read it too).
-      - name: Install the npm named in package.json
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
-      - run: npm ci
+      # Bun installs the packages (bun.lock); Node runs the build, checks and
+      # tests. The Bun version is the packageManager field, which Cloudflare's
+      # builds read too.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: site/package.json
+      - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           name: built-pages
@@ -439,7 +441,7 @@ jobs:
         # five minutes; this is the last guard if the browser itself stalls.
         timeout-minutes: 20
         run: >-
-          npm run check:accessibility --
+          bun run check:accessibility --
           --pages-file .svelte-kit/accessibility-pages.txt
           --shard ${{ matrix.shard }}/${{ needs.site-build.outputs.accessibility_shard_count }}
 
@@ -459,12 +461,12 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
-          cache: npm
-          cache-dependency-path: pdf/package-lock.json
-      # setup-node brings the npm that ships with Node; the packageManager
-      # field names the npm the project uses (Cloudflare builds read it too).
-      - name: Install the npm named in package.json
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      # Bun installs the packages (bun.lock); Node runs the build, checks and
+      # tests. The Bun version is the packageManager field, which Cloudflare's
+      # builds read too.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: pdf/package.json
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -477,13 +479,13 @@ jobs:
           tar --extract --file "$RUNNER_TEMP/$archive" --directory "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
       - run: pip install -r requirements.txt
-      - run: npm ci
-      - run: npm test
+      - run: bun install --frozen-lockfile
+      - run: bun run test
       - if: needs.changes.outputs.every_size == 'true'
-        run: npm run build:every-size
+        run: bun run build:every-size
       # Covers for one size, both bindings, checked against Lulu's cover rules.
-      - run: npm run build:editions -- --specimen --trim us-trade
-      - run: npm run build
+      - run: bun run build:editions -- --specimen --trim us-trade
+      - run: bun run build
       - uses: actions/upload-artifact@v4
         if: always()
         with:

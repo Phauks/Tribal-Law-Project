@@ -220,4 +220,4 @@ The text of every document in the private bucket, page by page, in one SQLite fi
 
 | Script | Does | Needs |
 | --- | --- | --- |
-| `books/publish_file_sets.py` | Uploads the editions that `npm run build:editions` writes in `pdf/output/editions/` to the bucket under `books/`, where the website's order routes read them; skips files already there and sends `details.json` last ([docs/book-orders.md](../docs/book-orders.md)). Lists the plan unless given `--confirm` | `boto3` and the R2 keys in the environment |
+| `books/publish_file_sets.py` | Uploads the editions that `bun run build:editions` writes in `pdf/output/editions/` to the bucket under `books/`, where the website's order routes read them; skips files already there and sends `details.json` last ([docs/book-orders.md](../docs/book-orders.md)). Lists the plan unless given `--confirm` | `boto3` and the R2 keys in the environment |

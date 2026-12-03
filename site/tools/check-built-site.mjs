@@ -1,4 +1,4 @@
-// Checks the built site after `npm run build`. Run from site/:
+// Checks the built site after `bun run build`. Run from site/:
 //   node tools/check-built-site.mjs
 //
 // - Every page declares its language, has a title, exactly one h1 and a
@@ -42,7 +42,7 @@ const problems = [];
 const problem = (message) => problems.push(message);
 
 if (!existsSync(output)) {
-	console.error(`${output} does not exist. Run npm run build first.`);
+	console.error(`${output} does not exist. Run bun run build first.`);
 	process.exit(1);
 }
 

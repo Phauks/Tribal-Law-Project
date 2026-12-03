@@ -1,5 +1,5 @@
 // Checks that the built Worker fits Cloudflare's limits, with room to grow.
-// Run from site/ after `npm run build`:
+// Run from site/ after `bun run build`:
 //   node tools/check-worker-size.mjs
 //
 // From 22:44 UTC on Nov. 26, 2026 every deploy of the site failed with
