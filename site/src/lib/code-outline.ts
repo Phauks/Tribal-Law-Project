@@ -41,11 +41,27 @@ export interface CodeTreeItem {
 	children?: CodeTreeItem[];
 }
 
+/**
+ * The level above the outline, which its first row opens in the side column
+ * the way a file list opens the folder above (Trevor chose on Dec. 3, 2026,
+ * design/left-nav-title-25/file-row): on a chapter's page or a section's
+ * page, the title's chapters.
+ */
+export interface CodeLevelUp {
+	/** The first row's words: "All chapters". */
+	label: string;
+	/** The level's name, which heads the column while it is open: "Title 25. Indians". */
+	title: string;
+	/** Its rows; the one holding the page being read is `current`, and opens the outline again. */
+	items: CodeTreeItem[];
+}
+
 /** The outline the side column shows in place of a family's flat pages. */
 export interface CodeTree {
 	/** The box at the top that finds a section by number or words. */
 	find: { label: string; link: string };
 	items: CodeTreeItem[];
+	up?: CodeLevelUp;
 }
 
 /** The page before or after, for the previous and next links. */
