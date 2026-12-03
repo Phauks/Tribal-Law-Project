@@ -22,7 +22,7 @@ PAGE = 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName='
 INTERMEDIATE = 'http://crt.sectigo.com/SectigoPublicServerAuthenticationCAOVR40.crt'
 DOC = re.compile(r'^(\d{4})(\d{5})([AFHK])(.*)$')
 CITE = re.compile(r'^\((\d+) ILCS ([\d.]+)/([^)]*)\)')
-GONE = re.compile(r'^\(?(?:Repealed|Renumbered|Expired|Omitted|Superseded|Transferred)\b', re.I)
+GONE = re.compile(r'^\(?(?:Repealed|Renumbered|Expired|Omitted|Superseded|Transferred|Amendatory provisions)\b', re.I)
 
 
 def plain(fragment: str) -> str:
@@ -104,7 +104,8 @@ class Illinois(State):
             if not path.exists():
                 continue
             chapter, act, kind = int(match.group(1)), act_number(match.group(2)), match.group(3)
-            body = plain(path.read_text(encoding='utf-8', errors='replace'))
+            source = path.read_text(encoding='utf-8', errors='replace')
+            body = plain(source)
             if kind == 'A':
                 chapter_name = re.sub(r'^CHAPTER \d+\s*', '', body).strip().title()
                 act_name = article = ''
@@ -115,7 +116,7 @@ class Illinois(State):
                 article = ''
                 continue
             if kind == 'H':
-                article = body[:200]
+                article = re.sub(r'^\(\d+ ILCS [^)]*heading\)\s*', '', body)[:200]
                 continue
             cite = CITE.match(body)
             if not cite:
@@ -125,18 +126,26 @@ class Illinois(State):
                 continue
             seen.add(number)
             rest = body[cite.end():]
-            history = '; '.join(source.strip() for source in re.findall(r'\(Source: ([^)]*(?:\([^)]*\)[^)]*)*)\)', rest))
+            history = '; '.join(source_note.strip() for source_note in re.findall(r'\(Source: ([^)]*(?:\([^)]*\)[^)]*)*)\)', rest))
             rest = re.sub(r'\(Source: [^)]*(?:\([^)]*\)[^)]*)*\)', ' ', rest)
             # Notes before the section's own words: "(from Ch. 1, par. 301)", "(was 20 ILCS 5/3)", "(Text of Section from P.A. 104-465)".
-            rest = re.sub(r'^(?:\s*\((?:from|was|Text of Section|This Section was)[^)]*(?:\([^)]*\)[^)]*)*\))+', '', rest).strip()
-            heading, text = '', rest
-            head = re.match(r'^Sec\. ([^\s]+?)\.\s+(.*)$', rest)
-            if head:
-                after = head.group(2)
-                split = re.match(r'^(.{1,250}?[^A-Z.])\.\s+(?=[A-Z(\[“"0-9])(.*)$', after)
-                heading, text = (split.group(1).strip(), split.group(2)) if split else ('', after)
+            rest = re.sub(r'^(?:\s*\((?:from|was|Text of Section|This Section was|Section scheduled to be repealed)[^)]*(?:\([^)]*\)[^)]*)*\))+', '', rest).strip()
+            # The catchline, when the section has one, is the run of text printed right after "Sec. <n>. " in its own font tag; older
+            # Acts print none, and their first sentence follows a blank tag.
+            caught = re.search(r'Sec\. [^<]{1,40}?\.\s*</font></code>((?:<code><font[^>]*>\s*</font></code>)*)<code><font[^>]*>([^<]*)</font>', source)
+            heading = clean(html.unescape(caught.group(2))) if caught else ''
+            # Right after the number, a catchline runs up to 250 characters. After blank tags it may instead be an older Act's first
+            # sentence, so only a short one (12 words or fewer) counts there.
+            if len(heading) > 250 or not heading.endswith('.') or (caught and caught.group(1) and len(heading.split()) > 12):
+                heading = ''
+            text = re.sub(r'^Sec\. \S+\.\s+', '', rest)
+            if heading and text.startswith(heading):
+                text = text[len(heading):].strip()
+                if not text:  # a whole short sentence, not a catchline
+                    text, heading = heading, ''
+            heading = heading.rstrip('.').strip()
             text = clean(re.sub(r'\(Text of Section [^)]*\)', ' ', text))
-            status = 'repealed' if GONE.match(heading) or GONE.match(text) or re.match(r'^\(?Repealed', after if head else rest, re.I) else 'live'
+            status = 'repealed' if GONE.match(heading) or GONE.match(text) else 'live'
             if status == 'live' and not text:
                 status = 'reserved'
             names = [f'Chapter {chapter} {chapter_name}'.strip(), act_name]
