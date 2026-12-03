@@ -224,11 +224,6 @@ export function countOf(count: number, unit: 'page' | 'file' | 'document' = 'pag
 	return `${numbers.format(count)} ${unit}${count === 1 ? '' : 's'}`;
 }
 
-/** Every node under (and including) this one. */
-export function nodesUnder(node: CatalogNode): CatalogNode[] {
-	return [node, ...(node.children ?? []).flatMap(nodesUnder)];
-}
-
 /** The nodes whose pages hold a filter's words, with the path to each, for the outline's filter. */
 export function matchesFilter(node: CatalogNode, words: string[]): boolean {
 	const text = `${node.label} ${node.hint ?? ''}`.toLowerCase();

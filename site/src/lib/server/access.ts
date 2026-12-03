@@ -128,7 +128,7 @@ export async function grantByIdentifier(
 }
 
 /** "Essay i-key-cases-digest" or "every essay", for the activity log. */
-export function describeScope(kind: AccessKind, identifier: string): string {
+function describeScope(kind: AccessKind, identifier: string): string {
 	if (kind === 'site-text') return 'the site text';
 	const label = accessKindLabels[kind].toLocaleLowerCase('en-US');
 	return identifier === everyDocument ? `every ${label}` : `${label} ${identifier}`;
@@ -229,7 +229,7 @@ export function onAccessChanged(listener: AccessChangeListener): () => void {
 	return () => accessChangeListeners.delete(listener);
 }
 
-export function notifyAccessChanged(personIdentifier: string, subject: AccessSubject): void {
+function notifyAccessChanged(personIdentifier: string, subject: AccessSubject): void {
 	for (const listener of accessChangeListeners) listener(personIdentifier, subject);
 }
 

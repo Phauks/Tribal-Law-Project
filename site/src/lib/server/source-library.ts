@@ -18,8 +18,8 @@ import { matchEnd, matchStart } from '../source-library-text.ts';
 import { isMissingTable } from '../problems.ts';
 
 /** How many documents a search lists, and passages shown for each. */
-export const resultsPerPage = 20;
-export const passagesPerDocument = 3;
+const resultsPerPage = 20;
+const passagesPerDocument = 3;
 /** How many passages a document's reading page shows at once. */
 export const passagesPerScreen = 30;
 
@@ -165,7 +165,7 @@ function filterClauses(filters: LibraryFilters): { sql: string; values: (string 
 }
 
 /** Counting stops here: past it, the page says "more than". */
-export const countLimit = 5000;
+const countLimit = 5000;
 
 export interface LibraryMatchCount {
 	/** Passages that match, up to countLimit. */

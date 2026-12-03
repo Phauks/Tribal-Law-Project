@@ -4,13 +4,13 @@ The website is built with SvelteKit (Svelte 5, TypeScript) and served by a Cloud
 
 ## Run it on your computer
 
-Needs Node.js 26 or later and npm 12 (the version in `.node-version` and the `packageManager` field of `package.json`; `npm install --global npm@12` updates an older npm). From this folder:
+Needs Node.js 26 or later (the version in `.node-version`) and [Bun](https://bun.com) 1.4.4 (the version in the `packageManager` field of `package.json`). Bun installs the packages and starts the scripts; Node.js runs them. From this folder:
 
 ```sh
-npm ci            # install the exact versions in package-lock.json
-npm run dev       # development server with live reload
-npm run build     # build the site into .svelte-kit/cloudflare
-npm run preview   # build, then serve the built Worker locally with Wrangler
+bun install --frozen-lockfile  # install the exact versions in bun.lock
+bun run dev       # development server with live reload
+bun run build     # build the site into .svelte-kit/cloudflare
+bun run preview   # build, then serve the built Worker locally with Wrangler
 ```
 
 ### First run
@@ -18,28 +18,28 @@ npm run preview   # build, then serve the built Worker locally with Wrangler
 The workspace, account, events, uploads and request pages are answered by the Worker and read the database. To try them on your computer, fill the local copy of the database with made-up people and records, then serve the built Worker:
 
 ```sh
-npm run database:seed:local   # apply the migrations to the local database and add the fixtures
-npm run preview               # build, then serve it at http://localhost:8787
+bun run database:seed:local   # apply the migrations to the local database and add the fixtures
+bun run preview               # build, then serve it at http://localhost:8787
 ```
 
-The seed writes only to the local copy in `.wrangler/state`, never the live database, and running it again is safe. It adds one account for each role at example.org, such as `lead-author@example.org`, `co-author@example.org` and `nation-reviewer@example.org`, and `reader@example.org`, who signed up but has no workspace access; with them come a draft essay, a nation team, two sent files, an upcoming event, a request and a test book order. Every fixture account's password is `local fixture password`. The roles that need two-step sign-in have it set up already: `npm run database:seed:local -- --code` prints the code to type, and the seed also prints a link an authenticator app can read. If `site/.dev.vars` does not exist, the seed writes it with `LEAD_AUTHOR_EMAIL=lead-author@example.org`. For a one-time link instead of the password, run `npm run sign-in-link -- reader@example.org --local`.
+The seed writes only to the local copy in `.wrangler/state`, never the live database, and running it again is safe. It adds one account for each role at example.org, such as `lead-author@example.org`, `co-author@example.org` and `nation-reviewer@example.org`, and `reader@example.org`, who signed up but has no workspace access; with them come a draft essay, a nation team, two sent files, an upcoming event, a request and a test book order. Every fixture account's password is `local fixture password`. The roles that need two-step sign-in have it set up already: `bun run database:seed:local -- --code` prints the code to type, and the seed also prints a link an authenticator app can read. If `site/.dev.vars` does not exist, the seed writes it with `LEAD_AUTHOR_EMAIL=lead-author@example.org`. For a one-time link instead of the password, run `bun run sign-in-link -- reader@example.org --local`.
 
 ### Checks
 
 Checks that also run on every pull request (the "Website" and "Accessibility" jobs in `.github/workflows/checks.yml`):
 
 ```sh
-npm run check             # TypeScript and Svelte
-npm test                  # unit tests (Vitest), including the database code
-npm run check:colors      # no color is written anywhere but design-tokens.json
-npm run build
-npm run check:built-site  # every page has a language, a title, one h1 and a skip link
-npm run check:built-worker   # the built Worker starts, and its scheduled and email handlers answer
-npm run check:accessibility  # axe-core on every built page, light and dark themes
-npm run check:accessibility:live  # axe-core on the Worker's pages and on open menus and dialogs
+bun run check             # TypeScript and Svelte
+bun run test              # unit tests (Vitest), including the database code
+bun run check:colors      # no color is written anywhere but design-tokens.json
+bun run build
+bun run check:built-site  # every page has a language, a title, one h1 and a skip link
+bun run check:built-worker   # the built Worker starts, and its scheduled and email handlers answer
+bun run check:accessibility  # axe-core on every built page, light and dark themes
+bun run check:accessibility:live  # axe-core on the Worker's pages and on open menus and dialogs
 ```
 
-The accessibility checks open each page in Chromium through Playwright. Install the browser once with `npx playwright install chromium`, or set `CHROMIUM_PATH` to a Chromium that is already installed. `check:accessibility` covers the prerendered pages as first loaded; pass `--pages /,/nations/map` to check only some. In CI, a pull request checks the pages it can change plus a sample of every kind of page (`tools/accessibility-scope.mjs`), and the nightly run checks every page. `check:accessibility:live` serves the built Worker with Wrangler on the local database, which it fills with the fixtures of First run, and covers what the other cannot reach: the sign-in, request, account, profile, events, uploads and workspace pages, signed out and as the fixture accounts, and the header's menus and dialogs, the sidebar and dropdowns while open. Pass `--only /workspace,/sign-in` to check only some pages. Problems it may not fail on for now are listed, with the reason, at the top of `tools/check-accessibility-live.mjs`.
+The accessibility checks open each page in Chromium through Playwright. Install the browser once with `bunx playwright install chromium`, or set `CHROMIUM_PATH` to a Chromium that is already installed. `check:accessibility` covers the prerendered pages as first loaded; pass `--pages /,/nations/map` to check only some. In CI, a pull request checks the pages it can change plus a sample of every kind of page (`tools/accessibility-scope.mjs`), and the nightly run checks every page. `check:accessibility:live` serves the built Worker with Wrangler on the local database, which it fills with the fixtures of First run, and covers what the other cannot reach: the sign-in, request, account, profile, events, uploads and workspace pages, signed out and as the fixture accounts, and the header's menus and dialogs, the sidebar and dropdowns while open. Pass `--only /workspace,/sign-in` to check only some pages. Problems it may not fail on for now are listed, with the reason, at the top of `tools/check-accessibility-live.mjs`.
 
 ## How it is deployed
 
@@ -50,11 +50,11 @@ Cloudflare Workers Builds deploys the site from GitHub ([decision record 0006](.
 | Worker name | `tribal-law-project-site` (must match `name` in `wrangler.jsonc`) |
 | Production branch | `main` |
 | Root directory | `site` |
-| Build command | `npm ci && npm run build` |
+| Build command | `bun run build` (Workers Builds installs the packages first, with Bun, because `site/` has a `bun.lock`) |
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
 
-Each merge to `main` deploys to `https://triballawproject.org`, a Custom Domain of the Worker; the workers.dev address is off ([what waited on the domain](../docs/domain-to-do.md)). `wrangler.jsonc` has no `main` or `assets` setting because `@sveltejs/adapter-cloudflare` sets both when it builds. Five steps of `npm run build` (`tools/add-scheduled-run.mjs`, `tools/split-large-files.mjs`, `tools/add-nation-page-changes.mjs`, `tools/add-mail-handlers.mjs` and `tools/add-edge-cache.mjs`) wrap the Worker the adapter makes, so the adapter is pinned to one version in `package.json`; after changing it, run `npm run build` and `npm run check:built-worker`. The last wrapper tells Cloudflare's edge which answers it may keep; everything not on its list, including every signed-in page, is never kept ([edge caching](../docs/edge-caching.md)). Cloudflare refuses a static file over 25 MiB, so `tools/split-large-files.mjs` splits any built file over 20 MiB (the list of copies, the list of United States documents to save offline, the finder's index) into private parts, and its wrapper answers the file's own address, and the `ASSETS` binding, with the parts joined: the same bytes at the same address.
+Each merge to `main` deploys to `https://triballawproject.org`, a Custom Domain of the Worker; the workers.dev address is off ([what waited on the domain](../docs/domain-to-do.md)). `wrangler.jsonc` has no `main` or `assets` setting because `@sveltejs/adapter-cloudflare` sets both when it builds. Five steps of `bun run build` (`tools/add-scheduled-run.mjs`, `tools/split-large-files.mjs`, `tools/add-nation-page-changes.mjs`, `tools/add-mail-handlers.mjs` and `tools/add-edge-cache.mjs`) wrap the Worker the adapter makes, so the adapter is pinned to one version in `package.json`; after changing it, run `bun run build` and `bun run check:built-worker`. The last wrapper tells Cloudflare's edge which answers it may keep; everything not on its list, including every signed-in page, is never kept ([edge caching](../docs/edge-caching.md)). Cloudflare refuses a static file over 25 MiB, so `tools/split-large-files.mjs` splits any built file over 20 MiB (the list of copies, the list of United States documents to save offline, the finder's index) into private parts, and its wrapper answers the file's own address, and the `ASSETS` binding, with the parts joined: the same bytes at the same address.
 
 ## Cloudflare resources
 

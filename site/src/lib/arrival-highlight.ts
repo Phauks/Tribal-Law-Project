@@ -18,13 +18,13 @@
  */
 
 /** The attribute the arrival styles in global.css (and some pages) look for. */
-export const arrivedAttribute = 'data-arrived';
+const arrivedAttribute = 'data-arrived';
 
 /** How long the highlight stays, counted from arrival: the 1.6 s fade and a short rest. */
-export const arrivalFor = 4000;
+const arrivalFor = 4000;
 
 /** How long to wait for a place a list fetches later, such as a long References list (LazySourceList.svelte). */
-export const waitForPlaceFor = 5000;
+const waitForPlaceFor = 5000;
 
 interface Arrival {
 	element: Element;
@@ -34,13 +34,8 @@ interface Arrival {
 let current: Arrival | undefined;
 let waiting: { observer: MutationObserver; timer: ReturnType<typeof setTimeout> } | undefined;
 
-/** The element now highlighted, if any. */
-export function arrivedElement(): Element | undefined {
-	return current?.element;
-}
-
 /** Takes the highlight away now. */
-export function clearArrival(): void {
+function clearArrival(): void {
 	if (!current) return;
 	clearTimeout(current.timer);
 	current.element.removeAttribute(arrivedAttribute);
@@ -80,7 +75,7 @@ export function fragmentId(hash: string): string | undefined {
  * Highlights the element with this id. When it is not on the page yet, as with a References list
  * that is fetched once the address points into it, waits a few seconds for it to appear.
  */
-export function markArrival(id: string): void {
+function markArrival(id: string): void {
 	if (typeof document === 'undefined') return;
 	const element = document.getElementById(id);
 	if (element) {

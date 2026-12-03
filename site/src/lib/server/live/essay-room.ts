@@ -96,9 +96,9 @@ export const visitorHeaders = {
 /** Save a version once nobody has typed for this long. */
 export const quietBeforeSaving = 60_000;
 /** But never leave changes unsaved longer than this, however steady the typing. */
-export const longestUnsaved = 10 * 60_000;
+const longestUnsaved = 10 * 60_000;
 /** Save this soon after the last person leaves. */
-export const afterEveryoneLeaves = 5_000;
+const afterEveryoneLeaves = 5_000;
 /** Try again this long after a save fails. */
 const afterProblem = 60_000;
 /** Storage rows hold at most 2 MB (Cloudflare, "Durable Objects limits"), so larger data is split into pieces this size. */
@@ -131,7 +131,7 @@ function joinedNames(names: string[]): string {
 	return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 }
 
-export function visitorFromHeaders(headers: { get(name: string): string | null }): Visitor | null {
+function visitorFromHeaders(headers: { get(name: string): string | null }): Visitor | null {
 	const essay = headers.get(visitorHeaders.essay) ?? '';
 	const person = headers.get(visitorHeaders.person) ?? '';
 	const level = headers.get(visitorHeaders.level) ?? '';

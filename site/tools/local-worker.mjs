@@ -1,7 +1,7 @@
 // Starts the built Worker on this computer with `wrangler dev`, as
-// `npm run preview` does but without building first, for the checks that
+// `bun run preview` does but without building first, for the checks that
 // need the pages the Worker answers (tools/check-built-worker.mjs,
-// tools/check-accessibility-live.mjs). Run `npm run build` first. It uses
+// tools/check-accessibility-live.mjs). Run `bun run build` first. It uses
 // the local copies of the database and buckets, never the live ones.
 
 import { spawn } from 'node:child_process';
@@ -28,7 +28,7 @@ async function freePort() {
  */
 export async function startLocalWorker({ testScheduled = false, waitAtMost = 120_000 } = {}) {
 	if (!existsSync(builtConfiguration)) {
-		throw new Error(`${builtConfiguration} does not exist. Run npm run build first.`);
+		throw new Error(`${builtConfiguration} does not exist. Run bun run build first.`);
 	}
 	const port = await freePort();
 	const argumentsList = ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--show-interactive-dev-session=false', '--log-level', 'warn'];

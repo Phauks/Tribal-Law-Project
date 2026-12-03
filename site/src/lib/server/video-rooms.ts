@@ -172,7 +172,7 @@ export async function updateRoom(database: D1Database, identifier: string, input
 }
 
 /** The default title of an instant room, such as "Room started 9:45 AM". */
-export function instantRoomTitle(time: Date, timeZone: string): string {
+function instantRoomTitle(time: Date, timeZone: string): string {
 	const clock = new Intl.DateTimeFormat('en-US', { timeZone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(time);
 	return `Room started ${clock.replace(/ /g, ' ')}`;
 }
@@ -418,7 +418,7 @@ export async function roomVisitors(database: D1Database, room: string): Promise<
 }
 
 /** The participant id RealtimeKit is given: an account identifier or an invite's, never an email address. */
-export function participantIdentifier(visitor: Visitor): string {
+function participantIdentifier(visitor: Visitor): string {
 	return visitor.kind === 'account' ? visitor.identifier : `invite-${visitor.identifier}-${visitor.browser}`;
 }
 
@@ -554,9 +554,9 @@ async function noteRecording(database: D1Database, room: string, recording: Remo
 }
 
 /** RealtimeKit keeps a recording for seven days (Cloudflare, "Recording Guide"); after that there is nothing to copy. */
-export const remoteKeptDays = 7;
+const remoteKeptDays = 7;
 /** Tries to copy one recording this many times before leaving it to a host. */
-export const copyAttemptsAllowed = 5;
+const copyAttemptsAllowed = 5;
 
 /**
  * Streams a file into the bucket. R2 needs to know a stream's length, so the

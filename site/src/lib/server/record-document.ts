@@ -22,7 +22,7 @@ export function publicCopyByKey(key: string | undefined): PublicCopy | undefined
 }
 
 /** Every copy the site serves of a record's document, in the order savedCopyFor tries them, each once. */
-export function recordCopies(record: SourceRecord): PublicCopy[] {
+function recordCopies(record: SourceRecord): PublicCopy[] {
 	const stored = (record as SourceRecord & { file?: { checksum?: string } }).file?.checksum;
 	const found = [...officialReportLinks(record.reading_links).map(publicCopyFor), publicCopyWithDigest(stored), storedStatuteText(record.key), publicCopyFor(record.original_link), publicCopyFor(record.citation.URL)];
 	const seen = new Set<string>();
@@ -38,7 +38,7 @@ const isText = (copy: PublicCopy) => copy.mediaType === 'text/plain' || copy.med
 let scanTexts: Map<string, PublicCopy> | undefined;
 
 /** The text taken from a served scan's words (scripts/law/scan_texts.py), by the scan's key. */
-export function textOfScan(key: string): PublicCopy | undefined {
+function textOfScan(key: string): PublicCopy | undefined {
 	scanTexts ??= new Map(scanTextCopies().map((copy) => [copy.derivedFrom as string, copy] as const));
 	return scanTexts.get(key);
 }

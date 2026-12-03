@@ -39,7 +39,7 @@ import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon, Posit
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import polylabel from 'polylabel';
 
-export const mapWidth = 975;
+const mapWidth = 975;
 
 /** Space around the drawing and between the boxes, in map units. */
 const margin = 12;

@@ -40,7 +40,7 @@ export interface RecordTextPlace {
 /** Published words for parts of boxes: record key, then part, then the Markdown. */
 export type RecordTextWords = Record<string, Partial<Record<RecordTextPart, string>>>;
 
-export function isRecordTextPart(part: string): part is RecordTextPart {
+function isRecordTextPart(part: string): part is RecordTextPart {
 	return (recordTextParts as readonly string[]).includes(part);
 }
 
@@ -53,9 +53,6 @@ export function isRecordTextPart(part: string): part is RecordTextPart {
 export function recordTextKey(record: string, part: RecordTextPart): string {
 	return siteTextKey(`record:${record}`, part);
 }
-
-/** The longest a part of a box may be, as for any piece of site text. */
-export const longestRecordWords = 2000;
 
 /**
  * A part's Markdown as saved: line endings made plain, spaces at line ends

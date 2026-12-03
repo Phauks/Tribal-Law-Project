@@ -409,7 +409,7 @@
 	}
 
 	/*
-	 * The pie: slices in the chart palette's fixed order (Okabe-Ito, tested by npm run check:color-vision), parted by a thin line of
+	 * The pie: slices in the chart palette's fixed order (Okabe-Ito, tested by bun run check:color-vision), parted by a thin line of
 	 * the panel's color and ringed by a muted outline so pale slices stand off the panel. Each slice carries a number, on it or just
 	 * outside a narrow one, and the same number leads its line in the key, so no reader has to match colors (WCAG 1.4.1).
 	 */

@@ -32,7 +32,7 @@ import { inGroupsOf, placeholdersFor } from '#lib/server/database-groups.ts';
  * while the rest of Arizona does not; a send window of several hours absorbs
  * the difference.
  */
-export const stateTimeZones: Record<string, string> = {
+const stateTimeZones: Record<string, string> = {
 	AL: 'America/Chicago', AK: 'America/Anchorage', AZ: 'America/Phoenix', AR: 'America/Chicago', CA: 'America/Los_Angeles',
 	CO: 'America/Denver', CT: 'America/New_York', DE: 'America/New_York', DC: 'America/New_York', FL: 'America/New_York',
 	GA: 'America/New_York', HI: 'Pacific/Honolulu', ID: 'America/Boise', IL: 'America/Chicago', IN: 'America/Indiana/Indianapolis',
@@ -47,7 +47,7 @@ export const stateTimeZones: Record<string, string> = {
 	MP: 'Pacific/Saipan'
 };
 
-export const defaultTimeZone = 'America/Denver';
+const defaultTimeZone = 'America/Denver';
 
 export function timeZoneForStates(states: readonly string[]): string {
 	for (const state of states) {
@@ -58,7 +58,7 @@ export function timeZoneForStates(states: readonly string[]): string {
 }
 
 /** The hour (0 to 23) and whether it is a weekday, at a moment in a time zone. */
-export function localHour(at: Date, timeZone: string): { hour: number; weekday: boolean } {
+function localHour(at: Date, timeZone: string): { hour: number; weekday: boolean } {
 	const parts = new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', hourCycle: 'h23', weekday: 'short' }).formatToParts(at);
 	const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? '0');
 	const day = parts.find((part) => part.type === 'weekday')?.value ?? 'Mon';

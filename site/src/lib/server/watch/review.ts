@@ -11,7 +11,7 @@
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
 import { candidateFromRow, type CandidateRow, type CandidateStatus, type StoredCandidate, type TriageStep } from './store.ts';
 
-export const reviewViews = ['to-review', 'held', 'closed', 'done'] as const;
+const reviewViews = ['to-review', 'held', 'closed', 'done'] as const;
 export type ReviewView = (typeof reviewViews)[number];
 
 export const reviewViewLabels: Record<ReviewView, string> = {
@@ -42,13 +42,6 @@ export function readView(text: string | null, isLeadAuthor: boolean): ReviewView
 /** The filters "Add filter" offers. */
 export const filterKinds = ['collection', 'nation', 'watcher', 'proposed'] as const;
 export type FilterKind = (typeof filterKinds)[number];
-
-export const filterKindLabels: Record<FilterKind, string> = {
-	collection: 'Collection',
-	nation: 'Nation',
-	watcher: 'Watcher',
-	proposed: 'Proposed'
-};
 
 export type ReviewFilters = Partial<Record<FilterKind, string>>;
 
@@ -137,7 +130,7 @@ export async function reviewList(database: D1Database, view: ReviewView, filters
 export const decisions = ['add', 'new-version', 'same-as', 'not-relevant', 'hold', 'ask-nation', 'reopen'] as const;
 export type Decision = (typeof decisions)[number];
 
-export const decisionStatuses: Record<Decision, CandidateStatus> = {
+const decisionStatuses: Record<Decision, CandidateStatus> = {
 	add: 'added',
 	'new-version': 'new-version',
 	'same-as': 'same-as',

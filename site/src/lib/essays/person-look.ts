@@ -5,7 +5,7 @@
  * EssayEditor.svelte).
  */
 
-export const personTones = ['document', 'treaty', 'case', 'opinion', 'federal'] as const;
+const personTones = ['document', 'treaty', 'case', 'opinion', 'federal'] as const;
 export type PersonTone = (typeof personTones)[number];
 
 /** Up to two initials: "Trevor Goldsmith" is "TG". */

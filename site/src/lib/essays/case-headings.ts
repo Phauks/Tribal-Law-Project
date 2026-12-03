@@ -18,7 +18,7 @@ export interface CaseHeadingActions {
 	change?: (position: number, kind: 'case' | 'law') => void;
 }
 
-export const caseHeadingsKey = new PluginKey('case-headings');
+const caseHeadingsKey = new PluginKey('case-headings');
 
 /** The citation alone, without the "Read it at …" links and the bare web address that follow it in the library's plain text. */
 export function citationOnly(text: string): string {

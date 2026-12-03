@@ -18,7 +18,7 @@ export const escapeText = escapeContentText;
 export const foldLine = foldContentLine;
 
 /** A UTC time as RFC 5545 writes it, such as 20270311T170000Z. */
-export function calendarTime(iso: string): string {
+function calendarTime(iso: string): string {
 	return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 }
 

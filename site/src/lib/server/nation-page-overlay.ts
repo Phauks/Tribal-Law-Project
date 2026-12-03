@@ -31,7 +31,7 @@ import type { ChangeRow, LiveChanges } from './nation-page-changes.ts';
 import type { PageHistorySummary } from './page-history.ts';
 
 /** The empty places on a nation's page that changes can fill. */
-export const pageSlots = ['status', 'history', 'top', 'courts', 'law', 'jurisdiction', 'glance', 'contacts', 'restrict'] as const;
+const pageSlots = ['status', 'history', 'top', 'courts', 'law', 'jurisdiction', 'glance', 'contacts', 'restrict'] as const;
 export type PageSlot = (typeof pageSlots)[number];
 
 export interface PageOverlay {

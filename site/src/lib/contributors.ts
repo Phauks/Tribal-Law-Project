@@ -256,10 +256,10 @@ export const placedAnswers = ['full-name', 'picture', 'pronouns', 'organization'
 export type PlacedAnswer = (typeof placedAnswers)[number];
 
 /** Answers that only the website can show: a book credit is one line of text. */
-export const websiteOnly: readonly PlacedAnswer[] = ['picture', 'pronouns', 'specialties'];
+const websiteOnly: readonly PlacedAnswer[] = ['picture', 'pronouns', 'specialties'];
 
 /** Answers never published for someone under 18, so nothing beside a chosen name can identify them. */
-export const adultsOnly: readonly PlacedAnswer[] = ['full-name', 'picture', 'biography'];
+const adultsOnly: readonly PlacedAnswer[] = ['full-name', 'picture', 'biography'];
 
 /** Everything the person tells the project. The sign-in email address is the first contact. */
 export interface ProfileAnswers {
@@ -463,7 +463,7 @@ export function answersFromSnapshot(snapshot: string): ProfileAnswers {
 }
 
 /** The redesign's answers from the earlier shape, which chose one form of credit and two places for all of it. */
-export function upgradeAnswers(old: Record<string, unknown>): ProfileAnswers {
+function upgradeAnswers(old: Record<string, unknown>): ProfileAnswers {
 	const text = (key: string) => (typeof old[key] === 'string' && old[key] ? (old[key] as string) : null);
 	const form = text('creditForm');
 	const inBook = Boolean(old.creditInBook);

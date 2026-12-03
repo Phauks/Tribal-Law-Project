@@ -2,7 +2,7 @@
 """Upload the prepared editions of the printed book to the private bucket.
 
 The print build writes one file set per size and binding
-(`npm run build:editions` in pdf/):
+(`bun run build:editions` in pdf/):
 
   pdf/output/editions/current/<size>/<binding>/interior.pdf
   pdf/output/editions/current/<size>/<binding>/cover.pdf
@@ -71,7 +71,7 @@ def file_sets(editions: Path) -> list[tuple[str, Path, dict]]:
     if problems:
         sys.exit("\n".join(problems))
     if not found:
-        sys.exit(f"No file sets under {editions}. Run `npm run build:editions` in pdf/ first.")
+        sys.exit(f"No file sets under {editions}. Run `bun run build:editions` in pdf/ first.")
     return found
 
 

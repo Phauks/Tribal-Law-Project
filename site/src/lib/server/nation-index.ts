@@ -52,7 +52,7 @@ export interface BrowseLink {
 	count: number;
 }
 
-export const otherLetter = 'other';
+const otherLetter = 'other';
 
 function letterOf(name: string): string {
 	const first = foldForSearch(name).replace(/^[^\p{L}\p{N}]+/u, '').charAt(0);

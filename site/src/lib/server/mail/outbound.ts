@@ -21,7 +21,7 @@ import { suppress, suppressedAmong } from './suppressions.ts';
 import { SmtpError } from './smtp.ts';
 
 /** Minutes to wait before each new try of a reply that failed for a reason that may pass: about two hours in all. */
-export const sendRetryMinutes = [1, 5, 15, 30, 60] as const;
+const sendRetryMinutes = [1, 5, 15, 30, 60] as const;
 
 /**
  * Cloudflare Email Service error codes that may pass if the message waits
@@ -39,7 +39,7 @@ const passingSendCodes = new Set([
 ]);
 
 /** Whether a carrier's error may pass if the message is tried again later. */
-export function mayPass(problem: unknown): boolean {
+function mayPass(problem: unknown): boolean {
 	if (problem instanceof SmtpError) return !problem.permanent;
 	if (problem instanceof TypeError) return false;
 	const code = problem && typeof problem === 'object' && 'code' in problem ? String((problem as { code: unknown }).code) : null;
@@ -47,7 +47,7 @@ export function mayPass(problem: unknown): boolean {
 }
 
 /** Cloudflare Email Service takes at most 50 recipients and 25 MiB a message ("Limits"). */
-export const recipientLimit = 50;
+const recipientLimit = 50;
 /** Attachments a person adds, before encoding, which adds about a third. */
 export { attachmentLimitBytes };
 

@@ -46,7 +46,7 @@ export const maxEntriesPerPart = 50_000;
 /** Published essays, foundations and back matter, read from the database when asked for: whether an essay is published is not known when the site is built. */
 export const essaysPart = 'essays';
 
-export const sitemapPartPath = (name: string) => `/sitemaps/${name}.xml`;
+const sitemapPartPath = (name: string) => `/sitemaps/${name}.xml`;
 export const builtPartPath = (name: string) => `/sitemaps/built/${name}.json`;
 export const builtIndexPath = '/sitemaps/built/parts.json';
 
@@ -83,7 +83,7 @@ export function indexXml(origin: string, parts: { name: string; lastmod?: string
 }
 
 /** The nation a page is about, for /nations/<id>, so a nation's own published changes can move its date. */
-export function nationOfPath(path: string): string | undefined {
+function nationOfPath(path: string): string | undefined {
 	return /^\/nations\/([a-z0-9-]+)$/.exec(path)?.[1];
 }
 

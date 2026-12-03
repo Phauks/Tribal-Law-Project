@@ -27,7 +27,7 @@ export const largestFill = 64 * 1024 * 1024;
  * Large copy was not in the bucket yet never finished loading: its embedded
  * copy waited on the Worker, which waited on govinfo.gov.
  */
-export const fillWaitAtMost = 8_000;
+const fillWaitAtMost = 8_000;
 
 /** The Worker fetches copies only from United States government sites, over https. */
 export function mayFetchFrom(link: string): boolean {
@@ -95,7 +95,7 @@ export function savedFileName(copy: ServableCopy): string {
 }
 
 /** What a saved web page may still do, in its frame or opened on its own: follow a link the reader clicks. */
-export const copySandbox = 'allow-top-navigation-by-user-activation allow-popups allow-popups-to-escape-sandbox';
+const copySandbox = 'allow-top-navigation-by-user-activation allow-popups allow-popups-to-escape-sandbox';
 
 /**
  * The Content-Type a copy is served with. Text and saved web pages name their

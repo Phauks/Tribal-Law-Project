@@ -55,7 +55,7 @@ export function officialReportLinks(readingLinks: ReadingLinks | undefined): str
 }
 
 /** The links in reading order, grouped: official and free texts, then subscription services, then background. */
-export function readingLinkGroups(links: ReadingLink[] = []): { access: 'read' | 'subscription' | 'background'; links: ReadingLink[] }[] {
+function readingLinkGroups(links: ReadingLink[] = []): { access: 'read' | 'subscription' | 'background'; links: ReadingLink[] }[] {
 	const groups = [
 		{ access: 'read' as const, links: links.filter((link) => link.access === 'official' || link.access === 'free') },
 		{ access: 'subscription' as const, links: links.filter((link) => link.access === 'subscription') },

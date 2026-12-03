@@ -593,14 +593,8 @@
 		return ids.map((id) => ({ id, name: (body.stateNations as Record<string, string>)[id] ?? id })).sort((first, second) => first.name.localeCompare(second.name, 'en', { sensitivity: 'base' }));
 	}
 
-	/** The states the Go to menu lists after the places that are always there. */
+	/** The states the map's search lists after the places that are always there. */
 	const goToStates = $derived(data.stateRows.map((row) => row.name).filter((name) => !tileMapPlaces.some((place) => place.name === name)).sort((first, second) => first.localeCompare(second, 'en')));
-	// The places the tiled map draws on their own, then every other state with a nation, under "States".
-	const goToChoices = $derived([
-		...tileMapPlaces.map((place) => ({ value: place.name, label: place.name })),
-		...goToStates.map((name) => ({ value: name, label: name, group: 'States' }))
-	]);
-	let goToPlace = $state('');
 	/** What the map's search finds: the places and states, then every nation by name (mockup D: "Find a nation, state or place"). */
 	const searchChoices = $derived([
 		...tileMapPlaces.map((place) => ({ value: `place:${place.name}`, label: place.name, group: 'Places' })),
@@ -1079,10 +1073,6 @@
 	{:else}
 		<span class="swatch count-{shade}" aria-hidden="true"></span>
 	{/if}
-{/snippet}
-
-{#snippet officeKey()}
-	<li><span class="swatch office" aria-hidden="true"></span>Office of a nation with no Census land area</li>
 {/snippet}
 
 

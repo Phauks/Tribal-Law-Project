@@ -17,7 +17,7 @@ import type { D1Database, R2Bucket, R2HTTPMetadata, R2ObjectBody } from '@cloudf
 import { readableDate } from '#lib/readable-date.ts';
 import { inGroupsOf, placeholdersFor } from '#lib/server/database-groups.ts';
 
-export const scanStatuses = ['waiting', 'scanning', 'retrying', 'clean', 'flagged', 'cannot-scan', 'failed', 'released-by-hand'] as const;
+const scanStatuses = ['waiting', 'scanning', 'retrying', 'clean', 'flagged', 'cannot-scan', 'failed', 'released-by-hand'] as const;
 export type ScanStatus = (typeof scanStatuses)[number];
 
 /** What a file is, so each part of the site can find its own scans. */
@@ -79,7 +79,7 @@ interface FileScanRow {
 	release_note: string | null;
 }
 
-export function fileScanFromRow(row: FileScanRow): FileScan {
+function fileScanFromRow(row: FileScanRow): FileScan {
 	return {
 		objectKey: row.object_key,
 		purpose: row.purpose,
@@ -304,7 +304,7 @@ export function readableScanTime(stamp: string): string {
  * YARA): ClamAV signatures 28191 of Nov. 22, 2026, YARA Forge rules of Nov.
  * 20, 2026, engine 1." Null when no scanner has looked at it yet.
  */
-export function scannedByWords(scan: FileScan | null): string | null {
+function scannedByWords(scan: FileScan | null): string | null {
 	if (!scan?.engineVersion || !scan.finishedAt) return null;
 	const versions = scannerVersionWords(readScannerVersion(scan.engineVersion));
 	return `Checked ${readableScanTime(scan.finishedAt)} by ${scannerName(scan.provider)}${versions ? `: ${versions}` : ''}.`;
