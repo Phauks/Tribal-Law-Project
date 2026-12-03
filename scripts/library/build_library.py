@@ -1367,8 +1367,10 @@ def main() -> None:
                                  help="read at most this many new files this run; the next run reads the rest")
             command.add_argument("--batch-gigabytes", type=float, default=4,
                                  help="download and read new files in batches of about this size (default 4)")
-            command.add_argument("--minutes", type=float, default=0,
-                                 help="stop starting new batches after this many minutes, then publish")
+            command.add_argument("--minutes", type=float, default=60,
+                                 help="stop starting new batches after this many minutes, then publish "
+                                      "(default 60, so a run finishes inside the 2-hour limit on cloud "
+                                      "background commands; 0 means no limit)")
             command.add_argument("--publish-every", type=float, default=120,
                                  help="publish what has been read every this many minutes of a long run "
                                       "(default 120; 0 publishes only at the end)")
