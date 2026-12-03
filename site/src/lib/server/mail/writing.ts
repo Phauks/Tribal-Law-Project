@@ -22,7 +22,7 @@ export class WritingError extends Error {}
 // Signatures
 // ---------------------------------------------------------------------------
 
-export const signatureLimit = 2000;
+const signatureLimit = 2000;
 
 /** The signature of each of the inbox's addresses that has one. */
 export async function listSignatures(context: MailContext): Promise<Record<string, string>> {
@@ -68,7 +68,7 @@ export interface SavedReply {
 	updatedAt: string;
 }
 
-export const savedReplyLimit = 20_000;
+const savedReplyLimit = 20_000;
 
 export async function listSavedReplies(context: MailContext): Promise<SavedReply[]> {
 	const { results } = await context.database
@@ -397,7 +397,7 @@ export interface AwayMessage {
 	since: string | null;
 }
 
-export const noAway: AwayMessage = { on: false, from: null, until: null, subject: '', text: '', since: null };
+const noAway: AwayMessage = { on: false, from: null, until: null, subject: '', text: '', since: null };
 
 export async function getAway(context: MailContext): Promise<AwayMessage> {
 	const value = await preference(context, 'away');

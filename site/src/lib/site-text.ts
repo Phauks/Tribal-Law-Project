@@ -3,6 +3,7 @@
  * (docs/site-text.md).
  */
 import { recordTextHeadings, type RecordTextPart } from './record-text.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** What the editing box knows about one piece of text on the page. */
 export interface SiteTextPiece {
@@ -35,7 +36,7 @@ export function pageName(path: string): string {
 	return segments
 		.map((segment) => {
 			const words = decodeURIComponent(segment).replace(/^\[\.*([^\]]+)\]$/, 'any $1').replace(/[-_]+/g, ' ');
-			return words.charAt(0).toLocaleUpperCase('en-US') + words.slice(1);
+			return capitalized(words);
 		})
 		.join(' › ');
 }
@@ -53,7 +54,7 @@ export function siteTextPlace(file: string): string {
 	const component = /([^/]+)\.svelte$/.exec(file);
 	if (!component) return file;
 	const words = component[1].replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLocaleLowerCase('en-US');
-	return words.charAt(0).toLocaleUpperCase('en-US') + words.slice(1);
+	return capitalized(words);
 }
 
 /** Where a piece of text is, from its catalog entry: a part of a box is its record's name and the part's heading. */

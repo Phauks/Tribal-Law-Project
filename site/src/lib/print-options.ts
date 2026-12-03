@@ -33,8 +33,8 @@ export const printParts = [
 
 export type PrintPart = (typeof printParts)[number];
 
-export const switchValues = ['on', 'off'] as const;
-export const noteChoices = ['end', 'inline', 'none'] as const;
+const switchValues = ['on', 'off'] as const;
+const noteChoices = ['end', 'inline', 'none'] as const;
 
 export type Switch = (typeof switchValues)[number];
 export type NotePlacement = (typeof noteChoices)[number];

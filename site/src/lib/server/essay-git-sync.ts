@@ -20,7 +20,8 @@
 import { essaysInGit } from 'virtual:essay-library';
 import type { D1Database, R2Bucket, R2Conditional } from '@cloudflare/workers-types/index.ts';
 import { mergeThreeWay } from '../essays/merge.ts';
-import { SaveConflict, readVersionText, saveVersion, sha256Hex, type VersionRow } from './essays.ts';
+import { SaveConflict, readVersionText, saveVersion, type VersionRow } from './essays.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface GitEssay {
 	identifier: string;
@@ -35,14 +36,14 @@ export type GitSyncOutcome =
 	| { identifier: string; state: 'failed'; problem: string };
 
 /** The same normalizing saveVersion applies, so equal texts have equal hashes. */
-export function normalizeEssayText(text: string): string {
+function normalizeEssayText(text: string): string {
 	return text.normalize('NFC').replace(/\r\n?/g, '\n').replace(/\s*$/, '\n');
 }
 
 let gitEssaysOnce: Promise<GitEssay[]> | undefined;
 
 /** The essays in git when the site was built, normalized, with their hashes. */
-export function gitEssays(source: Record<string, string> = essaysInGit): Promise<GitEssay[]> {
+function gitEssays(source: Record<string, string> = essaysInGit): Promise<GitEssay[]> {
 	const read = async () =>
 		Promise.all(
 			Object.entries(source).map(async ([identifier, raw]) => {

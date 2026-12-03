@@ -48,7 +48,7 @@ export function safeReturnPath(candidate: string | null | undefined): string {
  * http://localhost as secure, so this works on a copy running on this
  * computer too.
  */
-export function setSessionCookie(cookies: Cookies, token: string, expiresAt: Date): void {
+function setSessionCookie(cookies: Cookies, token: string, expiresAt: Date): void {
 	cookies.set(sessionCookie, token, { path: '/', httpOnly: true, secure: true, sameSite: 'lax', expires: expiresAt });
 }
 
@@ -69,7 +69,7 @@ export interface SignInChoices {
 }
 
 /** The page for the second step, coming back to a destination afterwards. */
-export function secondStepPage(destination: string): string {
+function secondStepPage(destination: string): string {
 	return `/sign-in/two-step?returnTo=${encodeURIComponent(destination)}`;
 }
 

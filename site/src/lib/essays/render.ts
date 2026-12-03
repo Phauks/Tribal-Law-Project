@@ -696,7 +696,7 @@ function markChangedBlocks(tokens: Token[], lines: LineChange[]): Token[] {
  * record-boxes.ts), written "**Distinguished** (6)", shown with its count in
  * a badge, and the list under it marked.
  */
-export function laterCaseLists(html: string): string {
+function laterCaseLists(html: string): string {
 	return html.replace(/<p><strong>([^<]+)<\/strong> \((\d+)\)<\/p>\n<ul>/g, (whole, kind: string, count: string) =>
 		laterCaseKinds.includes(kind)
 			? `<p class="later-cases-kind"><strong>${kind}</strong> <span class="count-badge"><span class="visually-hidden">,</span>${count}</span></p>\n<ul class="later-cases">`

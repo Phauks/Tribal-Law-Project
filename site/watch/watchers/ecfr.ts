@@ -30,7 +30,7 @@ import { defineWatcher, type FoundItem } from '../../src/lib/server/watch/watche
 const base = 'https://www.ecfr.gov/api/versioner/v1';
 
 /** Each watched title, with the parts watched (none listed: the whole title) and, for a part, the subparts watched (none listed: all of it). */
-export const watchedTitles: { title: number; parts: string[]; subparts?: Record<string, string[]> }[] = [
+const watchedTitles: { title: number; parts: string[]; subparts?: Record<string, string[]> }[] = [
 	{ title: 25, parts: [] },
 	{ title: 42, parts: ['136', '136a', '137'] },
 	{ title: 43, parts: ['4'], subparts: { '4': ['D', 'H', 'K'] } }

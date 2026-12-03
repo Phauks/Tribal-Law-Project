@@ -45,6 +45,7 @@ import { caseCitation, issuedDate, lawCitation } from './timeline.ts';
 import { recordPageLink } from './law-records.ts';
 import { opinionsOf } from './tribal-court-opinions.ts';
 import { savedCopyFor } from './markdown.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** provisions.csv subject_area -> subject. "other" has none. */
 const provisionSubjects: Record<string, LawSubject[]> = {
@@ -202,12 +203,8 @@ const documentSubjects: Record<string, LawSubject[]> = {
 	'secretarial-procedures': ['gaming']
 };
 
-function sentenceCase(text: string): string {
-	return text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
-}
-
 function humanize(slug: string): string {
-	return sentenceCase(slug.replaceAll('-', ' '));
+	return capitalized(slug.replaceAll('-', ' '));
 }
 
 /** A source record's own address: this site's copy when it keeps one, else where it was published. */
@@ -459,7 +456,7 @@ export function nationLaw(record: NationRecord): NationLaw {
 			key: `enforcement-${action.tracking_number}`,
 			part: 'federal',
 			kind: 'Gaming enforcement action',
-			title: sentenceCase(action.kinds.map(humanize).join(' and ').toLocaleLowerCase('en-US')),
+			title: capitalized(action.kinds.map(humanize).join(' and ').toLocaleLowerCase('en-US')),
 			detail: action.tracking_number,
 			link: webLink(action.link) ?? `/nations/${record.id}#enforcement-heading`,
 			date: action.date,

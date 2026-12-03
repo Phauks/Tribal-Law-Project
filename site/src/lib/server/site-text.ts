@@ -16,7 +16,7 @@ import { activityStatement } from './activity-log.ts';
 import { now } from './identifiers.ts';
 
 /** The longest a piece of site text may be. */
-export const longestWords = 2000;
+const longestWords = 2000;
 
 export class SiteTextProblem extends Error {
 	constructor(
@@ -54,7 +54,7 @@ const versionColumns = `v.identifier, v.text_key AS key, v.words, v.built_in_wor
 	v.page, v.person_identifier AS personIdentifier, people.display_name AS personName, v.created_at AS createdAt`;
 
 /** Words as saved: white space tidied; the built-in words, or nothing, mean "no edit". */
-export function cleanWords(words: string | null, builtIn: string): string | null {
+function cleanWords(words: string | null, builtIn: string): string | null {
 	if (words === null) return null;
 	const tidy = words.replace(/\s+/g, ' ').trim();
 	if (!tidy || tidy === builtIn) return null;

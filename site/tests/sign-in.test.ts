@@ -26,9 +26,10 @@ import {
 import { activePersonBySubject } from '#lib/server/people.ts';
 import { emailDelivery, signInMessage } from '#lib/server/sign-in-email.ts';
 import { newPasswordProblem, timesBreached } from '#lib/server/password-checks.ts';
-import { passwordHash, randomCode, sha256 } from '#lib/server/sign-in-secrets.ts';
+import { passwordHash, randomCode } from '#lib/server/sign-in-secrets.ts';
 import { finishSignIn, safeReturnPath } from '#lib/server/sign-in.ts';
 import { testDatabase } from './database.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 describe('return path after sign-in', () => {
 	it('keeps paths inside the site', () => {
@@ -152,7 +153,7 @@ describe('signing in with a code or a link', () => {
 		const issued = await issueCode(database, 'person@example.org', 'email');
 		const row = await database.prepare('SELECT code_hash, link_hash FROM sign_in_codes').first<{ code_hash: string; link_hash: string }>();
 		expect(row?.code_hash).not.toContain(issued.code!);
-		expect(row?.link_hash).toBe(await sha256(issued.linkToken));
+		expect(row?.link_hash).toBe(await sha256Hex(issued.linkToken));
 	});
 
 	it('stops a code after too many wrong tries', async () => {
@@ -232,14 +233,14 @@ describe('passwords and sessions', () => {
 		const idle = await startSession(database, account.identifier, 'code');
 		await database
 			.prepare('UPDATE sessions SET last_seen_at = ? WHERE token_hash = ?')
-			.bind(new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(), await sha256(idle.token))
+			.bind(new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(), await sha256Hex(idle.token))
 			.run();
 		expect(await sessionAccount(database, idle.token)).toBeUndefined();
 
 		const old = await startSession(database, account.identifier, 'code');
 		await database
 			.prepare('UPDATE sessions SET expires_at = ? WHERE token_hash = ?')
-			.bind(new Date(Date.now() - 1000).toISOString(), await sha256(old.token))
+			.bind(new Date(Date.now() - 1000).toISOString(), await sha256Hex(old.token))
 			.run();
 		expect(await sessionAccount(database, old.token)).toBeUndefined();
 		expect(await sessionAccount(database, 'made-up')).toBeUndefined();

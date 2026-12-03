@@ -59,7 +59,7 @@ The file set for a choice is `current/<size>/paperback` or `current/<size>/hardc
 
 To make and publish the file sets:
 
-1. In `pdf/`, run `npm run build:editions`. It builds the interior at every size, then a paperback and a hardcover cover for each (`pipeline/cover.mjs`, `typst/cover.typ`), and checks each cover with `tools/check_cover.py`. The output is in `pdf/output/editions/current/`. Add `--trim us-trade` to build one size.
+1. In `pdf/`, run `bun run build:editions`. It builds the interior at every size, then a paperback and a hardcover cover for each (`pipeline/cover.mjs`, `typst/cover.typ`), and checks each cover with `tools/check_cover.py`. The output is in `pdf/output/editions/current/`. Add `--trim us-trade` to build one size.
 2. From the repository root, run `python3 scripts/books/publish_file_sets.py` to see the plan, then again with `--confirm` to upload. It sends `details.json` last, so a file set only appears once both PDFs are in the bucket.
 
 ### Cover sizes

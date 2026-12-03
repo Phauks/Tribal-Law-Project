@@ -19,6 +19,7 @@
  * This module must work in the browser and in Node (for tests and for
  * vite.config.ts).
  */
+import { capitalized } from '#lib/word-forms.ts';
 
 export interface Change {
 	/** The pull request number. */
@@ -46,7 +47,7 @@ export function parseGitLog(text: string): Change[] {
 		const [merged, subject] = line.split('\t');
 		const match = subject?.match(/^(?:[a-z]+(?:\([^)]*\))?!?:\s*)?(.+?)\s*\(#(\d+)\)$/);
 		if (!match || Number.isNaN(Date.parse(merged))) continue;
-		const title = match[1].charAt(0).toUpperCase() + match[1].slice(1);
+		const title = capitalized(match[1]);
 		changes.push({ number: Number(match[2]), title, merged });
 	}
 	return changes;

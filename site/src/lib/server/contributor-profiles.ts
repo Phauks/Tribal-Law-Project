@@ -477,7 +477,7 @@ export async function deleteProfile(database: D1Database, profile: Profile, buck
 }
 
 /** How long a declined registration is kept before it is deleted. */
-export const declinedRetentionMonths = 12;
+const declinedRetentionMonths = 12;
 
 /**
  * Deletes registrations declined more than 12 months ago, with everything in

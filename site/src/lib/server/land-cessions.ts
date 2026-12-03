@@ -71,7 +71,7 @@ export function royceSheets(): Map<number, RoyceSheet> {
 }
 
 /** Royce's volume as one PDF, at the site's own address. */
-export const royceVolume = { path: copyPath(sheetFile.volume), title: sheetFile.title, author: sheetFile.author, published: sheetFile.published, item: sheetFile.item };
+const royceVolume = { path: copyPath(sheetFile.volume), title: sheetFile.title, author: sheetFile.author, published: sheetFile.published, item: sheetFile.item };
 
 let cessionCache: LandCession[] | undefined;
 

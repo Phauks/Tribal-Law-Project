@@ -71,7 +71,7 @@ export interface SearchRecords extends SearchRecordsFile {
 	documents: DocumentSearchRow[];
 }
 
-export const recognitionOptions: FacetOption[] = [
+const recognitionOptions: FacetOption[] = [
 	{ value: 'federal', label: 'Federally recognized' },
 	{ value: 'state', label: 'State recognized' },
 	{ value: 'petitioning', label: 'Petitioning for federal acknowledgment' },
@@ -79,7 +79,7 @@ export const recognitionOptions: FacetOption[] = [
 	{ value: 'none', label: 'Neither federal nor state recognition' }
 ];
 
-export const communityOptions: FacetOption[] = [
+const communityOptions: FacetOption[] = [
 	{ value: 'native-nation', label: 'Native nations' },
 	{ value: 'native-hawaiian', label: 'Native Hawaiian community' },
 	{ value: 'territorial-indigenous-people', label: 'Indigenous peoples of the territories' }

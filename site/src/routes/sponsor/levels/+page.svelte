@@ -18,7 +18,7 @@
 	import Sprout from '@lucide/svelte/icons/sprout';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { dollars } from '#lib/sponsorship.ts';
-	import { columns, freeBenefits, includes, levelNames, levels, sponsorBenefits, yearlyCents, type Benefit, type Level } from '#lib/sponsorship-levels.ts';
+	import { columns, freeBenefits, includes, levelNames, sponsorBenefits, yearlyCents, type Benefit, type Level } from '#lib/sponsorship-levels.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

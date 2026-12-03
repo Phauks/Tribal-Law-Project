@@ -13,7 +13,7 @@
  */
 import { causeChain, codeOf, cut, isReference, newReference, withoutSecrets } from './problems.ts';
 
-export const problemReportPath = '/problems';
+const problemReportPath = '/problems';
 
 export interface BrowserProblem {
 	code: string;

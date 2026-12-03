@@ -4,7 +4,7 @@
 // (decision record 0006).
 //
 // Workers Builds deploys it from the GitHub repository (root directory:
-// site/wayback, build command: cd .. && npm ci, deploy command:
+// site/wayback, build command: cd .. && bun install --frozen-lockfile, deploy command:
 // npx wrangler deploy).
 {
 	"$schema": "../node_modules/wrangler/config-schema.json",

@@ -3,19 +3,11 @@ import { copiesByLink, copyDetailsShard, copyPagePath, copyPath, copyPreference,
 import { copyDetailShardNames, copyDetails } from '../src/lib/server/copy-lists.ts';
 import { copyMoves, publicCopies } from '../src/lib/server/content.ts';
 import { navigationSectionOf } from '../src/lib/site-navigation.ts';
-import {
-	copyContentType,
-	fetchOriginal,
-	hexDigest,
-	isIndexedFile,
-	mayFetchFrom,
-	servePublicCopy,
-	servedRange,
-	type ServableCopy
-} from '../src/lib/server/public-copy-serving.ts';
+import { copyContentType, fetchOriginal, isIndexedFile, mayFetchFrom, servePublicCopy, servedRange, type ServableCopy } from '../src/lib/server/public-copy-serving.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 const pdf = new TextEncoder().encode('%PDF-1.4 a statute page').buffer as ArrayBuffer;
-const sha256 = await hexDigest(pdf);
+const sha256 = await sha256Hex(pdf);
 
 const copy: ServableCopy = {
 	key: 'govinfo/STATUTE-108/STATUTE-108-Pg4791.pdf',
@@ -237,7 +229,7 @@ describe('copies of nations’ documents', async () => {
 		const saved: ServableCopy = {
 			key: 'constitutions/sample-nation/0123456789abcdef.html',
 			mediaType: 'text/html',
-			sha256: await hexDigest(page),
+			sha256: await sha256Hex(page),
 			bytes: page.byteLength,
 			links: ['https://sample-nation.example/constitution']
 		};

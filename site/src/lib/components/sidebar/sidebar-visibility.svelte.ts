@@ -15,7 +15,7 @@ export function restoreSidebarVisibility(): void {
 	sidebarVisibility.shown = document.documentElement.dataset.sidebarHidden !== 'true';
 }
 
-export function setSidebarShown(shown: boolean): void {
+function setSidebarShown(shown: boolean): void {
 	sidebarVisibility.shown = shown;
 	if (shown) delete document.documentElement.dataset.sidebarHidden;
 	else document.documentElement.dataset.sidebarHidden = 'true';

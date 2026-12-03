@@ -176,24 +176,6 @@ export const messageStatusLabels: Record<string, string> = {
 	cancelled: 'Cancelled'
 };
 
-export const batchStatusLabels: Record<string, string> = {
-	draft: 'Not started',
-	running: 'Sending',
-	paused: 'Paused',
-	done: 'Finished',
-	cancelled: 'Cancelled'
-};
-
-export const recipientStatusLabels: Record<string, string> = {
-	queued: 'Waiting',
-	sent: 'Sent',
-	skipped: 'Left out',
-	failed: 'Failed',
-	replied: 'Replied',
-	unsubscribed: 'Asked not to be emailed',
-	bounced: 'Bounced'
-};
-
 export interface MailAddress {
 	email: string;
 	name?: string | null;
@@ -245,7 +227,7 @@ export function replySubject(subject: string): string {
 }
 
 /** The subject for a forward: "Fwd: " once. */
-export function forwardSubject(subject: string): string {
+function forwardSubject(subject: string): string {
 	return /^(fwd?|fw)\s*:/i.test(subject.trim()) ? subject.trim() : `Fwd: ${subject.trim()}`;
 }
 
@@ -349,7 +331,7 @@ export function messageIdentifiers(header: string | null | undefined): string[] 
 // ---------------------------------------------------------------------------
 
 /** The offset of a time zone from UTC at a moment, in minutes (UTC minus 7 hours is -420). */
-export function zoneOffsetMinutes(at: Date, timeZone: string): number {
+function zoneOffsetMinutes(at: Date, timeZone: string): number {
 	const parts = new Intl.DateTimeFormat('en-US', {
 		timeZone,
 		hourCycle: 'h23',
@@ -450,7 +432,7 @@ export function outreachText(
 // ---------------------------------------------------------------------------
 
 /** The line a signature starts with in mail (RFC 3676, section 4.3): two dashes and a space. */
-export const signatureMark = '-- ';
+const signatureMark = '-- ';
 
 /** The block a signature makes after a message's own words: a blank line, the mark, then the signature. */
 export function signatureBlock(signature: string | null | undefined): string {

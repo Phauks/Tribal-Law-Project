@@ -46,7 +46,7 @@ const withoutComments = new Set([
 const withOwnComments = new Set(['essays', 'foundations', 'back-matter', 'news']);
 
 /** The home page's name, since a page's name is its address without the slashes. */
-export const homePage = 'home';
+const homePage = 'home';
 
 /**
  * The page a comment is on, from an address such as "/laws/x/" or

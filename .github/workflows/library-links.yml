@@ -1,0 +1,80 @@
+# Reads the source library's backlog from public links, for
+# scripts/library/build_library.py: the large files the library has not read
+# (most are Serial Set volumes from govinfo.gov), which take far longer than a
+# nightly run allows. Runs when a branch other than main changes a request
+# file under research/library-requests/ (written by build_library.py
+# plan-links), or by hand. Uses no secrets: each file is downloaded from its
+# public link and checked against the SHA-256 the capture index records for
+# the bucket's copy, and the text comes back as workflow artifacts kept for
+# five days. A session then runs build_library.py import-extracts on them and
+# update, which publishes. Request files are removed from the branch before
+# it merges.
+name: library links
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "research/library-requests/*.json"
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Request file path on the chosen branch"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      request: ${{ steps.pick.outputs.request }}
+      shards: ${{ steps.pick.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - id: pick
+        env:
+          REQUEST: ${{ inputs.request }}
+        run: |
+          if [ -n "$REQUEST" ]; then file="$REQUEST"; else
+            file=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'research/library-requests/*.json' | head -1); fi
+          echo "request=$file" >> "$GITHUB_OUTPUT"
+          # A push that only removes request files has nothing to read.
+          if [ -z "$file" ]; then echo "shards=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "shards=$(python3 -c "import json,sys; print(json.dumps(list(range(len(json.load(open(sys.argv[1]))['shards'])))))" "$file")" >> "$GITHUB_OUTPUT"
+
+  read:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the readers
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+          pip install -q pymupdf lxml
+      # Stops starting files at 300 minutes, so the text read so far is
+      # uploaded before the job's time runs out.
+      - name: Read the shard's files
+        timeout-minutes: 330
+        run: python3 scripts/library/build_library.py read-links --request "${{ needs.plan.outputs.request }}" --shard ${{ matrix.shard }} --out text --ocr --minutes 300
+      # Keeps whatever was read, even when the step failed or ran out of time.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: library-text-${{ matrix.shard }}
+          path: text/
+          retention-days: 5
+          if-no-files-found: ignore

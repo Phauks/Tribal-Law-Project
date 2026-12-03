@@ -50,7 +50,7 @@ export function videoRoomSettings(environment: {
 	return { token, ...(account ? { account } : {}), ...(application ? { application } : {}) };
 }
 
-export class RealtimeKitError extends Error {
+class RealtimeKitError extends Error {
 	constructor(
 		message: string,
 		readonly status: number
@@ -285,7 +285,7 @@ function durationOf(row: RecordingRow): number | null {
 	return null;
 }
 
-export function remoteRecordingOf(row: RecordingRow): RemoteRecording | null {
+function remoteRecordingOf(row: RecordingRow): RemoteRecording | null {
 	if (!row.id || !row.status) return null;
 	// Only the single, whole-room file. Track recordings (one sound file per
 	// person) are not used here.

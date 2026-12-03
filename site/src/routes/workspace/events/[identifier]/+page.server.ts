@@ -44,6 +44,7 @@ import { safeFileName } from '#lib/server/uploads.ts';
 import { formText, requireAccount, requirePermission, storage } from '#lib/server/workspace.ts';
 import { formValuesOf, readCapacity, readEventForm } from '../event-form.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 async function findEvent(event: RequestEvent | Parameters<PageServerLoad>[0]) {
 	requirePermission(event, 'manage-events');
@@ -261,7 +262,7 @@ export const actions: Actions = {
 		if (!(file instanceof File) || file.size === 0) return fail(400, { problem: 'Choose a file to add.' });
 		if (file.size > largestMaterialBytes) return fail(400, { problem: `The file is larger than ${largestMaterialBytes / (1024 * 1024)} MB.` });
 		const bytes = await file.arrayBuffer();
-		const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+		const hash = await sha256Hex(bytes);
 		const identifier = newIdentifier();
 		const fileName = safeFileName(file.name || 'file');
 		const contentType = file.type || 'application/octet-stream';

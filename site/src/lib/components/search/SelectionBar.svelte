@@ -24,7 +24,6 @@
 	import Quote from '@lucide/svelte/icons/quote';
 	import X from '@lucide/svelte/icons/x';
 	import {
-		citationFileNames,
 		citationsAlone,
 		citationsOnlyOptions,
 		defaultSelectionOptions,

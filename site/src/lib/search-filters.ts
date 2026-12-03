@@ -37,7 +37,7 @@ export interface Facet<Row> {
 export type FilterChoices = Record<string, string[]>;
 
 /** Whether a row passes every facet that has a ticked answer, skipping the facet named in except. */
-export function rowMatches<Row>(
+function rowMatches<Row>(
 	row: Row,
 	facets: readonly Facet<Row>[],
 	choices: FilterChoices,

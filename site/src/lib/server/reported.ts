@@ -79,7 +79,7 @@ function defaultCode(place: RunPlace): string {
 let warnedMissingTable = false;
 
 /** Writes a run's row. Its own failure is reported, and never hides the run's. */
-export async function recordRun(database: D1Database | undefined, place: RunPlace, run: RunRecord): Promise<void> {
+async function recordRun(database: D1Database | undefined, place: RunPlace, run: RunRecord): Promise<void> {
 	if (!database) return;
 	try {
 		await database

@@ -16,7 +16,7 @@ import { sendProblem } from './problem-reports.ts';
 
 export const checksumsAddress = '/checksums.json';
 export const checksumsTextAddress = '/checksums.txt';
-export const downloadChecksumsAddress = '/checksums/downloads.json';
+const downloadChecksumsAddress = '/checksums/downloads.json';
 /**
  * Where a reader checks a file: the Verify File page. It was a section of the Downloads page for a
  * day; Trevor asked on Nov. 24, 2026 that it be a page of its own again. Links to the old

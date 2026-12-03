@@ -14,7 +14,7 @@
  */
 import { cleanLine, cleanText, starredKindOf } from './starred-items.ts';
 
-export const sharedCollectionPath = '/starred/shared';
+const sharedCollectionPath = '/starred/shared';
 export const sharedTitleLimit = 120;
 export const sharedDescriptionLimit = 500;
 /** About 100 addresses keep a link under 8,000 characters, which every common browser and chat app accepts. */
@@ -55,7 +55,7 @@ function cleanAddresses(addresses: unknown[]): string[] {
 	return [...kept];
 }
 
-export function cleanSharedCollection(collection: SharedCollection): SharedCollection {
+function cleanSharedCollection(collection: SharedCollection): SharedCollection {
 	return {
 		title: cleanLine(collection.title, sharedTitleLimit),
 		description: cleanText(collection.description, sharedDescriptionLimit).trim(),

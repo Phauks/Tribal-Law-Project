@@ -97,11 +97,6 @@ export function presidentNamed(name: string): PresidentPerson | undefined {
 	return peopleFile().presidents.find((candidate) => candidate.name === name);
 }
 
-/** "John Marshall" for the address /supreme-court/justices/john-marshall. */
-export function justiceByKey(key: string): JusticePerson | undefined {
-	return peopleFile().justices.find((candidate) => candidate.key === key);
-}
-
 export function presidentByKey(key: string): PresidentPerson | undefined {
 	return peopleFile().presidents.find((candidate) => candidate.key === key);
 }

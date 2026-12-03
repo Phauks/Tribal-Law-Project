@@ -79,7 +79,7 @@ const groupOfKind: Record<string, string> = {
 	'self-help-center': 'Self-help',
 	'legal-information-site': 'Legal information'
 };
-export const legalHelpGroups = ['Legal aid', 'Self-help', 'Legal information'];
+const legalHelpGroups = ['Legal aid', 'Self-help', 'Legal information'];
 
 const kindWords: Record<string, string> = {
 	'tribal-legal-aid': 'The nation’s legal aid office',

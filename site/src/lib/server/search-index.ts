@@ -252,7 +252,7 @@ export function namedItemLink(item: string): string | undefined {
 }
 
 /** The entries with the other names and sets they belong to added; a name for something the index has no entry for is left out. */
-export function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchNamesFile()): SearchEntry[] {
+function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchNamesFile()): SearchEntry[] {
 	const also = new Map<string, string[]>();
 	const groups = new Map<string, string[][]>();
 	for (const name of file.names) {

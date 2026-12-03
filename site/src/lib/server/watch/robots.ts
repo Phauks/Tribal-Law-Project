@@ -14,7 +14,7 @@
  */
 
 /** The product token the watcher's requests use, which robots.txt groups name. */
-export const watchAgentToken = 'TribalLawProjectWatch';
+const watchAgentToken = 'TribalLawProjectWatch';
 /** Anthropic's crawler tokens: a site that turns these away gets no model reading of its text. */
 const anthropicTokens = ['claudebot', 'claude-user', 'claude-searchbot', 'anthropic-ai'];
 
@@ -38,7 +38,7 @@ export interface Robots {
 }
 
 export const allowEverything: Robots = { groups: [], contentSignals: {} };
-export const disallowEverything: Robots = { groups: [{ agents: ['*'], rules: [{ allow: false, pattern: '/' }] }], contentSignals: {}, unreachable: true };
+const disallowEverything: Robots = { groups: [{ agents: ['*'], rules: [{ allow: false, pattern: '/' }] }], contentSignals: {}, unreachable: true };
 
 /** Reads a robots.txt file. Lines it does not know are skipped, as the RFC asks. */
 export function readRobots(text: string): Robots {

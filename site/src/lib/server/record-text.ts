@@ -10,7 +10,7 @@ import { essayLibrary } from './essay-pages.ts';
 import { renderWithCitations } from './essay-citations.ts';
 import type { PieceState } from './site-text.ts';
 
-export async function recordPartHtml(entry: SiteTextEntry, words: string): Promise<string | null> {
+async function recordPartHtml(entry: SiteTextEntry, words: string): Promise<string | null> {
 	if (!entry.record) return null;
 	return partInnerHtml((await renderWithCitations(`::: ${entry.record.part}\n${words}\n:::\n`, essayLibrary)).html);
 }

@@ -84,10 +84,4 @@ export function storage(event: WorkspaceEvent): { database: D1Database; bucket: 
 	return { database: environment.database, bucket: environment.sourceDocuments };
 }
 
-/** A trimmed form field, or null when empty. */
-export function formText(form: FormData, name: string, maximum = 8000): string | null {
-	const value = form.get(name);
-	if (typeof value !== 'string') return null;
-	const trimmed = value.normalize('NFC').trim().slice(0, maximum);
-	return trimmed === '' ? null : trimmed;
-}
+export { formText } from './form-fields.ts';

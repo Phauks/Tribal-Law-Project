@@ -48,7 +48,7 @@ export const notInSitemap: Record<string, string> = {
 };
 
 /** The parts, in the order the index lists them; a page goes in the first whose test it passes. */
-export const sitemapPartTests: { name: string; test: (path: string) => boolean }[] = [
+const sitemapPartTests: { name: string; test: (path: string) => boolean }[] = [
 	{ name: 'nations', test: (page) => page === '/nations' || page.startsWith('/nations/') },
 	{ name: 'laws', test: (page) => page.startsWith('/laws/') },
 	{ name: 'people', test: (page) => /^\/(?:biographies|people|presidents|supreme-court\/justices)(?:\/|$)/.test(page) },
@@ -97,7 +97,7 @@ export function parseFileDays(log: string, shallow: ReadonlySet<string> = new Se
 let fileDayCache: Map<string, string> | undefined;
 
 /** The newest day each file in content/ changed, from one read of git's log. Empty without git, as in some builds on a computer. */
-export function fileDays(): Map<string, string> {
+function fileDays(): Map<string, string> {
 	if (fileDayCache) return fileDayCache;
 	try {
 		const run = (args: string[]) => execFileSync('git', args, { cwd: repositoryRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 512 * 1024 * 1024 });
@@ -114,7 +114,7 @@ export function fileDays(): Map<string, string> {
 // ----- The pages -----
 
 /** Every address the collections and search reach, before anything is left out. */
-export function reachedLinks(): string[] {
+function reachedLinks(): string[] {
 	const links: string[] = ['/'];
 	for (const collection of collections) {
 		for (const item of collection.items()) {
@@ -148,7 +148,7 @@ function filesByPage(days: ReadonlyMap<string, string>): Map<string, string[]> {
 }
 
 /** Every page for the sitemap, in the order of the lists it comes from, each once, less any stubs' pages given (src/lib/server/sitemap-files.ts, sitemapLeavesOutStubs). */
-export function sitemapEntries(stubs: ReadonlySet<string>): (SitemapEntry & { part: string })[] {
+function sitemapEntries(stubs: ReadonlySet<string>): (SitemapEntry & { part: string })[] {
 	const pages = [...new Set(reachedLinks().map(sitemapPath).filter((page): page is string => Boolean(page)))].filter((page) => !stubs.has(page));
 	const days = fileDays();
 	const files = filesByPage(days);

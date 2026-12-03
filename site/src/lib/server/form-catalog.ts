@@ -319,7 +319,7 @@ const filledInByThePerson = new Set(['court.name', 'nation.name']);
  * adopts the form, such as "[number]" for {{court.answer_days}}, from
  * content/variables/*.yaml. The person filling in the form does not write these.
  */
-export function courtSetText(root: string): Record<string, string> {
+function courtSetText(root: string): Record<string, string> {
 	const folder = path.join(root, 'content/variables');
 	if (!existsSync(folder)) return {};
 	const texts: Record<string, string> = {};
@@ -367,7 +367,7 @@ function downloadsFor(slug: string, list: DownloadList | undefined): FormDownloa
 }
 
 /** One form file as a template. */
-export function buildForm(
+function buildForm(
 	root: string,
 	file: string,
 	group: FormGroup,

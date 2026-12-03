@@ -40,11 +40,11 @@ import type { Feed, ProposedAction, SensitivityFlag } from './watcher.ts';
 export const triageProviderNames = ['workers-ai', 'ai-gateway', 'none', 'nightly-task'] as const;
 export type TriageProviderName = (typeof triageProviderNames)[number];
 
-export const defaultTriageProvider: TriageProviderName = 'workers-ai';
-export const defaultGateway = 'source-watch';
+const defaultTriageProvider: TriageProviderName = 'workers-ai';
+const defaultGateway = 'source-watch';
 
 /** Each provider's models when WATCH_CHEAP_MODEL or WATCH_TOP_MODEL is left empty. */
-export const defaultModels = {
+const defaultModels = {
 	'workers-ai': { cheap: '@cf/thinkingmachines/inkling-2-small', top: '@cf/thinkingmachines/inkling-2-small' },
 	'ai-gateway': { cheap: 'anthropic/claude-haiku-5.5', top: 'anthropic/claude-opus-5.5' }
 } as const;
@@ -111,7 +111,7 @@ export interface ModelBinding {
 }
 
 /** The provider the settings name; an empty or unknown setting means the default. */
-export function providerName(settings: TriageSettings): TriageProviderName {
+function providerName(settings: TriageSettings): TriageProviderName {
 	const chosen = (settings.WATCH_TRIAGE_PROVIDER ?? '').trim().toLowerCase();
 	return (triageProviderNames as readonly string[]).includes(chosen) ? (chosen as TriageProviderName) : defaultTriageProvider;
 }
@@ -202,7 +202,7 @@ const answerSchema = {
 	additionalProperties: false
 } as const;
 
-export function questionText(question: TriageQuestion, earlier: TriageAnswer | null = null): string {
+function questionText(question: TriageQuestion, earlier: TriageAnswer | null = null): string {
 	const lines = [
 		`Title: ${question.title}`,
 		question.date ? `Published: ${question.date}` : '',
@@ -359,7 +359,7 @@ export function tooManyRequests(problem: unknown): boolean {
 }
 
 /** How long to wait before asking again after "too many requests". */
-export const waitAfterTooMany = 2000;
+const waitAfterTooMany = 2000;
 
 const pause = (milliseconds: number) => new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
 
