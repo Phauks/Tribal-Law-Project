@@ -190,18 +190,19 @@ argument_timing:
   - name: "Seth P. Waxman"
     title: "Washington, D.C."
     for: "the Respondent"
-  - name: "Gen. Elizabeth B. Prelogar"
+  - name: "Elizabeth B. Prelogar"
+    title: "Solicitor General"
     for: "the United States, as Amicus Curiae, Supporting the Respondent"
   sections:
   - {label: "Norris", counsel: "Cameron T. Norris", t: 9.8}
   - {label: "Waxman", counsel: "Seth P. Waxman", t: 2077.6}
-  - {label: "Prelogar", counsel: "Gen. Elizabeth B. Prelogar", t: 5496.4}
+  - {label: "Prelogar", counsel: "Elizabeth B. Prelogar", t: 5496.4}
   - {label: "Rebuttal", counsel: "Cameron T. Norris", t: 6733.4}
   file:
     storage_key: supreme-court-transcripts/timed/students-for-fair-admissions-v-harvard/2022-10-31.json
-    checksum: 61aab1f4a57777abfee4cd39c3e8aaf74c03a2096580991044d5663c70d41c7d
+    checksum: 117db55c30d99b185b91edb2de5b31d768bb647ee8870ae9802255f56d9f2e5b
     media_type: application/json
-    bytes: 145261
+    bytes: 145268
 rights:
   status: no-permission-needed
   basis: us-government-work

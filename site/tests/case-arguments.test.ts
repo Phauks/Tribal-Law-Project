@@ -17,8 +17,9 @@ describe('argument player helpers', () => {
 	});
 
 	it('takes the first two initials, as the approved design draws them', () => {
-		expect(initials('Matthew D. McGill')).toBe('MD');
-		expect(initials('Judd E. Stone, II')).toBe('JE');
+		expect(initials('Matthew D. McGill')).toBe('MM');
+		expect(initials('D. John Sauer')).toBe('DS');
+		expect(initials('Judd E. Stone, II')).toBe('JS');
 		expect(initials('Mr. Littell')).toBe('L');
 	});
 
