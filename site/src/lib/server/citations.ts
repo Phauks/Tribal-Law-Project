@@ -44,22 +44,24 @@ function linkAddresses(html: string): string {
 }
 
 /** Uses a class for small capitals instead of the inline style citeproc-js writes. */
-function smallCapitalsAsClass(html: string): string {
+export function smallCapitalsAsClass(html: string): string {
 	return html.replaceAll(
 		'<span style="font-variant:small-caps;">',
 		'<span class="small-capitals">'
 	);
 }
 
-/**
- * The full citation of each source, as HTML, keyed by the source's key. Each
- * source is cited on its own, as the first citation in a note, which is the
- * form the Indigo Book gives a source the first time a work cites it.
- */
-export function fullCitations(records: SourceRecord[]): Record<string, string> {
-	const style = readFileSync(path.join(styleFolder, 'project-law-review.csl'), 'utf8');
-	const locale = readFileSync(path.join(styleFolder, 'locales-en-US.xml'), 'utf8');
-	const items = new Map(
+/** The project's Indigo Book style and its English locale, for citeproc-js. */
+export function citationStyle(): { style: string; locale: string } {
+	return {
+		style: readFileSync(path.join(styleFolder, 'project-law-review.csl'), 'utf8'),
+		locale: readFileSync(path.join(styleFolder, 'locales-en-US.xml'), 'utf8')
+	};
+}
+
+/** Each source's citation data as citeproc-js reads it, keyed by the source's key. */
+export function citationItems(records: SourceRecord[]): Map<string, Record<string, unknown>> {
+	return new Map(
 		records.map((record) => {
 			const citation = caseItem(record.citation as Record<string, unknown>);
 			const section = citation.section;
@@ -73,6 +75,32 @@ export function fullCitations(records: SourceRecord[]): Record<string, string> {
 			];
 		})
 	);
+}
+
+/**
+ * A printed citation made ready for a page: its web addresses as links, a link
+ * to the source when the citation prints none (statutes print without an
+ * address in the Indigo Book; the website still links the text), and the list
+ * of where to read it.
+ */
+export function linkedCitation(record: SourceRecord, text: string): string {
+	let html = linkAddresses(text);
+	const link = record.original_link ?? record.citation.URL;
+	if (!html.includes('<a ') && link && URL.canParse(link)) {
+		const address = new URL(link);
+		html = `${html} <a href="${escapeHtml(address.href)}">${escapeHtml(address.hostname)}</a>`;
+	}
+	return html + readingLinksHtml(record.reading_links, savedCopyLink(record));
+}
+
+/**
+ * The full citation of each source, as HTML, keyed by the source's key. Each
+ * source is cited on its own, as the first citation in a note, which is the
+ * form the Indigo Book gives a source the first time a work cites it.
+ */
+export function fullCitations(records: SourceRecord[]): Record<string, string> {
+	const { style, locale } = citationStyle();
+	const items = citationItems(records);
 
 	const citations: Record<string, string> = {};
 	for (const record of records) {
@@ -94,14 +122,7 @@ export function fullCitations(records: SourceRecord[]): Record<string, string> {
 		if (status.citation_errors?.length || !text || /CSL STYLE ERROR/.test(text)) {
 			throw new Error(`Source ${record.key} has no printed citation: ${JSON.stringify(status)}`);
 		}
-		let html = linkAddresses(smallCapitalsAsClass(text));
-		const link = record.original_link ?? record.citation.URL;
-		if (!html.includes('<a ') && link && URL.canParse(link)) {
-			// Statutes print without an address in the Indigo Book; the website still links the text.
-			const address = new URL(link);
-			html = `${html} <a href="${escapeHtml(address.href)}">${escapeHtml(address.hostname)}</a>`;
-		}
-		citations[record.key] = html + readingLinksHtml(record.reading_links, savedCopyLink(record));
+		citations[record.key] = linkedCitation(record, smallCapitalsAsClass(text));
 	}
 	return citations;
 }

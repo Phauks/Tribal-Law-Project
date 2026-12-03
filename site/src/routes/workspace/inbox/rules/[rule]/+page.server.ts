@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { mailContext } from '#lib/server/mail/runtime.ts';
-import { applyRuleToInbox, getRule, previewRule, RuleError, saveRule } from '#lib/server/mail/rules.ts';
+import { applyRuleToInbox, getRule, RuleError, saveRule } from '#lib/server/mail/rules.ts';
 import { assignablePeople } from '#lib/server/mail/store.ts';
 import { requirePermission } from '#lib/server/workspace.ts';
-import { ruleFromForm } from '../rule-form.ts';
+import { ruleFromForm, testRule } from '../rule-form.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 // Changing one auto-sort rule.
@@ -37,14 +37,5 @@ export const actions: Actions = {
 		}
 		redirect(303, `/workspace/inbox/rules?saved=${sorted}`);
 	},
-	test: async (event) => {
-		const person = requirePermission(event, 'manage-mail');
-		const values = ruleFromForm(await event.request.formData());
-		try {
-			return { preview: await previewRule(mailContext(), values, person.identifier), values };
-		} catch (problem) {
-			if (problem instanceof RuleError) return fail(400, { problem: problem.message, values });
-			throw problem;
-		}
-	}
+	test: async (event) => testRule(event.request, requirePermission(event, 'manage-mail'))
 };

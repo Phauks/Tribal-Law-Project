@@ -67,7 +67,35 @@ export async function essayComments(database: D1Database, essay: string): Promis
 }
 
 /** Who to assign a thread to: a person, by identifier, or an AI helper; null takes the assignment away. */
+/** The commented words, cut to about sixty characters for the activity log. */
+export const shortQuote = (words: string) => (words.length > 60 ? `${words.slice(0, 57)}...` : words);
+
 export type AssignTo = { person: string } | { helper: CommentHelper } | null;
+
+/** Who a thread is being given to, and the name the activity log gives them. */
+export async function assigneeOf(database: D1Database, to: AssignTo): Promise<{ person: string | null; helper: CommentHelper | null; name: string | null }> {
+	const person = to && 'person' in to ? to.person : null;
+	const helper = to && 'helper' in to ? to.helper : null;
+	const name = person
+		? ((await database.prepare('SELECT display_name AS name FROM people WHERE identifier = ?').bind(person).first<{ name: string }>())?.name ?? 'someone')
+		: helper
+			? commentHelpers[helper]
+			: null;
+	return { person, helper, name };
+}
+
+/**
+ * A new comment's asks and words. A reply has no asks; a one-click ask ("Show
+ * your sources") needs no words of its own. Throws when there are no words or
+ * too many.
+ */
+export function commentWords(input: { thread?: string | null; body: string; asks?: CommentAsk[] }): { asks: CommentAsk[]; body: string } {
+	const asks = input.thread ? [] : [...new Set(input.asks ?? [])];
+	const body = input.body.trim() || (asks.length ? askSentence(asks) : '');
+	if (!body) throw new Error('Write the comment first.');
+	if (body.length > 5000) throw new Error('A comment can be at most 5,000 characters.');
+	return { asks, body };
+}
 
 /** Reads "person:<identifier>", "helper:claude" or null, as the editor sends them. */
 export function readAssignTo(value: unknown): AssignTo | undefined {
@@ -97,14 +125,8 @@ export async function assignThread(
 		.bind(input.thread, input.essay)
 		.first<{ personIdentifier: string; quote: string }>();
 	if (!first || (!input.mayAssignAny && first.personIdentifier !== input.personIdentifier)) return false;
-	const person = input.to && 'person' in input.to ? input.to.person : null;
-	const helper = input.to && 'helper' in input.to ? input.to.helper : null;
-	const name = person
-		? ((await database.prepare('SELECT display_name AS name FROM people WHERE identifier = ?').bind(person).first<{ name: string }>())?.name ?? 'someone')
-		: helper
-			? commentHelpers[helper]
-			: null;
-	const short = first.quote.length > 60 ? `${first.quote.slice(0, 57)}...` : first.quote;
+	const { person, helper, name } = await assigneeOf(database, input.to);
+	const short = shortQuote(first.quote);
 	await database.batch([
 		database
 			.prepare(
@@ -137,11 +159,7 @@ export interface NewComment {
 
 /** Adds a comment or a reply, and answers its identifier. */
 export async function addComment(database: D1Database, input: NewComment): Promise<string> {
-	// A one-click ask ("Show your sources") needs no words of its own.
-	const asks = input.thread ? [] : [...new Set(input.asks ?? [])];
-	const body = input.body.trim() || (asks.length ? askSentence(asks) : '');
-	if (!body) throw new Error('Write the comment first.');
-	if (body.length > 5000) throw new Error('A comment can be at most 5,000 characters.');
+	const { asks, body } = commentWords(input);
 	let excerpt: string;
 	if (input.thread) {
 		const first = await database
@@ -155,7 +173,7 @@ export async function addComment(database: D1Database, input: NewComment): Promi
 		excerpt = input.quote.quote;
 	}
 	const identifier = newIdentifier();
-	const short = excerpt.length > 60 ? `${excerpt.slice(0, 57)}...` : excerpt;
+	const short = shortQuote(excerpt);
 	await database.batch([
 		database
 			.prepare(
@@ -210,7 +228,7 @@ export async function setThreadResolved(
 		.first<{ personIdentifier: string; quote: string; resolvedAt: string | null }>();
 	if (!first || (!input.mayResolveAny && first.personIdentifier !== input.personIdentifier)) return false;
 	if ((first.resolvedAt !== null) === input.resolved) return true;
-	const short = first.quote.length > 60 ? `${first.quote.slice(0, 57)}...` : first.quote;
+	const short = shortQuote(first.quote);
 	await database.batch([
 		database
 			.prepare('UPDATE essay_comments SET resolved_at = ?, resolved_by = ? WHERE identifier = ?')
