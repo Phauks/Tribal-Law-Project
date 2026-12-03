@@ -18,7 +18,7 @@ import path from 'node:path';
 import { parseCsv } from '../csv.ts';
 import { repositoryRoot } from './content.ts';
 
-export const locationsFile = 'research/land-buy-back/locations.csv';
+const locationsFile = 'research/land-buy-back/locations.csv';
 export const finalReportSource = 'interior-land-buy-back-final-report-2023';
 export const salesTableSource = 'interior-land-buy-back-cumulative-sales-2022-10-12';
 /** The Program's legal basis: the Claims Resolution Act of 2010, which carried out the Cobell settlement. */

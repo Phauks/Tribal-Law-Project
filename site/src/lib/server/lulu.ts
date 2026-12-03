@@ -12,6 +12,7 @@
  * Started), or production.
  */
 import type { ShippingLevel } from '#lib/book-order.ts';
+import { hexOf } from '#lib/hex-digest.ts';
 
 export type LuluEnvironment = 'sandbox' | 'production';
 
@@ -197,10 +198,6 @@ export function cancelPrintJob(settings: LuluSettings, identifier: number, fetch
 	return call(settings, 'PUT', `/print-jobs/${identifier}/status/`, { name: 'CANCELED' }, fetcher);
 }
 
-function hex(bytes: ArrayBuffer): string {
-	return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-}
-
 /** Compares two strings in time that does not depend on where they differ. */
 export function sameText(first: string, second: string): boolean {
 	if (first.length !== second.length) return false;
@@ -212,7 +209,7 @@ export function sameText(first: string, second: string): boolean {
 export async function hmacSha256Hex(secret: string, message: string): Promise<string> {
 	const encoder = new TextEncoder();
 	const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-	return hex(await crypto.subtle.sign('HMAC', key, encoder.encode(message)));
+	return hexOf(await crypto.subtle.sign('HMAC', key, encoder.encode(message)));
 }
 
 /**

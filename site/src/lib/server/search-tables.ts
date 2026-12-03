@@ -32,6 +32,7 @@ import type { SearchRecords } from '../search-records.ts';
 import { prepare, wordsOf, type SearchEntry, type SearchKind } from '../site-search.ts';
 import { restrictionStamp, restrictionStampSql, type RestrictionStampRow } from './restriction-stamp.ts';
 import { foldForSearch } from '../tables/table-definition.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 /** Kinds of name, in the order the device tries them, and what each takes off the score. */
 const titleRank = 0;
@@ -61,11 +62,6 @@ async function stateOf(database: D1Database, name: string): Promise<string | und
 /** Whether the tables hold what this key names. */
 export async function searchTablesReady(database: D1Database, key: string): Promise<boolean> {
 	return (await stateOf(database, 'key')) === key;
-}
-
-async function sha256(text: string): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /** The columns of each table, in the order its rows list them. */
@@ -147,7 +143,7 @@ export async function fillSearchTables(database: D1Database, key: string, entrie
 		// The device lists a nation only when its record is in the records file (matchEverything).
 		const nationLinks = new Set(records.nations.map((row) => row.link));
 		const listed = entries.filter((entry) => entry.kind !== 'nation' || nationLinks.has(entry.link));
-		const content = await sha256(JSON.stringify([listed, records.documents]));
+		const content = await sha256Hex(JSON.stringify([listed, records.documents]));
 		if ((await stateOf(database, 'content')) === content) {
 			step = 'setting the key';
 			const [keySet] = await database.batch([setState('key', key), finish()]);

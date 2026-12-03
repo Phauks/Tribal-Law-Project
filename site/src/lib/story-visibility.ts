@@ -129,7 +129,7 @@ export interface StoryRecord {
 }
 
 /** The longest excerpt quoted without the teller's permission (decision record 0019). */
-export const maximumExcerptWords = 50;
+const maximumExcerptWords = 50;
 
 /** Today's date as YYYY-MM-DD, the form an embargo's `until` uses. */
 export function isoDate(date: Date): string {
@@ -150,7 +150,7 @@ export function accessAllowsDisplay(access: AccessLevel | undefined, today: stri
 }
 
 /** Whether one telling may be shown. */
-export function tellingIsShown(telling: StoryTelling, today: string): boolean {
+function tellingIsShown(telling: StoryTelling, today: string): boolean {
 	if (!accessAllowsDisplay(telling.access, today)) return false;
 	if (telling.filing) return (telling.access?.level ?? 'public') === 'public';
 	return Boolean(telling.source);

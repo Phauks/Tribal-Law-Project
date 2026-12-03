@@ -114,7 +114,7 @@ export function shareWidth(widths: number[], index: number, width: number, most 
 }
 
 /** Whether a table should get handles. */
-export function canResize(table: HTMLTableElement): boolean {
+function canResize(table: HTMLTableElement): boolean {
 	if (table.hasAttribute('data-fixed-columns') || table.getAttribute('role') === 'grid') return false;
 	if (table.closest('[contenteditable]:not([contenteditable="false"])')) return false;
 	const header = table.tHead?.rows[0];
@@ -123,7 +123,7 @@ export function canResize(table: HTMLTableElement): boolean {
 }
 
 /** Reads saved widths (em), if they match the table's number of columns. */
-export function readWidths(key: string, columns: number): number[] | undefined {
+function readWidths(key: string, columns: number): number[] | undefined {
 	try {
 		const saved = JSON.parse(storage()?.getItem(storagePrefix + key) ?? 'null') as unknown;
 		if (!Array.isArray(saved) || saved.length !== columns) return undefined;
@@ -148,7 +148,7 @@ function writeWidths(key: string, widths: number[] | undefined) {
  * Gives one table resizable columns. Returns a function that takes the
  * handles away again and puts the table back as it was.
  */
-export function resizableColumns(table: HTMLTableElement, place: string): () => void {
+function resizableColumns(table: HTMLTableElement, place: string): () => void {
 	const header = table.tHead!.rows[0];
 	const cells = [...header.cells];
 	attachedCells.set(table, cells);

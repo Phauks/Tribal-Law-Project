@@ -103,7 +103,7 @@ export async function givenToward(database: D1Database, mode: GiftMode, at = new
  * total could tell anyone what one sponsor gives, and no sponsor's amount is
  * ever shown in public (docs/sponsorship.md).
  */
-export const fewestMonthlySponsorsShown = 3;
+const fewestMonthlySponsorsShown = 3;
 
 /** The monthly total for the public page, or null while too few sponsors give monthly. */
 export function publicMonthly(monthly: GivenToward['monthly']): GivenToward['monthly'] | null {

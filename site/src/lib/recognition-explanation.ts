@@ -47,7 +47,7 @@ export interface ExplainedFact {
 }
 
 /** What each kind of earliest record is called on the page. */
-export const earliestRecordKinds: Record<string, string> = {
+const earliestRecordKinds: Record<string, string> = {
 	treaty: 'Treaty',
 	land: 'Land set aside',
 	constitution: 'Constitution approved',

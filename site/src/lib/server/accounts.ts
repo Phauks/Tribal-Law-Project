@@ -9,7 +9,8 @@
  */
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
 import { newIdentifier, now } from './identifiers.ts';
-import { passwordHash, passwordIterations, randomCode, randomToken, sameHash, sha256 } from './sign-in-secrets.ts';
+import { passwordHash, passwordIterations, randomCode, randomToken, sameHash } from './sign-in-secrets.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface Account {
 	identifier: string;
@@ -27,7 +28,7 @@ export type CodeOrigin = keyof typeof codeLifetimeMinutes;
 export const maximumWrongAttempts = 5;
 
 /** Sessions end 12 hours after sign-in, or after 4 hours without use. */
-export const sessionHours = 12;
+const sessionHours = 12;
 export const inactivityHours = 4;
 
 /**
@@ -219,7 +220,7 @@ export const failuresBeforePause = 10;
 export const failuresBeforeOff = 100;
 
 /** The first pause, in minutes; each later pause is twice as long, up to a day. */
-export const firstPauseMinutes = 15;
+const firstPauseMinutes = 15;
 const longestPauseMinutes = 24 * 60;
 
 export type PasswordGate =
@@ -228,7 +229,7 @@ export type PasswordGate =
 	| { state: 'off' };
 
 /** Whether password sign-in may be tried for this address now. */
-export async function passwordGate(database: D1Database, email: string): Promise<PasswordGate> {
+async function passwordGate(database: D1Database, email: string): Promise<PasswordGate> {
 	const row = await database
 		.prepare('SELECT consecutive, paused_until AS pausedUntil FROM password_failures WHERE email = ?')
 		.bind(cleanEmail(email))
@@ -240,7 +241,7 @@ export async function passwordGate(database: D1Database, email: string): Promise
 }
 
 /** Counts a wrong password for an address, and pauses or switches off password sign-in when it is time. */
-export async function recordWrongPassword(database: D1Database, email: string): Promise<PasswordGate> {
+async function recordWrongPassword(database: D1Database, email: string): Promise<PasswordGate> {
 	const address = cleanEmail(email);
 	const time = new Date();
 	const row = await database
@@ -262,7 +263,7 @@ export async function recordWrongPassword(database: D1Database, email: string): 
 }
 
 /** Clears the count after a right password. */
-export async function clearWrongPasswords(database: D1Database, email: string): Promise<void> {
+async function clearWrongPasswords(database: D1Database, email: string): Promise<void> {
 	await database.prepare('DELETE FROM password_failures WHERE email = ?').bind(cleanEmail(email)).run();
 }
 
@@ -404,8 +405,8 @@ export async function issueCode(
 			.bind(
 				newIdentifier(),
 				address,
-				code ? await sha256(`${address.toLocaleLowerCase('en-US')}:${code}`) : null,
-				await sha256(linkToken),
+				code ? await sha256Hex(`${address.toLocaleLowerCase('en-US')}:${code}`) : null,
+				await sha256Hex(linkToken),
 				origin,
 				createdBy,
 				created.toISOString(),
@@ -436,7 +437,7 @@ export async function useCode(database: D1Database, email: string, code: string)
 	if (!row || row.expiresAt < now()) return { outcome: 'expired' };
 	if (row.wrongAttempts >= maximumWrongAttempts) return { outcome: 'too-many' };
 	const typed = code.replace(/\s+/g, '');
-	const hash = await sha256(`${address.toLocaleLowerCase('en-US')}:${typed}`);
+	const hash = await sha256Hex(`${address.toLocaleLowerCase('en-US')}:${typed}`);
 	if (!sameHash(hash, row.codeHash)) {
 		await database
 			.prepare('UPDATE sign_in_codes SET wrong_attempts = wrong_attempts + 1 WHERE identifier = ?')
@@ -478,7 +479,7 @@ export async function useLink(database: D1Database, token: string): Promise<Link
 			`SELECT identifier, email, origin, expires_at AS expiresAt, ${waitingPasswordColumns}
 			 FROM sign_in_codes WHERE link_hash = ?`
 		)
-		.bind(await sha256(token))
+		.bind(await sha256Hex(token))
 		.first<{ identifier: string; email: string; origin: CodeOrigin; expiresAt: string } & WaitingPasswordRow>();
 	if (!row || row.expiresAt < now()) return { outcome: 'expired' };
 	const { meta } = await database.prepare('DELETE FROM sign_in_codes WHERE identifier = ?').bind(row.identifier).run();
@@ -491,7 +492,7 @@ export async function linkStillWorks(database: D1Database, token: string): Promi
 	if (!token || token.length > 100) return false;
 	const row = await database
 		.prepare('SELECT expires_at AS expiresAt FROM sign_in_codes WHERE link_hash = ?')
-		.bind(await sha256(token))
+		.bind(await sha256Hex(token))
 		.first<{ expiresAt: string }>();
 	return Boolean(row && row.expiresAt >= now());
 }
@@ -536,7 +537,7 @@ export async function startSession(
 				 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
 			)
 			.bind(
-				await sha256(token),
+				await sha256Hex(token),
 				accountIdentifier,
 				started.toISOString(),
 				started.toISOString(),
@@ -587,7 +588,7 @@ export function pastWorkspaceLimits(session: ActiveSession, time = Date.now()): 
 }
 
 /** How long after a code or link sign-in the person may choose a new password without the old one. */
-export const recentProofMinutes = 10;
+const recentProofMinutes = 10;
 
 /**
  * Whether this session began with a code or a link from the last few minutes.
@@ -605,7 +606,7 @@ export function provedRecently(session: ActiveSession | undefined, time = Date.n
  */
 export async function sessionAccount(database: D1Database, token: string | undefined): Promise<ActiveSession | undefined> {
 	if (!token || token.length > 100) return undefined;
-	const tokenHash = await sha256(token);
+	const tokenHash = await sha256Hex(token);
 	const row = await database
 		.prepare(
 			`SELECT accounts.identifier, accounts.email, accounts.password_hash AS passwordHash,
@@ -660,7 +661,7 @@ export async function sessionAccount(database: D1Database, token: string | undef
 /** Ends one session. */
 export async function endSession(database: D1Database, token: string | undefined): Promise<void> {
 	if (!token || token.length > 100) return;
-	await database.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
+	await database.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256Hex(token)).run();
 }
 
 /** Ends every session of an account, for example when the person's access is removed. */

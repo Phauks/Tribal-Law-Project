@@ -104,6 +104,15 @@ describe('Title 25 of the Code and of the regulations', () => {
 		expect(enacted.find((section) => section.label === '25 U.S.C. § 5123')?.link).toBe('/laws/usc-25/5123');
 	});
 
+	it('lets a section’s side column open the title’s chapters, its own chapter marked', async () => {
+		const { sectionPage } = await import('#lib/server/code-outline.ts');
+		const up = sectionPage('4352').family.tree?.up;
+		expect(up?.label).toBe('All chapters');
+		expect(up?.title).toBe('Title 25. Indians');
+		expect(up?.items.length).toBeGreaterThan(50);
+		expect(up?.items.filter((item) => item.current).map((item) => item.link)).toEqual(['/laws/usc-25-chapter-44a']);
+	});
+
 	it('gives every Act a Title 25 section names a record, and every Act record a page', () => {
 		const acts = [...sources().values()].filter((record) => (record as { found_in?: string[] }).found_in?.includes('2026-11-26-title-25-acts'));
 		expect(acts.length).toBeGreaterThan(250);

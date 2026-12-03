@@ -18,7 +18,9 @@
  */
 import type { D1Database, D1PreparedStatement } from '@cloudflare/workers-types/index.ts';
 import { followKindOf, followLimit, isEmailChoice, type EmailChoice, type FollowKind } from '#lib/following.ts';
-import { allListedPublications, essayPath, sha256Hex } from './essays.ts';
+import { allListedPublications, essayPath } from './essays.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
+import { randomToken } from './sign-in-secrets.ts';
 
 /** One page built with the site that can be followed. */
 export interface FollowablePage {
@@ -208,7 +210,7 @@ export interface FollowSettings {
 	lastEmailedAt: string | null;
 }
 
-export const defaultEmailChoice: EmailChoice = 'daily';
+const defaultEmailChoice: EmailChoice = 'daily';
 
 export async function settingsFor(database: D1Database, accountIdentifier: string): Promise<FollowSettings> {
 	const row = await database
@@ -239,11 +241,6 @@ export async function turnOffEmailByToken(database: D1Database, token: string): 
 		.bind(now(), token)
 		.run();
 	return (result.meta?.changes ?? 0) > 0;
-}
-
-function randomToken(): string {
-	const bytes = crypto.getRandomValues(new Uint8Array(32));
-	return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
 // ---------------------------------------------------------------------------

@@ -84,7 +84,7 @@ type Outcome =
 	| { status: 'retry'; reason: string };
 
 /** The bucket a file is kept in: mail has a bucket of its own. */
-export function bucketFor(setup: Pick<DeskSetup, 'bucket' | 'mailBucket'>, objectKey: string): R2Bucket {
+function bucketFor(setup: Pick<DeskSetup, 'bucket' | 'mailBucket'>, objectKey: string): R2Bucket {
 	return objectKey.startsWith('mail/') && setup.mailBucket ? setup.mailBucket : setup.bucket;
 }
 
@@ -196,7 +196,7 @@ export async function runScans(setup: DeskSetup, deadline: number): Promise<Desk
 }
 
 /** How long one alarm works before handing over to the next: well inside the 15-minute alarm limit. */
-export const roundMilliseconds = 11 * 60 * 1000;
+const roundMilliseconds = 11 * 60 * 1000;
 
 /** The parts of the Durable Object state the desk uses. */
 export interface DeskState {

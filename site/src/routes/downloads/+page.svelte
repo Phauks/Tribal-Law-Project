@@ -5,7 +5,7 @@
 	import FileCheck from '@lucide/svelte/icons/file-check';
 	import Fingerprint from '@lucide/svelte/icons/fingerprint';
 	import { buildTime, formatBytes } from '#lib/offline-collections.ts';
-	import { citationDate, fileExtension, mapFiles, pageFormats } from '#lib/page-downloads.ts';
+	import { citationDate, fileExtension, mapFiles } from '#lib/page-downloads.ts';
 	import { downloadChecksums, verifyAddress, verifyLink, type ChecksumEntry } from '#lib/checksums.ts';
 	import CopyHash from '#lib/components/CopyHash.svelte';
 	import { datedFileName } from '#lib/download-names.ts';

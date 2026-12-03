@@ -76,7 +76,7 @@ export function languages(): LanguageRecord[] {
 
 let byTag: Map<string, LanguageRecord> | undefined;
 
-export function languageFor(tag: string | undefined): LanguageRecord | undefined {
+function languageFor(tag: string | undefined): LanguageRecord | undefined {
 	byTag ??= new Map(languages().map((language) => [language.tag, language]));
 	return tag ? byTag.get(tag) : undefined;
 }
@@ -86,7 +86,7 @@ export function languagePath(tag: string | undefined): string | undefined {
 	return languageFor(tag) ? `/languages/${tag}` : undefined;
 }
 
-export const familySlug = (name: string) =>
+const familySlug = (name: string) =>
 	name
 		.toLowerCase()
 		.normalize('NFKD')
@@ -132,8 +132,7 @@ export function nationCount(tag: string): number {
 }
 
 const isoLink = (code: string) => `https://iso639-3.sil.org/code/${code}`;
-export const glottologLink = (glottocode: string) => `https://glottolog.org/resource/languoid/id/${glottocode}`;
-export const glottologReferenceLink = (reference: string) => `https://glottolog.org/resource/reference/id/${reference}`;
+const glottologLink = (glottocode: string) => `https://glottolog.org/resource/languoid/id/${glottocode}`;
 
 interface FactItem {
 	text: string;

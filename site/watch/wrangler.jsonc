@@ -6,10 +6,10 @@
 // Nothing it finds is published without a person.
 //
 // Workers Builds deploys it from the GitHub repository (site/watch/README.md,
-// "Setting it up"): root directory site/watch, build command cd .. && npm ci,
+// "Setting it up"): root directory site/watch, build command cd .. && bun install --frozen-lockfile,
 // deploy command npx wrangler deploy. Wrangler itself makes the index of
 // known records before it bundles (the "build" below), so a deploy works
-// whatever the dashboard's build command says after npm ci.
+// whatever the dashboard's build command says after the install.
 // No secret is stored here or in GitHub (decision record 0006); the models
 // are reached through the AI binding.
 {
@@ -20,7 +20,7 @@
 	"compatibility_flags": ["nodejs_compat"],
 	// Writes known-identifiers.json, which worker.ts bundles; run from site/.
 	"build": {
-		"command": "cd .. && npm run watch:index"
+		"command": "cd .. && bun run watch:index"
 	},
 	// A public address for the read-only progress page (counts and each
 	// watcher's last run; never an item's title or text).

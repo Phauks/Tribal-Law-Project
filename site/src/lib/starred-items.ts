@@ -11,15 +11,15 @@
  * This module must work in the browser and in Node (for tests).
  */
 
-export const starredStorageKey = 'starred-items';
+const starredStorageKey = 'starred-items';
 
 /** The most a device keeps, so local storage cannot fill up. */
 export const starredLimit = 500;
 export const noteLengthLimit = 2000;
-export const titleLengthLimit = 200;
+const titleLengthLimit = 200;
 
 /** Fired on window when this page changes the starred items. */
-export const starredChangeEvent = 'starred-items-change';
+const starredChangeEvent = 'starred-items-change';
 
 export type StarredKind = 'nation' | 'term' | 'story' | 'section' | 'essay' | 'form' | 'source';
 

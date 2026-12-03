@@ -9,7 +9,7 @@ The check fails when:
   * a numbered name is not one of the 21 already applied, or one of those is missing;
   * a timestamp is not a real UTC time, or lies more than a day ahead;
   * two migrations share a timestamp, so their order would hang on their descriptions;
-  * a migration does not open with a `-- ` comment line of at least five words saying what it does, or its opening comment still holds a TODO from `npm run database:new-migration`;
+  * a migration does not open with a `-- ` comment line of at least five words saying what it does, or its opening comment still holds a TODO from `bun run database:new-migration`;
   * with --base, the pull request changes, renames or deletes a migration already on the base branch (the live database has run it, so a change would never reach it; write a new migration instead).
 
 Run from the repository root:
@@ -126,7 +126,7 @@ def main() -> int:
             stamps.setdefault(stamp, name)
         elif NUMBERED_NAME.match(name):
             if name not in NUMBERED:
-                problems.append(f"{name}: numbered names ended at 0021; name it for the UTC time and what it does, such as {EXAMPLE} (npm run database:new-migration in site/)")
+                problems.append(f"{name}: numbered names ended at 0021; name it for the UTC time and what it does, such as {EXAMPLE} (bun run database:new-migration in site/)")
         else:
             problems.append(f"{name}: name it YYYYMMDDTHHMM_what_it_does.sql in UTC, lowercase words joined by underscores, at least two words, such as {EXAMPLE}")
             continue

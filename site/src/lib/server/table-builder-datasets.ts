@@ -19,6 +19,7 @@ import { nations, publicCopyFor, repositoryRoot, type NationRecord } from './con
 import { nationCategoryKeys } from './nations-map.ts';
 import { recourseRows } from './recourse.ts';
 import { tribalCourtOpinions } from './tribal-court-opinions.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 function readCsv(relativePath: string): Record<string, string>[] {
 	return parseCsv(readFileSync(path.join(repositoryRoot, relativePath), 'utf8').normalize('NFC'));
@@ -26,7 +27,7 @@ function readCsv(relativePath: string): Record<string, string>[] {
 
 const words = (key: string): string => {
 	const text = key.replaceAll('-', ' ');
-	return text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
+	return capitalized(text);
 };
 const unique = (values: string[]): string[] => [...new Set(values.filter(Boolean))];
 const yearOf = (date: string | undefined): string => (/^\d{4}/.exec(date ?? '') ?? [''])[0];

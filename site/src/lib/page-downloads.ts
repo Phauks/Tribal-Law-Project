@@ -84,7 +84,7 @@ export interface PageFile {
  * the page itself, what is data, what is for a citation manager and what is for an address book or
  * a mapping program (Trevor asked on Nov. 23, 2026 that downloads be better separated).
  */
-export const fileGroups: { heading: string; kinds: PageFile['kind'][] }[] = [
+const fileGroups: { heading: string; kinds: PageFile['kind'][] }[] = [
 	{ heading: 'Data', kinds: ['data', 'table'] },
 	{ heading: 'Sources for a citation manager', kinds: ['sources'] },
 	{ heading: 'Contacts for an address book', kinds: ['contact'] },

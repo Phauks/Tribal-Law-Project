@@ -24,7 +24,7 @@
  */
 import { flip } from 'svelte/animate';
 import type { AnimationConfig } from 'svelte/animate';
-import { fade as svelteFade, fly, slide as svelteSlide } from 'svelte/transition';
+import { fade as svelteFade, slide as svelteSlide } from 'svelte/transition';
 import type { TransitionConfig } from 'svelte/transition';
 import type { onNavigate } from '$app/navigation';
 
@@ -39,7 +39,7 @@ export type MotionSpeed = (typeof motionSpeeds)[number];
 /** An easing token's name, such as "enter" for --motion-easing-enter. */
 export type MotionEasing = (typeof motionEasings)[number];
 
-export const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
 /** Reads a CSS time such as "200ms" or "0.2s" as milliseconds; anything else is 0. */
 export function parseDuration(value: string): number {
@@ -129,7 +129,7 @@ export function motionDuration(speed: MotionSpeed = 'medium'): number {
 }
 
 /** The easing token as CSS text, for Web Animations. */
-export function motionEasingText(easing: MotionEasing = 'standard'): string {
+function motionEasingText(easing: MotionEasing = 'standard'): string {
 	if (!inBrowser()) return 'linear';
 	return tokenValue(`--motion-easing-${easing}`) || 'linear';
 }
@@ -153,19 +153,11 @@ export interface MotionOptions {
 	easing?: MotionEasing;
 }
 
-/* Svelte transitions. Use them as transition:fade, in:rise, and so on. */
+/* Svelte transitions. Use them as transition:fade, in:slide, and so on. */
 
 /** Fades in or out. */
 export function fade(node: Element, { speed = 'medium', easing = 'enter' }: MotionOptions = {}): TransitionConfig {
 	return svelteFade(node, { duration: motionDuration(speed), easing: motionEasing(easing) });
-}
-
-/** Fades in while rising a few pixels into place, for small windows such as a citation's. */
-export function rise(
-	node: Element,
-	{ speed = 'medium', easing = 'enter', distance = 4 }: MotionOptions & { distance?: number } = {}
-): TransitionConfig {
-	return fly(node, { y: distance, opacity: 0, duration: motionDuration(speed), easing: motionEasing(easing) });
 }
 
 /** Opens or closes by its height (or width, with axis "x"). */
@@ -247,7 +239,7 @@ export function glide(
 }
 
 /** Ends every glide and Web Animation at its end state, as before printing. */
-export function finishMotion(): void {
+function finishMotion(): void {
 	for (const finish of [...glides]) finish();
 	if (!inBrowser() || typeof document.getAnimations !== 'function') return;
 	for (const animation of document.getAnimations()) {

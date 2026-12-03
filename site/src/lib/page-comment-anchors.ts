@@ -32,7 +32,7 @@ export function pageText(root: Element, skip: string): PageText {
 }
 
 /** The offsets in the page's text that a selected range covers, or null when it covers none of it. */
-export function rangeOffsets(page: PageText, range: Range): { start: number; end: number } | null {
+function rangeOffsets(page: PageText, range: Range): { start: number; end: number } | null {
 	let start = -1;
 	let end = -1;
 	for (const { node, start: at } of page.nodes) {
@@ -53,7 +53,7 @@ export function quoteOfRange(page: PageText, range: Range): TextQuote | null {
 }
 
 /** A range over the page's text between two offsets. */
-export function rangeAt(page: PageText, start: number, end: number): Range | null {
+function rangeAt(page: PageText, start: number, end: number): Range | null {
 	const first = page.nodes.findLast((each) => each.start <= start);
 	const last = page.nodes.findLast((each) => each.start < end);
 	if (!first || !last) return null;

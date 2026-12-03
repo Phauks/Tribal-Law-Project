@@ -31,7 +31,7 @@ export interface Fetcher {
  * again. Above the engine's own limit (ClamAV stops at five minutes), so a
  * slow but honest scan of a large video is not cut off.
  */
-export const scanRequestTimeoutMilliseconds = 8 * 60 * 1000;
+const scanRequestTimeoutMilliseconds = 8 * 60 * 1000;
 
 /** Sends the body to an engine that speaks the project's JSON and reads the answer. */
 async function postForFacts(

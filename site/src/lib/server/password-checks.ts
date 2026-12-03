@@ -18,6 +18,7 @@
  * outside service should not stop someone from choosing a password.
  */
 import { passwordLength, passwordMaximumLength, passwordMinimumLength } from './sign-in-secrets.ts';
+import { hexOf } from '#lib/hex-digest.ts';
 
 type Fetch = typeof fetch;
 
@@ -48,9 +49,7 @@ const siteWords = [
 
 async function sha1Hex(text: string): Promise<string> {
 	const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0'))
-		.join('')
-		.toUpperCase();
+	return hexOf(digest).toUpperCase();
 }
 
 /**

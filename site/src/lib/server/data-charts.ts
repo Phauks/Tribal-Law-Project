@@ -561,7 +561,7 @@ export function chartRecords(chartKey: string, barKey: string, uses = new Source
 }
 
 /** The page that shows where a chart's numbers come from, for a chart whose bars open record pages. */
-export function chartSourcesPath(chartKey: string): string {
+function chartSourcesPath(chartKey: string): string {
 	return `/nations/data/${chartKey}/sources`;
 }
 

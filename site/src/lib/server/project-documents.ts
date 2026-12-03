@@ -70,7 +70,7 @@ export function projectDocuments(): ProjectDocument[] {
 	return documentCache;
 }
 
-export function documentAt(address: string): ProjectDocument | undefined {
+function documentAt(address: string): ProjectDocument | undefined {
 	return projectDocuments().find((document) => document.address === address);
 }
 
@@ -199,7 +199,7 @@ export function unwrapLines(text: string): string {
 }
 
 /** A project document as a title and HTML, as the website shows it. */
-export function renderProjectDocument(document: ProjectDocument): RenderedDocument {
+function renderProjectDocument(document: ProjectDocument): RenderedDocument {
 	const text = readFileSync(path.join(repositoryRoot, document.file), 'utf8').normalize('NFC');
 	const title = titleOf(document);
 	if (document.file.endsWith('.txt')) {

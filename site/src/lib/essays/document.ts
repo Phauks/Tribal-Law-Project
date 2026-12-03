@@ -434,7 +434,7 @@ export function serializeEssay(document: EditorNode): string {
  * blank lines after it, so that untouched blocks can be written back
  * exactly. Returns null when the blocks cannot be matched one to one.
  */
-export function topLevelSlices(body: string): string[] | null {
+function topLevelSlices(body: string): string[] | null {
 	const lines = body.split('\n');
 	const starts = reader
 		.parse(body, {})

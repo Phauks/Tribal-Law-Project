@@ -1,6 +1,6 @@
 # Installs the Chromium headless shell that site/'s Playwright uses, and the
 # system packages it needs, for the browser and accessibility checks. Run it
-# after `npm ci` in site/.
+# after `bun install` in site/.
 #
 # The browser is kept in the Actions cache, keyed by the Playwright version,
 # so most runs download nothing from Playwright's servers. Both the download
@@ -26,7 +26,7 @@ runs:
       working-directory: site
       run: |
         for attempt in 1 2 3; do
-          npx playwright install --only-shell chromium && exit 0
+          bunx playwright install --only-shell chromium && exit 0
           echo "Download attempt $attempt failed; trying again in $((attempt * 15)) s."
           sleep $((attempt * 15))
         done

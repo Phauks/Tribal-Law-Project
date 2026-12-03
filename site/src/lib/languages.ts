@@ -26,7 +26,7 @@ export interface LanguageChoice {
 	keywords?: string[];
 }
 
-export const languageGroups = ['native-north-america', 'pacific', 'signed', 'other'] as const;
+const languageGroups = ['native-north-america', 'pacific', 'signed', 'other'] as const;
 export type LanguageGroup = (typeof languageGroups)[number];
 
 export const languageGroupLabels: Record<LanguageGroup, string> = {

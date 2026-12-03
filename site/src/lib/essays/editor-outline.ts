@@ -37,7 +37,7 @@ export interface EditorOutlineInput {
 const boxKinds: Record<string, 'case' | 'law' | 'analysis'> = { case_block: 'case', law_block: 'law', analysis_block: 'analysis' };
 
 /** A box's id in the editor: its place among the essay's top-level components. */
-export function boxAnchor(index: number): string {
+function boxAnchor(index: number): string {
 	return `box-${index}`;
 }
 
@@ -116,7 +116,7 @@ export function editorOutline(doc: EditorNode, input: EditorOutlineInput): Outli
 	return top;
 }
 
-export const outlineAnchorsKey = new PluginKey('outline-anchors');
+const outlineAnchorsKey = new PluginKey('outline-anchors');
 
 /** Gives the editor's headings the ids the essay page gives them, and each box an id, for the sidebar's links. */
 export function outlineAnchors(): Plugin {

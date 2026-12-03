@@ -9,7 +9,7 @@
 import type { Node as EditorNode } from 'prosemirror-model';
 
 /** How much text on each side of the words a comment keeps. */
-export const contextLength = 32;
+const contextLength = 32;
 
 export interface TextQuote {
 	quote: string;

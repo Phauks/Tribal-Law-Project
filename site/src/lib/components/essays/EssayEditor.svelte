@@ -17,11 +17,11 @@
 	// seconds, the editor opens as before and saves by itself.
 	import 'prosemirror-view/style/prosemirror.css';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
-	import { baseKeymap, lift, setBlockType, toggleMark, wrapIn } from 'prosemirror-commands';
+	import { baseKeymap, lift, setBlockType, toggleMark } from 'prosemirror-commands';
 	import { history, redo, undo, undoDepth } from 'prosemirror-history';
 	import { inputRules, textblockTypeInputRule, wrappingInputRule } from 'prosemirror-inputrules';
 	import { keymap } from 'prosemirror-keymap';
-	import type { MarkType, Node as EditorNode, NodeType } from 'prosemirror-model';
+	import type { MarkType, Node as EditorNode } from 'prosemirror-model';
 	import { liftListItem, sinkListItem, splitListItem, wrapInList } from 'prosemirror-schema-list';
 	import { EditorState, NodeSelection, Plugin, PluginKey, TextSelection, type Command, type Transaction } from 'prosemirror-state';
 	import { Decoration, DecorationSet, EditorView } from 'prosemirror-view';
@@ -88,7 +88,7 @@
 	import Undo2 from '@lucide/svelte/icons/undo-2';
 	import { inReviewText, isOpen, openRequestsOn, waitsOn, type ReviewRequest } from '#lib/essays/review-requests.ts';
 	import { commentAt, commentMarks, showCommentMarks, type CommentMark } from '#lib/essays/comment-marks.ts';
-	import { findQuote, quoteAt, type TextQuote } from '#lib/essays/comment-anchors.ts';
+	import { findQuote, quoteAt } from '#lib/essays/comment-anchors.ts';
 	import type { CommentAsk, CommentDraft, EssayComment } from '#lib/essays/comments.ts';
 	import { creditLines, setCreditLines } from '#lib/essays/credit-lines.ts';
 	import type { EssayCredits } from '#lib/essays/credits.ts';
@@ -895,18 +895,6 @@
 	}
 
 	/** Inserts a block, or wraps the selected blocks in it when text is selected. */
-	/**
-	 * Inserts a box after the block the cursor is in (placement.ts), or wraps
-	 * the selected blocks in it when text is selected.
-	 */
-	function insertBlock(type: NodeType, attrs: Record<string, unknown> = {}, content?: () => EditorNode): Command {
-		return (state, dispatch) => {
-			if (!state.selection.empty && wrapIn(type, attrs)(state)) return wrapIn(type, attrs)(state, dispatch);
-			const node = content ? content() : type.create(attrs, schema.node('paragraph'));
-			return addAfterCurrent(node)(state, dispatch);
-		};
-	}
-
 	function newPart(kind: BoxPart, text?: string): EditorNode {
 		const paragraph = schema.node('paragraph', null, text ? schema.text(text) : undefined);
 		return schema.node('case_part', { kind }, [kind === 'quotes' ? schema.node('blockquote', null, paragraph) : paragraph]);

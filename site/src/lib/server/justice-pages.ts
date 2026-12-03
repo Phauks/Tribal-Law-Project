@@ -38,6 +38,7 @@ import type { InfoPicture } from '../info-page.ts';
 import type { OutlineItem, PageFamily, PageOutline } from '../site-sections.ts';
 import { eras, type Era } from '../timeline.ts';
 import { presidentDocuments, termsOf, treatyDates, type PresidentDocument, type TermCase } from './president-documents.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 interface FactItem {
 	label?: string;
@@ -637,7 +638,7 @@ export interface PresidentEra {
 
 const minorWords = new Set(['and', 'of', 'the', 'to']);
 const eraTitle = (era: Era) =>
-	era.name.replace(/[A-Za-z]+/g, (word, offset) => (offset > 0 && minorWords.has(word) ? word : word[0].toUpperCase() + word.slice(1)));
+	era.name.replace(/[A-Za-z]+/g, (word, offset) => (offset > 0 && minorWords.has(word) ? word : capitalized(word)));
 
 /**
  * Each President under the era of federal Indian policy in which most of their

@@ -111,7 +111,7 @@ function writtenBox(node: EditorNode, view: EditorView): NodeView {
 }
 
 /** A read-only box drawn from the essay page's rendering. */
-export class RecordBoxView implements NodeView {
+class RecordBoxView implements NodeView {
 	dom: HTMLElement;
 	private drawn = '';
 

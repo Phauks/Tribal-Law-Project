@@ -7,6 +7,7 @@
  * is used for files up to wholeFileLimit. Larger files, such as the ZIP of United States documents,
  * are read in pieces through Sha256, a plain implementation of FIPS 180-4.
  */
+import { hexOf } from '#lib/hex-digest.ts';
 
 const roundConstants = new Uint32Array([
 	0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
@@ -115,17 +116,13 @@ export class Sha256 {
 }
 
 /** Files up to this size are hashed by the browser in one go. */
-export const wholeFileLimit = 256 * 1024 * 1024;
-
-function hex(buffer: ArrayBuffer): string {
-	return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join('');
-}
+const wholeFileLimit = 256 * 1024 * 1024;
 
 /** The SHA-256 of a file, reporting how many bytes have been read so far. */
 export async function hashFile(file: Blob, onProgress?: (done: number, total: number) => void): Promise<string> {
 	const subtle = globalThis.crypto?.subtle;
 	if (subtle && file.size <= wholeFileLimit) {
-		const digest = hex(await subtle.digest('SHA-256', await file.arrayBuffer()));
+		const digest = hexOf(await subtle.digest('SHA-256', await file.arrayBuffer()));
 		onProgress?.(file.size, file.size);
 		return digest;
 	}

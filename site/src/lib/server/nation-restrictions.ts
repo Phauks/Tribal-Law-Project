@@ -21,7 +21,6 @@ import {
 	type RestrictableItem,
 	type RestrictableList,
 	type RestrictionChange,
-	type RestrictionKind,
 	type RestrictionLevel,
 	type RestrictionSettings
 } from '../nation-restrictions.ts';
@@ -120,7 +119,7 @@ export async function currentSettings(database: D1Database, nationIdentifier: st
 }
 
 /** The settings of several nations at once, for a copy that belongs to more than one. */
-export async function settingsOf(database: D1Database, nationIdentifiers: readonly string[]): Promise<Map<string, RestrictionSettings>> {
+async function settingsOf(database: D1Database, nationIdentifiers: readonly string[]): Promise<Map<string, RestrictionSettings>> {
 	const settings = new Map<string, RestrictionSettings>();
 	if (nationIdentifiers.length === 0) return settings;
 	const result = await database

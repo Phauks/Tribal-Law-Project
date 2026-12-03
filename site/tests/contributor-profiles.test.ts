@@ -12,7 +12,6 @@ import {
 	profileBySubject,
 	profileVersions,
 	saveAnswers,
-	setCreditSection,
 	type SignedInAccount
 } from '#lib/server/contributor-profiles.ts';
 import { activePersonBySubject, matchSignIn, type SignedInPerson } from '#lib/server/people.ts';
