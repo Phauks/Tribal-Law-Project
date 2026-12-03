@@ -1,0 +1,47 @@
+key: illinois-compiled-statutes-225-10-2-36
+kind: state-statute
+citation:
+  type: legislation
+  title: Certified relative caregiver
+  title-short: 225 Ill. Comp. Stat. 10/2.36
+  container-title: Illinois Compiled Statutes
+  container-title-short: Ill. Comp. Stat.
+  section: 225:10/2.36
+  author:
+  - literal: Illinois General Assembly
+  URL: https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=022500100K2.36
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 3
+original_link: https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=022500100K2.36
+retrieved: '2026-12-03'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-03'
+state_law:
+  relevance: incidental
+  citation: 225 Ill. Comp. Stat. 10/2.36 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: IL
+topics:
+- state-indian-law
+found_in:
+- 2026-12-03-state-statutes-alabama-illinois
+notes: 'Indigo Book citation: 225 Ill. Comp. Stat. 10/2.36 (2026). History: P.A. 103-1061, eff. 7-1-25. Text read from the Illinois General Assembly''s file repository of the Illinois Compiled Statutes (ftp.ilga.gov/ILCS, updated Oct. 30, 2026 through Public Act 104-854) on Dec. 3, 2026. Found by the state statutes sweep (terms: tribal); AI reader''s verdict incidental: Relative definition includes tribal custom for caregiver placement. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_statutes/run.py
+  date: '2026-12-03'
+  checks:
+  - check: 'Indian law section: the sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribal'
