@@ -45,7 +45,6 @@ import json
 import os
 import re
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -293,13 +292,8 @@ def file_copies(args: argparse.Namespace) -> int:
         data = (out / item["copy"]).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         existing = by_key.get(item["copy"])
-        if s3 is not None and mirror_captures.remote_state(s3, bucket, item["copy"]) != (len(data), digest):
-            with tempfile.NamedTemporaryFile(suffix=".html") as handle:
-                handle.write(data)
-                handle.flush()
-                s3.upload_file(handle.name, bucket, item["copy"], ExtraArgs={"ContentType": "text/html; charset=utf-8", "Metadata": {"sha256": digest, "captured": today}})
-            if mirror_captures.remote_state(s3, bucket, item["copy"]) != (len(data), digest):
-                sys.exit(f"verification failed for {item['copy']}")
+        if s3 is not None and not mirror_captures.store(s3, bucket, item["copy"], digest=digest, content_type="text/html; charset=utf-8", data=data):
+            sys.exit(f"verification failed for {item['copy']}")
         if existing and existing["sha256"] == digest:
             continue
         new = {field: "" for field in mirror_captures.FIELDS}

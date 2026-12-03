@@ -684,7 +684,6 @@ def write(args: argparse.Namespace) -> None:
     import csv  # noqa: PLC0415
     import hashlib  # noqa: PLC0415
     import os  # noqa: PLC0415
-    import tempfile  # noqa: PLC0415
     work = Path(args.work)
     federal = args.courts == "federal"
     data, session = (FEDERAL_DATA, FEDERAL_SESSION) if federal else (DATA, SESSION)
@@ -847,11 +846,8 @@ def write(args: argparse.Namespace) -> None:
             existing = by_key.get(capture)
             media = "application/pdf" if row.get("pdf") else "text/html"
             if not (existing and existing["sha256"] == digest):
-                with tempfile.NamedTemporaryFile(suffix=".pdf" if row.get("pdf") else ".html") as handle:
-                    handle.write(data)
-                    handle.flush()
-                    s3.upload_file(handle.name, bucket, capture, ExtraArgs={"ContentType": media + ("" if row.get("pdf") else "; charset=utf-8"), "Metadata": {"sha256": digest, "captured": today}})
-                if mirror_captures.remote_state(s3, bucket, capture) != (len(data), digest):
+                if not mirror_captures.store(s3, bucket, capture, digest=digest, content_type=media + ("" if row.get("pdf") else "; charset=utf-8"),
+                                             data=data, metadata={"captured": today}):
                     raise SystemExit(f"verification failed for {capture}")
             new = {field: "" for field in mirror_captures.FIELDS}
             topic = FEDERAL_CAPTURE_TOPIC if record["kind"] == "federal-case" else CAPTURE_TOPIC

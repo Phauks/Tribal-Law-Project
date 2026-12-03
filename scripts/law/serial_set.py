@@ -42,7 +42,6 @@ import concurrent.futures
 import csv
 import hashlib
 import json
-import os
 import re
 import subprocess
 import sys
@@ -210,8 +209,7 @@ def file(args) -> None:
             return
         digest, size = sha256(path), path.stat().st_size
         key = f"{TOPIC}/{package}.pdf"
-        s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf", "Metadata": {"sha256": digest, "captured": time.strftime("%Y-%m-%d")}})
-        if mirror_captures.remote_state(s3, bucket, key) != (size, digest):
+        if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="application/pdf", path=path):
             problem = "bucket copy does not match"
         path.unlink(missing_ok=True)
         with lock:

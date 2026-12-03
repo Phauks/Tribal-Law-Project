@@ -316,11 +316,8 @@ def file(args) -> None:
     def put(entry):
         opinion, key = entry
         path = work / "files" / opinion["file"]
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, opinion["sha256"]):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": opinion["media"] + ("; charset=utf-8" if opinion["media"] == "text/html" else ""),
-                                                             "Metadata": {"sha256": opinion["sha256"], "captured": dt.date.today().isoformat()}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, opinion["sha256"]):
-                return None
+        if not mirror_captures.store(s3, bucket, key, digest=opinion["sha256"], content_type=opinion["media"] + ("; charset=utf-8" if opinion["media"] == "text/html" else ""), path=path):
+            return None
         return entry
 
     added = 0

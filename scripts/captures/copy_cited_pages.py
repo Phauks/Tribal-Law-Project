@@ -50,7 +50,6 @@ from __future__ import annotations
 import argparse
 import collections
 import concurrent.futures
-import csv
 import datetime as dt
 import hashlib
 import json
@@ -245,9 +244,7 @@ def fetch(args) -> None:
                 result.update(outcome="already-held", key=known[digest])
             else:
                 key = f"{TOPIC}/{entry['record'][0]}/{entry['record']}.{extension_for(media, final)}"
-                s3.upload_file(path, bucket, key, ExtraArgs={"ContentType": media, "Metadata": {
-                    "sha256": digest, "captured": today, "records": entry["record"]}})
-                if mirror_captures.remote_state(s3, bucket, key) != (size, digest):
+                if not mirror_captures.store(s3, bucket, key, digest=digest, content_type=media, path=path, metadata={"records": entry["record"]}):
                     result.update(outcome="failed", problem="bucket check failed after upload")
                 else:
                     result.update(outcome="uploaded", key=key)

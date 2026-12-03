@@ -49,7 +49,6 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
-import datetime as dt
 import hashlib
 import html
 import json
@@ -194,11 +193,8 @@ def file(args) -> None:
     def put(item):
         petition, document, key = item
         path = work / "files" / petition["number"] / document["file"]
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, document["sha256"]):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf", "Metadata": {
-                "sha256": document["sha256"], "captured": dt.date.today().isoformat()}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, document["sha256"]):
-                return None
+        if not mirror_captures.store(s3, bucket, key, digest=document["sha256"], content_type="application/pdf", path=path):
+            return None
         return item
 
     added = 0

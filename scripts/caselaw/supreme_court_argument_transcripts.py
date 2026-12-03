@@ -37,7 +37,6 @@ import argparse
 import collections
 import concurrent.futures
 import csv
-import datetime as dt
 import html
 import json
 import re
@@ -164,10 +163,7 @@ def fetch(args: argparse.Namespace) -> None:
         except Exception as error:
             path.unlink(missing_ok=True)
             return row, None, f"failed ({type(error).__name__})"
-        if mirror_captures.remote_state(s3, bucket, key) != (size, digest):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf",
-                                                              "Metadata": {"sha256": digest, "captured": dt.date.today().isoformat()}})
-        ok = mirror_captures.remote_state(s3, bucket, key) == (size, digest)
+        ok = mirror_captures.store(s3, bucket, key, digest=digest, content_type="application/pdf", path=path)
         pages = page_count(path)
         print(f"{'stored' if ok else 'upload failed'}: {key} ({size:,} bytes)", flush=True)
         return row, (size, digest, pages) if ok else None, "stored" if ok else "upload failed"
