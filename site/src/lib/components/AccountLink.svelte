@@ -48,6 +48,7 @@
 	import { followSettingsEverywhere, forgetEverywhere } from '#lib/settings-everywhere.ts';
 	import { readStoredJson, writeStored, writeStoredJson } from '#lib/browser-storage.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
+	import { closeWhenLeft } from '#lib/close-when-left.ts';
 
 	interface SignedInAs {
 		name: string;
@@ -60,7 +61,6 @@
 	let hintSignedIn = $state(false);
 	let remembered = $state<SignedInAs | undefined>(undefined);
 	let open = $state(false);
-	let container: HTMLDivElement | undefined = $state();
 	let button: HTMLButtonElement | undefined = $state();
 
 	// Who the page itself says is signed in: the workspace's pages name the
@@ -184,11 +184,6 @@
 		forgetEverywhere();
 	}
 
-	function closeOnOutside(event: FocusEvent | MouseEvent) {
-		const target = (event instanceof FocusEvent ? event.relatedTarget : event.target) as Node | null;
-		if (open && container && target && !container.contains(target)) open = false;
-	}
-
 	function closeOnEscape(event: KeyboardEvent) {
 		if (open && event.key === 'Escape') {
 			open = false;
@@ -197,12 +192,11 @@
 	}
 </script>
 
-<svelte:document onclick={closeOnOutside} />
 
 {#if signedIn}
 	<!-- Escape and leaving the menu close it from anywhere inside; the button and links are the controls. -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class="account" bind:this={container} onfocusout={closeOnOutside} onkeydown={closeOnEscape}>
+	<div class="account" {@attach closeWhenLeft(() => open, () => (open = false))} onkeydown={closeOnEscape}>
 		<button
 			bind:this={button}
 			class="icon-button account-button"
