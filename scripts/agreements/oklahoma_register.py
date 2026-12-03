@@ -494,7 +494,6 @@ COPY_RIGHTS = ("A state-tribal compact or agreement as filed with the Oklahoma S
 def file_copies(args: argparse.Namespace) -> None:
     """Upload each filed PDF to the bucket at oklahoma-secretary-of-state/file-<file>.pdf and add it to the capture index."""
     import csv as csv_module  # noqa: PLC0415
-    import datetime  # noqa: PLC0415
     import os  # noqa: PLC0415
     sys.path.insert(0, str(ROOT / "scripts" / "captures"))
     import mirror_captures  # noqa: PLC0415
@@ -509,8 +508,6 @@ def file_copies(args: argparse.Namespace) -> None:
     matched = {int(m["file"]): m["held_record"] for m in csv_module.DictReader(open(DATA / "gaming-matches.csv", encoding="utf-8"))}
     filings = list(csv_module.DictReader(open(DATA / "filings.csv", encoding="utf-8")))
     pdfs = Path(args.pdfs)
-    today = datetime.date.today().isoformat()
-
     def one(row: dict):
         path = pdfs / f"{row['document']}.pdf"
         if not path.exists():
@@ -520,10 +517,8 @@ def file_copies(args: argparse.Namespace) -> None:
         digest = hashlib.sha256(data).hexdigest()
         existing = by_key.get(key)
         if not (existing and existing["sha256"] == digest):
-            if mirror_captures.remote_state(s3, bucket, key) != (len(data), digest):
-                s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf", "Metadata": {"sha256": digest, "captured": today}})
-                if mirror_captures.remote_state(s3, bucket, key) != (len(data), digest):
-                    raise SystemExit(f"verification failed for {key}")
+            if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="application/pdf", path=path):
+                raise SystemExit(f"verification failed for {key}")
         number = int(row["file"])
         record = matched.get(number, f"oklahoma-filing-{number}")
         new = {field: "" for field in mirror_captures.FIELDS}

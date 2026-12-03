@@ -79,7 +79,7 @@ export interface FormDownload {
 }
 
 /** Where each field's token sits in the template's HTML and Markdown. */
-export const fieldToken = /%%F(\d+)%%/g;
+const fieldToken = /%%F(\d+)%%/g;
 
 export function tokenFor(index: number): string {
 	return `%%F${index}%%`;
@@ -88,7 +88,7 @@ export function tokenFor(index: number): string {
 /** Answers as the browser sends them: text, or "on" for a ticked box. */
 export type FormAnswers = Record<string, string>;
 
-export const maximumAnswerLength: Record<FormFieldKind, number> = {
+const maximumAnswerLength: Record<FormFieldKind, number> = {
 	check: 2,
 	text: 1000,
 	long: 8000,

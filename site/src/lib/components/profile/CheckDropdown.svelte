@@ -7,6 +7,7 @@
 -->
 <script lang="ts" generics="Value extends string">
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import { closeDetailsWhenLeft } from '#lib/close-when-left.ts';
 
 	let {
 		name,
@@ -39,24 +40,10 @@
 		chosen = on ? [...chosen, choice] : chosen.filter((value) => value !== choice);
 	}
 
-	function closeOutside(event: PointerEvent): void {
-		if (details?.open && !details.contains(event.target as Node)) details.open = false;
-	}
-
-	function closeOnEscape(event: KeyboardEvent): void {
-		if (event.key === 'Escape' && details?.open) {
-			event.stopPropagation();
-			details.open = false;
-			details.querySelector('summary')?.focus();
-		}
-	}
 </script>
 
-<svelte:document onpointerdown={closeOutside} />
-
-<!-- Escape closes the open list, as in the site's other dropdowns; the <summary> inside is the control. -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<details class="check-dropdown" bind:this={details} onkeydown={closeOnEscape}>
+<!-- Escape or a click outside closes the open list, as in the site's other dropdowns (closeDetailsWhenLeft). -->
+<details class="check-dropdown" bind:this={details} {@attach closeDetailsWhenLeft}>
 	<summary aria-label="{label}: {summary || placeholder}">
 		<span class="check-dropdown-value" class:empty={!summary}>{summary || placeholder}</span>
 		<ChevronDown size={20} strokeWidth={1.75} aria-hidden="true" />

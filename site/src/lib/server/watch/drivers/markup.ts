@@ -16,7 +16,7 @@ export function decodeEntities(text: string): string {
 }
 
 /** The text inside the first <tag>…</tag> in a piece of XML, or null. */
-export function firstElementText(xml: string, tag: string): string | null {
+function firstElementText(xml: string, tag: string): string | null {
 	const match = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'i').exec(xml);
 	return match ? decodeEntities(match[1]).trim() : null;
 }
@@ -70,7 +70,7 @@ export function readSitemap(xml: string): { index: boolean; entries: SitemapEntr
 	};
 }
 
-export function stripTags(html: string): string {
+function stripTags(html: string): string {
 	return decodeEntities(html.replace(/<[^>]+>/g, ' '))
 		.replace(/\s+/g, ' ')
 		.trim();

@@ -17,7 +17,7 @@ import { newMessageIdentifier } from './mime.ts';
 import { isProjectAddress } from './settings.ts';
 
 /** At most one at-once alert per person and inbox in this long. */
-export const alertGapMinutes = 30;
+const alertGapMinutes = 30;
 
 /** A daily summary runs once this long after the last. A little under a day, so the hourly run does not slip an hour each day. */
 const summaryGapMilliseconds = 23.5 * 60 * 60_000;

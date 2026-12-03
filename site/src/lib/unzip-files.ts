@@ -12,12 +12,12 @@
 import { unzipSync } from 'fflate';
 
 /** A ZIP larger than this is not opened here; the sender unpacks it first. */
-export const largestZipBytes = 1024 * 1024 * 1024;
+const largestZipBytes = 1024 * 1024 * 1024;
 /** The most the files inside one ZIP (with any ZIPs inside it) may add up to. */
-export const largestUnpackedBytes = 2 * 1024 * 1024 * 1024;
-export const mostFilesInZip = 10_000;
+const largestUnpackedBytes = 2 * 1024 * 1024 * 1024;
+const mostFilesInZip = 10_000;
 /** A ZIP inside a ZIP is opened too, this many levels down. */
-export const deepestZip = 3;
+const deepestZip = 3;
 /** One entry claiming to grow more than this many times over, and past 100 MB, is a ZIP bomb. */
 const mostGrowth = 1000;
 

@@ -45,7 +45,7 @@ export function figureInfo(kind: FigureKind, address: string): string {
 }
 
 /** Kinds shown from a file or a link; a chart is drawn from its own table. */
-export function figureHasFile(kind: FigureKind): boolean {
+function figureHasFile(kind: FigureKind): boolean {
 	return kind !== 'chart';
 }
 

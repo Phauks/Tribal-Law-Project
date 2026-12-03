@@ -15,7 +15,7 @@
 	import Rss from '@lucide/svelte/icons/rss';
 	import Search from '@lucide/svelte/icons/search';
 	import User from '@lucide/svelte/icons/user';
-	import { dateTime, dayHeading, pacificDay, timeOfDay } from '#lib/change-dates.ts';
+	import { dayHeading, pacificDay, timeOfDay } from '#lib/change-dates.ts';
 	import { essayDate } from '#lib/essays/dates.ts';
 	import {
 		byDay,
@@ -31,7 +31,6 @@
 		pageKindLabels,
 		pageKinds,
 		sizeChangeText,
-		siteReleaseName,
 		sizeChoices,
 		wordingIsShown,
 		type ChangeView

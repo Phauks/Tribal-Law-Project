@@ -20,7 +20,8 @@ import {
 import { fileScans, requestScan, scanStatusWords } from './file-scans.ts';
 import { newIdentifier } from './identifiers.ts';
 import { addParticipant, createMeeting, meetingRecordings, refreshParticipantToken, type Fetcher, type RemoteRecording, type VideoRoomSettings } from './realtime-kit.ts';
-import { randomToken, sha256 } from './sign-in-secrets.ts';
+import { randomToken } from './sign-in-secrets.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface VideoRoom {
 	identifier: string;
@@ -172,7 +173,7 @@ export async function updateRoom(database: D1Database, identifier: string, input
 }
 
 /** The default title of an instant room, such as "Room started 9:45 AM". */
-export function instantRoomTitle(time: Date, timeZone: string): string {
+function instantRoomTitle(time: Date, timeZone: string): string {
 	const clock = new Intl.DateTimeFormat('en-US', { timeZone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(time);
 	return `Room started ${clock.replace(/ /g, ' ')}`;
 }
@@ -298,7 +299,7 @@ export async function createInvite(
 			`INSERT INTO video_room_invites (identifier, room_identifier, name, role, token_hash, created_by, created_at)
 			 VALUES (?, ?, ?, ?, ?, ?, ?)`
 		)
-		.bind(identifier, input.room, input.name.trim().slice(0, 120) || 'Guest', input.role, await sha256(secret), input.createdBy, time.toISOString())
+		.bind(identifier, input.room, input.name.trim().slice(0, 120) || 'Guest', input.role, await sha256Hex(secret), input.createdBy, time.toISOString())
 		.run();
 	return { identifier, secret };
 }
@@ -313,7 +314,7 @@ export async function inviteBySecret(database: D1Database, room: string, secret:
 	return (
 		(await database
 			.prepare(`SELECT ${inviteColumns} FROM video_room_invites WHERE room_identifier = ? AND token_hash = ?`)
-			.bind(room, await sha256(secret))
+			.bind(room, await sha256Hex(secret))
 			.first<RoomInvite>()) ?? undefined
 	);
 }
@@ -418,7 +419,7 @@ export async function roomVisitors(database: D1Database, room: string): Promise<
 }
 
 /** The participant id RealtimeKit is given: an account identifier or an invite's, never an email address. */
-export function participantIdentifier(visitor: Visitor): string {
+function participantIdentifier(visitor: Visitor): string {
 	return visitor.kind === 'account' ? visitor.identifier : `invite-${visitor.identifier}-${visitor.browser}`;
 }
 
@@ -554,9 +555,9 @@ async function noteRecording(database: D1Database, room: string, recording: Remo
 }
 
 /** RealtimeKit keeps a recording for seven days (Cloudflare, "Recording Guide"); after that there is nothing to copy. */
-export const remoteKeptDays = 7;
+const remoteKeptDays = 7;
 /** Tries to copy one recording this many times before leaving it to a host. */
-export const copyAttemptsAllowed = 5;
+const copyAttemptsAllowed = 5;
 
 /**
  * Streams a file into the bucket. R2 needs to know a stream's length, so the

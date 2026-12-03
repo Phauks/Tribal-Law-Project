@@ -27,6 +27,7 @@
 	import Download from '@lucide/svelte/icons/download';
 	import Quote from '@lucide/svelte/icons/quote';
 	import RoundedSwitch from './RoundedSwitch.svelte';
+	import { closeWhenLeft } from '#lib/close-when-left.ts';
 
 	interface Citation {
 		key: string;
@@ -46,7 +47,6 @@
 	let copied = $state<string | null>(null);
 	let message = $state('');
 	let visited = $state(new Date());
-	let container: HTMLDivElement | undefined = $state();
 	let button: HTMLButtonElement | undefined = $state();
 	let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -124,11 +124,6 @@
 		if (returnFocus) button?.focus();
 	}
 
-	function closeOnOutside(event: FocusEvent | MouseEvent): void {
-		const target = (event instanceof FocusEvent ? event.relatedTarget : event.target) as Node | null;
-		if (open && container && target && !container.contains(target)) open = false;
-	}
-
 	function onkeydown(event: KeyboardEvent): void {
 		if (open && event.key === 'Escape') {
 			event.preventDefault();
@@ -182,11 +177,10 @@
 	] as const;
 </script>
 
-<svelte:document onclick={closeOnOutside} />
 
 {#if citable}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div class="cite needs-scripts" bind:this={container} onfocusout={closeOnOutside} {onkeydown}>
+	<div class="cite needs-scripts" {@attach closeWhenLeft(() => open, () => (open = false))} {onkeydown}>
 		<button
 			bind:this={button}
 			class="icon-button cite-button"

@@ -6,6 +6,7 @@
  * its own.
  */
 import type { UploadKind } from '../uploads.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface AcceptedType {
 	accepted: true;
@@ -296,12 +297,6 @@ function concatenate(parts: Uint8Array[]): Uint8Array {
 		offset += part.length;
 	}
 	return result;
-}
-
-/** SHA-256 of some bytes, as lowercase hex. */
-export async function sha256Hex(bytes: Uint8Array | ArrayBuffer): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', bytes as BufferSource);
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /**

@@ -20,6 +20,7 @@ import {
 	type DocumentVersion
 } from './content.ts';
 import type { CitationMark, SourceUses } from './source-uses.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 export interface VersionView {
 	id: string;
@@ -101,10 +102,6 @@ const EVENT_LABELS: Record<string, string> = {
 	other: 'Other'
 };
 
-function sentenceCase(text: string): string {
-	return text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
-}
-
 /**
  * The version's dates in words, events on the same day named together:
  * "Published and listed Feb. 5, 2003".
@@ -119,7 +116,7 @@ function datesPhrase(version: DocumentVersion): string | undefined {
 		byDate.set(date, [...(byDate.get(date) ?? []), label]);
 	}
 	const parts = [...byDate.entries()].map(([date, labels]) => `${labels.join(' and ')} ${readableDate(date)}`);
-	return parts.length > 0 ? sentenceCase(parts.join('; ')) : undefined;
+	return parts.length > 0 ? capitalized(parts.join('; ')) : undefined;
 }
 
 /**
@@ -145,7 +142,7 @@ export function documentHeading(title: string, names: string[]): string {
 	}
 	const constitution = /^(Constitution|Constitution and Bylaws)(?: of (?:the )?(.+))?$/i.exec(rest);
 	if (constitution && (!constitution[2] || names.some((name) => name.includes(constitution[2]) || constitution[2].includes(name)))) {
-		return sentenceCase(constitution[1].toLocaleLowerCase('en-US'));
+		return capitalized(constitution[1].toLocaleLowerCase('en-US'));
 	}
 	return rest;
 }
@@ -172,7 +169,7 @@ function relationPhrase(version: DocumentVersion, byIdentifier: Map<string, Docu
 	const extended = version.event === 'extension' || version.event === 'renewal';
 	if (amended.length > 0) parts.push(`${extended ? 'extended the term of' : 'amended'} the ${amended.join(' and the ')}`);
 	if (replaced.length > 0) parts.push(`replaced the ${replaced.join(' and the ')}`);
-	return parts.length > 0 ? sentenceCase(parts.join('; ')) : undefined;
+	return parts.length > 0 ? capitalized(parts.join('; ')) : undefined;
 }
 
 /** The versions in effect, the earliest first, read as "X, as amended by Y". */

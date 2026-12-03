@@ -2,7 +2,10 @@
 // condition and action row sends its fields under the same names, so the
 // values line up by position.
 import type { RuleAction, RuleActionKind, RuleCondition, RuleField, RuleOperator } from '#lib/mail.ts';
-import type { RuleInput } from '#lib/server/mail/rules.ts';
+import { fail } from '@sveltejs/kit';
+import { mailContext } from '#lib/server/mail/runtime.ts';
+import { previewRule, RuleError, type RuleInput } from '#lib/server/mail/rules.ts';
+import type { SignedInPerson } from '#lib/server/people.ts';
 
 function all(form: FormData, name: string): string[] {
 	return form.getAll(name).map((value) => (typeof value === 'string' ? value.normalize('NFC') : ''));
@@ -28,4 +31,18 @@ export function ruleFromForm(form: FormData): RuleInput {
 		actions,
 		stopAfter: form.get('stopAfter') === 'yes'
 	};
+}
+
+/**
+ * The "Test" button on a new or saved rule: which conversations in the inbox the rule as written
+ * would sort. Each page's action checks the permission itself, so the route guard can see it.
+ */
+export async function testRule(request: Request, person: SignedInPerson) {
+	const values = ruleFromForm(await request.formData());
+	try {
+		return { preview: await previewRule(mailContext(), values, person.identifier), values };
+	} catch (problem) {
+		if (problem instanceof RuleError) return fail(400, { problem: problem.message, values });
+		throw problem;
+	}
 }

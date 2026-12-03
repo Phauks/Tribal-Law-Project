@@ -29,7 +29,7 @@ import {
 } from './reading-settings.ts';
 import { readStored, readStoredJson, writeStored, writeStoredJson } from '#lib/browser-storage.ts';
 
-export const everywhereStorageKey = 'settings-everywhere';
+const everywhereStorageKey = 'settings-everywhere';
 const checkedStorageKey = 'settings-everywhere-checked';
 const address = '/account/settings';
 /** How often a signed-in page asks the account for a newer copy. */
@@ -95,7 +95,7 @@ export async function turnEverywhereOff(): Promise<boolean> {
 }
 
 /** Asks the account for its copy and applies it when it is newer than what this device last saw. */
-export async function checkAccountCopy(force = false): Promise<EverywhereState> {
+async function checkAccountCopy(force = false): Promise<EverywhereState> {
 	if (!force) {
 		// Without storage it asks each time a page loads, which still works.
 		const last = Number(readStored(checkedStorageKey, 'session') ?? '0');

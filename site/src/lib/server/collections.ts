@@ -191,7 +191,7 @@ function copiesOfRecord(record: SourceRecord, linked: PublicCopy | undefined): P
 }
 
 /** Every copy that names a nation. */
-export const nationCopies = (nation: string) => copiesIndexed().byNation.get(nation) ?? [];
+const nationCopies = (nation: string) => copiesIndexed().byNation.get(nation) ?? [];
 
 /** One copy as a list row of its own. */
 const copyItem = (copy: PublicCopy): CollectionItem => ({ title: copy.title ?? copy.key, href: copyPagePath(copy), copies: [copy] });
@@ -367,7 +367,7 @@ function heldBackBoardDecisions(): number {
 const gamingCommission = 'National Indian Gaming Commission';
 
 /** The genre the Gaming Commission's final decisions are listed under (they are cases, with no genre of their own). */
-export const gamingCommissionFinalDecision = 'Commission final decision';
+const gamingCommissionFinalDecision = 'Commission final decision';
 
 /** The Indian Claims Commission's decisions (1948-1978), their own collection (scripts/law/indian_claims_commission.py). */
 const claimsCommission = (authority: string) => authority === 'Indian Claims Commission';

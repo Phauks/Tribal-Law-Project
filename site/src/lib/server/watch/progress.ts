@@ -66,7 +66,7 @@ export const watchStateWords: Record<WatchState, string> = {
 };
 
 /** The Worker's cron runs every minute, so a tick older than this means the schedule stopped. */
-export const minutesBeforeNotRunning = 5;
+const minutesBeforeNotRunning = 5;
 
 export function watchState(progress: WatchProgress | null, now: Date): { state: WatchState; minutesSinceTick: number | null } {
 	if (!progress) return { state: 'not-running', minutesSinceTick: null };

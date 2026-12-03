@@ -155,7 +155,7 @@ export function parseChangeIdentifier(value: string | null | undefined): ChangeR
 
 export const dayChoices = [1, 7, 30, 90, 365, 0] as const;
 export const sizeChoices = [0, 100, 500, 2000, 10000] as const;
-export const limitChoices = [50, 100, 250, 500] as const;
+const limitChoices = [50, 100, 250, 500] as const;
 
 export interface ChangeFilters {
 	/** One page's address, for its history. */
@@ -330,7 +330,7 @@ export function lastChangeSentence(change: Pick<ChangeView, 'change' | 'parts' |
 }
 
 /** Pages under /nations/ that list nations rather than being one nation's page. */
-const nationListings = new Set(['directory', 'data', 'map', 'recourse', 'law', 'timeline', 'federal-offices', 'federal-programs', 'coverage', 'removals']);
+const nationListings = new Set(['directory', 'data', 'map', 'recourse', 'law', 'timeline', 'federal-offices', 'federal-programs', 'coverage', 'removals', 'land-cessions', 'homelands', 'reservations-over-time']);
 
 /**
  * The address whose history "Changes to this page" opens, for a page whose
@@ -357,7 +357,7 @@ export interface NationHeading {
 }
 
 /** The last part of the address of a page's own Changes view. */
-export const changesViewSegment = 'changes';
+const changesViewSegment = 'changes';
 
 /**
  * Where a page's changes are listed. A page whose changes the site records

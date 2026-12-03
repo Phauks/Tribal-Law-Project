@@ -13,8 +13,8 @@
  */
 import type { R2Bucket } from '@cloudflare/workers-types/index.ts';
 import type { CheckContext, Feed, FoundItem } from '../watcher.ts';
-import { sha256Hex } from '../capture.ts';
 import { mainText, shortDifference } from './markup.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface PageCheck {
 	address: string;
@@ -37,7 +37,7 @@ export type PageOutcome =
 	| { outcome: 'gone'; status: number; item: FoundItem };
 
 /** Where the main text of each version of a watched page is kept, so the next change can show a difference. */
-export function pageTextKey(watcher: string, sha256: string): string {
+function pageTextKey(watcher: string, sha256: string): string {
 	return `watch/page-text/${watcher}/${sha256}.txt`;
 }
 
@@ -98,7 +98,7 @@ export async function checkPage(context: CheckContext, watcher: string, check: P
 	const lastModified = response.headers.get('last-modified');
 	const webPage = isWebPage(mediaType);
 	const text = webPage ? mainText(new TextDecoder().decode(bytes), check.alsoRemove) : null;
-	const sha256 = text !== null ? await sha256Hex(new TextEncoder().encode(text).buffer as ArrayBuffer) : await sha256Hex(bytes);
+	const sha256 = await sha256Hex(text ?? bytes);
 	const bytesSha256 = text !== null ? await sha256Hex(bytes) : sha256;
 	// A web page's bytes change on every visit (dates, tokens), so a record's file checksum is compared only for other files.
 	const previousSha256 = memory?.sha256 ?? (text === null ? (check.knownSha256 ?? null) : null);

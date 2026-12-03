@@ -18,7 +18,7 @@ import { defineWatcher, type CheckContext, type Feed, type FoundItem } from '../
 
 const api = 'https://www.federalregister.gov/api/v1/documents.json';
 /** On a first run, look back this far rather than at the whole history. */
-export const firstLookBackDays = 14;
+const firstLookBackDays = 14;
 
 export const nativeAgencies = [
 	'indian-affairs-bureau',
@@ -57,7 +57,7 @@ export function since(cursor: string | null, now: Date): string {
 	return new Date(now.getTime() - firstLookBackDays * 86_400_000).toISOString().slice(0, 10);
 }
 
-export function queryAddress(conditions: [string, string][], from: string): string {
+function queryAddress(conditions: [string, string][], from: string): string {
 	const query = new URLSearchParams([['per_page', '100'], ['order', 'oldest'], ['conditions[publication_date][gte]', from], ...conditions, ...fields.map((field): [string, string] => ['fields[]', field])]);
 	return `${api}?${query}`;
 }

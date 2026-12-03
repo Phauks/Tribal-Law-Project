@@ -26,6 +26,7 @@
 	import MapPin from '@lucide/svelte/icons/map-pin';
 	import ViewSwitch from '#lib/components/ViewSwitch.svelte';
 	import { censusYearFor, cessionLines, readCessionsSwitch, type CessionDetail } from '#lib/historic-map.ts';
+	import { reservation1909Panel } from '#lib/map-history.ts';
 	import type { PageProps } from './$types';
 	import { sendProblem } from '#lib/problem-reports.ts';
 
@@ -446,30 +447,9 @@
 		};
 	}
 
-	/** Where the 1909 map is kept (research/historic-maps/oia-1909/). */
-	const map1909 = 'https://catalog.archives.gov/id/655555952';
-	/** A reservation on the 1909 map, as the approved mockup shows it (1909 reservations mockup 2): what the map printed, the nation there today, how a shared line was drawn, its review, and the map itself. */
+	/** A reservation on the 1909 map (src/lib/map-history.ts), with the Map page's table link. */
 	function reservation1909Preview(feature: Extract<TileMapFeature, { kind: 'reservation1909' }>): Preview {
-		const opened = feature.status === 'Opened';
-		const lines: PreviewLine[] = [{ label: 'As printed', value: opened ? 'Opened' : 'Indian reservation' }];
-		if (!feature.label) lines.push({ label: 'Name', value: 'The name printed here cannot be read; this is the name of the 1990 Census area under it' });
-		const nations = feature.nations.map((id) => ({ label: nationIndex.get(id)?.name ?? id, href: `/nations/${id}` }));
-		lines.push(nations.length > 0 ? { label: nations.length === 1 ? 'Nation today' : 'Nations today', value: '', links: nations } : { label: 'Nation today', value: 'None Identified' });
-		// Trevor's choice (2026-11-28): a reservation whose land is the same today takes its surveyed line; the rest are traced from the 1909 map.
-		lines.push(
-			feature.surveyed
-				? { label: 'Line', value: 'Surveyed, from the 2020 Census reservation area; its outer line is the same as in 1909' }
-				: { label: 'Line', value: `Traced from the 1909 map, so approximate${feature.boundary ? `. ${feature.boundary}` : ''}` }
-		);
-		if (!feature.surveyed && feature.placed && feature.neighbors.length > 0) {
-			const named = feature.neighbors.length <= 2 ? feature.neighbors.join(' and ') : '';
-			lines.push({ label: named ? `Line with ${named}` : 'Lines with its neighbors', value: `Printed touching${named ? '' : ` ${feature.neighbors.join(', ')}`}; placed from the 2020 Census ${named ? 'line' : 'lines'}, not traced` });
-		}
-		if (feature.panel) lines.push({ label: 'Drawn in', value: `The map’s panel “${feature.panel}”` });
-		if (feature.note) lines.push({ label: 'Note', value: feature.note });
-		lines.push({ label: 'Review', value: feature.review || 'Unverified' });
-		lines.push({ label: 'Source', value: 'Office of Indian Affairs, Map showing Indian reservations within the limits of the United States (1909), National Archives.', after: { label: 'See the original map', href: map1909 } });
-		return { kind: opened ? 'Opened, 1909 map' : 'Reservation, 1909 map', title: feature.name, lines, table: true };
+		return { ...reservation1909Panel(feature, (id) => nationIndex.get(id)?.name), table: true };
 	}
 
 	function previewOf(key: string): Preview | undefined {
@@ -593,14 +573,8 @@
 		return ids.map((id) => ({ id, name: (body.stateNations as Record<string, string>)[id] ?? id })).sort((first, second) => first.name.localeCompare(second.name, 'en', { sensitivity: 'base' }));
 	}
 
-	/** The states the Go to menu lists after the places that are always there. */
+	/** The states the map's search lists after the places that are always there. */
 	const goToStates = $derived(data.stateRows.map((row) => row.name).filter((name) => !tileMapPlaces.some((place) => place.name === name)).sort((first, second) => first.localeCompare(second, 'en')));
-	// The places the tiled map draws on their own, then every other state with a nation, under "States".
-	const goToChoices = $derived([
-		...tileMapPlaces.map((place) => ({ value: place.name, label: place.name })),
-		...goToStates.map((name) => ({ value: name, label: name, group: 'States' }))
-	]);
-	let goToPlace = $state('');
 	/** What the map's search finds: the places and states, then every nation by name (mockup D: "Find a nation, state or place"). */
 	const searchChoices = $derived([
 		...tileMapPlaces.map((place) => ({ value: `place:${place.name}`, label: place.name, group: 'Places' })),
@@ -1079,10 +1053,6 @@
 	{:else}
 		<span class="swatch count-{shade}" aria-hidden="true"></span>
 	{/if}
-{/snippet}
-
-{#snippet officeKey()}
-	<li><span class="swatch office" aria-hidden="true"></span>Office of a nation with no Census land area</li>
 {/snippet}
 
 

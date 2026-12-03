@@ -15,6 +15,7 @@ import Building from '@lucide/svelte/icons/building';
 import Building2 from '@lucide/svelte/icons/building-2';
 import Calendar from '@lucide/svelte/icons/calendar';
 import CalendarClock from '@lucide/svelte/icons/calendar-clock';
+import CalendarRange from '@lucide/svelte/icons/calendar-range';
 import ChartColumn from '@lucide/svelte/icons/chart-column';
 import ChartPie from '@lucide/svelte/icons/chart-pie';
 import ClipboardList from '@lucide/svelte/icons/clipboard-list';
@@ -43,6 +44,7 @@ import Inbox from '@lucide/svelte/icons/inbox';
 import Info from '@lucide/svelte/icons/info';
 import KeyRound from '@lucide/svelte/icons/key-round';
 import Landmark from '@lucide/svelte/icons/landmark';
+import LandPlot from '@lucide/svelte/icons/land-plot';
 import Languages from '@lucide/svelte/icons/languages';
 import Layers from '@lucide/svelte/icons/layers';
 import Library from '@lucide/svelte/icons/library';
@@ -52,6 +54,7 @@ import ListOrdered from '@lucide/svelte/icons/list-ordered';
 import Mail from '@lucide/svelte/icons/mail';
 import MapIcon from '@lucide/svelte/icons/map';
 import MapPinned from '@lucide/svelte/icons/map-pinned';
+import Mountain from '@lucide/svelte/icons/mountain';
 import MessageSquare from '@lucide/svelte/icons/message-square';
 import Newspaper from '@lucide/svelte/icons/newspaper';
 import NotebookPen from '@lucide/svelte/icons/notebook-pen';
@@ -89,6 +92,7 @@ export const navigationIcons: Record<NavigationIconName, typeof BookA> = {
 	'building-2': Building2,
 	calendar: Calendar,
 	'calendar-clock': CalendarClock,
+	'calendar-range': CalendarRange,
 	'chart-column': ChartColumn,
 	'chart-pie': ChartPie,
 	'clipboard-list': ClipboardList,
@@ -117,6 +121,7 @@ export const navigationIcons: Record<NavigationIconName, typeof BookA> = {
 	info: Info,
 	'key-round': KeyRound,
 	landmark: Landmark,
+	'land-plot': LandPlot,
 	languages: Languages,
 	layers: Layers,
 	library: Library,
@@ -126,6 +131,7 @@ export const navigationIcons: Record<NavigationIconName, typeof BookA> = {
 	mail: Mail,
 	map: MapIcon,
 	'map-pinned': MapPinned,
+	mountain: Mountain,
 	'message-square': MessageSquare,
 	newspaper: Newspaper,
 	'notebook-pen': NotebookPen,

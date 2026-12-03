@@ -58,9 +58,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
-import datetime as dt
 import json
-import mimetypes
 import re
 import subprocess
 import sys
@@ -372,11 +370,8 @@ def file(args) -> None:
         if not path.exists():
             return None
         digest = mirror_captures.sha256_of(path)
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, digest):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf", "Metadata": {
-                "sha256": digest, "captured": dt.date.today().isoformat()}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, digest):
-                return ("failed", key)
+        if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="application/pdf", path=path):
+            return ("failed", key)
         fields = described(name)
         row = mirror_captures.index_row(
             key=key, size=path.stat().st_size, digest=digest, media="application/pdf", topic=TOPIC, title=fields["title"], nations="",

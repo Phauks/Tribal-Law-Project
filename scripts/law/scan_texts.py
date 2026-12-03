@@ -47,7 +47,6 @@ import csv
 import datetime as dt
 import hashlib
 import json
-import os
 import re
 import subprocess
 import sys
@@ -126,13 +125,8 @@ def extract_one(s3, bucket: str, row: dict, min_chars: int) -> dict:
         target = row["text_key"]
         out = Path(folder) / "text.txt"
         out.write_bytes(data)
-        metadata = {"sha256": text_digest, "captured": dt.date.today().isoformat()}
-        if row.get("records"):
-            metadata["records"] = row["records"][:1000]
-        s3.upload_file(str(out), bucket, target, ExtraArgs={
-            "ContentType": "text/plain; charset=utf-8",
-            "Metadata": {k: v.encode("ascii", "ignore").decode() for k, v in metadata.items()}})
-        if mirror_captures.remote_state(s3, bucket, target) != (len(data), text_digest):
+        metadata = {"records": row["records"][:1000]} if row.get("records") else {}
+        if not mirror_captures.store(s3, bucket, target, digest=text_digest, content_type="text/plain; charset=utf-8", path=out, metadata=metadata):
             return {"key": row["key"], "status": "upload-check-failed"}
         return {"key": row["key"], "status": "ok", "text_key": target, "bytes": len(data), "sha256": text_digest,
                 "pages": text.count("\f") + 1, "letters_per_page": round(density)}
@@ -205,13 +199,8 @@ def from_library(args) -> None:
             data = text.encode("utf-8")
             digest = hashlib.sha256(data).hexdigest()
             target = text_key(key, keys)
-            with tempfile.NamedTemporaryFile(suffix=".txt") as handle:
-                handle.write(data)
-                handle.flush()
-                metadata = {"sha256": digest, "captured": dt.date.today().isoformat(), "records": rows[key].get("records", "")[:1000]}
-                s3.upload_file(handle.name, bucket, target, ExtraArgs={"ContentType": "text/plain; charset=utf-8",
-                               "Metadata": {k: v.encode("ascii", "ignore").decode() for k, v in metadata.items()}})
-            if mirror_captures.remote_state(s3, bucket, target) != (len(data), digest):
+            if not mirror_captures.store(s3, bucket, target, digest=digest, content_type="text/plain; charset=utf-8", data=data,
+                                         metadata={"records": rows[key].get("records", "")[:1000]}):
                 counts["upload-check-failed"] = counts.get("upload-check-failed", 0) + 1
                 continue
             results.write(json.dumps({"key": key, "status": "ok", "text_key": target, "bytes": len(data), "sha256": digest,

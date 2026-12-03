@@ -28,7 +28,7 @@ export function topIndex(doc: EditorNode, position: number): number {
 }
 
 /** The document position where top-level block `index` starts (or the end, for index = childCount). */
-export function startOf(doc: EditorNode, index: number): number {
+function startOf(doc: EditorNode, index: number): number {
 	let position = 0;
 	for (let child = 0; child < index && child < doc.childCount; child += 1) position += doc.child(child).nodeSize;
 	return position;

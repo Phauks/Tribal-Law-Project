@@ -41,14 +41,10 @@ import {
 } from '#lib/page-history.ts';
 import { activityStatement } from './activity-log.ts';
 import { inGroupsOf } from '#lib/server/database-groups.ts';
+import { randomToken } from './sign-in-secrets.ts';
 
 function now(): string {
 	return new Date().toISOString();
-}
-
-function randomToken(): string {
-	const bytes = crypto.getRandomValues(new Uint8Array(32));
-	return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
 /** The file in the bucket holding one version of a page's text. */
@@ -119,7 +115,7 @@ export function summaryOf(commits: HistoryCommit[]): string | null {
  * Works out the changes between the last build's pages and this build's,
  * without touching the database. Exported for the tests.
  */
-export function changesBetween(
+function changesBetween(
 	stored: StateRow[],
 	build: HistoryBuild,
 	lastBuiltAt: string
@@ -379,7 +375,7 @@ function textHiddenIn(row: ChangeRow): boolean {
 }
 
 /** A change as a reader may see it, with everything hidden taken out. */
-export function changeView(row: ChangeRow, directory: PageDirectory): ChangeView {
+function changeView(row: ChangeRow, directory: PageDirectory): ChangeView {
 	const kind = row.kind as PageKind;
 	const textHidden = textHiddenIn(row);
 	const summaryHidden = Boolean(row.hide_summary) || row.listed === 0;
@@ -443,7 +439,7 @@ function foldTitle(text: string): string {
 }
 
 /** The built pages whose title has every word typed in the "Page" filter. */
-export function pagesTitled(directory: PageDirectory, typed: string): string[] {
+function pagesTitled(directory: PageDirectory, typed: string): string[] {
 	const words = foldTitle(typed).split(/\s+/).filter(Boolean);
 	const found: string[] = [];
 	for (const [address, page] of directory) {
@@ -756,7 +752,7 @@ export interface HiddenChange {
 	hiddenAt: string;
 }
 
-export async function hiddenChange(database: D1Database, id: string): Promise<HiddenChange | undefined> {
+async function hiddenChange(database: D1Database, id: string): Promise<HiddenChange | undefined> {
 	const row = await database
 		.prepare(
 			`SELECT h.*, people.display_name AS hidden_by FROM hidden_changes h

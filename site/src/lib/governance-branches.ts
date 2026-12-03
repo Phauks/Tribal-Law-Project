@@ -8,6 +8,7 @@
  * that are not a plain list, such as "Judicial branch, separate from the
  * Council and Chairman", stay as one line.
  */
+import { capitalized } from '#lib/word-forms.ts';
 export interface BranchLine {
 	/** The branch or body, such as "Legislative" or "Tribal Council". */
 	text: string;
@@ -19,10 +20,6 @@ const powerWords = /^(legislative|executive|judicial|judiciary)$/i;
 
 /** Words that make the value a sentence rather than a list of branches. */
 const notAList = /separate|holds|others|;|\d/i;
-
-function capitalize(text: string): string {
-	return text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
-}
 
 /** The parts of a list: "A, B and C", "A/B and C". */
 function listParts(value: string): string[] {
@@ -44,10 +41,10 @@ export function branchLines(value: string): BranchLine[] {
 			if (!match) return whole;
 			const [, outside, inside] = match;
 			const [body, powers] = powerWords.test(outside.trim()) ? [inside, outside] : [outside, inside];
-			lines.push({ text: capitalize(body.trim()), powers: capitalize(powers.trim().toLocaleLowerCase('en-US')) });
+			lines.push({ text: capitalized(body.trim()), powers: capitalized(powers.trim().toLocaleLowerCase('en-US')) });
 		}
 		return lines.length > 1 ? lines : whole;
 	}
 	const parts = listParts(value).map((part) => part.replace(/\s+(branches|departments)$/i, ''));
-	return parts.length > 1 ? parts.map((part) => ({ text: capitalize(part) })) : whole;
+	return parts.length > 1 ? parts.map((part) => ({ text: capitalized(part) })) : whole;
 }

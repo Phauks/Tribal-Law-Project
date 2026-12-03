@@ -12,7 +12,7 @@ import { siteRestrictions } from './site-restrictions.ts';
 type Assets = { fetch(request: Request | string): Promise<Response> };
 
 /** The day each nation's page last changed by its own team's published changes (src/lib/server/nation-page-changes.ts), live by now. */
-export async function nationChangeDays(database: D1Database | undefined, time = new Date().toISOString()): Promise<Map<string, string>> {
+async function nationChangeDays(database: D1Database | undefined, time = new Date().toISOString()): Promise<Map<string, string>> {
 	if (!database) return new Map();
 	try {
 		const { results } = await database
@@ -27,7 +27,7 @@ export async function nationChangeDays(database: D1Database | undefined, time = 
 }
 
 /** The published essays, foundations and back matter, each dated by its newest listed publication. The About pages are in the build's own list. */
-export async function essayEntries(database: D1Database | undefined): Promise<SitemapEntry[]> {
+async function essayEntries(database: D1Database | undefined): Promise<SitemapEntry[]> {
 	if (!database) return [];
 	try {
 		return (await listEssays(database))

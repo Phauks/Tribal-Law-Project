@@ -593,7 +593,7 @@ export function splitEmails(text: string | null | undefined): string[] {
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
 /** The federal Tribal Leaders Directory, by the nation's name in it. */
-export async function readFederalDirectory(fetcher: Fetcher): Promise<Map<string, DirectoryEntry>> {
+async function readFederalDirectory(fetcher: Fetcher): Promise<Map<string, DirectoryEntry>> {
 	const query = new URLSearchParams({
 		where: '1=1',
 		outFields: 'tribefullname,salutation,firstname,lastname,suffix,jobtitle,email,nextelection',
@@ -627,7 +627,7 @@ export async function readFederalDirectory(fetcher: Fetcher): Promise<Map<string
 }
 
 /** The State of Alaska's list of federally recognized tribes, by the tribe's name in it. */
-export async function readAlaskaDirectory(fetcher: Fetcher): Promise<Map<string, DirectoryEntry>> {
+async function readAlaskaDirectory(fetcher: Fetcher): Promise<Map<string, DirectoryEntry>> {
 	const query = new URLSearchParams({
 		where: '1=1',
 		outFields: 'EntityName,Email',

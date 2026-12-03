@@ -42,9 +42,9 @@ export const recordingWatcherLabels: Record<RecordingWatchers, string> = {
 };
 
 /** Guests may come in this long before a room starts, so speakers can check their camera and sound. */
-export const roomOpensMinutesBefore = 30;
+const roomOpensMinutesBefore = 30;
 /** An event's room closes this long after the event is due to end, so a talk that runs over is not cut off. */
-export const roomClosesMinutesAfter = 120;
+const roomClosesMinutesAfter = 120;
 /** How long an instant room stays open unless a host keeps it open longer or closes it. */
 export const instantRoomHours = 4;
 /** The longest a planned room may stay open, in hours. */

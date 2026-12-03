@@ -80,7 +80,7 @@ export const shapeImageName = (shape: MapShape) => `category-${shape}`;
  */
 export type MapPattern = 'stripes' | 'dots' | 'grid';
 
-export const patternOfShade: Record<number, MapPattern> = { 1: 'grid', 2: 'dots', 3: 'stripes' };
+const patternOfShade: Record<number, MapPattern> = { 1: 'grid', 2: 'dots', 3: 'stripes' };
 
 /** The pattern for a shade, or undefined for the darkest (solid) and for shade 0. */
 export const patternFor = (shade: number): MapPattern | undefined => patternOfShade[shade];
@@ -89,7 +89,7 @@ export const patternFor = (shade: number): MapPattern | undefined => patternOfSh
 export const patternMarkFor = (shade: number): 'paper' | 'ink' => (shade >= 3 ? 'paper' : 'ink');
 
 /** The side of one tile of a pattern, in screen pixels. */
-export const patternTileSize = 6;
+const patternTileSize = 6;
 
 /** How much of the pixel at x, y (0 to 6, in tile units) a pattern's mark covers, from 0 to 1, and the opacity its marks are drawn at. */
 function patternMark(pattern: MapPattern, x: number, y: number): number {

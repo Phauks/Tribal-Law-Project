@@ -23,11 +23,11 @@ export const awardsFiscalYear = 2026;
 export const awardsDates = `Fiscal year ${awardsFiscalYear} (Oct. ${awardsFiscalYear - 1} to Sept. ${awardsFiscalYear})`;
 
 /** The figures file and its References entry. */
-export const awardsFile = `research/federal-awards/2026-11-27/fy${awardsFiscalYear}-by-agency.csv`;
+const awardsFile = `research/federal-awards/2026-11-27/fy${awardsFiscalYear}-by-agency.csv`;
 export const awardsSource = `usaspending-fy${awardsFiscalYear}-awards-to-tribal-governments`;
 
 /** The agencies shown one by one; the rest share one row, so the rows add up to the total. */
-export const agenciesShown = 5;
+const agenciesShown = 5;
 
 export interface AgencyAmount {
 	agency: string;

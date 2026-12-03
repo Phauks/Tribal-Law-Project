@@ -210,12 +210,9 @@ def file(args) -> None:
         if key in filed or document["sha256"] in by_digest:
             continue
         path = work / "files" / document["file"]
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, document["sha256"]):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf", "Metadata": {
-                "sha256": document["sha256"], "captured": dt.date.today().isoformat()}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, document["sha256"]):
-                print("verification failed", key, file=sys.stderr)
-                continue
+        if not mirror_captures.store(s3, bucket, key, digest=document["sha256"], content_type="application/pdf", path=path):
+            print("verification failed", key, file=sys.stderr)
+            continue
         rows.append(mirror_captures.index_row(
             key=key, size=document["bytes"], digest=document["sha256"], media="application/pdf", topic=TOPIC,
             title=f"{document['subtype']}: {document['title']} ({document['citation']})", nations="",

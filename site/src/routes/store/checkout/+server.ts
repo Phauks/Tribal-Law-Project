@@ -9,7 +9,7 @@ import { json } from '@sveltejs/kit';
 import { readGiftChoice } from '#lib/checkout-gift.ts';
 import { sizeOf } from '#lib/book-order.ts';
 import { addressForQuote, fileSetFor, readBookOrderForm } from '#lib/server/book-order-form.ts';
-import { orderingState, quoteOrder, readFileSet, recordPaymentSession, saveOrder } from '#lib/server/book-orders.ts';
+import { orderingFor, quoteOrder, readFileSet, recordPaymentSession, saveOrder } from '#lib/server/book-orders.ts';
 import { checkoutGift } from '#lib/server/checkout-gifts.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { newIdentifier, now } from '#lib/server/identifiers.ts';
@@ -21,13 +21,9 @@ export const prerender = false;
 
 export const POST: RequestHandler = async ({ request, url, getClientAddress, locals }) => {
 	const environment = workerEnvironment();
-	const state = orderingState(environment);
-	if (!state.open) return json({ placed: false, reason: state.reason }, { status: 503 });
-
-	const limiter = environment.requestFormLimit;
-	if (limiter && !(await limiter.limit({ key: `book-order:${getClientAddress()}` })).success) {
-		return json({ placed: false, reason: 'Too many orders from this connection. Wait a minute and try again.' }, { status: 429 });
-	}
+	const ordering = await orderingFor(environment, getClientAddress());
+	if ('refusal' in ordering) return ordering.refusal;
+	const { settings } = ordering;
 
 	const body = (await request.json().catch(() => /* expected: a body that is not JSON is refused just below with 400 */ undefined)) as { format?: unknown; shippingLevel?: unknown; address?: unknown; gift?: unknown } | undefined;
 	const format = standardFormats.find((candidate) => candidate.identifier === body?.format);
@@ -41,7 +37,6 @@ export const POST: RequestHandler = async ({ request, url, getClientAddress, loc
 	const fileSet = await readFileSet(environment.sourceDocuments, fileSetFor(choice));
 	if (!fileSet) return json({ placed: false, reason: 'The book is not ready to print in this format yet.' }, { status: 409 });
 
-	const settings = state.settings;
 	let quote;
 	try {
 		quote = await quoteOrder(settings, fileSet, choice, shippingLevel, addressForQuote(priced));

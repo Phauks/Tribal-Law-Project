@@ -18,6 +18,7 @@ import type { BarChartData } from './bar-chart.ts';
 import { readableDate } from './readable-date.ts';
 import { filterIsActive, foldForSearch, type ColumnFilter, type ColumnFilters, type TableColumn, type TableRow } from './tables/table-definition.ts';
 import { sendProblem } from './problem-reports.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 export type BuilderColumnType = 'text' | 'number' | 'date' | 'list';
 
@@ -157,7 +158,7 @@ export function settingsFromAddress(parameters: URLSearchParams, dataset: Builde
 	return settings;
 }
 
-export function builderLink(settings: BuilderSettings, dataset: BuilderDataset): string {
+function builderLink(settings: BuilderSettings, dataset: BuilderDataset): string {
 	return `${builderPath}?${settingsToAddress(settings, dataset)}`;
 }
 
@@ -172,7 +173,7 @@ function columnIndex(dataset: BuilderDataset, key: string): number {
  * src/lib/tables/table-definition.ts): a row passes a filter of values when its cell has any value ticked (a list cell,
  * any of its values), and a "Contains" filter when its cell holds every word typed.
  */
-export function filteredRowIndexes(dataset: BuilderDataset, filters: ColumnFilters, except?: string): number[] {
+function filteredRowIndexes(dataset: BuilderDataset, filters: ColumnFilters, except?: string): number[] {
 	const checks = Object.entries(filters)
 		.filter(([key, filter]) => key !== except && filterIsActive(filter))
 		.map(([key, filter]) => ({
@@ -289,8 +290,6 @@ export function measureHeader(dataset: BuilderDataset, measure: BuilderMeasure):
 	const header = dataset.columns.find((column) => column.key === measure.column)?.header ?? measure.column;
 	return `${measure.kind === 'sum' ? 'Sum' : 'Average'} of ${header.toLocaleLowerCase('en-US')}`;
 }
-
-const capitalized = (text: string): string => text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
 
 /** Measures one group of rows. */
 function measured(dataset: BuilderDataset, measure: BuilderMeasure, rowIndexes: number[]): number {

@@ -6,6 +6,7 @@
  * link to them", and quotes should say "where in the document they were,
  * example (majority opinion, minority, dissent)".
  */
+import { capitalized } from '#lib/word-forms.ts';
 
 export type OpinionKind =
 	| 'majority'
@@ -61,7 +62,7 @@ export const opinionLabels: Record<string, string> = {
 /** "Opinion of the Court", with a capital, for a heading or the start of a line. */
 export function opinionTitle(kind: string): string {
 	const label = opinionLabels[kind] ?? kind;
-	return label[0].toUpperCase() + label.slice(1);
+	return capitalized(label);
 }
 
 /** A justice's surname: "John Marshall" is "Marshall". */

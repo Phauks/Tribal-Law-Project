@@ -14,12 +14,12 @@ import { checkPage } from '../../src/lib/server/watch/drivers/page.ts';
 import type { KnownSource } from '../../src/lib/server/watch/known.ts';
 import { defineWatcher, type FoundItem } from '../../src/lib/server/watch/watcher.ts';
 
-export const rotationDays = 60;
+const rotationDays = 60;
 const runsEachDay = 24 * 6;
 const skippedHosts = /(^|\.)(archive\.org|federalregister\.gov|ecfr\.gov)$/i;
 
 /** The links to check, in a fixed order, so the cursor (an offset) walks them all. */
-export function linksToCheck(sources: KnownSource[]): KnownSource[] {
+function linksToCheck(sources: KnownSource[]): KnownSource[] {
 	return sources
 		.filter((source) => {
 			if (!source.link || !URL.canParse(source.link)) return false;
@@ -28,7 +28,7 @@ export function linksToCheck(sources: KnownSource[]): KnownSource[] {
 		.sort((first, second) => first.key.localeCompare(second.key));
 }
 
-export function linksEachRun(total: number): number {
+function linksEachRun(total: number): number {
 	return Math.max(1, Math.ceil(total / (rotationDays * runsEachDay)));
 }
 

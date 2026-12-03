@@ -27,7 +27,7 @@ export interface RunSteps {
 }
 
 /** Steps that just call through, for tests and for running outside Workflows. */
-export const directSteps: RunSteps = { do: (_name, work) => work() };
+const directSteps: RunSteps = { do: (_name, work) => work() };
 
 export interface RunDependencies {
 	database: D1Database;

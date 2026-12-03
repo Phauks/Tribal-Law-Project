@@ -35,11 +35,9 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
-import datetime as dt
 import hashlib
 import html
 import json
-import mimetypes
 import re
 import sys
 import time
@@ -213,11 +211,8 @@ def file(args) -> None:
         item, key = entry
         path = work / "files" / item["table"] / item["file"]
         media = DOCX if item["file"].lower().endswith(".docx") else "application/pdf"
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, item["sha256"]):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": media, "Metadata": {
-                "sha256": item["sha256"], "captured": dt.date.today().isoformat()}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, item["sha256"]):
-                return None
+        if not mirror_captures.store(s3, bucket, key, digest=item["sha256"], content_type=media, path=path):
+            return None
         return item, key, path, media
 
     added = 0

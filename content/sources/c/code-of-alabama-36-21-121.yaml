@@ -1,0 +1,47 @@
+key: code-of-alabama-36-21-121
+kind: state-statute
+citation:
+  type: legislation
+  title: Legislative Intent
+  title-short: Ala. Code § 36-21-121
+  container-title: Code of Alabama 1975
+  container-title-short: Ala. Code
+  section: 36-21-121
+  author:
+  - literal: Alabama Legislature
+  URL: https://alaleg.gov/code-of-alabama?section=36-21-121
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 3
+original_link: https://alaleg.gov/code-of-alabama?section=36-21-121
+retrieved: '2026-12-03'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-03'
+state_law:
+  relevance: core
+  citation: Ala. Code § 36-21-121 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: AL
+topics:
+- state-indian-law
+found_in:
+- 2026-12-03-state-statutes-alabama-illinois
+notes: 'Indigo Book citation: Ala. Code § 36-21-121 (2026). History: Act 99-527, p. 1152, §2; Act 2018-393, §1. Text read from the Alabama Legislature''s Code of Alabama service (alaleg.gov/code-of-alabama) on Dec. 3, 2026. Found by the state statutes sweep (terms: reservation); AI reader''s verdict core: Legislative intent for police officers of Mowa Band reservation. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_statutes/run.py
+  date: '2026-12-03'
+  checks:
+  - check: 'Indian law section: the sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'core; terms: reservation'

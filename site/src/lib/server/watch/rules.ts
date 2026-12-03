@@ -32,7 +32,7 @@ export interface TitleRule {
  * nations' laws the Bureau of Indian Affairs publishes, and some notice kinds
  * are never about Native nations' law.
  */
-export const titleRules: TitleRule[] = [
+const titleRules: TitleRule[] = [
 	{ name: 'compact-extension', pattern: /^Indian Gaming;\s*Extension of/i, action: 'review', feeds: ['intergovernmental-agreements', 'governing-documents', 'nation:gaming'], proposed: 'new-version', relevance: 0.95, reason: 'Title begins "Indian Gaming; Extension of": a compact extension.' },
 	{ name: 'compact-amendment', pattern: /^Indian Gaming;.*\bAmendment/i, action: 'review', feeds: ['intergovernmental-agreements', 'governing-documents', 'nation:gaming'], proposed: 'new-version', relevance: 0.95, reason: 'An "Indian Gaming" notice of a compact amendment.' },
 	{ name: 'compact-approval', pattern: /^Indian Gaming;\s*(Approval|Deemed Approved|Approved)\b/i, action: 'review', feeds: ['intergovernmental-agreements', 'governing-documents', 'nation:gaming'], proposed: 'add', relevance: 0.95, reason: 'An "Indian Gaming" notice approving a compact, including approval by operation of law.' },
@@ -55,7 +55,7 @@ const childOrFamily = /\b(juvenile|minor child|child welfare|Indian Child Welfar
 const protectionOrder = /\b(protection order|protective order|restraining order|domestic violence|order of protection|stalking)\b/i;
 
 /** Sensitivity flags from an item's words and where it would go (docs/source-watch.md, "Privacy"). */
-export function sensitivityOf(item: FoundItem, feeds: Feed[]): SensitivityFlag[] {
+function sensitivityOf(item: FoundItem, feeds: Feed[]): SensitivityFlag[] {
 	const words = `${item.title} ${item.summary ?? ''}`;
 	const flags: SensitivityFlag[] = [];
 	if (childOrFamily.test(words)) flags.push('child-or-family-case');

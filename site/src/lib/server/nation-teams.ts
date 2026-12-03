@@ -348,7 +348,7 @@ export async function teamActivity(database: D1Database, nationIdentifier: strin
 // ---------------------------------------------------------------------------
 
 /** Where proof sent with a request is kept in the private bucket. */
-export const proofPrefix = 'nation-teams';
+const proofPrefix = 'nation-teams';
 
 export interface ApplicationRow {
 	identifier: string;

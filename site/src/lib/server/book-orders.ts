@@ -66,6 +66,24 @@ export function orderingState(environment: WorkerEnvironment): { open: true; set
 }
 
 /**
+ * Whether this connection may place an order now: the settings to take it with, or the answer that
+ * refuses it (ordering closed, or too many orders from one connection). Shared by the book's order
+ * form and the Store's one-step checkout, which count against the same limit.
+ */
+export async function orderingFor(
+	environment: WorkerEnvironment,
+	clientAddress: string
+): Promise<{ settings: OrderingOpen } | { refusal: Response }> {
+	const state = orderingState(environment);
+	if (!state.open) return { refusal: Response.json({ placed: false, reason: state.reason }, { status: 503 }) };
+	const limiter = environment.requestFormLimit;
+	if (limiter && !(await limiter.limit({ key: `book-order:${clientAddress}` })).success) {
+		return { refusal: Response.json({ placed: false, reason: 'Too many orders from this connection. Wait a minute and try again.' }, { status: 429 }) };
+	}
+	return { settings: state.settings };
+}
+
+/**
  * A prepared book: an interior and a cover laid out for one size and binding,
  * kept in the bucket under books/<identifier>/ with this description beside
  * them as details.json. The print build writes them (pdf/, docs/book-orders.md).
@@ -98,7 +116,7 @@ export async function readFileSet(bucket: R2Bucket, identifier: string): Promise
 export type BookFile = 'interior.pdf' | 'cover.pdf';
 
 /** A key that lets Lulu download one file of one set, and nothing else. */
-export function fileLinkKey(secret: string, fileSet: string, file: BookFile): Promise<string> {
+function fileLinkKey(secret: string, fileSet: string, file: BookFile): Promise<string> {
 	return hmacSha256Hex(secret, `books/${fileSet}/${file}`);
 }
 
@@ -153,7 +171,7 @@ export function priceParts(cost: CostCalculation, priceCents: number, marginCent
 	return parts;
 }
 
-export function dollarsToCents(amount: string): number {
+function dollarsToCents(amount: string): number {
 	const value = Number(amount);
 	if (!Number.isFinite(value) || value <= 0) throw new Error(`Not an amount: ${amount}`);
 	return Math.round(value * 100);
@@ -354,7 +372,7 @@ export async function recordPrinterRefusal(database: D1Database, identifier: str
 }
 
 /** The order status that follows from a Lulu print job status. */
-export function statusFromPrinter(printerStatus: string): string | undefined {
+function statusFromPrinter(printerStatus: string): string | undefined {
 	if (printerStatus === 'SHIPPED') return 'shipped';
 	if (printerStatus === 'REJECTED' || printerStatus === 'ERROR') return 'printer-refused';
 	if (printerStatus === 'CANCELED') return 'canceled';

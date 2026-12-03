@@ -293,11 +293,9 @@ def file(args) -> None:
     for item in items:
         key = f"{TOPIC}/{item['file']}"
         path = work / "files" / item["file"]
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, item["sha256"]):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": item["media"], "Metadata": {"sha256": item["sha256"], "captured": RETRIEVED}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, item["sha256"]):
-                print("verification failed:", key, file=sys.stderr)
-                continue
+        if not mirror_captures.store(s3, bucket, key, digest=item["sha256"], content_type=item["media"], path=path, metadata={"captured": RETRIEVED}):
+            print("verification failed:", key, file=sys.stderr)
+            continue
         if key in filed:
             continue
         stored = STORED[item["number"]]

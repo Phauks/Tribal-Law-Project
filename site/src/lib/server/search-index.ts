@@ -50,6 +50,9 @@ export const sitePages: SearchEntry[] = [
 	{ kind: 'page', title: 'Coverage', also: ['None Identified', 'What we have found'], detail: 'What each nation page has found so far', link: '/nations/coverage' },
 	{ kind: 'page', title: 'Timeline', also: ['History', 'Laws by year', 'Federal Indian policy'], detail: 'Laws, treaties, cases and opinions by year', link: '/nations/timeline' },
 	{ kind: 'page', title: 'Removals', also: ['Removal', 'Indian Removal', 'Trail of Tears', 'Forced removal', 'Journeys'], detail: 'Where the United States moved Native nations, and the record of each move', link: '/nations/removals' },
+	{ kind: 'page', title: 'Land Cessions', also: ['Land cession', 'Royce', 'Royce cessions', 'Ceded land', 'Indian Land Cessions in the United States'], detail: 'Land Native nations ceded to the United States, 1784 to 1893, as Royce mapped it', link: '/nations/land-cessions' },
+	{ kind: 'page', title: 'Indian Claims Commission Homelands', also: ['Homelands', 'Aboriginal title', 'Indian Land Areas Judicially Established', 'Indian Claims Commission map'], detail: 'The land the Indian Claims Commission found each nation held, as mapped in 1978', link: '/nations/homelands' },
+	{ kind: 'page', title: 'Reservations Over Time', also: ['1909 map', 'Historic reservations', 'Reservation history', 'Census land areas by year'], detail: 'Reservations on the 1909 map and the Census Bureau’s maps since 1990', link: '/nations/reservations-over-time' },
 	{ kind: 'page', title: 'Find the law', also: ['Laws', 'Codes', 'Constitutions'], detail: 'A nation\'s laws, codes and court rules', link: '/nations/law' },
 	{ kind: 'page', title: 'Find recourse', also: ['Recourse', 'Remedies', 'Dispute resolution', 'Peacemaking'], detail: 'Where a dispute can be heard, by nation and method', link: '/nations/recourse' },
 	{ kind: 'page', title: 'Federal offices', also: ['Bureau of Indian Affairs', 'BIA', 'Indian Health Service', 'IHS', 'Agencies'], detail: 'Bureau of Indian Affairs regions and Indian Health Service areas', link: '/nations/federal-offices' },
@@ -249,7 +252,7 @@ export function namedItemLink(item: string): string | undefined {
 }
 
 /** The entries with the other names and sets they belong to added; a name for something the index has no entry for is left out. */
-export function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchNamesFile()): SearchEntry[] {
+function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchNamesFile()): SearchEntry[] {
 	const also = new Map<string, string[]>();
 	const groups = new Map<string, string[][]>();
 	for (const name of file.names) {

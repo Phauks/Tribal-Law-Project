@@ -14,6 +14,7 @@ import { accountTypeLabels, eventLabels, labelFor } from '../story-labels.ts';
 import { isoDate, shownExcerpts, shownFullText, shownTellings, type StoryAffectedBy, type StoryRecord } from '../story-visibility.ts';
 import { recordName, recordPageLink } from './law-records.ts';
 import { creditText, partialDate, publishedStories } from './stories.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** A law, case or event an account is linked to, as a link where it has a page. */
 export interface AffectedByView {
@@ -92,7 +93,7 @@ function namingWords(record: StoryRecord, entry: StoryAffectedBy, date: string):
 
 function accountDetail(record: StoryRecord): string {
 	const account = record.account!;
-	const form = account.form ? account.form.charAt(0).toLocaleUpperCase('en-US') + account.form.slice(1).replaceAll('-', ' ') : '';
+	const form = account.form ? capitalized(account.form).replaceAll('-', ' ') : '';
 	const when = partialDate(account.recorded);
 	const by = account.recorded_by && account.recorded_by !== creditText(shownTellings(record, today())[0]?.teller) ? `recorded by the ${account.recorded_by.replace(/^the /i, '')}` : '';
 	return [form, account.place, when].filter(Boolean).join(', ') + (by && account.form !== 'history' && account.form !== 'memoir' ? `. ${by.charAt(0).toLocaleUpperCase('en-US')}${by.slice(1)}` : '');

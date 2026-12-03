@@ -52,7 +52,6 @@ import subprocess
 import sys
 import html
 import os
-import tempfile
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -246,13 +245,7 @@ class CaptureFiler:
         existing = self.by_key.get(key)
         if existing and existing["sha256"] == digest:
             return
-        with tempfile.NamedTemporaryFile(suffix=".html") as handle:
-            handle.write(data)
-            handle.flush()
-            self.s3.upload_file(handle.name, self.bucket, key, ExtraArgs={
-                "ContentType": "text/html; charset=utf-8",
-                "Metadata": {"sha256": digest, "captured": datetime.date.today().isoformat()}})
-        if self.mirror.remote_state(self.s3, self.bucket, key) != (len(data), digest):
+        if not self.mirror.store(self.s3, self.bucket, key, digest=digest, content_type="text/html; charset=utf-8", data=data):
             sys.exit(f"verification failed for {key}")
         today = datetime.date.today().isoformat()
         new = {field: "" for field in self.mirror.FIELDS}

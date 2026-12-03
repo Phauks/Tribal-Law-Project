@@ -65,7 +65,6 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
-import datetime as dt
 import json
 import os
 import re
@@ -643,10 +642,8 @@ def file(args) -> None:
                 path.write_bytes(data)
             digest = mirror_captures.sha256_of(path)
             size = path.stat().st_size
-            if mirror_captures.remote_state(s3, bucket, key) != (size, digest):
-                s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "application/pdf", "Metadata": {"sha256": digest, "captured": dt.date.today().isoformat()}})
-                if mirror_captures.remote_state(s3, bucket, key) != (size, digest):
-                    return ("failed", f"{package}: verification failed")
+            if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="application/pdf", path=path):
+                return ("failed", f"{package}: verification failed")
         except Exception as problem:  # noqa: BLE001 - reported
             return ("failed", f"{package}: {problem}")
         finally:

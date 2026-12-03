@@ -12,8 +12,9 @@ import type { D1Database, D1PreparedStatement, R2Bucket } from '@cloudflare/work
 import { homeRowPlacementLabels, isEarmark, isHomeRowPlacement, isListing, slugFor, type Earmark, type HomeRowPlacement, type Listing } from '#lib/sponsorship.ts';
 import { fileScans, forgetScan, mayServe, storeSentFile } from './file-scans.ts';
 import { newIdentifier, now } from './identifiers.ts';
-import { randomToken, sha256 } from './sign-in-secrets.ts';
+import { randomToken } from './sign-in-secrets.ts';
 import { isTestKey, type StripeSettings } from './stripe.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export type GiftMode = 'test' | 'live';
 
@@ -191,7 +192,7 @@ export async function sponsorByIdentifier(database: D1Database, identifier: stri
 	return row ? sponsorFrom(row) : null;
 }
 
-export async function sponsorBySlug(database: D1Database, slug: string): Promise<Sponsor | null> {
+async function sponsorBySlug(database: D1Database, slug: string): Promise<Sponsor | null> {
 	const row = await database.prepare('SELECT * FROM sponsors WHERE slug = ?').bind(slug).first<SponsorRow>();
 	return row ? sponsorFrom(row) : null;
 }
@@ -380,7 +381,7 @@ export async function setEarmark(database: D1Database, sponsor: Sponsor, actor: 
 }
 
 /** The largest logo accepted, in bytes. */
-export const largestLogo = 512 * 1024;
+const largestLogo = 512 * 1024;
 
 /** The image type a file really is, from its first bytes, if it is a PNG, JPEG or WebP. SVG is refused because it can carry scripts. */
 export function logoType(bytes: Uint8Array): 'image/png' | 'image/jpeg' | 'image/webp' | null {
@@ -460,7 +461,7 @@ export async function createInvitation(database: D1Database, sponsor: Sponsor, a
 				`INSERT INTO sponsor_invitations (identifier, sponsor_identifier, token_hash, label, created_by, created_at, expires_at)
 				 VALUES (?, ?, ?, ?, ?, ?, ?)`
 			)
-			.bind(newIdentifier(), sponsor.identifier, await sha256(token), label, actor.account, at.toISOString(), expires),
+			.bind(newIdentifier(), sponsor.identifier, await sha256Hex(token), label, actor.account, at.toISOString(), expires),
 		historyStatement(database, sponsor.identifier, actor, 'Invited someone to manage the sponsorship', label)
 	]);
 	return token;
@@ -498,7 +499,7 @@ export async function invitationFor(database: D1Database, token: string, at = ne
 			`SELECT identifier, sponsor_identifier AS sponsor FROM sponsor_invitations
 			 WHERE token_hash = ? AND accepted_at IS NULL AND expires_at > ?`
 		)
-		.bind(await sha256(token), at.toISOString())
+		.bind(await sha256Hex(token), at.toISOString())
 		.first<{ identifier: string; sponsor: string }>();
 	if (!row) return null;
 	const sponsor = await sponsorByIdentifier(database, row.sponsor);

@@ -239,7 +239,7 @@ function quotedText(attribution: HTMLElement): string {
 }
 
 /** Adds the buttons to an essay's quotations. Returns a function that takes them away again. */
-export async function addQuoteContext(root: HTMLElement): Promise<() => void> {
+async function addQuoteContext(root: HTMLElement): Promise<() => void> {
 	const attributions = [...root.querySelectorAll<HTMLElement>('.essay-attribution[data-quote-source]')].filter(
 		(element) => !element.closest('.quote-context-bar')
 	);

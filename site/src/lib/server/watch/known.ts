@@ -105,7 +105,7 @@ export function regulationOfCitation(citation: { 'container-title'?: string; vol
 }
 
 /** A title reduced for loose comparison: lower case, letters and numbers only. */
-export function normalizeTitle(title: string): string {
+function normalizeTitle(title: string): string {
 	return title
 		.normalize('NFKD')
 		.replace(/[̀-ͯ]/g, '')

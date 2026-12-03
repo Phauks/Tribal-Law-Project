@@ -619,10 +619,8 @@ def store(args) -> None:
             continue
         local = out / f"{record['key']}.txt"
         local.write_bytes(body)
-        if mirror_captures.remote_state(s3, bucket, key) != (len(body), digest):
-            s3.upload_file(str(local), bucket, key, ExtraArgs={"ContentType": "text/plain; charset=utf-8", "Metadata": {
-                "sha256": digest, "captured": TODAY, "records": record["key"]}})
-        if mirror_captures.remote_state(s3, bucket, key) != (len(body), digest):
+        if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="text/plain; charset=utf-8", path=local,
+                                     metadata={"captured": TODAY, "records": record["key"]}):
             sys.exit(f"upload check failed for {key}: size or SHA-256 differs in the bucket")
         if hashlib.sha256(s3.get_object(Bucket=bucket, Key=key)["Body"].read()).hexdigest() != digest:
             sys.exit(f"upload check failed for {key}: the bytes read back differ")

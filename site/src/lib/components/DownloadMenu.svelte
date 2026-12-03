@@ -35,6 +35,7 @@
 	import { saveFile } from '#lib/save-file.ts';
 	import { onMount } from 'svelte';
 	import { sendProblem } from '#lib/problem-reports.ts';
+	import { closeWhenLeft } from '#lib/close-when-left.ts';
 
 	let { onpdf }: { onpdf: () => void } = $props();
 
@@ -64,7 +65,6 @@
 
 	let open = $state(false);
 	let message = $state('');
-	let container: HTMLDivElement | undefined = $state();
 	let button: HTMLButtonElement | undefined = $state();
 	let panel: HTMLDivElement | undefined = $state();
 
@@ -87,11 +87,6 @@
 	function close(returnFocus = false) {
 		open = false;
 		if (returnFocus) button?.focus();
-	}
-
-	function closeOnOutside(event: FocusEvent | MouseEvent) {
-		const target = (event instanceof FocusEvent ? event.relatedTarget : event.target) as Node | null;
-		if (open && container && target && !container.contains(target)) open = false;
 	}
 
 	function onkeydown(event: KeyboardEvent) {
@@ -157,7 +152,6 @@
 	}
 </script>
 
-<svelte:document onclick={closeOnOutside} />
 
 {#if !scripted}
 <a class="icon-button download-button" href="/downloads" aria-label="Data sets" title="Data sets">
@@ -166,7 +160,7 @@
 {:else}
 <!-- Escape and leaving the menu close it from anywhere inside; the button and links are the controls. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="download" bind:this={container} onfocusout={closeOnOutside} {onkeydown}>
+<div class="download" {@attach closeWhenLeft(() => open, () => (open = false))} {onkeydown}>
 	<button
 		bind:this={button}
 		class="icon-button download-button"

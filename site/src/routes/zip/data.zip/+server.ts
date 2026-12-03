@@ -15,6 +15,7 @@ import { nations, storyRecords } from '#lib/server/content.ts';
 import { isoDate, shownExcerpts, shownFullText, shownTellings, storyIsShown } from '#lib/story-visibility.ts';
 import { verifierReadme, verifyPowerShell, verifyPowerShellName, verifyShell, verifyShellName } from '#lib/zip-verifiers.ts';
 import type { RequestHandler } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = true;
 
@@ -74,8 +75,7 @@ export const GET: RequestHandler = async ({ fetch }) => {
 	// Each file's SHA-256, in the form sha256sum -c reads, so the files can be checked once unpacked.
 	const sums: string[] = [];
 	for (const [name, content] of Object.entries(files)) {
-		const digest = await crypto.subtle.digest('SHA-256', content as Uint8Array<ArrayBuffer>);
-		sums.push(`${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}  ${name}\n`);
+		sums.push(`${await sha256Hex(content as Uint8Array)}  ${name}\n`);
 	}
 	files['SHA256SUMS.txt'] = strToU8(sums.join(''));
 	// Scripts that check every file against SHA256SUMS.txt; not listed in it (src/lib/zip-verifiers.ts).

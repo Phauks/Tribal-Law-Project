@@ -138,7 +138,7 @@ export const defaultPrintChoice: PrintChoice = {
 };
 
 /** Lulu prints 32 to 800 pages for the bindings offered here (Retail Distribution Eligible Products guide). */
-export const fewestPages = 32;
+const fewestPages = 32;
 export const mostPages = 800;
 
 const bindingCodes: Record<Binding, string> = { paperback: 'PB', caseWrap: 'CW', linenWrap: 'LW', coilBound: 'CO' };
