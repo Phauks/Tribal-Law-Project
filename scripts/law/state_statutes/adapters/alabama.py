@@ -23,7 +23,7 @@ FIELDS = {
 }
 WHERE = {'sections': 'type: { eq: Section }', 'nodes': 'type: { ne: Section }'}
 # Only a session law at the head of the history line is the enactment ("Code 1852, § 1; Acts 1961, No. 87" names an amendment).
-ACT = re.compile(r'^\(?\s*(?:Acts? (\d{4})(?:,[^;]*?)?(?:,| ) ?No\. ?(\d+)|Act (\d{4})-(\d+))')
+ACT = re.compile(r'^\(?\s*(?:Acts? (\d{4})(?:,[^;]*?)?(?:,| ) ?No\. ?(?:\d+-)?(\d+)|Act (\d{4})-(\d+))')
 GONE = r'^\[?(?:Repealed|Superseded|Transferred|Renumbered|Expired|Omitted|Obsolete|Reserved)\b'
 
 
@@ -49,6 +49,7 @@ class Alabama(State):
                     'Ani-Yun-Wiya', 'Star Clan')
     PLACE_NAMES = ('Choctaw County', 'Cherokee County', 'Chickasaw State Park', 'City of Chickasaw', 'Chickasaw, Alabama',
                    'Choctawhatchee', 'Cherokee Rock Village', 'Choctaw Point', 'Chickasaw Creek', 'Choctaw National Wildlife Refuge')
+    HELD = {'41-9-708': 'alabama-code-41-9-708'}  # made by hand for the state-recognized tribes' pages (Nov. 21, 2026)
 
     @staticmethod
     def ask(query: str) -> dict:
