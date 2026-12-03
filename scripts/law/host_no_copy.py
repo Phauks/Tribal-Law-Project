@@ -388,7 +388,7 @@ def index(args) -> None:
         stored[entry["key"]] = entry
     rows = capture_index.read_rows()
     by_key = {row["key"]: row for row in rows}
-    added = extended = 0
+    added = extended = opened = 0
     for entry in stored.values():
         link = entry["fetch"]
         records = [row for row in planned if row["fetch"] == link]
@@ -414,6 +414,13 @@ def index(args) -> None:
             row["records"] = ";".join(have + [key for key in keys if key not in have])
             row["record_kinds"] = row["record_kinds"] or "source"
             row["orphan"] = "no"
+            if row["redistribution"] != "yes" and row["topic"] not in ("westlaw", "articles"):
+                # The project already kept this file privately; it is the same government publication the record cites,
+                # which the record says may be shared (or which `apply` relabels as a government work).
+                rights = facts[0].get("rights") or {}
+                note = rights.get("basis_note") if isinstance(rights, dict) and rights.get("basis") in SHAREABLE else GOVERNMENT_WORK
+                row["redistribution"], row["rights"] = "yes", " ".join(str(note).split())
+                opened += 1
             continue
         first = facts[0]
         citation = first.get("citation") or {}
@@ -433,7 +440,7 @@ def index(args) -> None:
         by_key[row["key"]] = row
         added += 1
     capture_index.write_rows(rows)
-    print(f"{added} rows added, {extended} rows given the records' links")
+    print(f"{added} rows added, {extended} rows given the records' links, {opened} kept files now served")
 
 
 RIGHTS_BLOCK = re.compile(r"^rights:\n(?:  .*\n|    .*\n)+", re.M)
