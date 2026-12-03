@@ -26,10 +26,10 @@ import {
 import type { CitationMark } from "../citation-marks.ts";
 
 /** How many of a court's newest opinions its page lists; the rest are on each nation's table of opinions. */
-export const shownOpinionCount = 5;
+const shownOpinionCount = 5;
 
 /** Past this many cases, a court with a list of all its cases elsewhere lists only its newest, and links that list. */
-export const shownCaseCount = 25;
+const shownCaseCount = 25;
 
 /** The lists of every case of a court with thousands (the Statistics page's collections, collections.ts). */
 const caseLists: Record<string, string> = {

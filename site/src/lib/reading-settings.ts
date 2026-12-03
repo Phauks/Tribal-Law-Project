@@ -39,14 +39,14 @@ export const textAlignments = ['left', 'justified'] as const;
  * Text width as a percentage of the page's column; the slider in Settings
  * steps through these. 100 fills the column (Trevor, Nov. 23, 2026).
  */
-export const lineWidths = ['40', '50', '60', '70', '80', '90', '100'] as const;
-export const contrasts = ['standard', 'more'] as const;
-export const noteDisplays = ['popup', 'end', 'inline'] as const;
-export const sourceLinkChoices = ['both', 'original', 'archived'] as const;
-export const glossaryCardChoices = ['on', 'off'] as const;
-export const motions = ['device', 'reduce'] as const;
-export const sourceGroupChoices = ['folded', 'open'] as const;
-export const otherCursorChoices = ['names', 'lines', 'off'] as const;
+const lineWidths = ['40', '50', '60', '70', '80', '90', '100'] as const;
+const contrasts = ['standard', 'more'] as const;
+const noteDisplays = ['popup', 'end', 'inline'] as const;
+const sourceLinkChoices = ['both', 'original', 'archived'] as const;
+const glossaryCardChoices = ['on', 'off'] as const;
+const motions = ['device', 'reduce'] as const;
+const sourceGroupChoices = ['folded', 'open'] as const;
+const otherCursorChoices = ['names', 'lines', 'off'] as const;
 export const themes = ['device', 'light', 'dark'] as const;
 
 export type TextSize = (typeof textSizes)[number];

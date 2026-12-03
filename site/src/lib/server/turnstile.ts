@@ -24,7 +24,7 @@ export const turnstileActions = {
 export type TurnstileAction = (typeof turnstileActions)[keyof typeof turnstileActions];
 
 /** The form field Cloudflare's widget fills in. */
-export const turnstileField = 'cf-turnstile-response';
+const turnstileField = 'cf-turnstile-response';
 
 const siteverify = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 

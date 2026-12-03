@@ -29,7 +29,7 @@ export const teamLevelDescriptions: Record<TeamLevel, string> = {
 };
 
 /** The workspace access level each team level gives on the nation's record. */
-export const teamLevelAccess: Record<TeamLevel, AccessLevel> = {
+const teamLevelAccess: Record<TeamLevel, AccessLevel> = {
 	reviewer: 'comment',
 	drafter: 'contribute',
 	editor: 'full',

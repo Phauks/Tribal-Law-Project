@@ -29,7 +29,7 @@ export type EmailDelivery =
 	| { kind: 'none' };
 
 /** Whether this request reached a copy of the site running on this computer. */
-export function isLocalCopy(url: URL): boolean {
+function isLocalCopy(url: URL): boolean {
 	return url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname === '[::1]';
 }
 

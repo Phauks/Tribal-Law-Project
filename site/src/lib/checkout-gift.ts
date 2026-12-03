@@ -10,10 +10,10 @@ export const giftPresets = [5, 10, 25] as const;
 export type GiftPreset = (typeof giftPresets)[number];
 
 /** The largest gift taken with a purchase, in cents. A larger gift is arranged by writing to the project. */
-export const largestCheckoutGift = 100000;
+const largestCheckoutGift = 100000;
 
 /** The smallest "other" amount, in cents. */
-export const smallestOtherGift = 100;
+const smallestOtherGift = 100;
 
 export type GiftChoice = { kind: 'none' } | { kind: 'round-up' } | { kind: 'preset'; dollars: GiftPreset } | { kind: 'other'; cents: number };
 

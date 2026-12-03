@@ -131,8 +131,8 @@ export function differences(pages: PublicNationContacts[], book: BookOfficeMetho
 	);
 }
 
-export const federalDirectorySource = 'bia-tribal-leaders-directory-2026';
-export const alaskaDirectorySource = 'alaska-dcra-federally-recognized-tribes-contacts';
+const federalDirectorySource = 'bia-tribal-leaders-directory-2026';
+const alaskaDirectorySource = 'alaska-dcra-federally-recognized-tribes-contacts';
 
 function registrable(address: string | null | undefined): string {
 	try {

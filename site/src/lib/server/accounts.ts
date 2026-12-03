@@ -27,7 +27,7 @@ export type CodeOrigin = keyof typeof codeLifetimeMinutes;
 export const maximumWrongAttempts = 5;
 
 /** Sessions end 12 hours after sign-in, or after 4 hours without use. */
-export const sessionHours = 12;
+const sessionHours = 12;
 export const inactivityHours = 4;
 
 /**
@@ -219,7 +219,7 @@ export const failuresBeforePause = 10;
 export const failuresBeforeOff = 100;
 
 /** The first pause, in minutes; each later pause is twice as long, up to a day. */
-export const firstPauseMinutes = 15;
+const firstPauseMinutes = 15;
 const longestPauseMinutes = 24 * 60;
 
 export type PasswordGate =
@@ -228,7 +228,7 @@ export type PasswordGate =
 	| { state: 'off' };
 
 /** Whether password sign-in may be tried for this address now. */
-export async function passwordGate(database: D1Database, email: string): Promise<PasswordGate> {
+async function passwordGate(database: D1Database, email: string): Promise<PasswordGate> {
 	const row = await database
 		.prepare('SELECT consecutive, paused_until AS pausedUntil FROM password_failures WHERE email = ?')
 		.bind(cleanEmail(email))
@@ -240,7 +240,7 @@ export async function passwordGate(database: D1Database, email: string): Promise
 }
 
 /** Counts a wrong password for an address, and pauses or switches off password sign-in when it is time. */
-export async function recordWrongPassword(database: D1Database, email: string): Promise<PasswordGate> {
+async function recordWrongPassword(database: D1Database, email: string): Promise<PasswordGate> {
 	const address = cleanEmail(email);
 	const time = new Date();
 	const row = await database
@@ -262,7 +262,7 @@ export async function recordWrongPassword(database: D1Database, email: string): 
 }
 
 /** Clears the count after a right password. */
-export async function clearWrongPasswords(database: D1Database, email: string): Promise<void> {
+async function clearWrongPasswords(database: D1Database, email: string): Promise<void> {
 	await database.prepare('DELETE FROM password_failures WHERE email = ?').bind(cleanEmail(email)).run();
 }
 
@@ -587,7 +587,7 @@ export function pastWorkspaceLimits(session: ActiveSession, time = Date.now()): 
 }
 
 /** How long after a code or link sign-in the person may choose a new password without the old one. */
-export const recentProofMinutes = 10;
+const recentProofMinutes = 10;
 
 /**
  * Whether this session began with a code or a link from the last few minutes.

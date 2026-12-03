@@ -30,13 +30,6 @@ function servedByRegion(region: string): NationRecord[] {
 	return nations().filter((record) => record.federal_administration?.bureau_of_indian_affairs_region === region);
 }
 
-export function officeSummaries(): { areas: OfficeSummary[]; regions: OfficeSummary[] } {
-	return {
-		areas: healthAreas.map((office) => ({ ...office, count: servedByArea(office.name).length })),
-		regions: bureauRegions.map((office) => ({ ...office, count: servedByRegion(office.name).length }))
-	};
-}
-
 export interface ServiceUnit {
 	name: string;
 	nations: { id: string; name: string; runBy?: string }[];

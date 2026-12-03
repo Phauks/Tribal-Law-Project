@@ -13,14 +13,14 @@ import { sendArrivalAlerts } from './alerts.ts';
 import { sendAwayReply } from './writing.ts';
 
 /** Where an arriving message waits until it is filed. */
-export const incomingPrefix = 'mail/incoming/';
+const incomingPrefix = 'mail/incoming/';
 
-export function incomingKey(identifier: string): string {
+function incomingKey(identifier: string): string {
 	return `${incomingPrefix}${identifier}.eml`;
 }
 
 /** Minutes to wait before each new try: about a day in all, then a person is asked. */
-export const arrivalRetryMinutes = [5, 15, 60, 240, 720] as const;
+const arrivalRetryMinutes = [5, 15, 60, 240, 720] as const;
 
 /** A message is left to the email handler this long before the mail run picks it up, so the two do not file it at once. */
 const handlerGraceMilliseconds = 2 * 60_000;

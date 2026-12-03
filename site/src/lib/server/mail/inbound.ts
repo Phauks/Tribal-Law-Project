@@ -91,7 +91,7 @@ function addressList(values: { address?: string; name?: string; group?: { addres
  * Whether a message is an automatic reply, by the headers RFC 3834 and the
  * common mail programs set, or an "Automatic reply" or "Out of office" subject.
  */
-export function isAutomatic(email: Email): boolean {
+function isAutomatic(email: Email): boolean {
 	const submitted = header(email, 'auto-submitted');
 	if (submitted && !/^no\b/i.test(submitted.trim())) return true;
 	if (header(email, 'x-autoreply') || header(email, 'x-autorespond') || header(email, 'x-auto-response-suppress')?.match(/all|oof/i)) return true;
@@ -133,7 +133,7 @@ function attachmentText(content: ArrayBuffer | string | Uint8Array): string {
  * one. Reads the machine-readable part when there is one, and otherwise
  * looks for the usual wording.
  */
-export function deliveryReport(email: Email, envelopeFrom: string): DeliveryReport | null {
+function deliveryReport(email: Email, envelopeFrom: string): DeliveryReport | null {
 	const contentType = header(email, 'content-type') ?? '';
 	const statusPart = email.attachments.find((part) => /message\/(global-)?delivery-status/i.test(part.mimeType));
 	const fromDaemon = /^(mailer-daemon|postmaster)@/i.test(email.from?.address ?? '') || envelopeFrom.trim() === '' || envelopeFrom === '<>';
@@ -175,7 +175,7 @@ interface ThreadRow {
  * by subject and sender, within the inbox it arrived in: the same message
  * sent to two of the project's addresses is kept in each inbox.
  */
-export async function findConversation(
+async function findConversation(
 	context: MailContext,
 	inboxIdentifier: string,
 	references: string[],
@@ -207,7 +207,7 @@ export async function findConversation(
 }
 
 /** The nation an address belongs to in the address book, when the address book is there. */
-export async function nationForAddress(context: MailContext, email: string): Promise<string | null> {
+async function nationForAddress(context: MailContext, email: string): Promise<string | null> {
 	try {
 		const row = await context.database
 			.prepare(

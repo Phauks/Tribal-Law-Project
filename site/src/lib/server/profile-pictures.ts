@@ -16,12 +16,12 @@ import { newIdentifier, now } from './identifiers.ts';
 export const pictureSide = 400;
 
 /** The largest file accepted. A 400 pixel JPEG is far smaller. */
-export const pictureMaximumBytes = 1_000_000;
+const pictureMaximumBytes = 1_000_000;
 
 /** The largest picture accepted on either side, for a browser that sends the file as it is. */
-export const pictureMaximumSide = 1200;
+const pictureMaximumSide = 1200;
 
-export const pictureMinimumSide = 64;
+const pictureMinimumSide = 64;
 
 export type CleanedPicture = { ok: true; bytes: Uint8Array; width: number; height: number } | { ok: false; message: string };
 

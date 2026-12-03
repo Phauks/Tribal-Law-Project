@@ -22,10 +22,10 @@ import { shownRecord } from './followable-build.ts';
 import { projectDocumentPage, projectDocuments } from './project-documents.ts';
 
 /** Raise this when the fingerprints or texts below are worked out differently, so the change is not recorded as an edit to every page. */
-export const historyFingerprintVersion = 1;
+const historyFingerprintVersion = 1;
 
 /** A merged change that touched more pages than this is a bulk update. */
-export const bulkPageCount = 25;
+const bulkPageCount = 25;
 
 function hash(value: unknown): string {
 	return createHash('sha256')
@@ -165,7 +165,7 @@ function textPage(address: string, kind: HistoryPage['kind'], title: string, tex
 }
 
 /** Every page built with the site that Recent changes follows, without the merged changes yet. */
-export function historyPages(builtAt = new Date()): HistoryPage[] {
+function historyPages(builtAt = new Date()): HistoryPage[] {
 	const pages: HistoryPage[] = [];
 
 	const histories = documentHistories();

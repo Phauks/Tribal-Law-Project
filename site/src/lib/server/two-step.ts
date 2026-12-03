@@ -64,11 +64,11 @@ export function fromBase32(text: string): Uint8Array<ArrayBuffer> {
 /* Authenticator codes --------------------------------------------------- */
 
 /** Seconds in each step, and the digits in each code. */
-export const stepSeconds = 30;
-export const authenticatorDigits = 6;
+const stepSeconds = 30;
+const authenticatorDigits = 6;
 
 /** A new shared secret: 20 random bytes (160 bits), as RFC 4226 recommends, in base32. */
-export function newAuthenticatorSecret(): string {
+function newAuthenticatorSecret(): string {
 	return base32(crypto.getRandomValues(new Uint8Array(20)));
 }
 
@@ -118,7 +118,7 @@ function sameText(a: string, b: string): boolean {
 }
 
 /** The name the app shows for the account. */
-export const issuerName = 'Tribal Law Project';
+const issuerName = 'Tribal Law Project';
 
 /** The address a QR code holds, in the "otpauth" form authenticator apps read. */
 export function authenticatorLink(secret: string, email: string): string {
@@ -183,7 +183,7 @@ export async function sealSecret(secret: string, passwordKey: string | undefined
 }
 
 /** Whether a stored secret is kept without encryption. */
-export function isPlain(stored: string): boolean {
+function isPlain(stored: string): boolean {
 	return stored.startsWith(plainPrefix);
 }
 
@@ -213,7 +213,7 @@ export async function openSecret(stored: string, passwordKey: string | undefined
 
 /** Crockford's base32: no I, L, O or U, so codes are hard to misread. */
 const backupAlphabet = '0123456789abcdefghjkmnpqrstvwxyz';
-export const backupCodeCount = 10;
+const backupCodeCount = 10;
 
 /** Ten new backup codes, written as two groups of five, such as "7k2mq-x9d4r". */
 export function newBackupCodes(): string[] {

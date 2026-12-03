@@ -109,16 +109,12 @@ export function alwaysShownCount(counts: RestrictableList['alwaysShown']): strin
 		.join(', ');
 }
 
-export function isLevel(value: unknown): value is RestrictionLevel {
+function isLevel(value: unknown): value is RestrictionLevel {
 	return typeof value === 'string' && (restrictionLevels as readonly string[]).includes(value);
 }
 
-export function isKind(value: unknown): value is RestrictionKind {
-	return typeof value === 'string' && (restrictionKinds as readonly string[]).includes(value);
-}
-
 /** The level a kind may take: a level the kind does not offer falls back to the strictest it does. */
-export function clampLevel(kind: RestrictionKind, level: RestrictionLevel): RestrictionLevel {
+function clampLevel(kind: RestrictionKind, level: RestrictionLevel): RestrictionLevel {
 	const allowed = allowedLevels[kind];
 	return allowed.includes(level) ? level : allowed[allowed.length - 1];
 }

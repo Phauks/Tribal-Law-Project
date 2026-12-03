@@ -184,7 +184,7 @@ export function federalProgram(key: string): FederalProgram | undefined {
 	return byKey.get(key);
 }
 
-export const federalProgramsPath = '/nations/federal-programs';
+const federalProgramsPath = '/nations/federal-programs';
 
 export function federalProgramPage(key: string): string | undefined {
 	return byKey.has(key) ? `${federalProgramsPath}/${key}` : undefined;

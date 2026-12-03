@@ -43,11 +43,11 @@ export interface SiteTextEntry {
 	record?: RecordTextPlace;
 }
 
-export const editableAttributes = ['aria-label', 'title', 'placeholder', 'alt'] as const;
+const editableAttributes = ['aria-label', 'title', 'placeholder', 'alt'] as const;
 
 /** Elements whose text is never marked: code, and what is not shown as text. */
 /** Files left as they are: the editor's own box, so its buttons are not marked as text to edit. */
-export const unmarkedFiles = new Set(['src/lib/components/SiteTextEditor.svelte']);
+const unmarkedFiles = new Set(['src/lib/components/SiteTextEditor.svelte']);
 
 const skippedElements = new Set(['script', 'style', 'pre', 'code', 'kbd', 'samp', 'noscript', 'template', 'textarea']);
 /** Elements that cannot hold another element; they carry the name themselves. */
@@ -56,17 +56,17 @@ const textOnlyElements = new Set(['title', 'option']);
 const letter = /\p{L}/u;
 
 /** Runs of white space as single spaces, trimmed. */
-export function normalizeWords(words: string): string {
+function normalizeWords(words: string): string {
 	return words.replace(/\s+/g, ' ').trim();
 }
 
 /** Words written into Svelte markup between tags: nothing in them may read as a tag, an expression or an entity. */
-export function escapeMarkupText(words: string): string {
+function escapeMarkupText(words: string): string {
 	return words.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
 }
 
 /** Words written into a quoted Svelte attribute. */
-export function escapeAttributeText(words: string): string {
+function escapeAttributeText(words: string): string {
 	return escapeMarkupText(words).replace(/"/g, '&quot;');
 }
 

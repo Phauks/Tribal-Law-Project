@@ -115,7 +115,7 @@ export function safeFileName(name: string, longest = 150): string {
 }
 
 /** The .zip's name as the reader typed it, without ".zip" and safe to save. */
-export function zipStem(name: string): string {
+function zipStem(name: string): string {
 	const stem = name.trim().replace(/\.zip$/i, '');
 	return stem ? safeFileName(stem, 120) : '';
 }
@@ -148,9 +148,9 @@ export const sumsName = 'SHA256SUMS.txt';
 export const readmeName = 'README.txt';
 
 /** The folder for files that belong to no one nation, when folders go by nation. */
-export const noNationFolder = 'Other documents';
+const noNationFolder = 'Other documents';
 /** The one folder, when the reader chose no folders by kind or nation. */
-export const oneFolder = 'documents';
+const oneFolder = 'documents';
 
 /** A file's own extension from its address, such as ".pdf"; empty when it has none. */
 export function extensionOf(path: string): string {

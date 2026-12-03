@@ -25,11 +25,11 @@ export class LinkedFileError extends Error {
 /** Each piece but the last is this size. R2 needs every part but the last to be the same size, and at least 5 MiB. */
 export const linkedPieceBytes = 10 * 1024 * 1024;
 /** The largest file sent as a link: what the virus scanner takes (site/SCANNING.md). */
-export const largestLinkedFileBytes = 2048 * 1024 * 1024;
+const largestLinkedFileBytes = 2048 * 1024 * 1024;
 /** How long a link works after its message goes. */
 export const linkDays = 30;
 /** How many links one message can carry. */
-export const linksPerMessage = 10;
+const linksPerMessage = 10;
 
 export interface LinkedFileRow {
 	identifier: string;
@@ -45,7 +45,7 @@ export interface LinkedFileRow {
 	expires_at: string | null;
 }
 
-export function pieceCountFor(sizeBytes: number): number {
+function pieceCountFor(sizeBytes: number): number {
 	return Math.ceil(sizeBytes / linkedPieceBytes);
 }
 

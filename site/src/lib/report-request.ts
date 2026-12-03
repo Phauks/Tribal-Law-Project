@@ -84,7 +84,7 @@ export function presetFromFragment(hash: string): RequestPreset | undefined {
 }
 
 /** Reads a preset from a query, as the old /requests?kind=... address had it. */
-export function presetFromQuery(query: URLSearchParams, kindName = 'kind'): RequestPreset {
+function presetFromQuery(query: URLSearchParams, kindName = 'kind'): RequestPreset {
 	const kind = query.get(kindName);
 	const text = (name: string, length: number) => (query.get(name) ?? '').slice(0, length) || undefined;
 	const preset: RequestPreset = {

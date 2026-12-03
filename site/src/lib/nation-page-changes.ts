@@ -29,7 +29,7 @@ export const changeKindLabels: Record<ChangeKind, string> = {
 };
 
 /** The part of the page a place on the team must cover to change each kind. Hiding needs none: any editor may hide. */
-export const changeKindPart: Record<ChangeKind, PagePart | null> = {
+const changeKindPart: Record<ChangeKind, PagePart | null> = {
 	about: 'about',
 	courts: 'courts-and-dispute-resolution',
 	statements: 'statements',
@@ -102,9 +102,9 @@ export interface ChangeContents {
 export type ChangeContent = ChangeContents[ChangeKind];
 
 /** The longest text in one change, and the most entries of each list. */
-export const longestText = 8000;
+const longestText = 8000;
 export const mostContacts = 12;
-export const mostPictures = 12;
+const mostPictures = 12;
 export const largestPicture = 5 * 1024 * 1024;
 export const pictureTypes = ['image/png', 'image/jpeg', 'image/webp'] as const;
 
@@ -194,7 +194,7 @@ const emailPattern = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
 const phonePattern = /^[+()\d .-]{7,30}(?: ?(?:ext\.?|x) ?\d{1,6})?$/i;
 
 /** Why a contact cannot be shown, or undefined when it can. */
-export function contactProblem(contact: NationContact): string | undefined {
+function contactProblem(contact: NationContact): string | undefined {
 	if (!contact.office) return 'Name the office for each contact.';
 	if (!contact.value) return 'Give a value for each contact.';
 	if (contact.kind === 'email' && !emailPattern.test(contact.value)) return `“${contact.value}” is not an email address.`;

@@ -20,7 +20,7 @@ export function randomToken(bytes = 32): string {
 	return base64Url(crypto.getRandomValues(new Uint8Array(bytes)));
 }
 
-export const codeLength = 6;
+const codeLength = 6;
 
 /** A uniformly random six-digit code (rejection sampling, so no digit is more likely). */
 export function randomCode(): string {

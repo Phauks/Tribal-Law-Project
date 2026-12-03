@@ -14,7 +14,7 @@ import path from 'node:path';
 import { parseCsv } from '../csv.ts';
 import { repositoryRoot } from './content.ts';
 
-export const licensesFile = 'research/fcc-tribal-spectrum/licenses.csv';
+const licensesFile = 'research/fcc-tribal-spectrum/licenses.csv';
 export const licenseFileSource = 'fcc-uls-2-5-ghz-license-file-2026-11-22';
 /** The legal basis: the FCC's 2019 order that opened the Rural Tribal Priority Window. */
 export const orderSource = 'fcc-19-62-transforming-the-2-5-ghz-band';

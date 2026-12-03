@@ -10,7 +10,7 @@ import { requireMessage } from '#lib/server/mail/inbox-access.ts';
 export const prerender = false;
 
 export const GET: RequestHandler = async (event) => {
-	const person = await requireMessage(event, event.params.message);
+	await requireMessage(event, event.params.message);
 	const copy = await messageCopy(mailContext(), event.params.message);
 	if (copy.state === 'missing') error(404, 'No copy of this message is kept, so it cannot be exported.');
 	if (copy.state === 'held') error(403, `Not yet: ${copy.files.join(', ')} ${copy.files.length === 1 ? 'is' : 'are'} still held for the virus check.`);

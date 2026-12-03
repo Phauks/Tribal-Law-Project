@@ -25,7 +25,7 @@ export interface ServedFile {
 }
 
 /** Whether a file of this kind may be shown in the browser rather than downloaded. */
-export function mayShowInline(kind: UploadKind): boolean {
+function mayShowInline(kind: UploadKind): boolean {
 	return kind === 'picture' || kind === 'sound' || kind === 'video';
 }
 

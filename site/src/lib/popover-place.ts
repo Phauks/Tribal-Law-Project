@@ -8,7 +8,7 @@
  */
 export type PopoverEdge = 'left' | 'right';
 
-export function placeUnder(popover: HTMLElement, anchor: HTMLElement, edge: PopoverEdge): void {
+function placeUnder(popover: HTMLElement, anchor: HTMLElement, edge: PopoverEdge): void {
 	const box = anchor.getBoundingClientRect();
 	const room = document.documentElement.clientWidth;
 	const margin = 16;

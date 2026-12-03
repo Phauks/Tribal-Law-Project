@@ -30,7 +30,7 @@ export interface GlobeSkyColors {
 }
 
 /** The faintest star in the file; brighter stars are drawn larger and stronger. */
-export const faintestMagnitude = 6.2;
+const faintestMagnitude = 6.2;
 
 const radians = Math.PI / 180;
 

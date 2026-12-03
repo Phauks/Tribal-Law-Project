@@ -43,7 +43,7 @@ export function levelOf(restrictions: SiteRestrictions, id: string): Shown {
 }
 
 /** The item a link on this site points at, when it is a copy this site keeps: "/copies/view/a/b.pdf" or "/copies/a/b.pdf". */
-export function copyIdOfLink(link: string | undefined | null): string | undefined {
+function copyIdOfLink(link: string | undefined | null): string | undefined {
 	if (!link || !link.startsWith('/copies/') || link.startsWith('/copies/list') || link.startsWith('/copies/details') || link.startsWith('/copies/offline')) return undefined;
 	try {
 		return copyItemId(link.split(/[?#]/)[0]);
@@ -54,13 +54,13 @@ export function copyIdOfLink(link: string | undefined | null): string | undefine
 }
 
 /** The level of whatever a link points at. */
-export function linkLevel(restrictions: SiteRestrictions, link: string | undefined | null): Shown {
+function linkLevel(restrictions: SiteRestrictions, link: string | undefined | null): Shown {
 	const id = copyIdOfLink(link);
 	return id ? levelOf(restrictions, id) : 'show';
 }
 
 /** Where the original of a cited item is kept, in place of this site's copy. */
-export function originalOf(restrictions: SiteRestrictions, link: string | undefined | null): string {
+function originalOf(restrictions: SiteRestrictions, link: string | undefined | null): string {
 	const id = copyIdOfLink(link);
 	return (id && restrictions.items.get(id)?.original) || '';
 }
@@ -109,7 +109,7 @@ function versionLevel(restrictions: SiteRestrictions, link: string, date: string
 }
 
 /** How many published opinions a year had, as the timelines say it. */
-export function opinionCountTitle(count: number): string {
+function opinionCountTitle(count: number): string {
 	return `${count} published ${count === 1 ? 'opinion' : 'opinions'}`;
 }
 

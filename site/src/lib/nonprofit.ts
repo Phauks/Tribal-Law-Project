@@ -168,7 +168,7 @@ export const dueStateLabels: Record<DueState, string> = {
 };
 
 /** Due within this many days counts as due soon, here and on the workspace overview. */
-export const dueSoonDays = 60;
+const dueSoonDays = 60;
 
 export interface Occurrence {
 	obligation: string;

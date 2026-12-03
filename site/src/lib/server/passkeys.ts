@@ -25,20 +25,20 @@ import { isoBase64URL } from '@simplewebauthn/server/helpers';
 import { now } from './identifiers.ts';
 
 /** The name the browser shows when it asks to save or use a passkey. */
-export const relyingPartyName = 'Tribal Law Project';
+const relyingPartyName = 'Tribal Law Project';
 
 /** How long the browser waits for the person, in milliseconds. */
 const waitMilliseconds = 5 * 60 * 1000;
 
 /** The most passkeys one account may keep. */
-export const maximumPasskeys = 20;
+const maximumPasskeys = 20;
 
 /**
  * The site's address as the browser sees it: the relying party is its host
  * name (triballawproject.org on the live site, localhost on a copy running
  * on this computer), and the origin is the whole address.
  */
-export function relyingParty(url: URL): { id: string; origin: string } {
+function relyingParty(url: URL): { id: string; origin: string } {
 	return { id: url.hostname, origin: url.origin };
 }
 

@@ -69,7 +69,7 @@ export interface ArgumentParts {
 }
 
 /** The path of an argument day's page. */
-export function argumentPath(caseKey: string, date: string): string {
+function argumentPath(caseKey: string, date: string): string {
 	return `/cases/${caseKey}/argument/${date}`;
 }
 
