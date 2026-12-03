@@ -13,6 +13,7 @@ import type { D1Database, R2Bucket, R2Conditional } from '@cloudflare/workers-ty
 import { activityStatement } from './activity-log.ts';
 import { now } from './identifiers.ts';
 import { frontMatterField, splitFrontMatter } from '../essays/syntax.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const essayParts = ['foundations', 'essays', 'back-matter', 'about', 'news'] as const;
 export type EssayPart = (typeof essayParts)[number];
@@ -134,11 +135,6 @@ export function titleOf(text: string): string {
 		/^#\s+(.+)$/m.exec(body)?.[1]?.trim() ||
 		'Untitled'
 	);
-}
-
-export async function sha256Hex(text: string): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /**

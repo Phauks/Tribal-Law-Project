@@ -41,14 +41,10 @@ import {
 } from '#lib/page-history.ts';
 import { activityStatement } from './activity-log.ts';
 import { inGroupsOf } from '#lib/server/database-groups.ts';
+import { randomToken } from './sign-in-secrets.ts';
 
 function now(): string {
 	return new Date().toISOString();
-}
-
-function randomToken(): string {
-	const bytes = crypto.getRandomValues(new Uint8Array(32));
-	return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
 /** The file in the bucket holding one version of a page's text. */

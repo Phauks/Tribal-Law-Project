@@ -13,6 +13,7 @@
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { requestScan } from '../file-scans.ts';
 import type { FetchedFile } from './watcher.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 const capturePrefix = 'watch/captures/';
 
@@ -40,11 +41,6 @@ export function folderName(sourceIdentifier: string): string {
 		.replace(/[^A-Za-z0-9._-]+/g, '-')
 		.replace(/^-+|-+$/g, '');
 	return (safe || 'item').slice(0, 120);
-}
-
-export async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', bytes);
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 export function captureKey(watcher: string, sourceIdentifier: string, sha256: string, mediaType: string, now: Date): string {

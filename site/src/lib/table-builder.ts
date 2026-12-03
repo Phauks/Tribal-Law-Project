@@ -18,6 +18,7 @@ import type { BarChartData } from './bar-chart.ts';
 import { readableDate } from './readable-date.ts';
 import { filterIsActive, foldForSearch, type ColumnFilter, type ColumnFilters, type TableColumn, type TableRow } from './tables/table-definition.ts';
 import { sendProblem } from './problem-reports.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 export type BuilderColumnType = 'text' | 'number' | 'date' | 'list';
 
@@ -289,8 +290,6 @@ export function measureHeader(dataset: BuilderDataset, measure: BuilderMeasure):
 	const header = dataset.columns.find((column) => column.key === measure.column)?.header ?? measure.column;
 	return `${measure.kind === 'sum' ? 'Sum' : 'Average'} of ${header.toLocaleLowerCase('en-US')}`;
 }
-
-const capitalized = (text: string): string => text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
 
 /** Measures one group of rows. */
 function measured(dataset: BuilderDataset, measure: BuilderMeasure, rowIndexes: number[]): number {

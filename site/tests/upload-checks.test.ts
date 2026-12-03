@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-	checkFileType,
-	fileFingerprint,
-	findHiddenContent,
-	pictureWithoutLocation,
-	sha256Hex
-} from '#lib/server/upload-checks.ts';
+import { checkFileType, fileFingerprint, findHiddenContent, pictureWithoutLocation } from '#lib/server/upload-checks.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 const text = (value: string) => new TextEncoder().encode(value);
 const bytes = (...values: number[]) => new Uint8Array(values);

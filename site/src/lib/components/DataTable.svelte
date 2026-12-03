@@ -117,6 +117,7 @@
 	import { steadyColumns, steadyRowCount } from '#lib/tables/steady-columns.ts';
 	import { copyPageLink, replaceAddressSearch } from '#lib/clipboard.ts';
 	import { FullScreen } from '#lib/full-screen.svelte.ts';
+	import { capitalized } from '#lib/word-forms.ts';
 
 	interface Props {
 		/** Unique on the page; used for element ids. */
@@ -252,7 +253,7 @@
 	/** The table's title, for a title row without a heading of its own: every table names itself (Trevor, Nov. 27, 2026: "check that all tables have titles"). */
 	const tableTitle = $derived.by(() => {
 		const text = (title ?? label.replace(/^Table:\s*/, '')).trim();
-		return text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
+		return capitalized(text);
 	});
 	/** The count badge shows unless the page turned the count off and nothing is narrowed. */
 	const badgeShown = $derived(showCount || narrowed || partial);

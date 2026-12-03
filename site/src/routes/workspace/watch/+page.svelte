@@ -29,6 +29,7 @@
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import SearchableDropdown from '#lib/components/SearchableDropdown.svelte';
 	import type { PageProps } from './$types';
+	import { capitalized } from '#lib/word-forms.ts';
 
 	let { data, form }: PageProps = $props();
 
@@ -122,7 +123,7 @@
 			if (step.step === 'rules') return step.by === 'dedupe' || step.by === 'sensitivity' || step.by === 'triage' ? { label: null, code: null, text: step.reason } : { label: 'Rule', code: step.by.replace(/^[a-z0-9-]+:/, ''), text: step.reason };
 			if (step.step === 'person') return { label: 'Decided', code: null, text: step.reason };
 			const model = step.by.replace(/^anthropic\//, '').replace(/^claude-/, 'Claude ').replace(/-(\d+)\.(\d+)$/, ' $1.$2').replace(/-/g, ' ');
-			return { label: step.step === 'sample-check' ? `Sample check, ${model}` : model.replace(/\b(haiku|opus|sonnet)\b/, (word) => word[0].toUpperCase() + word.slice(1)), code: null, text: step.reason };
+			return { label: step.step === 'sample-check' ? `Sample check, ${model}` : model.replace(/\b(haiku|opus|sonnet)\b/, (word) => capitalized(word)), code: null, text: step.reason };
 		});
 	}
 

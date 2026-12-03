@@ -13,15 +13,11 @@ import { error } from '@sveltejs/kit';
 import { portraits } from 'virtual:portraits';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import type { RequestHandler } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = false;
 
 const largestImage = 5 * 1024 * 1024;
-
-async function hexDigest(bytes: ArrayBuffer): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', bytes);
-	return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-}
 
 async function fetchReviewedCopy(link: string, sha256: string): Promise<ArrayBuffer | undefined> {
 	try {
@@ -29,7 +25,7 @@ async function fetchReviewedCopy(link: string, sha256: string): Promise<ArrayBuf
 		if (!response.ok) return undefined;
 		const bytes = await response.arrayBuffer();
 		if (bytes.byteLength > largestImage) return undefined;
-		return (await hexDigest(bytes)) === sha256 ? bytes : undefined;
+		return (await sha256Hex(bytes)) === sha256 ? bytes : undefined;
 	} catch {
 		// expected: a portrait that cannot be fetched, or no longer matches the reviewed copy, is not shown.
 		return undefined;
@@ -45,7 +41,7 @@ export const GET: RequestHandler = async ({ params }) => {
 	const stored = bucket ? await bucket.get(portrait.key) : null;
 	if (stored) {
 		const storedBytes = await stored.arrayBuffer();
-		if ((await hexDigest(storedBytes)) === portrait.sha256) bytes = storedBytes;
+		if ((await sha256Hex(storedBytes)) === portrait.sha256) bytes = storedBytes;
 	}
 	if (!bytes) {
 		if (!portrait.link) error(404, 'No picture is shown for this page.');

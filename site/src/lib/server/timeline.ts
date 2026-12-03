@@ -45,6 +45,7 @@ import { opinionsSourceKey, tribalCourtOpinions } from './tribal-court-opinions.
 import { lawNames } from '../law-names.ts';
 import { isLawRecord, recordPageLink } from './law-records.ts';
 import { savedCopyFor } from './markdown.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** The heading the timeline's sources are filed under in a page's References list. */
 export const timelineHeading = 'Timeline';
@@ -154,12 +155,11 @@ export function landTitle(area: string, detail: string | undefined): { title: st
  * "Agreement for state police commissions …" with New Mexico State Police reads "Agreement with New Mexico State Police, State police commissions …".
  */
 export function agreementTitle(agreement: string | undefined, party: string): { title: string; citation?: string } {
-	const capital = (text: string) => text.charAt(0).toLocaleUpperCase('en-US') + text.slice(1);
 	if (!agreement) return { title: `Agreement with ${party}` };
 	const covering = /^Agreement for (.+)$/i.exec(agreement);
-	if (covering) return { title: `Agreement with ${party}`, citation: capital(covering[1]) };
+	if (covering) return { title: `Agreement with ${party}`, citation: capitalized(covering[1]) };
 	const parenthetical = /^(.*?)\s*\(([^)]*)\)$/.exec(agreement);
-	if (parenthetical) return { title: `${parenthetical[1]} with ${party}`, citation: capital(parenthetical[2]) };
+	if (parenthetical) return { title: `${parenthetical[1]} with ${party}`, citation: capitalized(parenthetical[2]) };
 	return { title: `${agreement} with ${party}` };
 }
 

@@ -20,7 +20,8 @@ import {
 import { fileScans, requestScan, scanStatusWords } from './file-scans.ts';
 import { newIdentifier } from './identifiers.ts';
 import { addParticipant, createMeeting, meetingRecordings, refreshParticipantToken, type Fetcher, type RemoteRecording, type VideoRoomSettings } from './realtime-kit.ts';
-import { randomToken, sha256 } from './sign-in-secrets.ts';
+import { randomToken } from './sign-in-secrets.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface VideoRoom {
 	identifier: string;
@@ -298,7 +299,7 @@ export async function createInvite(
 			`INSERT INTO video_room_invites (identifier, room_identifier, name, role, token_hash, created_by, created_at)
 			 VALUES (?, ?, ?, ?, ?, ?, ?)`
 		)
-		.bind(identifier, input.room, input.name.trim().slice(0, 120) || 'Guest', input.role, await sha256(secret), input.createdBy, time.toISOString())
+		.bind(identifier, input.room, input.name.trim().slice(0, 120) || 'Guest', input.role, await sha256Hex(secret), input.createdBy, time.toISOString())
 		.run();
 	return { identifier, secret };
 }
@@ -313,7 +314,7 @@ export async function inviteBySecret(database: D1Database, room: string, secret:
 	return (
 		(await database
 			.prepare(`SELECT ${inviteColumns} FROM video_room_invites WHERE room_identifier = ? AND token_hash = ?`)
-			.bind(room, await sha256(secret))
+			.bind(room, await sha256Hex(secret))
 			.first<RoomInvite>()) ?? undefined
 	);
 }

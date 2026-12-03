@@ -15,16 +15,12 @@ import { nationImages } from 'virtual:nation-images';
 import type { ServableImage } from '#lib/official-images.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import type { RequestHandler } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = false;
 
 /** Larger files are not seals or logos; refusing them keeps the Worker within its limits. */
 const largestImage = 5 * 1024 * 1024;
-
-async function hexDigest(bytes: ArrayBuffer): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', bytes);
-	return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-}
 
 /** The image from the nation's website, or undefined unless it matches the reviewed copy. */
 async function fetchFromNation(image: ServableImage): Promise<ArrayBuffer | undefined> {
@@ -38,7 +34,7 @@ async function fetchFromNation(image: ServableImage): Promise<ArrayBuffer | unde
 		if (length > largestImage) return undefined;
 		const bytes = await response.arrayBuffer();
 		if (bytes.byteLength > largestImage) return undefined;
-		return (await hexDigest(bytes)) === image.sha256 ? bytes : undefined;
+		return (await sha256Hex(bytes)) === image.sha256 ? bytes : undefined;
 	} catch {
 		// expected: a picture that cannot be fetched, or no longer matches the reviewed copy, is not shown.
 		return undefined;
@@ -56,7 +52,7 @@ export const GET: RequestHandler = async ({ params }) => {
 	const stored = await bucket.get(image.key);
 	if (stored) {
 		const storedBytes = await stored.arrayBuffer();
-		if ((await hexDigest(storedBytes)) === image.sha256) bytes = storedBytes;
+		if ((await sha256Hex(storedBytes)) === image.sha256) bytes = storedBytes;
 	}
 	if (!bytes) {
 		bytes = await fetchFromNation(image);
