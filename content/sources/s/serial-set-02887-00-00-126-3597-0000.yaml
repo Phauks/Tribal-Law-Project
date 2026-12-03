@@ -57,3 +57,7 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260705154444/https://www.govinfo.gov/app/details/SERIALSET-02887_00_00-126-3597-0000
+  captured: '2026-07-05'

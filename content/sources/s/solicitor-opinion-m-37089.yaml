@@ -51,3 +51,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the Solicitor''s index was read: https://www.doi.gov/solicitor/opinions'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260818130617/https://www.doi.gov/sites/default/files/documents/2026-05/m-37089.pdf
+  captured: '2026-08-18'

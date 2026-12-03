@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260218144558/https://www.epa.gov/system/files/documents/2022-06/Chemehuevi%20Decision%20Document_05.2022.pdf
+  captured: '2026-02-18'

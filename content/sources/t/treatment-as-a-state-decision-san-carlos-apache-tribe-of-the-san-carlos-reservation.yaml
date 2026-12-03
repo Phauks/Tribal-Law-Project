@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260219025431/https://www.epa.gov/sites/default/files/2020-04/documents/final-version-dd-san-carlos-303-401-tas-2.24.20-003.pdf
+  captured: '2026-02-19'

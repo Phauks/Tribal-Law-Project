@@ -16,7 +16,10 @@ citation:
       - 24
 original_link: https://www2.census.gov/geo/tiger/TIGER2025/TBG/
 retrieved: '2026-11-24'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261124193426/https://www2.census.gov/geo/tiger/TIGER2025/TBG/
+  captured: '2026-11-24'
 file:
   storage_key: census-boundaries/census-tiger-2025-tribal-block-groups.zip
   checksum: 638d0447736cb5f2c094023500c705a52a1a5673f28d81a47ae9beeed13040a5

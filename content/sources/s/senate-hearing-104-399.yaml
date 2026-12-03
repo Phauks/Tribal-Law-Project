@@ -58,3 +58,7 @@ review:
   - check: citation
     result: missing
     detail: 'GovInfo metadata only: GOVPUB-Y4_IN2_11-2596c9d319304bc9e884c256749082bb'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261202021441/https://www.govinfo.gov/app/details/GOVPUB-Y4_IN2_11-2596c9d319304bc9e884c256749082bb
+  captured: '2026-12-02'

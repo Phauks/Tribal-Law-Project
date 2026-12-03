@@ -58,3 +58,7 @@ review:
   - check: citation
     result: missing
     detail: 'GovInfo metadata only: GOVPUB-Y4_F49-PURL-LPS61143'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260726130024/https://www.govinfo.gov/app/details/GOVPUB-Y4_F49-PURL-LPS61143
+  captured: '2026-07-26'

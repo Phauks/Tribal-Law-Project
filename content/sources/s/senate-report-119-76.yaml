@@ -64,3 +64,7 @@ review:
   - check: citation
     result: missing
     detail: 'GovInfo metadata only: CRPT-119srpt76'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260727152504/https://www.govinfo.gov/app/details/CRPT-119srpt76/
+  captured: '2026-07-27'
