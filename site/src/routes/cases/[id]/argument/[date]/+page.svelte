@@ -13,7 +13,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
-	import Download from '@lucide/svelte/icons/download';
 	import Info from '@lucide/svelte/icons/info';
 	import Mic from '@lucide/svelte/icons/mic';
 	import Pause from '@lucide/svelte/icons/pause';
@@ -24,6 +23,8 @@
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { clock, initials, partAt, turnAt, type TimedTurn } from '#lib/case-arguments.ts';
+	import { ownTranscriptNote, transcriptFileName, transcriptFormats, transcriptSavedName } from '#lib/argument-document.ts';
+	import { pageFilesOnScreen } from '#lib/page-files-on-screen.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -34,16 +35,7 @@
 		{ label: data.name, href: `/cases/${data.key}` }
 	]);
 	const own = $derived(day.made === 'speech recognition');
-	const ownReason = $derived(
-		day.transcripts.length
-			? 'The Court’s transcript of this argument is a scan whose speakers could not be read; it can be downloaded as a PDF.'
-			: day.date < '1968-10-07'
-				? 'The Court kept no official transcript before 1968.'
-				: 'The Court’s lists have no transcript of this argument.'
-	);
-	const ownNote = $derived(
-		`${ownReason} The project made this one from the recording with the ${day.model} speech recognition model. It has not been checked against the recording and has errors; speakers are not marked.`
-	);
+	const ownNote = $derived(ownTranscriptNote(day));
 	const partial = $derived(day.span[0] > 30 || day.span[1] < day.total - 30);
 	// Turns of the transcript that the recording does not hold: it begins or ends partway through the argument.
 	const heard = $derived(data.turns.flatMap((turn, index) => (turn.missing ? [] : [index])));
@@ -96,6 +88,44 @@
 	const matches = $derived(shown.filter(Boolean).length);
 
 	const partUrl = (index: number) => `${day.path}/audio/${day.parts[index].number}.mp3`;
+
+	// The recording and the transcripts, in the masthead's Download menu with every other file the site offers
+	// (Trevor asked on Dec. 3, 2026 that they not use a different way of downloading than the rest, and that our
+	// copy of the transcript be offered too).
+	const savedStem = $derived(`${data.name} argued ${day.date}`.replace(/[^A-Za-z0-9 ._-]/g, ''));
+	$effect(() => {
+		pageFilesOnScreen.path = day.path;
+		pageFilesOnScreen.files = [
+			{
+				label: 'The recording',
+				description: `The argument as the ${day.source === 'Supreme Court' ? 'Court' : 'National Archives'} recorded it${day.parts.length > 1 ? `, in ${day.parts.length} parts` : ''}`,
+				kind: 'recording',
+				links: day.parts.map((part, index) => ({ format: day.parts.length > 1 ? `MP3, part ${part.number}` : 'MP3', link: partUrl(index), name: `${savedStem}${day.parts.length > 1 ? ` part ${part.number}` : ''}.mp3` }))
+			},
+			{
+				label: 'Our copy of the transcript',
+				description: own
+					? `Made from the recording with speech recognition (${day.model}); not checked, and speakers are not marked`
+					: 'The Court’s transcript as this page shows it, each turn with its time in the recording',
+				kind: 'transcript',
+				links: transcriptFormats.map((format) => ({ format: format.format, link: `${day.path}/${transcriptFileName(data.key, day.date, format.extension)}`, name: transcriptSavedName(data.name, day.date, format.extension) }))
+			},
+			...(day.transcripts.length
+				? [
+						{
+							label: 'The Court’s transcript',
+							description: 'As the Supreme Court published it',
+							kind: 'transcript' as const,
+							links: day.transcripts.map((transcript) => ({ format: day.transcripts.length > 1 ? `PDF, No. ${transcript.docket}` : 'PDF', link: transcript.link, name: `${savedStem} Supreme Court transcript${day.transcripts.length > 1 ? ` No ${transcript.docket}` : ''}.pdf` }))
+						}
+					]
+				: [])
+		];
+		return () => {
+			pageFilesOnScreen.path = '';
+			pageFilesOnScreen.files = [];
+		};
+	});
 
 	function justiceOf(turn: TimedTurn) {
 		return turn.role === 'justice' ? day.bench.find((justice) => turn.speaker.endsWith(` ${justice.surname}`)) : undefined;
@@ -220,12 +250,6 @@
 			<span>Oral argument · {day.when} · {clock(day.total)}</span>
 			<span class="ap-seg" role="group" aria-label="Recording"><button type="button" aria-pressed="true">{day.source}</button></span>
 			<span class="ap-files">
-				{#if day.parts.length === 1}
-					<a href={partUrl(0)} download title="Download the recording"><Download size={18} aria-hidden="true" />.mp3</a>
-				{:else}
-					{#each day.parts as part, index (part.key)}<a href={partUrl(index)} download title="Download part {part.number} of {day.parts.length} of the recording"><Download size={18} aria-hidden="true" />.mp3 <small>{part.number}</small></a>{/each}
-				{/if}
-				{#each day.transcripts as transcript (transcript.link)}<a href={transcript.link} title="Download the official transcript{day.transcripts.length > 1 ? ` (No. ${transcript.docket})` : ''}"><Download size={18} aria-hidden="true" />.pdf</a>{/each}
 				<details class="ap-verify">
 					<summary title="Verify file (SHA-256)" aria-label="Verify file"><ShieldCheck size={18} aria-hidden="true" /></summary>
 					<div class="ap-verify-menu">
@@ -320,7 +344,7 @@
 										<div class="name">{counsel.name}{#if counselSpeaking === counsel.name}<span class="pill"><Mic size={14} strokeWidth={2.2} aria-hidden="true" /> Speaking</span>{/if}</div>
 										{#if counsel.title || counsel.for}<div class="for">{counsel.title ?? ''}{counsel.title && counsel.for ? ', ' : ''}{counsel.for ? `for ${counsel.for}` : ''}</div>{/if}
 										{#if counsel.parties.length}<div class="parties">{#each counsel.parties as party (party.name)}<span>{#if party.image}<img src={party.image} alt="" />{/if}{party.name}</span>{/each}</div>{/if}
-										{#if counsel.times.length}<div class="times">{#each counsel.times as time, index (time)}<a href="#t={time}" onclick={(event) => { event.preventDefault(); seek(time); }}>{index ? 'Rebuttal' : 'Argues at'} {clock(time)}</a>{/each}</div>{/if}
+										{#if counsel.times.length}<div class="times">{#each counsel.times as time, index (time)}<a href="#t={time}" onclick={(event) => { event.preventDefault(); seek(time); }}>{index ? 'Rebuttal' : 'Argument'}: {clock(time)}</a>{/each}</div>{/if}
 										{#if counsel.source}<div class="for"><a href={counsel.source}>Named in the United States Reports</a></div>{/if}
 									</div>
 								</div>

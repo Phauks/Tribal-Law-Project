@@ -3,6 +3,9 @@ import { clock, initials, partAt, turnAt } from '#lib/case-arguments.ts';
 import { argumentDays } from '#lib/server/case-arguments.ts';
 import { withArgumentLine } from '#lib/server/case-pages.ts';
 import { sources } from '#lib/server/content.ts';
+import { transcriptDocument, transcriptFileName, transcriptSavedName } from '#lib/argument-document.ts';
+import { pageOpenDocument, pageWord } from '#lib/office-documents.ts';
+import { pageMarkdown } from '#lib/page-markdown.ts';
 
 vi.mock('virtual:source-citations', () => ({ sourceCitations: {} }));
 vi.mock('virtual:essay-library', () => ({ essaysInGit: {} }));
@@ -67,5 +70,38 @@ describe('argument days from the records', () => {
 		const facts = withArgumentLine([['Argued', 'December 1, 2015'], ['Decided', 'January 25, 2016']], days);
 		expect(facts.map(([label]) => label)).toEqual(['Argued', 'Oral argument', 'Decided']);
 		expect(facts[1][1]).toContain(`href="/cases/${record.key}/argument/`);
+	});
+});
+
+describe('our copy of the transcript', () => {
+	const day = { when: 'Apr. 1, 2026', date: '2026-04-01', made: 'official transcript' as const, model: 'Whisper small.en', source: 'Supreme Court', transcripts: [], counsel: [{ name: 'D. John Sauer', for: 'the Petitioners', parties: [], times: [5] }] };
+	const transcript = {
+		sections: [{ label: 'Argument', counsel: 'D. John Sauer', t: 5, turn: 1 }],
+		turns: [
+			{ t: 0, speaker: 'Chief Justice Roberts', role: 'justice' as const, text: 'We will hear argument first this morning.' },
+			{ t: 5, speaker: 'General Sauer', role: 'counsel' as const, text: 'Mr. Chief Justice, and may it please the Court.' },
+			{ t: 0, speaker: 'Justice Thomas', role: 'justice' as const, text: 'Gone.', missing: true }
+		]
+	};
+	const document = transcriptDocument({ name: 'Trump v. Barbara', day, transcript, address: 'https://example.org/a', siteName: 'Tribal Law Project', made: new Date('2026-12-03T00:00:00Z') });
+
+	it('gives each turn its speaker and time, under the counsel’s heading', () => {
+		const markdown = pageMarkdown(document);
+		expect(markdown).toContain('# *Trump v. Barbara*, oral argument, Apr. 1, 2026');
+		expect(markdown).toContain('## Argument of D. John Sauer, for the Petitioners');
+		expect(markdown).toContain('**General Sauer** (0:05)');
+		expect(markdown).toContain('**Justice Thomas** (not in the recording)');
+		expect(markdown).toContain('each turn timed against the Court’s recording by the Tribal Law Project');
+		expect(markdown.indexOf('**Chief Justice Roberts**')).toBeLessThan(markdown.indexOf('## Argument of'));
+	});
+
+	it('names the file by the case and day', () => {
+		expect(transcriptFileName('trump-v-barbara', '2026-04-01', 'docx')).toBe('trump-v-barbara-argument-2026-04-01-transcript.docx');
+		expect(transcriptSavedName('Trump v. Barbara', '2026-04-01', 'md')).toBe('Trump v. Barbara argued 2026-04-01 transcript.md');
+	});
+
+	it('writes Word and OpenDocument files', () => {
+		expect(pageWord(document).length).toBeGreaterThan(1000);
+		expect(pageOpenDocument(document).length).toBeGreaterThan(1000);
 	});
 });

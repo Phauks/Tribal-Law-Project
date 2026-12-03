@@ -66,6 +66,8 @@ export interface PageFileLink {
 	/** The file format as readers know it, such as "CSV" or "JSON". */
 	format: string;
 	link: string;
+	/** The name the file is saved under, where the address's own last part says too little ("1.mp3"). */
+	name?: string;
 }
 
 /** A file the page offers, in one or more formats. The menu shows one row for it, with a button for each format. */
@@ -75,7 +77,7 @@ export interface PageFile {
 	/** One line on what the file is for. */
 	description: string;
 	/** Picks the icon and the group the menu lists the file under. */
-	kind: 'data' | 'table' | 'sources' | 'contact' | 'map';
+	kind: 'recording' | 'transcript' | 'data' | 'table' | 'sources' | 'contact' | 'map';
 	links: PageFileLink[];
 }
 
@@ -85,6 +87,8 @@ export interface PageFile {
  * a mapping program (Trevor asked on Nov. 23, 2026 that downloads be better separated).
  */
 export const fileGroups: { heading: string; kinds: PageFile['kind'][] }[] = [
+	// An argument's recording and transcripts (Trevor asked on Dec. 3, 2026 that they come from the same menu as the rest).
+	{ heading: 'This argument', kinds: ['recording', 'transcript'] },
 	{ heading: 'Data', kinds: ['data', 'table'] },
 	{ heading: 'Sources for a citation manager', kinds: ['sources'] },
 	{ heading: 'Contacts for an address book', kinds: ['contact'] },
