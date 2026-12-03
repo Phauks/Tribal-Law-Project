@@ -7,14 +7,44 @@
 	("we should be able to fully read the name in the left sidebar"). Runs of
 	sections no longer in force read as one quieter row. Nested rows step in
 	as the side column's other nested lists do (PR 575).
+
+	Its first row, "All chapters", opens the level above in the column the way
+	a file list opens the folder above, styled as one more row (Trevor chose on
+	Dec. 3, 2026, design/left-nav-title-25/file-row): the title's chapters,
+	the one being read marked; choosing it opens its sections again, and any
+	other chapter opens that chapter's page.
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import CornerLeftUp from '@lucide/svelte/icons/corner-left-up';
 	import Search from '@lucide/svelte/icons/search';
 	import type { CodeTree, CodeTreeItem } from '#lib/code-outline.ts';
 
 	let { tree, idSuffix }: { tree: CodeTree; idSuffix: string } = $props();
 	let list: HTMLUListElement | undefined = $state();
+	/** Showing the level above, such as the title's chapters, in place of the outline. */
+	let showingUp = $state(false);
+
+	// A new page opens on its own outline.
+	$effect(() => {
+		void tree;
+		showingUp = false;
+	});
+
+	/** Switches level and puts the keyboard on the row it came from: the chapter being read going up, the row that goes up coming back. */
+	function switchLevel(up: boolean) {
+		showingUp = up;
+		tick().then(() => {
+			const row = list?.querySelector<HTMLElement>(up ? '.here' : 'button.entry');
+			if (!row) return;
+			// The box that scrolls the column: the wide column's own, or the phone sheet's.
+			let column = row.parentElement;
+			while (column && !(column.scrollHeight > column.clientHeight && /auto|scroll/.test(getComputedStyle(column).overflowY))) column = column.parentElement;
+			if (column) column.scrollTop += row.getBoundingClientRect().top - column.getBoundingClientRect().top - column.clientHeight / 3;
+			row.focus({ preventScroll: Boolean(column) });
+		});
+	}
 
 	// With every name shown whole, a long chapter can push the section being read below the column's fold: bring it into view in the column, not the page.
 	$effect(() => {
@@ -54,14 +84,47 @@
 	{/if}
 {/snippet}
 
+{#if showingUp && tree.up}
+	<p class="level-title">{tree.up.title}</p>
+{/if}
 <form class="find" action={tree.find.link} method="get" role="search">
 	<label class="visually-hidden" for="code-find-{idSuffix}">{tree.find.label}</label>
 	<Search size={16} aria-hidden="true" />
 	<input id="code-find-{idSuffix}" name="find" type="search" placeholder={tree.find.label} autocomplete="off" />
 </form>
-<ul class="code-outline" bind:this={list}>
-	{#each tree.items as item, index (index)}<li>{@render row(item)}</li>{/each}
-</ul>
+{#if showingUp && tree.up}
+	<ul class="code-outline level-up" bind:this={list}>
+		{#each tree.up.items as item, index (index)}
+			<li>
+				{#if item.current}
+					<button type="button" class="entry here" class:gone={item.gone} onclick={() => switchLevel(false)}>
+						<span class="number">{item.number}</span>
+						<span class="name">{item.label}</span>
+						<ChevronRight size={14} aria-hidden="true" class="drill" />
+					</button>
+				{:else}
+					<a class="entry" class:gone={item.gone} href={item.link}>
+						<span class="number">{item.number}</span>
+						<span class="name">{item.label}</span>
+						<ChevronRight size={14} aria-hidden="true" class="drill" />
+					</a>
+				{/if}
+			</li>
+		{/each}
+	</ul>
+{:else}
+	<ul class="code-outline" bind:this={list}>
+		{#if tree.up}
+			<li>
+				<button type="button" class="entry" onclick={() => switchLevel(true)}>
+					<span class="number up"><CornerLeftUp size={16} aria-hidden="true" /></span>
+					<span class="name">{tree.up.label}</span>
+				</button>
+			</li>
+		{/if}
+		{#each tree.items as item, index (index)}<li>{@render row(item)}</li>{/each}
+	</ul>
+{/if}
 
 <style>
 	.find {
@@ -186,13 +249,49 @@
 		font-style: italic;
 	}
 
-	.entry[aria-current='page'] {
+	/* The level's name heads the column while it is open, in place of the chapter's (the side column's own heading, .local-title). */
+	.level-title {
+		margin: 0 0 var(--space-2);
+		color: var(--color-ink);
+		font-size: 1.15rem;
+		font-weight: var(--font-weight-bold);
+		line-height: 1.3;
+	}
+
+	:global(.local-column:has(.level-title) > .local-head) {
+		display: none;
+	}
+
+	/* A row that switches level is a button that reads as one more row. */
+	button.entry {
+		width: 100%;
+		border: 0;
+		background: none;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.number.up {
+		display: inline-flex;
+		align-self: center;
+	}
+
+	.entry :global(.drill) {
+		flex: none;
+		align-self: center;
+		color: var(--color-ink-muted);
+	}
+
+	.entry[aria-current='page'],
+	.entry.here {
 		background: var(--color-surface);
 		box-shadow: inset 3px 0 0 var(--color-action);
 		font-weight: 600;
 	}
 
-	.entry[aria-current='page'] .number {
+	.entry[aria-current='page'] .number,
+	.entry.here .number {
 		color: var(--color-ink);
 	}
 </style>

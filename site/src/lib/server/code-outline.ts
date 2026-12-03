@@ -189,6 +189,7 @@ function treeOf(chapter: Chapter, current?: PlacedSection): CodeTreeItem[] {
 }
 
 const findBox = { label: 'Find in Title 25', link: titleLink };
+const titleName = 'Title 25. Indians';
 /** Federal law's own page, which the trail of every page of Title 25 starts from. */
 export const federalLaw = { label: 'Federal law', href: '/laws' };
 
@@ -199,21 +200,30 @@ function chapterFamily(chapter: Chapter, current?: PlacedSection): PageFamily & 
 		short: current ? `${sectionLabel(current)} · Chapter ${chapter.number}` : `Chapter ${chapter.number}`,
 		link: chapterLink(chapter),
 		pages: [],
-		tree: { find: findBox, items: treeOf(chapter, current) }
+		tree: { find: findBox, items: treeOf(chapter, current), up: { label: 'All chapters', title: titleName, items: chapterRows(chapter) } }
 	};
+}
+
+
+/** Every chapter of the title as a row of the side column; `current` marks the one being read. */
+function chapterRows(current?: Chapter): CodeTreeItem[] {
+	return outline().chapters.map((chapter) => ({
+		number: `Ch. ${chapter.number}`,
+		label: chapter.heading,
+		link: chapterLink(chapter),
+		gone: !chapter.sections.some(inForce) || undefined,
+		current: chapter === current || undefined
+	}));
 }
 
 /** The side column on the Title 25 page: every chapter. */
 function titleFamily(): PageFamily & { tree: CodeTree } {
 	return {
-		title: 'Title 25. Indians',
+		title: titleName,
 		short: 'Title 25',
 		link: titleLink,
 		pages: [],
-		tree: {
-			find: findBox,
-			items: outline().chapters.map((chapter) => ({ number: `Ch. ${chapter.number}`, label: chapter.heading, link: chapterLink(chapter), gone: !chapter.sections.some(inForce) || undefined }))
-		}
+		tree: { find: findBox, items: chapterRows() }
 	};
 }
 
