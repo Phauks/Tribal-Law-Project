@@ -13,6 +13,7 @@
 import type { R2Bucket, R2Object, R2ObjectBody, R2Range } from '@cloudflare/workers-types/index.ts';
 import type { PublicCopy } from '../public-copies.ts';
 import { contentDisposition } from '../readable-file-names.ts';
+import { hexOf, sha256Hex } from '#lib/hex-digest.ts';
 
 /** A copy as it is served; `name` is the name a reader saves it under (src/lib/readable-file-names.ts). */
 export type ServableCopy = Pick<PublicCopy, 'key' | 'mediaType' | 'sha256' | 'bytes' | 'links' | 'charset'> & { name?: string };
@@ -36,15 +37,6 @@ export function mayFetchFrom(link: string): boolean {
 	return address.protocol === 'https:' && (address.hostname.endsWith('.gov') || address.hostname === 'gov');
 }
 
-export async function hexDigest(bytes: ArrayBuffer): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', bytes);
-	return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-}
-
-function hex(bytes: ArrayBuffer | undefined): string | undefined {
-	return bytes ? [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('') : undefined;
-}
-
 /**
  * Whether the bucket's object is the indexed file. Hashing every download
  * would slow each one, so the object's recorded SHA-256 (set when the Worker
@@ -52,7 +44,7 @@ function hex(bytes: ArrayBuffer | undefined): string | undefined {
  */
 export function isIndexedFile(object: R2Object, copy: ServableCopy): boolean {
 	if (object.size !== copy.bytes) return false;
-	const recorded = object.customMetadata?.sha256 ?? hex(object.checksums?.sha256);
+	const recorded = object.customMetadata?.sha256 ?? (object.checksums?.sha256 ? hexOf(object.checksums.sha256) : undefined);
 	return recorded === undefined || recorded === copy.sha256;
 }
 
@@ -77,7 +69,7 @@ export async function fetchOriginal(
 			const length = Number(response.headers.get('content-length') ?? 0);
 			if (length > largestFill) continue;
 			const bytes = await response.arrayBuffer();
-			if (bytes.byteLength === copy.bytes && (await hexDigest(bytes)) === copy.sha256) return { bytes, source: link };
+			if (bytes.byteLength === copy.bytes && (await sha256Hex(bytes)) === copy.sha256) return { bytes, source: link };
 		} catch {
 			// expected: try the next address.
 		}

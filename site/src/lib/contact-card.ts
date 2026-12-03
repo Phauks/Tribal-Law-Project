@@ -8,6 +8,7 @@
  */
 import type { CitationMark } from './citation-marks.ts';
 import { emailLink, mapSearchLink, phoneLink, webLink } from './contact-links.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 export type ContactKind =
 	| 'website'
@@ -174,7 +175,7 @@ export function titleCase(name: string): string {
 		.map((word, index) =>
 			index > 0 && minorWords.has(word.toLocaleLowerCase('en-US'))
 				? word.toLocaleLowerCase('en-US')
-				: word.charAt(0).toLocaleUpperCase('en-US') + word.slice(1)
+				: capitalized(word)
 		)
 		.join(' ');
 }
@@ -293,7 +294,7 @@ function row(fact: ContactFact, note: string | undefined): ContactRow {
 
 function labelFor(kind: string): string {
 	const words = kind.replace(/[-_]+/g, ' ').trim();
-	return words.charAt(0).toLocaleUpperCase('en-US') + words.slice(1);
+	return capitalized(words);
 }
 
 /** "https://dhhl.hawaii.gov/contact/" is on "dhhl.hawaii.gov". */

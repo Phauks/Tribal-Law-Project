@@ -17,9 +17,10 @@ import { builtPageData } from '#lib/server/page-data.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { servedCopy } from '#lib/server/copy-list.ts';
 import { copyLevel } from '#lib/server/nation-restrictions.ts';
-import { hexDigest } from '#lib/server/public-copy-serving.ts';
+
 import { opinionTexts, type CaseOpinionTexts } from '#lib/opinion-text.ts';
 import type { RequestHandler } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = false;
 
@@ -34,7 +35,7 @@ export const GET: RequestHandler = async ({ params, url }) => {
 	const stored = await bucket.get(copy.key);
 	const bytes = stored ? await stored.arrayBuffer() : undefined;
 	// Only the file indexed with the site: a copy replaced in the bucket before its deploy is not shown until then.
-	if (!bytes || bytes.byteLength !== copy.bytes || (await hexDigest(bytes)) !== copy.sha256) error(503, 'The opinions cannot be read right now.');
+	if (!bytes || bytes.byteLength !== copy.bytes || (await sha256Hex(bytes)) !== copy.sha256) error(503, 'The opinions cannot be read right now.');
 	const opinions = opinionTexts(new TextDecoder().decode(bytes));
 	if (opinions.length === 0) error(503, 'The opinions cannot be read right now.');
 	const body: CaseOpinionTexts = { opinions };

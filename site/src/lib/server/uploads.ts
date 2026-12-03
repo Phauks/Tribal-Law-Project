@@ -50,14 +50,8 @@ import { activityStatement } from './activity-log.ts';
 import { newIdentifier, newRequestReference, now } from './identifiers.ts';
 import { report } from './report.ts';
 import type { SignedInPerson } from './people.ts';
-import {
-	checkFileType,
-	fileFingerprint,
-	findHiddenContent,
-	pictureWithoutLocation,
-	sha256Hex,
-	type PieceFinding
-} from './upload-checks.ts';
+import { checkFileType, fileFingerprint, findHiddenContent, pictureWithoutLocation, type PieceFinding } from './upload-checks.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 /** A refusal the sender or reviewer should read, with the HTTP status to send. */
 export class UploadProblem extends Error {

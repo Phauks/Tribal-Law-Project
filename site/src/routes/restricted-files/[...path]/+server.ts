@@ -29,6 +29,7 @@ import {
 import { timelineCsv, type TimelineRow } from '#lib/timeline.ts';
 import { verifierNames } from '#lib/zip-verifiers.ts';
 import type { RequestHandler } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = false;
 
@@ -89,11 +90,6 @@ function plainRequest(address: URL, request: Request): Request {
 	return new Request(address, { method: 'GET', headers });
 }
 
-async function hex(content: Uint8Array): Promise<string> {
-	const digest = await crypto.subtle.digest('SHA-256', content as Uint8Array<ArrayBuffer>);
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
-}
-
 let zipCache: { key: string; zip: Uint8Array } | undefined;
 
 /**
@@ -120,7 +116,7 @@ async function filteredDataZip(restrictions: SiteRestrictions, assets: Assets, o
 	const sums: string[] = [];
 	for (const [name, content] of Object.entries(files)) {
 		if (name === 'SHA256SUMS.txt' || verifierNames.includes(name)) continue;
-		sums.push(`${await hex(content as Uint8Array)}  ${name}\n`);
+		sums.push(`${await sha256Hex(content as Uint8Array)}  ${name}\n`);
 	}
 	files['SHA256SUMS.txt'] = strToU8(sums.join(''));
 	const zip = zipSync(files, { level: 6 });

@@ -20,6 +20,7 @@ import { isoDate, shownExcerpts, shownFullText, shownTellings, storyIsShown } fr
 import { documentHistories, glossary, nations, readFrontMatterPage, repositoryRoot, storyRecords } from './content.ts';
 import { shownRecord } from './followable-build.ts';
 import { projectDocumentPage, projectDocuments } from './project-documents.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** Raise this when the fingerprints or texts below are worked out differently, so the change is not recorded as an edit to every page. */
 const historyFingerprintVersion = 1;
@@ -92,7 +93,7 @@ export function keyLabel(key: string): string {
 		.replace(/[_-]+/g, ' ')
 		.trim()
 		.toLowerCase();
-	return words.charAt(0).toUpperCase() + words.slice(1);
+	return capitalized(words);
 }
 
 /** A hash of each part of a page, with keys that show in the same part merged under one name. */
@@ -256,7 +257,7 @@ export function parseNamedLog(text: string): LoggedCommit[] {
 		const [merged, subject] = header.split('\t');
 		const match = subject?.match(/^(?:[a-z]+(?:\([^)]*\))?!?:\s*)?(.+?)\s*\(#\d+\)$/);
 		if (!match || Number.isNaN(Date.parse(merged))) continue;
-		const title = match[1].charAt(0).toUpperCase() + match[1].slice(1);
+		const title = capitalized(match[1]);
 		commits.push({ merged, title, files: rest.map((line) => line.trim()).filter(Boolean) });
 	}
 	return commits;

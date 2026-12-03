@@ -31,14 +31,7 @@ import {
 	type ProfileName
 } from '#lib/contributors.ts';
 import { languageOf } from '#lib/languages.ts';
-
-/** A trimmed, NFC-normalized form field, or null when empty. */
-function formText(form: FormData, name: string, maximum = 8000): string | null {
-	const value = form.get(name);
-	if (typeof value !== 'string') return null;
-	const trimmed = value.normalize('NFC').trim().slice(0, maximum);
-	return trimmed === '' ? null : trimmed;
-}
+import { formText } from './form-fields.ts';
 
 export interface NationChoice {
 	identifier: string;

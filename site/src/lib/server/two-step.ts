@@ -21,7 +21,7 @@
  */
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
 import { now } from './identifiers.ts';
-import { sha256 } from './sign-in-secrets.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 /* Base32 (RFC 4648), which authenticator apps use for the secret -------- */
 
@@ -317,7 +317,7 @@ export async function finishAuthenticatorSetUp(
 	const step = await matchingStep(secret, typed.replace(/\s+/g, ''), null, time);
 	if (step === undefined) return { outcome: 'wrong' };
 	const backupCodes = newBackupCodes();
-	const hashes = await Promise.all(backupCodes.map((code) => sha256(cleanBackupCode(code))));
+	const hashes = await Promise.all(backupCodes.map((code) => sha256Hex(cleanBackupCode(code))));
 	await database.batch([
 		database
 			.prepare(
@@ -339,7 +339,7 @@ export async function finishAuthenticatorSetUp(
 /** New backup codes in place of the old ones, which stop working. */
 export async function replaceBackupCodes(database: D1Database, accountIdentifier: string): Promise<string[]> {
 	const backupCodes = newBackupCodes();
-	const hashes = await Promise.all(backupCodes.map((code) => sha256(cleanBackupCode(code))));
+	const hashes = await Promise.all(backupCodes.map((code) => sha256Hex(cleanBackupCode(code))));
 	await database.batch(backupCodeStatements(database, accountIdentifier, hashes));
 	return backupCodes;
 }
@@ -421,7 +421,7 @@ export async function trySecondStep(
 				.prepare(
 					'UPDATE backup_codes SET used_at = ? WHERE account_identifier = ? AND code_hash = ? AND used_at IS NULL'
 				)
-				.bind(new Date(time).toISOString(), accountIdentifier, await sha256(clean))
+				.bind(new Date(time).toISOString(), accountIdentifier, await sha256Hex(clean))
 				.run();
 			accepted = meta.changes === 1;
 			usedBackupCode = accepted;

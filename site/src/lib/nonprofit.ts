@@ -8,6 +8,7 @@
  * Dates are calendar days written YYYY-MM-DD and compared as text. Every rule
  * below cites the source it was read from on Nov. 23, 2026.
  */
+import { addDays, daysInMonth } from './date-entry.ts';
 
 export const factNames = [
 	'legalName',
@@ -90,10 +91,6 @@ export function cleanFact(name: FactName, value: string): string | undefined {
 	return text.length <= 4000 ? text : undefined;
 }
 
-function daysInMonth(year: number, month: number): number {
-	return new Date(Date.UTC(year, month, 0)).getUTCDate();
-}
-
 function pad(value: number): string {
 	return String(value).padStart(2, '0');
 }
@@ -103,13 +100,6 @@ export function lastDayOf(year: number, month: number): string {
 	const carriedYear = year + Math.floor((month - 1) / 12);
 	const carriedMonth = ((month - 1) % 12) + 1;
 	return `${carriedYear}-${pad(carriedMonth)}-${pad(daysInMonth(carriedYear, carriedMonth))}`;
-}
-
-/** The same calendar day a number of days later (or earlier, when negative). */
-export function addDays(day: string, days: number): string {
-	const date = new Date(`${day}T00:00:00Z`);
-	date.setUTCDate(date.getUTCDate() + days);
-	return date.toISOString().slice(0, 10);
 }
 
 /** The same day one year later; February 29 becomes February 28. */

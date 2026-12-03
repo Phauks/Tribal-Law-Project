@@ -4,15 +4,12 @@
  * built into Workers. The approach follows the lead author's Grimbinder
  * project (worker/account/crypto.ts there).
  */
+import { hexOf } from '#lib/hex-digest.ts';
 
 function base64Url(bytes: Uint8Array): string {
 	let binary = '';
 	for (const byte of bytes) binary += String.fromCharCode(byte);
 	return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-function hex(buffer: ArrayBuffer): string {
-	return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /** An unguessable token: 32 random bytes (256 bits), written in base64url. */
@@ -30,11 +27,6 @@ export function randomCode(): string {
 	do crypto.getRandomValues(word);
 	while (word[0] >= ceiling);
 	return String(word[0] % limit).padStart(codeLength, '0');
-}
-
-/** SHA-256 as hex. Codes, links and session tokens are stored only this way. */
-export async function sha256(text: string): Promise<string> {
-	return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
 }
 
 /** Compares two hex hashes without stopping at the first difference. */
@@ -95,11 +87,11 @@ export async function passwordHash(
 		bits = await pbkdf2(bits, salt, rounds);
 		left -= rounds;
 	} while (left > 0);
-	if (!key) return hex(bits.buffer);
+	if (!key) return hexOf(bits.buffer);
 	const hmacKey = await crypto.subtle.importKey('raw', encoder.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, [
 		'sign'
 	]);
-	return hex(await crypto.subtle.sign('HMAC', hmacKey, bits));
+	return hexOf(await crypto.subtle.sign('HMAC', hmacKey, bits));
 }
 
 /**

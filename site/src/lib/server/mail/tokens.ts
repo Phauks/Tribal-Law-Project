@@ -10,6 +10,7 @@
  * unsubscribe+<token>@example.org must stay within the 64 characters an
  * address's local part may have (RFC 5321, section 4.5.3.1.1).
  */
+import { hexOf } from '#lib/hex-digest.ts';
 
 export type TokenKind = 'unsubscribe' | 'acknowledge' | 'file';
 
@@ -58,7 +59,7 @@ function uuidBytes(identifier: string): Uint8Array<ArrayBuffer> | null {
 }
 
 function uuidText(bytes: Uint8Array): string {
-	const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+	const hex = hexOf(bytes);
 	return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 

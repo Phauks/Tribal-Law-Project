@@ -17,6 +17,7 @@
  * These rules are pure, so the server, the Worker's page overlay, the pages
  * and the tests share them.
  */
+import { counted } from './word-forms.ts';
 
 export const restrictionKinds = ['laws', 'opinions', 'agreements'] as const;
 export type RestrictionKind = (typeof restrictionKinds)[number];
@@ -102,8 +103,8 @@ export interface RestrictableList {
 export function alwaysShownCount(counts: RestrictableList['alwaysShown']): string {
 	if (!counts) return '';
 	return [
-		counts.treaties > 0 ? plural(counts.treaties, 'treaty', 'treaties') : '',
-		counts.cases > 0 ? plural(counts.cases, 'case', 'cases') : ''
+		counts.treaties > 0 ? counted(counts.treaties, 'treaty', 'treaties') : '',
+		counts.cases > 0 ? counted(counts.cases, 'case', 'cases') : ''
 	]
 		.filter(Boolean)
 		.join(', ');
@@ -212,9 +213,6 @@ export function settingsChanges(
 	return changes;
 }
 
-function plural(count: number, one: string, many: string): string {
-	return count === 1 ? `1 ${one}` : `${count.toLocaleString('en-US')} ${many}`;
-}
 
 /** A change as one sentence of plain text, for the activity log. */
 export function describeRestrictionChange(change: RestrictionChange): string {
@@ -231,7 +229,7 @@ export function describeRestrictionChanges(changes: readonly RestrictionChange[]
 
 /** The kinds' counts the team's page shows: "10 documents", "121 opinions". */
 export function kindCount(kind: RestrictionKind, count: number): string {
-	return kind === 'opinions' ? plural(count, 'opinion', 'opinions') : plural(count, 'document', 'documents');
+	return kind === 'opinions' ? counted(count, 'opinion', 'opinions') : counted(count, 'document', 'documents');
 }
 
 /**
@@ -259,7 +257,7 @@ export function savingLines(changes: readonly RestrictionChange[], items: readon
 			const kind = change.target.slice(5) as RestrictionKind;
 			const count = change.count ?? 0;
 			if (count === 0) return [];
-			const noun = plural(count, ...kindNouns[kind]);
+			const noun = counted(count, ...kindNouns[kind]);
 			const where = kind === 'opinions' ? 'the Caselaw Access Project' : 'where the original is kept';
 			if (change.to === 'cite') return [{ before: `list ${noun} by citation, each linked to ${where}`, after: '' }];
 			if (change.to === 'hide') return [{ before: `stop listing ${noun}`, after: '' }];

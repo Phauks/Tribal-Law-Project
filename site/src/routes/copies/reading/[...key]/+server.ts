@@ -27,10 +27,11 @@ import { copyDetailsOf } from '#lib/server/copy-details.ts';
 import { servedCopy } from '#lib/server/copy-list.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { copyLevel } from '#lib/server/nation-restrictions.ts';
-import { hexDigest, savedFileName } from '#lib/server/public-copy-serving.ts';
+import { savedFileName } from '#lib/server/public-copy-serving.ts';
 import { reportHere } from '#lib/server/report-here.ts';
 import { textLinkPages } from '#lib/server/text-link-pages.ts';
 import type { RequestHandler } from './$types';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = false;
 
@@ -54,7 +55,7 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
 	const stored = await bucket.get(copy.key);
 	const bytes = stored ? await stored.arrayBuffer() : undefined;
 	// Only the file indexed with the site: a copy replaced in the bucket before its deploy is not shown until then.
-	if (!bytes || bytes.byteLength !== copy.bytes || (await hexDigest(bytes)) !== copy.sha256) error(503, 'The text cannot be read right now.');
+	if (!bytes || bytes.byteLength !== copy.bytes || (await sha256Hex(bytes)) !== copy.sha256) error(503, 'The text cannot be read right now.');
 	let words: string;
 	try {
 		words = new TextDecoder(copy.charset ?? 'utf-8').decode(bytes);

@@ -20,7 +20,8 @@
 import { essaysInGit } from 'virtual:essay-library';
 import type { D1Database, R2Bucket, R2Conditional } from '@cloudflare/workers-types/index.ts';
 import { mergeThreeWay } from '../essays/merge.ts';
-import { SaveConflict, readVersionText, saveVersion, sha256Hex, type VersionRow } from './essays.ts';
+import { SaveConflict, readVersionText, saveVersion, type VersionRow } from './essays.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface GitEssay {
 	identifier: string;
