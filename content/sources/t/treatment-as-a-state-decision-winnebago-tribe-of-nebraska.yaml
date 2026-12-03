@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260217111347/https://www.epa.gov/sites/default/files/2021-01/documents/final-tas-decision-document-rtc-winnebago-12-8-2020.pdf
+  captured: '2026-02-17'

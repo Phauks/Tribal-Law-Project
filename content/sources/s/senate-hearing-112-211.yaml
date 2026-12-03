@@ -60,3 +60,7 @@ review:
   - check: citation
     result: missing
     detail: 'GovInfo metadata only: CHRG-112shrg72392'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260810115217/https://www.govinfo.gov/app/details/CHRG-112shrg72392
+  captured: '2026-08-10'

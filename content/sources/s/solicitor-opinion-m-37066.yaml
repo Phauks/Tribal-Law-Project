@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the Solicitor''s index was read: https://www.doi.gov/solicitor/opinions'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260412124810/https://www.doi.gov/sites/default/files/m-37066-withdrawal-of-m37056-status-of-mineral-ownership-underlying-missouri-riverbed-w.in-boundaries-of-ft-berthold-indian-res.-nd-03.19.2021.pdf
+  captured: '2026-04-12'

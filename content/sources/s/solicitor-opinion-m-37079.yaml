@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the Solicitor''s index was read: https://www.doi.gov/solicitor/opinions'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260609172841/https://www.doi.gov/sites/default/files/documents/2024-02/m37079-partial-wd-m36975-and-clarification-trbl-jurisdiction-over-ak-native-allotments-2124.pdf
+  captured: '2026-06-09'
