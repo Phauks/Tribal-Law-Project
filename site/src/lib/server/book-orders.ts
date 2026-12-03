@@ -98,7 +98,7 @@ export async function readFileSet(bucket: R2Bucket, identifier: string): Promise
 export type BookFile = 'interior.pdf' | 'cover.pdf';
 
 /** A key that lets Lulu download one file of one set, and nothing else. */
-export function fileLinkKey(secret: string, fileSet: string, file: BookFile): Promise<string> {
+function fileLinkKey(secret: string, fileSet: string, file: BookFile): Promise<string> {
 	return hmacSha256Hex(secret, `books/${fileSet}/${file}`);
 }
 
@@ -153,7 +153,7 @@ export function priceParts(cost: CostCalculation, priceCents: number, marginCent
 	return parts;
 }
 
-export function dollarsToCents(amount: string): number {
+function dollarsToCents(amount: string): number {
 	const value = Number(amount);
 	if (!Number.isFinite(value) || value <= 0) throw new Error(`Not an amount: ${amount}`);
 	return Math.round(value * 100);
@@ -354,7 +354,7 @@ export async function recordPrinterRefusal(database: D1Database, identifier: str
 }
 
 /** The order status that follows from a Lulu print job status. */
-export function statusFromPrinter(printerStatus: string): string | undefined {
+function statusFromPrinter(printerStatus: string): string | undefined {
 	if (printerStatus === 'SHIPPED') return 'shipped';
 	if (printerStatus === 'REJECTED' || printerStatus === 'ERROR') return 'printer-refused';
 	if (printerStatus === 'CANCELED') return 'canceled';

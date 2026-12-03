@@ -11,6 +11,7 @@
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import { hideReasons } from '#lib/page-history.ts';
 	import { requestKindLabels, isRequestKind } from '#lib/requests.ts';
+	import { capitalized } from '#lib/word-forms.ts';
 
 	interface Hidden {
 		hideText: boolean;
@@ -33,7 +34,7 @@
 	/** "Hidden at a nation’s request" reads "At a nation’s request" in the list. */
 	function choiceLabel(label: string): string {
 		const rest = label.replace(/^Hidden:? /, '');
-		return rest.charAt(0).toLocaleUpperCase('en-US') + rest.slice(1);
+		return capitalized(rest);
 	}
 
 	const reasonChoices = Object.entries(hideReasons).map(([value, label]) => ({ value, label: choiceLabel(label) }));

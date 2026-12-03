@@ -10,7 +10,7 @@ import type { Ticket, TicketRequest } from './host-desk.ts';
 /** How the watcher names itself to every host, with a page explaining it. */
 export const watchUserAgent = 'TribalLawProjectWatch/1.0 (+https://triballawproject.org/about/watch)';
 /** Each request gives up after this long, so one slow host cannot hold up a run. */
-export const requestTimeoutMilliseconds = 30_000;
+const requestTimeoutMilliseconds = 30_000;
 /** The longest a run waits for a slot before it stops and leaves the rest for later. */
 export const longestWaitMilliseconds = 45_000;
 

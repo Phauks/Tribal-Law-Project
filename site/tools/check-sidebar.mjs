@@ -3,7 +3,7 @@
 // (SectionBar.svelte, design/section-menus), the
 // side column of where the reader is (SiteSidebar.svelte), the phone strip
 // and its sheets, a hidden column and the pages without JavaScript. Run
-// from site/ after `npm run build`:
+// from site/ after `bun run build`:
 //   node tools/check-sidebar.mjs
 //
 // The prerendered pages are served from the build output, as Cloudflare serves

@@ -38,7 +38,6 @@
 
 	let { data }: PageProps = $props();
 	const page = $derived(data.page);
-	const record = $derived(`tribes/${data.page.id}`);
 
 	// The Gaming Commission's enforcement actions table: Date, Type, Number,
 	// Document and Source (Trevor, Nov. 23, 2026). The Source column shows

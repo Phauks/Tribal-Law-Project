@@ -309,7 +309,7 @@ export async function createEvent(
 }
 
 /** Whether a change moves the event or changes how to get there. */
-export function changesTimeOrPlace(before: CalendarEvent, after: EventInput): boolean {
+function changesTimeOrPlace(before: CalendarEvent, after: EventInput): boolean {
 	return (
 		before.startsAt !== after.startsAt ||
 		before.endsAt !== after.endsAt ||
@@ -840,7 +840,7 @@ function offerStatement(database: D1Database, ticketIdentifier: string, time: Da
 }
 
 /** Offers each free seat on a ticket to the next person on its waitlist. Returns how many were offered. */
-export async function offerFreeSeats(database: D1Database, ticketIdentifier: string, time: Date = new Date()): Promise<number> {
+async function offerFreeSeats(database: D1Database, ticketIdentifier: string, time: Date = new Date()): Promise<number> {
 	const result = await offerStatement(database, ticketIdentifier, time).run();
 	return result.meta.changes;
 }
@@ -913,7 +913,7 @@ export async function registrationsOf(database: D1Database, eventIdentifier: str
 }
 
 /** Days after an event ends that people's access needs are kept. */
-export const accessNeedsKeptDays = 30;
+const accessNeedsKeptDays = 30;
 
 /** Empties access needs 30 days after each event ends. */
 export async function clearOldAccessNeeds(database: D1Database, time: Date = new Date()): Promise<number> {
@@ -933,7 +933,7 @@ export async function clearOldAccessNeeds(database: D1Database, time: Date = new
 // Emails due
 // ---------------------------------------------------------------------------
 
-export const messageKinds = ['registered', 'waitlisted', 'offered', 'day-before', 'starting-soon', 'changed', 'cancelled'] as const;
+const messageKinds = ['registered', 'waitlisted', 'offered', 'day-before', 'starting-soon', 'changed', 'cancelled'] as const;
 export type MessageKind = (typeof messageKinds)[number];
 
 export interface DueMessage {

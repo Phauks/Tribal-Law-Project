@@ -1,9 +1,10 @@
 // Words shown for nation record values (schemas/tribe.schema.json).
+import { capitalized } from '#lib/word-forms.ts';
 
 /** Turns an open-vocabulary value such as "court-of-appeals" into "Court of appeals". */
 export function humanize(value: string): string {
 	const words = value.replaceAll('-', ' ').replaceAll('_', ' ');
-	return words.charAt(0).toLocaleUpperCase('en-US') + words.slice(1);
+	return capitalized(words);
 }
 
 export const reviewStatusLabels: Record<string, { label: string; meaning: string }> = {
@@ -144,5 +145,5 @@ export function presenceNote(kinds: [kind: string, states: string[]][], states: 
 	const text = [...groups.values()]
 		.map((group) => `${group.kinds.join(' and ')} in ${where(group.states)}`)
 		.join('; ');
-	return text ? `${text.charAt(0).toLocaleUpperCase('en-US')}${text.slice(1)}` : undefined;
+	return text ? capitalized(text) : undefined;
 }

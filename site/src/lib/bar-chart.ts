@@ -44,7 +44,7 @@ export interface BarChartData {
 }
 
 /** The most slices a pie draws: one per color of the chart palette (chart-series-1 to 7). */
-export const pieSliceLimit = 7;
+const pieSliceLimit = 7;
 
 export interface PieSlice {
 	label: string;
@@ -100,7 +100,7 @@ export function slicePath(slice: Pick<PieSlice, 'start' | 'end'>, radius: number
 }
 
 /** Slices narrower than this, in turns, carry their number just outside the pie rather than on it. */
-export const numberInsideFrom = 0.08;
+const numberInsideFrom = 0.08;
 
 /**
  * Where a slice's number goes, on a pie of radius `radius` centered on (radius, radius): on the

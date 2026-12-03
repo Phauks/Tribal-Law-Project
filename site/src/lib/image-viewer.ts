@@ -25,7 +25,7 @@
 import { escapeHtml } from './escape-html.ts';
 
 /** The class every picture link that opens in the viewer carries. */
-export const imageViewerLinkClass = 'image-viewer-link';
+const imageViewerLinkClass = 'image-viewer-link';
 
 /** What a page can tell the viewer about a picture, besides its file and description. */
 export interface ImageViewerDetails {

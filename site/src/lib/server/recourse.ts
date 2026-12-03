@@ -19,23 +19,20 @@ import { displayName, recognitionLabel, stateName } from '../nation-labels.ts';
 import { recognitionFacetValues, type RecourseRow } from '../recourse.ts';
 import { methods, nations, publicCopyFor, publicCopyWithDigest, repositoryRoot } from './content.ts';
 import { copyPagePath } from '../public-copies.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** The second reader's verdicts that mean a person or second reader confirmed the row, or corrected it. */
 const checkedVerdicts = new Set(['confirm', 'change']);
 
-function sentenceCase(text: string): string {
-	return text.charAt(0).toLocaleUpperCase('en') + text.slice(1);
-}
-
 function spaced(slug: string): string {
-	return sentenceCase(slug.replaceAll('-', ' '));
+	return capitalized(slug.replaceAll('-', ' '));
 }
 
 let rowCache: RecourseRow[] | undefined;
 
 /** How Find recourse names a method, so a link can tick it there (src/lib/recourse.ts, recourseLink). */
 export function recourseMethodLabel(methodIdentifier: string): string {
-	return sentenceCase(methods().get(methodIdentifier)?.name ?? spaced(methodIdentifier));
+	return capitalized(methods().get(methodIdentifier)?.name ?? spaced(methodIdentifier));
 }
 
 export function recourseRows(): RecourseRow[] {
@@ -59,7 +56,7 @@ export function recourseRows(): RecourseRow[] {
 			recognition: recognitionFacetValues((record.recognition ?? []).map((fact) => fact.type)).map((type) =>
 				recognitionLabel(type)
 			),
-			method: sentenceCase(methodRecords.get(method)?.name ?? spaced(method)),
+			method: capitalized(methodRecords.get(method)?.name ?? spaced(method)),
 			subject: spaced(provision.subject_area || 'other'),
 			setting: provision.setting || 'other',
 			entry: provision.entry || 'not-stated',

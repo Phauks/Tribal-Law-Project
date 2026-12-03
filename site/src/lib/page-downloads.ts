@@ -86,7 +86,7 @@ export interface PageFile {
  * the page itself, what is data, what is for a citation manager and what is for an address book or
  * a mapping program (Trevor asked on Nov. 23, 2026 that downloads be better separated).
  */
-export const fileGroups: { heading: string; kinds: PageFile['kind'][] }[] = [
+const fileGroups: { heading: string; kinds: PageFile['kind'][] }[] = [
 	// An argument's recording and transcripts (Trevor asked on Dec. 3, 2026 that they come from the same menu as the rest).
 	{ heading: 'This argument', kinds: ['recording', 'transcript'] },
 	{ heading: 'Data', kinds: ['data', 'table'] },

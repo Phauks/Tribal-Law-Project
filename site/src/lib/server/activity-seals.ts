@@ -15,6 +15,7 @@
  */
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
 import { now } from './identifiers.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 interface EventForSeal {
 	sequence: number;
@@ -46,8 +47,7 @@ export async function sealOf(previous: string, entry: EventForSeal): Promise<str
 		entry.note,
 		entry.createdAt
 	]);
-	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+	return sha256Hex(canonical);
 }
 
 /**

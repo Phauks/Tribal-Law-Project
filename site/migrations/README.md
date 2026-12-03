@@ -16,7 +16,7 @@ Name a new migration for the time you write it, in UTC, and for what it does:
 Let the helper make the file, from `site/`:
 
 ```sh
-npm run database:new-migration -- "add file scans"
+bun run database:new-migration -- "add file scans"
 ```
 
 It picks the current UTC minute (the next free one if another migration already has it) and opens the file with two TODO lines to replace. Don't use `wrangler d1 migrations create`: it names a file one more than the largest number it finds, which no longer fits.
@@ -47,4 +47,4 @@ Run it yourself from the repository root: `python3 scripts/check_migrations.py -
 
 ## Applying
 
-Apply new migrations from `site/` with `npm run database:migrate:remote` (or `database:migrate:local` for the copy `npm run preview` uses); see [COLLABORATION.md](../COLLABORATION.md#database). When applying one by hand through a database console, run the file and then record its exact file name: `INSERT INTO d1_migrations (name) VALUES ('20261123T0430_add_file_scans.sql');`. Check `SELECT name FROM d1_migrations` first, since another person may have applied it already.
+Apply new migrations from `site/` with `bun run database:migrate:remote` (or `database:migrate:local` for the copy `bun run preview` uses); see [COLLABORATION.md](../COLLABORATION.md#database). When applying one by hand through a database console, run the file and then record its exact file name: `INSERT INTO d1_migrations (name) VALUES ('20261123T0430_add_file_scans.sql');`. Check `SELECT name FROM d1_migrations` first, since another person may have applied it already.

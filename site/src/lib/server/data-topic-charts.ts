@@ -22,6 +22,7 @@ import { SourceUses } from './source-uses.ts';
 import { federalBasis, federalBases, basisNotTraced, isNativeNation, listSection, listSections, recognitionStatus, recognitionStatuses, statusFacts, withoutFederalRecord, withoutFederalRecords } from './recognition-status.ts';
 import { courtPage, courtsWithPages } from './supreme-court-pages.ts';
 import { opinionsSourceKey, tribalCourtOpinions, type TribalCourtOpinion } from './tribal-court-opinions.ts';
+import { capitalized } from '#lib/word-forms.ts';
 
 /** The address of the page that lists what one bar counts. */
 export const chartRecordsPath = (chart: string, bar: string): string => `/nations/data/${chart}/${bar}`;
@@ -594,7 +595,7 @@ export function topicCharts(): BarChartData[] {
 			labelHeader: 'Topic',
 			valueHeader: 'Opinions',
 			source: opinionsSource,
-			bars: countBy(opinions, opinionTopicsShown).map(([topic, value]) => ({ label: topic.charAt(0).toUpperCase() + topic.slice(1), value, href: chartRecordsPath('tribal-opinions-by-topic', slugOf(topic)) }))
+			bars: countBy(opinions, opinionTopicsShown).map(([topic, value]) => ({ label: capitalized(topic), value, href: chartRecordsPath('tribal-opinions-by-topic', slugOf(topic)) }))
 		},
 		{
 			...dataChartNamed('tribal-opinions-by-nation'),

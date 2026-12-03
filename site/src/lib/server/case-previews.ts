@@ -25,7 +25,7 @@ function plainHolding(holding: string): string {
  * record (`case_box`, src/lib/essays/record-boxes.ts), or from a box an
  * essay still writes out in full.
  */
-export function boxHoldings(texts: Record<string, string>, records: SourceRecord[] = []): Record<string, string> {
+function boxHoldings(texts: Record<string, string>, records: SourceRecord[] = []): Record<string, string> {
 	const holdings: Record<string, string> = {};
 	for (const record of records) {
 		if (record.case_box?.holding?.trim()) holdings[record.key] = plainHolding(record.case_box.holding);

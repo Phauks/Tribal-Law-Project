@@ -15,7 +15,7 @@ export interface PublishedSiteText {
 	texts: Record<string, string>;
 }
 
-export const nothingPublished: PublishedSiteText = { publication: 0, texts: {} };
+const nothingPublished: PublishedSiteText = { publication: 0, texts: {} };
 
 /** The site's public address, from wrangler.jsonc, so it changes with the domain. */
 export function siteAddress(siteFolder: string): string {

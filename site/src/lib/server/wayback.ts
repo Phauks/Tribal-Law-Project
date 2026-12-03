@@ -6,6 +6,7 @@
  * Worker reads every minute.
  */
 import type { Fetcher, R2Bucket } from '@cloudflare/workers-types/index.ts';
+import { hostOf } from '#lib/document-text.ts';
 
 export const progressObject = 'wayback/progress.json';
 export const marksObject = 'wayback/marks.json';
@@ -61,15 +62,6 @@ async function writeWaybackMarks(bucket: R2Bucket, marks: WaybackMarks): Promise
 	await bucket.put(marksObject, JSON.stringify(marks), { httpMetadata: { contentType: 'application/json' } });
 }
 
-function hostOf(link: string): string {
-	try {
-		return new URL(link).hostname.replace(/^www\./, '');
-	} catch {
-		// expected: a link that is not a web address has no host.
-		return '';
-	}
-}
-
 /**
  * A Wayback Machine capture link of the original link, such as
  * https://web.archive.org/web/20261124174500/https://example.org/page, or
@@ -80,7 +72,7 @@ export function readCaptureLink(typed: string, originalLink: string): { capture:
 	if (!match) return { problem: 'Paste the Wayback link of the capture, which starts with https://web.archive.org/web/ and a 14-digit date.' };
 	const [, stamp, captured] = match;
 	if (hostOf(captured) !== hostOf(originalLink)) {
-		return { problem: `That capture is of ${hostOf(captured) || 'another site'}, not ${hostOf(originalLink)}.` };
+		return { problem: `That capture is of ${hostOf(captured) || 'another site'}, not ${hostOf(originalLink) ?? ''}.` };
 	}
 	return {
 		capture: {

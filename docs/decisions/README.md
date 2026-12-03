@@ -74,5 +74,6 @@ A record is never rewritten after it is accepted. A later record supersedes it a
 | [0066](0066-show-case-opinions-in-full-on-the-case-page.md) | Show a case's opinions in full on its page, read from the copy the site serves | Accepted |
 | [0067](0067-form-an-indigenous-advisory-council.md) | Form an Indigenous Advisory Council, starting with a small unpaid group | Accepted |
 | [0068](0068-store-the-text-of-state-statutes.md) | Store the text of the state statutes the site lists | Accepted |
+| [0069](0069-serve-the-gaming-compacts.md) | Serve the tribal-state gaming compacts | Accepted |
 
 Template: Status, Date, Context, Decision, Consequences, Sources.

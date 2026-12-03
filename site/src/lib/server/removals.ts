@@ -14,7 +14,7 @@ import path from 'node:path';
 import type { CitationMark } from '../citation-marks.ts';
 import { escapeHtml } from '../escape-html.ts';
 import { displayName, stateName } from '../nation-labels.ts';
-import { namesInWords, type RemovalArrow, type RemovalArrowStyle, type RemovalJourneyLine, type RemovalMove } from '../removal-journeys.ts';
+import { type RemovalArrow, type RemovalArrowStyle, type RemovalJourneyLine, type RemovalMove } from '../removal-journeys.ts';
 import { nations, repositoryRoot, sources } from './content.ts';
 import { isLawRecord, recordName } from './law-records.ts';
 import { SourceUses, type SourceEntry } from './source-uses.ts';

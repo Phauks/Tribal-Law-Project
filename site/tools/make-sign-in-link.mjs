@@ -9,11 +9,11 @@
  * works once, for one hour. It is printed here and stored in the database
  * only as a SHA-256 hash.
  *
- *   npm run sign-in-link -- person@example.com
- *   npm run sign-in-link -- person@example.com --local
- *   npm run sign-in-link -- person@example.com --site https://example.org
+ *   bun run sign-in-link -- person@example.com
+ *   bun run sign-in-link -- person@example.com --local
+ *   bun run sign-in-link -- person@example.com --site https://example.org
  *
- * --local writes to the copy of the database that `npm run preview` uses and
+ * --local writes to the copy of the database that `bun run preview` uses and
  * prints a link for http://localhost:8787. Without it, Wrangler writes to
  * the live database and needs to be signed in to Cloudflare.
  */
@@ -28,7 +28,7 @@ const site =
 	siteIndex >= 0 ? arguments_[siteIndex + 1] : local ? 'http://localhost:8787' : 'https://triballawproject.org';
 
 if (!email || !/^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/u.test(email)) {
-	console.error('Give the email address, for example: npm run sign-in-link -- person@example.com');
+	console.error('Give the email address, for example: bun run sign-in-link -- person@example.com');
 	process.exit(1);
 }
 

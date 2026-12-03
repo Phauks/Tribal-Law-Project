@@ -41,6 +41,7 @@
 	import TurnstileCheck, { turnstileResetEvent } from './TurnstileCheck.svelte';
 	import ErrorSummary from './ErrorSummary.svelte';
 	import PasswordInput from './PasswordInput.svelte';
+	import { hexOf } from '#lib/hex-digest.ts';
 
 	interface Props {
 		/** What the last form sent back, if anything. */
@@ -111,7 +112,7 @@
 		const asked = ++leakAsked;
 		try {
 			const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(password.normalize('NFC')));
-			const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+			const hash = hexOf(digest).toUpperCase();
 			const response = await fetch(`/sign-in/leaks?prefix=${hash.slice(0, 5)}`);
 			if (!response.ok) throw new Error(`The leak check answered ${response.status}`);
 			const suffix = hash.slice(5);

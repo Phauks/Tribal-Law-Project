@@ -15,9 +15,9 @@
  */
 import { allowEverything, crawlDelaySeconds, mayFetch, modelMayRead, type Robots } from './robots.ts';
 
-export const governmentSpacingSeconds = 5;
-export const otherSpacingSeconds = 30;
-export const robotsLifetimeMilliseconds = 24 * 3_600_000;
+const governmentSpacingSeconds = 5;
+const otherSpacingSeconds = 30;
+const robotsLifetimeMilliseconds = 24 * 3_600_000;
 const firstBackoffMilliseconds = 60_000;
 const longestBackoffMilliseconds = 6 * 3_600_000;
 
@@ -45,7 +45,7 @@ export function isGovernmentHost(host: string): boolean {
 	return /\.(gov|mil)$/i.test(host) || /(^|\.)(congress|uscourts|supremecourt)\.gov$/i.test(host);
 }
 
-export function defaultSpacingSeconds(host: string): number {
+function defaultSpacingSeconds(host: string): number {
 	return isGovernmentHost(host) ? governmentSpacingSeconds : otherSpacingSeconds;
 }
 
@@ -92,7 +92,7 @@ export function takeTicket(state: DeskState, request: TicketRequest, now: number
 }
 
 /** Reads a Retry-After header: seconds, or an HTTP date. */
-export function retryAfterMilliseconds(header: string | null, now: number): number | null {
+function retryAfterMilliseconds(header: string | null, now: number): number | null {
 	if (!header) return null;
 	const seconds = Number(header);
 	if (Number.isFinite(seconds) && seconds >= 0) return seconds * 1000;

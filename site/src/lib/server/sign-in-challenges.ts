@@ -8,14 +8,15 @@
  */
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
 import type { Cookies } from '@sveltejs/kit';
-import { randomToken, sha256 } from './sign-in-secrets.ts';
+import { randomToken } from './sign-in-secrets.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export type ChallengePurpose = 'passkey-sign-in' | 'passkey-add' | 'google' | 'microsoft';
 
-export const challengeMinutes = 10;
+const challengeMinutes = 10;
 
 /** One cookie for each purpose, so starting one kind does not cancel another. */
-export function challengeCookie(purpose: ChallengePurpose): string {
+function challengeCookie(purpose: ChallengePurpose): string {
 	return `__Host-challenge-${purpose}`;
 }
 
@@ -43,7 +44,7 @@ export async function startChallenge<Details>(
 				`INSERT INTO sign_in_challenges (handle_hash, purpose, details, account_identifier, created_at, expires_at)
 				 VALUES (?, ?, ?, ?, ?, ?)`
 			)
-			.bind(await sha256(handle), purpose, JSON.stringify(details), accountIdentifier, created.toISOString(), expires.toISOString())
+			.bind(await sha256Hex(handle), purpose, JSON.stringify(details), accountIdentifier, created.toISOString(), expires.toISOString())
 	]);
 	cookies.set(challengeCookie(purpose), handle, {
 		path: '/',
@@ -72,7 +73,7 @@ export async function takeChallenge<Details>(
 			`DELETE FROM sign_in_challenges WHERE handle_hash = ? AND purpose = ?
 			 RETURNING details, account_identifier AS accountIdentifier, expires_at AS expiresAt`
 		)
-		.bind(await sha256(handle), purpose)
+		.bind(await sha256Hex(handle), purpose)
 		.first<{ details: string; accountIdentifier: string | null; expiresAt: string }>();
 	if (!row || row.expiresAt < new Date().toISOString()) return undefined;
 	return { details: JSON.parse(row.details) as Details, accountIdentifier: row.accountIdentifier };

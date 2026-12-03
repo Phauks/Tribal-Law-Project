@@ -36,6 +36,7 @@
 	import { loadSearchRecords, type SearchRecords } from '#lib/search-records.ts';
 	import { loadSearchIndex, prepareSearchIndex, type SearchEntry } from '#lib/site-search.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
+	import { closeWhenLeft } from '#lib/close-when-left.ts';
 
 	let { identifier = 'site-search' }: { identifier?: string } = $props();
 
@@ -56,7 +57,6 @@
 	let input: HTMLInputElement | undefined = $state();
 	let opener: HTMLButtonElement | undefined = $state();
 	let panel: HTMLDivElement | undefined = $state();
-	let box: HTMLDivElement | undefined = $state();
 	/** The box's width, so a narrow box gets a short placeholder; and the phone bar's height, so the results start under it. */
 	let fieldWidth = $state(0);
 	let barHeight = $state(0);
@@ -207,25 +207,14 @@
 		list[next]?.focus();
 	}
 
-	// A click or focus outside the box and its results closes them.
-	function closeWhenLeft(event: FocusEvent) {
-		const next = event.relatedTarget as Node | null;
-		if (next && !box?.contains(next)) expanded = false;
-	}
-
-	function closeOnOutsideClick(event: MouseEvent) {
-		if (expanded && !box?.contains(event.target as Node)) expanded = false;
-	}
-
 	/** The results show under the box once there are words to show them for. */
 	const showResults = $derived(expanded && trimmed !== '' && (answer !== undefined || failed));
 </script>
 
-<svelte:document onclick={closeOnOutsideClick} />
 
 <!-- The box's keys and leaving it work from anywhere inside; the search box, results and buttons are the controls. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="site-search" class:is-open={expanded} bind:this={box} onkeydown={onKey} onfocusout={closeWhenLeft} style:--search-bar-height="{barHeight}px">
+<div class="site-search" class:is-open={expanded} onkeydown={onKey} {@attach closeWhenLeft(() => expanded, () => (expanded = false))} style:--search-bar-height="{barHeight}px">
 	{#if scripted}
 		<button
 			bind:this={opener}

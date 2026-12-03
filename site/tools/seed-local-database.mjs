@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Fills the LOCAL copy of the database, the one `npm run preview` and
+ * Fills the LOCAL copy of the database, the one `bun run preview` and
  * `wrangler dev` use, with a few made-up people and records, so the
  * workspace, account, events, uploads and requests pages have something to
  * show on this computer (README.md, "First run"). Run from site/:
  *
- *   npm run database:seed:local            apply the migrations, then add the fixtures
- *   npm run database:seed:local -- --code  print the fixture accounts' two-step code now
+ *   bun run database:seed:local            apply the migrations, then add the fixtures
+ *   bun run database:seed:local -- --code  print the fixture accounts' two-step code now
  *
  * It only ever passes --local to Wrangler, so it cannot reach the live
  * database. Every address is at example.org and every name says "Fixture".
@@ -108,7 +108,7 @@ export function executeLocally(statements) {
 	}
 }
 
-/** Applies the migrations to the local copy, as `npm run database:migrate:local` does. */
+/** Applies the migrations to the local copy, as `bun run database:migrate:local` does. */
 export function migrateLocally() {
 	wrangler(['d1', 'migrations', 'apply', databaseBinding], { quiet: true });
 }
@@ -457,12 +457,12 @@ async function main() {
 	await seed();
 	const note = writeDevelopmentVariables();
 	const width = Math.max(...Object.values(fixtureAccounts).map((account) => account.email.length));
-	console.log('The local database has the fixtures. Sign in at http://localhost:8787/sign-in (npm run preview) as:');
+	console.log('The local database has the fixtures. Sign in at http://localhost:8787/sign-in (bun run preview) as:');
 	for (const account of Object.values(fixtureAccounts)) {
 		console.log(`  ${account.email.padEnd(width)}  ${account.role ?? 'reader, no workspace access'}${account.twoStep ? ', two-step' : ''}`);
 	}
 	console.log(`Password for each: ${fixturePassword}`);
-	console.log(`Two-step code now: ${await currentCode()} (npm run database:seed:local -- --code prints it again later)`);
+	console.log(`Two-step code now: ${await currentCode()} (bun run database:seed:local -- --code prints it again later)`);
 	console.log(`Authenticator app: ${authenticatorLink(fixtureAuthenticatorSecret, fixtureAccounts.leadAuthor.email)}`);
 	if (note) console.log(note);
 }

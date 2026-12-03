@@ -4,6 +4,7 @@
 	import Breadcrumbs from './Breadcrumbs.svelte';
 	import type { StorySummary, StoryTag } from '#lib/server/stories.ts';
 	import CountBadge from './CountBadge.svelte';
+	import { capitalized } from '#lib/word-forms.ts';
 
 	let {
 		kind,
@@ -15,7 +16,7 @@
 		provisions?: { count: number; link: string };
 	} = $props();
 	const what = $derived(kind === 'methods' ? 'Method' : 'Topic');
-	const title = $derived(tag.name.charAt(0).toLocaleUpperCase('en-US') + tag.name.slice(1));
+	const title = $derived(capitalized(tag.name));
 </script>
 
 <svelte:head>

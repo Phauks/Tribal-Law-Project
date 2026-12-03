@@ -39,7 +39,7 @@ export interface Inbox {
 }
 
 /** How someone hears about an inbox's new mail: at once, in a daily summary, or not at all. */
-export const alertLevels = ['now', 'daily', 'none'] as const;
+const alertLevels = ['now', 'daily', 'none'] as const;
 export type AlertLevel = (typeof alertLevels)[number];
 
 export interface ManagedInbox extends Inbox {
@@ -59,7 +59,7 @@ interface InboxRow {
 }
 
 /** The roles that may be given an inbox or put on one. */
-export const inboxRoles = ['lead-author', 'editor', 'co-author', 'advisor'] as const;
+const inboxRoles = ['lead-author', 'editor', 'co-author', 'advisor'] as const;
 
 /** Local parts the inbox needs for itself. */
 const reservedLocalParts = new Set(['unsubscribe']);
@@ -144,7 +144,7 @@ export async function hasAnyInbox(context: Pick<MailContext, 'database'>, person
 }
 
 /** The catch-all inbox. There is always one; the migration makes it and it cannot be deleted. */
-export async function catchAllInbox(context: MailContext): Promise<Inbox | null> {
+async function catchAllInbox(context: MailContext): Promise<Inbox | null> {
 	const row = await context.database.prepare(`SELECT ${inboxColumns} FROM mail_inboxes i WHERE i.catch_all = 1`).first<InboxRow>();
 	return inboxFromOptionalRow(context, row);
 }
@@ -181,7 +181,7 @@ export async function inboxForAddress(context: MailContext, address: string): Pr
  * addresses the mail was sent to (info@ for mail to info@), or else the
  * inbox's main address.
  */
-export function replyFrom(context: MailContext, inbox: Inbox, projectAddress: string | null): string | null {
+function replyFrom(context: MailContext, inbox: Inbox, projectAddress: string | null): string | null {
 	const localPart = projectAddress ? projectLocalPart(context, projectAddress) : null;
 	const matched = localPart ? inbox.addresses.find((address) => address.startsWith(`${localPart}@`)) : undefined;
 	return matched ?? inbox.address;

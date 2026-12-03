@@ -18,12 +18,12 @@ import { NoAnswer, type ModelCall, type TriageAnswer, type TriageProvider, type 
 import type { SensitivityFlag } from './watcher.ts';
 
 /** At most this many candidates a minute; AI Gateway allows 200 requests a minute per gateway. */
-export const candidatesEachMinute = 10;
+const candidatesEachMinute = 10;
 /** A "not relevant" answer at least this sure closes the item without a person; anything less goes to review. */
-export const closeWhenSure = 0.85;
-export const sampleSize = 10;
+const closeWhenSure = 0.85;
+const sampleSize = 10;
 
-export function questionFor(candidate: StoredCandidate): TriageQuestion {
+function questionFor(candidate: StoredCandidate): TriageQuestion {
 	return {
 		candidate: candidate.identifier,
 		watcher: candidate.watcher,

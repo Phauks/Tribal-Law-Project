@@ -168,7 +168,7 @@ export function categoryOf(kind: string): { id: string; heading: string } {
 }
 
 /** A name compared without case, accents, punctuation or words in parentheses. */
-export function comparableName(name: string): string {
+function comparableName(name: string): string {
 	return name
 		.normalize('NFKD')
 		.replace(/[̀-ͯ]/g, '')

@@ -32,7 +32,7 @@ export type { EssayRecord } from './essay-library.ts';
 export type CaseNames = Record<string, { title: string; date: number[] }>;
 
 /** Where the build leaves every citation for itself (vite.config.ts, "essay-library"). */
-export const builtCitationsFile = path.join('.svelte-kit', 'essay-citations.json');
+const builtCitationsFile = path.join('.svelte-kit', 'essay-citations.json');
 
 let builtCitations: Record<string, string> | undefined;
 
@@ -60,7 +60,7 @@ export function citationOf(key: string): Promise<string | undefined> {
 }
 
 /** The box facts, case page, opinions and box parts of these keys; a key with none is left out. */
-export function essayRecordsFor(keys: Iterable<string>): Promise<Map<string, EssayRecord>> {
+function essayRecordsFor(keys: Iterable<string>): Promise<Map<string, EssayRecord>> {
 	return records.recordsFor(keys);
 }
 

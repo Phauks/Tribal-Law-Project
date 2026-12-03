@@ -17,7 +17,7 @@ export const listingLabels: Record<Listing, string> = {
  * initiative makes the cause easy to identify). Gifts toward it are the
  * earmark "books-for-nations".
  */
-export const initiativeName = 'Every Nation Initiative';
+const initiativeName = 'Every Nation Initiative';
 
 export const earmarks = ['needed-most', 'books-for-nations', 'large-format', 'research', 'hosting'] as const;
 export type Earmark = (typeof earmarks)[number];

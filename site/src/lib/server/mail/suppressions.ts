@@ -95,7 +95,7 @@ export async function listSuppressions(context: MailContext) {
  * the change as the address book does (contact_changes, with the row as it
  * was). Skipped when the address book's tables are not there yet.
  */
-export async function markBouncedInAddressBook(context: MailContext, email: string): Promise<number> {
+async function markBouncedInAddressBook(context: MailContext, email: string): Promise<number> {
 	try {
 		const { results } = await context.database
 			.prepare(`SELECT * FROM contact_methods WHERE method = 'email' AND value = ? AND status = 'current'`)

@@ -99,7 +99,7 @@ function componentDecorations(state: EditorState): DecorationSet {
 	return DecorationSet.create(doc, decorations);
 }
 
-export const componentFramesKey = new PluginKey('component-frames');
+const componentFramesKey = new PluginKey('component-frames');
 
 /** Frames and labels each block of the essay in the editor. */
 export function componentFrames(): Plugin {

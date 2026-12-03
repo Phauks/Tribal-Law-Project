@@ -122,12 +122,12 @@ export function filterNationPage(data: Data, restrictions: SiteRestrictions, nat
 }
 
 /** A nation's table of court opinions: hidden ones left out, cited ones without their Mentions. */
-export function filterOpinionsPage(data: Data, restrictions: SiteRestrictions): Data {
+function filterOpinionsPage(data: Data, restrictions: SiteRestrictions): Data {
 	return { ...data, opinions: filterOpinions((data.opinions as { key: string; topics: string[] }[]) ?? [], restrictions) };
 }
 
 /** One list of copies: hidden copies left out, cited ones linked to their originals. */
-export function filterCopiesPage(data: Data, restrictions: SiteRestrictions): Data {
+function filterCopiesPage(data: Data, restrictions: SiteRestrictions): Data {
 	return { ...data, copies: filterCopyRows((data.copies as Parameters<typeof filterCopyRows>[0]) ?? [], restrictions) };
 }
 

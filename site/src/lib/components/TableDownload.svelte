@@ -15,6 +15,7 @@
 	import { rowsToCsv, type TableColumn, type TableRow } from '#lib/tables/table-definition.ts';
 	import Download from '@lucide/svelte/icons/download';
 	import { saveFile } from '#lib/save-file.ts';
+	import { closeDetailsWhenLeft } from '#lib/close-when-left.ts';
 
 	let {
 		name,
@@ -72,24 +73,11 @@
 		save(rowsToSpreadsheet(columns, rows, location.origin, title) as Uint8Array<ArrayBuffer>, spreadsheetType, 'xlsx');
 	}
 
-	function onKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape' && details?.open) {
-			details.open = false;
-			details.querySelector('summary')?.focus();
-		}
-	}
-
-	function onWindowClick(event: MouseEvent) {
-		if (details?.open && !details.contains(event.target as Node)) details.open = false;
-	}
 </script>
 
-<svelte:window onclick={onWindowClick} />
-
 {#if interactive || csvHref || xlsxHref}
-	<!-- Escape closes the open list from anywhere inside; the <summary> and links are the controls. -->
-	<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-	<details class="table-download no-print" bind:this={details} onkeydown={onKeydown}>
+	<!-- Escape or a click outside closes the open list (closeDetailsWhenLeft); the <summary> and links are the controls. -->
+	<details class="table-download no-print" bind:this={details} {@attach closeDetailsWhenLeft}>
 		<summary aria-label="Download" title={label}>
 			<Download aria-hidden="true" size="1.25em" strokeWidth={1.75} />
 		</summary>

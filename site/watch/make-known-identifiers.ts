@@ -2,7 +2,7 @@
  * Writes the source watch's index of known identifiers
  * (src/lib/server/watch/known-build.ts) to known-identifiers.json beside this
  * file, for the watch Worker to bundle. Workers Builds runs it before each
- * deploy (npm run watch:index; site/watch/README.md). The file is not kept in
+ * deploy (bun run watch:index; site/watch/README.md). The file is not kept in
  * git.
  */
 import { writeFileSync } from 'node:fs';

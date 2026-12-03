@@ -4,7 +4,8 @@ import { deleteAccount } from '#lib/server/account-deletion.ts';
 import { allowances, pieceBytes, refusedByName } from '#lib/uploads.ts';
 import { activityHistoryFor } from '#lib/server/activity-log.ts';
 import { matchSignIn, type SignedInPerson } from '#lib/server/people.ts';
-import { fileFingerprint, sha256Hex } from '#lib/server/upload-checks.ts';
+import { fileFingerprint } from '#lib/server/upload-checks.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 import {
 	addUploadMessage,
 	addYoutubeLink,

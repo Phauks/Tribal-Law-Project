@@ -27,9 +27,9 @@ export const mapImagery = {
 
 export type MapImageryName = keyof typeof mapImagery;
 
-export const imageryMaximumZoom = 16;
+const imageryMaximumZoom = 16;
 
-export function isMapImageryName(name: string): name is MapImageryName {
+function isMapImageryName(name: string): name is MapImageryName {
 	return Object.hasOwn(mapImagery, name);
 }
 

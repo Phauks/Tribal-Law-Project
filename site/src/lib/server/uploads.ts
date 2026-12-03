@@ -50,14 +50,8 @@ import { activityStatement } from './activity-log.ts';
 import { newIdentifier, newRequestReference, now } from './identifiers.ts';
 import { report } from './report.ts';
 import type { SignedInPerson } from './people.ts';
-import {
-	checkFileType,
-	fileFingerprint,
-	findHiddenContent,
-	pictureWithoutLocation,
-	sha256Hex,
-	type PieceFinding
-} from './upload-checks.ts';
+import { checkFileType, fileFingerprint, findHiddenContent, pictureWithoutLocation, type PieceFinding } from './upload-checks.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 /** A refusal the sender or reviewer should read, with the HTTP status to send. */
 export class UploadProblem extends Error {
@@ -70,13 +64,13 @@ export class UploadProblem extends Error {
 }
 
 /** Pictures up to this size get a copy without location details; larger ones would strain the Worker. */
-export const largestPreviewBytes = 20 * 1024 * 1024;
+const largestPreviewBytes = 20 * 1024 * 1024;
 
 /** Withdrawn, declined and refused files are removed from the bucket after this many days. */
-export const keepDeclinedDays = 30;
+const keepDeclinedDays = 30;
 
 /** A file that stops arriving is given up after this many days, when the bucket drops its pieces. */
-export const unfinishedDays = 7;
+const unfinishedDays = 7;
 
 /** Statuses that count toward what an account has waiting. */
 const waitingForUs: readonly UploadStatus[] = [
@@ -810,7 +804,7 @@ async function deleteBytes(database: D1Database, bucket: R2Bucket, upload: Uploa
 // ---------------------------------------------------------------------------
 
 /** The bucket keys of an upload's stored copies: the file as sent and a picture's copy without location. */
-export function scannedKeys(upload: Pick<UploadRow, 'original_key' | 'preview_key'>): string[] {
+function scannedKeys(upload: Pick<UploadRow, 'original_key' | 'preview_key'>): string[] {
 	return [upload.original_key, upload.preview_key].filter((key): key is string => !!key);
 }
 
@@ -972,7 +966,7 @@ export interface IntakeOffer {
 }
 
 /** The notes about one pulled file: waiting, filed and declined. */
-export function intakeKeys(reference: string): string[] {
+function intakeKeys(reference: string): string[] {
 	return ['waiting', 'filed', 'declined'].map((stage) => `intake/${stage}/${reference}.json`);
 }
 

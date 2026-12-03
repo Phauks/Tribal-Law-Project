@@ -14,7 +14,3 @@ export function catalogByKey(): Map<string, SiteTextEntry> {
 	byKey ??= new Map(siteTextCatalog.map((entry) => [entry.key, entry]));
 	return byKey;
 }
-
-export function catalogEntries(): readonly SiteTextEntry[] {
-	return siteTextCatalog;
-}

@@ -14,7 +14,7 @@
  */
 
 /** Who may show a page in a frame: the site's own pages only. */
-export const publicFrameAncestors = "'self'";
+const publicFrameAncestors = "'self'";
 
 /**
  * The second policy: no plugins (object, embed), no <base> pointing links

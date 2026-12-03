@@ -48,8 +48,29 @@ def for_matching(link: str) -> str | None:
     return "https://" + re.sub(r"^https?://", "", link).split("#")[0]
 
 
+# A Library of Congress item page of the United States Reports, which the site reads as the scan's own address
+# (site/src/lib/reading-links.ts, officialReportLinks).
+LIBRARY_OF_CONGRESS_ITEM = re.compile(r"^https://www\.loc\.gov/item/usrep(\d{3})(\d{3,4}[a-z]?)/?$")
+STATUTE_TEXTS: dict[str, tuple[str, str]] = {}
+
+
+def official_report_links(record: dict) -> list[str]:
+    """The official report scans a record's reading links name, as the site finds them (officialReportLinks)."""
+    found = []
+    for entry in ((record.get("reading_links") or {}).get("links") or []):
+        link = entry.get("link", "")
+        item = LIBRARY_OF_CONGRESS_ITEM.match(link) if entry.get("site") == "library-of-congress" else None
+        if item:
+            name = f"usrep{item[1]}{item[2]}"
+            found.append(f"https://tile.loc.gov/storage-services/service/ll/usrep/usrep{item[1]}/{name}/{name}.pdf")
+        elif entry.get("site") == "supremecourt":
+            found.append(link)
+    return found
+
+
 def served_copies() -> tuple[dict, dict, dict]:
-    """Served copies by link (preferred kind first), by SHA-256, and the text taken from each scan, by the scan's key."""
+    """Served copies by link (preferred kind first), by SHA-256, and the text taken from each scan, by the scan's key.
+    Stored state statute texts, which the site finds by record key (content.ts storedStatuteText), go to STATUTE_TEXTS."""
     by_link: dict[str, tuple[str, str]] = {}
     by_digest: dict[str, tuple[str, str]] = {}
     scan_texts: dict[str, str] = {}
@@ -61,6 +82,10 @@ def served_copies() -> tuple[dict, dict, dict]:
                 continue
             if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
                 continue
+            if row["topic"] == "state-statutes":
+                for record_key in row["records"].split(";"):
+                    if record_key.strip():
+                        STATUTE_TEXTS.setdefault(record_key.strip(), (row["key"], row["media_type"]))
             links = [link for link in (for_matching(part) for part in row["link"].split()) if link]
             if not links:
                 continue
@@ -77,9 +102,9 @@ def served_copies() -> tuple[dict, dict, dict]:
 
 def record_state(record: dict, by_link: dict, by_digest: dict, scan_texts: dict) -> str:
     citation = record.get("citation") or {}
-    links = [entry.get("link", "") for entry in ((record.get("reading_links") or {}).get("links") or []) if entry.get("site") == "supremecourt"]
+    links = official_report_links(record)
     links += [record.get("original_link") or "", citation.get("URL") or ""]
-    copies = []
+    copies = [STATUTE_TEXTS[record["key"]]] if record.get("key") in STATUTE_TEXTS else []
     for link in links:
         matching = for_matching(link) if link else None
         if matching and matching in by_link:

@@ -50,7 +50,7 @@ export interface WorkspaceOrder extends OrderSummary {
 	makerMessage: string | null;
 }
 
-export const orderStatuses = ['awaiting-payment', 'paid', 'in-production', 'maker-refused', 'shipped', 'canceled', 'expired'] as const;
+const orderStatuses = ['awaiting-payment', 'paid', 'in-production', 'maker-refused', 'shipped', 'canceled', 'expired'] as const;
 export type OrderStatus = (typeof orderStatuses)[number];
 
 /** A short status for lists. */

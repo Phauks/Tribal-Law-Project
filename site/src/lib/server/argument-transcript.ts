@@ -9,7 +9,7 @@ import type { CasePage } from '#lib/server/case-pages.ts';
 import type { ArgumentDay, TimedTranscript } from '#lib/case-arguments.ts';
 import { builtPageData } from '#lib/server/page-data.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
-import { hexDigest } from '#lib/server/public-copy-serving.ts';
+import { sha256Hex } from '#lib/hex-digest.ts';
 
 export interface ArgumentTranscriptRead {
 	page: CasePage;
@@ -25,7 +25,7 @@ export async function readArgumentTranscript(id: string, date: string, url: URL)
 	if (!bucket) error(503, 'The transcript cannot be read right now.');
 	const stored = await bucket.get(day.timed.key);
 	const bytes = stored ? await stored.arrayBuffer() : undefined;
-	if (!bytes || bytes.byteLength !== day.timed.bytes || (await hexDigest(bytes)) !== day.timed.sha256) error(503, 'The transcript cannot be read right now.');
+	if (!bytes || bytes.byteLength !== day.timed.bytes || (await sha256Hex(bytes)) !== day.timed.sha256) error(503, 'The transcript cannot be read right now.');
 	const transcript = JSON.parse(new TextDecoder().decode(bytes)) as TimedTranscript;
 	return { page, day, transcript };
 }
