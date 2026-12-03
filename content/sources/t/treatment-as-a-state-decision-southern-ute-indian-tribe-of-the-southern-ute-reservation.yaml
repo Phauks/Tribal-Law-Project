@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260216175601/https://www.epa.gov/sites/default/files/2018-04/documents/suit-tas-decision_0.pdf
+  captured: '2026-02-16'

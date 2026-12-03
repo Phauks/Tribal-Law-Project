@@ -17,7 +17,10 @@ shares_link_with:
 - usaspending-fy2025-assistance-listing-15-022
 - usaspending-fy2025-assistance-listing-93-441
 retrieved: '2026-11-26'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260922194650/https://api.usaspending.gov/api/v2/search/spending_by_category/recipient
+  captured: '2026-09-22'
 history:
   status: live
   last_checked: '2026-11-26'

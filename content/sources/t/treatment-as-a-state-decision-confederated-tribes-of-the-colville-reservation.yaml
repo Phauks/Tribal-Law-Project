@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260216082131/https://www.epa.gov/sites/default/files/2018-05/documents/wqs-tribal-colville-tas-decision-document-cover-letter-may-2017.pdf
+  captured: '2026-02-16'

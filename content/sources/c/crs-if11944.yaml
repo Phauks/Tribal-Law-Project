@@ -52,3 +52,7 @@ review:
   - check: citation
     result: missing
     detail: 'Congress.gov API only: IF11944, version 2'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260105220618/http://www.congress.gov/crs-product/IF11944
+  captured: '2026-01-05'

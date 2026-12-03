@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260216084618/https://www.epa.gov/sites/default/files/2020-04/documents/kalispel-tribe-wqs-03212019.pdf
+  captured: '2026-02-16'

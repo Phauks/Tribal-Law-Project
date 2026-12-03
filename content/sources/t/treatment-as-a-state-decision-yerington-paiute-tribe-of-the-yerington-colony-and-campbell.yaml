@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260219024023/https://www.epa.gov/sites/default/files/2020-02/documents/decision-document-yerington-paiute-2-13-2020.pdf
+  captured: '2026-02-19'

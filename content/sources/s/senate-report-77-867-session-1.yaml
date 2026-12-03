@@ -54,3 +54,7 @@ review:
   - check: citation
     result: missing
     detail: 'GovInfo metadata only: SERIALSET-10546_00_00-228-0867-0000'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260705190444/https://www.govinfo.gov/app/details/SERIALSET-10546_00_00-228-0867-0000
+  captured: '2026-07-05'

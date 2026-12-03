@@ -50,3 +50,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the Commission''s table was read: https://www.nigc.gov/office-of-general-counsel/legal-opinions/indian-lands-opinions/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261201063008/https://www.nigc.gov/wp-content/uploads/2024/12/UKB-legal-opinion-july-18-2011.pdf
+  captured: '2026-12-01'
