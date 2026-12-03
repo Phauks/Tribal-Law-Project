@@ -835,12 +835,38 @@ DOCUMENT_COLUMNS = ("document_id", "key", "other_keys", "sha256", "bytes", "form
                     "ocr_pages", "empty_pages", "text_status", "text_digest", "metadata_digest", "extraction")
 
 
+def extracts_standing_in(work: Path, files: list[dict], captures: dict[str, dict]) -> set[str]:
+    """The text extracts whose source file has not been read (or is not
+    read at all, such as an image) but whose own text is in the cache: the
+    library keeps these as documents until the source file is read."""
+    by_key = {item["key"]: item for item in files}
+    stand_ins = set()
+    for item in files:
+        if not item["derived"] or not item["sha256"]:
+            continue
+        source = by_key.get(captures[item["key"]]["derived_from"])
+        if source and source["sha256"] and extract_cache_path(work, source["sha256"]).exists():
+            continue
+        if extract_cache_path(work, item["sha256"]).exists():
+            stand_ins.add(item["key"])
+    return stand_ins
+
+
 def command_index(arguments) -> None:
     work = Path(arguments.work).expanduser()
     captures = load_capture_index()
     opinions = load_opinions()
     catalog_titles = load_catalog_titles()
     files = inventory(work, captures)
+    # A text extract stands in for the file it was taken from until that
+    # file is read, so its text stays in the library while the other file
+    # waits its turn in a long update.
+    stand_ins = extracts_standing_in(work, files, captures)
+    for item in files:
+        if item["key"] in stand_ins:
+            item["derived"] = False
+    if stand_ins:
+        print(f"{len(stand_ins)} text extracts stand in for files not yet read.", flush=True)
     by_hash: dict[str, list[str]] = {}
     for item in files:
         if item["sha256"] and not item["derived"]:
