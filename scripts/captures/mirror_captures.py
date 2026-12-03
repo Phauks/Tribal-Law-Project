@@ -561,6 +561,24 @@ def remote_state(s3, bucket: str, key: str):
     return head["ContentLength"], head.get("Metadata", {}).get("sha256")
 
 
+def store(s3, bucket: str, key: str, *, digest: str, content_type: str, path: str | Path | None = None,
+          data: bytes | None = None, metadata: dict | None = None) -> bool:
+    """Put one file in the bucket unless the bucket already holds the same bytes, then say whether
+    the bucket's copy matches its size and SHA-256. Give the file as a path or as bytes. The object's
+    metadata names its SHA-256 and the day it was captured (today, unless metadata gives another day),
+    with any other metadata given, kept to ASCII as the bucket's metadata must be."""
+    size = len(data) if data is not None else Path(path).stat().st_size
+    if remote_state(s3, bucket, key) == (size, digest):
+        return True
+    fields = {name: str(value).encode("ascii", "ignore").decode()
+              for name, value in {"sha256": digest, "captured": dt.date.today().isoformat(), **(metadata or {})}.items()}
+    if data is not None:
+        s3.put_object(Bucket=bucket, Key=key, Body=data, ContentType=content_type, Metadata=fields)
+    else:
+        s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": content_type, "Metadata": fields})
+    return remote_state(s3, bucket, key) == (size, digest)
+
+
 def upload(args) -> None:
     s3, bucket, captures = client(), os.environ.get("R2_BUCKET", DEFAULT_BUCKET), Path(args.captures)
     rows = load_index()

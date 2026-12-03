@@ -170,10 +170,8 @@ def file(args) -> None:
         path = work / "files" / item["file"]
         if key in filed:
             return None
-        if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, item["sha256"]):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": item["media"], "Metadata": {"sha256": item["sha256"], "captured": dt.date.today().isoformat()}})
-            if mirror_captures.remote_state(s3, bucket, key) != (path.stat().st_size, item["sha256"]):
-                return ("failed", key)
+        if not mirror_captures.store(s3, bucket, key, digest=item["sha256"], content_type=item["media"], path=path):
+            return ("failed", key)
         return ("ok", mirror_captures.index_row(
             key=key, size=path.stat().st_size, digest=item["sha256"], media=item["media"], topic="indian-affairs-manual", title=title_of(item), nations="",
             obtained="downloaded from the Bureau of Indian Affairs' Indian Affairs Manual page by script", links=[item["url"]],

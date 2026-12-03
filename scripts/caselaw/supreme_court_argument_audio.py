@@ -463,10 +463,7 @@ def fetch(args) -> None:
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
             path.unlink(missing_ok=True)
             return key, same, None, f"failed ({type(error).__name__})"
-        if mirror_captures.remote_state(s3, bucket, key) != (size, digest):
-            s3.upload_file(str(path), bucket, key, ExtraArgs={"ContentType": "audio/mpeg",
-                                                              "Metadata": {"sha256": digest, "captured": dt.date.today().isoformat()}})
-        ok = mirror_captures.remote_state(s3, bucket, key) == (size, digest)
+        ok = mirror_captures.store(s3, bucket, key, digest=digest, content_type="audio/mpeg", path=path)
         seconds = duration(path)
         path.unlink()
         print(f"{'stored' if ok else 'upload failed'}: {key} ({size:,} bytes)", flush=True)
