@@ -57,7 +57,7 @@ const pageSize = 50;
  * punctuation in an address or a name cannot change the query's meaning,
  * and the last word matched as a prefix while it is being typed.
  */
-export function searchQuery(text: string): string | null {
+function searchQuery(text: string): string | null {
 	const words = text
 		.normalize('NFC')
 		.split(/\s+/)

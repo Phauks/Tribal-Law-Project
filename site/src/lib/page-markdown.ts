@@ -52,7 +52,7 @@ function indent(text: string, by: string): string {
 		.join('\n');
 }
 
-export function markdownBlocks(blocks: Block[]): string {
+function markdownBlocks(blocks: Block[]): string {
 	return blocks
 		.map((block): string => {
 			switch (block.type) {

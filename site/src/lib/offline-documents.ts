@@ -11,7 +11,6 @@
  * Shared by src/service-worker/index.ts, src/lib/offline-saving.ts and the build's lists
  * (src/routes/copies/offline/), so it must not use the page or the worker's own globals.
  */
-import { sendProblem } from './problem-reports.ts';
 
 /** The cache that holds saved copies. It does not start with the build caches' prefix, so updates leave it alone. */
 export const documentsCacheName = 'documents';
@@ -36,8 +35,6 @@ export interface DocumentSetSummary {
 	federal: { title: string; count: number; bytes: number };
 	nations: Record<string, { title: string; count: number; bytes: number }>;
 }
-
-export const summaryAddress = '/copies/offline.json';
 
 export function nationSet(nation: string): DocumentSet {
 	return `nation:${nation}`;
@@ -75,15 +72,4 @@ export interface DocumentSetStatus {
 
 export interface DocumentsStatus {
 	sets: DocumentSetStatus[];
-}
-
-/** The short list of every set, or undefined offline. */
-export async function documentSummary(): Promise<DocumentSetSummary | undefined> {
-	try {
-		const response = await fetch(summaryAddress);
-		return response.ok ? ((await response.json()) as DocumentSetSummary) : undefined;
-	} catch (problem) {
-		sendProblem(problem, { code: 'offline.documents' });
-		return undefined;
-	}
 }

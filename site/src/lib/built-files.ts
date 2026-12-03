@@ -23,7 +23,7 @@ import { fileNumber } from './file-number.ts';
 import { pageDataPrefix } from './page-data.ts';
 
 /** Where the Worker's private files are kept. */
-export const privateDataPrefix = `${pageDataPrefix}/private`;
+const privateDataPrefix = `${pageDataPrefix}/private`;
 
 /** Where the build leaves the same data for itself and the development server, relative to site/. */
 export const builtDataFolder = '.svelte-kit/built-data';

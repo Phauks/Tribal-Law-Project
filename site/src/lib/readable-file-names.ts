@@ -29,7 +29,7 @@ export interface NamedCopy {
 }
 
 /** Longest name, with its extension: short enough for every system and for a path inside a .zip. */
-export const longestName = 120;
+const longestName = 120;
 
 /** Words in nations' names that say nothing about which nation it is. */
 const commonWords = new Set([

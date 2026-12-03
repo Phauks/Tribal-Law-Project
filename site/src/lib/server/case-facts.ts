@@ -107,7 +107,7 @@ export function courtDays(days: string[]): string {
 }
 
 /** The case's dates, each its own line, in the order they happened. */
-export function dateLines(record: CaseRecord): FactLine[] {
+function dateLines(record: CaseRecord): FactLine[] {
 	const parts = record.citation?.issued?.['date-parts']?.[0] ?? [];
 	const decided = parts.length >= 3 ? [`${parts[0]}-${String(parts[1]).padStart(2, '0')}-${String(parts[2]).padStart(2, '0')}`] : [];
 	const dates: Record<string, string[] | undefined> = { ...record.court_dates, decided };

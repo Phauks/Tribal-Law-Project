@@ -66,7 +66,7 @@ interface Chapter extends Placed {
 	sections: PlacedSection[];
 }
 
-export const titleLink = '/laws/usc-25';
+const titleLink = '/laws/usc-25';
 
 let cache: { file: OutlineFile; chapters: Chapter[]; sections: PlacedSection[]; bySlug: Map<string, PlacedSection> } | undefined;
 

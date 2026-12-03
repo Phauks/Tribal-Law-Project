@@ -22,7 +22,7 @@ import { parseCsv } from '../csv.ts';
 import { repositoryRoot } from './content.ts';
 
 /** The survey's figures file and its References entry. */
-export const surveyFile = 'research/census/acs-2020-2024-native-areas.csv';
+const surveyFile = 'research/census/acs-2020-2024-native-areas.csv';
 export const surveySource = 'census-american-community-survey-2020-2024-native-areas';
 
 /** The survey's five years, as the line under an area's name says them. */

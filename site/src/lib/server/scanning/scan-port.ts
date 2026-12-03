@@ -22,7 +22,7 @@ export interface RuleMatch {
 }
 
 /** The structural reasons the engine can give for flagging an archive. */
-export const structuralReasons = ['decompression-bomb', 'archive-nesting', 'archive-entry-count'] as const;
+const structuralReasons = ['decompression-bomb', 'archive-nesting', 'archive-entry-count'] as const;
 export type StructuralReason = (typeof structuralReasons)[number];
 
 /**

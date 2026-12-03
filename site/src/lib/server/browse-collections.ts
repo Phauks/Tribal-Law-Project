@@ -33,7 +33,7 @@ function proclamationNumber(record: SourceRecord): string | undefined {
  * An order's title without what the table's other columns say: its number
  * and date ("Executive Order No. 1598 of Sept. 2, 1912 (…)" reads "…").
  */
-export function orderTitle(title: string): string {
+function orderTitle(title: string): string {
 	const stripped = title
 		.replace(/^(?:Executive Order|Proclamation)(?: No\.)? ?\d[\w-]*(?: of [A-Z][a-z]+\.? \d+, \d{4})?,? ?/, '')
 		.trim()

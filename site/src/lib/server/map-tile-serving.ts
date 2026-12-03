@@ -38,13 +38,13 @@ export function keptTileKey(origin: string, setName: string, z: number, x: numbe
 }
 
 /** The ending of a tile set's addresses: .webp for pictures, .mvt for vector tiles. */
-export const tileExtension = (tileSet: TileSet) => (tileSet.format === 'webp' ? 'webp' : 'mvt');
+const tileExtension = (tileSet: TileSet) => (tileSet.format === 'webp' ? 'webp' : 'mvt');
 
 /** The world basemap, served in place of a basemap tile outside the United States and its territories (tools/build-map-tiles.mjs). */
 const worldFallback: ReadonlyMap<string, TileSet> = new Map([[manifest.basemap.set, manifest.worldBasemap]]);
 
 /** Reads byte ranges of one file in the bucket. */
-export class BucketSource implements Source {
+class BucketSource implements Source {
 	constructor(
 		private readonly bucket: R2Bucket,
 		private readonly key: string

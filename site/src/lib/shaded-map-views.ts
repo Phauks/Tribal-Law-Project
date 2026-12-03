@@ -56,7 +56,7 @@ export interface ShadeCategory {
  * 3. court: a tribal court of any kind, including an intertribal court the nation shares.
  * 4. federal: only a Court of Indian Offenses, which the Bureau of Indian Affairs runs (25 C.F.R. part 11).
  */
-export const courtCategories: ShadeCategory[] = [
+const courtCategories: ShadeCategory[] = [
 	{ key: 'peacemaking', label: 'Peacemaking or a traditional forum', shade: 4 },
 	{ key: 'wellness', label: 'Healing to wellness court', shade: 3 },
 	{ key: 'court', label: 'Tribal court', shade: 2 },
@@ -66,14 +66,14 @@ export const courtCategories: ShadeCategory[] = [
 /**
  * Federal laws on jurisdiction besides Public Law 280 and the Violence Against Women Act (each record's `jurisdiction` facts on the topics state-jurisdiction-statute, tribal-law-and-order-act-enhanced-sentencing and indian-child-welfare-act), in order of precedence. The table shows every one each nation has.
  */
-export const otherJurisdictionLawCategories: ShadeCategory[] = [
+const otherJurisdictionLawCategories: ShadeCategory[] = [
 	{ key: 'state-statute', label: 'State jurisdiction under another federal law, such as the Kansas Act or a land claims settlement', shade: 4 },
 	{ key: 'child-welfare-reassumed', label: 'Reassumed jurisdiction under the Indian Child Welfare Act', shade: 3 },
 	{ key: 'enhanced-sentencing', label: 'Longer sentences under the Tribal Law and Order Act', shade: 2 }
 ];
 
 /** Agreements with a state, county, city or federal agency (each record's `jurisdiction_agreements`), in order of precedence. Most sources do not say whether an agreement is still in force. */
-export const agreementCategories: ShadeCategory[] = [
+const agreementCategories: ShadeCategory[] = [
 	{ key: 'cross-deputization', label: 'Cross-deputization or law enforcement agreement', shade: 4 },
 	{ key: 'child-welfare-agreement', label: 'Child welfare agreement', shade: 3 },
 	{ key: 'tax-agreement', label: 'Tax agreement', shade: 2 },
@@ -83,7 +83,7 @@ export const agreementCategories: ShadeCategory[] = [
 /**
  * Recognition statuses (each record's `recognition` facts), in order of precedence: the federal answer first, then the statuses other governments give, as the recognition badges order them (src/lib/recognition-badges.ts). The table shows every status each nation holds. A record of no recognition is not a category: as with the badges, a nation with no federal or state status is simply not shaded (Trevor, Nov. 22, 2026). A status is a legal fact, not a judgment of a nation's standing as a people.
  */
-export const recognitionCategories: ShadeCategory[] = [
+const recognitionCategories: ShadeCategory[] = [
 	{ key: 'federal', label: 'Federally recognized', shade: 4 },
 	{ key: 'state', label: 'State recognized', shade: 3 },
 	{ key: 'petitioning', label: 'Petitioning for federal acknowledgment', shade: 2 },
@@ -91,7 +91,7 @@ export const recognitionCategories: ShadeCategory[] = [
 ];
 
 /** How many ratified treaties with the United States each nation's entry lists (`treaties`), counting each treaty once. A nation is linked to a treaty signed by the tribes and bands it descends from, as Kappler names them. */
-export const treatyCategories: ShadeCategory[] = [
+const treatyCategories: ShadeCategory[] = [
 	{ key: 'ten-or-more', label: 'Ten or more treaties', shade: 4 },
 	{ key: 'five-to-nine', label: 'Five to nine treaties', shade: 3 },
 	{ key: 'two-to-four', label: 'Two to four treaties', shade: 2 },
@@ -99,7 +99,7 @@ export const treatyCategories: ShadeCategory[] = [
 ];
 
 /** How a nation's reservation or other land base was set aside (each record's `land_establishment` facts, by `method`), in order of precedence. The table shows every way each nation's land was set aside, since a nation's lands can have been set aside at different times by different means. */
-export const landSetAsideCategories: ShadeCategory[] = [
+const landSetAsideCategories: ShadeCategory[] = [
 	{ key: 'treaty', label: 'By treaty', shade: 4 },
 	{ key: 'executive-order', label: 'By executive order', shade: 3 },
 	{ key: 'statute', label: 'By act of Congress', shade: 2 },
@@ -109,7 +109,7 @@ export const landSetAsideCategories: ShadeCategory[] = [
 /**
  * The governing documents and published laws on record for each nation (each record's `governing_documents` and `dispute_resolution_law`, and the constitutions in its document histories), in order of precedence. Articles of association count with constitutions, since they are some nations' governing document in place of one; a corporate charter governs a business, so it comes last (the nation page's "Laws and agreements" says the same). The table shows every kind each nation has.
  */
-export const governingDocumentCategories: ShadeCategory[] = [
+const governingDocumentCategories: ShadeCategory[] = [
 	{ key: 'constitution', label: 'Constitution or articles of association on record', shade: 4 },
 	{ key: 'laws', label: 'Published law code, court rules or dispute resolution law', shade: 3 },
 	{ key: 'charter', label: 'Corporate charter only', shade: 1 }
@@ -118,7 +118,7 @@ export const governingDocumentCategories: ShadeCategory[] = [
 /**
  * How many people the 2020 Census counted living in each land area, of any race or tribal affiliation (field POP100 of the redistricting file, as each nation's entry records it under `population`). This is a fact about the place, not a count of any nation's citizens: each nation's own count of its citizens is its own to publish (Trevor chose this on Nov. 23, 2026).
  */
-export const censusResidentCategories: ShadeCategory[] = [
+const censusResidentCategories: ShadeCategory[] = [
 	{ key: 'ten-thousand-or-more', label: '10,000 or more residents', shade: 4 },
 	{ key: 'thousand-to-ten-thousand', label: '1,000 to 9,999 residents', shade: 3 },
 	{ key: 'hundred-to-thousand', label: '100 to 999 residents', shade: 2 },
@@ -133,7 +133,7 @@ export const censusResidentCategories: ShadeCategory[] = [
  * 3. ordinance: a gaming ordinance the National Indian Gaming Commission approved (25 U.S.C. § 2710(b), (d)(1)(A)).
  * 4. operates: a source says the nation operates gaming, with none of the above recorded.
  */
-export const gamingCategories: ShadeCategory[] = [
+const gamingCategories: ShadeCategory[] = [
 	{ key: 'compact', label: 'Class III compact with a state', shade: 4 },
 	{ key: 'procedures', label: 'Secretarial Procedures in place of a compact', shade: 3 },
 	{ key: 'ordinance', label: 'Gaming ordinance approved', shade: 2 },
@@ -156,7 +156,7 @@ export const publicLaw280Categories: ShadeCategory[] = [
 ];
 
 /** An implementation grant can fund planning, so it never counts as exercising (docs/data-model.md). */
-export const violenceAgainstWomenActCategories: ShadeCategory[] = [
+const violenceAgainstWomenActCategories: ShadeCategory[] = [
 	{ key: 'exercising', label: 'Exercising special Tribal criminal jurisdiction', shade: 4 },
 	{ key: 'implementation-grant', label: 'Federal grant to prepare (not counted as exercising)', shade: 2 }
 ];

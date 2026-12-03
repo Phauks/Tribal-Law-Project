@@ -108,7 +108,7 @@ export function availableProviders(settings: ProviderSettings): Provider[] {
 }
 
 /** The address the provider sends the browser back to, as registered with it. */
-export function callbackAddress(url: URL, provider: Provider): string {
+function callbackAddress(url: URL, provider: Provider): string {
 	return new URL(`/sign-in/${provider}/callback`, url.origin).href;
 }
 

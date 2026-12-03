@@ -191,7 +191,7 @@ export async function sponsorByIdentifier(database: D1Database, identifier: stri
 	return row ? sponsorFrom(row) : null;
 }
 
-export async function sponsorBySlug(database: D1Database, slug: string): Promise<Sponsor | null> {
+async function sponsorBySlug(database: D1Database, slug: string): Promise<Sponsor | null> {
 	const row = await database.prepare('SELECT * FROM sponsors WHERE slug = ?').bind(slug).first<SponsorRow>();
 	return row ? sponsorFrom(row) : null;
 }
@@ -380,7 +380,7 @@ export async function setEarmark(database: D1Database, sponsor: Sponsor, actor: 
 }
 
 /** The largest logo accepted, in bytes. */
-export const largestLogo = 512 * 1024;
+const largestLogo = 512 * 1024;
 
 /** The image type a file really is, from its first bytes, if it is a PNG, JPEG or WebP. SVG is refused because it can carry scripts. */
 export function logoType(bytes: Uint8Array): 'image/png' | 'image/jpeg' | 'image/webp' | null {

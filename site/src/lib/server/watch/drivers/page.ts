@@ -37,7 +37,7 @@ export type PageOutcome =
 	| { outcome: 'gone'; status: number; item: FoundItem };
 
 /** Where the main text of each version of a watched page is kept, so the next change can show a difference. */
-export function pageTextKey(watcher: string, sha256: string): string {
+function pageTextKey(watcher: string, sha256: string): string {
 	return `watch/page-text/${watcher}/${sha256}.txt`;
 }
 

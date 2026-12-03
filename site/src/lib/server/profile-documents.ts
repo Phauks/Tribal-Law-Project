@@ -12,7 +12,7 @@ import { forgetScan, storeSentFile } from './file-scans.ts';
 import { newIdentifier, now } from './identifiers.ts';
 
 /** The kinds of file accepted, by extension, with the type each is served as. */
-export const documentTypes: Record<string, string> = {
+const documentTypes: Record<string, string> = {
 	pdf: 'application/pdf',
 	docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 	doc: 'application/msword',
@@ -22,7 +22,7 @@ export const documentTypes: Record<string, string> = {
 };
 
 /** The largest file accepted: 10 MB, well over a long CV with pictures. */
-export const documentMaximumBytes = 10_000_000;
+const documentMaximumBytes = 10_000_000;
 
 export type CheckedDocument = { ok: true; extension: string; name: string } | { ok: false; message: string };
 

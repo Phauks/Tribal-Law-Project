@@ -12,10 +12,10 @@ import { randomToken, sha256 } from './sign-in-secrets.ts';
 
 export type ChallengePurpose = 'passkey-sign-in' | 'passkey-add' | 'google' | 'microsoft';
 
-export const challengeMinutes = 10;
+const challengeMinutes = 10;
 
 /** One cookie for each purpose, so starting one kind does not cancel another. */
-export function challengeCookie(purpose: ChallengePurpose): string {
+function challengeCookie(purpose: ChallengePurpose): string {
 	return `__Host-challenge-${purpose}`;
 }
 

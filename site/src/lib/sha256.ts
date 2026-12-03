@@ -115,7 +115,7 @@ export class Sha256 {
 }
 
 /** Files up to this size are hashed by the browser in one go. */
-export const wholeFileLimit = 256 * 1024 * 1024;
+const wholeFileLimit = 256 * 1024 * 1024;
 
 function hex(buffer: ArrayBuffer): string {
 	return Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join('');

@@ -14,7 +14,7 @@ import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { requestScan } from '../file-scans.ts';
 import type { FetchedFile } from './watcher.ts';
 
-export const capturePrefix = 'watch/captures/';
+const capturePrefix = 'watch/captures/';
 
 const extensions: Record<string, string> = {
 	'application/pdf': 'pdf',
@@ -29,7 +29,7 @@ const extensions: Record<string, string> = {
 	'application/rtf': 'rtf'
 };
 
-export function extensionFor(mediaType: string): string {
+function extensionFor(mediaType: string): string {
 	return extensions[mediaType.split(';')[0].trim().toLowerCase()] ?? 'bin';
 }
 

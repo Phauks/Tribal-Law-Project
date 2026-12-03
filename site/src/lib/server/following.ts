@@ -208,7 +208,7 @@ export interface FollowSettings {
 	lastEmailedAt: string | null;
 }
 
-export const defaultEmailChoice: EmailChoice = 'daily';
+const defaultEmailChoice: EmailChoice = 'daily';
 
 export async function settingsFor(database: D1Database, accountIdentifier: string): Promise<FollowSettings> {
 	const row = await database

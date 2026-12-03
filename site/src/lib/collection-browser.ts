@@ -278,7 +278,7 @@ function cellOf(collection: BrowseCollection, item: BrowseItem, column: BrowseCo
 }
 
 /** An item's address on its own page, carrying the list it was found in. */
-export function itemHref(collection: BrowseCollection, key: string, choices?: Choices): string {
+function itemHref(collection: BrowseCollection, key: string, choices?: Choices): string {
 	const path = `${collection.itemPath}/${encodeURIComponent(key)}`;
 	return choices ? addressOf(collection, listChoices(collection, choices), path) : path;
 }

@@ -588,7 +588,7 @@ function mainPart(page: string): string {
 }
 
 /** A saved web page's text for the card. `base` is the address it was published at. */
-export function readingFromHtml(page: string, base?: string): ReadingText {
+function readingFromHtml(page: string, base?: string): ReadingText {
 	const caselaw = /<article class="opinion"/.test(page);
 	if (caselaw) {
 		const main = page.includes('<main>') ? page.slice(page.indexOf('<main>') + 6, page.lastIndexOf('</main>')) : mainPart(page);

@@ -245,7 +245,7 @@ function drawRegions(geometry: MapGeometry, counts: Map<string, RegionCount>): s
 }
 
 /** The shade each group of land areas is drawn in, which also picks its shape and pattern: federal lands the darkest, then state reservations, then statistical areas. */
-export const landGroupShades: Record<string, number> = { federal: 4, state: 3, statistical: 2 };
+const landGroupShades: Record<string, number> = { federal: 4, state: 3, statistical: 2 };
 
 export function drawLandAreasMap(geometry: MapGeometry, areas: LandAreaCount[], offices: DrawnOffice[] = []): string {
 	const counts = new Map(areas.map((area) => [area.identifier, area]));

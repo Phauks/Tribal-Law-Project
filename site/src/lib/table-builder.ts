@@ -157,7 +157,7 @@ export function settingsFromAddress(parameters: URLSearchParams, dataset: Builde
 	return settings;
 }
 
-export function builderLink(settings: BuilderSettings, dataset: BuilderDataset): string {
+function builderLink(settings: BuilderSettings, dataset: BuilderDataset): string {
 	return `${builderPath}?${settingsToAddress(settings, dataset)}`;
 }
 
@@ -172,7 +172,7 @@ function columnIndex(dataset: BuilderDataset, key: string): number {
  * src/lib/tables/table-definition.ts): a row passes a filter of values when its cell has any value ticked (a list cell,
  * any of its values), and a "Contains" filter when its cell holds every word typed.
  */
-export function filteredRowIndexes(dataset: BuilderDataset, filters: ColumnFilters, except?: string): number[] {
+function filteredRowIndexes(dataset: BuilderDataset, filters: ColumnFilters, except?: string): number[] {
 	const checks = Object.entries(filters)
 		.filter(([key, filter]) => key !== except && filterIsActive(filter))
 		.map(([key, filter]) => ({

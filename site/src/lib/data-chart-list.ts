@@ -108,7 +108,7 @@ export const dataTopicList: { identifier: string; title: string; description: st
 export const dataTopicLink = (identifier: string): string => `/nations/data/${identifier}`;
 
 /** The topic a chart is filed under. */
-export function dataTopicOf(chartIdentifier: string): { identifier: string; title: string } {
+function dataTopicOf(chartIdentifier: string): { identifier: string; title: string } {
 	const topic = dataTopicList.find((candidate) => (candidate.charts as readonly string[]).includes(chartIdentifier));
 	if (!topic) throw new Error(`No topic lists the chart ${chartIdentifier}`);
 	return { identifier: topic.identifier, title: topic.title };

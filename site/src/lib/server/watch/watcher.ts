@@ -10,7 +10,7 @@
  */
 
 /** How a watcher reaches its source. */
-export const driverNames = ['api', 'feed', 'sitemap', 'page', 'email', 'bulk', 'by-hand'] as const;
+const driverNames = ['api', 'feed', 'sitemap', 'page', 'email', 'bulk', 'by-hand'] as const;
 export type DriverName = (typeof driverNames)[number];
 
 /**

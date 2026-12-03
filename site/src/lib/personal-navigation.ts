@@ -74,7 +74,7 @@ export function workspaceSection(pages: readonly WorkspacePage[]): NavigationSec
 }
 
 /** How the profile button's menu and the side column name each account page, and its icon. */
-export const accountLinks: Record<string, { label: string; icon: NavigationIconName }> = {
+const accountLinks: Record<string, { label: string; icon: NavigationIconName }> = {
 	'/profile': { label: 'Profile and Credit', icon: 'user-round' },
 	'/following': { label: 'Following', icon: 'bell' },
 	'/uploads': { label: 'Your Uploads', icon: 'upload' },

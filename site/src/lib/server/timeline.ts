@@ -56,7 +56,7 @@ export const timelineHeading = 'Timeline';
  * gaming and Tribal courts that the legal history essay treats as the
  * framework for Tribal justice (content/essays/i-legal-history-timeline.md).
  */
-export const contextLaws: Record<string, string> = lawNames;
+const contextLaws: Record<string, string> = lawNames;
 
 const caseKinds = new Set(['federal-case', 'state-case', 'territorial-case']);
 /**

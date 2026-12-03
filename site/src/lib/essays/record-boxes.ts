@@ -101,7 +101,7 @@ function escapeMarkdown(text: string): string {
 }
 
 /** Where a later case can be read: its page here, the copy this site serves, or case.law. */
-export function laterCaseLink(item: LaterCase): string | undefined {
+function laterCaseLink(item: LaterCase): string | undefined {
 	if (item.case) return `/cases/${item.case}`;
 	if (item.copy) return `/copies/view/${item.copy.split('/').map(encodeURIComponent).join('/')}`;
 	return item.link;
