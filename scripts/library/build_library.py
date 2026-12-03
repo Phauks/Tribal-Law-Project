@@ -23,6 +23,8 @@ The usual command, after files are added to the bucket:
             run early and publish what was read; the next run reads the rest.
             A long run publishes along the way (--publish-every, default 120
             minutes), so a run that is cut off keeps its work.
+            Only one update or publish runs at a time: each holds a lock in
+            the bucket, and a run that finds it held does nothing.
 
 The steps it runs, which can also be run one at a time (for a full rebuild):
 
@@ -39,6 +41,16 @@ The steps it runs, which can also be run one at a time (for a full rebuild):
             tribal court opinions index's case names and citations.
   publish   Upload the library to the bucket with a manifest that
             library.py checks to know when its copy is out of date.
+
+For a backlog too large for nightly runs, GitHub's runners read the files
+from their public links (the library links workflow):
+
+  plan-links       Write a request of the unread files with a public link and
+                   a recorded SHA-256, in shards, under research/library-requests/.
+  read-links       Read one shard into cache files (the workflow runs this;
+                   no credentials).
+  import-extracts  Take the workflow's unpacked artifacts into the cache; the
+                   next update then publishes them without downloading.
 
 Credentials come from the environment, never from a file in the repository:
 R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and CLOUDFLARE_ACCOUNT_ID (or
@@ -80,6 +92,9 @@ DEFAULT_BUCKET = "tribal-law-project-files"
 LIBRARY_PREFIX = "_library/"
 LIBRARY_OBJECT = LIBRARY_PREFIX + "library.sqlite.gz"
 MANIFEST_OBJECT = LIBRARY_PREFIX + "manifest.json"
+LOCK_OBJECT = LIBRARY_PREFIX + "update.lock"
+# A lock older than this was left by a run that died (a GitHub job ends at six hours).
+LOCK_HOURS = 7
 SCHEMA_VERSION = 2
 
 # Objects left out. Some hold no prose to search: map tiles, seals and logos,
@@ -141,6 +156,51 @@ def bucket_client():
 
 def bucket_name() -> str:
     return os.environ.get("R2_BUCKET", DEFAULT_BUCKET)
+
+
+def lock_owner() -> str:
+    run = os.environ.get("GITHUB_RUN_ID")
+    return f"GitHub run {run}" if run else f"{os.uname().nodename} process {os.getpid()}"
+
+
+def take_lock(client) -> str | None:
+    """Hold the library for one run: only the holder may update or publish
+    it, so two runs cannot publish over each other (on Dec. 3, 2026, three
+    overlapping runs published three builds within an hour). The lock is an
+    object written only if absent; one older than LOCK_HOURS is taken as
+    left behind by a run that died. Returns the owner, or None if another
+    run holds it."""
+    from botocore.exceptions import ClientError
+    owner = lock_owner()
+    now = dt.datetime.now(dt.timezone.utc)
+    body = json.dumps({"owner": owner, "started": now.isoformat()}).encode()
+    try:
+        client.put_object(Bucket=bucket_name(), Key=LOCK_OBJECT, Body=body, IfNoneMatch="*",
+                          ContentType="application/json")
+        return owner
+    except ClientError as error:
+        if error.response.get("ResponseMetadata", {}).get("HTTPStatusCode") not in (409, 412):
+            raise
+    held = client.get_object(Bucket=bucket_name(), Key=LOCK_OBJECT)
+    holder = json.loads(held["Body"].read())
+    started = dt.datetime.fromisoformat(holder["started"])
+    if now - started < dt.timedelta(hours=LOCK_HOURS):
+        print(f"Another run ({holder['owner']}) has been updating the library since {holder['started']}: "
+              "this run does nothing.", flush=True)
+        return None
+    print(f"Taking over a lock left by {holder['owner']} at {holder['started']}.", flush=True)
+    client.put_object(Bucket=bucket_name(), Key=LOCK_OBJECT, Body=body, IfMatch=held["ETag"],
+                      ContentType="application/json")
+    return owner
+
+
+def release_lock(client, owner: str) -> None:
+    try:
+        holder = json.loads(client.get_object(Bucket=bucket_name(), Key=LOCK_OBJECT)["Body"].read())
+    except client.exceptions.NoSuchKey:
+        return
+    if holder.get("owner") == owner:
+        client.delete_object(Bucket=bucket_name(), Key=LOCK_OBJECT)
 
 
 def wanted(key: str) -> bool:
@@ -552,7 +612,10 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
     known (from an earlier library, the capture index or the downloaded file)
     and its local path when downloaded. A text extract the capture index
     lists as derived from another file is marked, since the other file is
-    read instead."""
+    read instead, but only once the other file has been read: until then the
+    extract is the document's only text, so it stays a document of its own.
+    (On Dec. 3, 2026, folding extracts of unread files dropped 1,185
+    documents from the library.)"""
     listing_file = work / "bucket-listing.json"
     if not listing_file.exists():
         sys.exit("No bucket listing in the work folder: run sync or update first.")
@@ -576,6 +639,11 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
             sha256 = file_sha256(path)
         files.append({"key": key, "bytes": size, "sha256": sha256, "path": path,
                       "derived": key in derived})
+    hash_of = {item["key"]: item["sha256"] for item in files}
+    for item in files:
+        if item["derived"]:
+            source = hash_of.get(captures[item["key"]]["derived_from"])
+            item["derived"] = bool(source) and extract_cache_path(work, source).exists()
     return files
 
 
@@ -1266,7 +1334,7 @@ def command_update(arguments) -> None:
     fetch_published(work, client)
     known = known_files(work)
     captures = load_capture_index()
-    derived = {row["key"] for row in captures.values() if row.get("derived_from")}
+    derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
     new = [item for item in listing if wanted(item["key"]) and item["key"] not in derived
            and (item["key"], item["bytes"]) not in known]
     if not new and not arguments.force:
@@ -1342,12 +1410,151 @@ def command_update(arguments) -> None:
           f"be downloaded, download-failures.json); {left_for_later} left for the next run.")
 
 
+# ---------------------------------------------------------------- reading from public links
+
+
+def command_plan_links(arguments) -> None:
+    """Write a request for the library-links workflow: the new files the
+    library has not read whose capture index row gives a public link and the
+    file's SHA-256, in shards of about --shard-gigabytes. A GitHub runner
+    reads them from those links, with no access to the bucket, and the update
+    then takes their text as read (import-extracts). Needs the bucket
+    credentials, to list the bucket and fetch the published library."""
+    work = Path(arguments.work).expanduser()
+    client = bucket_client()
+    listing = save_listing(work, client)
+    fetch_published(work, client)
+    known = known_files(work)
+    captures = load_capture_index()
+    derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
+    items, seen = [], set()
+    for item in listing:
+        key, size = item["key"], item["bytes"]
+        row = captures.get(key) or {}
+        if (not wanted(key) or key in derived or (key, size) in known or not row.get("link")
+                or not row.get("sha256") or row.get("bytes") != str(size) or row["sha256"] in seen):
+            continue
+        if extract_cache_path(work, row["sha256"]).exists():
+            continue
+        seen.add(row["sha256"])
+        items.append({"key": key, "link": row["link"], "sha256": row["sha256"], "bytes": size})
+    items.sort(key=lambda item: (item["bytes"], item["key"]))
+    shards = update_batches(items, int(arguments.shard_gigabytes * 1e9))
+    output = Path(arguments.out)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({"made": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+                                  "shards": shards}, indent=1) + "\n", encoding="utf-8")
+    print(f"Wrote {output}: {len(items)} files ({sum(item['bytes'] for item in items) / 1e9:.1f} GB) "
+          f"in {len(shards)} shards.")
+
+
+def read_link(job: tuple[dict, str, bool]) -> tuple[dict, dict | None, str | None]:
+    """Download one file from its public link, check it is the bucket's file
+    (same size and SHA-256), read it and delete the download."""
+    item, folder, use_ocr = job
+    path = Path(folder) / item["sha256"]
+    try:
+        import urllib.request
+        request = urllib.request.Request(item["link"], headers={"User-Agent": "library-reader/1.0"})
+        with urllib.request.urlopen(request, timeout=300) as response, path.open("wb") as handle:
+            shutil.copyfileobj(response, handle, 1 << 20)
+        if path.stat().st_size != item["bytes"] or file_sha256(path) != item["sha256"]:
+            return item, None, (f"The file at the link is not the bucket's file "
+                                f"({path.stat().st_size} bytes, expected {item['bytes']}).")
+        _, _, result, error = extract_one((item["key"], str(path), item["sha256"], use_ocr))
+        return item, result, error
+    except Exception as error:
+        return item, None, f"{type(error).__name__}: {error}"
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def command_read_links(arguments) -> None:
+    """Read one shard of a library-links request into --out/extracts, the
+    same cache files the update writes. Needs no credentials. Stops starting
+    files after --minutes, so the job uploads what it read before its time
+    runs out; the next request leaves out what was read."""
+    started = dt.datetime.now(dt.timezone.utc)
+    request = json.loads(Path(arguments.request).read_text(encoding="utf-8"))
+    items = request["shards"][arguments.shard]
+    output = Path(arguments.out)
+    downloads = output / "downloads"
+    downloads.mkdir(parents=True, exist_ok=True)
+    failures, read, waiting = [], 0, list(items)
+    with concurrent.futures.ProcessPoolExecutor(arguments.workers) as pool:
+        running = set()
+        while waiting or running:
+            elapsed = (dt.datetime.now(dt.timezone.utc) - started).total_seconds() / 60
+            while waiting and len(running) < arguments.workers and not (arguments.minutes and elapsed >= arguments.minutes):
+                running.add(pool.submit(read_link, (waiting.pop(0), str(downloads), arguments.ocr)))
+            if not running:
+                break
+            finished, running = concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED)
+            for future in finished:
+                item, result, error = future.result()
+                if error:
+                    failures.append({"key": item["key"], "link": item["link"], "error": error})
+                    continue
+                cache = extract_cache_path(output, item["sha256"])
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                with gzip.open(cache, "wt", encoding="utf-8") as handle:
+                    json.dump(result, handle, ensure_ascii=False)
+                read += 1
+                print(f"{read + len(failures)}/{len(items)} done: {item['key']}", flush=True)
+    shutil.rmtree(downloads, ignore_errors=True)
+    (output / f"failures-{arguments.shard}.json").write_text(json.dumps(failures, indent=1), encoding="utf-8")
+    print(f"Shard {arguments.shard}: {read} read, {len(failures)} failed, {len(waiting)} not started.")
+
+
+def command_import_extracts(arguments) -> None:
+    """Copy text read elsewhere (the library-links workflow's artifacts,
+    unpacked into --source) into the work folder's cache. Only files named
+    for a SHA-256 the capture index lists are taken. The next update then
+    finds those files already read and does not download them."""
+    work = Path(arguments.work).expanduser()
+    hashes = {row["sha256"] for row in load_capture_index().values() if row.get("sha256")}
+    copied = skipped = 0
+    for path in Path(arguments.source).rglob("*.json.gz"):
+        sha256 = path.name[: -len(".json.gz")]
+        if sha256 not in hashes:
+            skipped += 1
+            continue
+        try:
+            with gzip.open(path, "rt", encoding="utf-8") as handle:
+                result = json.load(handle)
+            if not isinstance(result.get("pages"), list):
+                raise ValueError("no pages")
+        except Exception as error:
+            print(f"Left out {path}: {type(error).__name__}: {error}")
+            skipped += 1
+            continue
+        target = extract_cache_path(work, sha256)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, target)
+        copied += 1
+    print(f"Imported {copied} documents' text into {work / 'extracts'} ({skipped} files left out).")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     d1_command = commands.add_parser("d1-sql")
     d1_command.add_argument("--work", default="~/library-work")
     d1_command.add_argument("--out", required=True, help="the SQL file to write")
+    plan_command = commands.add_parser("plan-links")
+    plan_command.add_argument("--work", default="~/library-work")
+    plan_command.add_argument("--out", required=True, help="the request file to write, under research/library-requests/")
+    plan_command.add_argument("--shard-gigabytes", type=float, default=8)
+    read_command = commands.add_parser("read-links")
+    read_command.add_argument("--request", required=True)
+    read_command.add_argument("--shard", type=int, required=True)
+    read_command.add_argument("--out", required=True, help="folder for the cache files (uploaded as the artifact)")
+    read_command.add_argument("--ocr", action="store_true")
+    read_command.add_argument("--minutes", type=float, default=0, help="stop starting files after this many minutes")
+    read_command.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    import_command = commands.add_parser("import-extracts")
+    import_command.add_argument("--work", default="~/library-work")
+    import_command.add_argument("--source", required=True, help="the unpacked artifacts")
     for name in ("update", "sync", "extract", "index", "publish"):
         command = commands.add_parser(name)
         command.add_argument("--work", default="~/library-work", help="work folder (outside the repository)")
@@ -1373,8 +1580,20 @@ def main() -> None:
                                  help="publish what has been read every this many minutes of a long run "
                                       "(default 120; 0 publishes only at the end)")
     arguments = parser.parse_args()
-    {"d1-sql": command_d1_sql, "update": command_update, "sync": command_sync, "extract": command_extract, "index": command_index,
-     "publish": command_publish}[arguments.command](arguments)
+    run = {"d1-sql": command_d1_sql, "update": command_update, "sync": command_sync, "extract": command_extract,
+           "index": command_index, "publish": command_publish, "read-links": command_read_links,
+           "plan-links": command_plan_links, "import-extracts": command_import_extracts}[arguments.command]
+    if arguments.command not in ("update", "publish"):
+        run(arguments)
+        return
+    client = bucket_client()
+    owner = take_lock(client)
+    if owner is None:
+        return
+    try:
+        run(arguments)
+    finally:
+        release_lock(client, owner)
 
 
 if __name__ == "__main__":
