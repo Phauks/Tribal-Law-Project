@@ -118,6 +118,7 @@
 		cessions = $bindable(false),
 		cessionsShown,
 		cessionsAlways = false,
+		remembersCessions = true,
 		cessionsBounds,
 		oncession,
 		layerSwitches,
@@ -152,6 +153,8 @@
 		cessionsShown?: string[];
 		/** A treaty's page: its cessions are always drawn, whatever the year, with no switch and no land areas (mockup 7). */
 		cessionsAlways?: boolean;
+		/** Whether the cessions switch is remembered on the device for the other maps; the Land Cessions page always draws them, so it leaves the reader's choice alone. */
+		remembersCessions?: boolean;
 		/** The box around cessionsShown; turning the switch on widens a nation's map to take them in (mockup 6). */
 		cessionsBounds?: [number, number, number, number];
 		/** Called with Royce's number when the reader chooses a cession on the map. */
@@ -325,7 +328,7 @@
 		if (!explorer) writeStored(outlinesStorage, outlines ? 'on' : 'off');
 	});
 	$effect(() => {
-		if (!cessionsAlways && ready) writeCessionsSwitch(cessions);
+		if (!cessionsAlways && remembersCessions && ready) writeCessionsSwitch(cessions);
 	});
 	const drawsCessions = $derived(cessions || cessionsAlways);
 	let cessionsWereOn: boolean | undefined;

@@ -1,0 +1,2635 @@
+{
+	"description": "The areas on the U.S. Geological Survey's 1978 map Indian Land Areas Judicially Established, as the National Park Service traced it: the map's area number, the people or peoples it names, the box around it (west, south, east, north, in degrees), and the nation records that descend from them. Written by scripts/maps/claims_commission_areas.py; the nations were matched by a Claude (AI assistant) from the names and are Unverified.",
+	"source": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/ArcGIS/rest/services/Indian_Land_Areas_Judicially_Established_1978/FeatureServer/5",
+	"retrieved": "2026-12-03",
+	"areas": [
+		{
+			"area": 1,
+			"named": "Seneca",
+			"nations": [
+				"seneca-nation-of-indians",
+				"tonawanda-band-of-seneca",
+				"seneca-cayuga-nation"
+			],
+			"bounds": [
+				-79.815,
+				42.009,
+				-77.826,
+				43.383
+			]
+		},
+		{
+			"area": 2,
+			"named": "Delaware; Wyandot; Potawatomi; Ottawa; Chippewa",
+			"nations": [
+				"delaware-nation",
+				"delaware-tribe-of-indians",
+				"wyandotte-nation",
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi",
+				"ottawa-tribe-of-oklahoma",
+				"little-river-band-of-ottawa-indians",
+				"little-traverse-bay-bands-of-odawa-indians",
+				"grand-traverse-band-of-ottawa-and-chippewa-indians",
+				"saginaw-chippewa-indian-tribe-of-michigan",
+				"sault-ste-marie-tribe-of-chippewa-indians",
+				"bay-mills-indian-community",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan"
+			],
+			"bounds": [
+				-82.902,
+				40.481,
+				-81.526,
+				41.597
+			]
+		},
+		{
+			"area": 3,
+			"named": "Ottawa",
+			"nations": [
+				"ottawa-tribe-of-oklahoma",
+				"little-river-band-of-ottawa-indians",
+				"little-traverse-bay-bands-of-odawa-indians",
+				"grand-traverse-band-of-ottawa-and-chippewa-indians"
+			],
+			"bounds": [
+				-84.414,
+				41.297,
+				-83.407,
+				41.939
+			]
+		},
+		{
+			"area": 4,
+			"named": "Delaware; Ottawa; Shawnee; Wyandot",
+			"nations": [
+				"delaware-nation",
+				"delaware-tribe-of-indians",
+				"ottawa-tribe-of-oklahoma",
+				"little-river-band-of-ottawa-indians",
+				"little-traverse-bay-bands-of-odawa-indians",
+				"grand-traverse-band-of-ottawa-and-chippewa-indians",
+				"shawnee-tribe",
+				"absentee-shawnee-tribe-of-indians-of-oklahoma",
+				"eastern-shawnee-tribe-of-oklahoma",
+				"wyandotte-nation"
+			],
+			"bounds": [
+				-85.194,
+				40.342,
+				-82.897,
+				41.699
+			]
+		},
+		{
+			"area": 5,
+			"named": "Delaware",
+			"nations": [
+				"delaware-nation",
+				"delaware-tribe-of-indians"
+			],
+			"bounds": [
+				-82.33,
+				39.746,
+				-81.299,
+				40.667
+			]
+		},
+		{
+			"area": 6,
+			"named": "Shawnee",
+			"nations": [
+				"shawnee-tribe",
+				"absentee-shawnee-tribe-of-indians-of-oklahoma",
+				"eastern-shawnee-tribe-of-oklahoma"
+			],
+			"bounds": [
+				-83.644,
+				39.319,
+				-82.107,
+				39.995
+			]
+		},
+		{
+			"area": 7,
+			"named": "Potawatomi; Ottawa; Chippewa",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi",
+				"ottawa-tribe-of-oklahoma",
+				"little-river-band-of-ottawa-indians",
+				"little-traverse-bay-bands-of-odawa-indians",
+				"grand-traverse-band-of-ottawa-and-chippewa-indians",
+				"saginaw-chippewa-indian-tribe-of-michigan",
+				"sault-ste-marie-tribe-of-chippewa-indians",
+				"bay-mills-indian-community",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan"
+			],
+			"bounds": [
+				-84.818,
+				41.182,
+				-84.406,
+				41.931
+			]
+		},
+		{
+			"area": 8,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-84.411,
+				41.713,
+				-82.982,
+				42.674
+			]
+		},
+		{
+			"area": 9,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-86.536,
+				41.611,
+				-84.411,
+				42.638
+			]
+		},
+		{
+			"area": 10,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-87.567,
+				40.556,
+				-84.817,
+				42.125
+			]
+		},
+		{
+			"area": 11,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-88.166,
+				41.082,
+				-87.561,
+				41.704
+			]
+		},
+		{
+			"area": 12,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-88.835,
+				41.275,
+				-87.556,
+				41.998
+			]
+		},
+		{
+			"area": 13,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-87.741,
+				41.844,
+				-87.64,
+				41.916
+			]
+		},
+		{
+			"area": 14,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-89.948,
+				41.481,
+				-87.684,
+				42.087
+			]
+		},
+		{
+			"area": 15,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-89.335,
+				42.08,
+				-87.724,
+				44.194
+			]
+		},
+		{
+			"area": 16,
+			"named": "Sault Ste. Marie Band",
+			"nations": [
+				"sault-ste-marie-tribe-of-chippewa-indians",
+				"bay-mills-indian-community"
+			],
+			"bounds": [
+				-84.412,
+				46.261,
+				-84.233,
+				46.504
+			]
+		},
+		{
+			"area": 17,
+			"named": "Ottawa; Chippewa",
+			"nations": [
+				"ottawa-tribe-of-oklahoma",
+				"little-river-band-of-ottawa-indians",
+				"little-traverse-bay-bands-of-odawa-indians",
+				"grand-traverse-band-of-ottawa-and-chippewa-indians",
+				"saginaw-chippewa-indian-tribe-of-michigan",
+				"sault-ste-marie-tribe-of-chippewa-indians",
+				"bay-mills-indian-community",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan"
+			],
+			"bounds": [
+				-87.896,
+				42.906,
+				-83.376,
+				46.778
+			]
+		},
+		{
+			"area": 18,
+			"named": "Saginaw Chippewa",
+			"nations": [
+				"saginaw-chippewa-indian-tribe-of-michigan"
+			],
+			"bounds": [
+				-85.541,
+				42.342,
+				-82.65,
+				45.16
+			]
+		},
+		{
+			"area": 19,
+			"named": "Saginaw Chippewa",
+			"nations": [
+				"saginaw-chippewa-indian-tribe-of-michigan"
+			],
+			"bounds": [
+				-84.405,
+				42.342,
+				-82.466,
+				43.68
+			]
+		},
+		{
+			"area": 20,
+			"named": "Grand River Band",
+			"nations": [
+				"little-river-band-of-ottawa-indians"
+			],
+			"bounds": [
+				-86.287,
+				42.098,
+				-84.405,
+				43.064
+			]
+		},
+		{
+			"area": 21,
+			"named": "Miami; Potawatomi",
+			"nations": [
+				"miami-tribe-of-oklahoma",
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-86.787,
+				40.881,
+				-84.814,
+				41.621
+			]
+		},
+		{
+			"area": 22,
+			"named": "Miami; Potawatomi",
+			"nations": [
+				"miami-tribe-of-oklahoma",
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-86.818,
+				40.503,
+				-84.813,
+				41.392
+			]
+		},
+		{
+			"area": 23,
+			"named": "Miami",
+			"nations": [
+				"miami-tribe-of-oklahoma"
+			],
+			"bounds": [
+				-86.93,
+				39.841,
+				-84.422,
+				41.069
+			]
+		},
+		{
+			"area": 24,
+			"named": "Miami; Eel River",
+			"nations": [
+				"miami-tribe-of-oklahoma"
+			],
+			"bounds": [
+				-85.497,
+				39.209,
+				-84.835,
+				40.41
+			]
+		},
+		{
+			"area": 25,
+			"named": "Miami; Delaware",
+			"nations": [
+				"miami-tribe-of-oklahoma",
+				"delaware-nation",
+				"delaware-tribe-of-indians"
+			],
+			"bounds": [
+				-87.105,
+				38.928,
+				-85.137,
+				40.377
+			]
+		},
+		{
+			"area": 26,
+			"named": "Miami; Wea",
+			"nations": [
+				"miami-tribe-of-oklahoma",
+				"peoria-tribe-of-indians-of-oklahoma"
+			],
+			"bounds": [
+				-87.31,
+				38.326,
+				-85.093,
+				39.584
+			]
+		},
+		{
+			"area": 27,
+			"named": "Potawatomi; Wea",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi",
+				"peoria-tribe-of-indians-of-oklahoma"
+			],
+			"bounds": [
+				-87.342,
+				40.307,
+				-86.758,
+				41.146
+			]
+		},
+		{
+			"area": 28,
+			"named": "Potawatomi; Wea; Kickapoo",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi",
+				"peoria-tribe-of-indians-of-oklahoma",
+				"kickapoo-tribe-of-oklahoma",
+				"kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas",
+				"kickapoo-traditional-tribe-of-texas"
+			],
+			"bounds": [
+				-87.784,
+				39.958,
+				-87.191,
+				40.668
+			]
+		},
+		{
+			"area": 29,
+			"named": "Wea; Kickapoo",
+			"nations": [
+				"peoria-tribe-of-indians-of-oklahoma",
+				"kickapoo-tribe-of-oklahoma",
+				"kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas",
+				"kickapoo-traditional-tribe-of-texas"
+			],
+			"bounds": [
+				-87.813,
+				38.957,
+				-87.375,
+				40.107
+			]
+		},
+		{
+			"area": 30,
+			"named": "Wea",
+			"nations": [
+				"peoria-tribe-of-indians-of-oklahoma"
+			],
+			"bounds": [
+				-87.7,
+				38.889,
+				-86.775,
+				40.427
+			]
+		},
+		{
+			"area": 31,
+			"named": "Delaware; Piankeshaw",
+			"nations": [
+				"delaware-nation",
+				"delaware-tribe-of-indians",
+				"peoria-tribe-of-indians-of-oklahoma"
+			],
+			"bounds": [
+				-88.126,
+				37.775,
+				-85.85,
+				38.517
+			]
+		},
+		{
+			"area": 32,
+			"named": "Potawatomi; Kickapoo",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi",
+				"kickapoo-tribe-of-oklahoma",
+				"kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas",
+				"kickapoo-traditional-tribe-of-texas"
+			],
+			"bounds": [
+				-88.835,
+				40.238,
+				-87.564,
+				41.395
+			]
+		},
+		{
+			"area": 33,
+			"named": "Kickapoo",
+			"nations": [
+				"kickapoo-tribe-of-oklahoma",
+				"kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas",
+				"kickapoo-traditional-tribe-of-texas"
+			],
+			"bounds": [
+				-90.643,
+				38.966,
+				-87.626,
+				41.338
+			]
+		},
+		{
+			"area": 34,
+			"named": "Kaskaskia; Kickapoo",
+			"nations": [
+				"peoria-tribe-of-indians-of-oklahoma",
+				"kickapoo-tribe-of-oklahoma",
+				"kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas",
+				"kickapoo-traditional-tribe-of-texas"
+			],
+			"bounds": [
+				-90.4,
+				38.966,
+				-88.253,
+				40.445
+			]
+		},
+		{
+			"area": 35,
+			"named": "Piankeshaw",
+			"nations": [
+				"peoria-tribe-of-indians-of-oklahoma"
+			],
+			"bounds": [
+				-88.894,
+				37.657,
+				-87.735,
+				39.251
+			]
+		},
+		{
+			"area": 36,
+			"named": "Kaskaskia",
+			"nations": [
+				"peoria-tribe-of-indians-of-oklahoma"
+			],
+			"bounds": [
+				-90.563,
+				36.98,
+				-88.099,
+				39.008
+			]
+		},
+		{
+			"area": 37,
+			"named": "Cherokee",
+			"nations": [
+				"cherokee-nation",
+				"eastern-band-of-cherokee-indians",
+				"united-keetoowah-band-of-cherokee-indians-in-oklahoma"
+			],
+			"bounds": [
+				-88.557,
+				33.517,
+				-82.241,
+				37.198
+			]
+		},
+		{
+			"area": 38,
+			"named": "Creek",
+			"nations": [
+				"the-muscogee-nation",
+				"poarch-band-of-creek-indians"
+			],
+			"bounds": [
+				-87.57,
+				33.842,
+				-85.209,
+				34.485
+			]
+		},
+		{
+			"area": 39,
+			"named": "Creek",
+			"nations": [
+				"the-muscogee-nation",
+				"poarch-band-of-creek-indians"
+			],
+			"bounds": [
+				-86.53,
+				31.58,
+				-84.926,
+				34.006
+			]
+		},
+		{
+			"area": 40,
+			"named": "Creek",
+			"nations": [
+				"the-muscogee-nation",
+				"poarch-band-of-creek-indians"
+			],
+			"bounds": [
+				-88.011,
+				30.549,
+				-81.923,
+				34.332
+			]
+		},
+		{
+			"area": 41,
+			"named": "Seminole",
+			"nations": [
+				"the-seminole-nation-of-oklahoma",
+				"seminole-tribe-of-florida"
+			],
+			"bounds": [
+				-87.318,
+				24.52,
+				-80.063,
+				30.984
+			]
+		},
+		{
+			"area": 42,
+			"named": "Lake Superior Bands; Mississippi Bands",
+			"nations": [
+				"bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation",
+				"lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin",
+				"red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"sokaogon-chippewa-community",
+				"st-croix-chippewa-indians-of-wisconsin",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan",
+				"fond-du-lac-band",
+				"grand-portage-band",
+				"bois-forte-band",
+				"mille-lacs-band",
+				"white-earth-band",
+				"leech-lake-band",
+				"minnesota-chippewa-tribe"
+			],
+			"bounds": [
+				-92.314,
+				44.774,
+				-87.095,
+				48.195
+			]
+		},
+		{
+			"area": 43,
+			"named": "Lake Superior Bands; Mississippi Bands",
+			"nations": [
+				"bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation",
+				"lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin",
+				"red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"sokaogon-chippewa-community",
+				"st-croix-chippewa-indians-of-wisconsin",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan",
+				"fond-du-lac-band",
+				"grand-portage-band",
+				"bois-forte-band",
+				"mille-lacs-band",
+				"white-earth-band",
+				"leech-lake-band",
+				"minnesota-chippewa-tribe"
+			],
+			"bounds": [
+				-94.417,
+				44.387,
+				-88.887,
+				46.385
+			]
+		},
+		{
+			"area": 44,
+			"named": "Lake Superior Bands",
+			"nations": [
+				"bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation",
+				"lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin",
+				"red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"sokaogon-chippewa-community",
+				"st-croix-chippewa-indians-of-wisconsin",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan",
+				"fond-du-lac-band",
+				"grand-portage-band",
+				"bois-forte-band"
+			],
+			"bounds": [
+				-93.079,
+				46.331,
+				-89.561,
+				48.369
+			]
+		},
+		{
+			"area": 45,
+			"named": "Bois Forte Band",
+			"nations": [
+				"bois-forte-band"
+			],
+			"bounds": [
+				-93.912,
+				47.67,
+				-92.372,
+				48.647
+			]
+		},
+		{
+			"area": 46,
+			"named": "Mississippi Bands",
+			"nations": [
+				"mille-lacs-band",
+				"white-earth-band",
+				"leech-lake-band",
+				"minnesota-chippewa-tribe"
+			],
+			"bounds": [
+				-94.953,
+				46.274,
+				-92.714,
+				48.524
+			]
+		},
+		{
+			"area": 47,
+			"named": "Lake Superior Bands; Mississippi Bands",
+			"nations": [
+				"bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation",
+				"lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin",
+				"red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin",
+				"sokaogon-chippewa-community",
+				"st-croix-chippewa-indians-of-wisconsin",
+				"keweenaw-bay-indian-community",
+				"lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan",
+				"fond-du-lac-band",
+				"grand-portage-band",
+				"bois-forte-band",
+				"mille-lacs-band",
+				"white-earth-band",
+				"leech-lake-band",
+				"minnesota-chippewa-tribe"
+			],
+			"bounds": [
+				-95.561,
+				45.524,
+				-94.196,
+				46.33
+			]
+		},
+		{
+			"area": 48,
+			"named": "Pillager & Lake Winnibigoshish Bands",
+			"nations": [
+				"leech-lake-band"
+			],
+			"bounds": [
+				-96.886,
+				46.33,
+				-93.704,
+				47.719
+			]
+		},
+		{
+			"area": 49,
+			"named": "Pillager Band",
+			"nations": [
+				"leech-lake-band"
+			],
+			"bounds": [
+				-95.598,
+				45.817,
+				-94.639,
+				46.433
+			]
+		},
+		{
+			"area": 50,
+			"named": "Red Lake Band",
+			"nations": [
+				"red-lake-band-of-chippewa-indians"
+			],
+			"bounds": [
+				-96.174,
+				47.532,
+				-93.825,
+				49.341
+			]
+		},
+		{
+			"area": 51,
+			"named": "Red Lake Band; Pembina Band",
+			"nations": [
+				"red-lake-band-of-chippewa-indians",
+				"turtle-mountain-band-of-chippewa-indians-of-north-dakota",
+				"little-shell-tribe-of-chippewa-indians-of-montana"
+			],
+			"bounds": [
+				-98.325,
+				47.297,
+				-95.297,
+				49.005
+			]
+		},
+		{
+			"area": 52,
+			"named": "Pembina Band",
+			"nations": [
+				"turtle-mountain-band-of-chippewa-indians-of-north-dakota",
+				"little-shell-tribe-of-chippewa-indians-of-montana"
+			],
+			"bounds": [
+				-102.476,
+				47.787,
+				-98.003,
+				48.986
+			]
+		},
+		{
+			"area": 53,
+			"named": "Potawatomi",
+			"nations": [
+				"citizen-potawatomi-nation",
+				"prairie-band-potawatomi-nation",
+				"forest-county-potawatomi-community",
+				"hannahville-indian-community",
+				"pokagon-band-of-potawatomi-indians",
+				"match-e-be-nash-she-wish-band-of-pottawatomi",
+				"nottawaseppi-huron-band-of-the-potawatomi"
+			],
+			"bounds": [
+				-88.204,
+				43.077,
+				-86.788,
+				45.517
+			]
+		},
+		{
+			"area": 54,
+			"named": "Winnebago",
+			"nations": [
+				"ho-chunk-nation-of-wisconsin",
+				"winnebago-tribe-of-nebraska"
+			],
+			"bounds": [
+				-91.357,
+				41.721,
+				-88.443,
+				44.367
+			]
+		},
+		{
+			"area": 55,
+			"named": "Sac & Fox",
+			"nations": [
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-92,
+				38.907,
+				-89.728,
+				43.01
+			]
+		},
+		{
+			"area": 56,
+			"named": "Sac & Fox",
+			"nations": [
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-92.044,
+				41.423,
+				-90.176,
+				43.103
+			]
+		},
+		{
+			"area": 57,
+			"named": "Sac & Fox",
+			"nations": [
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-94.222,
+				42.391,
+				-91.093,
+				43.449
+			]
+		},
+		{
+			"area": 58,
+			"named": "Sac & Fox",
+			"nations": [
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-95.138,
+				40.583,
+				-91.874,
+				42.773
+			]
+		},
+		{
+			"area": 59,
+			"named": "Sac & Fox",
+			"nations": [
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-92.044,
+				41.346,
+				-91.33,
+				42.773
+			]
+		},
+		{
+			"area": 60,
+			"named": "Iowa; Sac & Fox",
+			"nations": [
+				"iowa-tribe-of-oklahoma",
+				"iowa-tribe-of-kansas-and-nebraska",
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-92.285,
+				40.598,
+				-90.959,
+				41.799
+			]
+		},
+		{
+			"area": 61,
+			"named": "Sac & Fox",
+			"nations": [
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-92.285,
+				39.786,
+				-91.452,
+				40.608
+			]
+		},
+		{
+			"area": 62,
+			"named": "Iowa",
+			"nations": [
+				"iowa-tribe-of-oklahoma",
+				"iowa-tribe-of-kansas-and-nebraska"
+			],
+			"bounds": [
+				-94.713,
+				40.568,
+				-92.643,
+				41.617
+			]
+		},
+		{
+			"area": 63,
+			"named": "Iowa",
+			"nations": [
+				"iowa-tribe-of-oklahoma",
+				"iowa-tribe-of-kansas-and-nebraska"
+			],
+			"bounds": [
+				-94.61,
+				40.043,
+				-93.392,
+				40.578
+			]
+		},
+		{
+			"area": 64,
+			"named": "Otoe & Missouria; Iowa; Omaha; Sac & Fox",
+			"nations": [
+				"otoe-missouria-tribe-of-indians",
+				"iowa-tribe-of-oklahoma",
+				"iowa-tribe-of-kansas-and-nebraska",
+				"omaha-tribe-of-nebraska",
+				"sac-and-fox-nation",
+				"sac-and-fox-tribe-of-the-mississippi-in-iowa",
+				"sac-and-fox-nation-of-missouri-in-kansas-and-nebraska"
+			],
+			"bounds": [
+				-96.647,
+				39.144,
+				-94.206,
+				43.097
+			]
+		},
+		{
+			"area": 65,
+			"named": "Omaha",
+			"nations": [
+				"omaha-tribe-of-nebraska"
+			],
+			"bounds": [
+				-98.002,
+				41.01,
+				-95.868,
+				42.867
+			]
+		},
+		{
+			"area": 66,
+			"named": "Ponca",
+			"nations": [
+				"ponca-tribe-of-indians-of-oklahoma",
+				"ponca-tribe-of-nebraska"
+			],
+			"bounds": [
+				-100.107,
+				42.251,
+				-97.968,
+				43.25
+			]
+		},
+		{
+			"area": 67,
+			"named": "Otoe & Missouria",
+			"nations": [
+				"otoe-missouria-tribe-of-indians"
+			],
+			"bounds": [
+				-97.268,
+				40.03,
+				-95.389,
+				41.464
+			]
+		},
+		{
+			"area": 68,
+			"named": "Pawnee",
+			"nations": [
+				"pawnee-nation-of-oklahoma"
+			],
+			"bounds": [
+				-100.739,
+				39.415,
+				-96.808,
+				42.628
+			]
+		},
+		{
+			"area": 69,
+			"named": "Osage",
+			"nations": [
+				"the-osage-nation"
+			],
+			"bounds": [
+				-97.095,
+				35.771,
+				-94.097,
+				38.835
+			]
+		},
+		{
+			"area": 70,
+			"named": "Osage",
+			"nations": [
+				"the-osage-nation"
+			],
+			"bounds": [
+				-94.14,
+				35.503,
+				-91.997,
+				38.952
+			]
+		},
+		{
+			"area": 71,
+			"named": "Osage",
+			"nations": [
+				"the-osage-nation"
+			],
+			"bounds": [
+				-95.405,
+				35.291,
+				-94.067,
+				36.296
+			]
+		},
+		{
+			"area": 72,
+			"named": "Quapaw",
+			"nations": [
+				"quapaw-nation"
+			],
+			"bounds": [
+				-92.314,
+				33.677,
+				-91.367,
+				34.745
+			]
+		},
+		{
+			"area": 73,
+			"named": "Caddo",
+			"nations": [
+				"caddo-nation-of-oklahoma"
+			],
+			"bounds": [
+				-94.054,
+				32.141,
+				-93.547,
+				33.292
+			]
+		},
+		{
+			"area": 74,
+			"named": "Medawakanton Band",
+			"nations": [
+				"shakopee-mdewakanton-sioux-community-of-minnesota",
+				"prairie-island-indian-community-in-the-state-of-minnesota",
+				"lower-sioux-indian-community-in-the-state-of-minnesota",
+				"santee-sioux-nation"
+			],
+			"bounds": [
+				-94.196,
+				43.449,
+				-90.646,
+				45.566
+			]
+		},
+		{
+			"area": 75,
+			"named": "Eastern or Mississippi Sioux",
+			"nations": [
+				"santee-sioux-nation",
+				"flandreau-santee-sioux-tribe-of-south-dakota",
+				"lower-sioux-indian-community-in-the-state-of-minnesota",
+				"upper-sioux-community",
+				"prairie-island-indian-community-in-the-state-of-minnesota",
+				"shakopee-mdewakanton-sioux-community-of-minnesota",
+				"sisseton-wahpeton-oyate-of-the-lake-traverse-reservation",
+				"spirit-lake-tribe"
+			],
+			"bounds": [
+				-97.216,
+				42.639,
+				-91.248,
+				47.088
+			]
+		},
+		{
+			"area": 76,
+			"named": "Yankton",
+			"nations": [
+				"yankton-sioux-tribe-of-south-dakota"
+			],
+			"bounds": [
+				-96.463,
+				42.639,
+				-94.21,
+				43.65
+			]
+		},
+		{
+			"area": 77,
+			"named": "Sisseton & Wahpeton",
+			"nations": [
+				"sisseton-wahpeton-oyate-of-the-lake-traverse-reservation",
+				"spirit-lake-tribe"
+			],
+			"bounds": [
+				-99.716,
+				44.945,
+				-96.594,
+				48.123
+			]
+		},
+		{
+			"area": 78,
+			"named": "Sisseton",
+			"nations": [
+				"sisseton-wahpeton-oyate-of-the-lake-traverse-reservation"
+			],
+			"bounds": [
+				-98.517,
+				44.676,
+				-97.042,
+				44.945
+			]
+		},
+		{
+			"area": 79,
+			"named": "Teton & Yanktonai",
+			"nations": [
+				"oglala-sioux-tribe",
+				"rosebud-sioux-tribe-of-the-rosebud-indian-reservation",
+				"cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation",
+				"standing-rock-sioux-tribe-of-north-and-south-dakota",
+				"lower-brule-sioux-tribe-of-the-lower-brule-reservation",
+				"crow-creek-sioux-tribe-of-the-crow-creek-reservation",
+				"assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation",
+				"standing-rock-sioux-tribe-of-north-and-south-dakota"
+			],
+			"bounds": [
+				-100.842,
+				44.291,
+				-97.216,
+				48.039
+			]
+		},
+		{
+			"area": 80,
+			"named": "Yankton",
+			"nations": [
+				"yankton-sioux-tribe-of-south-dakota"
+			],
+			"bounds": [
+				-99.71,
+				42.488,
+				-96.449,
+				45.066
+			]
+		},
+		{
+			"area": 81,
+			"named": "Sioux (Dahcotah) Nation",
+			"nations": [
+				"oglala-sioux-tribe",
+				"rosebud-sioux-tribe-of-the-rosebud-indian-reservation",
+				"cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation",
+				"standing-rock-sioux-tribe-of-north-and-south-dakota",
+				"lower-brule-sioux-tribe-of-the-lower-brule-reservation",
+				"crow-creek-sioux-tribe-of-the-crow-creek-reservation",
+				"assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation",
+				"santee-sioux-nation",
+				"flandreau-santee-sioux-tribe-of-south-dakota",
+				"lower-sioux-indian-community-in-the-state-of-minnesota",
+				"upper-sioux-community",
+				"prairie-island-indian-community-in-the-state-of-minnesota",
+				"shakopee-mdewakanton-sioux-community-of-minnesota",
+				"sisseton-wahpeton-oyate-of-the-lake-traverse-reservation",
+				"spirit-lake-tribe"
+			],
+			"bounds": [
+				-108.033,
+				41.138,
+				-99.355,
+				46.82
+			]
+		},
+		{
+			"area": 82,
+			"named": "Arikara; Mandan; Hidatsa",
+			"nations": [
+				"three-affiliated-tribes-of-the-fort-berthold-reservation"
+			],
+			"bounds": [
+				-104.004,
+				46.834,
+				-100.791,
+				48.495
+			]
+		},
+		{
+			"area": 83,
+			"named": "Arikara; Mandan; Hidatsa",
+			"nations": [
+				"three-affiliated-tribes-of-the-fort-berthold-reservation"
+			],
+			"bounds": [
+				-105.444,
+				44.562,
+				-100.839,
+				48.153
+			]
+		},
+		{
+			"area": 84,
+			"named": "Assiniboine",
+			"nations": [
+				"assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation",
+				"fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana"
+			],
+			"bounds": [
+				-107.933,
+				46.75,
+				-103.96,
+				48.119
+			]
+		},
+		{
+			"area": 85,
+			"named": "Crow",
+			"nations": [
+				"crow-tribe-of-montana"
+			],
+			"bounds": [
+				-110.911,
+				42.468,
+				-104.998,
+				47.451
+			]
+		},
+		{
+			"area": 86,
+			"named": "Blackfeet & Gros Ventre",
+			"nations": [
+				"blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana",
+				"fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana"
+			],
+			"bounds": [
+				-114.085,
+				46.277,
+				-106.286,
+				48.992
+			]
+		},
+		{
+			"area": 87,
+			"named": "Flathead",
+			"nations": [
+				"confederated-salish-and-kootenai-tribes-of-the-flathead-reservation"
+			],
+			"bounds": [
+				-114.655,
+				45.463,
+				-112.286,
+				47.742
+			]
+		},
+		{
+			"area": 88,
+			"named": "Upper Pend D'Oreille; Kootenai",
+			"nations": [
+				"confederated-salish-and-kootenai-tribes-of-the-flathead-reservation",
+				"kootenai-tribe-of-idaho"
+			],
+			"bounds": [
+				-115.704,
+				46.702,
+				-113.475,
+				48.058
+			]
+		},
+		{
+			"area": 89,
+			"named": "Upper Pend D'Oreille",
+			"nations": [
+				"confederated-salish-and-kootenai-tribes-of-the-flathead-reservation"
+			],
+			"bounds": [
+				-116.922,
+				47.721,
+				-112.898,
+				49.004
+			]
+		},
+		{
+			"area": 90,
+			"named": "Nez Perce",
+			"nations": [
+				"nez-perce-tribe",
+				"confederated-tribes-of-the-colville-reservation"
+			],
+			"bounds": [
+				-117.971,
+				44.634,
+				-114.283,
+				46.98
+			]
+		},
+		{
+			"area": 91,
+			"named": "Coeur D'Alene",
+			"nations": [
+				"coeur-dalene-tribe"
+			],
+			"bounds": [
+				-117.327,
+				46.896,
+				-115.023,
+				47.951
+			]
+		},
+		{
+			"area": 92,
+			"named": "Kalispel",
+			"nations": [
+				"kalispel-indian-community-of-the-kalispel-reservation"
+			],
+			"bounds": [
+				-117.591,
+				47.779,
+				-115.797,
+				49.009
+			]
+		},
+		{
+			"area": 93,
+			"named": "Spokane",
+			"nations": [
+				"spokane-tribe-of-the-spokane-reservation"
+			],
+			"bounds": [
+				-118.412,
+				47.115,
+				-117.067,
+				48.118
+			]
+		},
+		{
+			"area": 94,
+			"named": "Palus",
+			"nations": [
+				"confederated-tribes-of-the-colville-reservation",
+				"confederated-tribes-and-bands-of-the-yakama-nation"
+			],
+			"bounds": [
+				-118.65,
+				46.533,
+				-117.421,
+				47.005
+			]
+		},
+		{
+			"area": 95,
+			"named": "Cayuse",
+			"nations": [
+				"confederated-tribes-of-the-umatilla-indian-reservation"
+			],
+			"bounds": [
+				-119.476,
+				45.175,
+				-117.74,
+				46.498
+			]
+		},
+		{
+			"area": 96,
+			"named": "Walla Walla",
+			"nations": [
+				"confederated-tribes-of-the-umatilla-indian-reservation"
+			],
+			"bounds": [
+				-119.349,
+				45.871,
+				-118.56,
+				46.399
+			]
+		},
+		{
+			"area": 97,
+			"named": "Umatilla",
+			"nations": [
+				"confederated-tribes-of-the-umatilla-indian-reservation"
+			],
+			"bounds": [
+				-120.055,
+				45.132,
+				-118.813,
+				46.06
+			]
+		},
+		{
+			"area": 98,
+			"named": "Yakima",
+			"nations": [
+				"confederated-tribes-and-bands-of-the-yakama-nation"
+			],
+			"bounds": [
+				-121.836,
+				45.613,
+				-119.167,
+				48.53
+			]
+		},
+		{
+			"area": 99,
+			"named": "Colville",
+			"nations": [
+				"confederated-tribes-of-the-colville-reservation"
+			],
+			"bounds": [
+				-118.608,
+				48.103,
+				-118.038,
+				48.641
+			]
+		},
+		{
+			"area": 100,
+			"named": "Lake Tribe",
+			"nations": [
+				"confederated-tribes-of-the-colville-reservation"
+			],
+			"bounds": [
+				-119.202,
+				48.614,
+				-117.463,
+				49.011
+			]
+		},
+		{
+			"area": 101,
+			"named": "Sanpoil-Nespelem",
+			"nations": [
+				"confederated-tribes-of-the-colville-reservation"
+			],
+			"bounds": [
+				-119.334,
+				47.686,
+				-118.262,
+				48.647
+			]
+		},
+		{
+			"area": 102,
+			"named": "Okanogan",
+			"nations": [
+				"confederated-tribes-of-the-colville-reservation"
+			],
+			"bounds": [
+				-120.112,
+				47.956,
+				-118.886,
+				48.704
+			]
+		},
+		{
+			"area": 103,
+			"named": "Methow",
+			"nations": [
+				"confederated-tribes-of-the-colville-reservation"
+			],
+			"bounds": [
+				-120.594,
+				48.026,
+				-119.693,
+				48.363
+			]
+		},
+		{
+			"area": 104,
+			"named": "Warm Springs",
+			"nations": [
+				"confederated-tribes-of-the-warm-springs-reservation-of-oregon"
+			],
+			"bounds": [
+				-121.936,
+				45.166,
+				-120.208,
+				45.732
+			]
+		},
+		{
+			"area": 105,
+			"named": "Clatsop",
+			"nations": [],
+			"bounds": [
+				-123.946,
+				46.015,
+				-123.773,
+				46.24
+			]
+		},
+		{
+			"area": 106,
+			"named": "Tillamook",
+			"nations": [
+				"confederated-tribes-of-siletz-indians-of-oregon",
+				"confederated-tribes-of-the-grand-ronde-community-of-oregon"
+			],
+			"bounds": [
+				-123.937,
+				45.348,
+				-123.645,
+				45.976
+			]
+		},
+		{
+			"area": 107,
+			"named": "Tillamook",
+			"nations": [
+				"confederated-tribes-of-siletz-indians-of-oregon",
+				"confederated-tribes-of-the-grand-ronde-community-of-oregon"
+			],
+			"bounds": [
+				-124.059,
+				44.212,
+				-123.292,
+				45.366
+			]
+		},
+		{
+			"area": 108,
+			"named": "Coquille; Chetco; Too-too-to-ney",
+			"nations": [
+				"coquille-indian-tribe",
+				"confederated-tribes-of-siletz-indians-of-oregon"
+			],
+			"bounds": [
+				-124.497,
+				42.001,
+				-123.543,
+				43.322
+			]
+		},
+		{
+			"area": 109,
+			"named": "Snake",
+			"nations": [],
+			"bounds": [
+				-119.197,
+				43.345,
+				-117.963,
+				44.287
+			]
+		},
+		{
+			"area": 110,
+			"named": "Lemhi",
+			"nations": [
+				"shoshone-bannock-tribes-of-the-fort-hall-reservation"
+			],
+			"bounds": [
+				-115.487,
+				43.917,
+				-112.972,
+				45.703
+			]
+		},
+		{
+			"area": 111,
+			"named": "Shoshone",
+			"nations": [
+				"eastern-shoshone-tribe-of-the-wind-river-reservation",
+				"shoshone-bannock-tribes-of-the-fort-hall-reservation",
+				"northwestern-band-of-the-shoshone-nation"
+			],
+			"bounds": [
+				-114.94,
+				40.74,
+				-108.926,
+				44.749
+			]
+		},
+		{
+			"area": 112,
+			"named": "Cheyenne & Arapaho; Northern Cheyenne; Northern Arapaho",
+			"nations": [
+				"cheyenne-and-arapaho-tribes",
+				"northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation",
+				"northern-arapaho-tribe-of-the-wind-river-reservation"
+			],
+			"bounds": [
+				-107.07,
+				37.788,
+				-100.338,
+				42.873
+			]
+		},
+		{
+			"area": 113,
+			"named": "Klamath",
+			"nations": [
+				"klamath-tribes"
+			],
+			"bounds": [
+				-122.935,
+				41.994,
+				-119.287,
+				43.279
+			]
+		},
+		{
+			"area": 114,
+			"named": "Modoc",
+			"nations": [
+				"klamath-tribes",
+				"modoc-nation"
+			],
+			"bounds": [
+				-122.175,
+				41.323,
+				-120.3,
+				42.011
+			]
+		},
+		{
+			"area": 115,
+			"named": "Pitt River",
+			"nations": [
+				"pit-river-tribe"
+			],
+			"bounds": [
+				-122.021,
+				40.509,
+				-120.21,
+				41.744
+			]
+		},
+		{
+			"area": 116,
+			"named": "Northern Paiute",
+			"nations": [
+				"pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation",
+				"walker-river-paiute-tribe-of-the-walker-river-reservation",
+				"summit-lake-paiute-tribe-of-nevada",
+				"fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation",
+				"reno-sparks-indian-colony",
+				"yerington-paiute-tribe-of-the-yerington-colony-and-campbell-ranch",
+				"lovelock-paiute-tribe-of-the-lovelock-indian-colony",
+				"winnemucca-indian-colony-of-nevada",
+				"paiute-shoshone-tribe-of-the-fallon-reservation-and-colony",
+				"burns-paiute-tribe",
+				"fort-bidwell-indian-community-of-the-fort-bidwell-reservation-of-california",
+				"cedarville-rancheria",
+				"susanville-indian-rancheria",
+				"bridgeport-indian-colony",
+				"utu-utu-gwaitu-paiute-tribe-of-the-benton-paiute-reservation",
+				"bishop-paiute-tribe",
+				"big-pine-paiute-tribe-of-the-owens-valley",
+				"lone-pine-paiute-shoshone-tribe",
+				"fort-independence-indian-community-of-paiute-indians-of-the-fort-independence-reservation"
+			],
+			"bounds": [
+				-120.479,
+				36.202,
+				-117.043,
+				43.617
+			]
+		},
+		{
+			"area": 117,
+			"named": "Washoe",
+			"nations": [
+				"washoe-tribe-of-nevada-and-california"
+			],
+			"bounds": [
+				-120.497,
+				38.614,
+				-119.47,
+				39.947
+			]
+		},
+		{
+			"area": 118,
+			"named": "Indians of California",
+			"nations": [],
+			"note": "The claim was brought for all the Native peoples of California",
+			"bounds": [
+				-124.334,
+				32.525,
+				-114.66,
+				42.011
+			]
+		},
+		{
+			"area": 119,
+			"named": "Western Shoshone",
+			"nations": [
+				"te-moak-tribe-of-western-shoshone-indians-of-nevada",
+				"duckwater-shoshone-tribe",
+				"ely-shoshone-tribe-of-nevada",
+				"yomba-shoshone-tribe-of-the-yomba-reservation",
+				"timbisha-shoshone-tribe"
+			],
+			"bounds": [
+				-117.967,
+				35.774,
+				-114.571,
+				41.838
+			]
+		},
+		{
+			"area": 120,
+			"named": "Goshute",
+			"nations": [
+				"confederated-tribes-of-the-goshute-reservation",
+				"skull-valley-band-of-goshute-indians-of-utah"
+			],
+			"bounds": [
+				-115.099,
+				39.267,
+				-112.167,
+				40.912
+			]
+		},
+		{
+			"area": 121,
+			"named": "Uintah Ute",
+			"nations": [
+				"ute-indian-tribe-of-the-uintah-and-ouray-reservation"
+			],
+			"bounds": [
+				-113.326,
+				38.726,
+				-110.907,
+				40.557
+			]
+		},
+		{
+			"area": 122,
+			"named": "Southern Paiute",
+			"nations": [
+				"kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation",
+				"moapa-band-of-paiute-indians-of-the-moapa-river-indian-reservation",
+				"las-vegas-tribe-of-paiute-indians-of-the-las-vegas-indian-colony",
+				"paiute-indian-tribe-of-utah",
+				"san-juan-southern-paiute-tribe-of-arizona"
+			],
+			"bounds": [
+				-116.481,
+				35.183,
+				-109.999,
+				38.299
+			]
+		},
+		{
+			"area": 123,
+			"named": "Hopi",
+			"nations": [
+				"hopi-tribe-of-arizona"
+			],
+			"bounds": [
+				-111.498,
+				34.999,
+				-109.999,
+				36.824
+			]
+		},
+		{
+			"area": 124,
+			"named": "Navajo",
+			"nations": [
+				"navajo-nation"
+			],
+			"bounds": [
+				-111.516,
+				34.341,
+				-106.87,
+				37.624
+			]
+		},
+		{
+			"area": 125,
+			"named": "Acoma",
+			"nations": [
+				"pueblo-of-acoma"
+			],
+			"bounds": [
+				-108.347,
+				34.331,
+				-107.497,
+				35.422
+			]
+		},
+		{
+			"area": 126,
+			"named": "Laguna",
+			"nations": [
+				"pueblo-of-laguna"
+			],
+			"bounds": [
+				-107.568,
+				34.65,
+				-106.927,
+				35.397
+			]
+		},
+		{
+			"area": 127,
+			"named": "Zia; Jemez; Santa Ana",
+			"nations": [
+				"pueblo-of-zia",
+				"pueblo-of-jemez",
+				"pueblo-of-santa-ana"
+			],
+			"bounds": [
+				-107.158,
+				35.337,
+				-106.542,
+				35.816
+			]
+		},
+		{
+			"area": 128,
+			"named": "Santo Domingo",
+			"nations": [
+				"santo-domingo-pueblo"
+			],
+			"bounds": [
+				-106.55,
+				35.258,
+				-106.091,
+				35.692
+			]
+		},
+		{
+			"area": 129,
+			"named": "San Ildefonso",
+			"nations": [
+				"pueblo-of-san-ildefonso"
+			],
+			"bounds": [
+				-106.388,
+				35.746,
+				-106.049,
+				35.935
+			]
+		},
+		{
+			"area": 130,
+			"named": "Nambe",
+			"nations": [
+				"pueblo-of-nambe"
+			],
+			"bounds": [
+				-105.974,
+				35.755,
+				-105.734,
+				35.92
+			]
+		},
+		{
+			"area": 131,
+			"named": "Santa Clara",
+			"nations": [
+				"pueblo-of-santa-clara"
+			],
+			"bounds": [
+				-106.436,
+				35.901,
+				-106.007,
+				36.014
+			]
+		},
+		{
+			"area": 132,
+			"named": "Taos",
+			"nations": [
+				"pueblo-of-taos"
+			],
+			"bounds": [
+				-105.805,
+				36.225,
+				-105.249,
+				36.549
+			]
+		},
+		{
+			"area": 133,
+			"named": "Kiowa; Comanche & Apache",
+			"nations": [
+				"kiowa-tribe",
+				"comanche-nation",
+				"apache-tribe-of-oklahoma"
+			],
+			"bounds": [
+				-103.616,
+				30.456,
+				-98.069,
+				38.096
+			]
+		},
+		{
+			"area": 134,
+			"named": "Jicarilla Apache",
+			"nations": [
+				"jicarilla-apache-nation"
+			],
+			"bounds": [
+				-106.083,
+				34.811,
+				-102.996,
+				37.194
+			]
+		},
+		{
+			"area": 135,
+			"named": "Mescalero Apache",
+			"nations": [
+				"mescalero-apache-tribe-of-the-mescalero-reservation"
+			],
+			"bounds": [
+				-106.935,
+				31.981,
+				-103.052,
+				34.5
+			]
+		},
+		{
+			"area": 136,
+			"named": "Mescalero Apache",
+			"nations": [
+				"mescalero-apache-tribe-of-the-mescalero-reservation"
+			],
+			"bounds": [
+				-105.955,
+				30.56,
+				-103.052,
+				31.987
+			]
+		},
+		{
+			"area": 137,
+			"named": "Lipan Apache",
+			"nations": [
+				"mescalero-apache-tribe-of-the-mescalero-reservation"
+			],
+			"bounds": [
+				-100.81,
+				27.236,
+				-97.996,
+				30.256
+			]
+		},
+		{
+			"area": 138,
+			"named": "Chiricahua Apache",
+			"nations": [
+				"fort-sill-chiricahua-warm-springs-apache-tribe",
+				"mescalero-apache-tribe-of-the-mescalero-reservation"
+			],
+			"bounds": [
+				-110.26,
+				31.321,
+				-106.526,
+				34.12
+			]
+		},
+		{
+			"area": 139,
+			"named": "Chiricahua Apache",
+			"nations": [
+				"fort-sill-chiricahua-warm-springs-apache-tribe",
+				"mescalero-apache-tribe-of-the-mescalero-reservation"
+			],
+			"bounds": [
+				-108.495,
+				33.516,
+				-107.389,
+				34.127
+			]
+		},
+		{
+			"area": 140,
+			"named": "Western Apache",
+			"nations": [
+				"white-mountain-apache-tribe-of-the-fort-apache-reservation",
+				"san-carlos-apache-tribe-of-the-san-carlos-reservation",
+				"tonto-apache-tribe-of-arizona",
+				"yavapai-apache-nation-of-the-camp-verde-indian-reservation"
+			],
+			"bounds": [
+				-111.676,
+				32.117,
+				-109.056,
+				34.802
+			]
+		},
+		{
+			"area": 141,
+			"named": "Tonto Apache",
+			"nations": [
+				"tonto-apache-tribe-of-arizona",
+				"yavapai-apache-nation-of-the-camp-verde-indian-reservation",
+				"san-carlos-apache-tribe-of-the-san-carlos-reservation"
+			],
+			"bounds": [
+				-111.987,
+				34.304,
+				-111.242,
+				35.352
+			]
+		},
+		{
+			"area": 142,
+			"named": "Havasupai",
+			"nations": [
+				"havasupai-tribe-of-the-havasupai-reservation"
+			],
+			"bounds": [
+				-112.927,
+				35.322,
+				-111.68,
+				36.387
+			]
+		},
+		{
+			"area": 143,
+			"named": "Hualapai",
+			"nations": [
+				"hualapai-indian-tribe-of-the-hualapai-indian-reservation"
+			],
+			"bounds": [
+				-114.476,
+				34.432,
+				-112.667,
+				36.253
+			]
+		},
+		{
+			"area": 144,
+			"named": "Mohave",
+			"nations": [
+				"fort-mojave-indian-tribe",
+				"colorado-river-indian-tribes-of-the-colorado-river-indian-reservation"
+			],
+			"bounds": [
+				-114.829,
+				34.229,
+				-114.01,
+				35.553
+			]
+		},
+		{
+			"area": 145,
+			"named": "Chemehuevi",
+			"nations": [
+				"chemehuevi-indian-tribe-of-the-chemehuevi-reservation",
+				"colorado-river-indian-tribes-of-the-colorado-river-indian-reservation"
+			],
+			"bounds": [
+				-116.215,
+				33.918,
+				-114.212,
+				35.468
+			]
+		},
+		{
+			"area": 146,
+			"named": "Yavapai",
+			"nations": [
+				"fort-mcdowell-yavapai-nation",
+				"yavapai-prescott-indian-tribe",
+				"yavapai-apache-nation-of-the-camp-verde-indian-reservation"
+			],
+			"bounds": [
+				-114.666,
+				32.812,
+				-110.85,
+				35.22
+			]
+		},
+		{
+			"area": 147,
+			"named": "Pima-Maricopa",
+			"nations": [
+				"gila-river-indian-community-of-the-gila-river-indian-reservation",
+				"salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation"
+			],
+			"bounds": [
+				-113.195,
+				32.571,
+				-110.973,
+				33.882
+			]
+		},
+		{
+			"area": 148,
+			"named": "Quechan",
+			"nations": [
+				"quechan-tribe-of-the-fort-yuma-indian-reservation"
+			],
+			"bounds": [
+				-115.237,
+				32.503,
+				-113.702,
+				33.827
+			]
+		},
+		{
+			"area": 149,
+			"named": "Papago",
+			"nations": [
+				"tohono-oodham-nation-of-arizona"
+			],
+			"bounds": [
+				-114.181,
+				31.317,
+				-110.399,
+				32.956
+			]
+		},
+		{
+			"area": 150,
+			"named": "Nooksack",
+			"nations": [
+				"nooksack-indian-tribe"
+			],
+			"bounds": [
+				-122.37,
+				48.736,
+				-122.008,
+				48.97
+			]
+		},
+		{
+			"area": 151,
+			"named": "Lummi",
+			"nations": [
+				"lummi-tribe-of-the-lummi-reservation"
+			],
+			"bounds": [
+				-122.961,
+				48.56,
+				-122.35,
+				48.892
+			]
+		},
+		{
+			"area": 152,
+			"named": "Samish",
+			"nations": [
+				"samish-indian-nation"
+			],
+			"bounds": [
+				-122.586,
+				48.542,
+				-122.358,
+				48.599
+			]
+		},
+		{
+			"area": 153,
+			"named": "Upper Skagit",
+			"nations": [
+				"upper-skagit-indian-tribe"
+			],
+			"bounds": [
+				-122.298,
+				48.305,
+				-121.181,
+				48.766
+			]
+		},
+		{
+			"area": 154,
+			"named": "Swinomish",
+			"nations": [
+				"swinomish-indian-tribal-community"
+			],
+			"bounds": [
+				-122.608,
+				48.371,
+				-122.384,
+				48.496
+			]
+		},
+		{
+			"area": 155,
+			"named": "Lower Skagit",
+			"nations": [
+				"swinomish-indian-tribal-community"
+			],
+			"bounds": [
+				-122.702,
+				48.111,
+				-122.3,
+				48.404
+			]
+		},
+		{
+			"area": 156,
+			"named": "Kikiallus",
+			"nations": [
+				"swinomish-indian-tribal-community"
+			],
+			"bounds": [
+				-122.412,
+				48.244,
+				-122.274,
+				48.36
+			]
+		},
+		{
+			"area": 157,
+			"named": "Stillaguamish",
+			"nations": [
+				"stillaguamish-tribe-of-indians-of-washington"
+			],
+			"bounds": [
+				-122.152,
+				48.169,
+				-121.861,
+				48.319
+			]
+		},
+		{
+			"area": 158,
+			"named": "Makah",
+			"nations": [
+				"makah-indian-tribe-of-the-makah-indian-reservation"
+			],
+			"bounds": [
+				-124.661,
+				48.13,
+				-124.286,
+				48.395
+			]
+		},
+		{
+			"area": 159,
+			"named": "S'Klallam",
+			"nations": [
+				"jamestown-sklallam-tribe",
+				"port-gamble-sklallam-tribe",
+				"lower-elwha-tribal-community"
+			],
+			"bounds": [
+				-124.369,
+				47.908,
+				-122.589,
+				48.296
+			]
+		},
+		{
+			"area": 160,
+			"named": "Snohomish",
+			"nations": [
+				"tulalip-tribes-of-washington"
+			],
+			"bounds": [
+				-122.542,
+				47.841,
+				-121.902,
+				48.19
+			]
+		},
+		{
+			"area": 161,
+			"named": "Quileute",
+			"nations": [
+				"quileute-tribe-of-the-quileute-reservation"
+			],
+			"bounds": [
+				-124.566,
+				47.693,
+				-124.181,
+				48.031
+			]
+		},
+		{
+			"area": 162,
+			"named": "Skokomish",
+			"nations": [
+				"skokomish-indian-tribe"
+			],
+			"bounds": [
+				-123.285,
+				47.26,
+				-122.534,
+				47.902
+			]
+		},
+		{
+			"area": 163,
+			"named": "Skykomish",
+			"nations": [
+				"tulalip-tribes-of-washington"
+			],
+			"bounds": [
+				-121.893,
+				47.606,
+				-121.275,
+				47.915
+			]
+		},
+		{
+			"area": 164,
+			"named": "Snoqualmie",
+			"nations": [
+				"snoqualmie-indian-tribe",
+				"tulalip-tribes-of-washington"
+			],
+			"bounds": [
+				-121.954,
+				47.385,
+				-121.366,
+				47.867
+			]
+		},
+		{
+			"area": 165,
+			"named": "Suquamish",
+			"nations": [
+				"suquamish-indian-tribe-of-the-port-madison-reservation"
+			],
+			"bounds": [
+				-122.688,
+				47.536,
+				-122.408,
+				47.824
+			]
+		},
+		{
+			"area": 166,
+			"named": "Duwamish",
+			"nations": [
+				"muckleshoot-indian-tribe",
+				"suquamish-indian-tribe-of-the-port-madison-reservation"
+			],
+			"bounds": [
+				-122.338,
+				47.471,
+				-122.034,
+				47.655
+			]
+		},
+		{
+			"area": 167,
+			"named": "Quinaielt",
+			"nations": [
+				"quinault-indian-nation"
+			],
+			"bounds": [
+				-124.281,
+				47.218,
+				-123.781,
+				47.645
+			]
+		},
+		{
+			"area": 168,
+			"named": "Squaxin",
+			"nations": [
+				"squaxin-island-tribe-of-the-squaxin-island-reservation"
+			],
+			"bounds": [
+				-122.959,
+				47.267,
+				-122.769,
+				47.392
+			]
+		},
+		{
+			"area": 169,
+			"named": "Muckleshoot",
+			"nations": [
+				"muckleshoot-indian-tribe"
+			],
+			"bounds": [
+				-122.16,
+				47.176,
+				-121.812,
+				47.398
+			]
+		},
+		{
+			"area": 170,
+			"named": "Puyallup",
+			"nations": [
+				"puyallup-tribe-of-the-puyallup-reservation"
+			],
+			"bounds": [
+				-122.487,
+				47.069,
+				-122.263,
+				47.332
+			]
+		},
+		{
+			"area": 171,
+			"named": "Steilacoom",
+			"nations": [],
+			"bounds": [
+				-122.6,
+				47.112,
+				-122.475,
+				47.237
+			]
+		},
+		{
+			"area": 172,
+			"named": "Nisqually",
+			"nations": [
+				"nisqually-indian-tribe"
+			],
+			"bounds": [
+				-122.663,
+				46.735,
+				-122.11,
+				47.125
+			]
+		},
+		{
+			"area": 173,
+			"named": "Lower Chehalis",
+			"nations": [
+				"confederated-tribes-of-the-chehalis-reservation",
+				"shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation"
+			],
+			"bounds": [
+				-124.07,
+				46.787,
+				-123.277,
+				47.247
+			]
+		},
+		{
+			"area": 174,
+			"named": "Upper Chehalis",
+			"nations": [
+				"confederated-tribes-of-the-chehalis-reservation"
+			],
+			"bounds": [
+				-123.446,
+				46.674,
+				-122.737,
+				47.147
+			]
+		},
+		{
+			"area": 175,
+			"named": "Cowlitz",
+			"nations": [
+				"cowlitz-indian-tribe"
+			],
+			"bounds": [
+				-123.021,
+				46.05,
+				-121.412,
+				46.858
+			]
+		},
+		{
+			"area": 176,
+			"named": "Chinook",
+			"nations": [],
+			"bounds": [
+				-124.019,
+				46.256,
+				-123.778,
+				46.401
+			]
+		}
+	]
+}

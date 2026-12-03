@@ -32,6 +32,8 @@ export interface LandCession {
 	/** Present-day nations the Forest Service lists that have no page here. */
 	otherNations: string[];
 	sheets: RoyceSheet[];
+	/** The states the shape lies in, by their postal codes. */
+	states: string[];
 	/** The box around the shape, west, south, east, north, so a page's map can open on it. */
 	bounds: [number, number, number, number];
 }
@@ -44,6 +46,7 @@ interface CessionEntry {
 	nations: string[];
 	other_nations: string[];
 	sheets: number[];
+	states: string[];
 	bounds: number[];
 }
 
@@ -68,7 +71,7 @@ export function royceSheets(): Map<number, RoyceSheet> {
 }
 
 /** Royce's volume as one PDF, at the site's own address. */
-const royceVolume = { path: copyPath(sheetFile.volume), title: sheetFile.title, author: sheetFile.author, published: sheetFile.published, item: sheetFile.item };
+export const royceVolume = { path: copyPath(sheetFile.volume), title: sheetFile.title, author: sheetFile.author, published: sheetFile.published, item: sheetFile.item };
 
 let cessionCache: LandCession[] | undefined;
 
@@ -87,6 +90,7 @@ export function landCessions(): LandCession[] {
 			nations: entry.nations.filter((id) => names.has(id)).map((id) => ({ id, name: names.get(id)?.name ?? id })),
 			otherNations: entry.other_nations,
 			sheets: entry.sheets.map((plate) => sheets.get(plate)).filter((sheet) => sheet !== undefined),
+			states: entry.states ?? [],
 			bounds: entry.bounds as LandCession['bounds']
 		}));
 	}

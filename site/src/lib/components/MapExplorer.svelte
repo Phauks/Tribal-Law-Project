@@ -11,6 +11,8 @@
 		label: string;
 		source?: string;
 		group: 'today' | 'history';
+		/** The layer's own page, where it is the whole map (map history pages; Trevor chose to keep the layers here with a link to each, 2026-11-28). */
+		page?: { href: string; title: string };
 	}
 
 	export const mapExplorerLayers: MapExplorerLayer[] = [
@@ -19,10 +21,10 @@
 		{ key: 'offices', label: 'Offices of nations without land', group: 'today' },
 		{ key: 'regions', label: 'Bureau of Indian Affairs regions', group: 'today' },
 		{ key: 'borders', label: 'Borders over time', source: 'Newberry Library', group: 'history' },
-		{ key: 'cessions', label: 'Land cessions', source: 'Royce, 1899', group: 'history' },
+		{ key: 'cessions', label: 'Land cessions', source: 'Royce, 1899', group: 'history', page: { href: '/nations/land-cessions', title: 'Land Cessions' } },
 		{ key: 'routes', label: 'Removal routes', source: 'National Park Service', group: 'history' },
-		{ key: 'homelands', label: 'Homelands found by the Indian Claims Commission', source: '1978 map', group: 'history' },
-		{ key: 'reservations1909', label: 'Reservations on the 1909 map', source: 'Office of Indian Affairs, 1909', group: 'history' }
+		{ key: 'homelands', label: 'Homelands found by the Indian Claims Commission', source: '1978 map', group: 'history', page: { href: '/nations/homelands', title: 'Indian Claims Commission Homelands' } },
+		{ key: 'reservations1909', label: 'Reservations on the 1909 map', source: 'Office of Indian Affairs, 1909', group: 'history', page: { href: '/nations/reservations-over-time', title: 'Reservations Over Time' } }
 	];
 
 	/** The Layers list's sections, each of which folds (Trevor, 2026-11-27). */
@@ -58,6 +60,7 @@
 	import { onMount, tick, type Snippet } from 'svelte';
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import ChevronUp from '@lucide/svelte/icons/chevron-up';
 	import Funnel from '@lucide/svelte/icons/funnel';
 	import Layers from '@lucide/svelte/icons/layers';
@@ -94,7 +97,8 @@
 		yearTurnsOnBorders = true,
 		switcher,
 		timeline = true,
-		searchLabel = 'Find a nation or place'
+		searchLabel = 'Find a nation or place',
+		layerList = true
 	}: {
 		layers: TileMapLayers;
 		/** Royce's land cessions, a switch the nation and treaty pages share. */
@@ -135,6 +139,8 @@
 		timeline?: boolean;
 		/** What the search box says it finds. */
 		searchLabel?: string;
+		/** Whether the Layers button and list are there; a page of one history layer, such as Land Cessions, has neither (map history pages mockups). */
+		layerList?: boolean;
 	} = $props();
 
 	const identifier = $props.id();
@@ -336,13 +342,16 @@
 {#snippet layerRows(group: MapExplorerLayer['group'])}
 	{#each mapExplorerLayers.filter((layer) => layer.group === group) as layer (layer.key)}
 		{@const pastOnly = group === 'today' && year !== undefined && layer.key !== 'lands'}
-		<label class="explorer-layer" class:explorer-layer-resting={pastOnly && isOn(layer.key)}>
-			<input type="checkbox" checked={isOn(layer.key)} onchange={(event) => setOn(layer.key, event.currentTarget.checked)} />
-			<span class="explorer-layer-words"
-				>{layer.label}{#if pastOnly}<span class="explorer-layer-source">Shown at Today only</span>{:else if layer.source}<span class="explorer-layer-source">{layer.source}</span>{/if}</span
-			>
-			<span class="swatch swatch-{layer.key}" class:swatch-states-colored={layer.key === 'states' && statesColor !== ''} aria-hidden="true"></span>
-		</label>
+		<div class="explorer-layer-line">
+			<label class="explorer-layer" class:explorer-layer-resting={pastOnly && isOn(layer.key)}>
+				<input type="checkbox" checked={isOn(layer.key)} onchange={(event) => setOn(layer.key, event.currentTarget.checked)} />
+				<span class="explorer-layer-words"
+					>{layer.label}{#if pastOnly}<span class="explorer-layer-source">Shown at Today only</span>{:else if layer.source}<span class="explorer-layer-source">{layer.source}</span>{/if}</span
+				>
+				<span class="swatch swatch-{layer.key}" class:swatch-states-colored={layer.key === 'states' && statesColor !== ''} aria-hidden="true"></span>
+			</label>
+			{#if layer.page}<a class="explorer-layer-page" href={layer.page.href} aria-label="Open the {layer.page.title} page" title="Open the {layer.page.title} page"><ChevronRight aria-hidden="true" size={18} /></a>{/if}
+		</div>
 		{#if layer.key === 'reservations1909' && layers.reservations1909}
 			<!-- The map itself under the tracing, so the two can be compared (1909 reservations mockup 3). -->
 			<label class="explorer-layer explorer-sublayer"><input type="checkbox" bind:checked={layers.scan1909} /><span class="explorer-layer-words">Show the original map</span></label>
@@ -387,7 +396,7 @@
 	{/if}
 	{#if switcher}
 		{@render switcher()}
-	{:else}
+	{:else if layerList}
 	<button
 		type="button"
 		class="map-control map-float explorer-layers-button"
@@ -407,7 +416,7 @@
 	{/if}
 </div>
 
-{#if !switcher}
+{#if !switcher && layerList}
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
 	class="explorer-layers map-float map-panel"
@@ -686,6 +695,33 @@
 
 	.explorer-color-label {
 		font-weight: var(--font-weight-bold);
+	}
+
+	/* A layer with its own page has a link to it after the switch (map history pages). */
+	.explorer-layer-line {
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+	}
+
+	.explorer-layer-line > .explorer-layer {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.explorer-layer-page {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: var(--radius-control);
+		color: var(--color-link);
+	}
+
+	.explorer-layer-page:hover {
+		background: var(--color-surface);
 	}
 
 	.explorer-layer {
