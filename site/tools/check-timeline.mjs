@@ -3,7 +3,7 @@
 // timeline across and back down the page, and every toolbar button can be clicked rather than
 // lying under something else. Trevor found on Nov. 24, 2026 that once across, the nation page's
 // timeline could not be switched back: its toolbar sits on the line of the section heading, and the
-// folding section clipped it away. Run from site/ after `npm run build`:
+// folding section clipped it away. Run from site/ after `bun run build`:
 //   node tools/check-timeline.mjs
 //
 // The prerendered pages are served from the build output, as Cloudflare serves them, and opened in

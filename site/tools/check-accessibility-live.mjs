@@ -1,7 +1,7 @@
 // Runs axe-core on the pages the Worker answers, signed out and signed in,
 // and on the site's menus and dialogs while they are open, in the light and
 // the dark theme (site/DESIGN.md, section 9). Run from site/ after
-// `npm run build`:
+// `bun run build`:
 //   node tools/check-accessibility-live.mjs [--only /workspace,/sign-in]
 //
 // tools/check-accessibility.mjs checks every prerendered page as first

@@ -12,7 +12,7 @@ The book size is not chosen yet. It is one line in [book.yaml](book.yaml):
 trim: us-trade
 ```
 
-Change it to any size in [book-sizes.yaml](book-sizes.yaml) and rebuild. The margins, gutter, type sizes, running heads, line length and the spine width all follow from the size and the page count. To try a size without editing the file, run `npm run build -- --trim executive`.
+Change it to any size in [book-sizes.yaml](book-sizes.yaml) and rebuild. The margins, gutter, type sizes, running heads, line length and the spine width all follow from the size and the page count. To try a size without editing the file, run `bun run build -- --trim executive`.
 
 | `trim` | Size (in) | Type |
 | --- | --- | --- |
@@ -47,17 +47,17 @@ The inside margin depends on the page count, and the page count on the margins, 
 
 ## Building
 
-Needs Node.js 26 or later with npm 12, [Typst 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1) on the path (or in the `TYPST` variable) and Python 3 for the PDF checks.
+Needs Node.js 26 or later, [Bun](https://bun.com) 1.4.4 to install the packages, [Typst 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1) on the path (or in the `TYPST` variable) and Python 3 for the PDF checks.
 
 ```sh
 cd pdf
-npm ci
+bun install --frozen-lockfile
 pip install -r requirements.txt
-npm run build                # the book from content/
-npm run build:specimen       # a specimen chapter plus content/
-npm run build:every-size     # the specimen at every size, with a summary table
-npm run build:editions       # interior and paperback and hardcover covers at every size, for ordering
-npm test
+bun run build                # the book from content/
+bun run build:specimen       # a specimen chapter plus content/
+bun run build:every-size     # the specimen at every size, with a summary table
+bun run build:editions       # interior and paperback and hardcover covers at every size, for ordering
+bun run test
 ```
 
 Each build writes `output/<name>/interior.pdf` and `report.json` (page count, margins, spine width, cover size and warnings). `build:editions` also writes a cover for each size and binding to `output/editions/current/<size>/<binding>/`, checked by `tools/check_cover.py`; see [docs/book-orders.md](../docs/book-orders.md) for the cover sizes and how the files reach the website. `output/` is not committed; the `checks` workflow uploads the PDFs as a build artifact.

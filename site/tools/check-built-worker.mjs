@@ -1,6 +1,6 @@
 // Checks that the built Worker starts and that the steps after `vite build`
 // patched it as they should (package.json "build"). Run from site/ after
-// `npm run build`:
+// `bun run build`:
 //   node tools/check-built-worker.mjs
 //
 // The Cloudflare adapter makes a Worker with only a fetch handler; the build

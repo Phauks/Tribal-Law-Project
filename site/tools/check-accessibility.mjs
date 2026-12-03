@@ -1,5 +1,5 @@
 // Runs axe-core on every built page, in the light and the dark theme
-// (site/DESIGN.md, section 9). Run from site/ after `npm run build`:
+// (site/DESIGN.md, section 9). Run from site/ after `bun run build`:
 //   node tools/check-accessibility.mjs [--pages /,/nations/map | --pages-file pages.txt] [--workers 2] [--shard 1/4]
 //
 // The prerendered pages are served from the build output by a small local
@@ -79,7 +79,7 @@ const workers =
 		: Math.min(3, Math.max(1, availableParallelism() - 1));
 
 if (!existsSync(output)) {
-	console.error(`${output} does not exist. Run npm run build first.`);
+	console.error(`${output} does not exist. Run bun run build first.`);
 	process.exit(1);
 }
 

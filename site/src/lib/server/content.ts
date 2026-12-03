@@ -6,7 +6,7 @@
  * Vite-only imports such as "?raw" (versions.ts has those).
  *
  * Paths are relative to the repository root, one folder above site/, which is
- * where npm runs during development and in Cloudflare Workers Builds (root
+ * where the scripts run during development and in Cloudflare Workers Builds (root
  * directory: site).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
