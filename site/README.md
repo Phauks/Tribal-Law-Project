@@ -50,7 +50,7 @@ Cloudflare Workers Builds deploys the site from GitHub ([decision record 0006](.
 | Worker name | `tribal-law-project-site` (must match `name` in `wrangler.jsonc`) |
 | Production branch | `main` |
 | Root directory | `site` |
-| Build command | `bun install --frozen-lockfile && bun run build` |
+| Build command | `bun run build` (Workers Builds installs the packages first, with Bun, because `site/` has a `bun.lock`) |
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
 
