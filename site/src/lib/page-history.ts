@@ -330,7 +330,7 @@ export function lastChangeSentence(change: Pick<ChangeView, 'change' | 'parts' |
 }
 
 /** Pages under /nations/ that list nations rather than being one nation's page. */
-const nationListings = new Set(['directory', 'data', 'map', 'recourse', 'law', 'timeline', 'federal-offices', 'federal-programs', 'coverage', 'removals']);
+const nationListings = new Set(['directory', 'data', 'map', 'recourse', 'law', 'timeline', 'federal-offices', 'federal-programs', 'coverage', 'removals', 'land-cessions', 'homelands', 'reservations-over-time']);
 
 /**
  * The address whose history "Changes to this page" opens, for a page whose

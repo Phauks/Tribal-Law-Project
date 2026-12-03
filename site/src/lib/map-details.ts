@@ -31,6 +31,10 @@ export type MapDetailsLine = {
 	block?: MapDetailsBlockLine[];
 	/** Counts written each on its own line with a badge, such as a removal's records of the order, the move and the force. */
 	counts?: { label: string; count: number }[];
+	/** Links one to a line rather than after each other with commas, for long names such as the nations today on a homeland of the Indian Claims Commission (map history pages mockup 4). */
+	stacked?: boolean;
+	/** A count in a badge after the links, such as the Commission's decisions for a homeland's nations. */
+	count?: number;
 };
 
 /** A line of a nation's contact, from its preview file (/nations/<id>/preview.json). */

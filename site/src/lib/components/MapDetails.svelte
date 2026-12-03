@@ -143,7 +143,7 @@
 				<div class="row wide">
 					<span class="label">{line.label}</span>
 					<span class="value">
-						{#each line.links ?? [] as link, linkIndex (linkIndex)}{#if linkIndex > 0}{', '}{/if}{#if link.href && link.external}<a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ExternalLinkIcon class="external-icon" aria-label="(opens in a new tab)" size={14} /></a>{:else if link.href}<a href={link.href}>{link.label}</a>{:else}{link.label}{/if}{/each}{#if line.value}{line.links?.length ? ', ' : ''}{line.value}{/if}
+						{#each line.links ?? [] as link, linkIndex (linkIndex)}{#if linkIndex > 0}{#if line.stacked}<br />{:else}{', '}{/if}{/if}{#if link.href && link.external}<a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<ExternalLinkIcon class="external-icon" aria-label="(opens in a new tab)" size={14} /></a>{:else if link.href}<a href={link.href}>{link.label}</a>{:else}{link.label}{/if}{/each}{#if line.value}{line.links?.length ? ', ' : ''}{line.value}{/if}{#if line.count !== undefined}<CountBadge count={line.count} />{/if}
 						{#if line.after}<a class="after" href={line.after.href}>{line.after.label}</a>{/if}
 						{#if line.pictures}
 							<span class="pictures">
