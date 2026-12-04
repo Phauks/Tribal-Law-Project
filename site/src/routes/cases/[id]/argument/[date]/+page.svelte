@@ -13,16 +13,18 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
-	import Download from '@lucide/svelte/icons/download';
 	import Info from '@lucide/svelte/icons/info';
 	import Mic from '@lucide/svelte/icons/mic';
 	import Pause from '@lucide/svelte/icons/pause';
 	import Play from '@lucide/svelte/icons/play';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+	import RotateCw from '@lucide/svelte/icons/rotate-cw';
 	import Search from '@lucide/svelte/icons/search';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { clock, initials, partAt, turnAt, type TimedTurn } from '#lib/case-arguments.ts';
+	import { ownTranscriptNote, transcriptFileName, transcriptFormats, transcriptSavedName } from '#lib/argument-document.ts';
+	import { pageFilesOnScreen } from '#lib/page-files-on-screen.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -33,16 +35,7 @@
 		{ label: data.name, href: `/cases/${data.key}` }
 	]);
 	const own = $derived(day.made === 'speech recognition');
-	const ownReason = $derived(
-		day.transcripts.length
-			? 'The Court’s transcript of this argument is a scan whose speakers could not be read; it can be downloaded as a PDF.'
-			: day.date < '1968-10-07'
-				? 'The Court kept no official transcript before 1968.'
-				: 'The Court’s lists have no transcript of this argument.'
-	);
-	const ownNote = $derived(
-		`${ownReason} The project made this one from the recording with the ${day.model} speech recognition model. It has not been checked against the recording and has errors; speakers are not marked.`
-	);
+	const ownNote = $derived(ownTranscriptNote(day));
 	const partial = $derived(day.span[0] > 30 || day.span[1] < day.total - 30);
 	// Turns of the transcript that the recording does not hold: it begins or ends partway through the argument.
 	const heard = $derived(data.turns.flatMap((turn, index) => (turn.missing ? [] : [index])));
@@ -96,9 +89,54 @@
 
 	const partUrl = (index: number) => `${day.path}/audio/${day.parts[index].number}.mp3`;
 
+	// The recording and the transcripts, in the masthead's Download menu with every other file the site offers
+	// (Trevor asked on Dec. 3, 2026 that they not use a different way of downloading than the rest, and that our
+	// copy of the transcript be offered too).
+	const savedStem = $derived(`${data.name} argued ${day.date}`.replace(/[^A-Za-z0-9 ._-]/g, ''));
+	$effect(() => {
+		pageFilesOnScreen.path = day.path;
+		pageFilesOnScreen.files = [
+			{
+				label: 'The recording',
+				description: `The argument as the ${day.source === 'Supreme Court' ? 'Court' : 'National Archives'} recorded it${day.parts.length > 1 ? `, in ${day.parts.length} parts` : ''}`,
+				kind: 'recording',
+				links: day.parts.map((part, index) => ({ format: day.parts.length > 1 ? `MP3, part ${part.number}` : 'MP3', link: partUrl(index), name: `${savedStem}${day.parts.length > 1 ? ` part ${part.number}` : ''}.mp3` }))
+			},
+			{
+				label: 'Our copy of the transcript',
+				description: own
+					? `Made from the recording with speech recognition (${day.model}); not checked, and speakers are not marked`
+					: 'The Court’s transcript as this page shows it, each turn with its time in the recording',
+				kind: 'transcript',
+				links: transcriptFormats.map((format) => ({ format: format.format, link: `${day.path}/${transcriptFileName(data.key, day.date, format.extension)}`, name: transcriptSavedName(data.name, day.date, format.extension) }))
+			},
+			...(day.transcripts.length
+				? [
+						{
+							label: 'The Court’s transcript',
+							description: 'As the Supreme Court published it',
+							kind: 'transcript' as const,
+							links: day.transcripts.map((transcript) => ({ format: day.transcripts.length > 1 ? `PDF, No. ${transcript.docket}` : 'PDF', link: transcript.link, name: `${savedStem} Supreme Court transcript${day.transcripts.length > 1 ? ` No ${transcript.docket}` : ''}.pdf` }))
+						}
+					]
+				: [])
+		];
+		return () => {
+			pageFilesOnScreen.path = '';
+			pageFilesOnScreen.files = [];
+		};
+	});
+
 	function justiceOf(turn: TimedTurn) {
 		return turn.role === 'justice' ? day.bench.find((justice) => turn.speaker.endsWith(` ${justice.surname}`)) : undefined;
 	}
+
+	// A Justice picked from the bench: where that Justice speaks, marked on the track and in the transcript.
+	let picked = $state<string | undefined>();
+	const pickedJustice = $derived(day.bench.find((justice) => justice.link === picked));
+	const pickedTurns = $derived(pickedJustice ? heard.filter((index) => justiceOf(data.turns[index]) === pickedJustice) : []);
+	const pickedPrevious = $derived(pickedTurns.findLast((index) => data.turns[index].t < now - 1));
+	const pickedNext = $derived(pickedTurns.find((index) => data.turns[index].t > now + 1));
 
 	async function load(index: number, within: number, play: boolean) {
 		if (!audio) return;
@@ -157,14 +195,33 @@
 		seek(turn.t);
 	}
 
-	// Follow the recording: keep the turn being spoken in view inside the transcript.
+	// Follow the recording: keep the turn being spoken in view. The band it is kept in is the part of the
+	// transcript the reader can see: inside the transcript's own scroll box on a wide screen, but never below
+	// the window's edge or under the player and the "speaking now" strip, which stay on screen as the page
+	// scrolls on a phone (where the page itself scrolls, not the box).
 	$effect(() => {
 		const at = current;
 		if (!follow || !body || at < 0 || !playing) return;
 		const element = body.querySelector<HTMLElement>(`[data-turn="${at}"]`);
 		if (!element) return;
-		const top = element.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop;
-		if (top < body.scrollTop + 40 || top > body.scrollTop + body.clientHeight - 120) body.scrollTo({ top: Math.max(0, top - body.clientHeight / 3), behavior: 'smooth' });
+		const box = body.getBoundingClientRect();
+		let top = Math.max(box.top, 0);
+		let bottom = Math.min(box.bottom, window.innerHeight);
+		for (const fixed of document.querySelectorAll<HTMLElement>('.ap-player, .ap-now-strip')) {
+			const place = getComputedStyle(fixed).position;
+			if (place !== 'sticky' && place !== 'fixed') continue;
+			const rect = fixed.getBoundingClientRect();
+			if (rect.height === 0) continue;
+			if (rect.top < window.innerHeight / 2) top = Math.max(top, rect.bottom);
+			else bottom = Math.min(bottom, rect.top);
+		}
+		if (bottom - top < 120) return;
+		const turn = element.getBoundingClientRect();
+		// Move once the turn's start leaves the upper three fifths of the band; set it a fifth of the way down.
+		if (turn.top >= top + 8 && turn.top <= top + (bottom - top) * 0.6) return;
+		const by = turn.top - (top + (bottom - top) / 5);
+		if (body.scrollHeight > body.clientHeight + 1) body.scrollBy({ top: by, behavior: 'smooth' });
+		else window.scrollBy({ top: by, behavior: 'smooth' });
 	});
 
 	onMount(() => {
@@ -193,12 +250,6 @@
 			<span>Oral argument · {day.when} · {clock(day.total)}</span>
 			<span class="ap-seg" role="group" aria-label="Recording"><button type="button" aria-pressed="true">{day.source}</button></span>
 			<span class="ap-files">
-				{#if day.parts.length === 1}
-					<a href={partUrl(0)} download title="Download the recording"><Download size={18} aria-hidden="true" />.mp3</a>
-				{:else}
-					{#each day.parts as part, index (part.key)}<a href={partUrl(index)} download title="Download part {part.number} of {day.parts.length} of the recording"><Download size={18} aria-hidden="true" />.mp3 <small>{part.number}</small></a>{/each}
-				{/if}
-				{#each day.transcripts as transcript (transcript.link)}<a href={transcript.link} title="Download the official transcript{day.transcripts.length > 1 ? ` (No. ${transcript.docket})` : ''}"><Download size={18} aria-hidden="true" />.pdf</a>{/each}
 				<details class="ap-verify">
 					<summary title="Verify file (SHA-256)" aria-label="Verify file"><ShieldCheck size={18} aria-hidden="true" /></summary>
 					<div class="ap-verify-menu">
@@ -218,11 +269,13 @@
 			<button type="button" class="play" aria-label={playing ? 'Pause' : 'Play'} onclick={toggle} disabled={!ready}>
 				{#if playing}<Pause size={22} fill="currentColor" aria-hidden="true" />{:else}<Play size={22} fill="currentColor" aria-hidden="true" />{/if}
 			</button>
-			<button type="button" class="tool hide-narrow" title="Back 15 seconds" aria-label="Back 15 seconds" onclick={() => seek(now - 15, false)} disabled={!ready}><RotateCcw size={20} aria-hidden="true" /></button>
+			<button type="button" class="tool skip hide-narrow" title="Back 15 seconds" aria-label="Back 15 seconds" onclick={() => seek(now - 15, false)} disabled={!ready}><RotateCcw size={28} strokeWidth={1.7} aria-hidden="true" /><b aria-hidden="true">15</b></button>
+			<button type="button" class="tool skip hide-narrow" title="Forward 15 seconds" aria-label="Forward 15 seconds" onclick={() => seek(Math.min(day.total, now + 15), false)} disabled={!ready}><RotateCw size={28} strokeWidth={1.7} aria-hidden="true" /><b aria-hidden="true">15</b></button>
 			<div class="ap-track">
 				<div class="ap-bar">
 					<i style:width="{(now / day.total) * 100}%"></i>
 					{#each marks.slice(1) as mark (mark.t)}<s style:left="{(mark.t / day.total) * 100}%"></s>{/each}
+					{#each pickedTurns as index (index)}<u style:left="{(data.turns[index].t / day.total) * 100}%"></u>{/each}
 					<b style:left="{(now / day.total) * 100}%"></b>
 					<input type="range" min="0" max={day.total} step="1" value={now} aria-label="Position in the recording" aria-valuetext="{clock(now)} of {clock(day.total)}" oninput={onTrack} disabled={!ready} />
 				</div>
@@ -254,16 +307,31 @@
 					<h2>Justices</h2>
 					<div class="ap-justices">
 						{#each day.bench as justice (justice.link)}
-							<figure class:on={benchSpeaking === justice}>
-								<a href={justice.link} title={justice.name}>
-									{#if justice.portrait}<img src={justice.portrait} alt={justice.name} loading="lazy" />{:else}<span class="ph big">{initials(justice.name)}</span>{/if}
-								</a>
+							<figure class:on={benchSpeaking === justice} class:picked={picked === justice.link}>
+								{#if unnamedJustices}
+									<a href={justice.link} title={justice.name}>
+										{#if justice.portrait}<img src={justice.portrait} alt={justice.name} loading="lazy" />{:else}<span class="ph big">{initials(justice.name)}</span>{/if}
+									</a>
+								{:else}
+									<button type="button" class="pick" aria-pressed={picked === justice.link} title="Where {justice.name} speaks" onclick={() => (picked = picked === justice.link ? undefined : justice.link)}>
+										{#if justice.portrait}<img src={justice.portrait} alt={justice.name} loading="lazy" />{:else}<span class="ph big">{initials(justice.name)}</span>{/if}
+									</button>
+								{/if}
 								{#if benchSpeaking === justice}<span class="pill on-img"><Mic size={14} strokeWidth={2.2} aria-hidden="true" /> Speaking</span>{/if}
-								<figcaption>{justice.surname}{#if justice.chief}<small>Chief Justice</small>{/if}</figcaption>
+								<figcaption><a href={justice.link}>{justice.surname}</a>{#if justice.chief}<small>Chief Justice</small>{/if}</figcaption>
 							</figure>
 						{/each}
 					</div>
-					{#if unnamedJustices}<p class="ap-small">Transcripts before 2004 do not say which Justice is asking.</p>{/if}
+					{#if unnamedJustices}<p class="ap-small">Transcripts before 2004 do not say which Justice is asking.</p>{:else if pickedJustice}
+						<div class="ap-picked" role="status">
+							<span><b>{pickedJustice.surname}</b> speaks {pickedTurns.length} {pickedTurns.length === 1 ? 'time' : 'times'}, marked on the track</span>
+							<span class="go">
+								<button type="button" disabled={pickedPrevious === undefined} onclick={() => pickedPrevious !== undefined && seek(data.turns[pickedPrevious].t)}>Previous</button>
+								<button type="button" disabled={pickedNext === undefined} onclick={() => pickedNext !== undefined && seek(data.turns[pickedNext].t)}>Next</button>
+								<button type="button" class="clear" onclick={() => (picked = undefined)}>Clear</button>
+							</span>
+						</div>
+					{:else if day.bench.length}<p class="ap-small">Pick a Justice to see where they speak.</p>{/if}
 				</section>
 				<section>
 					<h2>Counsel</h2>
@@ -275,8 +343,8 @@
 									<div class="txt">
 										<div class="name">{counsel.name}{#if counselSpeaking === counsel.name}<span class="pill"><Mic size={14} strokeWidth={2.2} aria-hidden="true" /> Speaking</span>{/if}</div>
 										{#if counsel.title || counsel.for}<div class="for">{counsel.title ?? ''}{counsel.title && counsel.for ? ', ' : ''}{counsel.for ? `for ${counsel.for}` : ''}</div>{/if}
-										{#if counsel.parties.length}<div class="parties">{#each counsel.parties as party (party.name)}<span>{#if party.image}<img src={party.image} alt="" />{:else}<span class="ph">{initials(party.name)}</span>{/if}{party.name}</span>{/each}</div>{/if}
-										{#if counsel.times.length}<div class="times">{#each counsel.times as time, index (time)}{index ? ' · ' : ''}<a href="#t={time}" onclick={(event) => { event.preventDefault(); seek(time); }}>{index ? 'Rebuttal' : 'Argues at'} {clock(time)}</a>{/each}</div>{/if}
+										{#if counsel.parties.length}<div class="parties">{#each counsel.parties as party (party.name)}<span>{#if party.image}<img src={party.image} alt="" />{/if}{party.name}</span>{/each}</div>{/if}
+										{#if counsel.times.length}<div class="times">{#each counsel.times as time, index (time)}<a href="#t={time}" onclick={(event) => { event.preventDefault(); seek(time); }}>{index ? 'Rebuttal' : 'Argument'}: {clock(time)}</a>{/each}</div>{/if}
 										{#if counsel.source}<div class="for"><a href={counsel.source}>Named in the United States Reports</a></div>{/if}
 									</div>
 								</div>
@@ -307,7 +375,7 @@
 						{#if shown[index]}
 							{@const justice = justiceOf(turn)}
 							<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -- the time link is the keyboard's way in -->
-							<div class="ap-turn" class:now={index === current} class:past={index < current && !turn.missing} class:missing={turn.missing} data-turn={index} onclick={(event) => onTurnClick(event, turn)}>
+							<div class="ap-turn" class:now={index === current} class:picked={pickedJustice !== undefined && justiceOf(turn) === pickedJustice} class:past={index < current && !turn.missing} class:missing={turn.missing} data-turn={index} onclick={(event) => onTurnClick(event, turn)}>
 								<span class="av">
 									{#if justice?.portrait}<img src={justice.portrait} alt="" loading="lazy" />{:else}<span class="ph">{turn.role === 'counsel' ? initials(turn.counsel !== undefined ? (day.counsel[turn.counsel]?.name ?? turn.speaker) : turn.speaker) : turn.speaker === 'A Justice' ? '?' : '—'}</span>{/if}
 								</span>
@@ -455,6 +523,24 @@
 		font-size: 0.9rem;
 		cursor: pointer;
 	}
+	/* "15" inside the arrow, so the skip buttons say how far they go. */
+	.ap-player .tool.skip {
+		position: relative;
+		width: 38px;
+		height: 38px;
+	}
+	.ap-player .tool.skip :global(svg),
+	.ap-player .tool.skip b {
+		grid-area: 1 / 1;
+	}
+	.ap-player .tool.skip b {
+		font-size: 0.6rem;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+		padding-top: 1px;
+	}
 	.ap-track {
 		flex: 1;
 		display: grid;
@@ -482,6 +568,16 @@
 		border-radius: 50%;
 		background: var(--color-action);
 		box-shadow: 0 0 0 3px var(--color-surface-raised);
+	}
+	/* Where the picked Justice speaks. */
+	.ap-bar u {
+		position: absolute;
+		top: -4px;
+		bottom: -4px;
+		width: 2px;
+		margin-left: -1px;
+		border-radius: 1px;
+		background: var(--color-link);
 	}
 	.ap-bar s {
 		position: absolute;
@@ -592,6 +688,60 @@
 		color: var(--color-ink-muted);
 		font-size: 0.7rem;
 	}
+	.ap-justices .pick {
+		display: inline-grid;
+		padding: 0;
+		border: 0;
+		background: none;
+		border-radius: 50%;
+		cursor: pointer;
+	}
+	.ap-justices figcaption a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.ap-justices figcaption a:hover {
+		text-decoration: underline;
+	}
+	.ap-justices figure.picked img,
+	.ap-justices figure.picked .ph.big {
+		box-shadow: 0 0 0 3px var(--color-link);
+	}
+	.ap-picked {
+		display: grid;
+		gap: 0.35rem;
+		margin-top: 0.7rem;
+		padding: 0.55rem 0.65rem;
+		border: 1px solid var(--color-line);
+		border-radius: 10px;
+		font-size: 0.84rem;
+	}
+	.ap-picked .go {
+		display: flex;
+		gap: 0.4rem;
+	}
+	.ap-picked button {
+		font: inherit;
+		font-size: 0.8rem;
+		padding: 0.2rem 0.55rem;
+		border-radius: 6px;
+		border: 1px solid var(--color-control-border, var(--color-line));
+		background: none;
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+	.ap-picked button:disabled {
+		opacity: 0.45;
+		cursor: default;
+	}
+	.ap-picked .clear {
+		margin-left: auto;
+		border-color: transparent;
+		color: var(--color-link);
+	}
+	.ap-turn.picked:not(.now) {
+		box-shadow: inset 3px 0 0 var(--color-link);
+	}
 	.ap-justices figure.on img {
 		box-shadow: 0 0 0 3px var(--color-action);
 	}
@@ -682,12 +832,11 @@
 		height: 20px;
 		object-fit: contain;
 	}
-	.ap-c .parties .ph {
-		width: 20px;
-		height: 20px;
-		font-size: 0.55rem;
-	}
 	.ap-c .times {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.15rem;
 		font-size: 0.84rem;
 	}
 	.ap-c .times a {
