@@ -16,16 +16,8 @@
 import { dataChartList, dataChartTableLink, dataTopicLink, dataTopicList } from './data-chart-list.ts';
 import { citePage, indigoDate } from './citation-styles.ts';
 
-/**
- * A file's extension as readers see it on a format button, ".docx" from "/a/b.docx". Trevor asked on
- * Nov. 23, 2026 that buttons show the extension rather than a format's name, since "Word" could be
- * the old .doc as well as .docx.
- */
-export function fileExtension(link: string): string {
-	const name = link.split(/[?#]/)[0].split('/').at(-1) ?? '';
-	const dot = name.lastIndexOf('.');
-	return dot > 0 ? name.slice(dot).toLowerCase() : '';
-}
+/** A file's extension as readers see it on a format button (src/lib/downloads.ts). */
+export { fileExtension } from './downloads.ts';
 
 /** A format the browser makes from the page as shown, offered on every page. */
 export interface PageFormat {

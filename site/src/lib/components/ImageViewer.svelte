@@ -34,7 +34,7 @@
 		swipeStep,
 		type ImageViewerItem
 	} from '#lib/image-viewer.ts';
-	import { saveFile } from '#lib/save-file.ts';
+	import { fetchAndSave } from '#lib/downloads.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 
 	const identifier = $props.id();
@@ -142,16 +142,10 @@
 		if (!item || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 		event.preventDefault();
 		const file = item.file;
-		try {
-			const answer = await fetch(file);
-			if (!answer.ok) throw new Error(`${answer.status}`);
-			const blob = await answer.blob();
-			// Inside the dialog, since the page behind it is inert.
-			saveFile(blob, downloadName(title, file, blob.type), dialog ?? document.body);
-		} catch {
-			// expected: the browser downloads the file itself instead.
-			location.href = file;
-		}
+		// Inside the dialog, since the page behind it is inert.
+		const saved = await fetchAndSave(file, (type) => downloadName(title, file, type), { code: 'image-viewer.download', place: file, within: dialog ?? document.body });
+		// Not fetched: the browser downloads the file itself instead.
+		if (!saved) location.href = file;
 	}
 
 	function onKey(event: KeyboardEvent): void {

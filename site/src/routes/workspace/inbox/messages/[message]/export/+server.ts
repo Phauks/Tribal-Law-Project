@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { messageCopy } from '#lib/server/mail/export.ts';
 import { mailContext } from '#lib/server/mail/runtime.ts';
-import { saveAs } from '../../../download.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 import { requireMessage } from '#lib/server/mail/inbox-access.ts';
 
@@ -17,7 +17,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(copy.bytes, {
 		headers: {
 			'content-type': 'message/rfc822',
-			'content-disposition': saveAs(copy.filename),
+			'content-disposition': attachment(copy.filename),
 			'cache-control': 'private, no-store',
 			'x-content-type-options': 'nosniff'
 		}

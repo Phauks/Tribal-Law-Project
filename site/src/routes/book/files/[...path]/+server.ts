@@ -7,6 +7,7 @@
 import { error } from '@sveltejs/kit';
 import { isFileLinkKey, isFileSetIdentifier, orderingState, type BookFile } from '#lib/server/book-orders.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -30,7 +31,7 @@ export const GET: RequestHandler = async ({ params, url }) => {
 		headers: {
 			'content-type': 'application/pdf',
 			'content-length': String(object.size),
-			'content-disposition': `attachment; filename="${file}"`
+			'content-disposition': attachment(file)
 		}
 	});
 };

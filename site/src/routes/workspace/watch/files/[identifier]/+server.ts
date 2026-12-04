@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { heldFileAnswer, openScannedFile } from '#lib/server/file-scans.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -26,7 +27,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(opened.object.body as unknown as ReadableStream, {
 		headers: {
 			'content-type': opened.object.httpMetadata?.contentType ?? 'application/octet-stream',
-			'content-disposition': `attachment; filename="${name}"`,
+			'content-disposition': attachment(name),
 			'x-content-type-options': 'nosniff',
 			'cache-control': 'no-store'
 		}

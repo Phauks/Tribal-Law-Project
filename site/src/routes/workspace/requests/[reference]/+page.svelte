@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fileSize } from '#lib/file-size.ts';
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import {
@@ -123,9 +123,7 @@
 					{/if}
 					{#if submission.canShow && submission.hasCopy}<span aria-hidden="true"> · </span>{/if}
 					{#if submission.hasCopy}
-						<a href="/workspace/requests/{request.reference}/forms/{submission.identifier}/copy" download
-							>Download the filled form (Markdown)</a
-						>
+						<FileDownload label="The filled form" text="Download the filled form" checks={false} files={[{ address: `/workspace/requests/${request.reference}/forms/${submission.identifier}/copy`, name: null, extension: '.md' }]} />
 					{/if}
 				</p>
 			{/if}
@@ -169,10 +167,7 @@
 			{/if}
 			{#if source.fileKey}
 				<p>
-					<a href="/workspace/requests/{request.reference}/files/{source.identifier}" download
-						>Download {source.fileName}</a
-					>
-					<span class="small muted">({fileSize(source.fileSize)})</span>
+					<FileDownload label={source.fileName ?? 'The file sent'} text="Download {source.fileName}" checks={false} files={[{ address: `/workspace/requests/${request.reference}/files/${source.identifier}`, name: null, bytes: source.fileSize ?? undefined }]} />
 				</p>
 			{/if}
 		</section>

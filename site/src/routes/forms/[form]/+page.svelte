@@ -1,9 +1,10 @@
 <script lang="ts">
-	import CopyHash from '#lib/components/CopyHash.svelte';
+	import FileDownload from '#lib/components/FileDownload.svelte';
+	import { fileName } from '#lib/checksums.ts';
+	import { fileExtension } from '#lib/downloads.ts';
 	import FileVerifier from '#lib/components/FileVerifier.svelte';
 	import FormDocument from '#lib/components/FormDocument.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
-	import { verifyLink } from '#lib/checksums.ts';
 	import { formHtml } from '#lib/forms.ts';
 	import type { PageProps } from './$types';
 
@@ -45,7 +46,7 @@
 			{
 				field: 'formats',
 				label: 'Formats',
-				items: (template.downloads ?? []).map((download) => ({ text: download.href.slice(download.href.lastIndexOf('.')), link: '#form-downloads-heading' }))
+				items: (template.downloads ?? []).map((download) => ({ text: fileExtension(download.href), link: '#form-downloads-heading' }))
 			},
 			{ field: 'blank', label: 'Blank copy', items: [{ text: 'Print a blank copy', link: `/forms/${template.slug}/print` }] }
 		].filter((group) => group.items.length > 0)
@@ -151,19 +152,10 @@
 			<section class="form-downloads no-print" aria-labelledby="form-downloads-heading">
 				<h2 id="form-downloads-heading">Download</h2>
 				<p>A copy to change in a word processor, or to print and fill in by hand.</p>
-				<ul>
-					{#each template.downloads as download (download.href)}
-						<li>
-							<a href={download.href} download>{download.href.slice(download.href.lastIndexOf('.'))}<span class="visually-hidden"> ({download.kind})</span></a>
-							<span class="small muted">({Math.max(1, Math.round(download.bytes / 1024))} KB)</span>
-							<br />
-							<span class="small"
-								>SHA-256: <CopyHash sha256={download.sha256} label="the {download.kind}" /> ·
-								<a href={verifyLink(download.sha256, download.href.split('/').pop())}>Verify File</a></span
-							>
-						</li>
-					{/each}
-				</ul>
+				<!-- Saved under their own names, which the list of hashes below names, so sha256sum -c finds them. -->
+				<p>
+					<FileDownload label={template.title} files={template.downloads.map((download) => ({ address: download.href, name: fileName(download.href), sha256: download.sha256, bytes: download.bytes }))} />
+				</p>
 				<details class="form-check">
 					<summary>Check a file you downloaded</summary>
 					<FileVerifier identifier="form-verify" />

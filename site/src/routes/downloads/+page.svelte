@@ -2,14 +2,10 @@
 	import { fileSize } from '#lib/file-size.ts';
 	import { onMount } from 'svelte';
 	import { version } from '$app/env';
-	import Download from '@lucide/svelte/icons/download';
-	import FileCheck from '@lucide/svelte/icons/file-check';
-	import Fingerprint from '@lucide/svelte/icons/fingerprint';
 	import { buildTime } from '#lib/offline-collections.ts';
-	import { citationDate, fileExtension, mapFiles } from '#lib/page-downloads.ts';
-	import { downloadChecksums, verifyAddress, verifyLink, type ChecksumEntry } from '#lib/checksums.ts';
-	import CopyHash from '#lib/components/CopyHash.svelte';
-	import { datedFileName } from '#lib/download-names.ts';
+	import { citationDate, mapFiles } from '#lib/page-downloads.ts';
+	import { verifyAddress } from '#lib/checksums.ts';
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -19,8 +15,6 @@
 	// newer edition is out (site/DESIGN.md, section 10, "Updates"). The page is
 	// built ahead of time, so the address is read in the browser.
 	let readerEdition = $state<string | undefined>();
-	// Each file's SHA-256 (src/lib/checksums.ts), written after the build, so read in the browser.
-	let hashes = $state<Record<string, ChecksumEntry>>({});
 	const built = buildTime(version);
 
 	// The files a reader can keep today, each built with the site (Trevor asked on Nov. 23, 2026
@@ -108,24 +102,12 @@
 		{ id: 'documents', label: 'Documents' }
 	];
 
-	// Each file's SHA-256 shows only when the reader asks for it (Trevor, Nov. 24, 2026: the hashes read as clutter).
-	let shown = $state<Record<string, boolean>>({});
-
-	// The name a file is saved under: its own name with the date of the build, as provisions-2026-11-23.csv (src/lib/download-names.ts).
-	const savedName = (href: string) => datedFileName(href, built);
-
-	// A file's .sha256, one line in the form sha256sum -c reads, naming the file as it is saved.
-	function checksumFile(sha256: string, href: string): string {
-		return `data:text/plain;charset=utf-8,${encodeURIComponent(`${sha256}  ${savedName(href)}\n`)}`;
-	}
-
 	onMount(() => {
 		// Checking a file was a section of this page until Nov. 24, 2026; its links now open Verify File.
 		if (location.hash === '#checking') {
 			location.replace(`${verifyAddress}${location.search}`);
 			return;
 		}
-		void downloadChecksums().then((list) => (hashes = list?.files ?? {}));
 		const edition = new URLSearchParams(location.search).get('edition')?.trim();
 		if (edition && /^\d+\.\d+\.\d+$/.test(edition)) readerEdition = edition;
 	});
@@ -188,42 +170,10 @@
 						<p class="hint">{file.description}</p>
 					</div>
 					<p class="file-links">
-						{#each file.links as link (link.href)}
-							<a class="button button-quiet" href={link.href} download={savedName(link.href)}>
-								<Download size={18} aria-hidden="true" />
-								{fileExtension(link.href)}<span class="visually-hidden"> ({link.format}), {file.label}</span>
-							</a>
-						{/each}
-						{#if !file.checking && file.links.some((link) => hashes[link.href])}
-							<button
-								class="icon-button"
-								type="button"
-								aria-expanded={shown[file.label] ?? false}
-								aria-label="SHA-256, {file.label}"
-								title="SHA-256"
-								onclick={() => (shown[file.label] = !shown[file.label])}
-							>
-								<Fingerprint size={20} aria-hidden="true" />
-							</button>
-						{/if}
+						<FileDownload label={file.label} files={file.links.map((link) => ({ address: link.href, format: link.format }))} checks={!file.checking} />
 					</p>
 					{#if file.checking}
 						<p class="hint file-hashes">{file.checking}</p>
-					{:else if shown[file.label]}
-						<ul class="file-hashes">
-							{#each file.links as link (link.href)}
-								{#if hashes[link.href]}
-									<li>
-										<span class="hint">SHA-256{file.links.length > 1 ? ` (${fileExtension(link.href)})` : ''}</span>
-										<CopyHash sha256={hashes[link.href].sha256} label="the {fileExtension(link.href)} file, {file.label}" />
-										<a class="hash-file" href={checksumFile(hashes[link.href].sha256, link.href)} download="{savedName(link.href)}.sha256">.sha256<span class="visually-hidden"> file for the {fileExtension(link.href)} file, {file.label}</span></a>
-										<a class="icon-button" href={verifyLink(hashes[link.href].sha256, savedName(link.href))} aria-label="Verify File: the {fileExtension(link.href)} file, {file.label}" title="Verify File">
-											<FileCheck size={18} aria-hidden="true" />
-										</a>
-									</li>
-								{/if}
-							{/each}
-						</ul>
 					{/if}
 				</li>
 			{/each}
@@ -286,32 +236,9 @@
 		gap: var(--space-2);
 	}
 
-	.file-links a {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-	}
-
 	.files .file-hashes {
 		flex: 1 1 100%;
-		display: block;
-		list-style: none;
-		padding: 0;
 		margin: 0;
-		border: 0;
 		font-size: var(--font-size-small);
-	}
-
-	.files .file-hashes li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0 var(--space-2);
-		padding: 0;
-		border: 0;
-	}
-
-	.file-links .icon-button {
-		align-self: center;
 	}
 </style>
