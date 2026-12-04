@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 69 FR 55451, published 2004-09-14'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204020106/https://www.federalregister.gov/documents/2004/09/14/04-20650/notice-of-intent-to-repatriate-cultural-items-american-museum-of-natural-history-new-york-ny
+  captured: '2025-02-04'

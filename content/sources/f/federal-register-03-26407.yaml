@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 68 FR 59948, published 2003-10-20'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250203035925/https://www.federalregister.gov/documents/2003/10/20/03-26407/loan-guaranty-insurance-and-interest-subsidy-25-cfr-part-103
+  captured: '2025-02-03'

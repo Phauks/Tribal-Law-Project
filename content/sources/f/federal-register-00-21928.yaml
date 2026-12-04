@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 65 FR 52124, published 2000-08-28'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250212115003/https://www.federalregister.gov/documents/2000/08/28/00-21928/proposed-agency-information-collection-activities-comment-request
+  captured: '2025-02-12'
