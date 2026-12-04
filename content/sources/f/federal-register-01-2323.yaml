@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 66 FR 7935, published 2001-01-26'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250208054403/https://www.federalregister.gov/documents/2001/01/26/01-2323/notice-of-intent-to-repatriate-a-cultural-item-in-the-possession-of-the-ilwaco-heritage-foundation
+  captured: '2025-02-08'

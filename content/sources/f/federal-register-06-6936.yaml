@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 71 FR 47234, published 2006-08-16'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250208134150/https://www.federalregister.gov/documents/2006/08/16/06-6936/mental-health-and-community-safety-initiative-for-american-indian-and-alaska-native-children-youth
+  captured: '2025-02-08'

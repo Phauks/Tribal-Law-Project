@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 68 FR 17082, published 2003-04-08'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250219113910/https://www.federalregister.gov/documents/2003/04/08/03-8506/native-american-graves-protection-and-repatriation-review-committee-meeting
+  captured: '2025-02-19'
