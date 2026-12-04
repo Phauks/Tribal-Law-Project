@@ -23,11 +23,9 @@ Nothing here is a model's reading: every fact is a rule's match, to be checked (
 Usage:
   python3 scripts/law/serial_set_facts.py scan --work DIR [--workers 16] [--limit N]
   python3 scripts/law/serial_set_facts.py summary --work DIR --out research/serial-set
-  python3 scripts/law/serial_set_facts.py ocr --work DIR --queue research/serial-set/pages-for-ocr.csv [--workers 4]
 
-ocr reads each listed page again with our own OCR (scripts/law/ocr_vote.py: tesseract at 300 dpi, checked word by word
-against the scan's text layer) and keeps the new reading when it has fewer misread words. The readings go to
-<work>/ocr/<package>.json.gz; the served texts are not changed by this step.
+The pages listed in pages-for-ocr.csv are read again with our own OCR by scripts/law/ocr_scans.py (Dec. 4, 2026; it
+replaced this script's first "ocr" step), which writes the better readings into the served texts.
 """
 from __future__ import annotations
 
@@ -48,8 +46,10 @@ from wordfreq import zipf_frequency
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "captures"))
 sys.path.insert(0, str(REPO / "scripts" / "law"))
+sys.path.insert(0, str(REPO / "scripts" / "review"))
 import capture_index  # noqa: E402
 import mirror_captures  # noqa: E402
+import word_check  # noqa: E402
 
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 WORD = re.compile(r"[A-Za-z]+")
@@ -98,8 +98,9 @@ def treaty_dates() -> dict[str, list[str]]:
 
 
 def misread(page: str) -> tuple[int, int]:
-    checked = [word for word in WORD.findall(page) if len(word) >= 3 and word.islower()]
-    return len(checked), sum(1 for word in checked if zipf_frequency(word, "en") == 0)
+    """Words checked and misread, by scripts/review/word_check.py (language-aware, line-end splits joined)."""
+    checked, bad, _ = word_check.misread(page)
+    return checked, bad
 
 
 def facts(text: str, peoples: dict, people_pattern: re.Pattern, names, dates: dict) -> dict:
@@ -205,49 +206,6 @@ def summary(args: argparse.Namespace) -> None:
                       "documents_with_treaty_link": sum(1 for row in documents if row[8])}))
 
 
-def ocr_one(package: str, pages: list[int], work: str) -> str:
-    import tempfile
-    import ocr_vote
-    s3, bucket = mirror_captures.client(), mirror_captures.bucket_name()
-    out = {}
-    with tempfile.TemporaryDirectory() as folder:
-        pdf = Path(folder) / "scan.pdf"
-        s3.download_file(bucket, f"serial-set/{package}.pdf", str(pdf))
-        for page in pages:
-            layer = ocr_vote.layer_reading(pdf, page)
-            ours = ocr_vote.our_reading(pdf, page, Path(folder))
-            voted, changes, _ = ocr_vote.vote(ours, [ocr_vote.TOKEN.findall(layer)] if layer.strip() else [])
-            (layer_words, layer_bad), (ocr_words, ocr_bad) = misread(layer), misread(voted)
-            before, after = layer_bad / max(layer_words, 1), ocr_bad / max(ocr_words, 1)
-            # The new reading is kept only when it has fewer misread words and has not lost words (a blank or cut-off page).
-            better = after < before and ocr_words >= 0.8 * layer_words
-            out[page] = {"layer_words": layer_words, "layer_share": round(before, 4), "ocr_words": ocr_words, "ocr_share": round(after, 4),
-                         "changes": len(changes), "text": voted if better else None}
-    (Path(work) / "ocr" / f"{package}.json.gz").write_bytes(gzip.compress(json.dumps(out, ensure_ascii=False).encode()))
-    return package
-
-
-def ocr(args: argparse.Namespace) -> None:
-    work = Path(args.work)
-    (work / "ocr").mkdir(parents=True, exist_ok=True)
-    queue: dict[str, list[int]] = collections.defaultdict(list)
-    with open(args.queue, encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle):
-            queue[row["package"]].append(int(row["page"]))
-    todo = [(package, pages) for package, pages in sorted(queue.items(), key=lambda item: len(item[1]))
-            if not (work / "ocr" / f"{package}.json.gz").exists()]
-    print(f"{len(todo)} documents, {sum(len(p) for _, p in todo):,} pages to read again", file=sys.stderr)
-    with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
-        futures = {pool.submit(ocr_one, package, pages, str(work)): package for package, pages in todo}
-        for done, future in enumerate(concurrent.futures.as_completed(futures), 1):
-            try:
-                future.result()
-            except Exception as error:  # a scan that cannot be read is named and left for the next run
-                print(f"unread {futures[future]}: {type(error).__name__}: {error}", file=sys.stderr)
-            if done % 25 == 0:
-                print(f"  {done}/{len(todo)}", file=sys.stderr)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -258,12 +216,8 @@ def main() -> None:
     two = sub.add_parser("summary")
     two.add_argument("--work", required=True)
     two.add_argument("--out", required=True)
-    three = sub.add_parser("ocr")
-    three.add_argument("--work", required=True)
-    three.add_argument("--queue", required=True)
-    three.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    {"scan": scan, "summary": summary, "ocr": ocr}[args.command](args)
+    {"scan": scan, "summary": summary}[args.command](args)
 
 
 if __name__ == "__main__":

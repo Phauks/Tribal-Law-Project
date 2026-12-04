@@ -4,11 +4,11 @@ are not English words, as a rough measure of OCR damage (thread "Put full
 document text on the site", Nov. 28, 2026; Trevor found the Caselaw Access
 Project's text of The Kansas Indians, 72 U.S. 737 (1867), badly misread).
 
-A word counts as misread when it has three or more letters, no capital
-letter after its first, and a frequency of zero in the wordfreq English list.
-Names, Latin and old spellings count too, so a clean 1860s text still scores
-a few percent; the measure is for ranking texts against each other, not for
-proof. The texts are read from the bucket; nothing is changed.
+A word counts as misread when scripts/review/word_check.py finds it is not
+a word of English or of the text's own language (lowercase words of three or
+more letters, line-end splits joined). Names, Latin and old spellings count
+too, so a clean 1860s text still scores a little; the measure is for ranking
+texts against each other, not for proof. The texts are read from the bucket; nothing is changed.
 
 Usage:
   python3 scripts/review/text_quality.py --topics caselaw-access-project,treaties --out research/reviews/2026-11-28-text-quality.csv [--sample N]
@@ -24,12 +24,12 @@ import re
 import sys
 from pathlib import Path
 
-from wordfreq import zipf_frequency
-
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "captures"))
+sys.path.insert(0, str(REPO / "scripts" / "review"))
 import capture_index  # noqa: E402
 import mirror_captures  # noqa: E402
+import word_check  # noqa: E402
 
 WORD = re.compile(r"[A-Za-z]+")
 
@@ -43,12 +43,10 @@ def words_of(raw: bytes, media_type: str) -> str:
 
 
 def misread_share(text: str) -> tuple[int, float]:
-    words = [word for word in WORD.findall(text) if len(word) >= 3 and not any(letter.isupper() for letter in word[1:])]
-    checked = [word for word in words if not word[0].isupper()]
-    if not checked:
-        return 0, 0.0
-    bad = sum(1 for word in checked if zipf_frequency(word.lower(), "en") == 0)
-    return len(checked), bad / len(checked)
+    """Words checked and the share misread, by scripts/review/word_check.py (language-aware, line-end splits joined;
+    since Dec. 4, 2026; the Nov. 28 counts used English alone)."""
+    checked, bad, _ = word_check.misread(text)
+    return checked, bad / checked if checked else 0.0
 
 
 def main() -> None:

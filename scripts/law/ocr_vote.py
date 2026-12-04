@@ -162,7 +162,7 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
     plain = without_leaders(plain, language)
     second = second_reading(image)
     clear_image.unlink(missing_ok=True)
-    (clear_words, clear_bad, _), (plain_words, plain_bad, _) = measure(clear, language), measure(plain, language)
+    (clear_words, _, _), (plain_words, plain_bad, _) = measure(clear, language), measure(plain, language)
     base, other = (clear, plain)
     if clear_words < 0.7 * plain_words and plain_bad / max(plain_words, 1) < 0.2:
         base, other = plain, clear
