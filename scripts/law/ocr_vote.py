@@ -31,6 +31,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -68,6 +69,124 @@ def our_reading(pdf: Path, page: int, folder: Path) -> str:
                          env={**os.environ, "OMP_THREAD_LIMIT": "1"})
     (folder / f"page-{page}.pgm").unlink(missing_ok=True)
     return run.stdout
+
+
+# Tesseract's names for the languages scripts/review/word_check.py finds; English is read alongside each.
+TESSERACT_LANGUAGES = {"en": "eng", "es": "spa+eng", "fr": "fra+eng", "it": "ita+eng", "de": "deu+eng", "pt": "spa+eng"}
+# Dotted leaders in tables ("Navy, paymaster.......") come out of tesseract as runs of e, c and s ("eccsscnccees").
+LEADER = re.compile(r"(?<![A-Za-z])[ecsnaorwvu]{4,}(?![A-Za-z])")
+# A stretch of leader dots read as short letter groups, dashes and figures ("cece nese eee n ence ..... ").
+LEADER_RUN = re.compile(r"(?<![A-Za-z0-9])[ecsnaorwvu.\-+,'·|:]+(?:[ \t]+[ecsnaorwvu.\-+,'·|:]+)+(?![A-Za-z0-9])")
+
+
+def render(pdf: Path, page: int, folder: Path, dpi: int = 300) -> Path:
+    """The page as a grayscale image."""
+    image = folder / f"page-{page}"
+    subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-f", str(page), "-l", str(page), "-singlefile", str(pdf), str(image)], check=True)
+    return Path(f"{image}.pgm")
+
+
+def without_show_through(image: Path, level: int = 170) -> Path:
+    """The page in black and white, every pixel lighter than the level made white. Most Serial Set scans show the
+    other side of the leaf faintly through the paper; tesseract reads that mirrored text as gibberish (a blank back
+    page of Rep. No. 101, 26th Cong., 1st Sess. (1840) gave 134 words of it), and this removes it."""
+    from PIL import Image
+    out = image.with_name(image.stem + "-clear.png")
+    Image.open(image).point(lambda value: 255 if value > level else 0).convert("1").save(out)
+    return out
+
+
+def tesseract(image: Path, languages: str = "eng") -> str:
+    return subprocess.run(["tesseract", str(image), "-", "-l", languages, "--psm", "3"], capture_output=True, text=True,
+                          env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
+
+
+ENGINE: dict = {}
+
+
+def second_reading(image: Path) -> str:
+    """The page read by a second engine, RapidOCR (PaddleOCR's models on ONNX Runtime), one line of text a line it
+    finds; empty when the package (rapidocr_onnxruntime) is not installed."""
+    if "rapid" not in ENGINE:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+            ENGINE["rapid"] = RapidOCR()
+        except ImportError:
+            ENGINE["rapid"] = None
+    if ENGINE["rapid"] is None:
+        return ""
+    found, _ = ENGINE["rapid"](str(image))
+    return "\n".join(line[1] for line in found or [])
+
+
+def without_leaders(text: str, language: str = "en") -> str:
+    """The text with tesseract's readings of dotted leaders put back as dots."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "review"))
+    from word_check import is_read
+    text = LEADER.sub(lambda match: match.group(0) if is_read(match.group(0), language) else "." * len(match.group(0)), text)
+
+    def run(match: re.Match) -> str:
+        found = match.group(0)
+        words = re.findall(r"[a-z]+", found)
+        dots = sum(found.count(mark) for mark in ".-")
+        common = sum(1 for word in words if len(word) >= 3 and zipf_frequency(word, language) >= 3.0)
+        if len(found) >= 10 and words and ((dots >= 3 and common <= len(words) / 3) or (len(words) >= 4 and not common)):
+            return found[0] + "." * (len(found) - 2) + found[-1] if found[0] == " " or found[-1] == " " else "." * len(found)
+        return found
+    return LEADER_RUN.sub(run, text)
+
+
+def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
+    """Our best reading of one page, from every reading we have of it:
+
+      clear   tesseract on the page with the show-through removed (the base), in the page's language
+      plain   tesseract on the page as scanned, which keeps faint print the clearing can lose
+      second  RapidOCR on the page as scanned
+      layer   the scan's own text layer, when it has one
+
+    The base is the clear reading, unless it lost much of what the plain reading found in good words (faint print).
+    Then the vote (vote()) mends the base's misread words from the other readings. On a page where every reading
+    misses most words (a Native-language dictionary, a page of names), the base is kept unvoted, so an English word is
+    never put in place of a word of another language."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "review"))
+    from word_check import misread as measure, page_language
+    image = render(pdf, page, folder)
+    language = page_language(layer) if layer.strip() else "en"
+    plain = tesseract(image, TESSERACT_LANGUAGES[language])
+    if not layer.strip():
+        language = page_language(plain)
+        if language != "en":
+            plain = tesseract(image, TESSERACT_LANGUAGES[language])
+    clear_image = without_show_through(image)
+    clear = without_leaders(tesseract(clear_image, TESSERACT_LANGUAGES[language]), language)
+    plain = without_leaders(plain, language)
+    second = second_reading(image)
+    clear_image.unlink(missing_ok=True)
+    (clear_words, clear_bad, _), (plain_words, plain_bad, _) = measure(clear, language), measure(plain, language)
+    base, other = (clear, plain)
+    if clear_words < 0.7 * plain_words and plain_bad / max(plain_words, 1) < 0.2:
+        base, other = plain, clear
+    if max(clear_words, plain_words) < 40:
+        # Faint or broken print (a 1939 constitution scanned in black and white, its strokes broken): tesseract finds
+        # almost nothing until the strokes are thickened.
+        from PIL import Image, ImageFilter
+        thick_image = image.with_name(image.stem + "-thick.png")
+        Image.open(image).filter(ImageFilter.MinFilter(3)).save(thick_image)
+        thick = without_leaders(tesseract(thick_image, TESSERACT_LANGUAGES[language]), language)
+        thick_image.unlink(missing_ok=True)
+        thick_words, thick_bad, _ = measure(thick, language)
+        if thick_words >= 2 * max(clear_words, plain_words, 10) and thick_bad / thick_words < 0.35:
+            base, other = thick, base
+    image.unlink(missing_ok=True)
+    readings = [TOKEN.findall(text) for text in (layer, second, other) if text.strip()]
+    base_words, base_bad, _ = measure(base, language)
+    layer_words, layer_bad, _ = measure(layer, language) if layer.strip() else (0, 0, language)
+    foreign = base_bad / max(base_words, 1) > 0.25 and (not layer_words or layer_bad / layer_words > 0.25)
+    text, changes, unsettled = (base, [], []) if foreign else vote(base, readings)
+    words, bad, _ = measure(text, language)
+    return {"text": text, "language": language, "words": words, "misread": bad, "changes": changes, "unsettled": unsettled,
+            "layer_words": layer_words, "layer_misread": layer_bad, "voted": not foreign,
+            "engines": ["tesseract-clear", "tesseract-plain"] + (["tesseract-thick"] if base is not clear and base is not plain else []) + (["rapidocr"] if second.strip() else []) + (["layer"] if layer.strip() else [])}
 
 
 def layer_reading(pdf: Path, page: int) -> str:
