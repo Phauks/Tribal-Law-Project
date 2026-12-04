@@ -1194,57 +1194,67 @@ def d1_add(connection: sqlite3.Connection, document_id: int, with_pages: bool = 
     return statements
 
 
-def d1_change_statements(previous: Path | None, current: Path) -> list[list[str]]:
+def d1_change_statements(previous: Path | None, current: Path) -> list[tuple[list[str], int]]:
     """Groups of statements (one group per document) that turn the D1 copy
-    of the previous library into the current one."""
+    of the previous library into the current one, each with the characters
+    of text it takes out of the D1 copy. Taking a document out costs the
+    full-text index as much work as putting its text in, though the
+    statements are short: on Dec. 3, 2026, a 1 MB part that took out
+    about 1,600 documents ran past D1's time limit every hour, and the copy
+    stopped loading."""
     connection = sqlite3.connect(current)
-    groups: list[list[str]] = [[part.strip() + ";" for part in D1_TABLES.split(";") if part.strip()]]
+    groups: list[tuple[list[str], int]] = [([part.strip() + ";" for part in D1_TABLES.split(";") if part.strip()], 0)]
     now_documents = {document_id: (text_digest, metadata_digest) for document_id, text_digest, metadata_digest in
                      connection.execute("SELECT document_id, text_digest, metadata_digest FROM documents")}
-    before: dict[int, tuple[str, str]] = {}
+    before: dict[int, tuple[str, str, int]] = {}
     if previous and previous.exists():
         old = sqlite3.connect(previous)
         try:
-            before = {document_id: (text_digest, metadata_digest) for document_id, text_digest, metadata_digest in
-                      old.execute("SELECT document_id, text_digest, metadata_digest FROM documents")}
+            before = {document_id: (text_digest, metadata_digest, characters or 0)
+                      for document_id, text_digest, metadata_digest, characters in
+                      old.execute("SELECT document_id, text_digest, metadata_digest, characters FROM documents")}
         except sqlite3.OperationalError:
             before = {}
         old.close()
     for document_id in sorted(set(before) - set(now_documents)):
-        groups.append(d1_remove(document_id))
+        groups.append((d1_remove(document_id), before[document_id][2]))
     for document_id in sorted(now_documents):
         if document_id not in before:
-            groups.append(d1_remove(document_id) + d1_add(connection, document_id))
+            groups.append((d1_remove(document_id) + d1_add(connection, document_id), 0))
         elif before[document_id][0] != now_documents[document_id][0]:
-            groups.append(d1_remove(document_id) + d1_add(connection, document_id))
+            groups.append((d1_remove(document_id) + d1_add(connection, document_id), before[document_id][2]))
         elif before[document_id][1] != now_documents[document_id][1]:
-            groups.append(d1_remove(document_id, keep_pages=True) + d1_add(connection, document_id, with_pages=False))
+            groups.append((d1_remove(document_id, keep_pages=True) + d1_add(connection, document_id, with_pages=False), 0))
     connection.close()
     return groups
 
 
-def d1_parts(groups: list[list[str]], build: str) -> list[str]:
-    """Pack statement groups into parts of about D1_PART_BYTES, never
+def d1_parts(groups: list[tuple[list[str], int]], build: str) -> list[str]:
+    """Pack statement groups into parts of about D1_PART_BYTES of work (the
+    statements' bytes plus the characters of text they take out), never
     splitting a document's group, and end with the build marker."""
     parts, current, size = [], [], 0
-    for group in groups:
+    for group, removed in groups:
         text = "\n".join(group) + "\n"
-        if current and size + len(text.encode()) > D1_PART_BYTES:
+        work = len(text.encode()) + removed
+        if current and size + work > D1_PART_BYTES:
             parts.append("".join(current))
             current, size = [], 0
         current.append(text)
-        size += len(text.encode())
+        size += work
     current.append(f"INSERT OR REPLACE INTO meta VALUES ('build', {sql_literal(build)});\n")
     parts.append("".join(current))
     return parts
 
 
-def publish_d1_changes(work: Path, client, previous: Path | None, current: Path, full: bool = False) -> dict:
+def publish_d1_changes(work: Path, client, previous: Path | None, current: Path, full: bool = False,
+                       start: str | None = None) -> dict:
     connection = sqlite3.connect(current)
     meta = dict(connection.execute("SELECT name, value FROM meta"))
     connection.close()
     build = meta["built"]
-    start = "" if full or previous is None else (meta.get("previous_build") or "")
+    if start is None:
+        start = "" if full or previous is None else (meta.get("previous_build") or "")
     parts = d1_parts(d1_change_statements(None if full else previous, current), build)
     stamp = build.replace(":", "").replace("+", "Z")
     keys = []
@@ -1263,6 +1273,19 @@ def publish_d1_changes(work: Path, client, previous: Path | None, current: Path,
     client.put_object(Bucket=bucket_name(), Key=D1_PREFIX + "latest.json",
                       Body=json.dumps(latest, indent=1).encode(), ContentType="application/json")
     return {"from": start, "to": build, "parts": len(keys), "bytes": change_set["bytes"]}
+
+
+def command_d1_relink(arguments) -> None:
+    """Write the website's change files from the build its copy holds now to
+    the library in the work folder, when the chain of change files has no
+    path between them (overlapping runs on Dec. 3, 2026, left one). --previous
+    is a SQLite file with the copy's documents (document_id, text_digest,
+    metadata_digest, characters), read from the live database; --from is the
+    build its meta table names."""
+    work = Path(arguments.work).expanduser()
+    result = publish_d1_changes(work, bucket_client(), Path(arguments.previous), library_path(work),
+                                start=getattr(arguments, "from"))
+    print(json.dumps(result, indent=1))
 
 
 def command_d1_sql(arguments) -> None:
@@ -1463,7 +1486,7 @@ def command_plan_links(arguments) -> None:
         if extract_cache_path(work, row["sha256"]).exists():
             continue
         seen.add(row["sha256"])
-        items.append({"key": key, "link": row["link"], "sha256": row["sha256"], "bytes": size})
+        items.append({"key": key, "link": row["link"].split()[0], "sha256": row["sha256"], "bytes": size})
     items.sort(key=lambda item: (item["bytes"], item["key"]))
     shards = update_batches(items, int(arguments.shard_gigabytes * 1e9))
     output = Path(arguments.out)
@@ -1481,7 +1504,9 @@ def read_link(job: tuple[dict, str, bool]) -> tuple[dict, dict | None, str | Non
     path = Path(folder) / item["sha256"]
     try:
         import urllib.request
-        request = urllib.request.Request(item["link"], headers={"User-Agent": "library-reader/1.0"})
+        # Some capture index rows give two links, the file's and its catalog page's.
+        link = item["link"].split()[0]
+        request = urllib.request.Request(link, headers={"User-Agent": "library-reader/1.0"})
         with urllib.request.urlopen(request, timeout=300) as response, path.open("wb") as handle:
             shutil.copyfileobj(response, handle, 1 << 20)
         if path.stat().st_size != item["bytes"] or file_sha256(path) != item["sha256"]:
@@ -1564,6 +1589,10 @@ def command_import_extracts(arguments) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
+    relink_command = commands.add_parser("d1-relink")
+    relink_command.add_argument("--work", default="~/library-work")
+    relink_command.add_argument("--previous", required=True, help="SQLite file of the website copy's documents")
+    relink_command.add_argument("--from", required=True, help="the build the website copy holds")
     d1_command = commands.add_parser("d1-sql")
     d1_command.add_argument("--work", default="~/library-work")
     d1_command.add_argument("--out", required=True, help="the SQL file to write")
@@ -1610,8 +1639,8 @@ def main() -> None:
     arguments = parser.parse_args()
     run = {"d1-sql": command_d1_sql, "update": command_update, "sync": command_sync, "extract": command_extract,
            "index": command_index, "publish": command_publish, "read-links": command_read_links,
-           "plan-links": command_plan_links, "import-extracts": command_import_extracts}[arguments.command]
-    if arguments.command not in ("update", "publish"):
+           "plan-links": command_plan_links, "import-extracts": command_import_extracts, "d1-relink": command_d1_relink}[arguments.command]
+    if arguments.command not in ("update", "publish", "d1-relink"):
         run(arguments)
         return
     client = bucket_client()
