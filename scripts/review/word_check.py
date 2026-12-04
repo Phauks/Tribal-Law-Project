@@ -63,6 +63,14 @@ def is_read(word: str, language: str = "en") -> bool:
     return False
 
 
+def spaced_share(text: str) -> float:
+    """The share of a text's words that are a single letter other than "a", "I" or "A": high when an earlier reading
+    spaced out the letters of every word ("c l a s s a c t i o n"), which the misread count cannot see because it
+    checks only words of three or more letters."""
+    tokens = WORD.findall(text)
+    return sum(1 for token in tokens if len(token) == 1 and token not in "aAI") / max(len(tokens), 1)
+
+
 def misread(text: str, language: str | None = None) -> tuple[int, int, str]:
     """Words checked, words misread, and the language they were checked in."""
     language = language or page_language(text)

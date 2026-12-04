@@ -40,9 +40,11 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -171,7 +173,7 @@ def fetch(key: str, digest: str, target: Path) -> None:
     """The scan from the site, checked against its SHA-256; tried four times."""
     for attempt in range(4):
         try:
-            request_ = urllib.request.Request(SITE + key, headers={"User-Agent": "tribal-law-project-ocr/1.0"})
+            request_ = urllib.request.Request(SITE + urllib.parse.quote(key, safe="/"), headers={"User-Agent": "tribal-law-project-ocr/1.0"})
             hasher = hashlib.sha256()
             with urllib.request.urlopen(request_, timeout=300) as response, target.open("wb") as handle:
                 while chunk := response.read(1 << 20):
@@ -346,13 +348,18 @@ def write(args: argparse.Namespace) -> None:
         text = clean("\f".join(served_pages))
         data = text.encode("utf-8")
         digest = hashlib.sha256(data).hexdigest()
-        if not mirror_captures.store(s3, bucket, text_key, digest=digest, content_type="text/plain; charset=utf-8", data=data,
+        # The mended text goes to a new key, and the index row moves to it. The site serves a bucket file only while it
+        # matches the index it was built with, so replacing the file under its old key would hide the text until the
+        # next deploy; the old file stays in the bucket as it was.
+        new_key = re.sub(r"(\.ocr-\d{4}-\d{2}-\d{2})?\.txt$", f".ocr-{today}.txt", text_key)
+        if not mirror_captures.store(s3, bucket, new_key, digest=digest, content_type="text/plain; charset=utf-8", data=data,
                                      metadata={"records": by_key[text_key].get("records", "")[:1000]}):
             counts["upload check failed"] += 1
             continue
-        row = by_key[text_key]
+        row = by_key.pop(text_key)
         note = f"; {len(replaced)} pages re-read by our OCR (tesseract and RapidOCR, voted with the text layer) by {TOOL}, {today}"
-        row.update({"bytes": str(len(data)), "sha256": digest, "obtained": row["obtained"].split("; ")[0] + note})
+        row.update({"key": new_key, "bytes": str(len(data)), "sha256": digest, "obtained": row["obtained"].split("; ")[0] + note})
+        by_key[new_key] = row
         counts["texts updated"] += 1
     if not args.dry_run:
         capture_index.write_rows(rows)

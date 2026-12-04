@@ -66,8 +66,9 @@ def main() -> None:
 
     def score(row: dict) -> list:
         body = s3.get_object(Bucket=bucket, Key=row["key"])["Body"].read()
-        count, share = misread_share(words_of(body, row["media_type"]))
-        return [row["key"], row["topic"], row["records"], count, f"{share:.4f}"]
+        words = words_of(body, row["media_type"])
+        count, share = misread_share(words)
+        return [row["key"], row["topic"], row["records"], count, f"{share:.4f}", f"{word_check.spaced_share(words):.4f}"]
 
     results = []
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
@@ -79,7 +80,7 @@ def main() -> None:
     results.sort(key=lambda result: -float(result[4]))
     with open(args.out, "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["key", "topic", "records", "words_checked", "misread_share"])
+        writer.writerow(["key", "topic", "records", "words_checked", "misread_share", "spaced_letters_share"])
         writer.writerows(results)
     shares = sorted(float(result[4]) for result in results if int(result[3]) >= 200)
     if shares:
