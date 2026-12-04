@@ -79,8 +79,14 @@ LEADER = re.compile(r"(?<![A-Za-z])[ecsnaorwvu]{4,}(?![A-Za-z])")
 LEADER_RUN = re.compile(r"(?<![A-Za-z0-9])[ecsnaorwvu.\-+,'·|:]+(?:[ \t]+[ecsnaorwvu.\-+,'·|:]+)+(?![A-Za-z0-9])")
 
 
-def render(pdf: Path, page: int, folder: Path, dpi: int = 300) -> Path:
-    """The page as a grayscale image."""
+def render(pdf: Path, page: int, folder: Path, dpi: int = 300, longest: int = 4400) -> Path:
+    """The page as a grayscale image, at 300 dpi unless that would make its longer side more than 4,400 pixels (a
+    scan whose images say 72 dpi has pages 13 by 22 inches, and at 300 dpi each image would take gigabytes to read)."""
+    info = subprocess.run(["pdfinfo", "-f", str(page), "-l", str(page), str(pdf)], capture_output=True, text=True).stdout
+    size = re.search(r"Page\s+\d+\s+size:\s+([\d.]+)\s+x\s+([\d.]+)", info)
+    if size:
+        inches = max(float(size.group(1)), float(size.group(2))) / 72
+        dpi = max(min(dpi, int(longest / inches)), 100)
     image = folder / f"page-{page}"
     subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-f", str(page), "-l", str(page), "-singlefile", str(pdf), str(image)], check=True)
     return Path(f"{image}.pgm")
@@ -115,7 +121,15 @@ def second_reading(image: Path) -> str:
             ENGINE["rapid"] = None
     if ENGINE["rapid"] is None:
         return ""
+    from PIL import Image
+    picture = Image.open(image)
+    if max(picture.size) > 2400:  # RapidOCR's text finder reads the whole image: 800 MB for a letter page at 300 dpi
+        picture.thumbnail((2400, 2400))
+        image = image.with_name(image.stem + "-second.png")
+        picture.save(image)
     found, _ = ENGINE["rapid"](str(image))
+    if image.stem.endswith("-second"):
+        image.unlink(missing_ok=True)
     return "\n".join(line[1] for line in found or [])
 
 

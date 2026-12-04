@@ -24,7 +24,8 @@ Steps:
             capture index rows, and write a log of every page to research/ocr/.
 
 Usage:
-  python3 scripts/law/ocr_scans.py request --name 2026-12-04 [--scan-only] [--serial-set-pages research/serial-set/pages-for-ocr.csv] [--shards 40]
+  python3 scripts/law/ocr_scans.py request --name 2026-12-04 [--scan-only] [--serial-set-pages research/serial-set/pages-for-ocr.csv]
+                                           [--rough-texts research/reviews/2026-12-04-text-quality.csv] [--shards 40]
   python3 scripts/law/ocr_scans.py read --request research/ocr-requests/2026-12-04.json --shard 3 --out readings [--workers 4]
   python3 scripts/law/ocr_scans.py write --request research/ocr-requests/2026-12-04.json --readings DIR [--dry-run]
 """
@@ -92,6 +93,38 @@ def scan_only_keys() -> list[str]:
     return sorted(keys)
 
 
+def rough_pages(path: str, rows: dict, share: float) -> list[dict]:
+    """For each text taken from a served scan that text_quality.py found rough (its share of misread words at least the
+    given share), the pages of the text with 50 or more words checked and that share misread, to be read again."""
+    import mirror_captures
+    from word_check import misread
+    s3, bucket = mirror_captures.client(), mirror_captures.bucket_name()
+    wanted = []
+    with open(path, encoding="utf-8", newline="") as handle:
+        for entry in csv.DictReader(handle):
+            row = rows.get(entry["key"])
+            if (row and row["derived_from"].lower().endswith(".pdf") and row["derived_from"] in rows and int(entry["words_checked"]) >= 200
+                    and float(entry["misread_share"]) >= share and not row["derived_from"].startswith("serial-set/")):
+                wanted.append(row)
+
+    def pages_of(row: dict) -> dict | None:
+        text = s3.get_object(Bucket=bucket, Key=row["key"])["Body"].read().decode("utf-8", errors="replace")
+        pages = []
+        for number, page in enumerate(text.split("\f"), 1):
+            checked, bad, _ = misread(page)
+            if checked >= 50 and bad / checked >= share:
+                pages.append(number)
+        if not pages:
+            return None
+        pdf = rows[row["derived_from"]]
+        return {"key": pdf["key"], "sha256": pdf["sha256"], "bytes": int(pdf["bytes"]), "work": "replace-pages", "pages": pages,
+                "text": row["key"], "weight": len(pages) + int(pdf["bytes"]) // 5_000_000}
+
+    with concurrent.futures.ThreadPoolExecutor(16) as pool:
+        found = [scan for scan in pool.map(pages_of, wanted) if scan]
+    return found
+
+
 def request(args: argparse.Namespace) -> None:
     rows = {row["key"]: row for row in capture_index.read_rows()}
     texts = {row["derived_from"]: row["key"] for row in rows.values() if row["derived_from"] and row["media_type"] == "text/plain"}
@@ -114,6 +147,8 @@ def request(args: argparse.Namespace) -> None:
             row = rows[key]
             scans.append({"key": key, "sha256": row["sha256"], "bytes": int(row["bytes"]), "work": "replace-pages",
                           "pages": sorted(pages), "text": texts.get(key, ""), "weight": len(pages) + int(row["bytes"]) // 5_000_000})
+    if args.rough_texts:
+        scans += rough_pages(args.rough_texts, rows, args.rough_share)
     # Heaviest first, each to the lightest shard, so the shards end at about the same time.
     shards: list[list[str]] = [[] for _ in range(args.shards)]
     load = [0] * args.shards
@@ -196,7 +231,7 @@ def read(args: argparse.Namespace) -> None:
 
 # write ---------------------------------------------------------------------------------------------------------------
 
-def better(reading: dict) -> bool:
+def better(reading: dict, served: str | None = None) -> bool:
     """Whether our reading of a page should replace the served text-layer page: it has fewer misread words and has not
     lost words (a page cut off), or the layer is mostly gibberish (show-through, columns run together) and ours is
     not. On a page in a language the word lists lack (reading["voted"] false: a Dakota dictionary), ours replaces the
@@ -204,6 +239,9 @@ def better(reading: dict) -> bool:
     apart where the layer runs them together."""
     words, bad = reading["words"], reading["misread"]
     layer_words, layer_bad = reading["layer_words"], reading["layer_misread"]
+    if served is not None:  # the served page, which may be an earlier OCR reading rather than the text layer
+        from word_check import misread
+        layer_words, layer_bad, _ = misread(served, reading["language"])
     share, layer_share = bad / max(words, 1), layer_bad / max(layer_words, 1)
     if not reading["voted"]:
         return words >= 0.9 * layer_words and share <= layer_share + 0.02
@@ -284,13 +322,18 @@ def write(args: argparse.Namespace) -> None:
         served_pages = served.rstrip("\n").split("\f") if served is not None else None
         replaced = []
         for number, reading in sorted(pages.items()):
-            keep = better(reading)
-            measure["layer_words"] += reading["layer_words"]
-            measure["layer_misread"] += reading["layer_misread"]
-            measure["final_words"] += reading["words"] if keep else reading["layer_words"]
-            measure["final_misread"] += reading["misread"] if keep else reading["layer_misread"]
-            log_rows.append([scan["key"], number, "replaced" if keep else "kept the text layer", reading["words"], reading["misread"],
-                             reading["layer_words"], reading["layer_misread"]])
+            served_page = served_pages[number - 1] if served_pages is not None and number <= len(served_pages) else None
+            keep = better(reading, served_page)
+            if served_page is not None:
+                was_words, was_bad, _ = misread(served_page, reading["language"])
+            else:
+                was_words, was_bad = reading["layer_words"], reading["layer_misread"]
+            measure["layer_words"] += was_words
+            measure["layer_misread"] += was_bad
+            measure["final_words"] += reading["words"] if keep else was_words
+            measure["final_misread"] += reading["misread"] if keep else was_bad
+            log_rows.append([scan["key"], number, "replaced" if keep else "kept the served text", reading["words"], reading["misread"],
+                             was_words, was_bad])
             if keep and served_pages is not None and number <= len(served_pages):
                 served_pages[number - 1] = reading["text"]
                 replaced.append(number)
@@ -317,9 +360,10 @@ def write(args: argparse.Namespace) -> None:
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["key", "page", "outcome", "ocr_words", "ocr_misread", "layer_words", "layer_misread"])
+        writer.writerow(["key", "page", "outcome", "ocr_words", "ocr_misread", "served_words", "served_misread"])
         writer.writerows(log_rows)
-    shares = {name: round(measure[f"{name}_misread"] / max(measure[f"{name}_words"], 1), 4) for name in ("layer", "final", "new")}
+    shares = {{"layer": "served before", "final": "served after", "new": "new texts"}[name]: round(measure[f"{name}_misread"] / max(measure[f"{name}_words"], 1), 4)
+              for name in ("layer", "final", "new")}
     print(json.dumps({**counts, "misread_share": shares}))
 
 
@@ -331,6 +375,8 @@ def main() -> None:
     one.add_argument("--scan-only", action="store_true")
     one.add_argument("--serial-set-pages")
     one.add_argument("--shards", type=int, default=40)
+    one.add_argument("--rough-texts", help="text_quality.py output: the rough texts taken from served scans, read again page by page")
+    one.add_argument("--rough-share", type=float, default=0.05, help="share of misread words that makes a text, and a page, rough")
     one.add_argument("--page-counts", help="JSON list of [key, pages] for the scan-only PDFs, to weigh the shards")
     two = sub.add_parser("read")
     two.add_argument("--request", required=True)
