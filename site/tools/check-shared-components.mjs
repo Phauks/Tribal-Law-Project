@@ -55,7 +55,9 @@ const allowed = new Map(
 		'src/lib/components/ImageViewer.svelte': { download: 1 },
 		'src/lib/components/NationDocumentsOffline.svelte': { download: 1 },
 		'src/lib/components/DownloadMenu.svelte': { download: 1 },
-		'src/routes/workspace/inbox/[thread]/+page.svelte': { download: 3 }
+		'src/routes/workspace/inbox/[thread]/+page.svelte': { download: 3 },
+		// An argument's recording links, which move into the Download menu with the argument player's rework (#777).
+		'src/routes/cases/[id]/argument/[date]/+page.svelte': { download: 2 }
 	}).map(([file, counts]) => [path.normalize(file), counts])
 );
 
