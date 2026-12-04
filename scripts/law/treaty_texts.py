@@ -18,8 +18,9 @@ Matching. The database's transcription is read only to find the document: its wo
 page of every printing, and the run of pages that holds most of them, from the page with its opening words to the page
 with its closing words, is the document's place. A record is matched when that run holds at least ACCEPT of the
 transcription's word sequences and its first pages carry the year (in figures or in words). Runs between REVIEW and
-ACCEPT go to a short list for a person to review (research/reviews/2026-11-28-treaty-text-matches.csv). Nothing from
-the database's page is stored.
+ACCEPT go to a short list for a person to review (research/reviews/2026-11-28-treaty-text-matches.csv); a run whose
+decision there is "accept" is matched by the next `match`, and a decision is kept while the best run stays the same.
+Nothing from the database's page is stored.
 
 Storing. The text is the printing's own text for the whole pages, from the first page of the document to its last,
 under a heading naming the printing and pages. It goes to the project's bucket under treaties/<key>.txt, is checked by
@@ -72,7 +73,7 @@ import mirror_captures  # noqa: E402
 SOURCES = ROOT / "content" / "sources"
 REVIEW_FILE = ROOT / "research" / "reviews" / "2026-11-28-treaty-text-matches.csv"
 SESSION = "2026-11-28-treaty-texts"
-TODAY = "2026-11-28"
+TODAY = __import__("datetime").date.today().isoformat()
 ACCEPT = 0.6
 OWN_ACCEPT = 0.5
 REVIEW = 0.45
@@ -425,6 +426,11 @@ def match(args) -> None:
     # Word sequences that only one record's transcription has (its places, people and terms): a treaty written on
     # the same form as another must find its own in the pages too, not only the form's wording.
     counts = Counter(shingle for body in bodies.values() for shingle in set(shingles(body)))
+    decisions = {}
+    if REVIEW_FILE.exists():
+        for row in csv.DictReader(REVIEW_FILE.open(encoding="utf-8")):
+            if row.get("decision"):
+                decisions[(row["key"], row["printing"], row["pages"])] = row
     results, review = [], []
     for record in records:
         wanted = shingles(bodies.get(record["key"], ""))
@@ -458,12 +464,17 @@ def match(args) -> None:
             result.update(outcome="matched", chosen=min(near, key=lambda place: order.index(place["printing"])))
         elif places and places[0]["coverage"] >= REVIEW:
             best = places[0]
-            result["outcome"] = "review"
+            # A person's decision on the same pages, from an earlier run of the review list, is kept: "accept" makes
+            # the pages the record's match, "reject" leaves the record without a copy.
+            decided = decisions.get((record["key"], known[best["printing"]]["short"], best["pages"]), {})
+            result["outcome"] = "matched" if decided.get("decision") == "accept" else "review"
+            if result["outcome"] == "matched":
+                result["chosen"] = best
             review.append({"key": record["key"], "title": record["title"], "year": record["year"],
                            "printing": known[best["printing"]]["short"], "pages": best["pages"], "coverage": best["coverage"],
                            "year_on_first_pages": best["year_on_first_pages"], "own_coverage": best["own_coverage"],
                            "link": page_link(known[best["printing"]], loaded[best["printing"]].pages[best["first"]]),
-                           "decision": "", "note": ""})
+                           "decision": decided.get("decision", ""), "note": decided.get("note", "")})
         else:
             result["outcome"] = "not found in the printings"
         results.append(result)
@@ -647,7 +658,8 @@ def dump(value) -> str:
 
 def source_sentence(volume: dict, span: str) -> str:
     where = f"the {volume['scan']} scan's text layer" if "pdf" in volume else "the Internet Archive scan's full text"
-    return (f"Stored text, Nov. 28, 2026 (scripts/law/treaty_texts.py): the pages that hold it in {volume['short']} ({span}), "
+    day = __import__("datetime").date.fromisoformat(TODAY)
+    return (f"Stored text, {day:%b}. {day.day}, {day.year} (scripts/law/treaty_texts.py): the pages that hold it in {volume['short']} ({span}), "
             f"from {where}; the database's transcription is not copied.")
 
 
