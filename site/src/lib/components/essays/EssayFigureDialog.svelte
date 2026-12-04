@@ -6,10 +6,10 @@
 	where they can be edited like any other text.
 -->
 <script lang="ts">
+	import { fileSize } from '#lib/file-size.ts';
 	import { tick } from 'svelte';
 	import { figureKindFor, figureKindLabels, figureSource, type FigureKind, type NewFigure } from '#lib/essays/figures.ts';
 	import { sendFigureFile, type SendProgress } from '#lib/essays/figure-upload.ts';
-	import { readableSize } from '#lib/uploads.ts';
 
 
 	let { essay, onadd }: { essay: string; onadd: (figure: NewFigure) => void } = $props();
@@ -98,7 +98,7 @@
 					disabled={sending}
 					onchange={(event) => (file = event.currentTarget.files?.[0] ?? null)}
 				/>
-				{#if file}<p class="small muted">{kind ? figureKindLabels[kind] : 'Not a picture, video or recording'}, {readableSize(file.size)}. It is kept in the project's own storage and shown only with this essay.</p>{/if}
+				{#if file}<p class="small muted">{kind ? figureKindLabels[kind] : 'Not a picture, video or recording'}, {fileSize(file.size)}. It is kept in the project's own storage and shown only with this essay.</p>{/if}
 			</div>
 		{:else}
 			<div class="field">
@@ -128,7 +128,7 @@
 			</div>
 		{/if}
 		{#if progress && sending}
-			<label class="small" for="figure-progress">Sending {readableSize(progress.sentBytes) || '0 KB'} of {readableSize(progress.totalBytes)}</label>
+			<label class="small" for="figure-progress">Sending {fileSize(progress.sentBytes) || '0 KB'} of {fileSize(progress.totalBytes)}</label>
 			<progress id="figure-progress" max={progress.totalBytes} value={progress.sentBytes}></progress>
 		{/if}
 		{#if problem}<p class="field-error" role="alert">{problem}</p>{/if}

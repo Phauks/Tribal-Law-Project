@@ -4,12 +4,12 @@
 	// of the site (OfflineOutline.svelte), shown whole or only what the reader saved, with a box to find a page; ticks
 	// wait in a bar at the bottom until the reader saves or removes them; then the pages saved as the reader read.
 	// Trevor asked for this on Nov. 26, 2026.
+	import { fileSize } from '#lib/file-size.ts';
 	import Check from '@lucide/svelte/icons/check';
 	import ListTree from '@lucide/svelte/icons/list-tree';
 	import Search from '@lucide/svelte/icons/search';
 	import OfflineOutline from './OfflineOutline.svelte';
 	import ViewSwitch from './ViewSwitch.svelte';
-	import { formatBytes } from '#lib/offline-collections.ts';
 	import { countOf, type CatalogNode, type CatalogPage, type OfflineView, type PendingChange } from '#lib/offline-choices.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 
@@ -145,7 +145,7 @@
 				onchange={(value) => (show = value)}
 				choices={[
 					{ value: 'all', label: 'Everything', icon: ListTree, showLabel: true },
-					{ value: 'saved', label: `Saved by you, ${formatBytes(chosenBytes)}`, icon: Check, showLabel: true }
+					{ value: 'saved', label: `Saved by you, ${fileSize(chosenBytes)}`, icon: Check, showLabel: true }
 				]}
 			/>
 			<label class="filter">
@@ -195,8 +195,8 @@
 		{#if changes.length > 0}
 			<div class="apply-bar">
 				<p>
-					{#if toSave.length > 0}<span>Save {countOf(sum(toSave, 'pages'))}, {formatBytes(sum(toSave, 'bytes'))}</span>{/if}
-					{#if toRemove.length > 0}<span>Remove {countOf(sum(toRemove, 'pages'))}, {formatBytes(sum(toRemove, 'bytes'))}</span>{/if}
+					{#if toSave.length > 0}<span>Save {countOf(sum(toSave, 'pages'))}, {fileSize(sum(toSave, 'bytes'))}</span>{/if}
+					{#if toRemove.length > 0}<span>Remove {countOf(sum(toRemove, 'pages'))}, {fileSize(sum(toRemove, 'bytes'))}</span>{/if}
 				</p>
 				<span class="apply-buttons">
 					<button class="button button-quiet" type="button" onclick={() => (pending = {})}>Cancel</button>
@@ -213,7 +213,7 @@
 			{#if view.read.pages === 0}
 				None yet.
 			{:else}
-				{countOf(view.read.pages)} you opened, {formatBytes(view.read.bytes)}. They are kept while they stay the same.
+				{countOf(view.read.pages)} you opened, {fileSize(view.read.bytes)}. They are kept while they stay the same.
 			{/if}
 		</p>
 		{#if view.read.pages > 0}

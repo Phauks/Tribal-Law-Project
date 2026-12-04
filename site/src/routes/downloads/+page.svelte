@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { fileSize } from '#lib/file-size.ts';
 	import { onMount } from 'svelte';
 	import { version } from '$app/env';
 	import Download from '@lucide/svelte/icons/download';
 	import FileCheck from '@lucide/svelte/icons/file-check';
 	import Fingerprint from '@lucide/svelte/icons/fingerprint';
-	import { buildTime, formatBytes } from '#lib/offline-collections.ts';
+	import { buildTime } from '#lib/offline-collections.ts';
 	import { citationDate, fileExtension, mapFiles } from '#lib/page-downloads.ts';
 	import { downloadChecksums, verifyAddress, verifyLink, type ChecksumEntry } from '#lib/checksums.ts';
 	import CopyHash from '#lib/components/CopyHash.svelte';
@@ -87,7 +88,7 @@
 			files: [
 				{
 					label: 'United States laws and government documents',
-					description: `${numbers.format(data.federalDocuments.count)} statutes, regulations and reports, free for anyone to share, about ${formatBytes(data.federalDocuments.bytes)}`,
+					description: `${numbers.format(data.federalDocuments.count)} statutes, regulations and reports, free for anyone to share, about ${fileSize(data.federalDocuments.bytes)}`,
 					links: [{ format: 'ZIP', href: '/zip/united-states-documents.zip' }],
 					checking: 'Put together when you ask for it, so it has no SHA-256 of its own. Inside, SHA256SUMS.txt and documents.csv give the SHA-256 of every document.'
 				},

@@ -224,14 +224,6 @@ export const allowances = {
 	unlimited: { filesPerDay: Number.POSITIVE_INFINITY, waitingBytes: Number.POSITIVE_INFINITY }
 } as const satisfies Record<string, UploadAllowance>;
 
-/** "4.2 MB", "860 KB", "1.9 GB". */
-export function readableSize(bytes: number | null | undefined): string {
-	if (!bytes) return '';
-	if (bytes >= 1024 * megabyte) return `${(bytes / 1024 / megabyte).toFixed(1)} GB`;
-	if (bytes >= megabyte) return `${(bytes / megabyte).toFixed(1)} MB`;
-	return `${Math.max(1, Math.ceil(bytes / 1024))} KB`;
-}
-
 /** Whether text has the shape of an upload reference, such as U-20261123-7KQ2MD. */
 export function isUploadReference(text: string): boolean {
 	return /^U-\d{8}-[0-9A-HJKMNP-TV-Z]{6}$/.test(text);

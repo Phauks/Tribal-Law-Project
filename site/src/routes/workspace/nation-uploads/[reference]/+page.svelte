@@ -2,6 +2,7 @@
 	// One file sent about the nation, for its nation reviewer: see it, read
 	// what the sender said about it, and comment for the nation. The sender's
 	// name and the reviewers' own notes are not shown here.
+	import { fileSize } from '#lib/file-size.ts';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import Download from '@lucide/svelte/icons/download';
 	import { onMount } from 'svelte';
@@ -11,7 +12,6 @@
 		nationStatusLabels,
 		originReviewLabels,
 		permittedUseShortLabels,
-		readableSize,
 		uploadKindLabels
 	} from '#lib/uploads.ts';
 	import { youtubeEmbedAddress, youtubeWatchAddress } from '#lib/video-links.ts';
@@ -84,7 +84,7 @@
 		<div><dt>How the project may use it</dt><dd>{upload.permitted_use ? permittedUseShortLabels[upload.permitted_use] : 'Not said'}</dd></div>
 		<div><dt>Nation first?</dt><dd>{upload.nation_first ? 'Yes: the sender asked that the nation see it before anyone else' : 'No'}</dd></div>
 		{#if upload.kind}
-			<div><dt>Kind</dt><dd>{uploadKindLabels[upload.kind]}{upload.size_bytes ? `, ${readableSize(upload.size_bytes)}` : ''}</dd></div>
+			<div><dt>Kind</dt><dd>{uploadKindLabels[upload.kind]}{upload.size_bytes ? `, ${fileSize(upload.size_bytes)}` : ''}</dd></div>
 		{/if}
 		{#if upload.status === 'filed' && upload.destination}
 			<div><dt>Filed as</dt><dd>{destinationLabels[upload.destination]}{upload.filed_page ? ` (${upload.filed_page})` : ''}</dd></div>

@@ -16,6 +16,7 @@
 	// focus moves into it and stays there, the page behind is inert, and
 	// Escape closes it. A click on the dark space around the picture also
 	// closes it, and focus goes back to the picture's link on the page.
+	import { fileSize } from '#lib/file-size.ts';
 	import { afterNavigate } from '$app/navigation';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -33,7 +34,6 @@
 		swipeStep,
 		type ImageViewerItem
 	} from '#lib/image-viewer.ts';
-	import { fileSize } from '#lib/public-copies.ts';
 	import { saveFile } from '#lib/save-file.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 

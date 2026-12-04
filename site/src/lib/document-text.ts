@@ -11,9 +11,10 @@
  *
  * Shared by the build, the Worker and the page, so it must stay plain.
  */
+import { fileSize } from './file-size.ts';
 import { requestLink } from './report-request.ts';
 import { fileName, verifyLink } from './checksums.ts';
-import { copyPagePath, copyPath, fileSize, nameRequestPath, removalRequestPath, type PublicCopy } from './public-copies.ts';
+import { copyPagePath, copyPath, nameRequestPath, removalRequestPath, type PublicCopy } from './public-copies.ts';
 import { readableDate } from './readable-date.ts';
 
 /** How far the words of a copy can be trusted (the trust label). */

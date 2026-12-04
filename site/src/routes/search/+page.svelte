@@ -9,6 +9,7 @@
 	// downloaded together as a .zip (Trevor, Nov. 27, 2026, the approved
 	// mockup design/search-download/revision-3; src/lib/search-selection.ts).
 	// Without scripts it says so and offers the ways to browse.
+	import { fileSize } from '#lib/file-size.ts';
 	import { onMount } from 'svelte';
 	import CountBadge from '#lib/components/CountBadge.svelte';
 	import RecognitionBadges from '#lib/components/RecognitionBadges.svelte';
@@ -41,7 +42,7 @@
 		type SearchRecords
 	} from '#lib/search-records.ts';
 	import { entryGroups, forEntryGroups, matchEverything, resultGroupLabels, resultGroups, type ResultGroup } from '#lib/search-everything.ts';
-	import { extensionOf, fileOf, sizeText, type SearchFiles } from '#lib/search-selection.ts';
+	import { extensionOf, fileOf, type SearchFiles } from '#lib/search-selection.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { offerSidebarTools } from '#lib/sidebar-tools.svelte.ts';
 	import { loadSearchIndex, prepareSearchIndex, type SearchEntry, type SearchResult } from '#lib/site-search.ts';
@@ -447,7 +448,7 @@
 {#snippet tag(row: ResultRow)}
 	{@const file = fileOf(files, row.link)}
 	{#if file}
-		<span class="tag"><b>{extensionOf(file[1]) || 'file'}</b>{sizeText(file[0])}</span>
+		<span class="tag"><b>{extensionOf(file[1]) || 'file'}</b>{fileSize(file[0])}</span>
 	{:else if !row.link.startsWith('/')}
 		<span class="tag link-only">Link only <ExternalLink size={14} aria-hidden="true" /></span>
 	{:else if files}

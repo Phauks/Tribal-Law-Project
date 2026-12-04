@@ -8,6 +8,7 @@
 	Cite opens the same options with only the citations ticked.
 -->
 <script lang="ts" module>
+	import { fileSize } from '#lib/file-size.ts';
 	import type { SelectedItem } from '#lib/search-selection.ts';
 
 	/** A ticked result: what the plan needs, and the link the Worker looks it up by. */
@@ -29,7 +30,6 @@
 		defaultSelectionOptions,
 		plannedEntries,
 		readSelectionOptions,
-		sizeText,
 		suggestedZipName,
 		type CitationFormat,
 		type FolderChoice,
@@ -77,7 +77,7 @@
 	const notFiles = $derived(chosen.length - files.length);
 	const summary = $derived(
 		[
-			files.length > 0 ? `${files.length} ${files.length === 1 ? 'file' : 'files'}, ${sizeText(bytes)}` : '',
+			files.length > 0 ? `${files.length} ${files.length === 1 ? 'file' : 'files'}, ${fileSize(bytes)}` : '',
 			linksOnly > 0 ? `${linksOnly} ${linksOnly === 1 ? 'link' : 'links'} only` : '',
 			pages > 0 ? `${pages} ${pages === 1 ? 'page' : 'pages'}` : ''
 		]
@@ -129,7 +129,7 @@
 	}
 
 	const includeChoices: { key: 'files' | 'citations' | 'list' | 'sums' | 'verify' | 'readme'; label: string; detail: () => string }[] = [
-		{ key: 'files', label: 'Files', detail: () => `${files.length} ${files.length === 1 ? 'copy' : 'copies'}, ${sizeText(bytes)}` },
+		{ key: 'files', label: 'Files', detail: () => `${files.length} ${files.length === 1 ? 'copy' : 'copies'}, ${fileSize(bytes)}` },
 		{ key: 'citations', label: 'Citations', detail: () => `Indigo Book, all ${chosen.length}` },
 		{ key: 'list', label: 'Selection list', detail: () => 'selection.csv' },
 		{ key: 'sums', label: 'SHA-256 list', detail: () => 'SHA256SUMS.txt' },
@@ -148,7 +148,7 @@
 		return false;
 	}
 
-	const buttonLabel = $derived(alone ? formatLabels[checked.format] : zipBytes > 0 ? `.zip, ${sizeText(zipBytes)}` : '.zip');
+	const buttonLabel = $derived(alone ? formatLabels[checked.format] : zipBytes > 0 ? `.zip, ${fileSize(zipBytes)}` : '.zip');
 </script>
 
 {#snippet segmented(name: string, label: string, choices: Record<string, string>, value: string, onpick: (value: string) => void, off = false)}
@@ -240,7 +240,7 @@
 						<li class:inside={!entry.folder && entry.bytes !== undefined}>
 							{#if entry.folder}<Folder size={16} aria-hidden="true" />{:else}<File size={16} aria-hidden="true" />{/if}
 							<span title={entry.name}>{entry.name}</span>
-							{#if entry.bytes !== undefined}<em>{sizeText(entry.bytes)}</em>{:else if entry.count !== undefined}<em>{entry.count}</em>{/if}
+							{#if entry.bytes !== undefined}<em>{fileSize(entry.bytes)}</em>{:else if entry.count !== undefined}<em>{entry.count}</em>{/if}
 						</li>
 					{:else}
 						<li class="empty">Nothing is ticked to go in.</li>

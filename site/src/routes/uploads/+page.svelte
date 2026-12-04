@@ -2,12 +2,12 @@
 	// Your uploads (docs/uploads.md): everything the signed-in person has
 	// sent, where each file is now, questions from reviewers, and a way to
 	// take a file back before it is filed.
+	import { fileSize } from '#lib/file-size.ts';
 	import AudioLines from '@lucide/svelte/icons/audio-lines';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Film from '@lucide/svelte/icons/film';
 	import Image from '@lucide/svelte/icons/image';
 	import {
-		readableSize,
 		uploadKindLabels,
 		pulledStatusExplanations,
 		uploadStatusExplanations,
@@ -77,7 +77,7 @@
 					<div class="what">
 						<span class="name"><Icon size={18} aria-hidden="true" /> {upload.name}</span>
 						<span class="small muted">
-							{kindText(upload.kind, upload.source)}{#if upload.sizeBytes}, {readableSize(upload.sizeBytes)}{/if}
+							{kindText(upload.kind, upload.source)}{#if upload.sizeBytes}, {fileSize(upload.sizeBytes)}{/if}
 							· sent {day(upload.receivedAt)} · {upload.reference}
 						</span>
 					</div>

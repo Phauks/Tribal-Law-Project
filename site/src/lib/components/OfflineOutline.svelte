@@ -4,11 +4,11 @@
 	// for saving or removing it, how much of it is saved and how much space it takes. Rows open one level at a time,
 	// and a long group opens as runs of 50 pages, so no list is long (tools/write-offline-catalog.mjs). "Saved by you"
 	// shows only the rows that hold something the reader chose. Ticks wait in `pending` until the reader applies them.
+	import { fileSize } from '#lib/file-size.ts';
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
-	import { formatBytes } from '#lib/offline-collections.ts';
 	import {
 		countOf,
 		type CatalogNode,
@@ -154,7 +154,7 @@
 				{:else if own.read && !own.chosen}
 					<span class="status" title="Saved as you read"><BookOpen size={14} aria-hidden="true" /> Read</span>
 				{/if}
-				<span class="size">{#if page.count}{countOf(page.count, 'document')}<span aria-hidden="true">&nbsp;·&nbsp;</span><span class="visually-hidden">, </span>{/if}{formatBytes(page.bytes)}</span>
+				<span class="size">{#if page.count}{countOf(page.count, 'document')}<span aria-hidden="true">&nbsp;·&nbsp;</span><span class="visually-hidden">, </span>{/if}{fileSize(page.bytes)}</span>
 			</span>
 		</li>
 	{/if}
@@ -201,7 +201,7 @@
 					{:else if status}
 						<span class="status">{#if status === 'All saved'}<Check size={14} aria-hidden="true" />{/if}{status}</span>
 					{/if}
-					<span class="size">{countOf(node.pages, node.unit)}<span aria-hidden="true">&nbsp;·&nbsp;</span><span class="visually-hidden">, </span>{formatBytes(node.bytes)}</span>
+					<span class="size">{countOf(node.pages, node.unit)}<span aria-hidden="true">&nbsp;·&nbsp;</span><span class="visually-hidden">, </span>{fileSize(node.bytes)}</span>
 				</span>
 			</div>
 			{#if open}

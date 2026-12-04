@@ -7,7 +7,8 @@
  * a link to it instead. The link works for 30 days after the message goes;
  * then the file is deleted. Nothing records who opened a link.
  */
-import { readableSize } from '#lib/uploads.ts';
+
+import { fileSize } from '#lib/file-size.ts';
 import { fileScans, mayServe, requestScan, stillScanning } from '#lib/server/file-scans.ts';
 import { currentTime, type MailContext } from './context.ts';
 import { forgetAttachmentScans } from './scans.ts';
@@ -71,7 +72,7 @@ export async function startLinkedFile(
 	const filename = cleanFilename(input.filename);
 	if (!Number.isSafeInteger(input.sizeBytes) || input.sizeBytes <= 0) throw new LinkedFileError('This file is empty.');
 	if (input.sizeBytes > largestLinkedFileBytes) {
-		throw new LinkedFileError(`This file is larger than ${readableSize(largestLinkedFileBytes)}, the largest that can be sent as a link.`, 413);
+		throw new LinkedFileError(`This file is larger than ${fileSize(largestLinkedFileBytes)}, the largest that can be sent as a link.`, 413);
 	}
 	const unfinished = await context.database
 		.prepare(
@@ -206,7 +207,7 @@ export async function withLinks(context: MailContext, text: string, files: Linke
 	if (files.length === 0) return text;
 	const until = expiresAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 	const lines = [`${files.length === 1 ? 'A file is' : 'Files are'} attached as ${files.length === 1 ? 'a link' : 'links'}, to download until ${until}:`];
-	for (const file of files) lines.push(`${file.filename} (${readableSize(file.size_bytes)}): ${await linkAddress(context, file.identifier)}`);
+	for (const file of files) lines.push(`${file.filename} (${fileSize(file.size_bytes)}): ${await linkAddress(context, file.identifier)}`);
 	const block = lines.join('\n');
 	const signatureAt = text.indexOf('\n-- \n');
 	if (signatureAt === -1) return `${text.replace(/\s+$/, '')}\n\n${block}\n`;

@@ -2,6 +2,7 @@
 	// Files people sent about the nation reviewer's nation (docs/uploads.md,
 	// "Comments from the nation"). The nation reads them and comments; the
 	// project's reviewers decide where each one goes.
+	import { fileSize } from '#lib/file-size.ts';
 	import AudioLines from '@lucide/svelte/icons/audio-lines';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Film from '@lucide/svelte/icons/film';
@@ -9,7 +10,7 @@
 	import { onMount } from 'svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import { nationNames } from '#lib/nation-names.ts';
-	import { nationStatusLabels, readableSize, uploadKindLabels } from '#lib/uploads.ts';
+	import { nationStatusLabels, uploadKindLabels } from '#lib/uploads.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import type { PageProps } from './$types';
 	import { mediumDate } from '#lib/readable-date.ts';
@@ -42,7 +43,7 @@
 	);
 
 	function details(upload: (typeof data.uploads)[number]): string {
-		return [upload.source === 'youtube' ? 'YouTube video' : upload.kind ? uploadKindLabels[upload.kind] : 'File', readableSize(upload.sizeBytes), upload.reference]
+		return [upload.source === 'youtube' ? 'YouTube video' : upload.kind ? uploadKindLabels[upload.kind] : 'File', fileSize(upload.sizeBytes), upload.reference]
 			.filter(Boolean)
 			.join(' · ');
 	}

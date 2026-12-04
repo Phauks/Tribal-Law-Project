@@ -2,6 +2,7 @@
 	// Review and file one upload (docs/uploads.md): look at the file and what
 	// the checks found, read what the sender said, ask them a question, and
 	// file it, keep it for reference, or say why it was not used.
+	import { fileSize } from '#lib/file-size.ts';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { onMount } from 'svelte';
 	import Download from '@lucide/svelte/icons/download';
@@ -16,7 +17,6 @@
 		filedAccessLevels,
 		originReviewLabels,
 		permittedUseShortLabels,
-		readableSize,
 		reviewerStatusLabels,
 		uploadKindLabels,
 		type Destination,
@@ -219,7 +219,7 @@
 					<div><dt>Age</dt><dd>Under 18: credit only by a description or a name they choose</dd></div>
 				{/if}
 				{#if upload.size_bytes}
-					<div><dt>Size</dt><dd>{readableSize(upload.size_bytes)}{upload.file_name ? `, sent as “${upload.file_name}”` : ''}</dd></div>
+					<div><dt>Size</dt><dd>{fileSize(upload.size_bytes)}{upload.file_name ? `, sent as “${upload.file_name}”` : ''}</dd></div>
 				{/if}
 				{#if data.group.length > 0}
 					<div>

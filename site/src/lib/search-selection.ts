@@ -236,14 +236,6 @@ export function citationsAlone(options: SelectionOptions): boolean {
 	return options.citations && !options.files && !options.list && !options.readme;
 }
 
-/** "1.7 MB", "974 KB": sizes as the search page tags them, in powers of 1,000 as the copies' pages give them. */
-export function sizeText(bytes: number): string {
-	if (bytes < 1000) return `${bytes} B`;
-	if (bytes < 1_000_000) return `${Math.round(bytes / 1000)} KB`;
-	if (bytes < 1_000_000_000) return `${(bytes / 1_000_000).toFixed(bytes < 10_000_000 ? 1 : 0)} MB`;
-	return `${(bytes / 1_000_000_000).toFixed(1)} GB`;
-}
-
 /** What the reader sends to the Worker: each result's link, and its title and group as the page lists it. */
 export interface SelectionRequest {
 	items: { link: string; title: string; group: ResultGroup; nation?: string }[];

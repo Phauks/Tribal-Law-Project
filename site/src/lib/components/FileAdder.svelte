@@ -5,10 +5,10 @@
 	// multiple>, so the form sends every file under one name; each new choice
 	// is added to the list rather than replacing it. Without scripts the plain
 	// input shows and takes several files at once.
+	import { fileSize } from '#lib/file-size.ts';
 	import { onMount } from 'svelte';
 	import Paperclip from '@lucide/svelte/icons/paperclip';
 	import X from '@lucide/svelte/icons/x';
-	import { readableSize } from '#lib/uploads.ts';
 
 	let {
 		id,
@@ -75,7 +75,7 @@
 				{#each files as file, index (index)}
 					<li>
 						<span class="file-name">{file.name}</span>
-						<span class="small muted">{readableSize(file.size)}</span>
+						<span class="small muted">{fileSize(file.size)}</span>
 						<button type="button" class="icon-button" aria-label="Remove {file.name}" title="Remove" onclick={() => remove(index)}>
 							<X size={18} />
 						</button>

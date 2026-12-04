@@ -11,7 +11,6 @@ import {
 	readSelectionOptions,
 	readSelectionRequest,
 	selectionLimit,
-	sizeText,
 	suggestedZipName,
 	type SelectedItem
 } from '../src/lib/search-selection.ts';
@@ -142,10 +141,4 @@ describe('the request', () => {
 		const items = Array.from({ length: selectionLimit + 20 }, (_, index) => ({ link: `/laws/${index}`, title: String(index), group: 'law' }));
 		expect(readSelectionRequest(JSON.stringify({ items }))?.items).toHaveLength(selectionLimit);
 	});
-});
-
-it('gives sizes as the tags do', () => {
-	expect(sizeText(974_000)).toBe('974 KB');
-	expect(sizeText(1_700_000)).toBe('1.7 MB');
-	expect(sizeText(42_000_000)).toBe('42 MB');
 });
