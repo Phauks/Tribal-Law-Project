@@ -83,6 +83,8 @@ interface FactItem {
 
 const opinionsHeading = 'Court opinions';
 const casesHeading = 'Cases involving the nation';
+const fundingHeading = 'Federal funding and programs';
+const censusHeading = 'Census figures';
 
 /** The opinions the section names before linking to the full list. */
 const opinionsShown = 5;
@@ -318,10 +320,7 @@ function atAGlance(record: NationRecord, sources: SourceUses): FactGroup[] {
 				cited(sources, 'Member of', fact, { text: fact.organization, link: organizationHome(fact) })
 			)
 		),
-		...spectrumGroups(record, sources),
-		...landBuyBackGroups(record, sources),
-		...awardsGroups(record, sources),
-		...censusGroups(record, sources)
+		...spectrumGroups(record, sources)
 	];
 }
 
@@ -692,12 +691,30 @@ function jurisdictionFacts(record: NationRecord, sources: SourceUses): FactGroup
 	const byTopic = new Map<string, FactItem[]>();
 	const rank = (topic: string) => (topicOrder.includes(topic) ? topicOrder.indexOf(topic) : topicOrder.length);
 	const facts = [...(record.jurisdiction ?? [])].sort((first, second) => rank(first.topic) - rank(second.topic));
+	// Lines of one topic that say the same thing on different dates, such as
+	// leasing regulations approved twice, read as one line with both dates and
+	// both markers (Trevor chose this on Dec. 3, 2026, design/nation-data-display/).
+	const dated = /\bon ((?:Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? \d{1,2}, \d{4}),/;
+	const sameSentence = new Map<string, { item: FactItem; dates: string[] }>();
 	for (const fact of facts) {
 		const label = jurisdictionTopics[fact.topic] ?? humanize(fact.topic);
 		const text = fact.detail ?? humanize(fact.value ?? '');
 		if (!text) continue;
 		const list = byTopic.get(label) ?? [];
-		list.push(cited(sources, section, fact, { label: undefined, text }));
+		const item = cited(sources, section, fact, { label: undefined, text });
+		const date = dated.exec(text)?.[1];
+		const shape = date ? `${label}\u0000${text.replace(dated, 'on @,')}` : undefined;
+		const earlier = shape ? sameSentence.get(shape) : undefined;
+		if (earlier && date) {
+			earlier.dates.push(date);
+			const order = [...earlier.dates].sort((first, second) => Date.parse(first.replace('Sept.', 'Sep.')) - Date.parse(second.replace('Sept.', 'Sep.')));
+			const joined = order.length === 2 ? `${order[0]}, and ${order[1]}` : `${order.slice(0, -1).join(', ')}, and ${order[order.length - 1]}`;
+			earlier.item.text = text.replace(dated, `on ${joined},`);
+			earlier.item.citations = [...(earlier.item.citations ?? []), ...(item.citations ?? [])];
+			continue;
+		}
+		if (shape && date) sameSentence.set(shape, { item, dates: [date] });
+		list.push(item);
 		byTopic.set(label, list);
 	}
 	return [
@@ -743,64 +760,134 @@ function shortCourtName(authority: string | undefined): string | undefined {
 	if (!authority) return undefined;
 	if (/^Supreme Court of the United States$/.test(authority.trim())) return 'U.S. Supreme Court';
 	const short = courtAbbreviation(authority);
-	return typeof short === 'string' && /Cir\.|\bD\. |\.D\. |Cl\.$/.test(short) ? short : authority;
+	return typeof short === 'string' && /Cir\.|\bD\. |\.D\. |^D\.D\.C\.$|Cl\.$/.test(short) ? short : authority;
 }
 
-/** One court case that names the nation, a row of the nation page's cases table. */
-export interface NationCase {
+/** One decision in a lawsuit: its citation, or its date when it has none, and its own page. */
+export interface CaseDecision {
 	key: string;
-	/** YYYY, YYYY-MM or YYYY-MM-DD. */
-	decided?: string;
-	name: string;
-	/** "358 U.S. 217", or the docket number when the case is not reported. */
-	citation?: string;
-	court?: string;
-	/** The court's page (src/lib/court-pages.ts). */
-	courtLink?: string;
-	role: string;
-	/** The name the case gives the nation, when it is not the nation's name today. */
-	namedAs?: string;
-	note?: string;
+	/** "41 F.3d 421 (1994)", "849 F.3d 1262 (9th Cir. 2017)", or "May 11, 2020" for a decision with no citation. */
+	text: string;
 	link?: string;
 	citations: CitationMark[];
 }
 
 /**
+ * One lawsuit that names the nation, a row of the nation page's cases table:
+ * every decision in it under the case's name, oldest first (Trevor chose this
+ * on Dec. 3, 2026, design/nation-data-display/, after the table listed
+ * Rumsey Indian Rancheria v. Wilson three times).
+ */
+export interface NationCase {
+	key: string;
+	/** The first decision's date, YYYY, YYYY-MM or YYYY-MM-DD, for sorting. */
+	decided?: string;
+	/** "1994" or "1994–1996". */
+	years: string;
+	name: string;
+	link?: string;
+	decisions: CaseDecision[];
+	/** The courts that decided it, lowest first: "C.D. Cal.", "9th Cir.". */
+	courts: { name: string; link?: string }[];
+	role: string;
+	/** How many other nations the case names and links, as "With 10 other nations". */
+	otherNations: number;
+	/** Someone has checked the case's opinion for the nation; a match made by name only is Unverified. */
+	verified: boolean;
+	/** The name the case gives the nation and a note, only where someone wrote them by hand (a former name, a nation before removal). */
+	namedAs?: string;
+	note?: string;
+}
+
+/** A match the case-gathering scripts made by name alone, which nobody has checked against the opinion yet. */
+const matchedByScript = /^Matched by the script\b/;
+
+/**
+ * The decisions of one lawsuit share a caption, apart from small differences
+ * between reporters ("Agua Caliente Band of Cahuilla v. Riverside County" and
+ * "... Cahuilla Indians v. Riverside County"); the key leaves those out.
+ */
+function lawsuitKey(title: string): string {
+	return title
+		.toLocaleLowerCase('en-US')
+		.replace(/[’']/g, '')
+		.replace(/[^a-z0-9]+/g, ' ')
+		.split(' ')
+		.filter((word) => word && !['the', 'of', 'indians', 'indian', 'inc', 'et', 'al'].includes(word))
+		.join(' ');
+}
+
+/**
  * The court cases in the project's sources that name the nation, as a party
- * or as what the case is about, oldest first (Trevor, Nov. 23, 2026: "nations
- * in cases should be linkable to the nation, and vice versa from the nation
- * page"). The case's own record says how it names the nation
- * (nations_in_case); each case links its own page (/cases/<key>), the same
- * as a case preview, and is listed under References like any other fact.
+ * or as what the case is about, one row for each lawsuit, oldest first
+ * (Trevor, Nov. 23, 2026: "nations in cases should be linkable to the nation,
+ * and vice versa from the nation page"). The case's own record says how it
+ * names the nation (nations_in_case); each decision links its own page
+ * (/cases/<key>), and is listed under References like any other fact.
  */
 function nationCases(record: NationRecord, sources: SourceUses): NationCase[] {
 	const section = casesHeading;
-	const ownName = displayName(record.names.official).toLocaleLowerCase('en-US');
-	return sourcesOfNation(record.id)
+	const decisions = sourcesOfNation(record.id)
 		.filter((source) => source.kind.endsWith('-case') && source.citation.title)
-		.map((source) => {
+		.map((source) => ({ source, decided: issuedDate(source) ?? '' }))
+		.sort(
+			(first, second) =>
+				first.decided.localeCompare(second.decided) ||
+				// Two decisions on one day, such as an opinion and its amended version: the earlier volume first.
+				(Number(first.source.citation.volume) || 0) - (Number(second.source.citation.volume) || 0) ||
+				first.source.key.localeCompare(second.source.key)
+		);
+	const lawsuits = new Map<string, typeof decisions>();
+	for (const decision of decisions) {
+		const key = lawsuitKey(decision.source.citation.title ?? decision.source.key);
+		lawsuits.set(key, [...(lawsuits.get(key) ?? []), decision]);
+	}
+	return [...lawsuits.values()].map((group) => {
+		const courts: { name: string; link?: string }[] = [];
+		for (const { source } of group) {
+			const name = shortCourtName(source.citation.authority);
+			if (name && !courts.some((court) => court.name === name)) courts.push({ name, link: courtPagePath(source.citation.authority) });
+		}
+		const entries = group.map(({ source }) => source.nations_in_case?.named.find((entry) => entry.nation === record.id));
+		const decisionsOfCase: CaseDecision[] = group.map(({ source, decided }) => {
 			const { volume, page, number, authority } = source.citation;
 			const reporter = source.citation['container-title'];
-			const named = source.nations_in_case?.named.find((entry) => entry.nation === record.id);
 			const citations: CitationMark[] = [];
 			sources.cite(source.key, { section, text: source.citation.title ?? source.key }, citations);
+			const cited = volume && reporter && page ? `${volume} ${reporterShortNames[reporter] ?? reporter} ${page}` : number ? `No. ${number.split(',')[0].trim()}` : undefined;
+			const year = decided.slice(0, 4);
+			// The court goes in the parentheses only when the lawsuit was in more than one.
+			const where = [courts.length > 1 ? shortCourtName(authority) : undefined, year].filter(Boolean).join(' ');
+			const text = cited ? (group.length > 1 && where ? `${cited} (${where})` : cited) : decided ? readableDate(decided) : (source.citation.title ?? source.key);
 			const address = source.citation.URL ?? source.original_link;
-			const namedAs = named?.named_as.replace(/^the\s+/i, '');
-			return {
-				key: source.key,
-				decided: issuedDate(source),
-				name: source.citation.title ?? source.key,
-				citation: volume && reporter && page ? `${volume} ${reporterShortNames[reporter] ?? reporter} ${page}` : number,
-				court: shortCourtName(authority),
-				courtLink: courtPagePath(authority),
-				role: caseRoles[named?.role ?? 'subject'],
-				namedAs: namedAs && namedAs.toLocaleLowerCase('en-US') !== ownName ? namedAs : undefined,
-				note: named?.note,
-				link: casePreviewOf(source.key)?.link ?? (address && URL.canParse(address) ? webLink(address) : undefined),
-				citations
-			};
-		})
-		.sort((first, second) => (first.decided ?? '').localeCompare(second.decided ?? '') || first.name.localeCompare(second.name));
+			return { key: source.key, text, link: casePreviewOf(source.key)?.link ?? (address && URL.canParse(address) ? webLink(address) : undefined), citations };
+		});
+		const first = group[0];
+		const last = group[group.length - 1];
+		const firstYear = first.decided.slice(0, 4);
+		const lastYear = last.decided.slice(0, 4);
+		const verified = entries.every((entry) => !entry?.note || !matchedByScript.test(entry.note));
+		const handWritten = entries.find((entry) => entry?.note && !matchedByScript.test(entry.note));
+		const ownName = displayName(record.names.official).toLocaleLowerCase('en-US');
+		const namedAs = verified ? entries.find((entry) => entry?.named_as)?.named_as.replace(/^the\s+/i, '') : undefined;
+		const others = new Set(group.flatMap(({ source }) => (source.nations_in_case?.named ?? []).map((entry) => entry.nation)).filter((nation) => nation !== record.id));
+		// The role the latest decision gives the nation: a later record is the more careful one.
+		const role = [...entries].reverse().find((entry) => entry)?.role ?? 'subject';
+		return {
+			key: first.source.key,
+			decided: first.decided || undefined,
+			years: firstYear && lastYear && firstYear !== lastYear ? `${firstYear}–${lastYear}` : firstYear,
+			name: first.source.citation.title ?? first.source.key,
+			link: decisionsOfCase[0].link,
+			decisions: decisionsOfCase,
+			courts,
+			role: caseRoles[role],
+			otherNations: others.size,
+			verified,
+			namedAs: namedAs && namedAs.toLocaleLowerCase('en-US') !== ownName ? namedAs : undefined,
+			note: handWritten?.note
+		};
+	});
 }
 
 /** The names the page gives each kind of jurisdiction agreement, in the order the page shows them. */
@@ -1048,7 +1135,7 @@ interface FederalProgramRow {
  * 2026). After the section's other facts, before the enforcement actions.
  */
 function federalProgramRows(record: NationRecord, sources: SourceUses): FederalProgramRow[] {
-	const section = 'Treaties and federal ties';
+	const section = fundingHeading;
 	return programRows(record).map((row) => {
 		const citations: CitationMark[] = [];
 		for (const fact of row.facts) sources.citeFact(fact, section, row.through ? `${row.name}, through ${row.through}` : row.name, citations);
@@ -1535,6 +1622,8 @@ export const load: PageServerLoad = ({ params }) => {
 			ties: [],
 			petition: [] as PetitionDocument[],
 			programs: [] as FederalProgramRow[],
+			funding: [] as FactGroup[],
+			census: [] as FactGroup[],
 			enforcement: [],
 			stories: [],
 			timeline: undefined,
@@ -1679,8 +1768,15 @@ export const load: PageServerLoad = ({ params }) => {
 	const treaties = treatyRows(record, sources);
 	const ties = shareMarks([...petitionFacts(record, sources), ...federalTies(record, sources)], sources);
 	const petition = petitionDocuments(record, sources);
-	const programs = federalProgramRows(record, sources);
 	const enforcement = enforcementActions(record, sources);
+	// Federal money and programs, and the Census figures, each have a section
+	// of their own after the federal ties, so Key facts keeps to who the
+	// nation is (Trevor chose this on Dec. 3, 2026, design/nation-data-display/).
+	sources.part(fundingHeading);
+	const funding = shareMarks([...awardsGroups(record, sources), ...landBuyBackGroups(record, sources)], sources);
+	const programs = federalProgramRows(record, sources);
+	sources.part(censusHeading);
+	const census = shareMarks(censusGroups(record, sources), sources);
 	sources.part('Land cessions');
 	const landCessions = nationLandCessions(record.id, sources);
 	// The glance map draws the same cessions (historic maps mockup 6).
@@ -1727,6 +1823,8 @@ export const load: PageServerLoad = ({ params }) => {
 		ties,
 		petition,
 		programs,
+		funding,
+		census,
 		enforcement,
 		timeline: hasTimeline ? timeline : undefined,
 		stories,
@@ -1751,7 +1849,9 @@ export const load: PageServerLoad = ({ params }) => {
 		children: documents.map((document) => ({ label: document.heading, link: `#document-${document.id}` }))
 	});
 	items.push({ label: 'Jurisdiction', link: '#jurisdiction-heading' });
-	if (treaties.length > 0 || ties.length > 0 || petition.length > 0 || programs.length > 0 || enforcement.length > 0) items.push({ label: 'Treaties and federal ties', link: '#ties-heading' });
+	if (treaties.length > 0 || ties.length > 0 || petition.length > 0 || enforcement.length > 0) items.push({ label: 'Treaties and federal ties', link: '#ties-heading' });
+	if (funding.length > 0 || programs.length > 0) items.push({ label: fundingHeading, link: '#funding-heading' });
+	if (census.length > 0) items.push({ label: censusHeading, link: '#census-heading' });
 	if (landCessions.length > 0) items.push({ label: 'Land cessions', link: '#cessions-heading' });
 	if (hasTimeline) items.push({ label: timelineHeading, link: '#timeline-heading' });
 	if (stories.length > 0) items.push({ label: 'Stories', link: '#stories-heading' });

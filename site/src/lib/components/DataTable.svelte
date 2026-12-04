@@ -162,6 +162,10 @@
 		heading?: Snippet<[count: Snippet]>;
 		/** The table's title in its title row, when there is no `heading`; defaults to `label` without "Table: ", such as "Treaties" for "Table: treaties". */
 		title?: string;
+		/**
+		 * The section heading right above the box already names the table, as "Cases involving the nation" does when the table is all the section holds (Trevor chose this on Dec. 3, 2026, design/nation-data-display/): the title row keeps its tools and shows no title of its own, only the count badge while the rows are narrowed. The section heading carries the count.
+		 */
+		namedAbove?: boolean;
 		/** Each column's filter. A page can bind it to set the filters and to hear when the reader changes them, as Build a table does to carry them into a grouped table. */
 		columnFilters?: ColumnFilters;
 	}
@@ -188,7 +192,8 @@
 		shownColumns = $bindable(undefined),
 		columnFilters = $bindable({}),
 		heading,
-		title
+		title,
+		namedAbove = false
 	}: Props = $props();
 
 	// A table drawn on the server gets its buttons once the browser has it; one made later in the browser, such as a map view's table, starts with them, so it is drawn once and does not jump (src/lib/page-started.ts).
@@ -419,6 +424,8 @@
 		<div class="table-title">
 			{#if heading}
 				{@render heading(countBadge)}
+			{:else if namedAbove}
+				{#if narrowed || partial}<p class="table-name"><span class="visually-hidden">{tableTitle}</span>{@render countBadge()}</p>{/if}
 			{:else}
 				<p class="table-name">{tableTitle}{#if badgeShown}{' '}{@render countBadge()}{/if}</p>
 			{/if}
@@ -690,7 +697,9 @@
 	 * left, the tools as borderless icons at the right, then a chip for each
 	 * filter.
 	 */
+	/* The box is its own block formatting context, so beside a floated side column such as Key facts the box narrows with the table instead of drawing its background underneath the column (Trevor, Dec. 3, 2026: "this table gives its background in a weird way"). */
 	.data-table.boxed {
+		display: flow-root;
 		margin: 0 0 var(--space-6);
 		padding: var(--space-4);
 		border: 1px solid var(--color-line);

@@ -23,6 +23,7 @@
 	import { contactsHeading } from '#lib/contact-card.ts';
 	import ReviewStatus from '#lib/components/ReviewStatus.svelte';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import Check from '@lucide/svelte/icons/check';
 	import Clock from '@lucide/svelte/icons/clock';
 	import History from '@lucide/svelte/icons/history';
 	import TopicBadges from '#lib/components/TopicBadges.svelte';
@@ -134,23 +135,27 @@
 	const programMarks = $derived(new Map(data.programs.map((row) => [row.key, row.citations])));
 
 	// The court cases that name the nation, as a party or as what the case is
-	// about (Trevor, Nov. 23, 2026). Four short columns; under the case's name,
-	// its citation and source marker, then the name the case gives the nation
-	// when it is not today's name, such as a former name or a historical nation.
+	// about (Trevor, Nov. 23, 2026), one row for each lawsuit (Trevor chose
+	// this on Dec. 3, 2026, design/nation-data-display/). Under the case's name,
+	// how many other nations it names, then each decision with its source
+	// marker; the Review column says whether anyone has checked the opinion
+	// for the nation, in place of the matching note each row used to repeat.
 	const caseColumns: TableColumn[] = [
-		{ key: 'year', header: 'Year', type: 'date', sortable: true },
+		{ key: 'year', header: 'Years', type: 'date', sortable: true },
 		{ key: 'name', header: 'Case', isRowHeader: true, sortable: true, searchable: true, custom: true },
-		{ key: 'court', header: 'Court', sortable: true },
-		{ key: 'role', header: 'Role', sortable: true }
+		{ key: 'court', header: 'Courts', sortable: true, custom: true },
+		{ key: 'role', header: 'Role', sortable: true },
+		{ key: 'review', header: 'Review', sortable: true, custom: true }
 	];
 	const caseRows: TableRow[] = $derived(
 		data.cases.map((entry) => ({
 			key: entry.key,
 			cells: {
-				year: { text: entry.decided?.slice(0, 4) ?? '', sortValue: entry.decided },
-				name: { text: [entry.name, entry.citation].filter(Boolean).join(', '), sortValue: entry.name, href: entry.link },
-				court: { text: entry.court ?? '', href: entry.courtLink },
-				role: { text: entry.role }
+				year: { text: entry.years, sortValue: entry.decided },
+				name: { text: [entry.name, ...entry.decisions.map((decision) => decision.text)].join(', '), sortValue: entry.name, href: entry.link },
+				court: { text: entry.courts.map((court) => court.name).join(', ') },
+				role: { text: entry.role },
+				review: { text: entry.verified ? 'Verified' : 'Unverified' }
 			}
 		}))
 	);
@@ -391,7 +396,7 @@
 		     that name the nation, as a party or as what the case is about; each
 		     case's record says how (nations_in_case). -->
 		{#if data.cases.length > 0}
-			<Collapsible heading="Cases involving the nation" identifier="cases-heading">
+			<Collapsible heading="Cases involving the nation" identifier="cases-heading" count={data.cases.length}>
 				<DataTable
 					identifier="nation-cases"
 					label="Table: cases involving the nation"
@@ -400,17 +405,29 @@
 					defaultSort={{ key: 'year', direction: 'ascending' }}
 					rowName={['case', 'cases']}
 					count={false}
+					namedAbove
 					download="{data.page.id}-cases"
 				>
 					{#snippet cell(row: TableRow, column: TableColumn)}
 						{@const entry = casesByKey.get(row.key)}
 						{#if entry && column.key === 'name'}
 							<span class="case-name">{#if entry.link}<a href={entry.link}><i>{entry.name}</i></a>{:else}<i>{entry.name}</i>{/if}</span>
-							<span class="case-detail small muted">{#if entry.citation}{entry.citation}{/if}<CitationMarks marks={entry.citations} /></span>
-							<span class="case-detail case-phone small muted">{[entry.court, entry.role].filter(Boolean).join(' · ')}</span>
+							{#if entry.otherNations > 0}<span class="case-detail small muted">With {entry.otherNations} other {entry.otherNations === 1 ? 'nation' : 'nations'}</span>{/if}
+							<span class="case-detail case-decisions small muted"
+								>{#each entry.decisions as decision (decision.key)}<span class="case-decision"
+										>{#if decision.link}<a href={decision.link}>{decision.text}</a>{:else}{decision.text}{/if}<CitationMarks marks={decision.citations} /></span
+									>{/each}</span
+							>
+							<span class="case-detail case-phone small muted">{[entry.courts.map((court) => court.name).join(', '), entry.role, entry.verified ? 'Verified' : 'Unverified'].filter(Boolean).join(' · ')}</span>
 							{#if entry.namedAs || entry.note}
 								<span class="case-detail small muted">{#if entry.namedAs}Named as “{entry.namedAs}.”{/if}{#if entry.namedAs && entry.note}{' '}{/if}{#if entry.note}{entry.note}{/if}</span>
 							{/if}
+						{:else if entry && column.key === 'court'}
+							<span class="case-courts">{#each entry.courts as court, index (court.name)}{#if index > 0}{', '}{/if}{#if court.link}<a href={court.link}>{court.name}</a>{:else}{court.name}{/if}{/each}</span>
+						{:else if entry && column.key === 'review'}
+							<span class="review-badge" class:review-badge-verified={entry.verified}
+								>{#if entry.verified}<Check size={14} strokeWidth={2} aria-hidden="true" />{:else}<Clock size={14} strokeWidth={2} aria-hidden="true" />{/if}{entry.verified ? 'Verified' : 'Unverified'}</span
+							>
 						{/if}
 					{/snippet}
 				</DataTable>
@@ -464,7 +481,7 @@
 		</Collapsible>
 
 		<!-- 7a. Treaties and federal ties: treaties with links to Kappler, how the land was set aside, Indian Health Service, self-governance and federal programs -->
-		{#if data.treaties.length > 0 || data.ties.length > 0 || data.petition.length > 0 || data.programs.length > 0 || data.enforcement.length > 0}
+		{#if data.treaties.length > 0 || data.ties.length > 0 || data.petition.length > 0 || data.enforcement.length > 0}
 			<Collapsible heading="Treaties and federal ties" identifier="ties-heading">
 				{#if data.treaties.length > 0}
 					<DataTable
@@ -509,26 +526,6 @@
 						{/snippet}
 					</DataTable>
 				{/if}
-				{#if data.programs.length > 0}
-					<DataTable
-						identifier="federal-programs"
-						label="Table: self-governance and federal programs"
-						columns={programColumns}
-						rows={programRows}
-						rowName={['program', 'programs']}
-						download="{data.page.id}-federal-programs"
-					>
-						{#snippet heading(count: Snippet)}<h3 id="federal-programs-heading">Self-governance and federal programs {@render count()}</h3>{/snippet}
-						{#snippet cell(row: TableRow, column: TableColumn)}
-							{#if column.key === 'program'}
-								<span class="program-cell"
-									>{#if row.cells.program.href}<a href={row.cells.program.href}>{row.cells.program.text}</a
-										>{:else}{row.cells.program.text}{/if}<CitationMarks marks={programMarks.get(row.key)} /></span
-								>
-							{/if}
-						{/snippet}
-					</DataTable>
-				{/if}
 				{#if data.enforcement.length > 0}
 					<!-- The Gaming Commission's enforcement actions, as a table (Trevor, Nov. 23, 2026). -->
 					<DataTable
@@ -554,6 +551,41 @@
 			</Collapsible>
 		{/if}
 
+		<!-- 7a'. Federal funding and programs, then Census figures: the numbers
+		     that sat in Key facts, each in a section of its own so Key facts keeps
+		     to who the nation is (Trevor chose this on Dec. 3, 2026,
+		     design/nation-data-display/). -->
+		{#if data.funding.length > 0 || data.programs.length > 0}
+			<Collapsible heading="Federal funding and programs" identifier="funding-heading">
+				{#if data.funding.length > 0}<FactGroups groups={data.funding} beside />{/if}
+				{#if data.programs.length > 0}
+					<DataTable
+						identifier="federal-programs"
+						label="Table: self-governance and federal programs"
+						columns={programColumns}
+						rows={programRows}
+						rowName={['program', 'programs']}
+						download="{data.page.id}-federal-programs"
+					>
+						{#snippet heading(count: Snippet)}<h3 id="federal-programs-heading">Self-governance and federal programs {@render count()}</h3>{/snippet}
+						{#snippet cell(row: TableRow, column: TableColumn)}
+							{#if column.key === 'program'}
+								<span class="program-cell"
+									>{#if row.cells.program.href}<a href={row.cells.program.href}>{row.cells.program.text}</a
+										>{:else}{row.cells.program.text}{/if}<CitationMarks marks={programMarks.get(row.key)} /></span
+								>
+							{/if}
+						{/snippet}
+					</DataTable>
+				{/if}
+			</Collapsible>
+		{/if}
+		{#if data.census.length > 0}
+			<Collapsible heading="Census figures" identifier="census-heading">
+				<FactGroups groups={data.census} beside />
+			</Collapsible>
+		{/if}
+
 		<!-- 7a''. Land cessions: Royce's schedule (1899), with the present-day nations the Forest Service lists (historic maps mockup 6). -->
 		{#if data.landCessions.length > 0}
 			<Collapsible heading="Land cessions" identifier="cessions-heading" count={data.landCessions.length}>
@@ -564,6 +596,8 @@
 					rows={cessionRows}
 					defaultSort={{ key: 'ceded', direction: 'ascending' }}
 					rowName={['cession', 'cessions']}
+					count={false}
+					namedAbove
 					download="{data.page.id}-land-cessions"
 				>
 					{#snippet cell(row: TableRow, column: TableColumn)}
@@ -733,6 +767,16 @@
 	   name, so the name keeps the width it needs. */
 	.case-detail.case-phone {
 		display: none;
+	}
+	/* Each decision of a lawsuit on a line of its own, its link in the muted text color. */
+	.case-decision {
+		display: block;
+	}
+	.case-decisions a {
+		color: inherit;
+	}
+	.case-courts :global(a) {
+		white-space: nowrap;
 	}
 	@media (max-width: 40rem) {
 		.case-detail.case-phone {

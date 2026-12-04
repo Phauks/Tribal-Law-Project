@@ -68,6 +68,7 @@ const courts: [RegExp, Abbreviate][] = [
 	],
 	[/^United States Court of Federal Claims$/, () => 'Fed. Cl.'],
 	[/^United States Court of Claims$/, () => 'Ct. Cl.'],
+	[/^(?:United States|U\.S\.) District Court for the District of Columbia$/, () => 'D.D.C.'],
 	[/^(?:United States|U\.S\.) District Court for the District of (.+)$/, (state) => (states[state] ? `D. ${states[state]}` : null)],
 	[
 		/^(?:United States|U\.S\.) District Court for the (Northern|Southern|Eastern|Western|Central|Middle) District of (.+)$/,

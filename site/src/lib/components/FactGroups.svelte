@@ -55,7 +55,13 @@
 		table?: FactTable;
 	}
 
-	let { groups }: { groups: FactGroup[] } = $props();
+	/**
+	 * `beside` keeps a wide group's label at the left, as every other fact in
+	 * the page's main column has it, with its figures in a column no wider than
+	 * they need (Trevor chose this on Dec. 3, 2026, when federal funding and
+	 * Census figures moved out of Key facts; design/nation-data-display/).
+	 */
+	let { groups, beside = false }: { groups: FactGroup[]; beside?: boolean } = $props();
 
 	const outside = (link: string) => /^https?:\/\//i.test(link);
 	// The icon and the markers after it never wrap apart: a browser may break
@@ -167,7 +173,7 @@
 	{#if item.label}{item.label}:{' '}{/if}{@render value(item)}
 {/snippet}
 
-<dl class="summary-list">
+<dl class="summary-list" class:beside>
 	{#each groups as group (group.field)}
 		{@const note = sharedNote(group)}
 		{@const items = shownItems(group)}
@@ -281,6 +287,21 @@
 
 	.wide .lead-value {
 		margin-bottom: var(--space-2);
+	}
+
+	/* In the main column a wide group's label stays at the left, and its figures keep to a readable width. */
+	.summary-list.beside > .wide > dt {
+		grid-column: auto;
+		border-bottom: 1px solid var(--color-line);
+		padding-bottom: var(--space-3);
+	}
+
+	.summary-list.beside > .wide > dd {
+		grid-column: auto;
+	}
+
+	.summary-list.beside > .wide > dd > :global(*) {
+		max-width: 30rem;
 	}
 
 	.summary-list > .wide :global(.label-rows) {
