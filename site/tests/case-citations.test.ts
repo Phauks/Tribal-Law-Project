@@ -9,6 +9,7 @@ describe('case citations', () => {
 		expect(courtAbbreviation('United States Court of Appeals for the Ninth Circuit')).toBe('9th Cir.');
 		expect(courtAbbreviation('U.S. Court of Appeals for the Federal Circuit')).toBe('Fed. Cir.');
 		expect(courtAbbreviation('United States District Court for the District of Nevada')).toBe('D. Nev.');
+		expect(courtAbbreviation('United States District Court for the District of Columbia')).toBe('D.D.C.');
 		expect(courtAbbreviation('Supreme Court of the United States', { 'container-title': 'U.S.' })).toBe('');
 		expect(courtAbbreviation('Supreme Court of the United States', { 'container-title': 'S. Ct.' })).toBe('Supreme Court of the United States');
 		expect(caseItem({ type: 'legal_case', number: '2017-1620', authority: 'United States Court of Appeals for the Federal Circuit' })).toEqual({

@@ -221,8 +221,7 @@ nations_in_case:
   - nation: puyallup-tribe-of-the-puyallup-reservation
     named_as: Puyallup Tribe
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by the script to the nation record of the same name; not yet checked.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

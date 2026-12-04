@@ -868,6 +868,8 @@ class Nations:
     def __init__(self) -> None:
         self.names: dict[str, set[str]] = {}
         self.words: dict[str, set[str]] = {}
+        # Every name in full, for a caption that gives only the start of today's name.
+        self.full: list[tuple[str, str]] = []
         for path in TRIBES.rglob("*.yaml"):
             record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
             names = record.get("names") or {}
@@ -879,6 +881,7 @@ class Nations:
                     continue
                 core = re.split(r",", name)[0]
                 self.names.setdefault(plain(core), set()).add(record["id"])
+                self.full.append((plain(core), record["id"]))
                 for word in plain(core).split():
                     if word not in self.GENERIC and len(word) > 3:
                         self.words.setdefault(word, set()).add(record["id"])
@@ -897,6 +900,10 @@ class Nations:
                 continue
             seen.add(key)
             exact = self.names.get(key, set())
+            if not exact:
+                # A short form of today's name, such as "Agua Caliente Band of Cahuilla Indians" for the
+                # "... of the Agua Caliente Indian Reservation": the nation's own name, not a historical one.
+                exact = {nation for name, nation in self.full if name.startswith(key + " ")}
             distinctive = [w for w in key.split() if w in self.words]
             candidates = set.intersection(*(self.words[w] for w in distinctive)) if distinctive else set()
             if len(exact) == 1:
