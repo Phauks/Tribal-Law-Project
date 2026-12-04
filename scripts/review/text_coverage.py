@@ -11,7 +11,8 @@ site/src/lib/public-copies.ts copiesByLink), from research/capture-index.csv:
 
   text   the Text card shows words: a transcription, a saved page, or the text
          taken from the record's scan (scripts/law/scan_texts.py)
-  scan   the card shows a PDF only
+  scan   the card shows a PDF only, or a scanned picture (the Library of
+         Congress's historic maps, served as JPEG pictures)
   none   the card has no copy to show (a link, or None Identified)
 
 Title 25 section pages are counted from content/law/title-25-sections.json.
@@ -116,7 +117,7 @@ def record_state(record: dict, by_link: dict, by_digest: dict, scan_texts: dict)
         return "text"
     if any(media == "application/pdf" and key in scan_texts for key, media in copies):
         return "text"
-    if any(media == "application/pdf" for _, media in copies):
+    if any(media in ("application/pdf", "image/jpeg") for _, media in copies):
         return "scan"
     return "none"
 
