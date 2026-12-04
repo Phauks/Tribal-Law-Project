@@ -92,9 +92,3 @@ export function buildTime(version: string): Date | undefined {
 	const milliseconds = Number(version.split('+')[1]);
 	return Number.isFinite(milliseconds) && milliseconds > 0 ? new Date(milliseconds) : undefined;
 }
-
-export function formatBytes(bytes: number): string {
-	if (bytes < 1000 * 1000) return `${Math.max(1, Math.round(bytes / 1000))} KB`;
-	if (bytes < 1000 * 1000 * 1000) return `${(bytes / (1000 * 1000)).toFixed(1)} MB`;
-	return `${(bytes / (1000 * 1000 * 1000)).toFixed(1)} GB`;
-}

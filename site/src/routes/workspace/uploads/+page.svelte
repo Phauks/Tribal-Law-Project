@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The workspace's upload queue (docs/uploads.md): files people sent,
 	// oldest first, with what the checks found and who is reviewing each.
+	import { fileSize } from '#lib/file-size.ts';
 	import AudioLines from '@lucide/svelte/icons/audio-lines';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import Film from '@lucide/svelte/icons/film';
@@ -14,7 +15,7 @@
 	import SearchableDropdown from '#lib/components/SearchableDropdown.svelte';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import { nationNames } from '#lib/nation-names.ts';
-	import { readableSize, reviewerStatusLabels, uploadKindLabels, uploadKinds } from '#lib/uploads.ts';
+	import { reviewerStatusLabels, uploadKindLabels, uploadKinds } from '#lib/uploads.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -132,7 +133,7 @@
 					<span class="small muted file-details">
 						{[
 							upload.source === 'youtube' ? 'YouTube video' : upload.kind ? uploadKindLabels[upload.kind] : 'File',
-							readableSize(upload.sizeBytes),
+							fileSize(upload.sizeBytes),
 							upload.reference
 						]
 							.filter(Boolean)

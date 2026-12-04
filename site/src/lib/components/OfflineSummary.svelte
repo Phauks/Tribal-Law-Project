@@ -3,9 +3,9 @@
 	// what the reader chose to save, and whether it is up to date, with the check and the update. Shown at the top of
 	// the Read offline page (/offline), where the outline to choose from sits below it, and in Settings > This device,
 	// with a link to that page (Trevor, Nov. 26, 2026: the outline needs more room than Settings has).
+	import { fileSize } from '#lib/file-size.ts';
 	import Check from '@lucide/svelte/icons/check';
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
-	import { formatBytes } from '#lib/offline-collections.ts';
 	import { countOf, type OfflineView } from '#lib/offline-choices.ts';
 
 	let {
@@ -40,9 +40,9 @@
 <div class="offline-summary">
 	<section class="card" aria-labelledby="summary-space">
 		<svelte:element this={heading} class="card-title" id="summary-space">On this device</svelte:element>
-		<p class="figure">{view.storage.usedBytes === undefined ? 'Not known' : formatBytes(view.storage.usedBytes)}</p>
+		<p class="figure">{view.storage.usedBytes === undefined ? 'Not known' : fileSize(view.storage.usedBytes)}</p>
 		<p class="hint">
-			{formatBytes(chosenBytes)} saved by you, {formatBytes(view.read.bytes)} as you read
+			{fileSize(chosenBytes)} saved by you, {fileSize(view.read.bytes)} as you read
 		</p>
 		{#if view.storage.persisted === false}
 			<button class="button button-quiet" type="button" onclick={() => onkeepstorage?.()} title="Ask the browser to keep saved files when the device runs low on space">Keep when space runs low</button>
@@ -65,7 +65,7 @@
 		<svelte:element this={heading} class="card-title" id="summary-updates">Updates</svelte:element>
 		{#if view.update.waiting}
 			<p class="figure">{countOf(view.update.waiting.changedPages)} change</p>
-			<p class="hint">Only those, about {formatBytes(view.update.waiting.bytes)}, are downloaded again.</p>
+			<p class="hint">Only those, about {fileSize(view.update.waiting.bytes)}, are downloaded again.</p>
 			<button class="button" type="button" disabled={!view.online} onclick={() => onupdate?.()}>Update now</button>
 		{:else}
 			<p class="figure">

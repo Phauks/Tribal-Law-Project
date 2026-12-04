@@ -1,4 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import { fileSize } from '#lib/file-size.ts';
 import {
 	attendanceKinds,
 	attendanceLabels,
@@ -89,10 +90,10 @@ export const load: PageServerLoad = async (event) => {
 			identifier: material.identifier,
 			title: material.title,
 			fileName: material.fileName,
-			size: `${Math.max(1, Math.round(material.sizeBytes / 1024))} KB`,
+			size: fileSize(material.sizeBytes),
 			check: scanStatusWords(scans.get(material.objectKey) ?? null).label
 		})),
-		largestMaterial: `${largestMaterialBytes / (1024 * 1024)} MB`,
+		largestMaterial: fileSize(largestMaterialBytes),
 		contributors: credits
 			.filter((credit) => credit.onWebsite && credit.slug)
 			.map((credit) => ({ slug: credit.slug as string, line: credit.line })),

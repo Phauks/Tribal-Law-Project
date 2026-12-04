@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fileSize } from '#lib/file-size.ts';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import {
@@ -23,10 +24,6 @@
 		return new Date(value).toLocaleString('en-US', withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' });
 	}
 
-	function size(bytes: number | null): string {
-		if (!bytes) return '';
-		return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
-	}
 </script>
 
 <svelte:head>
@@ -175,7 +172,7 @@
 					<a href="/workspace/requests/{request.reference}/files/{source.identifier}" download
 						>Download {source.fileName}</a
 					>
-					<span class="small muted">({size(source.fileSize)})</span>
+					<span class="small muted">({fileSize(source.fileSize)})</span>
 				</p>
 			{/if}
 		</section>

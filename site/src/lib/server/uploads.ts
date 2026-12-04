@@ -16,6 +16,7 @@
  * its location, and the file waits for a reviewer. Every change is recorded
  * in the activity log, in the same batch as the change.
  */
+import { fileSize } from '../file-size.ts';
 import type { D1Database, D1PreparedStatement, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { atLeast, can } from '#lib/permissions.ts';
 import {
@@ -29,7 +30,6 @@ import {
 	origins,
 	permittedUses,
 	pieceBytes,
-	readableSize,
 	uploadKindLabels,
 	withdrawableStatuses,
 	type CheckResult,
@@ -318,7 +318,7 @@ async function checkAllowance(
 		.first<{ bytes: number }>();
 	if ((waiting?.bytes ?? 0) + addingBytes > allowance.waitingBytes) {
 		throw new UploadProblem(
-			`You have ${readableSize(waiting?.bytes ?? 0)} waiting for review, and the limit is ${readableSize(allowance.waitingBytes)}. Send more once we have looked at what you sent.`,
+			`You have ${fileSize(waiting?.bytes ?? 0)} waiting for review, and the limit is ${fileSize(allowance.waitingBytes)}. Send more once we have looked at what you sent.`,
 			429
 		);
 	}
@@ -362,7 +362,7 @@ export async function startUpload(
 	const fileName = safeFileName(input.fileName);
 	if (!Number.isSafeInteger(input.sizeBytes) || input.sizeBytes <= 0) throw new UploadProblem('This file is empty.');
 	if (input.sizeBytes > largestAnyFileBytes) {
-		throw new UploadProblem(`This file is larger than ${readableSize(largestAnyFileBytes)}, the largest we can take.`, 413);
+		throw new UploadProblem(`This file is larger than ${fileSize(largestAnyFileBytes)}, the largest we can take.`, 413);
 	}
 	const pulled = input.wayIn === 'send-files' && input.fromPullList === true;
 	if (input.wayIn === 'send-files' && !input.answers && !pulled) throw new UploadProblem('Answer the questions about the files first.');
@@ -507,7 +507,7 @@ export async function receivePiece(
 			return { accepted: false, reason: type.reason };
 		}
 		if (upload.size_bytes > largestFileBytes[type.kind]) {
-			const reason = `${uploadKindLabels[type.kind]} files can be at most ${readableSize(largestFileBytes[type.kind])}.`;
+			const reason = `${uploadKindLabels[type.kind]} files can be at most ${fileSize(largestFileBytes[type.kind])}.`;
 			await refuseFile(database, bucket, upload, reason);
 			return { accepted: false, reason };
 		}

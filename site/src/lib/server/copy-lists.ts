@@ -4,12 +4,12 @@
  * Register documents, other federal documents, tribal court opinions by
  * nation, and nations' documents by the first letter of the nation's name.
  */
+import { fileSize } from '../file-size.ts';
 import { displayName, stateName } from '../nation-labels.ts';
 import {
 	copyDetailsShard,
 	copyPagePath,
 	copyPath,
-	fileSize,
 	mediaLabel,
 	removalRequestPath,
 	type CopyDetails,

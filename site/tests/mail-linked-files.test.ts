@@ -50,7 +50,7 @@ describe('big files sent as links', () => {
 
 		const queued = await message(context, [identifier]);
 		const row = await context.database.prepare('SELECT text_body FROM mail_messages WHERE identifier = ?').bind(queued.messageIdentifier).first<{ text_body: string }>();
-		expect(row!.text_body).toMatch(/^Here is the hearing recording\.\n\nA file is attached as a link, to download until December 24, 2026:\nHearing recording\.mp4 \(10\.0 MB\): https:\/\/example\.org\/mail\/files\/[a-z2-7]+\n\n-- \nTrevor$/);
+		expect(row!.text_body).toMatch(/^Here is the hearing recording\.\n\nA file is attached as a link, to download until December 24, 2026:\nHearing recording\.mp4 \(10 MB\): https:\/\/example\.org\/mail\/files\/[a-z2-7]+\n\n-- \nTrevor$/);
 		const token = /mail\/files\/([a-z2-7]+)/.exec(row!.text_body)![1];
 		expect(await readToken(testSettings().signingKey!, 'file', token)).toBe(identifier);
 

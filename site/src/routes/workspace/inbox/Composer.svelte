@@ -8,6 +8,7 @@
 	// draft a moment after each change. Files too big to attach (over 18 MB
 	// together) are sent up in pieces and go as download links instead
 	// (site/MAIL.md, "Big files as links"); that needs scripts.
+	import { fileSize } from '#lib/file-size.ts';
 	import { onMount } from 'svelte';
 	import { invalidate } from '$app/navigation';
 	import Check from '@lucide/svelte/icons/check';
@@ -19,7 +20,6 @@
 	import SendIcon from '@lucide/svelte/icons/send';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { attachmentLimitBytes, fillTemplate, parseAddressList, signatureBlock, type MergeValues } from '#lib/mail.ts';
-	import { readableSize } from '#lib/uploads.ts';
 	import { localInputValue } from './dates.ts';
 	import DateTimeField from '#lib/components/DateTimeField.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
@@ -417,7 +417,7 @@
 				{#each links as item (item.key)}
 					<li class:problem={item.problem}>
 						<Link2 size={14} aria-hidden="true" />
-						<span class="link-name">{item.name} <span class="muted">({readableSize(item.size)})</span></span>
+						<span class="link-name">{item.name} <span class="muted">({fileSize(item.size)})</span></span>
 						{#if item.problem}
 							<span role="alert">{item.problem}</span>
 						{:else if item.done}

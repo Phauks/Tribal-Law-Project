@@ -20,6 +20,7 @@
 	// buttons. Each is sent in pieces of 10 MB, three files at a time; a
 	// stopped file picks up where it left off. There is no limit on how many
 	// files go in one batch (decision record 0038, "Limits").
+	import { fileSize } from '#lib/file-size.ts';
 	import { onMount, type Snippet } from 'svelte';
 	import AudioLines from '@lucide/svelte/icons/audio-lines';
 	import CircleAlert from '@lucide/svelte/icons/circle-alert';
@@ -42,7 +43,7 @@
 	import Upload from '@lucide/svelte/icons/upload';
 	import X from '@lucide/svelte/icons/x';
 	import { isZipName, unzipFiles, ZipProblem } from '#lib/unzip-files.ts';
-	import { readableSize, refusedByName } from '#lib/uploads.ts';
+	import { refusedByName } from '#lib/uploads.ts';
 	import { youtubeVideoIdentifier } from '#lib/video-links.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 
@@ -587,7 +588,7 @@
 		if (row.state === 'problem') return '';
 		const after = row.reference ? earlierByReference.get(row.reference) : undefined;
 		if (after?.filedAs) return after.filedAs;
-		return row.link ? 'Video' : readableSize(row.size);
+		return row.link ? 'Video' : fileSize(row.size);
 	}
 
 	function chooseShown(value: boolean) {
@@ -758,7 +759,7 @@
 										{@render rowStatus(row)}{#if rowDetail(row)}<span class="muted">&nbsp;· {rowDetail(row)}</span>{/if}
 									</span>
 								</td>
-								<td class="number">{row.link ? 'Video' : readableSize(row.size)}</td>
+								<td class="number">{row.link ? 'Video' : fileSize(row.size)}</td>
 								<td class="status" aria-live="polite">{@render rowStatus(row)}</td>
 								<td class="scan">
 									{#if row.state === 'sent' && !row.link}{@render scanBadge(
@@ -819,11 +820,11 @@
 									<span class="name-line"><FileText size={18} aria-hidden="true" /> <span class="text">{file.name}</span></span>
 									<span class="phone-only phone-detail small">
 										{@render earlierStatus(file)}{#if file.filedAs}<span class="muted">&nbsp;· {file.filedAs}</span>{:else if !file.problem && file.sizeBytes}<span
-												class="muted">&nbsp;· {readableSize(file.sizeBytes)}</span
+												class="muted">&nbsp;· {fileSize(file.sizeBytes)}</span
 											>{/if}
 									</span>
 								</td>
-								<td class="number">{readableSize(file.sizeBytes)}</td>
+								<td class="number">{fileSize(file.sizeBytes)}</td>
 								<td class="status">{@render earlierStatus(file)}</td>
 								<td class="scan">{@render scanBadge(file.scan)}</td>
 								{#if filedColumn}<td class="small filed">{file.filedAs ?? ''}</td>{/if}
@@ -844,7 +845,7 @@
 				<span>
 					<strong>{doneCount} of {rows.length} sent</strong>
 					<span class="small muted wide-only">
-						· {readableSize(sentBytes) || '0 KB'} of {readableSize(totalBytes) || '0 KB'}{#if minutesLeft()}
+						· {fileSize(sentBytes) || '0 KB'} of {fileSize(totalBytes) || '0 KB'}{#if minutesLeft()}
 							· {minutesLeft()}{/if}
 					</span>
 				</span>

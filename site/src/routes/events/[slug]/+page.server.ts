@@ -1,4 +1,5 @@
 import { fail } from '@sveltejs/kit';
+import { fileSize } from '#lib/file-size.ts';
 import {
 	attendanceLabels,
 	eventKindLabels,
@@ -40,11 +41,6 @@ function initialsOf(name: string): string {
 function fileKind(name: string): string {
 	const extension = name.includes('.') ? name.split('.').pop()?.toUpperCase() : undefined;
 	return extension && extension.length <= 5 ? extension : 'File';
-}
-
-function fileSize(bytes: number): string {
-	if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-	return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
 /**

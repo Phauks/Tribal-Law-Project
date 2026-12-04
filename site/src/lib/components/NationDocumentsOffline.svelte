@@ -1,10 +1,10 @@
 <script lang="ts">
 	// On a nation's page, on the "Laws and agreements" heading: how many of the nation's constitutions, laws and court opinions this site holds, with icon buttons to download them as a ZIP and to save them for offline reading or remove them again (Trevor picked this layout, mockup A, on Nov. 24, 2026; site/DESIGN.md, section 10; src/lib/offline-documents.ts). The page passes it only when the site holds copies for the nation. The save button shows once the site's worker runs the page, since the worker does the saving.
+	import { fileSize } from '#lib/file-size.ts';
 	import { onMount } from 'svelte';
 	import Download from '@lucide/svelte/icons/download';
 	import HardDriveDownload from '@lucide/svelte/icons/hard-drive-download';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
-	import { formatBytes } from '#lib/offline-collections.ts';
 	import { nationSet, type DocumentSetStatus } from '#lib/offline-documents.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import {
@@ -25,7 +25,7 @@
 	const numbers = new Intl.NumberFormat('en-US');
 
 	const documents = $derived(`${numbers.format(held.count)} ${held.count === 1 ? 'document' : 'documents'}`);
-	const size = $derived(formatBytes(held.bytes));
+	const size = $derived(fileSize(held.bytes));
 	const allSaved = $derived(saved !== undefined && saved.total > 0 && saved.saved === saved.total);
 	const missing = $derived(saved ? saved.total - saved.saved : 0);
 	const saveLabel = $derived(
@@ -87,7 +87,7 @@
 		{#if progress}
 			Saving {numbers.format(progress.done)} of {numbers.format(progress.total)}
 		{:else if allSaved && saved}
-			{numbers.format(saved.total)} saved · {formatBytes(saved.bytes)}
+			{numbers.format(saved.total)} saved · {fileSize(saved.bytes)}
 		{:else if saved && saved.saved > 0}
 			{numbers.format(saved.saved)} of {numbers.format(saved.total)} saved
 		{:else if !online}

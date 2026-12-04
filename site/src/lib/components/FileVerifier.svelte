@@ -4,9 +4,9 @@
 	// browser and never sent anywhere. Used on the Downloads page and beside the model court forms. With an
 	// expected hash it compares the file with that hash; otherwise it looks the file up in the list of
 	// every file the site publishes.
+	import { fileSize } from '#lib/file-size.ts';
 	import CopyHash from '#lib/components/CopyHash.svelte';
 	import { allChecksums, fileName, pathsWithHash } from '#lib/checksums.ts';
-	import { formatBytes } from '#lib/offline-collections.ts';
 	import { hashFile, isSha256 } from '#lib/sha256.ts';
 
 	let {
@@ -133,7 +133,7 @@
 					class:good={compared === true || (compared === undefined && (result.matches?.length ?? 0) > 0)}
 					class:bad={compared === false || (compared === undefined && result.matches?.length === 0)}
 				>
-					<p class="file"><strong>{result.file}</strong> <span class="muted">{formatBytes(result.bytes)}</span></p>
+					<p class="file"><strong>{result.file}</strong> <span class="muted">{fileSize(result.bytes)}</span></p>
 					{#if result.problem}
 						<p class="field-error">{result.problem}</p>
 					{:else if !result.sha256}
