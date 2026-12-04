@@ -26,6 +26,7 @@ Steps:
 Usage:
   python3 scripts/law/ocr_scans.py request --name 2026-12-04 [--scan-only] [--serial-set-pages research/serial-set/pages-for-ocr.csv]
                                            [--rough-texts research/reviews/2026-12-04-text-quality.csv] [--shards 40]
+  python3 scripts/law/ocr_scans.py rerun --name 2026-12-04-rerun --request R1 [--request R2] --readings DIR [--readings DIR2]
   python3 scripts/law/ocr_scans.py read --request research/ocr-requests/2026-12-04.json --shard 3 --out readings [--workers 4]
   python3 scripts/law/ocr_scans.py write --request research/ocr-requests/2026-12-04.json --readings DIR [--dry-run]
 """
@@ -151,20 +152,36 @@ def request(args: argparse.Namespace) -> None:
                           "pages": sorted(pages), "text": texts.get(key, ""), "weight": len(pages) + int(row["bytes"]) // 5_000_000})
     if args.rough_texts:
         scans += rough_pages(args.rough_texts, rows, args.rough_share)
-    # Heaviest first, each to the lightest shard, so the shards end at about the same time.
-    shards: list[list[str]] = [[] for _ in range(args.shards)]
-    load = [0] * args.shards
+    save(args.name, scans, args.shards)
+
+
+def save(name: str, scans: list[dict], count: int) -> None:
+    """Write a request file, its scans split into shards: heaviest first, each to the lightest shard, so the shards
+    end at about the same time."""
+    shards: list[list[str]] = [[] for _ in range(min(count, len(scans)))]
+    load = [0] * len(shards)
     for scan in sorted(scans, key=lambda item: -item["weight"]):
         lightest = load.index(min(load))
         shards[lightest].append(scan["key"])
         load[lightest] += scan["weight"]
-    out = {"name": args.name, "made": dt.date.today().isoformat(), "made_by": TOOL, "scans": scans, "shards": shards}
+    out = {"name": name, "made": dt.date.today().isoformat(), "made_by": TOOL, "scans": scans, "shards": shards}
     REQUESTS.mkdir(parents=True, exist_ok=True)
-    path = REQUESTS / f"{args.name}.json"
+    path = REQUESTS / f"{name}.json"
     path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({"request": str(path.relative_to(REPO)), "scans": len(scans), "shards": args.shards,
+    print(json.dumps({"request": str(path.relative_to(REPO)), "scans": len(scans), "shards": len(shards),
                       "new_text": sum(1 for scan in scans if scan["work"] == "new-text"),
                       "pages_to_replace": sum(len(scan["pages"]) for scan in scans if scan["work"] == "replace-pages")}))
+
+
+def rerun(args: argparse.Namespace) -> None:
+    """A request for the scans of earlier requests that have no reading yet (a shard that failed or ran out of time)."""
+    scans, seen = [], set()
+    for path in args.request:
+        for scan in json.loads(Path(path).read_text(encoding="utf-8"))["scans"]:
+            if scan["key"] not in seen and not any((Path(folder) / file_name(scan["key"])).exists() for folder in args.readings):
+                scans.append(scan)
+                seen.add(scan["key"])
+    save(args.name, scans, args.shards)
 
 
 # read ----------------------------------------------------------------------------------------------------------------
@@ -385,6 +402,11 @@ def main() -> None:
     one.add_argument("--rough-texts", help="text_quality.py output: the rough texts taken from served scans, read again page by page")
     one.add_argument("--rough-share", type=float, default=0.05, help="share of misread words that makes a text, and a page, rough")
     one.add_argument("--page-counts", help="JSON list of [key, pages] for the scan-only PDFs, to weigh the shards")
+    again = sub.add_parser("rerun")
+    again.add_argument("--name", required=True)
+    again.add_argument("--request", action="append", required=True)
+    again.add_argument("--readings", action="append", required=True)
+    again.add_argument("--shards", type=int, default=40)
     two = sub.add_parser("read")
     two.add_argument("--request", required=True)
     two.add_argument("--shard", type=int, required=True)
@@ -395,7 +417,7 @@ def main() -> None:
     three.add_argument("--readings", required=True)
     three.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-    {"request": request, "read": read, "write": write}[args.command](args)
+    {"request": request, "rerun": rerun, "read": read, "write": write}[args.command](args)
 
 
 if __name__ == "__main__":

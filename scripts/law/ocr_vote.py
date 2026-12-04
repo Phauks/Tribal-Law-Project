@@ -58,8 +58,11 @@ def close(token: str, other: str) -> bool:
 
 
 def page_count(pdf: Path) -> int:
-    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
-    return int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True)
+    found = re.search(r"^Pages:\s+(\d+)", info.stdout, re.M)
+    if not found:
+        raise ValueError(f"pdfinfo cannot read the PDF: {info.stderr.strip()[:200]}")
+    return int(found.group(1))
 
 
 def our_reading(pdf: Path, page: int, folder: Path) -> str:
