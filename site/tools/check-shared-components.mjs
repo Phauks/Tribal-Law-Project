@@ -1,8 +1,11 @@
-// Fails if a page or component draws a <select> or a <table> of its own.
+// Fails if a page or component draws a <select>, a <table> or a download link of its own.
 // Pick-one fields use the shared Dropdown, or SearchableDropdown for a long
 // list, and data tables use the shared DataTable (site/DESIGN.md, section 6),
 // so every one looks, sorts, filters and downloads the same way
 // (improvements report, item R10, approved by Trevor on Nov. 24, 2026).
+// Download links use the shared FileDownload, so every file is saved under its
+// dated or readable name with its SHA-256 and Verify File (src/lib/downloads.ts;
+// Trevor, Dec. 4, 2026: every download goes through the same workflow).
 //
 // The files below may keep theirs, as many as listed: the shared components
 // themselves, and the few that are not a list to pick from or a table of
@@ -44,13 +47,24 @@ const allowed = new Map(
 		// The Source watch queue: each row opens in place to the item's details and the decisions on it (mockup A, Trevor, Nov. 26, 2026), a work list rather than data to sort or download.
 		'src/routes/workspace/watch/+page.svelte': { table: 1 },
 		// Title 25's chapters: each row opens in place to its subchapters (design/title-25-navigation, option A), the title's table of contents rather than data to sort or download.
-		'src/routes/laws/usc-25/+page.svelte': { table: 1 }
+		'src/routes/laws/usc-25/+page.svelte': { table: 1 },
+		// The shared download control, and tools drawn as approved that name their files through src/lib/downloads.ts: a table's .csv and .xlsx list, a document's Text card menu, the image viewer's button, a nation's documents .zip, the masthead's Download menu, and the inbox's export and attachment chips.
+		'src/lib/components/FileDownload.svelte': { download: 2 },
+		'src/lib/components/TableDownload.svelte': { download: 2 },
+		'src/lib/components/DocumentText.svelte': { download: 3 },
+		'src/lib/components/ImageViewer.svelte': { download: 1 },
+		'src/lib/components/NationDocumentsOffline.svelte': { download: 1 },
+		'src/lib/components/DownloadMenu.svelte': { download: 1 },
+		'src/routes/workspace/inbox/[thread]/+page.svelte': { download: 3 },
+		// An argument's recording links, which move into the Download menu with the argument player's rework (#777).
+		'src/routes/cases/[id]/argument/[date]/+page.svelte': { download: 2 }
 	}).map(([file, counts]) => [path.normalize(file), counts])
 );
 
 const advice = {
 	select: 'use Dropdown.svelte, or SearchableDropdown.svelte for a long list',
-	table: 'use DataTable.svelte'
+	table: 'use DataTable.svelte',
+	download: 'use FileDownload.svelte'
 };
 
 function filesUnder(folder) {
@@ -75,22 +89,25 @@ function withoutComments(text) {
 let problems = 0;
 for (const file of filesUnder('src')) {
 	const lines = withoutComments(readFileSync(file, 'utf8')).split('\n');
-	const found = { select: [], table: [] };
+	const found = { select: [], table: [], download: [] };
 	lines.forEach((line, index) => {
 		for (const match of line.matchAll(/<(select|table)(?=[\s>/]|$)/g)) found[match[1]].push(index + 1);
 	});
+	// A link's tag may run over several lines.
+	const text = lines.join('\n');
+	for (const match of text.matchAll(/<a\b[^>]*?\sdownload(?=[\s=>/])/g)) found.download.push(text.slice(0, match.index).split('\n').length);
 	const limits = allowed.get(path.normalize(file)) ?? {};
-	for (const element of ['select', 'table']) {
+	for (const element of ['select', 'table', 'download']) {
 		const extra = found[element].slice(limits[element] ?? 0);
 		for (const line of extra) {
-			console.error(`${file}:${line}: a <${element}> of its own; ${advice[element]}`);
+			console.error(`${file}:${line}: ${element === 'download' ? 'a download link' : `a <${element}>`} of its own; ${advice[element]}`);
 			problems += 1;
 		}
 	}
 }
 
 if (problems > 0) {
-	console.error(`\n${problems} <select> or <table> element(s) outside the shared components (tools/check-shared-components.mjs lists the exceptions).`);
+	console.error(`\n${problems} <select>, <table> or download link(s) outside the shared components (tools/check-shared-components.mjs lists the exceptions).`);
 	process.exit(1);
 }
-console.log('Every pick-one field and data table uses the shared components.');
+console.log('Every pick-one field, data table and download link uses the shared components.');

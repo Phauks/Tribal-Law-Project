@@ -7,17 +7,17 @@
 import { sealNewEntries } from '#lib/server/activity-seals.ts';
 import { activityLogLines } from '#lib/server/activity-log.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { attachment, madeName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
 	requirePermission(event, 'manage-people');
 	const { database } = storage(event);
 	await sealNewEntries(database);
-	const day = new Date().toISOString().slice(0, 10);
 	return new Response(activityLogLines(database), {
 		headers: {
 			'content-type': 'application/x-ndjson; charset=utf-8',
-			'content-disposition': `attachment; filename="activity-log-${day}.jsonl"`,
+			'content-disposition': attachment(madeName('activity-log.jsonl')),
 			'cache-control': 'no-store'
 		}
 	});

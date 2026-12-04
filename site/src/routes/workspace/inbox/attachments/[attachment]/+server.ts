@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { mailContext } from '#lib/server/mail/runtime.ts';
 import { openScannedFile } from '#lib/server/file-scans.ts';
 import { getAttachment } from '#lib/server/mail/store.ts';
+import { attachment as savedAs } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 import { requireMail } from '#lib/server/mail/inbox-access.ts';
 
@@ -25,7 +26,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(object.body as unknown as ReadableStream, {
 		headers: {
 			'content-type': 'application/octet-stream',
-			'content-disposition': `attachment; filename="${name.replace(/[^\x20-\x7e]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(name)}`,
+			'content-disposition': savedAs(name),
 			'content-length': String(attachment.size),
 			'x-content-type-options': 'nosniff',
 			'cache-control': 'no-store'

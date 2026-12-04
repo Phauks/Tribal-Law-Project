@@ -2,6 +2,7 @@
 	// Verify File (site/DESIGN.md, section 10, "Checking a file"). Trevor asked on Nov. 23, 2026 for every download and document to come with a way to check it, and on Nov. 24, 2026 that checking be a page of its own rather than part of the Downloads page. A link from one file carries its hash as /verify?sha256=<hash>&name=<file>; the page is built ahead of time, so the address is read in the browser.
 	import { onMount } from 'svelte';
 	import FileVerifier from '#lib/components/FileVerifier.svelte';
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import { checksumsAddress, checksumsTextAddress } from '#lib/checksums.ts';
 	import { isSha256 } from '#lib/sha256.ts';
 
@@ -52,7 +53,7 @@
 		<li>Linux: <code>sha256sum file.pdf</code></li>
 	</ul>
 	<p>
-		Compare the result with a download’s .sha256 file on <a href="/downloads">Data sets</a>, with SHA256SUMS.txt inside a ZIP, or with the full lists: <a href={checksumsTextAddress} download>checksums.txt</a>, in the form <code>sha256sum -c</code> reads, and <a href={checksumsAddress} download>checksums.json</a>. Both list every download and every copy of a document this site holds today.
+		Compare the result with a download’s .sha256 file on <a href="/downloads">Data sets</a>, with SHA256SUMS.txt inside a ZIP, or with the full lists, in the form <code>sha256sum -c</code> reads and as JSON: <FileDownload label="Every file’s SHA-256" checks={false} files={[{ address: checksumsTextAddress }, { address: checksumsAddress }]} /> Both list every download and every copy of a document this site holds today.
 	</p>
 	<p class="hint">
 		A match shows the file is the one published here. It does not show that what the file says is current: a nation may have amended a law since its copy was made. <a href="/copies">Source documents</a> gives the date each copy was made and where it was published.

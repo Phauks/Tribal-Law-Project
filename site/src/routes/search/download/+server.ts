@@ -35,6 +35,7 @@ import { copyLevels } from '#lib/server/nation-restrictions.ts';
 import type { SelectionRecord } from '#lib/server/search-selection.ts';
 import { zipStream, type ZipEntry } from '#lib/server/zip-stream.ts';
 import { verifierReadme, verifyPowerShell, verifyPowerShellName, verifyShell, verifyShellName } from '#lib/zip-verifiers.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -101,12 +102,6 @@ function readme(options: SelectionOptions, planned: Planned[], filed: number, qu
 	}
 	lines.push('', 'This file cannot be changed after you download it. If a nation has asked for a document to be removed, the website no longer offers it: check the website for the current list, and please delete a removed document from your copy.', '');
 	return lines.join('\r\n');
-}
-
-/** The ASCII form of a file name for the header, with the full name beside it for browsers that read it. */
-function disposition(name: string): string {
-	const plain = name.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
-	return `attachment; filename="${plain}"; filename*=UTF-8''${encodeURIComponent(name)}`;
 }
 
 export const POST: RequestHandler = async ({ request, fetch, url }) => {
@@ -193,7 +188,7 @@ export const POST: RequestHandler = async ({ request, fetch, url }) => {
 		return new Response(citationsFile(), {
 			headers: {
 				'content-type': options.format === 'bib' ? 'application/x-bibtex; charset=utf-8' : options.format === 'ris' ? 'application/x-research-info-systems; charset=utf-8' : 'text/plain; charset=utf-8',
-				'content-disposition': disposition(`${stem}.${options.format}`),
+				'content-disposition': attachment(`${stem}.${options.format}`),
 				'cache-control': 'no-store'
 			}
 		});
@@ -248,7 +243,7 @@ export const POST: RequestHandler = async ({ request, fetch, url }) => {
 	return new Response(zipStream(entries()), {
 		headers: {
 			'content-type': 'application/zip',
-			'content-disposition': disposition(`${stem}.zip`),
+			'content-disposition': attachment(`${stem}.zip`),
 			'cache-control': 'no-store'
 		}
 	});

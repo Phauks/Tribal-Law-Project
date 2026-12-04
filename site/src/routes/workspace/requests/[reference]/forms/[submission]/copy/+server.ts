@@ -3,6 +3,7 @@ import { formSubmission } from '#lib/server/form-submissions.ts';
 import { isRequestReference } from '#lib/server/identifiers.ts';
 import { requestByReference } from '#lib/server/request-store.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -23,7 +24,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(object.body as unknown as ReadableStream, {
 		headers: {
 			'content-type': 'text/markdown; charset=utf-8',
-			'content-disposition': `attachment; filename="${name}"`,
+			'content-disposition': attachment(name),
 			'x-content-type-options': 'nosniff',
 			'cache-control': 'no-store'
 		}

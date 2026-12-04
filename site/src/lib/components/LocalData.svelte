@@ -16,7 +16,7 @@
 	import { buildReaderData, parseReaderData, readerDataFileName, readerDataSizeLimit, type ReaderData } from '#lib/reader-data.ts';
 	import { loadSettings, loadTheme, saveSettings, saveTheme } from '#lib/reading-settings.ts';
 	import { loadStarred, mergeStarred, saveStarred } from '#lib/starred-items.ts';
-	import { saveFile } from '#lib/save-file.ts';
+	import { saveMade } from '#lib/downloads.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 
 	type Part = 'settings' | 'print' | 'starred' | 'pages';
@@ -77,8 +77,8 @@
 		}
 		const data = buildReaderData(loadSettings(), loadTheme(), loadPrintOptions(), saved, loadStarred());
 		const fileName = readerDataFileName();
-		saveFile(new Blob([`${JSON.stringify(data, null, '\t')}\n`], { type: 'application/json' }), fileName);
-		message = `Exported to ${fileName}.`;
+		const exported = saveMade(new Blob([`${JSON.stringify(data, null, '\t')}\n`], { type: 'application/json' }), fileName, { code: 'local-data.export' });
+		message = exported.saved ? `Exported to ${fileName}.` : exported.message;
 	}
 
 	async function chooseFile(event: Event): Promise<void> {

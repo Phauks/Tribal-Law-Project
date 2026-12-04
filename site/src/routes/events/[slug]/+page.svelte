@@ -1,10 +1,9 @@
 <script lang="ts">
 	// An event's page (site/COLLABORATION.md, "Events").
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-	import CopyHash from '#lib/components/CopyHash.svelte';
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import CalendarDays from '@lucide/svelte/icons/calendar-days';
 	import CalendarPlus from '@lucide/svelte/icons/calendar-plus';
-	import Download from '@lucide/svelte/icons/download';
 	import MapPin from '@lucide/svelte/icons/map-pin';
 	import Video from '@lucide/svelte/icons/video';
 	import type { PageProps } from './$types';
@@ -136,10 +135,10 @@
 					{#if event.closes}<p class="hint">Registration closes {event.closes}.</p>{/if}
 				</form>
 			{/if}
-			<a class="button button-quiet wide" href="/events/{event.slug}/calendar.ics" download>
-				<CalendarPlus size={20} strokeWidth={1.75} />
-				Add to calendar
-			</a>
+			<!-- Named by the Worker, with the day it was made (src/lib/downloads.ts). -->
+			<div class="calendar-add">
+				<FileDownload label="{event.title}, calendar file" text="Add to calendar" icon={CalendarPlus} wide checks={false} files={[{ address: `/events/${event.slug}/calendar.ics`, name: null }]} />
+			</div>
 		</aside>
 
 		<div class="main">
@@ -187,24 +186,12 @@
 				<p class="materials">
 					{#each data.materials as material (material.address)}
 						{#if material.ready}
-							<a class="button button-quiet" href={material.address} download>
-								<Download size={20} strokeWidth={1.75} />
-								{material.title} ({material.kind}, {material.size})
-							</a>
+							<FileDownload label={material.title} text={material.title} files={[{ address: material.address, name: material.fileName, sha256: material.sha256, bytes: material.bytes }]} />
 						{:else}
 							<span class="hint">{material.title} is being checked for viruses. It will be here soon.</span>
 						{/if}
 					{/each}
 				</p>
-				<details class="hashes">
-					<summary>Check the files you downloaded</summary>
-					<p class="small">Each file's SHA-256 fingerprint. <a href="/verify">Verify a file</a> to see that your copy matches.</p>
-					<ul class="small">
-						{#each data.materials.filter((material) => material.ready) as material (material.address)}
-							<li>{material.title}: <CopyHash sha256={material.sha256} label={material.title} /></li>
-						{/each}
-					</ul>
-				</details>
 			{/if}
 
 			<h2>Access</h2>
@@ -285,10 +272,6 @@
 	}
 
 	.register .button,
-	.materials .button {
-		gap: var(--space-2);
-	}
-
 	.wide {
 		display: flex;
 		justify-content: center;
@@ -296,7 +279,7 @@
 		box-sizing: border-box;
 	}
 
-	.register > .wide:last-child {
+	.register > .calendar-add:last-child {
 		margin-top: var(--space-3);
 	}
 
