@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 68 FR 32765, published 2003-06-02'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260402162640/https://www.federalregister.gov/documents/2003/06/02/03-13672/federal-acknowledgment-of-tribes-proposed-information-collection-renewal-comment-request
+  captured: '2026-04-02'

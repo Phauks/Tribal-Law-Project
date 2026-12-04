@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 65 FR 20201, published 2000-04-14'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250218115109/https://www.federalregister.gov/documents/2000/04/14/00-9295/notice-of-intent-to-repatriate-cultural-items-in-the-possession-of-the-department-of-sociology
+  captured: '2025-02-18'

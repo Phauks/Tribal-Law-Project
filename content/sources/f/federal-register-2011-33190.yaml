@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 76 FR 81527, published 2011-12-28'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260327192800/https://www.federalregister.gov/documents/2011/12/28/2011-33190/notice-of-tribal-consultations-schedule-update
+  captured: '2026-03-27'

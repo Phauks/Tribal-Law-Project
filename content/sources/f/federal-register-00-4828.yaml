@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 65 FR 11076, published 2000-03-01'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250214184110/https://www.federalregister.gov/documents/2000/03/01/00-4828/notice-of-intent-to-repatriate-cultural-items-in-the-possession-of-the-heard-museum-phoenix-az
+  captured: '2025-02-14'

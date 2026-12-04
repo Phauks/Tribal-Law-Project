@@ -65,3 +65,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 67 FR 13008, published 2002-03-20'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250217110059/https://www.federalregister.gov/documents/2002/03/20/02-6634/correction-notice-of-inventory-completion-for-native-american-human-remains-and-associated-funerary
+  captured: '2025-02-17'

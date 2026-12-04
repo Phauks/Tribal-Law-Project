@@ -789,8 +789,12 @@
 	.case-decision > a {
 		display: inline-block;
 	}
+	/*
+	 * A single-digit marker after a decision came out 23.7 pixels wide with
+	 * the treaty padding, so it takes a little more on its left.
+	 */
 	.case-decisions :global(.note-marker) {
-		padding: 5px 9px 5px 0.05em;
+		padding: 5px 9px 5px 0.25em;
 	}
 	@media (max-width: 40rem) {
 		.case-detail.case-phone {

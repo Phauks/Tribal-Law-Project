@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 67 FR 53609, published 2002-08-16'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250203163607/https://www.federalregister.gov/documents/2002/08/16/02-20853/law-and-order-on-indian-reservations
+  captured: '2025-02-03'

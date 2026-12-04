@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the Solicitor''s index was read: https://www.doi.gov/solicitor/opinions'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261203004011/https://www.doi.gov/sites/default/files/documents/2026-07/m-37076-alaska-trust-lands-m-opinion-11162022.pdf
+  captured: '2026-12-03'
