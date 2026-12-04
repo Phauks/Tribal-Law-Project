@@ -768,15 +768,25 @@
 	.case-detail.case-phone {
 		display: none;
 	}
-	/* Each decision of a lawsuit on a line of its own, its link in the muted text color. */
+	/*
+	 * Each decision of a lawsuit on a line of its own, its link in the muted
+	 * text color. Each line is 26 pixels apart, the link 24 pixels tall and
+	 * its markers given the same room as a treaty's, so every link and marker
+	 * is a touch target of its own (WCAG 2.2, 2.5.8).
+	 */
 	.case-decision {
 		display: block;
+		line-height: 26px;
 	}
 	.case-decisions a {
 		color: inherit;
 	}
-	.case-courts :global(a) {
-		white-space: nowrap;
+	/* The decision's own link, not its markers: 24 pixels tall with its padding. */
+	.case-decision > a {
+		padding-block: 3px;
+	}
+	.case-decisions :global(.note-marker) {
+		padding: 5px 9px 5px 0.05em;
 	}
 	@media (max-width: 40rem) {
 		.case-detail.case-phone {
