@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 60 FR 25688, published 1995-05-12'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204105807/https://www.federalregister.gov/documents/1995/05/12/95-11745/federal-wildland-fire-management-policy-and-program-review-agencies-forest-service-usda-bureau-of
+  captured: '2025-02-04'

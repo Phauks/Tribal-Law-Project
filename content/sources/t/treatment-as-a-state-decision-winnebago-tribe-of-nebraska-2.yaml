@@ -46,3 +46,7 @@ review:
   - check: listing
     result: missing
     detail: Only EPA's pages were read, not the standards themselves
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261205000609/https://www.epa.gov/system/files/documents/2026-05/supplemental-tas-decision-document-winnebago-5-7-2026.pdf
+  captured: '2026-12-05'

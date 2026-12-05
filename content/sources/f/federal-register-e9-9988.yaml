@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 74 FR 19979, published 2009-04-30'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204043135/https://www.federalregister.gov/documents/2009/04/30/E9-9988/native-american-graves-protection-and-repatriation-review-committee-meeting
+  captured: '2025-02-04'

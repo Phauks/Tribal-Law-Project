@@ -56,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 90 FR 59188, published 2025-12-18'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20251220114409/https://www.federalregister.gov/documents/2025/12/18/2025-23198/notice-of-intended-repatriation-sam-noble-oklahoma-museum-of-natural-history-university-of-oklahoma
+  captured: '2025-12-20'

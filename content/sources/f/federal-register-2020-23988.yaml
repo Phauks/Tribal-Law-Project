@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 85 FR 68594, published 2020-10-29'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250207213939/https://www.federalregister.gov/documents/2020/10/29/2020-23988/hearth-act-approval-of-manzanita-band-of-diegueno-mission-indians-of-the-manzanita-reservation
+  captured: '2025-02-07'

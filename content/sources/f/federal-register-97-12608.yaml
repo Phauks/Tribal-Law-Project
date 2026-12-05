@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 62 FR 26551, published 1997-05-14'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250215002511/https://www.federalregister.gov/documents/1997/05/14/97-12608/land-status-lower-brule-sioux-tribe
+  captured: '2025-02-15'

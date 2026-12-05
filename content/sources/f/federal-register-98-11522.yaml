@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 63 FR 23809, published 1998-04-30'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20210503000601/https://www.federalregister.gov/documents/1998/04/30/98-11522/paperwork-reduction
+  captured: '2021-05-03'

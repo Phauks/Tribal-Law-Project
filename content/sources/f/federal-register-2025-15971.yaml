@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 90 FR 40844, published 2025-08-21'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250826002846/https://www.federalregister.gov/documents/2025/08/21/2025-15971/notice-of-intended-repatriation-sonoma-state-university-rohnert-park-ca
+  captured: '2025-08-26'

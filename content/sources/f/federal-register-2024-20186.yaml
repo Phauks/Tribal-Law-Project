@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 89 FR 73119, published 2024-09-09'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204141054/https://www.federalregister.gov/documents/2024/09/09/2024-20186/advisory-board-of-exceptional-children
+  captured: '2025-02-04'

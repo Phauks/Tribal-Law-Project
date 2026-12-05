@@ -75,3 +75,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 73 FR 3996, published 2008-01-23'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250213114921/https://www.federalregister.gov/documents/2008/01/23/E8-1112/notice-of-inventory-completion-us-department-of-agriculture-forest-service-gila-national-forest
+  captured: '2025-02-13'

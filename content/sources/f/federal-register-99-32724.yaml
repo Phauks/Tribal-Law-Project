@@ -56,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 64 FR 70727, published 1999-12-17'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204124500/https://www.federalregister.gov/documents/1999/12/17/99-32724/notice-of-intent-to-repatriate-cultural-items-in-the-possession-of-the-augusta-richmond-county
+  captured: '2025-02-04'

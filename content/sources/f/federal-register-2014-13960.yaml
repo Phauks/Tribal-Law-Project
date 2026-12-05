@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 79 FR 34317, published 2014-06-16'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250214025215/https://www.federalregister.gov/documents/2014/06/16/2014-13960/american-indians-into-psychology
+  captured: '2025-02-14'

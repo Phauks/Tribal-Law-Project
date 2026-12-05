@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 62 FR 40372, published 1997-07-28'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20210512013506/https://www.federalregister.gov/documents/1997/07/28/97-19788/notice-of-inventory-completion-for-native-american-human-remains-and-associated-funerary-objects
+  captured: '2021-05-12'

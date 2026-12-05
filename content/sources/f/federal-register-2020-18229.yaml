@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 85 FR 51488, published 2020-08-20'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250203161110/https://www.federalregister.gov/documents/2020/08/20/2020-18229/notice-of-inventory-completion-mount-holyoke-college-south-hadley-ma
+  captured: '2025-02-03'
