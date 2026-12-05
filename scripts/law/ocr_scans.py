@@ -96,18 +96,20 @@ def scan_only_keys() -> list[str]:
     return sorted(keys)
 
 
-def rough_pages(path: str, rows: dict, share: float) -> list[dict]:
+def rough_pages(path: str, rows: dict, share: float, spaced: float = 1.0) -> list[dict]:
     """For each text taken from a served scan that text_quality.py found rough (its share of misread words at least the
-    given share), the pages of the text with 50 or more words checked and that share misread, to be read again."""
+    given share, or its share of spaced-out letters, "c l a s s", at least the spaced share), the pages of the text
+    rough the same way (50 or more words checked), to be read again."""
     import mirror_captures
-    from word_check import misread
+    from word_check import misread, spaced_share
     s3, bucket = mirror_captures.client(), mirror_captures.bucket_name()
     wanted = []
     with open(path, encoding="utf-8", newline="") as handle:
         for entry in csv.DictReader(handle):
             row = rows.get(entry["key"])
             if (row and row["derived_from"].lower().endswith(".pdf") and row["derived_from"] in rows and int(entry["words_checked"]) >= 200
-                    and float(entry["misread_share"]) >= share and not row["derived_from"].startswith("serial-set/")):
+                    and (float(entry["misread_share"]) >= share or float(entry.get("spaced_letters_share") or 0) >= spaced)
+                    and not row["derived_from"].startswith("serial-set/")):
                 wanted.append(row)
 
     def pages_of(row: dict) -> dict | None:
@@ -115,7 +117,7 @@ def rough_pages(path: str, rows: dict, share: float) -> list[dict]:
         pages = []
         for number, page in enumerate(text.split("\f"), 1):
             checked, bad, _ = misread(page)
-            if checked >= 50 and bad / checked >= share:
+            if checked >= 50 and (bad / checked >= share or spaced_share(page) >= spaced):
                 pages.append(number)
         if not pages:
             return None
@@ -151,7 +153,7 @@ def request(args: argparse.Namespace) -> None:
             scans.append({"key": key, "sha256": row["sha256"], "bytes": int(row["bytes"]), "work": "replace-pages",
                           "pages": sorted(pages), "text": texts.get(key, ""), "weight": len(pages) + int(row["bytes"]) // 5_000_000})
     if args.rough_texts:
-        scans += rough_pages(args.rough_texts, rows, args.rough_share)
+        scans += rough_pages(args.rough_texts, rows, args.rough_share, args.spaced_share)
     save(args.name, scans, args.shards)
 
 
@@ -250,12 +252,21 @@ def read(args: argparse.Namespace) -> None:
 
 # write ---------------------------------------------------------------------------------------------------------------
 
+def good_words(text: str) -> int:
+    """Words of four or more letters that are common English words: a count gibberish cannot pad, as it pads the count
+    of words checked ("ona", "ais" and "ans" from a misread table are all in the word list)."""
+    from wordfreq import zipf_frequency
+    from word_check import checked_words
+    return sum(1 for word in checked_words(text) if len(word) >= 4 and zipf_frequency(word, "en") >= 2.5)
+
+
 def better(reading: dict, served: str | None = None) -> bool:
-    """Whether our reading of a page should replace the served text-layer page: it has fewer misread words and has not
-    lost words (a page cut off), or the layer is mostly gibberish (show-through, columns run together) and ours is
-    not. On a page in a language the word lists lack (reading["voted"] false: a Dakota dictionary), ours replaces the
-    layer when it keeps nearly all the layer's words and is no worse, because tesseract keeps the printed columns
-    apart where the layer runs them together."""
+    """Whether our reading of a page should replace the served page: it has a smaller share of misread words and keeps
+    at least 85% of the served page's common words (so a page is not cut short, and a table's headings are not lost
+    for cleaner rows), or the served page is mostly gibberish (show-through, columns run together) and ours is not.
+    On a page in a language the word lists lack (reading["voted"] false: a Dakota dictionary, Mvskoke laws), ours
+    replaces the served page when it keeps nearly all its words and is no worse, because tesseract keeps the printed
+    columns apart where the layer runs them together."""
     words, bad = reading["words"], reading["misread"]
     layer_words, layer_bad = reading["layer_words"], reading["layer_misread"]
     if served is not None:  # the served page, which may be an earlier OCR reading rather than the text layer
@@ -266,6 +277,8 @@ def better(reading: dict, served: str | None = None) -> bool:
         return words >= 0.9 * layer_words and share <= layer_share + 0.02
     if layer_words and layer_share >= 0.4 and share < 0.15:
         return True
+    if served is not None:
+        return share < layer_share and good_words(reading["text"]) >= 0.85 * good_words(served)
     return share < layer_share and words >= 0.8 * layer_words
 
 
@@ -401,6 +414,7 @@ def main() -> None:
     one.add_argument("--shards", type=int, default=40)
     one.add_argument("--rough-texts", help="text_quality.py output: the rough texts taken from served scans, read again page by page")
     one.add_argument("--rough-share", type=float, default=0.05, help="share of misread words that makes a text, and a page, rough")
+    one.add_argument("--spaced-share", type=float, default=1.0, help="share of spaced-out single letters that makes a text, and a page, rough")
     one.add_argument("--page-counts", help="JSON list of [key, pages] for the scan-only PDFs, to weigh the shards")
     again = sub.add_parser("rerun")
     again.add_argument("--name", required=True)
