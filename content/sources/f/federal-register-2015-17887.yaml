@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 80 FR 43110, published 2015-07-21'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204035009/https://www.federalregister.gov/documents/2015/07/21/2015-17887/pueblo-of-san-ildefonso-pueblo-de-san-ildefonso-liquor-control-act-of-2015
+  captured: '2025-02-04'

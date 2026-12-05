@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 71 FR 52568, published 2006-09-06'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250203063939/https://www.federalregister.gov/documents/2006/09/06/E6-14686/draft-environmental-impact-statement-for-the-proposed-integrated-resource-management-plan-for-the
+  captured: '2025-02-03'

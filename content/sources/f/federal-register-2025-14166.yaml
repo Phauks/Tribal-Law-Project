@@ -65,3 +65,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 90 FR 35542, published 2025-07-28'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250827192321/https://www.federalregister.gov/documents/2025/07/28/2025-14166/notice-of-proposed-transfer-or-reinterment-us-army-corps-of-engineers-tulsa-district-tulsa-ok
+  captured: '2025-08-27'

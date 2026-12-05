@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 73 FR 71673, published 2008-11-25'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260109182137/https://www.federalregister.gov/documents/2008/11/25/E8-28038/notice-of-intent-to-repatriate-cultural-items-peabody-museum-of-natural-history-yale-university-new
+  captured: '2026-01-09'

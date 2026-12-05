@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 77 FR 50157, published 2012-08-20'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250212000117/https://www.federalregister.gov/documents/2012/08/20/2012-20361/agency-information-collection-activities-30-day-notice-of-intention-to-request-clearance-of
+  captured: '2025-02-12'
