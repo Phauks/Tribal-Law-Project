@@ -234,7 +234,13 @@ def read(args: argparse.Namespace) -> None:
         try:
             with tempfile.TemporaryDirectory() as folder:
                 pdf = Path(folder) / "scan.pdf"
-                fetch(key, scan["sha256"], pdf)
+                if args.from_bucket:  # a session with the bucket's credentials, for a scan the deployed site does not serve yet
+                    import mirror_captures
+                    mirror_captures.client().download_file(mirror_captures.bucket_name(), key, str(pdf))
+                    if hashlib.sha256(pdf.read_bytes()).hexdigest() != scan["sha256"]:
+                        raise ValueError(f"the bucket's {key} is not the indexed file")
+                else:
+                    fetch(key, scan["sha256"], pdf)
                 pages = list(range(1, page_count(pdf) + 1)) if scan["pages"] == "all" else scan["pages"]
                 readings = {}
                 with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
@@ -426,6 +432,7 @@ def main() -> None:
     two.add_argument("--shard", type=int, required=True)
     two.add_argument("--out", required=True)
     two.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    two.add_argument("--from-bucket", action="store_true", help="read the scans from the bucket (needs its credentials), not the site")
     three = sub.add_parser("write")
     three.add_argument("--request", required=True)
     three.add_argument("--readings", required=True)
