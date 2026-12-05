@@ -59,3 +59,7 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma text was read, not the printed volumes
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261203000910/https://thorpe.law.ou.edu/sol_opinions/p326-350.html#m-27185
+  captured: '2026-12-03'

@@ -83,11 +83,21 @@ SHAREABLE = {"us-government-work", "government-edict", "public-domain"}
 # Kinds whose "facts only" label is wrong when the document is the government's own publication: the label was set when
 # only the record's facts were taken, before Trevor asked for every shareable file to be hosted (Nov. 28, 2026).
 RELABEL = {"federal-register-notice", "federal-statute", "federal-regulation", "executive-order"}
+# State and territorial laws, court rules and court opinions are government edicts, which have no copyright (Georgia v.
+# Public.Resource.Org, Inc., 590 U.S. 255 (2020)); Trevor chose on Nov. 28, 2026 to store the text of state statutes on
+# that ground. A record of one of these kinds whose label says "government-edict" but "not to be shared" is given its
+# copy when the link is the government's own publication (a court's or legislature's site), never a publisher's
+# compilation, and `apply` corrects the label (thread "Get copies of records with no copy", Dec. 4, 2026).
+EDICT_KINDS = {"court-rule", "territorial-statute", "territorial-case", "state-statute", "state-case"}
+EDICT_HOSTS = re.compile(r"(\.gov|\.pr|(?:^|\.)vicourts\.org|^visuperiorcourt\.hosted\.civiclive\.com|^cdnsm5-hosted\.civiclive\.com)$")
+EDICT_NOTE = ("A government edict, which has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)); the copy is "
+              "the government's own publication, without a publisher's annotations.")
 GOVINFO_DETAILS = re.compile(r"^https://www\.govinfo\.gov/app/details/([A-Za-z0-9_.-]+)(?:/([A-Za-z0-9_.-]+))?")
 GOVINFO_CONTENT = re.compile(r"^https://www\.govinfo\.gov/content/pkg/([A-Za-z0-9_.-]+)/(?:pdf|html)/([A-Za-z0-9_.-]+)\.(pdf|htm)")
 FEDERAL_REGISTER = re.compile(r"^https://www\.federalregister\.gov/(?:documents/\d{4}/\d{2}/\d{2}/|d/)([0-9A-Za-z-]+?)(?:/|$)")
 LOC_ITEM = re.compile(r"^https://www\.loc\.gov/item/usrep(\d{3})(\d{3,4}[a-z]?)/?$")
 CORNELL_US = re.compile(r"^https://www\.law\.cornell\.edu/supremecourt/text/(\d{1,3})/(\d{1,4})/?$")
+CORNELL_DOCKET = re.compile(r"^https://www\.law\.cornell\.edu/supremecourt/text/(\d{2}-\d{1,5})/?$")
 ARCHIVE_ITEM = re.compile(r"^https://archive\.org/details/([A-Za-z0-9_.-]+)")
 FILE_LINK = re.compile(r"\.(pdf|zip|csv)(?:$|\?)", re.I)
 
@@ -111,6 +121,26 @@ def get_json(link: str) -> dict:
 
 def https(link: str) -> str:
     return "https://" + re.sub(r"^https?://", "", link.strip()).split("#")[0] if link else ""
+
+
+SLIP_OPINIONS: dict[str, str] = {}
+
+
+def supreme_court_opinion(docket: str, year: int) -> str | None:
+    """The Court's own PDF of a decision named by its docket number, from the term's opinion list on supremecourt.gov
+    (www.supremecourt.gov/opinions/slipopinion/<term>): the slip opinion, or the preliminary print once the list links
+    one. A decision of year Y was announced in October Term Y - 1 or, from October on, Term Y."""
+    for term in (year - 1, year):
+        name = f"{term % 100:02d}"
+        if name not in SLIP_OPINIONS:
+            try:
+                SLIP_OPINIONS[name] = get(f"https://www.supremecourt.gov/opinions/slipopinion/{name}").decode("utf-8", "replace")
+            except (urllib.error.URLError, TimeoutError):
+                SLIP_OPINIONS[name] = ""
+        found = re.search(rf">\s*{re.escape(docket)}\s*</td>\s*<td><a href='(/opinions/[^']+\.pdf)'", SLIP_OPINIONS[name])
+        if found:
+            return "https://www.supremecourt.gov" + found[1]
+    return None
 
 
 def usrep(volume: str, page: str) -> str:
@@ -197,6 +227,10 @@ def resolve(record: dict) -> tuple[str, str]:
             if int(found[1]) <= 569:
                 return usrep(found[1], f"{int(found[2]):03d}"), "Library of Congress U.S. Reports scan"
             return "", "volume after the Library of Congress's U.S. Reports scans"
+        if found := CORNELL_DOCKET.match(link):
+            year = ((citation.get("issued") or {}).get("date-parts") or [[0]])[0][0]
+            pdf = supreme_court_opinion(found[1], int(year)) if year else None
+            return (pdf, "Supreme Court opinion (supremecourt.gov)") if pdf else ("", "no opinion PDF on the Court's term lists")
         if found := ARCHIVE_ITEM.match(link):
             try:
                 pdf = archive_pdf(found[1])
@@ -208,6 +242,8 @@ def resolve(record: dict) -> tuple[str, str]:
             return link, "government file"
         if host.endswith(".gov") and record.get("kind") in ("web-page", "report") and host != "catalog.archives.gov":
             return link, "government web page"
+        if record.get("kind") in EDICT_KINDS and EDICT_HOSTS.search(host):
+            return (link, "government edict file") if re.search(r"\.pdf(?:$|\?)", link, re.I) else (link, "government web page")
         if host == "static.case.law" and re.search(r"\.(html|json)$", link):
             return link.replace(" ", "%20"), "Caselaw Access Project file (public domain)"
     return "", "no fetchable file address"
@@ -225,6 +261,8 @@ def eligible(record: dict, link_host: str) -> tuple[bool, str]:
         return True, "record says it may be shared"
     if record.get("kind") in RELABEL and basis == "fact-only" and (link_host.endswith("govinfo.gov") or link_host.endswith("federalregister.gov")):
         return True, "government publication with an old facts-only label"
+    if record.get("kind") in EDICT_KINDS and basis == "government-edict" and EDICT_HOSTS.search(link_host):
+        return True, "government edict on the government's own site"
     return False, f"rights basis {basis or 'none'}"
 
 
@@ -452,20 +490,26 @@ def apply(args) -> None:
     stored = {json.loads(line)["fetch"] for line in (work / "stored.jsonl").open(encoding="utf-8")}
     changed = 0
     for row in csv.DictReader((work / "plan.csv").open(encoding="utf-8")):
-        if row["fetch"] not in stored or row["how"] == "" or row["kind"] not in RELABEL:
+        if row["fetch"] not in stored or row["how"] == "" or row["kind"] not in RELABEL | EDICT_KINDS:
             continue
         path = REPO / row["path"]
         text = path.read_text(encoding="utf-8")
         record = yaml.load(text, Loader=LOADER)
-        if rights_basis(record) != "fact-only":
+        if row["kind"] in EDICT_KINDS:
+            if rights_basis(record) != "government-edict" or (record.get("rights") or {}).get("redistribution") is not False:
+                continue
+            block = ("rights:\n  status: no-permission-needed\n  basis: government-edict\n"
+                     f'  basis_note: "{EDICT_NOTE}"\n' f"  redistribution: true\n")
+        elif rights_basis(record) != "fact-only":
             continue
-        block = ("rights:\n  status: no-permission-needed\n  basis: us-government-work\n"
-                 f'  basis_note: "{GOVERNMENT_WORK}"\n' f"  redistribution: true\n")
+        else:
+            block = ("rights:\n  status: no-permission-needed\n  basis: us-government-work\n"
+                     f'  basis_note: "{GOVERNMENT_WORK}"\n' f"  redistribution: true\n")
         text, count = RIGHTS_BLOCK.subn(block, text, count=1)
         if count:
             path.write_text(text, encoding="utf-8")
             changed += 1
-    print(f"{changed} records relabeled as works of the United States government")
+    print(f"{changed} records relabeled as works of the United States government or shareable government edicts")
 
 
 COMPACT_RIGHTS = ("A tribal-state gaming compact, amendment or extension, as the Bureau of Indian Affairs publishes it after the "

@@ -50,3 +50,7 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261204091511/https://digitalcommons.law.ou.edu/context/indianserialset/article/3965/viewcontent/House_46_2_Report_1420_Serial_1937.PDF
+  captured: '2026-12-04'
