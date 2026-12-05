@@ -107,8 +107,9 @@ def rough_pages(path: str, rows: dict, share: float, spaced: float = 1.0) -> lis
     with open(path, encoding="utf-8", newline="") as handle:
         for entry in csv.DictReader(handle):
             row = rows.get(entry["key"])
-            if (row and row["derived_from"].lower().endswith(".pdf") and row["derived_from"] in rows and int(entry["words_checked"]) >= 200
-                    and (float(entry["misread_share"]) >= share or float(entry.get("spaced_letters_share") or 0) >= spaced)
+            spaced_out = float(entry.get("spaced_letters_share") or 0) >= spaced
+            if (row and row["derived_from"].lower().endswith(".pdf") and row["derived_from"] in rows
+                    and ((int(entry["words_checked"]) >= 200 and float(entry["misread_share"]) >= share) or spaced_out)
                     and not row["derived_from"].startswith("serial-set/")):
                 wanted.append(row)
 
@@ -117,7 +118,8 @@ def rough_pages(path: str, rows: dict, share: float, spaced: float = 1.0) -> lis
         pages = []
         for number, page in enumerate(text.split("\f"), 1):
             checked, bad, _ = misread(page)
-            if checked >= 50 and (bad / checked >= share or spaced_share(page) >= spaced):
+            # A spaced-out page has few words of three letters to check, so it is judged by its letters.
+            if (checked >= 50 and bad / checked >= share) or (len(page) >= 300 and spaced_share(page) >= spaced):
                 pages.append(number)
         if not pages:
             return None
@@ -284,6 +286,10 @@ def better(reading: dict, served: str | None = None) -> bool:
     if layer_words and layer_share >= 0.4 and share < 0.15:
         return True
     if served is not None:
+        from word_check import spaced_share
+        if spaced_share(served) >= 0.10 and spaced_share(reading["text"]) < 0.05:
+            # The served page spaces out its letters ("c l a s s"), which the misread share cannot see.
+            return good_words(reading["text"]) >= good_words(served)
         return share < layer_share and good_words(reading["text"]) >= 0.85 * good_words(served)
     return share < layer_share and words >= 0.8 * layer_words
 
