@@ -21,12 +21,15 @@
 	import { siteName } from '#lib';
 	import { datedFileName, datedName } from '#lib/download-names.ts';
 	import { mapTableOnScreen } from '#lib/map-table-on-screen.svelte.ts';
+	import { pageFilesOnScreen } from '#lib/page-files-on-screen.svelte.ts';
 	import { buildTime } from '#lib/offline-collections.ts';
 	import { fileExtension, groupedFiles, pageDownloads, pageFormats, type PageFile, type PageFormat } from '#lib/page-downloads.ts';
 	import Download from '@lucide/svelte/icons/download';
 	import FileBraces from '@lucide/svelte/icons/file-braces';
 	import FileSpreadsheet from '@lucide/svelte/icons/file-spreadsheet';
 	import FileText from '@lucide/svelte/icons/file-text';
+	import FileMusic from '@lucide/svelte/icons/file-music';
+	import ScrollText from '@lucide/svelte/icons/scroll-text';
 	import HardDriveDownload from '@lucide/svelte/icons/hard-drive-download';
 	import FileCheck from '@lucide/svelte/icons/file-check';
 			import ContactRound from '@lucide/svelte/icons/contact-round';
@@ -42,8 +45,10 @@
 	// Saved files carry the date of the build they came from, as record-2026-11-23.json (src/lib/download-names.ts).
 	const built = buildTime(version);
 	const offers = $derived(pageDownloads(page.url.pathname, mapTableOnScreen));
-	const groups = $derived(groupedFiles(offers.files));
+	const groups = $derived(groupedFiles([...(pageFilesOnScreen.path === page.url.pathname ? pageFilesOnScreen.files : []), ...offers.files]));
 	const fileIcons: Record<PageFile['kind'], typeof FileBraces> = {
+		recording: FileMusic,
+		transcript: ScrollText,
 		data: FileBraces,
 		table: FileSpreadsheet,
 		sources: LibraryBig,
@@ -203,7 +208,7 @@
 							<span class="choice-name">{file.label}</span>
 							<span class="formats">
 								{#each file.links as link (link.link)}
-									<a class="format" href={link.link} download={datedFileName(link.link, built)} onclick={() => close()} aria-label="{file.label}, {link.format} file, {fileExtension(link.link)}" title={link.format}>{fileExtension(link.link)}</a>
+									<a class="format" href={link.link} download={link.name ?? datedFileName(link.link, built)} onclick={() => close()} aria-label="{file.label}, {link.format} file, {fileExtension(link.link)}" title={link.format}>{fileExtension(link.link)}</a>
 								{/each}
 							</span>
 							</span>

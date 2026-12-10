@@ -151,7 +151,8 @@ argument_timing:
   - {key: supreme-court-audio/national-archives/gold-series/267a-1569-february25.mp3, seconds: 7842.77}
   span: [592.8, 4297.0]
   counsel:
-  - name: "Gen. Mark J. Bennett"
+  - name: "Mark J. Bennett"
+    title: "Attorney General"
     for: "the Petitioners"
   - name: "William M. Jay"
     title: "Assistant to the Solicitor General"
@@ -160,15 +161,15 @@ argument_timing:
     title: "Washington, D.C."
     for: "the Respondents"
   sections:
-  - {label: "Bennett", counsel: "Gen. Mark J. Bennett", t: 633.0}
+  - {label: "Bennett", counsel: "Mark J. Bennett", t: 633.0}
   - {label: "Jay", counsel: "William M. Jay", t: 1774.7}
   - {label: "Shanmugam", counsel: "Kannon K. Shanmugam", t: 2387.6}
-  - {label: "Rebuttal", counsel: "Gen. Mark J. Bennett", t: 4196.4}
+  - {label: "Rebuttal", counsel: "Mark J. Bennett", t: 4196.4}
   file:
     storage_key: supreme-court-transcripts/timed/hawaii-v-office-of-hawaiian-affairs/2009-02-25.json
-    checksum: 979a6e3d49dba03468278fbc67e9cef740fd3d09417f6e7942f408eac5f70250
+    checksum: a86204f7d883020ad5eb5232c9320989765b9e4f4f6e34f82028bdaa68b89b60
     media_type: application/json
-    bytes: 77123
+    bytes: 77124
 rights:
   status: no-permission-needed
   basis: us-government-work

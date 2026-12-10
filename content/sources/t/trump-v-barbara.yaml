@@ -160,20 +160,21 @@ argument_timing:
   - {key: supreme-court-audio/court/2025/25-365.mp3, seconds: 7709.64}
   span: [0.0, 7709.6]
   counsel:
-  - name: "Gen. D. John Sauer"
+  - name: "D. John Sauer"
+    title: "Solicitor General"
     for: "the Petitioners"
   - name: "Cecillia D. Wang"
     title: "San Francisco, California"
     for: "the Respondents"
   sections:
-  - {label: "Sauer", counsel: "Gen. D. John Sauer", t: 5.4}
+  - {label: "Sauer", counsel: "D. John Sauer", t: 5.4}
   - {label: "Wang", counsel: "Cecillia D. Wang", t: 4145.3}
-  - {label: "Rebuttal", counsel: "Gen. D. John Sauer", t: 7514.1}
+  - {label: "Rebuttal", counsel: "D. John Sauer", t: 7514.1}
   file:
     storage_key: supreme-court-transcripts/timed/trump-v-barbara/2026-04-01.json
-    checksum: 086046cee59f8a249ac90bcfaee572aa47415df83c240b5237a5584cf2a148ef
+    checksum: 612982bd4cae823b4dd290751f762f983391bb282fe5eada9cd2b2cd5adc85af
     media_type: application/json
-    bytes: 163423
+    bytes: 163425
 rights:
   status: no-permission-needed
   basis: us-government-work

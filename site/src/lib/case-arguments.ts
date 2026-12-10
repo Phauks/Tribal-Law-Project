@@ -91,7 +91,7 @@ export function clock(seconds: number): string {
 	return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`;
 }
 
-/** Two initials for a person with no picture, the first two as the approved design draws them: "Matthew D. McGill" is MD. */
+/** Two initials for a person with no picture, first and last name: "Matthew D. McGill" is MM, "D. John Sauer" is DS. */
 export function initials(name: string): string {
 	return name
 		.replace(/,.*$/, '')
@@ -99,7 +99,7 @@ export function initials(name: string): string {
 		.split(/\s+/)
 		.filter((word) => /^[A-Z]/.test(word) && !/^(?:Jr|Sr|II|III)\.?$/.test(word))
 		.map((word) => word[0])
-		.slice(0, 2)
+		.filter((_, index, letters) => index === 0 || index === letters.length - 1)
 		.join('');
 }
 
