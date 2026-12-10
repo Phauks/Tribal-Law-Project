@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 65 FR 76275, published 2000-12-06'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250202234211/https://www.federalregister.gov/documents/2000/12/06/00-31027/land-acquisitions-paskenta-band-of-nomlaki-indians-of-california
+  captured: '2025-02-02'

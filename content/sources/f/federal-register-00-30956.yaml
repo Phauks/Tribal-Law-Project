@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 65 FR 75948, published 2000-12-05'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250209035039/https://www.federalregister.gov/documents/2000/12/05/00-30956/notice-of-acceptance-of-retrocession-of-jurisdiction-for-the-tulalip-tribes-washington
+  captured: '2025-02-09'

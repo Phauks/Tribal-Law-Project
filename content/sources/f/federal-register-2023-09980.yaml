@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 88 FR 30149, published 2023-05-10'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204090647/https://www.federalregister.gov/documents/2023/05/10/2023-09980/request-for-public-comment-60-day-information-collection-indian-self-determination-and-education
+  captured: '2025-02-04'

@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 65 FR 78503, published 2000-12-15'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250208035717/https://www.federalregister.gov/documents/2000/12/15/00-31951/final-environmental-impact-statement-for-the-colville-indian-reservation-integrated-resource
+  captured: '2025-02-08'

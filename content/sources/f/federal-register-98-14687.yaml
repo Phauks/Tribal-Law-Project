@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 63 FR 30248, published 1998-06-03'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250208080323/https://www.federalregister.gov/documents/1998/06/03/98-14687/correction-to-federal-register-notices-of-november-18-1996-61-fr-58700-and-november-14-1997-62-fr
+  captured: '2025-02-08'

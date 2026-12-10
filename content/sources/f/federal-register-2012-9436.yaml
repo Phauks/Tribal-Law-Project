@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 77 FR 23506, published 2012-04-19'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250218170015/https://www.federalregister.gov/documents/2012/04/19/2012-9436/notice-of-inventory-completion-us-department-of-interior-bureau-of-reclamation-upper-colorado
+  captured: '2025-02-18'
