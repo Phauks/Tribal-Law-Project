@@ -1,5 +1,6 @@
 <script lang="ts">
 	// The list of events (site/COLLABORATION.md, "Events").
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import CalendarPlus from '@lucide/svelte/icons/calendar-plus';
 	import type { PageProps } from './$types';
 
@@ -34,10 +35,8 @@
 <div class="events-page">
 	<div class="title-row">
 		<h1>{data.past ? 'Past events' : 'Events'}</h1>
-		<a class="button button-quiet" href="/events/calendar.ics">
-			<CalendarPlus size={20} strokeWidth={1.75} />
-			Add all events to your calendar
-		</a>
+		<!-- Named by the Worker, with the day it was made (src/lib/downloads.ts). -->
+		<FileDownload label="Every event, calendar file" text="Add all events to your calendar" icon={CalendarPlus} checks={false} files={[{ address: '/events/calendar.ics', name: null }]} />
 	</div>
 	<nav class="event-views" aria-label="Events">
 		<a href={viewLink(false)} aria-current={data.past ? undefined : 'page'}>Current and upcoming</a>
@@ -150,10 +149,6 @@
 
 	.title-row h1 {
 		margin: 0;
-	}
-
-	.title-row .button {
-		gap: var(--space-2);
 	}
 
 	.event-views {

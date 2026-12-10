@@ -8,6 +8,7 @@ import { csvDocument, csvResponse } from '#lib/csv.ts';
 import { differences } from '#lib/address-book-sync.ts';
 import { bookOfficeMethods } from '#lib/server/address-book.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { madeName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
@@ -39,6 +40,5 @@ export const GET: RequestHandler = async (event) => {
 		]
 	);
 	const body = csvDocument([header, ...lines], { guardFormulas: true });
-	const day = new Date().toISOString().slice(0, 10);
-	return csvResponse(body, { fileName: `address-book-differences-${day}.csv`, private: true });
+	return csvResponse(body, { fileName: madeName('address-book-differences.csv'), private: true });
 };

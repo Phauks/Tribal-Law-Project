@@ -1,5 +1,6 @@
 <!-- Your data: take a copy of what the project keeps about you, or delete your account. What is kept on the device instead is in Settings, under This device. Each part is a card, as drawn (design/settings-and-account). -->
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import { openSettings } from '#lib/settings-dialog.ts';
 </script>
 
@@ -17,7 +18,8 @@
 	confirmed, your credit choices, the files and links you sent, the pages you follow and your email setting, and where you are signed in. Your
 	password is never in it.
 </p>
-<p><a class="button button-quiet" href="/account/data/download" download>Download my data</a></p>
+<!-- Named by the Worker, with the day it was made (src/lib/downloads.ts). -->
+<p><FileDownload label="Your account’s data" text="Download my data" checks={false} files={[{ address: '/account/data/download', name: null, extension: '.json' }]} /></p>
 <p class="small muted">
 	Requests sent through the request form are not tied to your account, so they are not in the file. Ask about them
 	with the reference you were given.

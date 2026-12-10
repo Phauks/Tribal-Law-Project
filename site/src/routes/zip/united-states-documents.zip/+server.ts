@@ -3,12 +3,12 @@
  * (src/lib/server/document-zips.ts). Trevor asked for it on Nov. 23, 2026.
  */
 import { error } from '@sveltejs/kit';
-import { datedName } from '#lib/download-names.ts';
 import { citationDate } from '#lib/page-downloads.ts';
 import { documentsReadme, documentsZip, keyOfCopyPath } from '#lib/server/document-zips.ts';
 import { servedCopies } from '#lib/server/copy-list.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import type { DocumentSetList } from '#lib/offline-documents.ts';
+import { attachment, madeName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -25,7 +25,7 @@ export const GET: RequestHandler = async ({ url }) => {
 		headers: {
 			'content-type': 'application/zip',
 			// Named for the day it was put together (src/lib/download-names.ts).
-			'content-disposition': `attachment; filename="${datedName('united-states-documents.zip', now)}"`,
+			'content-disposition': attachment(madeName('united-states-documents.zip', now)),
 			'cache-control': 'no-store'
 		}
 	});

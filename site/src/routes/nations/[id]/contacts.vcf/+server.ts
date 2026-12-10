@@ -4,6 +4,7 @@ import { displayName } from '#lib/nation-labels.ts';
 import { nations } from '#lib/server/content.ts';
 import { nationVcards } from '#lib/vcard.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
+import { attachment } from '#lib/downloads.ts';
 
 // A nation's public government office contacts as contact cards (src/lib/vcard.ts), from its
 // page's Download menu. Trevor asked for them on Nov. 23, 2026. A withdrawn page shows no
@@ -20,7 +21,7 @@ export const GET: RequestHandler = ({ params }) => {
 	return new Response(nationVcards(displayName(record.names.official), cards, `/nations/${record.id}`), {
 		headers: {
 			'content-type': 'text/vcard; charset=utf-8',
-			'content-disposition': `attachment; filename="${record.id}-contacts.vcf"`
+			'content-disposition': attachment(`${record.id}-contacts.vcf`)
 		}
 	});
 };

@@ -5,13 +5,13 @@
  * copies it chose to hide are left out altogether (src/lib/nation-restrictions.ts).
  */
 import { error } from '@sveltejs/kit';
-import { datedName } from '#lib/download-names.ts';
 import { citationDate } from '#lib/page-downloads.ts';
 import { documentsReadme, documentsZip, keyOfCopyPath } from '#lib/server/document-zips.ts';
 import { servedCopies } from '#lib/server/copy-list.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { copyLevels } from '#lib/server/nation-restrictions.ts';
 import type { DocumentSetList } from '#lib/offline-documents.ts';
+import { attachment, madeName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -33,7 +33,7 @@ export const GET: RequestHandler = async ({ params, url }) => {
 		headers: {
 			'content-type': 'application/zip',
 			// Named for the day it was put together (src/lib/download-names.ts).
-			'content-disposition': `attachment; filename="${datedName(`${params.id}-documents.zip`, now)}"`,
+			'content-disposition': attachment(madeName(`${params.id}-documents.zip`, now)),
 			'cache-control': 'no-store'
 		}
 	});

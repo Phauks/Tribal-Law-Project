@@ -5,6 +5,7 @@
 	// first rows; in the browser it loads every row and reads the words and
 	// filters from the address.
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import ChartBar from '@lucide/svelte/icons/chart-bar';
@@ -258,7 +259,7 @@
 					{:else}
 						Showing the first {data.firstRows.length} of {data.total.toLocaleString('en-US')} provisions. Filtering needs scripts in the browser.
 					{/if}
-					The whole list is also a <a href="/nations/recourse/provisions.csv">CSV file</a> for a spreadsheet, and <a href="/nations/recourse/provisions.json">JSON</a> for programs.
+					The whole list is also a file, .csv for a spreadsheet and .json for programs: <FileDownload label="Dispute resolution provisions" files={[{ address: '/nations/recourse/provisions.csv' }, { address: '/nations/recourse/provisions.json' }]} />
 				</p>
 			{/if}
 

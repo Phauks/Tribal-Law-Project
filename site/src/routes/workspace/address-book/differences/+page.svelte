@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { methodStatusNames } from '#lib/address-book.ts';
 	import { differenceKindNames, type DifferenceKind } from '#lib/address-book-sync.ts';
@@ -33,8 +34,7 @@
 	Office emails and phones on which the nation pages and the address book disagree. The pages show what the profiles in
 	the repository say, with their sources, as of the last build; the book is the private working list. Leaders' own
 	addresses are never on a page, so they are not compared.
-	<a href="/workspace/address-book/differences/differences.csv" download>Download the list (CSV)</a> to turn it into a
-	pull request.
+	Download the list to turn it into a pull request: <FileDownload label="Differences with the nation pages" checks={false} files={[{ address: '/workspace/address-book/differences/differences.csv', name: null }]} />
 </p>
 
 {#if form && 'problem' in form}

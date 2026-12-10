@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -52,7 +53,7 @@
 			{/each}
 		</ul>
 		<p>
-			<a href="/copies/list.csv" download>Download the full list (CSV)</a>, with each copy’s address on this site, the address it was published at, the date it was made and its SHA-256.
+			The full list, with each copy’s address on this site, the address it was published at, the date it was made and its SHA-256: <FileDownload label="The list of every document we hold" files={[{ address: '/copies/list.csv' }]} />
 		</p>
 	{/if}
 </div>

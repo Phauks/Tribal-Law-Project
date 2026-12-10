@@ -9,11 +9,11 @@
 import { strToU8, zipSync, type Zippable } from 'fflate';
 import { version } from '$app/env';
 import { buildTime } from '#lib/offline-collections.ts';
-import { datedFileName } from '#lib/download-names.ts';
 import { citationDate } from '#lib/page-downloads.ts';
 import { nations, storyRecords } from '#lib/server/content.ts';
 import { isoDate, shownExcerpts, shownFullText, shownTellings, storyIsShown } from '#lib/story-visibility.ts';
 import { verifierReadme, verifyPowerShell, verifyPowerShellName, verifyShell, verifyShellName } from '#lib/zip-verifiers.ts';
+import { attachment, savedName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 import { sha256Hex } from '#lib/hex-digest.ts';
 
@@ -82,6 +82,6 @@ export const GET: RequestHandler = async ({ fetch }) => {
 	files[verifyShellName] = strToU8(verifyShell);
 	files[verifyPowerShellName] = strToU8(verifyPowerShell);
 	return new Response(zipSync(files, { level: 6 }) as Uint8Array<ArrayBuffer>, {
-		headers: { 'content-type': 'application/zip', 'content-disposition': `attachment; filename="${datedFileName('/zip/data.zip', built)}"` }
+		headers: { 'content-type': 'application/zip', 'content-disposition': attachment(savedName({ address: '/zip/data.zip' }, built) ?? 'model-tribal-adr-code-data.zip') }
 	});
 };
