@@ -183,6 +183,11 @@ def take_lock(client) -> str | None:
             raise
     held = client.get_object(Bucket=bucket_name(), Key=LOCK_OBJECT)
     holder = json.loads(held["Body"].read())
+    if holder == json.loads(body):
+        # The first write reached the bucket but its answer was lost, so the
+        # client sent it again and the retry was refused (Dec. 10, 2026: a run
+        # stood down before its own lock and left it for seven hours).
+        return owner
     started = dt.datetime.fromisoformat(holder["started"])
     if now - started < dt.timedelta(hours=LOCK_HOURS):
         print(f"Another run ({holder['owner']}) has been updating the library since {holder['started']}: "
