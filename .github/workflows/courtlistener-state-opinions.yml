@@ -1,0 +1,49 @@
+# Temporary (removed before the pull request merges): reads CourtListener's 2026-09-30 bulk files for the
+# state and territorial courts' Indian law opinions since 2018 (corpus gap 12), streaming the opinions
+# file (about 55 GB compressed) because it does not fit a runner's disk. Uses no secrets; the results come
+# back as a workflow artifact, which the session files through scripts/caselaw/state_court_opinions.py.
+name: courtlistener state opinions
+
+on:
+  push:
+    branches: [claude/project-thread-svbdzp-state-opinions]
+    paths:
+      - ".github/workflows/courtlistener-state-opinions.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lbzip2
+          pip install -q PyYAML==6.0.3
+      - name: List the state courts' opinion clusters since 2018
+        timeout-minutes: 120
+        run: python3 scripts/caselaw/courtlistener_federal_opinions.py clusters --courts state --stream --cache cache --since 2018-01-01
+      - name: Read the opinions file
+        timeout-minutes: 210
+        run: python3 scripts/caselaw/courtlistener_federal_opinions.py opinions --courts state --stream --cache cache --work work
+      - name: Pack
+        if: always()
+        run: |
+          mkdir -p out
+          cp cache/tribal-courts.json out/ 2>/dev/null || true
+          if [ -d work ]; then rm -f work/spool.bin; tar -czf out/work.tar.gz work; fi
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: state-opinions
+          path: out/
+          retention-days: 5
+          if-no-files-found: ignore
