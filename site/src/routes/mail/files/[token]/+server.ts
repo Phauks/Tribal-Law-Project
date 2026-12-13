@@ -8,6 +8,7 @@ import { heldFileAnswer, openScannedFile } from '#lib/server/file-scans.ts';
 import { linkedFileForDownload } from '#lib/server/mail/linked-files.ts';
 import { mailContext } from '#lib/server/mail/runtime.ts';
 import { readToken } from '#lib/server/mail/tokens.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -23,12 +24,11 @@ export const GET: RequestHandler = async ({ params }) => {
 		const answer = heldFileAnswer(opened);
 		error(answer.status, answer.message);
 	}
-	const safeName = file.filename.replace(/[^\w.() -]/g, '_');
 	return new Response(opened.object.body as unknown as ReadableStream, {
 		headers: {
 			'content-type': file.media_type,
 			'content-length': String(file.size_bytes),
-			'content-disposition': `attachment; filename="${safeName}"; filename*=UTF-8''${encodeURIComponent(file.filename)}`,
+			'content-disposition': attachment(file.filename),
 			'x-content-type-options': 'nosniff',
 			'content-security-policy': "default-src 'none'; sandbox",
 			'cache-control': 'private, no-store',

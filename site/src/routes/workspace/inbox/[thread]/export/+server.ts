@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { conversationExport } from '#lib/server/mail/export.ts';
 import { mailContext } from '#lib/server/mail/runtime.ts';
-import { saveAs } from '../../download.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 import { requireThread } from '#lib/server/mail/inbox-access.ts';
 
@@ -17,7 +17,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(exported.bytes, {
 		headers: {
 			'content-type': 'application/mbox',
-			'content-disposition': saveAs(exported.filename),
+			'content-disposition': attachment(exported.filename),
 			'cache-control': 'private, no-store',
 			'x-content-type-options': 'nosniff'
 		}

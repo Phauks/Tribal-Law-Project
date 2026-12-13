@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { proofOf } from '#lib/server/nation-teams.ts';
 import { heldFileAnswer, openScannedFile } from '#lib/server/file-scans.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -22,11 +23,10 @@ export const GET: RequestHandler = async (event) => {
 	}
 	const object = opened.object;
 	// Header values must be plain ASCII; the full name goes in filename*.
-	const plainName = proof.name.replace(/[^\x20-\x7e]|["\\]/g, '_');
 	return new Response(object.body as unknown as ReadableStream, {
 		headers: {
 			'content-type': proof.type,
-			'content-disposition': `attachment; filename="${plainName}"; filename*=UTF-8''${encodeURIComponent(proof.name)}`,
+			'content-disposition': attachment(proof.name),
 			'x-content-type-options': 'nosniff',
 			'cache-control': 'no-store'
 		}

@@ -4,6 +4,7 @@ import { dataChartList } from '#lib/data-chart-list.ts';
 import { dataCharts } from '#lib/server/data-charts.ts';
 import { rowsToSpreadsheet, spreadsheetType } from '#lib/spreadsheet.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
+import { attachment } from '#lib/downloads.ts';
 
 // Each chart's table on the Data and charts page as an Excel workbook, the same columns and rows as
 // its .csv file beside it. Trevor asked on Nov. 23, 2026 that downloads offer both .csv and Excel.
@@ -19,7 +20,7 @@ export const GET: RequestHandler = ({ params }) => {
 	return new Response(rowsToSpreadsheet(columns, rows, '', chart.title) as Uint8Array<ArrayBuffer>, {
 		headers: {
 			'content-type': spreadsheetType,
-			'content-disposition': `attachment; filename="${params.table}.xlsx"`
+			'content-disposition': attachment(`${params.table}.xlsx`)
 		}
 	});
 };

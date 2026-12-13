@@ -4,6 +4,7 @@
  * the columns. Used for research/capture-index.csv, which Python's csv module
  * writes (scripts/captures/mirror_captures.py).
  */
+import { attachment } from './downloads.ts';
 export function parseCsv(text: string): Record<string, string>[] {
 	const rows: string[][] = [];
 	let row: string[] = [];
@@ -75,7 +76,7 @@ export function csvDocument(rows: readonly (readonly (string | number | null)[])
 /** A CSV file as a response. With a file name, browsers save it under that name; a private file, of people's own details, is never cached. */
 export function csvResponse(body: string, options: { fileName?: string; private?: boolean } = {}): Response {
 	const headers: Record<string, string> = { 'content-type': 'text/csv; charset=utf-8' };
-	if (options.fileName !== undefined) headers['content-disposition'] = `attachment; filename="${options.fileName}"`;
+	if (options.fileName !== undefined) headers['content-disposition'] = attachment(options.fileName);
 	if (options.private) headers['cache-control'] = 'no-store';
 	return new Response(body, { headers });
 }

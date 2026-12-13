@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import SearchableDropdown from '#lib/components/SearchableDropdown.svelte';
@@ -87,8 +88,7 @@
 </p>
 <p class="small">
 	{data.totals.contacts} contacts, {data.totals.withEmail} with an email in use, {data.totals.stale} needing a check.
-	<a href="/workspace/address-book/mailing-list.csv" download>Download the mailing list (CSV)</a>: one email per
-	contact, the preferred one in use. <a href="/workspace/address-book/differences">Differences with the nation pages</a>.
+	The mailing list, one email per contact, the preferred one in use: <FileDownload label="The mailing list" checks={false} files={[{ address: '/workspace/address-book/mailing-list.csv', name: null }]} /> <a href="/workspace/address-book/differences">Differences with the nation pages</a>.
 </p>
 
 {#if form && 'problem' in form}

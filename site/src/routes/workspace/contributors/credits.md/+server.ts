@@ -1,6 +1,7 @@
 import { creditsPage } from '#lib/credits-export.ts';
 import { confirmedCredits } from '#lib/server/contributor-profiles.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { attachment, madeName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -18,7 +19,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(page, {
 		headers: {
 			'content-type': 'text/markdown; charset=utf-8',
-			'content-disposition': 'attachment; filename="credits.md"',
+			'content-disposition': attachment(madeName('credits.md')),
 			'cache-control': 'no-store'
 		}
 	});

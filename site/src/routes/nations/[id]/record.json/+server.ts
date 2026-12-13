@@ -1,6 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import { nations } from '#lib/server/content.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
+import { attachment } from '#lib/downloads.ts';
 
 // One nation's record as JSON, for the masthead's Download menu on its page
 // (src/lib/page-downloads.ts). Only published records are built, the same ones the
@@ -16,6 +17,6 @@ export const GET: RequestHandler = ({ params }) => {
 	const withdrawn = record.review?.status === 'withdrawn-at-request';
 	const body = withdrawn ? { id: record.id, names: { official: record.names.official }, review: record.review } : record;
 	return json(body, {
-		headers: { 'content-disposition': `attachment; filename="${record.id}.json"` }
+		headers: { 'content-disposition': attachment(`${record.id}.json`) }
 	});
 };

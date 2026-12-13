@@ -11,6 +11,7 @@
  * always downloaded. Nothing is served until its virus check allows it, for
  * the very bytes that were checked (site/SCANNING.md).
  */
+import { contentDisposition } from '#lib/downloads.ts';
 import { error } from '@sveltejs/kit';
 import type { R2Bucket, R2Object, R2ObjectBody } from '@cloudflare/workers-types/index.ts';
 import type { UploadKind } from '#lib/uploads.ts';
@@ -46,11 +47,9 @@ export async function serveUploadFile(
 	if (!mayServe(options.scan, stored)) error(409, 'This file is held until the virus check passes.');
 
 	const inline = options.inline && mayShowInline(file.kind);
-	// Header values must be plain ASCII; the full name goes in filename*.
-	const plainName = file.name.replace(/[^\x20-\x7e]|["\\]/g, '_');
 	const headers = new Headers({
 		'content-type': inline ? file.mediaType : 'application/octet-stream',
-		'content-disposition': `${inline ? 'inline' : 'attachment'}; filename="${plainName}"; filename*=UTF-8''${encodeURIComponent(file.name)}`,
+		'content-disposition': contentDisposition(file.name, inline ? 'inline' : 'attachment'),
 		'content-security-policy': "default-src 'none'; img-src 'self'; media-src 'self'; sandbox",
 		'x-content-type-options': 'nosniff',
 		'cross-origin-resource-policy': 'same-origin',

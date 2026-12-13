@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import {
@@ -64,7 +65,7 @@
 	</p>
 	{#if data.canExport}
 		<p>
-			<a class="button button-quiet" href="/workspace/contributors/credits.md" download>Download the book’s Credits page</a>
+			<FileDownload label="The book’s Credits page" text="Download the book’s Credits page" checks={false} files={[{ address: '/workspace/contributors/credits.md', name: null }]} />
 		</p>
 		<p class="small muted">
 			Before each edition, ask everyone credited to check their credit, then download this file and add

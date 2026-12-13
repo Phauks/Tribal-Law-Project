@@ -10,6 +10,7 @@ import type { Profile } from './contributor-profiles.ts';
 import { activityStatement } from './activity-log.ts';
 import { forgetScan, storeSentFile } from './file-scans.ts';
 import { newIdentifier, now } from './identifiers.ts';
+import { attachment } from '#lib/downloads.ts';
 
 /** The kinds of file accepted, by extension, with the type each is served as. */
 const documentTypes: Record<string, string> = {
@@ -105,7 +106,7 @@ export function documentResponse(object: { body: unknown; httpMetadata?: { conte
 	return new Response(object.body as ReadableStream, {
 		headers: {
 			'content-type': object.httpMetadata?.contentType ?? 'application/octet-stream',
-			'content-disposition': `attachment; filename="${fileName.replace(/[^\x20-\x7e]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(fileName)}`,
+			'content-disposition': attachment(fileName),
 			'cache-control': 'private, no-store',
 			'x-content-type-options': 'nosniff'
 		}

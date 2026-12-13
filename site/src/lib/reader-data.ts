@@ -10,6 +10,7 @@
  *
  * This module must work in the browser and in Node (for tests).
  */
+import { madeName } from './downloads.ts';
 import { parsePrintOptions, type PrintOptions } from './print-options.ts';
 import { parseSettings, parseTheme, type ReadingSettings, type Theme } from './reading-settings.ts';
 import { readStarredItems, type StarredItem } from './starred-items.ts';
@@ -62,7 +63,7 @@ export function buildReaderData(
 
 /** The file name for an export, with the day it was made: model-tribal-adr-code-data-2026-11-22.json. */
 export function readerDataFileName(now = new Date()): string {
-	return `model-tribal-adr-code-data-${now.toISOString().slice(0, 10)}.json`;
+	return madeName('model-tribal-adr-code-data.json', now);
 }
 
 /**
