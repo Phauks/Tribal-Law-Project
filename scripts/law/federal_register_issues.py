@@ -92,7 +92,7 @@ QUERIES = {
 WORD = re.compile(r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">(.*?)</word>')
 PAGE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">')
 # The filing line. OCR turns "Doc." into "Doe." or "D oc," and drops the brackets now and then.
-FILED = re.compile(r"F\s*\.?\s*R\s*\.?\s*(?:(D\s*o\s*[ce]\s*[.,:;]?)\s*)?(\d)\s*(\d)\s*[-–—~]\s*([\dlIO](?:\s?[\dlIO]){0,5})(\s*[;,:.]?\s*[FP]\s*[iIlU1]\s*[lI1i]?\s*e\s*d)?", re.I)
+FILED = re.compile(r"F\s*\.?\s*R\s*\.?\s*(?:(D\s*o\s*[ce]\s*[.,:;]?)\s*)?(\d)\s*(\d)\s*[-–—~]\s*([\dlIO](?:\s?[\dlIO]){0,5})(\s*[;,:.]?\s*[FP]\s*[iIlU1í]\s*[lI1i]?\s*[eqoc]\s*d)?", re.I)
 TIME = re.compile(r"^\d{3,4}[ap]m")  # matched against a short line's letters and digits only: "8 :5 1 a .m .]"
 # Pages that hold no documents: contents, reader aids, lists of parts affected and of public laws.
 MATTER = re.compile(r"contents|readeraids|cfrpartsaffected|listofcfrparts|listofpubliclaws|selectedsubjects|"
@@ -236,23 +236,26 @@ def read_issue(pdf: Path) -> list[dict]:
             page["number"] = None
     offset = 0 if confirmed else None
     for i, page in enumerate(read):
-        page["matter"] = bool(MATTER.search(squash(page["head"]))) or (
+        leaders = sum(1 for line in page["lines"] if LEADER.search(line))
+        page["matter"] = bool(MATTER.search(squash(page["head"]))) or leaders >= min(20, max(8, 0.25 * len(page["lines"]))) or (
             offset is not None and page["number"] is None and bool(re.search(r"^[ivxlcI1l]{1,5}$|\b[IVXL]{1,5}\b", page["head"])))
     return read
 
 # ---------------------------------------------------------------- telling documents about Indian affairs
 
 OFFICES = re.compile(
-    r"officeofindianaffairs|bureauofindianaffairs|indianaffairsbureau|indianaffairsoffice|commissionerofindianaffairs|"
+    r"officeofindianaffairs|bureauofindianaffairs|commissionerofindianaffairs|"
     r"assistantsecretaryindianaffairs|deputyassistantsecretaryindianaffairs|indianhealthservice|divisionofindianhealth|"
     r"indianclaimscommission|indianartsandcraftsboard|navajoandhopiindianrelocation|officeofindianeducation|"
     r"administrationfornativeamericans|nationalindiangamingcommission|indianhealthfacilities|title25indians|"
     r"chapteribureauofindianaffairs|chapteriofficeofindianaffairs|25cfr")
 # "Indian" as in Native nations, not Indiana, Indian Head, the Indian Ocean or the West Indies.
 NOT_NATIVE = re.compile(r"indiana|indianhead|indianocean|westindian|eastindian|indianapolis|indianola|indiantown|indianriver|"
-                        r"indianrupee|indiangovernmentofindia|indianfood|indianjute|indianmills")
+                        r"indianrupee|indiangovernmentofindia|indianfood|indianjute|indianmills|indianpoint|indiansummer|indianink|indiancreekcoal")
 TERMS = re.compile(r"indians?|tribes?|tribal|alaskanatives?|nativeamericans?|rancheria|eskimos?|aleuts?(?!ian)")
 HEADING = re.compile(r"\b(indians?|tribes?|tribal|alaska natives?|native americans?|rancheria|pueblos? of|eskimos?)\b", re.I)
+# A contents or index line: dotted or ruled leaders, then a page number.
+LEADER = re.compile(r"(\.\s?){4,}\s*\d|_{4,}\s*\d|(-\s?){5,}\s*\d")
 TRAILING_NUMBER = re.compile(r"[.\s_-]{2,}\d{1,5}\s*$|\s\d{3,5}\s*$")
 
 
@@ -272,7 +275,7 @@ def heading_of(lines: list[str]) -> list[str]:
         stripped = line.strip()
         if not stripped or (not head and (re.match(r"^bi\w{2,3}ngcode", squash(stripped)) or len(TIME.findall(squash(stripped))) and len(stripped) < 25)):
             continue  # the billing code and the end of the filing line above, printed before the document
-        if re.match(r"^(AGENCY|ACTION|SUMMARY)\s*:", stripped) or (len(head) >= 3 and re.search(r"[a-z]{3,}\.\s*$", stripped) and len(stripped) > 45):
+        if re.match(r"^(agency|action|summary)$", squash(stripped.split(":")[0])) and ":" in stripped or (len(head) >= 3 and re.search(r"[a-z]{3,}\.\s*$", stripped) and len(stripped) > 45):
             break
         head.append(stripped)
         if len(head) >= 14:
@@ -291,11 +294,9 @@ def classify(lines: list[str]) -> tuple[str, str, int]:
     named = [h for h in head if HEADING.search(h) and not NOT_NATIVE.search(squash(h))]
     if named:
         return "subject", "heading: " + named[0][:80], count
-    if count >= 3:
+    words = max(1, len(" ".join(lines).split()))
+    if count >= 10 or (count >= 3 and count * 1000 / words >= 0.5):
         return "subject", f"names Indians or tribes {count} times", count
-    named_office = OFFICES.search(squash(" ".join(lines)))
-    if named_office and named_office.group(0) != "25cfr":
-        return "subject", "names " + named_office.group(0), count
     if count >= 1:
         return "mention", f"names Indians or tribes {count} times", count
     return "", "", count
@@ -328,7 +329,8 @@ def documents(read: list[dict], year: int) -> list[dict]:
         if not match:
             i += 1
             continue
-        if not (match.group(1) or match.group(5)):
+        # The filing word, or a bracketed line: "In F.R. Doc. 68-5171 appearing at page ..." in a correction is not a filing line.
+        if not (match.group(5) or (match.group(1) and re.match(r"^\W{0,3}[\[(|{]", lines[i]))):
             i += 1
             continue
         prefix = int(match.group(2) + match.group(3))
@@ -344,8 +346,9 @@ def documents(read: list[dict], year: int) -> list[dict]:
             # The issue's first document follows the masthead and contents: drop their short lines ending in page numbers.
             while body and (TRAILING_NUMBER.search(body[0]) or len(body[0]) < 4):
                 body.pop(0)
-            last = max((k for k, line in enumerate(body[:200]) if TRAILING_NUMBER.search(line)), default=-1)
-            body = body[last + 1:] if last >= 0 and last < len(body) - 5 else body
+            listed = [k for k, line in enumerate(body[:int(len(body) * 0.6)]) if TRAILING_NUMBER.search(line)]
+            if len(listed) >= 5:
+                body = body[listed[-1] + 1:]
         filed_text = " ".join(lines[i:end + 1])
         document = f"{prefix:02d}-{int(number)}"
         first_page, last_page = places[start] if start < len(places) else places[i], places[end]
@@ -511,6 +514,252 @@ def cut(args) -> None:
               f"{kept} kept, {time.time() - began:.0f} s", flush=True)
 
 
+# ---------------------------------------------------------------- storing and records
+
+SESSION = "2026-12-13-federal-register-1936-1993"
+SCRIPT = "scripts/law/federal_register_issues.py"
+SOURCES = ROOT / "content/sources"
+MONTHS = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
+RIGHTS = {"status": "no-permission-needed", "basis": "us-government-work",
+          "basis_note": "A work of the United States government, not subject to copyright (17 U.S.C. § 105).",
+          "redistribution": True}
+GENRES = {"Rule": "Rule", "Proposed rule": "Proposed Rule", "Notice": "Notice", "Presidential document": "Presidential Document",
+          "Sunshine Act meeting": "Notice"}
+# Heading lines that name the agency, the Code part, an order number, a date or the issue's part, not the subject.
+NOT_TITLE = re.compile(r"^(department|title\d|chapter[ivx\d]|subchapter|part[ivx]+$|\d+cfr|billingcode|agency|action|"
+                       r"monday|tuesday|wednesday|thursday|friday|saturday|federalregister|rulesandregulations|notices|proposedrule)")
+OFFICE_LINE = re.compile(r"^(officeof|bureauof|indianaffairs|indianhealth|commissionerof|assistantsecretary|publichealthservice|"
+                         r"healthservicesadministration|nationalindiangaming|indianclaims|indianartsandcrafts)")
+DATE_LINE = re.compile(r"^(jan|feb|mar|apr|may|june|july|aug|sept|oct|nov|dec)[a-z]*\d{1,2}\d{4}$")
+AUTHORS = [
+    (r"officeofindianaffairs|indianaffairsoffice", "U.S. Department of the Interior, Office of Indian Affairs"),
+    (r"bureauofindianaffairs|indianaffairsbureau|assistantsecretaryindianaffairs|commissionerofindianaffairs|title25indians",
+     "U.S. Department of the Interior, Bureau of Indian Affairs"),
+    (r"indianhealthservice|divisionofindianhealth|indianhealthfacilities", "Indian Health Service"),
+    (r"indianclaimscommission", "Indian Claims Commission"),
+    (r"indianartsandcraftsboard", "U.S. Department of the Interior, Indian Arts and Crafts Board"),
+    (r"navajoandhopiindianrelocation", "Navajo and Hopi Indian Relocation Commission"),
+    (r"officeofindianeducation", "Office of Indian Education"),
+    (r"administrationfornativeamericans", "U.S. Department of Health and Human Services, Administration for Native Americans"),
+    (r"nationalindiangamingcommission", "National Indian Gaming Commission"),
+]
+
+
+SHORT_WORDS = {"a", "an", "and", "as", "at", "by", "for", "i", "in", "is", "it", "of", "on", "or", "to", "the", "be", "no", "so", "we"}
+SUB_AGENCY = re.compile(r"^(?:[A-Z][\w.,'&-]*\s+){0,6}(?:Administration|Service|Commission|Bureau|Office|Agency|Board|Corps|Survey|Council|Division)\.?$")
+
+
+def mend(text: str) -> str:
+    """Undo the scans' letter spacing: "A u t h o r it y" and "B u re a u O rd er" become "Authority" and "Bureau Order"."""
+    tokens, out, run = text.split(), [], []
+
+    def flush():
+        if len(run) >= 3:
+            joined = "".join(run)
+            out.append(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", joined))
+        else:
+            out.extend(run)
+        run.clear()
+
+    for token in tokens:
+        if len(token) <= 2 and token.isalpha() and token.lower() not in SHORT_WORDS - {"a", "i"} or (len(token) == 1 and token.isalpha()):
+            run.append(token)
+        else:
+            flush()
+            out.append(token)
+    flush()
+    text = " ".join(out)
+    # A capital left alone before the rest of its word: "F lorence" -> "Florence" (not "A new").
+    return re.sub(r"\b([B-HJ-Z]) ([a-z]{2,})\b", r"\1\2", text)
+
+
+def tidy(text: str) -> str:
+    text = re.sub(r"(\w)[\u00ad-]\s+(?=[a-z])", r"\1", text)  # words broken across lines
+    text = re.sub(r"\s+", " ", mend(text)).strip(" .;:,")
+    return text
+
+
+def title_of(heading: list[str]) -> str:
+    """The subject lines of the heading, without the agency, Code part, order number and date lines."""
+    kept, skipped_last = [], ""
+    for line in heading:
+        line = line.strip()
+        letters = squash(line)
+        if re.match(r"^(agency|action|summary|crossreference)", letters) or (kept and DATE_LINE.match(letters)):
+            break
+        continuation = skipped_last and (re.search(r"(\b(and|of|the|for|on)|[\u00ad-])\s*$", skipped_last, re.I) or line[:1].islower()
+                                         or (len(line.split()) <= 3 and ("departmentof" in squash(skipped_last) or OFFICE_LINE.match(squash(skipped_last))
+                                                                         or NOT_TITLE.match(squash(skipped_last)))))
+        agency = ("departmentof" in letters or OFFICE_LINE.match(letters) or NOT_TITLE.match(letters) or DATE_LINE.match(letters)
+                  or line.startswith(("[", "(")) or re.search(r"[ap]\s*\.?\s*m\s*\.?\s*[\]}]", line) or len(letters) < 3
+                  or (not kept and SUB_AGENCY.match(tidy(line))))
+        if not kept and (agency or continuation):
+            skipped_last = f"{skipped_last} {line}" if continuation else line
+            continue
+        if kept and (NOT_TITLE.match(letters) or line.startswith("[")):
+            continue
+        if kept and (re.match(r"^(These|This|The|On|In|Pursuant|By|Notice is|Under|Effective|Section|Sec\.)\b", line) or line.endswith("\u00ad")):
+            break  # the first sentence of the document's text
+        kept.append(line)
+        skipped_last = ""
+        if len(kept) >= 5:
+            break
+    title = tidy(" ".join(kept))
+    return title[:300] if title else ""
+
+
+def author_of(heading: list[str]) -> str:
+    """An Indian affairs office named in the heading, else the department that heads it."""
+    words = squash(" ".join(heading[:8]))
+    for pattern, name in AUTHORS:
+        if re.search(pattern, words):
+            return name
+    for index, line in enumerate(heading[:6]):
+        found = re.search(r"department\s+of\s+(.*)$", line, re.I)
+        if found:
+            rest = found.group(1)
+            if re.search(r"(\b(and|of|the)|[\u00ad-])\s*$", rest, re.I) and index + 1 < len(heading):
+                rest += " " + heading[index + 1]
+            rest = tidy(rest)
+            name = " ".join(word if word.lower() not in {"and", "of", "the"} else word.lower() for word in rest.title().split())
+            return f"U.S. Department of {name}" if name else ""
+    return ""
+
+
+def kept_documents(results: Path) -> list[dict]:
+    """Every kept document in the downloaded results, with its issue."""
+    found = []
+    for path in sorted(results.rglob("issues/*.json")):
+        issue = json.loads(path.read_text(encoding="utf-8"))
+        for document in issue.get("documents", []):
+            if document["tier"] in ("office", "subject"):
+                document = dict(document, package=issue["package"], folder=str(path.parent.parent))
+                found.append(document)
+    return found
+
+
+def record_key(document: dict) -> str:
+    return "federal-register-" + re.sub(r"[^a-z0-9]+", "-", document["document"].lower()).strip("-")
+
+
+def file(args) -> None:
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import mirror_captures  # noqa: E402
+
+    results = Path(args.results)
+    rows = mirror_captures.load_index()
+    filed = {row["key"] for row in rows}
+    s3 = mirror_captures.client()
+    bucket = mirror_captures.bucket_name()
+    manifest = {row["id"]: row for row in read_manifest()}
+    added = failed = 0
+    for path in sorted(results.rglob("issues/*.json")):
+        issue = json.loads(path.read_text(encoding="utf-8"))
+        row = manifest.get(issue["package"])
+        if row is not None:
+            kept = [d for d in issue.get("documents", []) if d["tier"] in ("office", "subject")]
+            row.update({"status": issue["status"], "http_status": str(issue.get("http_status") or ""), "bytes": str(issue.get("bytes") or ""),
+                        "sha256": issue.get("sha256", ""), "fetched": issue.get("fetched", ""),
+                        "note": issue.get("note") or f"{len(issue.get('documents', []))} documents read, {len(kept)} kept"})
+    for document in kept_documents(results):
+        folder, number = Path(document["folder"]), document["document"]
+        year, link = document["package"][3:7], ISSUE_PDF.format(document["package"])
+        first, last = document["pdf_pages"]
+        title = title_of(document["heading"]) or "Federal Register document"
+        for suffix, media in ((".pdf", "application/pdf"), (".txt", "text/plain")):
+            key = f"federal-register/{year}/{number}{suffix}"
+            local = folder / ("pdf" if suffix == ".pdf" else "text") / f"{number}{suffix}"
+            if key in filed or not local.exists():
+                continue
+            digest = mirror_captures.sha256_of(local)
+            if not mirror_captures.store(s3, bucket, key, digest=digest, content_type=media + ("; charset=utf-8" if suffix == ".txt" else ""), path=local):
+                print("verification failed", key, file=sys.stderr)
+                failed += 1
+                continue
+            obtained = (f"pages {first}-{last} of the issue {document['package']} downloaded from GovInfo, kept unchanged by {SCRIPT}" if suffix == ".pdf"
+                        else f"text layer of pages {first}-{last} of the issue {document['package']}, read column by column by {SCRIPT}")
+            rows.append(mirror_captures.index_row(
+                key=key, size=local.stat().st_size, digest=digest, media=media, topic="federal-register",
+                title=title + (" (text from the scan)" if suffix == ".txt" else ""), nations="", obtained=f"{obtained}, {dt.date.today().isoformat()}",
+                links=[link], record=record_key(document), redistribution="yes", rights="United States government work (17 U.S.C. § 105).",
+                existing_keys=filed | {f"federal-register/{year}/{number}.pdf"}))
+            filed.add(key)
+            added += 1
+    mirror_captures.write_index(rows)
+    write_manifest(list(manifest.values()))
+    print(f"filed {added} files; {failed} failed")
+
+
+def long_date(year: int, month: int, day: int) -> str:
+    return f"{MONTHS[month - 1]} {day}, {year}"
+
+
+def records(args) -> None:
+    sys.path.insert(0, str(ROOT / "scripts/law"))
+    import federal_register_documents as later  # noqa: E402
+    from nation_names import NationNames  # noqa: E402
+
+    stored = {}
+    with (ROOT / "research/capture-index.csv").open(encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row["key"].startswith("federal-register/") and re.match(r"federal-register/\d{4}/", row["key"]) and row["key"].endswith(".pdf"):
+                stored[row["records"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
+    existing = later.existing_records()
+    names = NationNames()
+    written = skipped = 0
+    for document in kept_documents(Path(args.results)):
+        key = record_key(document)
+        if document["document"] in existing and existing[document["document"]] != key:
+            skipped += 1
+            continue  # a record that already covers the document (a recognition list, say) keeps it
+        path = SOURCES / "f" / f"{key}.yaml"
+        if path.exists() and SESSION not in path.read_text(encoding="utf-8"):
+            skipped += 1
+            continue
+        year, month, day = (int(part) for part in document["package"][3:].split("-"))
+        volume = year - 1935
+        text_path = Path(document["folder"]) / "text" / f"{document['document']}.txt"
+        text = text_path.read_text(encoding="utf-8") if text_path.exists() else ""
+        found_heading = not document["document"].startswith("page-")
+        title = (title_of(document["heading"]) if found_heading else "") or "Federal Register document (heading not read from the scan)"
+        author = author_of(document["heading"]) if found_heading else ""
+        link = ISSUE_PDF.format(document["package"])
+        page = document.get("page")
+        citation = {"type": "legislation", "title": title, "container-title": "Federal Register", "container-title-short": "Fed. Reg.",
+                    "volume": str(volume)}
+        if page:
+            end = document.get("end_page")
+            citation["page"] = f"{page}-{end}" if end and end != page else str(page)
+        if author:
+            citation["author"] = [{"literal": author}]
+        if not document["document"].startswith("page-"):
+            citation["number"] = f"FR Doc. {document['document']}"
+        if document.get("genre") in GENRES:
+            citation["genre"] = GENRES[document["genre"]]
+        citation.update({"URL": link, "issued": {"date-parts": [[year, month, day]]}, "accessed": {"date-parts": [[2026, 12, 13]]}})
+        where = f"{volume} Fed. Reg. {page:,}" if page and page >= 10000 else f"{volume} Fed. Reg. {page}" if page else f"{volume} Fed. Reg."
+        why = {"office": "issued by an Indian affairs office or amending 25 C.F.R.", "subject": "about Indians or tribes"}[document["tier"]]
+        notes = (f"Indigo Book citation: {title}, {where} ({long_date(year, month, day)}). "
+                 f"Cut from the day's issue on GovInfo ({document['package']}, pages {document['pdf_pages'][0]}-{document['pdf_pages'][1]} of the scan), "
+                 f"kept because it is {why} ({document['why']}). Title, author, kind and page read from the scan's text by {SCRIPT}; "
+                 "the scan's text has reading errors, and the title, page and kind have not been checked by a person (Unverified).")
+        record = {"key": key, "kind": "federal-register-notice", "citation": citation, "original_link": link, "retrieved": "2026-12-13"}
+        if key in stored:
+            record["file"] = stored[key]
+        record["rights"] = RIGHTS
+        record["jurisdictions"] = [{"level": "federal"}]
+        nations = names.find(f"{title}. {text[:4000]}")
+        if nations:
+            record["tribes"] = nations
+        record.update({"access": {"open": True, "pull_from": ["free-web"]}, "found_in": [SESSION], "notes": notes,
+                       "review": {"status": "unverified", "by": SCRIPT, "date": "2026-12-13",
+                                  "checks": [{"check": "citation", "result": "missing",
+                                              "detail": f"Read from the scanned issue {document['package']} by script; not compared with the printed page"}]}})
+        path.write_text(later.dump(record), encoding="utf-8")
+        written += 1
+    print(f"wrote {written} records; {skipped} documents already had a record")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -520,8 +769,10 @@ def main() -> None:
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--issues", nargs="*")
+    for name in ("file", "records"):
+        sub.add_parser(name).add_argument("--results", required=True, help="the folder the workflow artifacts were unpacked into")
     args = parser.parse_args()
-    {"plan": plan, "cut": cut}[args.command](args)
+    {"plan": plan, "cut": cut, "file": file, "records": records}[args.command](args)
 
 
 if __name__ == "__main__":
