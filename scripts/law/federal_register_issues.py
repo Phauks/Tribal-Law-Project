@@ -176,7 +176,7 @@ def gutters(width: float, height: float, words: list) -> list[float] | None:
     return found
 
 
-def read_issue(pdf: Path) -> list[dict]:
+def read_issue(pdf: Path, year: int = 1993) -> list[dict]:
     """Each page's running head, printed page number (if any) and lines in reading order."""
     pages = words_of(pdf)
     split = [running_head(h, words) for _, h, words in pages]
@@ -223,6 +223,7 @@ def read_issue(pdf: Path) -> list[dict]:
         if agreed:
             confirmed[i] = min(agreed)
     for i, page in enumerate(read):
+        page["own"] = i in confirmed
         if i in confirmed:
             page["number"] = i + confirmed[i]
             continue
@@ -237,7 +238,10 @@ def read_issue(pdf: Path) -> list[dict]:
     offset = 0 if confirmed else None
     for i, page in enumerate(read):
         leaders = sum(1 for line in page["lines"] if LEADER.search(line))
-        page["matter"] = bool(MATTER.search(squash(page["head"]))) or leaders >= min(20, max(8, 0.25 * len(page["lines"]))) or (
+        # Pages of leaders (reminders, lists of parts affected) hold no documents from 1972 on; before then the contents
+        # box shares the masthead page with documents.
+        listing = year >= 1972 and not page["own"] and leaders >= min(20, max(8, 0.25 * len(page["lines"])))
+        page["matter"] = bool(MATTER.search(squash(page["head"]))) or listing or (
             offset is not None and page["number"] is None and bool(re.search(r"^[ivxlcI1l]{1,5}$|\b[IVXL]{1,5}\b", page["head"])))
     return read
 
@@ -314,11 +318,24 @@ def genre_of(head: str) -> str:
 def documents(read: list[dict], year: int) -> list[dict]:
     """The issue's documents: each one's filing line, pdf pages, printed pages and lines."""
     found, lines, places = [], [], []
+    # From about 1972 an issue opens with a cover of highlights and pages of contents and reminders before the first
+    # document: start at the first page with a running head of its own, after the section's opening note.
+    opening = 0
+    first_body = next((i for i, page in enumerate(read) if not page["matter"] and (page["own"] or genre_of(page["head"]))), 0)
+    front = read[:first_body]
+    if (front and len(front[0]["lines"]) < 80 and not any(FILED.search(line) for page in front for line in page["lines"])
+            and any(re.search(r"highlights|contents|reminders|justreleased", squash(" ".join(page["lines"][:60]))) for page in front)):
+        opening = first_body
     for index, page in enumerate(read):
-        if page["matter"]:
+        if page["matter"] or index < opening:
             continue
-        for line in page["lines"]:
-            # A contents-like line (short, ending in a page number) at the top of the issue is not part of a document.
+        page_lines = page["lines"]
+        if index == opening and opening:
+            note = next((k for k, line in enumerate(page_lines[:40]) if "thissectionofthefederalregistercontains" in squash(" ".join(page_lines[k:k + 2]))), None)
+            if note is not None:
+                ends = next((k for k in range(note, min(len(page_lines), note + 12)) if re.search(r"(issue|sale|week|order|month)s?\.\s*$", page_lines[k])), note + 3)
+                page_lines = page_lines[ends + 1:]
+        for line in page_lines:
             lines.append(line)
             places.append(index)
     start = 0
@@ -342,11 +359,12 @@ def documents(read: list[dict], year: int) -> list[dict]:
             continue
         end = i + 1 if i + 1 < len(lines) and len(lines[i + 1]) < 25 and TIME.match(squash(lines[i + 1])) else i
         body = lines[start:i]
-        if found == []:
+        if found == [] and not opening:
             # The issue's first document follows the masthead and contents: drop their short lines ending in page numbers.
             while body and (TRAILING_NUMBER.search(body[0]) or len(body[0]) < 4):
                 body.pop(0)
-            listed = [k for k, line in enumerate(body[:int(len(body) * 0.6)]) if TRAILING_NUMBER.search(line)]
+            near = sum(1 for k in range(start, i) if places[k] <= places[start] + 1)  # the masthead pages only
+            listed = [k for k, line in enumerate(body[:min(near, int(len(body) * 0.6))]) if TRAILING_NUMBER.search(line)]
             if len(listed) >= 5:
                 body = body[listed[-1] + 1:]
         filed_text = " ".join(lines[i:end + 1])
@@ -382,7 +400,7 @@ def cut_issue(package: str, pdf: Path, out: Path) -> dict:
     from pypdf import PdfReader, PdfWriter
 
     year = int(package[3:7])
-    read = read_issue(pdf)
+    read = read_issue(pdf, year)
     reader = None
     results = []
     for document in documents(read, year):
