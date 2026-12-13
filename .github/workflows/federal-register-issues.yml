@@ -1,0 +1,68 @@
+# Cuts the Indian affairs documents out of the Federal Register's daily
+# issues of 1936-1993, for scripts/law/federal_register_issues.py. Runs when
+# a branch other than main changes the request file
+# research/acquisition/federal-register-1936-1993/request.json. Uses no
+# secrets: the issues come from GovInfo, and each shard's results and cut
+# documents come back as workflow artifacts kept for five days, which the
+# session stores in the bucket. Temporary: removed before the branch merges.
+name: federal register issues
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "research/acquisition/federal-register-1936-1993/request.json"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.pick.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: pick
+        run: |
+          echo "shards=$(python3 -c "import json; r=json.load(open('research/acquisition/federal-register-1936-1993/request.json')); print(json.dumps(list(range(1 if r.get('issues') else r['shards']))))")" >> "$GITHUB_OUTPUT"
+
+  cut:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          pip install -q pypdf==6.17.0
+      - name: Cut the shard's issues
+        timeout-minutes: 330
+        run: |
+          request=research/acquisition/federal-register-1936-1993/request.json
+          issues=$(python3 -c "import json; print(' '.join(json.load(open('$request')).get('issues', [])))")
+          if [ -n "$issues" ]; then
+            python3 scripts/law/federal_register_issues.py cut --issues $issues --out results
+          else
+            shards=$(python3 -c "import json; print(json.load(open('$request'))['shards'])")
+            python3 scripts/law/federal_register_issues.py cut --shard ${{ matrix.shard }} --shards "$shards" --out results
+          fi
+          rm -rf results/scratch
+      # Keeps whatever was cut, even when the step failed or ran out of time.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: federal-register-${{ matrix.shard }}
+          path: results/
+          retention-days: 5
+          if-no-files-found: ignore
