@@ -1,0 +1,42 @@
+# TEMPORARY: removed before the branch's pull request merges.
+# Visits Native nations' own websites for their codes and constitutions
+# (scripts/law/nation_site_documents.py crawl), in shards. Uses no secrets: the
+# files come back as workflow artifacts, which the session checks, stores in
+# the bucket and indexes.
+name: nation site documents
+
+on:
+  push:
+    branches: [claude/project-thread-wfsn90]
+    paths:
+      - "research/acquisition/nation-sites/run.json"
+
+permissions:
+  contents: read
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q requests==2.32.5 beautifulsoup4==4.14.2 PyYAML==6.0.3
+      - name: Visit the shard's sites
+        timeout-minutes: 330
+        run: python3 scripts/law/nation_site_documents.py crawl --out crawl --shard ${{ matrix.shard }} --shards 20 --workers 6 --minutes 300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crawl-${{ matrix.shard }}
+          path: crawl/
+          retention-days: 5
+          if-no-files-found: ignore
