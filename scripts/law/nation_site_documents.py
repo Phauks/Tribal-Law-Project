@@ -76,6 +76,7 @@ DEPTH_LIMIT = 4           # links followed from the home page
 FILE_LIMIT = 400          # candidate files downloaded from one site
 FILE_BYTES_LIMIT = 80_000_000
 MIN_DELAY = 1.0           # seconds between requests to one host
+SITE_MINUTES = 40         # time to read one site's pages before downloading what it found
 
 SKIPPED_DOMAINS = {"facebook.com", "m.facebook.com", "instagram.com", "twitter.com", "x.com", "linkedin.com", "youtube.com"}
 CODE_PUBLISHERS = ("ecode360.com", "municode.com", "codepublishing.com", "amlegal.com", "codelibrary.amlegal.com",
@@ -236,7 +237,7 @@ class Visit:
         wait = self.last.get(host, 0) + self.delay - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        for attempt in range(4):
+        for attempt in range(4 if stream else 2):
             try:
                 response = self.session.get(url, timeout=timeout, stream=stream, allow_redirects=True)
             except Exception:  # noqa: BLE001 - network trouble: retry, then give up on this address
@@ -375,7 +376,8 @@ class Visit:
                     push(url, url, 2)
 
         pages = 1
-        while queue and pages < PAGE_LIMIT:
+        stop_reading = time.monotonic() + SITE_MINUTES * 60
+        while queue and pages < PAGE_LIMIT and time.monotonic() < stop_reading:
             queue.sort(key=lambda item: (item[0], item[1]))
             _score, depth, url, _text = queue.pop(0)
             response = self.get(url)
@@ -570,43 +572,54 @@ def opening_text(path: Path) -> str:
     return ""
 
 
-KIND_PATTERNS = [
-    ("constitution", re.compile(r"\bconstitution\b", re.I)),
+LINK_KINDS = [
+    ("constitution", re.compile(r"\bconstitution", re.I)),
+    ("court-rules", re.compile(r"rules of (civil|criminal|appellate|court|evidence|procedure)|court rules|rules of the court", re.I)),
+    ("ordinance", re.compile(r"\bordinance", re.I)),
+    ("code", re.compile(r"\bcodes?\b|\btitle[ _-]*[0-9ivx]+\b|\bchapter[ _-]*[0-9]+|codified|law[ _-]and[ _-]order", re.I)),
     ("bylaws", re.compile(r"\bby-?\s?laws\b", re.I)),
-    ("charter", re.compile(r"corporate charter|\bcharter\b", re.I)),
-    ("court-rules", re.compile(r"rules of (civil|criminal|appellate|court|evidence|procedure)|court rules", re.I)),
-    ("code", re.compile(r"\b(tribal|law and order|nation(al)?|band|tribe'?s?)\s+code\b|\bcode of (laws|ordinances|justice)\b|\btitle\s+[0-9ivx]+\b|\bchapter\s+[0-9]+\b|\bcodified\b", re.I)),
+    ("charter", re.compile(r"\bcharter\b", re.I)),
+    ("statute", re.compile(r"\b(act|statute|laws?)\b", re.I)),
+]
+TEXT_KINDS = [
+    ("constitution", re.compile(r"^\W*(the\s+)?(revised\s+|amended\s+)?constitution\b|\bconstitution and by-?\s?laws\b", re.I | re.M)),
+    ("charter", re.compile(r"corporate charter", re.I)),
+    ("court-rules", re.compile(r"rules of (civil|criminal|appellate|court|evidence|procedure)", re.I)),
     ("ordinance", re.compile(r"\bordinance\b", re.I)),
-    ("statute", re.compile(r"\b(act|statute|law)\b", re.I)),
+    ("code", re.compile(r"\bcode\b|\btitle\s+[0-9ivx]+\b|\bchapter\s+[0-9]+\b|\bcodified\b", re.I)),
+    ("bylaws", re.compile(r"\bby-?\s?laws\b", re.I)),
 ]
 NOT_LAW = re.compile(r"newsletter|meeting minutes|agenda|job (description|announcement)|application for|annual report|"
-                     r"request for proposals|invitation to bid|press release|budget|audit report|employment", re.I)
+                     r"request for proposals|invitation to bid|press release|budget|audit report|employment opportunit", re.I)
 
 
 def classify_one(path: Path, link_text: str, url: str) -> tuple[str, str, str]:
-    """(kind, title, why) from the file's opening text, then its link text and address."""
+    """(kind, title, why): the nation's own label for the file first (its link text and file name), then the file's
+    opening text. The crawl kept only files whose link, name or page names a governing document, so a file that says
+    nothing more is counted as part of a code."""
     text = opening_text(path) if path.exists() else ""
     head = " ".join(text[:2500].split())
     words = f"{link_text} {urllib.parse.unquote(Path(urllib.parse.urlparse(url).path).name)}"
-    kind = ""
-    for name, pattern in KIND_PATTERNS:
-        if pattern.search(head[:1200]):
-            kind = name
+    kind, why = "", ""
+    for name, pattern in LINK_KINDS:
+        if pattern.search(words):
+            kind, why = name, "link text or file name"
             break
-    why = "opening text"
     if not kind:
-        for name, pattern in KIND_PATTERNS:
-            if pattern.search(words):
-                kind, why = name, "link text"
+        for name, pattern in TEXT_KINDS:
+            if pattern.search(text[:1500]):
+                kind, why = name, "opening text"
                 break
-    if NOT_LAW.search(head[:600]) and kind not in ("constitution", "code"):
+    if not kind:
+        kind, why = "code", "listed with the nation's laws; nothing more in its name"
+    if NOT_LAW.search(head[:600]) and kind not in ("constitution", "code", "ordinance"):
         kind, why = "other", "opening text names another kind of document"
     if not head.strip():
         why += "; no text layer (scan or unreadable)"
     lines = [" ".join(line.split()) for line in text.splitlines() if len(line.strip()) > 3][:12]
     heading = next((line for line in lines if re.search(r"(?i)constitution|by-?laws|code|ordinance|title|chapter|act|law|charter|rules", line)), "")
     title = heading[:200] or link_text[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
-    return kind or "other", title, why
+    return kind, title, why
 
 
 def classify(args) -> None:
@@ -650,6 +663,245 @@ def write_manifest(out: Path, rows: list[dict]) -> None:
     print(f"{len(by_id)} manifest rows -> {MANIFEST.relative_to(ROOT)}")
 
 
+# ---------------------------------------------------------------- file and records (shared with the Library of Congress script)
+
+PROFILE_KIND = {"constitution": "constitution", "bylaws": "constitution", "charter": "corporate-charter",
+                "court-rules": "court-rules", "code": "law-code", "ordinance": "law-code", "statute": "law-code"}
+SOURCE_KIND = {"constitution": "tribal-constitution", "bylaws": "tribal-constitution", "charter": "other",
+               "court-rules": "tribal-court-rule", "code": "tribal-code", "ordinance": "tribal-code", "statute": "tribal-code"}
+MEDIA = {"pdf": "application/pdf", "doc": "application/msword", "rtf": "application/rtf",
+         "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+         "odt": "application/vnd.oasis.opendocument.text"}
+GENERIC_LINK_TEXT = re.compile(r"^(view|download|open|click|here|read|pdf|doc|link|file|more|view pdf|view doc|download pdf|read more|click here)\b.{0,12}$", re.I)
+SESSION = "2026-12-13-nation-sites"
+
+
+def slug(value: str, limit: int = 60) -> str:
+    value = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    return value[:limit].rstrip("-") or "document"
+
+
+def encoded(url: str) -> str:
+    return re.sub(r" ", "%20", url.strip())
+
+
+def mirror():
+    sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+    import capture_index  # noqa: E402
+    import mirror_captures  # noqa: E402
+    return capture_index, mirror_captures
+
+
+def file_documents(documents: list[dict]) -> dict[str, str]:
+    """Store each document's file in the bucket and add its capture index row. Each document gives path, sha256, key,
+    topic, title, nations, links, obtained, record and, optionally, rights. A file the index already holds (same SHA-256)
+    is not stored again. Gives back each SHA-256's key in the index."""
+    capture_index, mirror_captures = mirror()
+    rows = capture_index.read_rows()
+    by_sha = {row["sha256"]: row["key"] for row in rows}
+    keys = {row["key"] for row in rows}
+    s3 = mirror_captures.client()
+    bucket = mirror_captures.bucket_name()
+    added = 0
+    for document in documents:
+        if document["sha256"] in by_sha:
+            continue
+        key = document["key"]
+        if key in keys:
+            sys.exit(f"{key} is already in the capture index for another file")
+        media = MEDIA.get(Path(key).suffix.lstrip("."), "application/octet-stream")
+        if not mirror_captures.store(s3, bucket, key, digest=document["sha256"], content_type=media, path=document["path"]):
+            sys.exit(f"the bucket's copy of {key} does not match its SHA-256")
+        rows.append(mirror_captures.index_row(
+            key=key, size=Path(document["path"]).stat().st_size, digest=document["sha256"], media=media, topic=document["topic"],
+            title=document["title"], nations=";".join(document["nations"]), obtained=document["obtained"],
+            links=[encoded(link) for link in document["links"]], record=document["record"], redistribution="unknown",
+            rights=document.get("rights"), existing_keys=keys))
+        keys.add(key)
+        by_sha[document["sha256"]] = key
+        added += 1
+    capture_index.write_rows(rows)
+    print(f"{added} files stored and indexed")
+    return by_sha
+
+
+def write_source(record: dict) -> None:
+    path = SOURCES / record["key"][0] / f"{record['key']}.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(dump(record), encoding="utf-8")
+
+
+def profile_path(nation: str) -> Path:
+    found = list(TRIBES.glob(f"*/{nation}.yaml"))
+    if not found:
+        raise SystemExit(f"no profile for {nation}")
+    return found[0]
+
+
+def add_profile_documents(nation: str, entries: list[dict]) -> int:
+    """Add governing_documents entries to a profile, leaving the rest of the file as it is. An entry whose link the
+    profile already gives is left out. Gives back how many were added."""
+    path = profile_path(nation)
+    text = path.read_text(encoding="utf-8")
+    profile = yaml.safe_load(text)
+    have = {document.get("link") for document in profile.get("governing_documents") or []}
+    have |= {document.get("source") for document in profile.get("governing_documents") or []}
+    new = [entry for entry in entries if entry.get("link") not in have and entry["source"] not in have]
+    if not new:
+        return 0
+    block = yaml.safe_dump(new, sort_keys=False, allow_unicode=True, width=110)
+    lines = text.splitlines(keepends=True)
+    start = next((index for index, line in enumerate(lines) if line.rstrip() == "governing_documents:"), None)
+    if start is None:
+        text = text.rstrip("\n") + "\ngoverning_documents:\n" + block
+    else:
+        end = start + 1
+        while end < len(lines) and (lines[end].startswith((" ", "-")) or not lines[end].strip()):
+            end += 1
+        text = "".join(lines[:end]) + block + "".join(lines[end:])
+    if yaml.safe_load(text).get("governing_documents") is None:
+        raise SystemExit(f"could not add governing documents to {path}")
+    path.write_text(text, encoding="utf-8")
+    return len(new)
+
+
+def log_search(nation: str, search: dict, status: str, next_steps: str = "") -> None:
+    """Add one search to the nation's governing-documents search log (decision record 0025)."""
+    path = ROOT / "research" / "search-logs" / "governing-documents" / nation[0] / f"{nation}.yaml"
+    log = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {
+        "profile": str(profile_path(nation).relative_to(ROOT)), "topic": "governing-documents", "status": "not-searched", "searches": []}
+    if search not in log["searches"]:
+        log["searches"].append(search)
+    order = ["not-searched", "none-found", "partly-searched", "found"]
+    if order.index(status) > order.index(log["status"]):
+        log["status"] = status
+    log["last_searched"] = search["date"]
+    if next_steps:
+        log["next_steps"] = next_steps
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(dump({key: log[key] for key in ("profile", "topic", "status", "last_searched", "searches", "next_steps") if key in log}), encoding="utf-8")
+
+
+def official_name(nation: str) -> str:
+    return yaml.safe_load(profile_path(nation).read_text(encoding="utf-8"))["names"]["official"]
+
+
+def document_title(row: dict) -> str:
+    text = " ".join((row.get("link_text") or "").split())
+    if len(text.split()) >= 2 and not GENERIC_LINK_TEXT.match(text):
+        return text[:200]
+    return (row.get("title") or text or "Untitled document")[:200]
+
+
+def file_step(args) -> None:
+    out = Path(args.out)
+    rows = [row for row in csv.DictReader((out / "classified.csv").open(encoding="utf-8")) if row.get("status") == "done"]
+    keep = [row for row in rows if row.get("kind") in PROFILE_KIND]
+    by_sha: dict[str, dict] = {}
+    for row in keep:
+        item = by_sha.setdefault(row["sha256"], {**row, "links": []})
+        if row["url"] not in item["links"]:
+            item["links"].append(row["url"])
+    documents = []
+    for sha, row in by_sha.items():
+        nation = row["nations"].split(";")[0]
+        folder = "constitutions" if row["kind"] in ("constitution", "bylaws", "charter") else "tribal-law"
+        key = f"{folder}/{nation}/{sha[:16]}.{row['extension']}" if folder == "constitutions" else f"tribal-law/nation-sites/{nation}/{sha[:16]}.{row['extension']}"
+        documents.append({"path": out / "files" / f"{sha}.{row['extension']}", "sha256": sha, "key": key, "topic": folder,
+                          "title": document_title(row), "nations": row["nations"].split(";"), "links": row["links"],
+                          "obtained": f"downloaded from the nation's own website by {SCRIPT}, {TODAY}",
+                          "record": record_key(row)})
+    stored = file_documents(documents)
+    (out / "stored.json").write_text(json.dumps(stored, indent=0), encoding="utf-8")
+
+
+def record_key(row: dict) -> str:
+    nation = row["nations"].split(";")[0]
+    return f"{nation[:60].rstrip('-')}-{slug(document_title(row), 50)}-{row['sha256'][:8]}"
+
+
+def records_step(args) -> None:
+    out = Path(args.out)
+    stored = json.loads((out / "stored.json").read_text(encoding="utf-8"))
+    index = {row["key"]: row for row in mirror()[0].read_rows()}
+    rows = [row for row in csv.DictReader((out / "classified.csv").open(encoding="utf-8"))]
+    sites = {json.loads(line)["site"]: json.loads(line) for line in (out / "sites.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()}
+    written: dict[str, dict] = {}
+    profile_entries: dict[str, list[dict]] = defaultdict(list)
+    found_by_nation: dict[str, list[str]] = defaultdict(list)
+    for row in rows:
+        if row.get("status") != "done" or row.get("kind") not in PROFILE_KIND or row["sha256"] not in stored:
+            continue
+        key = record_key(row)
+        if key in written:
+            continue
+        stored_row = index.get(stored[row["sha256"]], {})
+        nations = row["nations"].split(";")
+        title = document_title(row)
+        kind = row["kind"]
+        record = {
+            "key": key, "kind": SOURCE_KIND[kind],
+            "citation": {"type": "legislation", "title": title, "author": [{"literal": official_name(nations[0])}],
+                         **({"genre": "Corporate charter"} if kind == "charter" else {}),
+                         "URL": encoded(row["url"]), "accessed": {"date-parts": [[int(part) for part in TODAY.split("-")]]}},
+            "original_link": encoded(row["url"]), "retrieved": TODAY,
+            "file": {"storage_key": stored_row.get("key", stored[row["sha256"]]), "checksum": row["sha256"],
+                     "media_type": stored_row.get("media_type") or MEDIA.get(row["extension"], "application/octet-stream"),
+                     "bytes": int(stored_row.get("bytes") or row.get("bytes") or 0)},
+            "rights": {"status": "no-permission-needed", "basis": "fact-only",
+                       "basis_note": "A Native nation's own law, published on its website. Facts are recorded from it, and the copy is served on this site (decision record 0031); the nation can ask to have it taken down.",
+                       "redistribution": True},
+            "tribes": nations, "jurisdictions": [{"level": "tribal"}], "topics": ["nation-website-documents"],
+            "access": {"open": True, "pull_from": ["free-web"]}, "found_in": [SESSION],
+            "notes": (f"Found on the nation's own website: the page {encoded(row['found_on'])} links to it as \"{' '.join(row['link_text'].split())[:150]}\". "
+                      f"Generated by {SCRIPT}; the kind ({kind}) and title were taken from the link and the document's opening text by script, "
+                      "and nobody has read the document against the record yet (Unverified)."),
+            "review": {"status": "unverified", "by": SCRIPT, "date": TODAY,
+                       "checks": [{"check": "listing", "result": "missing", "detail": f"Kind and title read by script ({row.get('why', '')}); the document was not read"}]},
+        }
+        write_source(record)
+        written[key] = record
+        for nation in nations:
+            found_by_nation[nation].append(key)
+            profile_entries[nation].append({
+                "kind": PROFILE_KIND[kind], "title": title, "link": encoded(row["url"]), "source": key,
+                "confidence": "medium", "verification": "title-only", "as_of": TODAY, "locator": "link text on the nation's website",
+                "note": "Found on the nation's own website by script (Unverified); the site serves our copy (decision record 0031)."})
+    added = 0
+    for nation, entries in sorted(profile_entries.items()):
+        # A nation that publishes its whole code as many files gets one entry per file only for constitutions,
+        # charters and court rules; its code files are listed as records, and the profile links the page that lists them.
+        laws = [entry for entry in entries if entry["kind"] == "law-code"]
+        others = [entry for entry in entries if entry["kind"] != "law-code"]
+        if len(laws) > 3:
+            pages = Counter(next(r["found_on"] for r in rows if r.get("status") == "done" and encoded(r["url"]) == entry["link"]) for entry in laws)
+            page = pages.most_common(1)[0][0]
+            laws = [{**laws[0], "title": f"Tribal code ({len(laws)} titles and ordinances on the nation's website)", "link": encoded(page),
+                     "locator": "page of the nation's website that lists the code",
+                     "note": f"The page links {len(laws)} code titles and ordinances, each kept as its own record (found by script, Unverified); the site serves our copies (decision record 0031)."}]
+        added += add_profile_documents(nation, others + laws)
+    for site, result in sorted(sites.items()):
+        for nation in [n for n in result["nations"].split(";") if n]:
+            outcome = {"done": "found" if found_by_nation.get(nation) else "not-found", "listed": "not-public",
+                       "refused": "blocked", "missing": "dead-link", "failed": "error", "skipped": "blocked"}.get(result["status"], "error")
+            reason = {
+                "found": f"Read {result['pages']} pages; kept {len(found_by_nation.get(nation, []))} governing documents the site links to.",
+                "not-found": f"Read {result['pages']} pages; the site links no constitution, code or ordinance file the script could see.",
+                "not-public": "The site's terms limit copying, so the files it links were listed, not downloaded; a person should read the terms.",
+                "blocked": f"Not read: {result['note'] or 'the site refused the script'}.",
+                "dead-link": f"Not read: {result['note']}.", "error": f"Not read: {result['note'] or 'the site did not answer'}; worth trying again.",
+            }[outcome]
+            search = {"date": result.get("visited", TODAY), "searched_by": "Claude (AI assistant)", "method": "script",
+                      "place_kind": "nation-website", "address": result.get("moved_to") or result["start"],
+                      "query": f"Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to {PAGE_LIMIT} pages ({SCRIPT})",
+                      "outcome": outcome, "reason": reason}
+            if found_by_nation.get(nation):
+                search["records"] = sorted(set(found_by_nation[nation]))
+            status = "found" if outcome == "found" else "partly-searched" if outcome in ("blocked", "error", "not-public") else "none-found"
+            log_search(nation, search, status, "" if status != "partly-searched" else "Open the site in a browser, with Trevor's permission, or read its terms.")
+    print(f"{len(written)} records, {added} profile entries, {len(found_by_nation)} nations")
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> None:
@@ -666,10 +918,11 @@ def main() -> None:
     step = steps.add_parser("merge")
     step.add_argument("--out", required=True)
     step.add_argument("folders", nargs="+")
-    step = steps.add_parser("classify")
-    step.add_argument("--out", required=True)
+    for name in ("classify", "file", "records"):
+        step = steps.add_parser(name)
+        step.add_argument("--out", required=True)
     args = parser.parse_args()
-    {"targets": targets, "crawl": crawl, "merge": merge, "classify": classify}[args.step](args)
+    {"targets": targets, "crawl": crawl, "merge": merge, "classify": classify, "file": file_step, "records": records_step}[args.step](args)
 
 
 if __name__ == "__main__":
