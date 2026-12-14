@@ -1,0 +1,58 @@
+key: indiana-statutes-35-47-15-2
+kind: state-statute
+citation:
+  type: legislation
+  title: '"Law enforcement agency"'
+  title-short: Ind. Code § 35-47-15-2
+  container-title: Indiana Code
+  container-title-short: Ind. Code
+  section: 35-47-15-2
+  author:
+  - literal: Indiana General Assembly
+  issued:
+    date-parts:
+    - - 2006
+  URL: https://iga.in.gov/laws/2026/ic/titles/35#35-47-15-2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://iga.in.gov/laws/2026/ic/titles/35#35-47-15-2
+retrieved: '2026-12-14'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-14'
+shares_link_with:
+- indiana-statutes-35-31-5-2-185
+- indiana-statutes-35-42-4-4
+- indiana-statutes-35-42-4-4-5
+- indiana-statutes-35-45-10-5
+- indiana-statutes-35-46-1-15-1
+- indiana-statutes-35-46-1-15-3
+- indiana-statutes-35-49-3-4
+state_law:
+  relevance: incidental
+  citation: Ind. Code § 35-47-15-2 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: IN
+topics:
+- state-indian-law
+found_in:
+- 2026-12-14-state-statutes-indiana
+notes: 'Indigo Book citation: Ind. Code § 35-47-15-2 (2026). History: As added by P.L.1-2006, SEC.538. Amended by P.L.64-2022, SEC.11. Text read from the Indiana General Assembly''s 2026 Indiana Code title file (iga.in.gov/ic/2026) on Dec. 14, 2026; the recodification notes are left out. Found by the state statutes sweep (terms: tribe); AI reader''s verdict incidental: Law enforcement agency definition includes a tribe''s agencies. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_statutes/run.py
+  date: '2026-12-14'
+  checks:
+  - check: 'Indian law section: the sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribe'

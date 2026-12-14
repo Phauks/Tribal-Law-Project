@@ -437,6 +437,23 @@ function solicitorOpinions(): CollectionItem[] {
 		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
 }
 
+/** The office's names before and after July 7, 2004 (Pub. L. No. 108-271). */
+const accountabilityOffice = new Set(['U.S. General Accounting Office', 'U.S. Government Accountability Office']);
+
+/** The Government Accountability Office's reports, testimony and decisions on Native affairs (scripts/law/oversight_reports.py), each listed with its number. */
+function accountabilityOfficeReports(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && record.citation.author?.some((author) => accountabilityOffice.has(author.literal ?? '')))
+		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
+}
+
+/** The Inspectors General's reports on Native affairs: Interior, Health and Human Services, Justice and the Treasury (scripts/law/oversight_reports.py), each listed with its department. */
+function inspectorGeneralReports(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && genreOf(record) === 'Inspector General report')
+		.map((record) => sourceItem(record, record.citation.author?.[0]?.literal?.replace(/^U\.S\. Department of (?:the )?/, '').replace(/, Office of (?:the )?Inspector General$/, '')));
+}
+
 /** The Bureau of Indian Affairs' films and sound recordings on federal Indian policy at the National Archives, Record Group 75 (scripts/law/national_archives_films.py). */
 function indianAffairsFilms(): CollectionItem[] {
 	return [...sources().values()].filter((record) => (record.topics ?? []).includes('federal-indian-policy-film')).map((record) => sourceItem(record, genreOf(record)));
@@ -653,6 +670,8 @@ export const collections: Collection[] = [
 		items: () => landCessions().map((cession) => ({ title: `Royce cession ${cession.royce}`, href: `/nations/map?cession=${cession.royce}`, year: cession.dates[0] ? Number(cession.dates[0].slice(0, 4)) : undefined, detail: cession.schedule }))
 	},
 	{ identifier: 'indian-affairs-manual', search: { group: 'law', label: 'Indian Affairs Manual chapter' }, title: 'Indian Affairs Manual', group: 'Federal law', detailHeader: 'Part', sourceKinds: ['federal-agency-document'], items: indianAffairsManual },
+	{ identifier: 'accountability-office-reports', search: { group: 'law', label: 'Government Accountability Office report' }, title: 'Government Accountability Office Reports', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['federal-agency-document'], items: accountabilityOfficeReports },
+	{ identifier: 'inspector-general-reports', search: { group: 'law', label: 'Inspector General report' }, title: 'Inspector General Reports', group: 'Federal law', detailHeader: 'Department', sourceKinds: ['federal-agency-document'], items: inspectorGeneralReports },
 	{ identifier: 'indian-health-manual', search: { group: 'law', label: 'Indian Health Manual document' }, title: 'Indian Health Manual', group: 'Federal law', detailHeader: 'Part or series', sourceKinds: ['federal-agency-document'], items: indianHealthManual },
 
 	// State law
