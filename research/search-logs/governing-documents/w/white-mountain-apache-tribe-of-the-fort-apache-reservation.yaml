@@ -1,0 +1,50 @@
+profile: content/tribes/w/white-mountain-apache-tribe-of-the-fort-apache-reservation.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-by-laws-of-the-white-mountain-apache-tribe-of-the-for-library-of-congress-38026991
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: http://www.wmat.us
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 69 pages; kept 26 governing documents the site links to.
+  records:
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-business-code-fe229726
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-constitution-53dc7520
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-criminal-code-c0bf0d3a
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-domestic-relations-code-bc81f539
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-election-code-b94935a9
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-enrollment-code-b965c7db
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-environmental-code-8c83d77b
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-game-and-fish-code-df6fd8d3
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-gaming-code-22c87420
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-government-code-3018982a
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-health-and-safety-code-088ed8fd
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-housing-and-construction-code-86a30065
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-judicial-code-90885aed
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-juvenile-code-f752fdd0
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-labor-code-e7b9106a
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-land-code-8cdbfe22
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-land-restoration-code-2c509139
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-livestock-code-0c8565c3
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-natural-resources-code-0b5ee3b9
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-probate-code-43456026
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-rules-of-appellate-procedure-dffac732
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-rules-of-civil-procedure-a86cf4d3
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-rules-of-criminal-procedure-d3b8e291
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-tax-code-72e8033a
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-truancy-code-70906386
+  - white-mountain-apache-tribe-of-the-fort-apache-reservation-utility-authority-code-ca09cd32

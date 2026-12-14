@@ -561,6 +561,25 @@ governing_documents:
   verification: title-only
   as_of: '1937'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
+- kind: court-rules
+  title: Probate Procedural Court Rules-Estates
+  link: https://www.sagchip.org/tribalcourt/CourtRules/Procedural%20Rules%20Probate%20of%20Estates-5%20pages.pdf
+  source: saginaw-chippewa-indian-tribe-of-michigan-probate-procedural-court-rules-estates-fcce70ca
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (64 titles and ordinances on the nation's website)
+  link: https://www.sagchip.org/tribalcourt/ordinances.htm
+  source: saginaw-chippewa-indian-tribe-of-michigan-ordinance-39-research-protection-ordinance-c00e6b69
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 64 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

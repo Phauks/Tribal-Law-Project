@@ -1,0 +1,38 @@
+profile: content/tribes/h/hopi-tribe-of-arizona.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-by-laws-of-the-hopi-tribe-arizona-approved-december-1-library-of-congress-37026339
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.hopi-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 150 pages; kept 14 governing documents the site links to.
+  records:
+  - hopi-tribe-of-arizona-6-9-2015-center-for-art-law-expresses-support-to-s-1abb4c93
+  - hopi-tribe-of-arizona-contact-e395198b
+  - hopi-tribe-of-arizona-enrollment-ordinance-33-a8239387
+  - hopi-tribe-of-arizona-h-086-2012-hopi-code-c82bbd57
+  - hopi-tribe-of-arizona-here-a134d1cf
+  - hopi-tribe-of-arizona-hopi-code-5bee498f
+  - hopi-tribe-of-arizona-hopi-code-e63e8bb9
+  - hopi-tribe-of-arizona-hopi-education-code-447d1065
+  - hopi-tribe-of-arizona-hopi-education-code-a663085f
+  - hopi-tribe-of-arizona-hopi-education-code-cd9b54fe
+  - hopi-tribe-of-arizona-hopi-rules-of-civil-procedure-08779283
+  - hopi-tribe-of-arizona-january-8-2025-issue-1-hopi-tutuveni-c7993bac
+  - hopi-tribe-of-arizona-ordinance-34-a80fd57b
+  - hopi-tribe-of-arizona-ordinance-no-55-76602c79

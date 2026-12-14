@@ -535,3 +535,14 @@ review:
 sensitivity:
   tribal_review_required: false
   restricted: false
+governing_documents:
+- kind: law-code
+  title: Tribal code (6 titles and ordinances on the nation's website)
+  link: https://www.dotlakevillage.org/tribal-court/
+  source: village-of-dot-lake-dot-lake-public-safety-code-150f8fa8
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 6 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).

@@ -1,0 +1,40 @@
+profile: content/tribes/l/lower-brule-sioux-tribe-of-the-lower-brule-reservation.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 2 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-bylaws-for-the-lower-brule-sioux-tribe-of-the-lower-b-library-of-congress-36026036
+  - corporate-charter-of-the-lower-brule-sioux-tribe-south-dakota-ratified-library-of-congress-37026060
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.lowerbrulesiouxtribe.com/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 67 pages; kept 15 governing documents the site links to.
+  records:
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-controlled-substances-code-d67c5482
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-domestic-violence-and-related-offences-841e38cb
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-extradition-3e27f671
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-fireworks-code-a359567b
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-from-river-to-prairie-kul-wicasa-oyate-710aa7a4
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-jurisdiction-and-judiciary-9fad27a3
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-law-enforcement-assistant-bc40dae4
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-lower-brule-sioux-tribe-criminal-code-42a96653
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-rules-of-criminal-procedure-5570a086
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-rules-of-procedure-court-of-appeals-eaf5b84e
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-sex-offender-registration-code-d8c79986
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-traffic-code-6ed06125
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-tribal-constitution-and-bylaws-019d57e6
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-truancy-code-1b971b7c
+  - lower-brule-sioux-tribe-of-the-lower-brule-reservation-wildlife-fish-and-recreation-enforcement-code-4a8db472

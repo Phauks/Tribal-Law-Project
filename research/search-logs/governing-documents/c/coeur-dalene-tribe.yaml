@@ -1,0 +1,36 @@
+profile: content/tribes/c/coeur-dalene-tribe.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-bylaws-of-the-coeur-d-alene-tribe-idaho-approved-augu-library-of-congress-57060910
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.cdatribe-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 150 pages; kept 12 governing documents the site links to.
+  records:
+  - coeur-dalene-tribe-access-roads-8d302978
+  - coeur-dalene-tribe-aquatic-invasive-species-a34ad6b8
+  - coeur-dalene-tribe-boating-recreation-02051133
+  - coeur-dalene-tribe-heavy-metals-36754e95
+  - coeur-dalene-tribe-household-hazardous-waste-f4cbca6b
+  - coeur-dalene-tribe-household-wastewater-treatment-a6060d8d
+  - coeur-dalene-tribe-lawn-garden-25596b60
+  - coeur-dalene-tribe-new-construction-f8735a35
+  - coeur-dalene-tribe-research-regulations-d199ffd2
+  - coeur-dalene-tribe-riparian-pasture-forest-management-b9762fdd
+  - coeur-dalene-tribe-safe-drinking-water-cf0b4cce
+  - coeur-dalene-tribe-stormwater-run-off-management-74038ada

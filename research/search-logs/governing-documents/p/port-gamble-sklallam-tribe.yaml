@@ -1,0 +1,30 @@
+profile: content/tribes/p/port-gamble-sklallam-tribe.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 2 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-by-laws-of-the-port-gamble-indian-community-washingto-library-of-congress-39029387
+  - corporate-charter-of-the-port-gamble-band-of-clallam-indians-of-the-po-library-of-congress-41051225
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://pgst.nsn.us/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 150 pages; kept 5 governing documents the site links to.
+  records:
+  - port-gamble-sklallam-tribe-for-information-on-tree-removal-on-individual-lots-a7679ebd
+  - port-gamble-sklallam-tribe-pet-policy-cda5371b
+  - port-gamble-sklallam-tribe-pgst-code-9-04-34-b1aa3290
+  - port-gamble-sklallam-tribe-pgst-title-16-family-protection-code-87a4ec24
+  - port-gamble-sklallam-tribe-title-10-71c8f661

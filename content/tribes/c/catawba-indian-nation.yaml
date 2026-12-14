@@ -460,6 +460,34 @@ governing_documents:
   note: Historical text as originally approved; the nation may have amended or replaced it since. Document
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation, title and year 1944; the second gap review also confirmed this link.
+- kind: constitution
+  title: TRANSPARENCY ORDINANCE
+  link: https://www.catawba.com/storage/app/media/transparency_ordinance.pdf
+  source: catawba-indian-nation-transparency-ordinance-d101ba91
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: constitution
+  title: Oversight By-Laws.pdf
+  link: https://www.catawba.com/storage/app/media/GC%20Approved-Oversight%20Committee%20Bylaws.pdf
+  source: catawba-indian-nation-oversight-by-laws-pdf-845d3a19
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (5 titles and ordinances on the nation's website)
+  link: https://www.catawba.com/tribal-courts
+  source: catawba-indian-nation-2026-gc-0001-2025-gc-0002-2024-gc-0001-2024-gc-000-a384f450
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 5 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
