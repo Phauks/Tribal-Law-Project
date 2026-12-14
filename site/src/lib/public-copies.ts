@@ -11,7 +11,7 @@
  * copies of nations' constitutions and laws, until a nation asks for a copy
  * to be removed or redacted.
  *
- * The list comes from the capture index, research/capture-index.csv
+ * The list comes from the capture index, research/capture-index/
  * (decision record 0030), which has one row for every file in the bucket.
  * Only rows whose redistribution column says "yes" are listed here, and only
  * PDFs and saved web pages, so a private capture (a Westlaw printout, a

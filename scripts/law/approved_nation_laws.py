@@ -65,7 +65,10 @@ from nation_names import NationNames  # noqa: E402
 
 SOURCES = ROOT / "content/sources"
 RESEARCH = ROOT / "research/approved-nation-laws"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 BATCH = ROOT / "research/jurisdiction/approved-nation-laws.json"
 SESSION = "2026-11-27-approved-nation-laws"
 SCRIPT = "scripts/law/approved_nation_laws.py"
@@ -319,7 +322,7 @@ def file(args) -> None:
     nations_of, _, _ = matcher()
     jobs = [(item, "hearth-act-leasing-regulations", item["list_name"], item["label"]) for item in lists["hearth"]]
     jobs += [(document, "water-quality-standards", row["list_name"], document["title"]) for row in lists["water_quality_standards"] for document in row["documents"]]
-    known = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    known = {row["key"] for row in capture_index.read_rows()}
     for item, folder, nation, title in jobs:
         if not item.get("file") or stored_key(item, folder) in known:
             continue
@@ -333,7 +336,7 @@ def file(args) -> None:
 
 def copies() -> dict[str, dict]:
     out = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         out[row["key"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     return out
 

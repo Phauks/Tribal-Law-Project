@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Name each saved constitution copy by its printed title, not by a sentence in its text.
 
-The capture index (research/capture-index.csv) titles a constitution copy with
+The capture index (research/capture-index/) titles a constitution copy with
 the catalog's printed_title (research/constitutions/documents.json). That title
 came from read_documents.title_of, which took the first line naming a
 constitution. For a corporate charter that line is a sentence of the charter
@@ -23,7 +23,7 @@ It writes research/constitutions/copy-titles.csv (key, old title, new title,
 how it was found) for review. With --apply it also records each new title as a
 "title" override in research/capture-index-overrides.json, which the index
 build lets win (scripts/captures/mirror_captures.py), and puts it in the
-title column of research/capture-index.csv, so the change holds when the index
+title column of research/capture-index/, so the change holds when the index
 is next rebuilt.
 
 Usage:
@@ -178,10 +178,8 @@ def main() -> None:
     captures = Path(args.captures)
     csv.field_size_limit(sys.maxsize)
     catalog = {row["key"]: row for row in csv.DictReader(CATALOG.open(encoding="utf-8"))}
-    with INDEX.open(encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
-        fields = reader.fieldnames
-        rows = list(reader)
+    fields = capture_index.read_fieldnames()
+    rows = capture_index.read_rows()
     overrides = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}
 
     changes = []

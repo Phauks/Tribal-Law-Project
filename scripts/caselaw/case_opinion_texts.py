@@ -23,7 +23,7 @@ Commands:
         official copy; this is its text, read by OCR, split into its opinions.
 
     python3 scripts/caselaw/case_opinion_texts.py file --out DIR [--upload]
-        Adds the Supreme Court copies built in --out to research/capture-index.csv
+        Adds the Supreme Court copies built in --out to research/capture-index/
         (topic supreme-court-opinions) and, with --upload, puts them in the bucket.
         Upload as the site deploys with the new index: the Worker serves a copy only
         when the bucket's file matches the index it was built with.
@@ -52,7 +52,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(ROOT / "scripts" / "captures"))
 
-CAPTURE_INDEX = ROOT / "research" / "capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 SOURCES = ROOT / "content" / "sources"
 OUTPUT = ROOT / "research" / "case-opinions" / "opinions.csv"
 FIELDS = ["record", "copy", "position", "kind", "author", "first_page", "last_page", "words"]
@@ -200,8 +203,7 @@ def case_records() -> dict[str, dict]:
 
 
 def index_rows() -> list[dict]:
-    with open(CAPTURE_INDEX, newline="", encoding="utf-8") as handle:
-        return list(csv.DictReader(handle))
+    return capture_index.read_rows()
 
 
 def is_supreme_court(record: dict) -> bool:

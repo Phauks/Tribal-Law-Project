@@ -37,6 +37,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/law"))
+sys.path.insert(0, str(ROOT / "scripts/captures"))
+import capture_index  # noqa: E402
 from title_25_records import RIGHTS, dump  # noqa: E402
 
 MANIFEST = ROOT / "research/acquisition/cfr-title-25/manifest.csv"
@@ -172,7 +174,7 @@ def file(args) -> None:
 
 def records(args) -> None:
     rows = read_manifest()
-    copies = {r["key"]: r for r in csv.DictReader((ROOT / "research/capture-index.csv").open(encoding="utf-8"))}
+    copies = {r["key"]: r for r in capture_index.read_rows()}
     volumes_in: dict[str, int] = {}
     for package in rows:
         year = package.split("-")[1]

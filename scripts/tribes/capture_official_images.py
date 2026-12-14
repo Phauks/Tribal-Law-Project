@@ -7,7 +7,7 @@ its SHA-256, and:
 - copies it to <captures>/<private_copy> (the private research captures, never this repository);
 - uploads it to the private bucket under the same key, with its SHA-256 as metadata, and checks
   the upload (skipped when the bucket already holds the same file);
-- adds an entry to <captures>/nation-images/manifest.json and a row to research/capture-index.csv.
+- adds an entry to <captures>/nation-images/manifest.json and a row to research/capture-index/.
 
 The Worker serves an image only when the bucket copy matches the SHA-256 in the profile
 (docs/official-images.md), so filing the copy here is what lets images from Wikimedia Commons or

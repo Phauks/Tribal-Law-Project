@@ -35,6 +35,7 @@ import { isLawRecord, recordName } from './law-records.ts';
 import { boundsOfCessions, cessionsOfTreaty, treatyMapData } from './land-cessions.ts';
 import { savedCopyFor } from './markdown.ts';
 import { codeSectionDocument, recordDocument, whereToRead } from './record-document.ts';
+import { documentTypeLabel } from '../document-types.ts';
 import { presidentByKey } from './supreme-court-people.ts';
 import { partialDate } from './stories.ts';
 import type { SourceEntry } from './source-uses.ts';
@@ -198,7 +199,7 @@ function legislativeHistoryOf(key: string): { name: string; link: string; detail
 	return (historyCache.get(key) ?? []).map(({ name, link, detail }) => ({ name, link, detail }));
 }
 
-/** A congressional document's own facts Key facts: its committees, Congress, bills and the laws it is the history of. */
+/** A congressional document's own facts Key facts: its type (Serial Set documents), committees, Congress, bills and the laws it is the history of. */
 function legislativeFacts(record: SourceRecord): FactGroup[] {
 	const legislative = record.legislative;
 	if (record.kind !== 'congressional-document' || !legislative) return [];
@@ -206,6 +207,7 @@ function legislativeFacts(record: SourceRecord): FactGroup[] {
 	const genre = (record.citation as { genre?: string }).genre ?? '';
 	const authors = genre.startsWith('CRS') ? (record.citation.author ?? []).flatMap((author) => (author.literal ? [{ text: author.literal }] : [])) : [];
 	return [
+		{ field: 'type', label: 'Type', items: documentTypeLabel(legislative.document_type) ? [{ text: documentTypeLabel(legislative.document_type)! }] : [] },
 		{ field: 'authors', label: authors.length === 1 ? 'Author' : 'Authors', items: authors },
 		{ field: 'committee', label: (legislative.committees?.length ?? 0) === 1 ? 'Committee' : 'Committees', items: (legislative.committees ?? []).map((text) => ({ text })) },
 		{ field: 'congress', label: 'Congress', items: legislative.congress ? [{ text: `${ordinalOf(legislative.congress)} Congress${legislative.session ? `, ${ordinalOf(legislative.session)} session` : ''}` }] : [] },
