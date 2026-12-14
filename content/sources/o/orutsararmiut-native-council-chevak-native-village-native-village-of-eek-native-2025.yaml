@@ -1,0 +1,66 @@
+key: orutsararmiut-native-council-chevak-native-village-native-village-of-eek-native-2025
+kind: state-case
+citation:
+  type: legal_case
+  title: Orutsararmiut Native Council, Chevak Native Village, Native Village of Eek, Native Village of Kwigillingok, and Cook Inletkeeper v. John Boyle in his Official Capacity as Commissioner of the Department of Natural Resources, Donlin Gold, LLC, and Calista Corporation, Orutsararmiut Native Council and Native Village of Eek v. John Boyle in his Official Capacity as Commissioner of the Department of Natural Resources, Alaska Department of Natural Resources, Donlin Gold, LLC, and Calista Corporation
+  authority: Alaska Supreme Court
+  issued:
+    date-parts:
+    - - 2025
+      - 11
+      - 14
+  URL: https://www.courtlistener.com/opinion/10736491/orutsararmiut-native-council-chevak-native-village-native-village-of-eek/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/10736491/orutsararmiut-native-council-chevak-native-village-native-village-of-eek/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+tribes:
+- chevak-native-village
+- native-village-of-eek
+- native-village-of-kwigillingok
+nations_in_case:
+  checked: '2026-12-13'
+  named:
+  - nation: chevak-native-village
+    named_as: Chevak Native Village
+    role: party
+    note: Matched by the script to the nation record of the same name; not yet checked.
+  - nation: native-village-of-eek
+    named_as: Native Village of Eek
+    role: party
+    note: Matched by the script to the nation record of the same name; not yet checked.
+  - nation: native-village-of-kwigillingok
+    named_as: Native Village of Kwigillingok
+    role: party
+    note: Matched by the script to the nation record of the same name; not yet checked.
+jurisdictions:
+- level: state
+  state: AK
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Docket S18737, S18888; no reporter citation yet. Decided by the Alaska Supreme Court on Nov. 14, 2025. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 15, at or above 10, the level kept without a reading.
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: score 15
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 3 matched, 0 not linked
