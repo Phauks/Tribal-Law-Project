@@ -190,6 +190,9 @@ const fixedGroups: Record<string, string> = {
 	// over Cloudflare's 25 MiB limit for one file (Nov. 27, 2026).
 	'serial-set': 'Congressional Serial Set, 1817 to 1899',
 	'solicitor-opinions': 'Solicitor’s opinions',
+	// The Solicitor General's briefs in the Supreme Court's Native cases: in the other federal documents' list they pushed its
+	// second part past the accessibility check's 90 seconds (Dec. 14, 2026).
+	'solicitor-general-briefs': 'Solicitor General’s briefs',
 	// Films are large; a list of their own keeps them out of the documents' offline sets.
 	'indian-affairs-films': 'Indian Affairs films',
 	...Object.fromEntries(repatriationLists.map((list) => [list.slug, list.title])),
@@ -304,6 +307,7 @@ function groupOf(copy: PublicCopy, names: Map<string, string>): string {
 	if (copy.topic === 'congress') return congressGroup(copy);
 	if (copy.topic === 'crs') return 'congressional-research-service';
 	if (copy.topic === 'solicitor-opinions') return 'solicitor-opinions';
+	if (copy.topic === 'solicitor-general-briefs') return 'solicitor-general-briefs';
 	if (copy.topic === 'national-archives-films') return 'indian-affairs-films';
 	// The state statutes (decision record 0068) and the sections of the United States Code each have lists of their own:
 	// in the other federal documents' list they made a 49 MiB page, over Cloudflare's 25 MiB limit for one file (Nov. 28, 2026).
