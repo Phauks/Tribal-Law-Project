@@ -389,6 +389,28 @@ def same_case(row: dict, other: dict) -> bool:
     return True
 
 
+ORDINALS = {"1st": "first", "2nd": "second", "2d": "second", "3rd": "third", "3d": "third", "4th": "fourth", "5th": "fifth", "6th": "sixth",
+            "7th": "seventh", "8th": "eighth", "9th": "ninth", "10th": "tenth", "11th": "eleventh", "12th": "twelfth", "13th": "thirteenth", "14th": "fourteenth"}
+
+
+def court_words(name: str) -> frozenset[str]:
+    """A court's name as a set of words, so "Supreme Court of Oklahoma" meets "Oklahoma Supreme Court"."""
+    words = re.findall(r"[a-z0-9]+", name.lower())
+    return frozenset(ORDINALS.get(word, word) for word in words if word not in {"of", "the", "state", "for"})
+
+
+def state_court_names() -> dict[frozenset, str]:
+    """The court names the state records already use (the Caselaw Access Project's), by their words; a set of words two names share is left out."""
+    import yaml  # noqa: PLC0415
+    found: dict[frozenset, set[str]] = {}
+    for path in (Path(__file__).resolve().parents[2] / "content" / "sources").rglob("*.yaml"):
+        text = path.read_text(encoding="utf-8")
+        if "kind: state-case" in text or "kind: territorial-case" in text:
+            name = (yaml.safe_load(text).get("citation") or {}).get("authority") or ""
+            found.setdefault(court_words(name), set()).add(name)
+    return {words: next(iter(names)) for words, names in found.items() if len(names) == 1}
+
+
 def state_records(since: str = "2017-09") -> list[dict]:
     """The state and territorial case records already written (the Caselaw Access Project's last years), as
     candidate rows, so --courts state leaves out a CourtListener opinion the project already holds."""
@@ -436,7 +458,20 @@ def merge(args: argparse.Namespace) -> None:
         rows.append(row)
         added += 1
     if args.courts == "state":
-        rows = rows[held:]
+        rows = [row for row in rows[held:] if "Attorney General" not in row["court"]]  # an attorney general's opinions are not a court's
+        # One court is named one way: CourtListener's name gives way to the one the state records use ("Supreme Court of Oklahoma": "Oklahoma Supreme Court").
+        names = state_court_names()
+        renamed = 0
+        for row in rows:
+            name = names.get(court_words(row["court"]))
+            if name and name != row["court"]:
+                path = work / "cases" / row["reporter"] / row["volume"] / row["file"]
+                case = json.loads(path.read_text(encoding="utf-8"))
+                case["court"]["name"] = name
+                path.write_text(json.dumps(case), encoding="utf-8")
+                row["court"] = name
+                renamed += 1
+        print(renamed, "court names matched to the state records' spelling")
     with open(work / "candidates.jsonl", "w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row) + "\n")
