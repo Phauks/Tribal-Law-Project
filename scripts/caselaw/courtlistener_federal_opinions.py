@@ -43,6 +43,7 @@ Run from the repository root:
     python3 scripts/caselaw/courtlistener_federal_opinions.py merge --work DIR
     python3 scripts/caselaw/courtlistener_federal_opinions.py clusters --courts state --stream --cache DIR --since 2018-01-01
     python3 scripts/caselaw/courtlistener_federal_opinions.py opinions --courts state --stream --cache DIR --work DIR
+    python3 scripts/caselaw/courtlistener_federal_opinions.py merge --courts state --work DIR
 """
 
 from __future__ import annotations
@@ -388,10 +389,33 @@ def same_case(row: dict, other: dict) -> bool:
     return True
 
 
+def state_records(since: str = "2017-09") -> list[dict]:
+    """The state and territorial case records already written (the Caselaw Access Project's last years), as
+    candidate rows, so --courts state leaves out a CourtListener opinion the project already holds."""
+    import yaml  # noqa: PLC0415
+    rows = []
+    for path in (Path(__file__).resolve().parents[2] / "content" / "sources").rglob("*.yaml"):
+        text = path.read_text(encoding="utf-8")
+        if "kind: state-case" not in text and "kind: territorial-case" not in text:
+            continue
+        citation = yaml.safe_load(text).get("citation") or {}
+        parts = ((citation.get("issued") or {}).get("date-parts") or [[0]])[0]
+        date = "-".join(f"{int(part):02d}" for part in parts)
+        if date >= since:
+            cite = f"{citation.get('volume', '')} {citation.get('container-title', '')} {citation.get('page', '')}".strip()
+            rows.append({"reporter": "record", "name": citation.get("title") or "", "date": date, "citations": [cite] if citation.get("volume") else []})
+    return rows
+
+
 def merge(args: argparse.Namespace) -> None:
     work = Path(args.work)
-    rows = [json.loads(line) for line in open(work / "candidates.jsonl", encoding="utf-8")]
-    rows = [row for row in rows if row["reporter"] != "courtlistener"]
+    if args.courts == "state":
+        # The state set's own candidates are not kept: its records stand in for them, and the merged list holds only CourtListener's.
+        rows = state_records()
+        held = len(rows)
+    else:
+        rows = [json.loads(line) for line in open(work / "candidates.jsonl", encoding="utf-8")]
+        rows = [row for row in rows if row["reporter"] != "courtlistener"]
     cites = {" ".join(cite.split()) for row in rows for cite in row["citations"] if cite}
     # The Project's last federal volumes overlap CourtListener's first years (Oct. 2017 to 2019); district
     # opinions from GovInfo carry no citation there, so those are matched by date and caption.
@@ -411,6 +435,8 @@ def merge(args: argparse.Namespace) -> None:
             continue
         rows.append(row)
         added += 1
+    if args.courts == "state":
+        rows = rows[held:]
     with open(work / "candidates.jsonl", "w", encoding="utf-8") as handle:
         for row in rows:
             handle.write(json.dumps(row) + "\n")
@@ -442,6 +468,7 @@ def main() -> None:
     p.add_argument("--stream", action="store_true", help="read the opinions file as it downloads, keeping none on disk")
     p = sub.add_parser("merge")
     p.add_argument("--work", required=True)
+    p.add_argument("--courts", choices=["federal", "state"], default="federal")
     args = parser.parse_args()
     {"clusters": clusters, "opinions": opinions, "merge": merge}[args.command](args)
 
