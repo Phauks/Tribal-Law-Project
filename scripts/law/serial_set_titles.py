@@ -83,7 +83,8 @@ TYPES = {
 }
 
 MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.|Feb\.|Mar\.|Apr\.|Aug\.|Sept?\.|Oct\.|Nov\.|Dec\.)"
-DATE = rf"{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?\s*,\s*\d{{4}}"
+# "March 29 (calendar day, April 5), 1937" and "June 18 (legislative day, May 17), 1951" are Senate dates of the 20th century.
+DATE = rf"{MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?(?:\s*\((?:calendar|legislative) day,?\s*[^)]{{3,30}}\))?\s*,\s*\d{{4}}"
 # The clerk's note of what the House or Senate did with the paper.
 ACTION_WORDS = re.compile(r"printed|table|calendar|referred|committee of the whole|recommitted|\bread\b|presented|"
                           r"submitted|reported|ordered|postponed|agreed|considered|committed", re.I)
@@ -417,13 +418,23 @@ PLACEHOLDER = re.compile(r"(?:Senate|House) (?:Bill|bill|Resolution|resolution) 
                          r"In (?:the )?(?:Senate|House)[^:]*:?|Report of (?:the )?Committee(?: on [A-Za-z ]+)?", re.I)
 
 
-CLERICAL = re.compile(r"^(?:Mr\.\s|with (?:Senate|House|Bill)|In (?:the )?Senate|Documents:|Senate Chamber)|ordered to be printed|laid on the table|"
+CLERICAL = re.compile(rf"^(?:Mr\.\s|with (?:Senate|House|Bill)|In (?:the )?Senate|Documents:|Senate Chamber|{MONTH}\s+\d|from the Committee\b)|ordered to be printed|laid on the table|"
                       r"--\s*(?:Read|Received)|\bSir\s*:|:\s*Report of the Committee[^:]*\bBe$|transmitting an?:", re.I)
+
+
+LISTED_AS = re.compile(r"Title written by scripts/law/serial_set_titles\.py[^\n]*?; listed as \"(?P<title>[^\n]*)\"\.$")
+
+
+def listing_title(record: dict) -> str:
+    """The title the record's listing gave it: the record's own title, or, once this script has renamed it, the
+    listing's title its notes keep, so a second run reads the listing again rather than its own title."""
+    kept = LISTED_AS.search(record.get("notes", "") or "")
+    return kept.group("title") if kept else record["citation"].get("title", "")
 
 
 def build(record: dict, text: str | None) -> dict:
     citation = record["citation"]
-    old = squash(citation.get("title", ""))
+    old = squash(listing_title(record))
     genre = citation.get("genre", "")
     listing = parse_listing(old)
     page = parse_page(text) if text else {"caption": "", "form": "", "bills": [], "committee": "", "subject": ""}
@@ -538,18 +549,25 @@ def records(args: argparse.Namespace) -> None:
         before = yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=float("inf"))
         citation = record["citation"]
         legislative = record.setdefault("legislative", {})
-        if row["method"] != "needs-reader" and row["title"] != citation.get("title"):
-            citation["title"] = nfc(row["title"])
+        # A title the script could not write keeps the listing's title, also where an earlier run had renamed it.
+        title = nfc(row["listing_title"] if row["method"] == "needs-reader" else row["title"])
+        if title != citation.get("title"):
+            citation["title"] = title
         legislative["document_type"] = row["document_type"]
         if row["committee"] and not legislative.get("committees"):
             legislative["committees"] = [row["committee"]]
         if row["bills"] and not legislative.get("bills"):
             legislative["bills"] = [nfc(bill) for bill in row["bills"].split("; ") if bill]
+        # The sentence this script writes always ends the notes, so a rerun takes off everything from its start: a
+        # listing title can itself hold quotes and full stops, which a shorter match would cut in two.
+        notes = re.sub(r"\s*Title written by scripts/law/serial_set_titles\.py.*\Z", "", record.get("notes", "") or "", flags=re.S)
         if row["method"] != "needs-reader" and row["title"] != row["listing_title"]:
             where = "the document's title page" if row["method"] == "title-page" else "its listing's title, with the clerk's dates and actions taken out"
-            note = f"Title written by {SCRIPT} from {where} ({DAY}); listed as \"{nfc(row['listing_title'])}\"."
-            notes = re.sub(r"\s*Title written by scripts/law/serial_set_titles\.py[^\n]*?; listed as \"[^\n]*?\"\.", "", record.get("notes", ""))
-            record["notes"] = (notes + " " + note).strip()
+            notes = (notes + " " + f"Title written by {SCRIPT} from {where} ({DAY}); listed as \"{nfc(row['listing_title'])}\".").strip()
+        if notes:
+            record["notes"] = notes
+        else:
+            record.pop("notes", None)
         after = yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=float("inf"))
         if after != before:
             path.write_text(after, encoding="utf-8")
