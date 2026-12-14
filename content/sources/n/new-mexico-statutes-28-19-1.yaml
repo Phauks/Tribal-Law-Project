@@ -1,0 +1,53 @@
+key: new-mexico-statutes-28-19-1
+kind: state-statute
+citation:
+  type: legislation
+  title: Martin Luther King, Jr. commission; created; defined; members; terms; compensation
+  title-short: N.M. Stat. Ann. § 28-19-1
+  container-title: New Mexico Statutes Annotated 1978
+  container-title-short: N.M. Stat. Ann.
+  section: 28-19-1
+  author:
+  - literal: New Mexico Compilation Commission
+  issued:
+    date-parts:
+    - - 1991
+  URL: https://nmonesource.com/nmos/nmsa/en/item/4365/index.do
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://nmonesource.com/nmos/nmsa/en/item/4365/index.do
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+shares_link_with:
+- new-mexico-statutes-28-16a-3
+- new-mexico-statutes-28-3-6-1
+state_law:
+  relevance: incidental
+  citation: N.M. Stat. Ann. § 28-19-1 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NM
+topics:
+- state-indian-law
+found_in:
+- 2026-11-27-state-statutes-sweep
+notes: 'Indigo Book citation: N.M. Stat. Ann. § 28-19-1 (2026). History: Laws 1991, ch. 252, § 1. Text read from the New Mexico Compilation Commission''s PDF of the section''s chapter of the New Mexico Statutes Annotated 1978 on NMOneSource (nmonesource.com) on Dec. 13, 2026; the publisher''s annotations are left out. Found by the state statutes sweep (terms: indian affairs; native american; indian; native); AI reader''s verdict incidental: MLK commission seat appointed by Indian affairs department as Native American. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_statutes/run.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law section: the sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: indian affairs; native american; indian; native'
