@@ -45,6 +45,7 @@ import sys
 import tempfile
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -408,7 +409,7 @@ def records(args) -> None:
                               "checks": [{"check": "listing", "result": "missing", "detail": "Only GovInfo's package summary was read, not the document"}]}}
         path = SOURCES / record["key"][0] / f"{record['key']}.yaml"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=float("inf")), encoding="utf-8")
+        path.write_text(unicodedata.normalize("NFC", yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=float("inf"))), encoding="utf-8")
         written += 1
     print(f"{written} records written, {skipped} packages already had a record")
 
