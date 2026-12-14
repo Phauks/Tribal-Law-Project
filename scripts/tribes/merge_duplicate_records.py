@@ -194,8 +194,8 @@ def repoint_sources(merged: str, kept: str) -> None:
 
 
 def repoint_captures(renames: dict[str, str]) -> None:
-    for name in ("research/capture-index.csv", "research/capture-orphans.csv"):
-        path = pathlib.Path(name)
+    # The capture index is a folder of shards (scripts/captures/capture_index.py); a rename changes no key, so no row moves.
+    for path in sorted(pathlib.Path("research/capture-index").glob("*.csv")) + [pathlib.Path("research/capture-orphans.csv")]:
         with path.open(encoding="utf-8", newline="") as handle:
             rows = list(csv.reader(handle))
         changed = False

@@ -79,6 +79,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import second_gap_review as base  # noqa: E402
 
 ROOT = base.ROOT
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
 OUT = base.REVIEWS / "2026-11-22-governing-documents-full"
 HEADING = re.compile(r"\b(?:ARTICLE|Article)\s+[IVXLC\d]+\b|\b(?:SECTION|Section|Sec\.)\s*\d+|§\s*\d+")
 CONTENTS_LINK = re.compile(r"^\s*(?:article|title|chapter|part|section|preamble|by-?laws?)\b", re.I)
@@ -556,7 +558,7 @@ def other_holdings():
         if row["link"]:
             catalog_links[link_key(row["link"])].append(row)
     wayback_prints = collections.defaultdict(list)
-    for row in csv.DictReader((research / "capture-index.csv").open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if row["key"].startswith("constitutions/") and "Wayback" in row["title"] and row["link"]:
             wayback_prints[link_key(row["link"])].append(row)
     law_texts = {}
@@ -572,7 +574,7 @@ def other_holdings():
     # captures filed under constitutions/<nation>/ that wait for the catalog.
     histories = {p.stem.removesuffix("-constitution") for p in (ROOT / "content/documents").glob("*/*-constitution.yaml")}
     later = collections.Counter()
-    for row in csv.DictReader((research / "capture-index.csv").open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         parts = row["key"].split("/")
         if parts[0] == "constitutions" and len(parts) == 3 and not row["key"].endswith((".txt", ".json", ".raw")):
             later[parts[1]] += 1
@@ -750,7 +752,7 @@ NOT_ABOUT_THE_NATION = {
     ("pribilof-islands-aleut-communities-of-st-paul-and-st-george-islands", 0),
     ("yankton-sioux-tribe-of-south-dakota", 2),
 }
-# Wayback Machine prints hand-pulled on Nov. 22 (research/capture-index.csv, constitutions/).
+# Wayback Machine prints hand-pulled on Nov. 22 (research/capture-index/, constitutions/).
 HAND_PULLED_PRINTS = {
     "http://www.pbpindiantribe.com/our-constitution.aspx":
         "https://web.archive.org/web/20170804133632/http://www.pbpindiantribe.com/our-constitution.aspx",

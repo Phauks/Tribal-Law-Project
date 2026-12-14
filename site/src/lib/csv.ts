@@ -1,7 +1,7 @@
 /**
  * Reads comma-separated values as RFC 4180 writes them: fields in double
  * quotes may hold commas, line breaks and doubled quotes. The first row names
- * the columns. Used for research/capture-index.csv, which Python's csv module
+ * the columns. Used for research/capture-index/, which Python's csv module
  * writes (scripts/captures/mirror_captures.py).
  */
 import { attachment } from './downloads.ts';

@@ -13,7 +13,7 @@ committed to git (decision record 0004).
 Subcommands, in the order they are run:
 
   index    Hash every file under the captures folder and write the capture
-           index (research/capture-index.csv in the repository):
+           index (research/capture-index/ in the repository):
            key, size, SHA-256, how the file was obtained, capture date, title,
            nations, topic, the records that cite it, rights and whether the
            local copy is kept. Also writes research/capture-orphans.csv, the

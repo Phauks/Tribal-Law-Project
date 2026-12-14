@@ -302,7 +302,7 @@ function concatenate(parts: Uint8Array[]): Uint8Array {
 /**
  * The fingerprint of a whole file from the SHA-256 of each 10 MB piece, in
  * order. A file of one piece gets its plain SHA-256, so it matches the
- * fingerprints in research/capture-index.csv. A longer file gets the SHA-256
+ * fingerprints in research/capture-index/. A longer file gets the SHA-256
  * of its pieces' hashes, written one per line: the same file always gives the
  * same fingerprint, without the Worker reading gigabytes again at the end.
  */

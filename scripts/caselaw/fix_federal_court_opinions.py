@@ -144,10 +144,7 @@ def main() -> None:
             entry["nations"] = tribes[entry["records"]]
         kept_index.append(entry)
     # The index's CSV alone: mirror_captures.write_index also counts the pages of new PDFs, which this change has none of.
-    with mirror_captures.INDEX_CSV.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=mirror_captures.FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(kept_index)
+    mirror_captures.capture_index.write_rows(kept_index)
 
     with open(DATA / "records.csv", newline="", encoding="utf-8") as handle:
         listed = list(csv.DictReader(handle))

@@ -24,7 +24,7 @@ Nothing from the database's page is stored.
 
 Storing. The text is the printing's own text for the whole pages, from the first page of the document to its last,
 under a heading naming the printing and pages. It goes to the project's bucket under treaties/<key>.txt, is checked by
-size and SHA-256 after upload (metadata and the bytes read back), and gets a row in research/capture-index.csv,
+size and SHA-256 after upload (metadata and the bytes read back), and gets a row in research/capture-index/,
 written only through scripts/captures/capture_index.write_rows. The record gains a file block with the text's
 checksum, as the ratified treaty records have for their Statutes at Large copies; its rights say why the text may be
 served, and its notes say where the text comes from. Records stay Unverified.

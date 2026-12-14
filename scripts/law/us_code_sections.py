@@ -33,7 +33,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import datetime as dt
 import json
 import re
@@ -46,7 +45,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "research/raw/2026-11-27/us-code-sections.json"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources/u"
 SESSION = "2026-11-27-us-code-sections"
 EDITION = 2024
@@ -172,7 +174,7 @@ def file(args) -> None:
     raw = json.loads(RAW.read_text(encoding="utf-8"))
     work = Path(args.work)
     topic = f"united-states-code/{raw['edition']}"
-    filed = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    filed = {row["key"] for row in capture_index.read_rows()}
     for key, entry in raw["records"].items():
         if f"{topic}/{entry['file']}" in filed:
             continue
@@ -187,7 +189,7 @@ def file(args) -> None:
 def records(args) -> None:
     raw = json.loads(RAW.read_text(encoding="utf-8"))
     topic = f"united-states-code/{raw['edition']}"
-    stored = {row["key"]: row for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    stored = {row["key"]: row for row in capture_index.read_rows()}
     changed = 0
     for key, entry in raw["records"].items():
         row = stored.get(f"{topic}/{entry['file']}")

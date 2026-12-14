@@ -28,7 +28,7 @@ changed. The text of each new PDF is then taken from its text layer by scripts/l
 Steps:
   plan     Write <work>/plan.csv: one row per record, with the address to fetch or why it is left.
   fetch    Download, check, upload and verify each planned file (resumable: <work>/stored.jsonl).
-  index    Add the stored files to research/capture-index.csv.
+  index    Add the stored files to research/capture-index/.
   apply    Correct the old "facts only" label on the Federal Register and Statutes at Large records given a copy.
   compacts Serve the gaming compacts already kept privately and relabel their records (decision record 0069).
 

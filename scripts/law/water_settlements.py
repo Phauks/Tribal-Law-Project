@@ -60,7 +60,10 @@ from nation_names import NationNames  # noqa: E402
 SOURCES = ROOT / "content/sources"
 RESEARCH = ROOT / "research/water-settlements"
 SETTLEMENTS = RESEARCH / "enacted-settlements.csv"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 BATCH = ROOT / "research/jurisdiction/water-rights-settlements.json"
 SESSION = "2026-11-27-water-rights-settlements"
 SCRIPT = "scripts/law/water_settlements.py"
@@ -213,7 +216,7 @@ def file(args) -> None:
 
     work = Path(args.work)
     data = json.loads((work / "water.json").read_text(encoding="utf-8"))
-    known = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    known = {row["key"] for row in capture_index.read_rows()}
     for law, granule in sorted(data["granules"].items()):
         if not granule or stored_key(granule) in known or existing(law, granule).get("file"):
             continue
@@ -250,7 +253,7 @@ def existing(law: str, granule: dict) -> dict:
 
 def copies() -> dict[str, dict]:
     out = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         out[row["key"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     return out
 
