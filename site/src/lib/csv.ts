@@ -6,36 +6,48 @@
  */
 import { attachment } from './downloads.ts';
 export function parseCsv(text: string): Record<string, string>[] {
+	// Each field is cut from the text in pieces (text.slice) rather than built a character at a time:
+	// adding characters one by one made a chain of string pieces for every field, so reading the
+	// capture index (about 168,000 rows, Dec. 14, 2026) took more than the 4 GB a CI test is given.
 	const rows: string[][] = [];
 	let row: string[] = [];
-	let field = '';
+	let pieces: string[] = [];
+	let start = 0;
 	let quoted = false;
+	const endField = (end: number) => {
+		pieces.push(text.slice(start, end));
+		row.push(pieces.length === 1 ? pieces[0] : pieces.join(''));
+		pieces = [];
+	};
 	for (let index = 0; index < text.length; index += 1) {
 		const character = text[index];
 		if (quoted) {
 			if (character === '"' && text[index + 1] === '"') {
-				field += '"';
+				pieces.push(text.slice(start, index + 1));
 				index += 1;
+				start = index + 1;
 			} else if (character === '"') {
+				pieces.push(text.slice(start, index));
 				quoted = false;
-			} else {
-				field += character;
+				start = index + 1;
 			}
 		} else if (character === '"') {
+			pieces.push(text.slice(start, index));
 			quoted = true;
+			start = index + 1;
 		} else if (character === ',') {
-			row.push(field);
-			field = '';
+			endField(index);
+			start = index + 1;
 		} else if (character === '\n' || character === '\r') {
-			if (character === '\r' && text[index + 1] === '\n') index += 1;
-			row.push(field);
+			endField(index);
 			rows.push(row);
 			row = [];
-			field = '';
-		} else {
-			field += character;
+			if (character === '\r' && text[index + 1] === '\n') index += 1;
+			start = index + 1;
 		}
 	}
+	pieces.push(text.slice(start));
+	const field = pieces.join('');
 	if (field !== '' || row.length > 0) {
 		row.push(field);
 		rows.push(row);
