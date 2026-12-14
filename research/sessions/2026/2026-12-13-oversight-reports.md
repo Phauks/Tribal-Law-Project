@@ -16,7 +16,7 @@ tools:
   detail: The Education Department's library, which keeps the full text of the Accountability Office's reports on education, Indian education among them, from 1972 to 2026.
 - kind: page-fetch
   name: Inspectors General's websites
-  detail: www.doioig.gov (sitemap, report lists for the Bureau of Indian Affairs and the Special Trustee, report pages and PDFs, 30 seconds apart as its robots.txt asks), oig.hhs.gov (its Indian Health Service list and its search), oig.justice.gov (sitemap, report pages, PDFs and legacy pages; its newer PDFs are served from www.oversight.gov), oig.treasury.gov (report tables).
+  detail: www.doioig.gov (sitemap, report lists for the Bureau of Indian Affairs and the Special Trustee, report pages and PDFs, 30 seconds apart as its robots.txt asks; some of its PDFs are linked from www.oversight.gov, which serves files to scripts), oig.hhs.gov (its Indian Health Service list and its search), oig.justice.gov (sitemap, report pages, PDFs and legacy pages; its newer PDFs are served from www.oversight.gov), oig.treasury.gov (report tables).
 purpose: 'Corpus gap 19 (research/analyses/2026-12-13-corpus-gaps.md): the Government Accountability Office''s and the Inspectors General''s reports on Native affairs. Trevor approved collecting it on Dec. 13, 2026, by script only (research/acquisition/playbook.md).'
 queries:
 - 'GovInfo search, collection GAOREPORTS: title or full text holding Indian, Indians, tribal, tribe, tribes, Native American(s), Alaska Native(s), Native Hawaiian(s), Navajo, Cherokee, Sioux, Pueblo, Apache, Hopi, Choctaw, Seminole, Chickasaw, Rancheria, Eskimo, Osage, Chippewa or Lumbee (2,153 candidates)'
@@ -45,7 +45,8 @@ Records are kind `federal-agency-document`. An Accountability Office record has 
 - Health and Human Services Inspector General: 111 reports kept of 233 candidates (1988-2026), 199 MB.
 - Justice Inspector General: 99 reports kept of 102 candidates (1996-2026), 128 MB.
 - Treasury Inspector General: 22 reports kept (Coronavirus Relief Fund reviews of nations' spending), 20 MB.
-- Interior Inspector General: still being read (doioig.gov asks for 30 seconds between requests).
+- Interior Inspector General: 366 reports kept of 463 candidates (1993-2026), 474 MB. doioig.gov lists many reports twice, from two site migrations (the same title and number, or the same PDF, under a second address ending in -0 and dated a day apart); the twins are left out in the review file. Ten report pages linked a PDF that answered 404 (an old www.doi.gov/oig address or a space encoded twice); nine were found at the same file name in doioig.gov's 2021-migration folder. One, Q-IN-OST-0001-2009 (the Special Trustee's trust fund statements for 2009), is served as application/pdf but begins with null bytes, so it is not kept.
+- In all: 744 files, 996 MB, in the bucket under `oversight-reports/`, each with a capture index row and a source record.
 
 ## Next
 
