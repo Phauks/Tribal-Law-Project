@@ -448,7 +448,7 @@ def interior_page(work: Path, path: str) -> dict:
     text = plain(main.group(0)) if main else plain(page)
     title = plain(re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S).group(1)) if re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S) else ""
     def field(label: str) -> str:
-        found = re.search(rf"{label}\s+(.*?)\s+(?:Report Number|Report Type|Description|Joint Report|Local File|Agency|Component|Date Issued|$)", text)
+        found = re.search(rf"{label}\s+(.*?)\s+(?:Report Number|Report Type|External Entity|Description|Joint Report|Local File|Agency|Component|Date Issued|$)", text)
         return found.group(1).strip() if found else ""
     pdfs = re.findall(r'href="([^"]+\.pdf)"', page, re.I)
     issued = field("Date Issued")
@@ -506,6 +506,37 @@ def interior(args) -> None:
         if count % 25 == 0:
             print(f"{count}/{len(candidates)}", flush=True)
             save(work, "interior-partial", items)
+    # doioig.gov carries many reports twice, from two site migrations: the same title and number, an address ending in -0, and a date a day apart.
+    # Some twins differ a little in title but share the PDF's file name.
+    kept: dict[tuple[str, str], list[dict]] = {}
+    files: dict[str, dict] = {}
+    for item in sorted(items, key=lambda item: (item["page"].endswith("-0"), item["page"])):
+        if item["decision"] != "kept":
+            continue
+        twins = kept.setdefault((item["title"].lower().strip(), item["number"]), [])
+        twin = next((other for other in twins if not other["date"] or not item["date"]
+                     or abs((dt.date.fromisoformat(other["date"]) - dt.date.fromisoformat(item["date"])).days) <= 2), None)
+        name = urllib.parse.unquote(urllib.parse.unquote(item["pdf"].rsplit("/", 1)[-1])).lower()
+        twin = twin or files.get(name)
+        files.setdefault(name, twin or item)
+        if twin:
+            item["decision"], item["reason"] = "not kept", f"the same report as {twin['page']}"
+            twin["date"] = twin["date"] or item["date"]
+            if item["pdf"] != twin["pdf"]:
+                twin.setdefault("alternates", []).append(item["pdf"])
+        else:
+            twins.append(item)
+    # Files once under www.doi.gov/oig, or linked to oversight.gov, are also in doioig.gov's 2021-migration folder; some links
+    # encode their spaces twice (%2520).
+    for item in items:
+        name = re.match(r"https?://www\.(?:doi|doioig|oversight)\.gov/(?:oig/(?:news/oig/)?reports/upload|sites/default/files/oig-reports)/(.+)$", item["pdf"])
+        if name:
+            item.setdefault("alternates", []).append(f"{INTERIOR}/sites/default/files/2021-migration/{name.group(1)}")
+        for address in [item["pdf"], *item.get("alternates", [])]:
+            if "%25" in address and address.replace("%25", "%") not in item.get("alternates", []):
+                item.setdefault("alternates", []).append(address.replace("%25", "%"))
+    # Kept reports first, so that a report keeps its plain key when a left-out page shares its number.
+    items.sort(key=lambda item: item["decision"] != "kept")
     save(work, "interior", items)
 
 
@@ -759,7 +790,6 @@ def review(args) -> None:
         if item["decision"] != "kept":
             continue
         row = manifest.get(identifier)
-        # GovInfo has no PDF of some products (it answers with a page): their text page on GovInfo is kept instead.
         # GovInfo has no PDF of some products (it answers with a page): ERIC's PDF of the same report is kept instead when ERIC has it,
         # else GovInfo's own text page.
         if row and row["status"] == "missing" and row["url"] == item["pdf"] and item.get("package") and "an HTML page" in row["note"]:
@@ -769,7 +799,13 @@ def review(args) -> None:
                 row.update({"url": f"https://www.govinfo.gov/content/pkg/{item['package']}/html/{item['package']}.htm", "status": "todo", "http_status": "",
                             "r2_key": f"{TOPIC}/{identifier}.html", "note": "GovInfo has no PDF of it; its text page instead"})
             continue
-        if row and (row["url"] == item["pdf"] or row["note"].startswith("GovInfo has no PDF")):
+        # A page's link that answers 404 is tried again at the same report's other address on the office's site.
+        tried = [row["url"], *re.findall(r"answered 404: (\S+)", row["note"])] if row else []
+        others = [address for address in item.get("alternates", []) if address not in tried]
+        if row and row["status"] == "missing" and row["http_status"] == "404" and others:
+            row.update({"url": others[0], "status": "todo", "http_status": "", "note": "; ".join(filter(None, [f"the report page's link answered 404: {row['url']}", row["note"] if "answered 404:" in row["note"] else ""]))})
+            continue
+        if row and (row["url"] in (item["pdf"], *item.get("alternates", [])) or row["note"].startswith("GovInfo has no PDF")):
             continue
         manifest[identifier] = {"id": identifier, "url": item["pdf"], "expected_bytes": "", "status": "todo", "http_status": "", "bytes": "", "sha256": "",
                                 "r2_key": f"{TOPIC}/{identifier}{'.html' if is_page(item['pdf']) else '.pdf'}", "fetched": "", "note": ""}
@@ -919,9 +955,13 @@ def index(args) -> None:
     import mirror_captures  # noqa: E402,PLC0415
 
     reviewed = {row["id"]: row for row in read_csv(REVIEW)}
-    rows = mirror_captures.load_index()
+    sys.path.insert(0, str(ROOT / "scripts/library"))
+    import capture_index  # noqa: E402,PLC0415
+    import count_pages  # noqa: E402,PLC0415
+
+    rows = capture_index.read_rows()
     filed = {row["key"] for row in rows}
-    added = 0
+    added: list[dict] = []
     for row in read_csv(MANIFEST):
         if row["status"] != "done" or row["r2_key"] in filed:
             continue
@@ -931,9 +971,12 @@ def index(args) -> None:
             nations=item["nations"], obtained=f"downloaded from {urllib.parse.urlsplit(row['url']).netloc} by script", links=[row["url"], item["page"]],
             record=row["id"], redistribution="yes", rights="United States government work (17 U.S.C. § 105).", existing_keys=filed))
         filed.add(row["r2_key"])
-        added += 1
-    mirror_captures.write_index(rows)
-    print(f"added {added} rows to the capture index")
+        added.append(rows[-1])
+    # capture_index.write_rows, not mirror_captures.write_index: the latter counts the pages of every uncounted file in the bucket.
+    capture_index.write_rows(rows)
+    print(f"added {len(added)} rows to the capture index", flush=True)
+    # Pages are counted for these rows only, each PDF read back from the bucket (the fetch keeps no local copy).
+    count_pages.count_new(added)
 
 
 # ---------------------------------------------------------------- records
@@ -986,8 +1029,9 @@ def records(args) -> None:
         citation["URL"] = item["page"]
         if parts:
             citation["issued"] = {"date-parts": [parts]}
-        citation["accessed"] = {"date-parts": [[2026, 12, 13]]}
-        record = {"key": row["id"], "kind": "federal-agency-document", "citation": citation, "original_link": item["page"], "retrieved": TODAY,
+        fetched = row["fetched"][:10] or TODAY
+        citation["accessed"] = {"date-parts": [[int(part) for part in fetched.split("-")]]}
+        record = {"key": row["id"], "kind": "federal-agency-document", "citation": citation, "original_link": item["page"], "retrieved": fetched,
                   "file": {"storage_key": row["r2_key"], "checksum": row["sha256"], "media_type": media_of(row["r2_key"]), "bytes": int(row["bytes"])},
                   "rights": RIGHTS, "jurisdictions": [{"level": "federal"}]}
         nations = [nation for nation in item["nations"].split(";") if nation]
