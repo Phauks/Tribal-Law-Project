@@ -64,3 +64,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 91 FR 10129, published 2026-03-02'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260816045032/https://www.federalregister.gov/documents/2026/03/02/2026-04038/notice-of-inventory-completion-san-bernardino-county-museum-redlands-ca
+  captured: '2026-08-16'

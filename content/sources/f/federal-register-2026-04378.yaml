@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 91 FR 10817, published 2026-03-05'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817025903/https://www.federalregister.gov/documents/2026/03/05/2026-04378/southern-ute-indian-tribe-of-the-southern-ute-reservation-colorado-liquor-code-amendment
+  captured: '2026-08-17'
