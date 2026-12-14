@@ -13,7 +13,11 @@ of Oct. 1999 to Oct. 2007, 151-172 IBLA) gives one for the decisions it covers. 
 scripts (robots.txt, Crawl-delay: 1). www.oha.doi.gov's robots.txt says
 "User-agent: * / Disallow: /" (unchanged since Aug. 31, 2023), so the fetch step
 asks robots.txt before every host and marks a disallowed PDF "skipped" in the
-manifest rather than fetching it.
+manifest rather than fetching it. The project owner chose (Dec. 14, 2026) to take
+the files instead from the Internet Archive's captures of them (most made Mar. 25,
+2026), fetched on a GitHub runner because this cloud cannot reach web.archive.org,
+and from the printed Interior Decisions volumes (scripts/law/interior_decisions.py),
+which print some of the Board's decisions from 1970 to 1994.
 
 Selection. A decision is a Native allotment decision when
   digest   the Board's digest files it under a Native allotment heading or its
@@ -21,11 +25,12 @@ Selection. A decision is a Native allotment decision when
            a Native veteran's allotment or an Indian allotment (strong);
   caption  its name in the index says so ("Native Allotment", "Native Veteran",
            "Indian allotment", "Allotment Application") (strong);
-  text     its PDF's text (pdftotext) says "Native allotment", "Allotment Act of
-           May 17, 1906", "43 U.S.C. § 270-1", ANILCA section 905, the Native
-           veterans' allotment act (43 U.S.C. § 1629g / § 1629g-1) or the public
-           domain allotment sections (25 U.S.C. §§ 334, 336) (strong; needs the
-           PDF, so it runs only on copies the fetch step could take);
+  text     its PDF's text (pdftotext) says "Native allotment" (or "Native
+           allottee") at least three times, or names the Native veterans'
+           allotment acts (43 U.S.C. § 1629g / § 1629g-1) (strong; needs a copy).
+           A decision read only from its printing in Interior Decisions is read
+           without its first and last pages, which hold the neighboring decisions,
+           and needs four;
   candidate its name follows the pattern of the Alaska allotment appeals (an
            "Heirs of" or "Estate of" caption, or the State of Alaska or an Alaska
            Native corporation as a party) but nothing above confirms it. Candidates
@@ -56,8 +61,17 @@ Steps:
            into --work/pdf, check it starts with %PDF, record its SHA-256, and
            write the manifest after every row. Then run select again to add
            the text method.
-  store    Put each done PDF in the bucket under interior-board-of-land-appeals/
-           and add it to research/capture-index.csv.
+  archived Take the Internet Archive copies the "fetch archived copies" GitHub
+           job returned (--results: each decrypted job folder holding
+           manifest.json and files/) into --work/pdf and mark their manifest rows
+           done, with the capture's address.
+  printed  Cut each of the Board's decisions that Interior Decisions prints from
+           its volume (--volumes: the folder of doi_decisions_NNN.pdf) into
+           --work/printed, unchanged, with its text in --work/printed-text.
+  store    Put each done PDF in the bucket under interior-board-of-land-appeals/,
+           and the printed cut of each confirmed decision with no archived copy
+           under interior-board-of-land-appeals/printed/, and add them to the
+           capture index.
   records  Write content/sources/<letter>/<key>.yaml for each confirmed decision
            not held back, and research/land-appeals/held-back.csv.
 
@@ -65,6 +79,8 @@ Usage:
   python3 scripts/law/land_appeals_allotments.py list --work DIR
   python3 scripts/law/land_appeals_allotments.py select --work DIR
   python3 scripts/law/land_appeals_allotments.py fetch --work DIR
+  python3 scripts/law/land_appeals_allotments.py archived --work DIR --results JOB_DIR [JOB_DIR ...]
+  python3 scripts/law/land_appeals_allotments.py printed --work DIR --volumes DIR
   python3 scripts/law/land_appeals_allotments.py store --work DIR
   python3 scripts/law/land_appeals_allotments.py records --work DIR
 """
@@ -95,7 +111,7 @@ FOLDER = ROOT / "research/acquisition/ibla-alaska-allotments"
 DECISIONS = FOLDER / "decisions.csv"
 SELECTED = FOLDER / "selected.csv"
 MANIFEST = FOLDER / "manifest.csv"
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+PRINTED_ITEMS = ROOT / "research/acquisition/interior-decisions/items.csv"
 HELD_BACK = ROOT / "research/land-appeals/held-back.csv"
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-12-13-land-appeals-allotments"
@@ -113,6 +129,7 @@ RIGHTS = {"status": "no-permission-needed", "basis": "us-government-work",
           "basis_note": "A work of the United States government, not subject to copyright (17 U.S.C. § 105).",
           "redistribution": True}
 CAPTURE_RIGHTS = "United States government work (17 U.S.C. § 105)."
+ARCHIVE_NOTE = "Internet Archive capture "
 HELD_RIGHTS = ("United States government work (17 U.S.C. § 105). Held back for a privacy review: "
                "a decision about a child or a protected person, which names private people (decision record 0057).")
 
@@ -343,6 +360,34 @@ def text_of(work: Path, stem: str) -> str:
     return re.sub(r"\s+", " ", text_file.read_text(encoding="utf-8", errors="replace")) if text_file.exists() else ""
 
 
+def printed_text_of(work: Path, stem: str) -> str:
+    """The text of the decision's printing in Interior Decisions (the printed step) without its first and last pages, which
+    also hold the end of the decision before it and the start of the one after; empty when it has fewer than three pages."""
+    text_file = work / "printed-text" / f"{stem}.txt"
+    if not text_file.exists():
+        return ""
+    pages = text_file.read_text(encoding="utf-8", errors="replace").rstrip("\f").split("\f")
+    return re.sub(r"\s+", " ", " ".join(pages[1:-1]))
+
+
+def printed_items(work: Path) -> dict[str, dict]:
+    path = work / "printed.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def allotment_text(text: str, least: int) -> bool:
+    """Whether a decision's text is about a Native allotment: "Native allotment" at least this often, or the veterans' acts."""
+    return len(NATIVE_ALLOTMENT.findall(text)) >= least or bool(PROGRAM_WORDS[0][1].search(text))
+
+
+def interior_decisions_record(printing: dict | None) -> str:
+    """The key of the record the Interior Decisions collection already wrote for this printing, if any."""
+    if not printing:
+        return ""
+    found = sorted(SOURCES.glob(f"*/*-{printing['volume']}-id-{printing['page']}.yaml"))
+    return found[0].stem if found else ""
+
+
 def file_stem(link: str) -> str:
     """The manifest id and the bucket file name: 117ibla162 (the Board's own file name, in lower case)."""
     return link.rsplit("/", 1)[1].rsplit(".", 1)[0].lower()
@@ -368,7 +413,7 @@ def write_manifest(rows: dict[str, dict]) -> None:
         part.replace(MANIFEST)
 
 
-SELECTED_FIELDS = ["id", "citation", "name", "decided", "programs", "method", "confirmed", "held", "evidence", "link"]
+SELECTED_FIELDS = ["id", "citation", "name", "decided", "programs", "method", "confirmed", "held", "evidence", "printed", "link"]
 
 
 def select_step(args) -> None:
@@ -403,19 +448,24 @@ def select_step(args) -> None:
             "row": row, "digest_name": entries[0]["name"], "digest_date": entries[0]["date"], "programs": programs if confirmed else [],
             "method": "digest heading" if confirmed else "candidate (digest headnote)", "confirmed": confirmed,
             "evidence": "; ".join(headings), "child_text": notes}
+    printed = printed_items(work)
     for row in decisions:
         stem = file_stem(row["link"])
         text = text_of(work, stem)
+        least = 3
+        if not text and stem in printed:
+            text, least = printed_text_of(work, stem), 4
         if text:
-            found = NATIVE_ALLOTMENT.search(text) or any(words.search(text) for _, words in PROGRAM_WORDS[:3])
+            found = allotment_text(text, least)
             if found:
                 item = chosen.setdefault(stem, {"row": row, "programs": [], "method": "", "confirmed": True, "evidence": "", "child_text": ""})
                 item["programs"] = sorted(set(item["programs"]) | set(programs_in(text)) - {"native-allotment"}) or ["native-allotment"]
-                item["method"] = "; ".join(filter(None, [item["method"] if item["confirmed"] else "", "text"]))
+                parts = [item["method"] if item["confirmed"] else "", "text" if least == 3 else "printed text"]
+                item["method"] = "; ".join(dict.fromkeys(filter(None, "; ".join(parts).split("; "))))
                 item["confirmed"] = True
                 item["text"] = text
             elif stem in chosen and not chosen[stem]["confirmed"]:
-                chosen[stem]["method"] += "; text read, no allotment words"
+                chosen[stem]["method"] += "; text read, too few allotment words"
                 chosen[stem]["confirmed"] = False
             continue
         if stem in chosen:
@@ -426,6 +476,9 @@ def select_step(args) -> None:
         elif CAPTION_CANDIDATE.search(row["name"]) and int(row["volume"] or 0) >= 1:
             chosen[stem] = {"row": row, "programs": [], "method": "candidate (caption)", "confirmed": False,
                             "evidence": CAPTION_CANDIDATE.search(row["name"]).group(0), "child_text": ""}
+    for stem, item in chosen.items():
+        item["printed"] = printed.get(stem)
+        item["interior_decisions_record"] = interior_decisions_record(item["printed"])
     # Privacy: a decision about a child or a protected person is held back (the rules of scripts/law/ibia_decisions.py).
     for stem, item in chosen.items():
         name = item["row"]["name"] + " " + item.get("digest_name", "")
@@ -448,7 +501,9 @@ def select_step(args) -> None:
             writer.writerow({"id": stem, "citation": row["citation"], "name": "" if held else (item.get("digest_name") or row["name"]),
                              "decided": row["decided"], "programs": ";".join(item["programs"]), "method": item["method"],
                              "confirmed": "yes" if item["confirmed"] else "no", "held": held,
-                             "evidence": "" if held else item["evidence"], "link": row["link"]})
+                             "evidence": "" if held else item["evidence"],
+                             "printed": f"{item['printed']['volume']} I.D. {item['printed']['page']}" if item["printed"] else "",
+                             "link": row["link"]})
     manifest = read_manifest()
     for stem, item in chosen.items():
         if stem not in manifest:
@@ -504,53 +559,181 @@ def fetch_step(args) -> None:
     print(json.dumps(counts, sort_keys=True))
 
 
+# archived and printed copies ------------------------------------------------------
+
+def archived_step(args) -> None:
+    """File the Internet Archive copies a "fetch archived copies" job returned (scripts/captures/fetch_archived_copies.py)."""
+    work = Path(args.work)
+    (work / "pdf").mkdir(parents=True, exist_ok=True)
+    manifest = read_manifest()
+    taken = 0
+    for folder in map(Path, args.results):
+        for got in json.loads((folder / "manifest.json").read_text(encoding="utf-8")):
+            row = manifest.get(got["id"])
+            if not row or got.get("status") != 200 or row["status"] == "done":
+                continue
+            body = (folder / "files" / got["file"]).read_bytes()
+            if body[:2] == b"\x1f\x8b":
+                import gzip
+                body = gzip.decompress(body)
+            elif body[:4] == b"\x28\xb5\x2f\xfd":
+                import zstandard
+                body = zstandard.ZstdDecompressor().decompressobj().decompress(body)
+            if not body.startswith(b"%PDF"):
+                print("not a PDF:", got["id"], file=sys.stderr)
+                continue
+            (work / "pdf" / f"{got['id']}.pdf").write_bytes(body)
+            stamp = re.search(r"/web/(\d{14})id_/", got["final"]).group(1)
+            row.update(status="done", http_status="200", bytes=str(len(body)), sha256=hashlib.sha256(body).hexdigest(),
+                       fetched=f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}T{stamp[8:10]}:{stamp[10:12]}:{stamp[12:]}Z",
+                       note=ARCHIVE_NOTE + got["final"])
+            taken += 1
+    write_manifest(manifest)
+    counts: dict[str, int] = {}
+    for row in manifest.values():
+        counts[row["status"]] = counts.get(row["status"], 0) + 1
+    print(f"took {taken};", json.dumps(counts, sort_keys=True))
+
+
+def printed_step(args) -> None:
+    """Cut the Board's decisions that Interior Decisions prints, unchanged, from the volumes."""
+    from pypdf import PdfReader, PdfWriter
+
+    work = Path(args.work)
+    (work / "printed").mkdir(parents=True, exist_ok=True)
+    (work / "printed-text").mkdir(exist_ok=True)
+    by_cite = {row["citation"]: row for row in csv.DictReader(DECISIONS.open(encoding="utf-8"))}
+    printed: dict[str, dict] = {}
+    for item in csv.DictReader(PRINTED_ITEMS.open(encoding="utf-8")):
+        match = re.match(r"(\d+) IBLA (\d+)\b", item["board"])
+        if not match or not item["scan_first"] or not item["page"]:
+            continue
+        row = by_cite.get(f"{int(match[1])} IBLA {int(match[2])}")
+        if not row:
+            continue
+        stem = file_stem(row["link"])
+        if stem in printed:
+            continue
+        printed[stem] = {"volume": int(item["volume"]), "page": int(item["page"]), "scan_first": int(item["scan_first"]),
+                         "scan_last": int(item["scan_last"]), "date": item["date"]}
+    readers: dict[int, object] = {}
+    missing: list[str] = []
+    for stem, printing in sorted(printed.items()):
+        volume = printing["volume"]
+        source = Path(args.volumes) / f"doi_decisions_{volume:03d}.pdf"
+        target = work / "printed" / f"{stem}.pdf"
+        if not target.exists():
+            try:
+                reader = readers.setdefault(volume, PdfReader(str(source), strict=False))
+                pages = [reader.pages[index] for index in range(printing["scan_first"] - 1, printing["scan_last"])]
+            except (IndexError, ValueError, KeyError) as problem:
+                # Volume 96 is damaged on the server (no page tree), so its pages cannot be cut.
+                print(f"cannot cut {stem} from {source.name}: {problem!r}", file=sys.stderr)
+                missing.append(stem)
+                continue
+            writer = PdfWriter()
+            for page in pages:
+                writer.add_page(page)
+            writer.add_metadata({"/Title": f"{by_cite_title(stem, by_cite)}, {volume} I.D. {printing['page']}",
+                                 "/Subject": f"Scan pages {printing['scan_first']}-{printing['scan_last']} of {source.name} "
+                                             "(Interior Library), copied unchanged"})
+            with target.open("wb") as handle:
+                writer.write(handle)
+        text_file = work / "printed-text" / f"{stem}.txt"
+        if not text_file.exists():
+            subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", str(target), str(text_file)], check=False)
+    for stem in missing:
+        del printed[stem]
+    (work / "printed.json").write_text(json.dumps(printed, indent=1), encoding="utf-8")
+    print(f"cut {len(printed)} printed decisions from {len({p['volume'] for p in printed.values()})} volumes")
+
+
+def by_cite_title(stem: str, by_cite: dict[str, dict]) -> str:
+    return next((row["name"] for row in by_cite.values() if file_stem(row["link"]) == stem), stem)
+
+
 # store --------------------------------------------------------------------------
 
 def selected_items(work: Path) -> dict[str, dict]:
     return json.loads((work / "selected.json").read_text(encoding="utf-8"))
 
 
+def count_pages(paths: dict[str, Path]) -> None:
+    """Add each new file's page count to research/copy-pages.csv from its local copy (the shared index writer would download
+    every uncounted file in the bucket)."""
+    sys.path.insert(0, str(ROOT / "scripts/library"))
+    import count_pages as pages  # noqa: E402
+
+    counts = pages.read_existing()
+    for digest, path in paths.items():
+        if digest not in counts:
+            number = pages.pages_in(path, path.name)
+            if number:
+                counts[digest] = number
+    pages.write(counts)
+
+
 def store_step(args) -> None:
     sys.path.insert(0, str(ROOT / "scripts/captures"))
-    import mirror_captures
+    import capture_index  # noqa: E402
+    import mirror_captures  # noqa: E402
 
     work = Path(args.work)
     items = selected_items(work)
     manifest = read_manifest()
-    done = [row for row in manifest.values() if row["status"] == "done"]
-    if not done:
-        print("no fetched files to store")
-        return
-    rows = mirror_captures.load_index()
+    rows = capture_index.read_rows()
     filed = {row["key"] for row in rows}
+    todo = []
+    for entry in manifest.values():
+        item = items.get(entry["id"])
+        path = work / "pdf" / f"{entry['id']}.pdf"
+        if entry["status"] != "done" or not item or not path.exists():
+            continue
+        capture = entry["note"].removeprefix(ARCHIVE_NOTE) if entry["note"].startswith(ARCHIVE_NOTE) else ""
+        todo.append({"id": entry["id"], "key": f"{TOPIC}/{entry['id']}.pdf", "path": path, "item": item, "digest": entry["sha256"],
+                     "links": [entry["url"]] + ([capture] if capture else []),
+                     "obtained": ("the Internet Archive's capture of the Board's file on www.oha.doi.gov "
+                                  f"({entry['fetched'][:10]}), fetched by script on a GitHub runner" if capture
+                                  else "downloaded from the Office of Hearings and Appeals (oha.doi.gov) by script")})
+    archived = {entry["id"] for entry in todo}
+    for stem, item in items.items():
+        printing = item.get("printed")
+        path = work / "printed" / f"{stem}.pdf"
+        if stem in archived or not printing or not item["confirmed"] or item.get("interior_decisions_record") or not path.exists():
+            continue
+        todo.append({"id": stem, "key": f"{TOPIC}/printed/{stem}.pdf", "path": path, "item": item, "digest": mirror_captures.sha256_of(path),
+                     "links": [f"https://www.doi.gov/sites/default/files/uploads/doi_decisions_{printing['volume']:03d}.pdf#page={printing['scan_first']}"],
+                     "obtained": (f"scan pages {printing['scan_first']}-{printing['scan_last']} cut unchanged by script from "
+                                  f"interior-decisions/volumes/doi_decisions_{printing['volume']:03d}.pdf ({printing['volume']} I.D. {printing['page']})")})
     s3 = mirror_captures.client()
     bucket = mirror_captures.bucket_name()
-    added = 0
-    for entry in done:
-        key = f"{TOPIC}/{entry['id']}.pdf"
-        path = work / "pdf" / f"{entry['id']}.pdf"
-        item = items.get(entry["id"])
-        if key in filed or not path.exists() or not item:
+    added, counted = 0, {}
+    for entry in todo:
+        item = entry["item"]
+        if entry["key"] in filed:
             continue
-        digest = mirror_captures.sha256_of(path)
-        if digest != entry["sha256"]:
-            print("changed since fetched, not stored:", key, file=sys.stderr)
+        if mirror_captures.sha256_of(entry["path"]) != entry["digest"]:
+            print("changed since fetched, not stored:", entry["key"], file=sys.stderr)
             continue
-        if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="application/pdf", path=path):
-            print("verification failed", key, file=sys.stderr)
+        if not mirror_captures.store(s3, bucket, entry["key"], digest=entry["digest"], content_type="application/pdf", path=entry["path"]):
+            print("verification failed", entry["key"], file=sys.stderr)
             continue
         held = bool(item["held"])
-        record = "" if held or not item["confirmed"] else record_key(item)
+        record = "" if held or not item["confirmed"] or item.get("interior_decisions_record") else record_key(item)
         title = (f"{BOARD} decision, {item['row']['citation']}" if held
                  else f"{display_name(item)}, {item['row']['citation']} ({item['row']['decided'][:4]})")
         rows.append(mirror_captures.index_row(
-            key=key, size=path.stat().st_size, digest=digest, media="application/pdf", topic=TOPIC, title=title, nations="",
-            obtained="downloaded from the Office of Hearings and Appeals (oha.doi.gov) by script", links=[entry["url"]],
-            record=record, redistribution="no" if held else "yes", rights=HELD_RIGHTS if held else CAPTURE_RIGHTS, existing_keys=filed))
-        manifest[entry["id"]]["r2_key"] = key
+            key=entry["key"], size=entry["path"].stat().st_size, digest=entry["digest"], media="application/pdf", topic=TOPIC, title=title,
+            nations="", obtained=entry["obtained"], links=entry["links"], record=record, redistribution="no" if held else "yes",
+            rights=HELD_RIGHTS if held else CAPTURE_RIGHTS, existing_keys=filed))
+        filed.add(entry["key"])
+        if entry["key"].count("/") == 1:
+            manifest[entry["id"]]["r2_key"] = entry["key"]
+        counted[entry["digest"]] = entry["path"]
         added += 1
     write_manifest(manifest)
-    mirror_captures.write_index(rows)
+    capture_index.write_rows(rows)
+    count_pages(counted)
     print(f"stored {added}")
 
 
@@ -627,15 +810,25 @@ def record_for(item: dict, copy: dict | None, named: list[tuple[str, str]]) -> d
                 "issued": {"date-parts": [[year, month, day]]}, "URL": row["link"], "accessed": {"date-parts": [[2026, 12, 13]]}}
     how = {"digest heading": "the Board's digest (IBLA-Digest.pdf) files it under " + item["evidence"],
            "digest headnote": "a headnote of the Board's digest (IBLA-Digest.pdf) speaks of a Native allotment",
-           "caption": "its name in the Board's index", "text": "its text"}
+           "caption": "its name in the Board's index", "text": "its text speaks of a Native allotment at least three times",
+           "printed text": "its printing in Interior Decisions speaks of a Native allotment at least four times"}
     method = "; ".join(how.get(part.strip(), part.strip()) for part in item["method"].split(";"))
     notes = (f"Indigo Book citation: {name}, {volume} IBLA {page} ({year}). Decision of the {BOARD}, listed in the Board's chronological index "
              f"(decided {long_date(row['decided'])}). About " + "; ".join(PROGRAM_TEXT[p] for p in item["programs"]) +
              f". Chosen as a Native allotment decision because {method}. "
              f"Generated by {SCRIPT}, with the nations matched by name in the decision's name; not yet read by a person (Unverified).")
-    if not copy:
-        notes += (" No copy kept: the Office of Hearings and Appeals' robots.txt (www.oha.doi.gov) asks scripts not to fetch its files, "
-                  "so the decision's text was not read and the child and protected person check used only its name and the digest's headnotes.")
+    printing = item.get("printed")
+    if printing:
+        notes += f" Also printed in {printing['volume']} I.D. {printing['page']}."
+    if copy and copy["storage_key"].startswith(f"{TOPIC}/printed/"):
+        notes += (f" The copy kept is its printing, cut unchanged from {printing['volume']} I.D. (the Internet Archive holds no capture of "
+                  "the Board's own file).")
+    elif copy:
+        notes += (" The copy kept is the Internet Archive's capture of the Board's file: the Office of Hearings and Appeals' robots.txt "
+                  "(www.oha.doi.gov) asks scripts not to fetch its files, so the project took the archived copy instead.")
+    else:
+        notes += (" No copy kept: the Office of Hearings and Appeals' robots.txt (www.oha.doi.gov) asks scripts not to fetch its files and "
+                  "the Internet Archive gave no copy, so the child and protected person check used only its name and the digest's headnotes.")
     record = {"key": record_key(item), "kind": "federal-case", "citation": citation, "original_link": row["link"], "retrieved": TODAY}
     if copy:
         record["file"] = copy
@@ -657,21 +850,32 @@ def record_for(item: dict, copy: dict | None, named: list[tuple[str, str]]) -> d
 def records_step(args) -> None:
     work = Path(args.work)
     items = selected_items(work)
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import capture_index  # noqa: E402
+
     copies = {}
-    for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")):
+    # A decision has its archived file or, only when the archive has none, its printed cut (the store step), never both.
+    for row in capture_index.read_rows():
         if row["key"].startswith(f"{TOPIC}/"):
-            copies[row["key"].split("/", 1)[1].rsplit(".", 1)[0]] = {"storage_key": row["key"], "checksum": row["sha256"],
+            copies[row["key"].rsplit("/", 1)[1].rsplit(".", 1)[0]] = {"storage_key": row["key"], "checksum": row["sha256"],
                                                                      "media_type": row["media_type"], "bytes": int(row["bytes"])}
     existing = {path.stem for path in SOURCES.rglob("*.yaml")}
     sys.path.insert(0, str(ROOT / "scripts/law"))
     from nation_names import NationNames
     names = NationNames()
-    written, held = 0, []
+    written, held, printed_already = 0, [], []
     for stem, item in sorted(items.items()):
         if item["held"]:
             held.append(item)
+            # A record an earlier run wrote before the decision's text showed it was about a child or a protected person goes.
+            for stale in SOURCES.glob(f"*/*-{item['row']['citation'].split(' IBLA ')[0]}-ibla-{item['row']['citation'].split(' IBLA ')[1].lower()}.yaml"):
+                if SESSION in stale.read_text(encoding="utf-8"):
+                    stale.unlink()
             continue
         if not item["confirmed"]:
+            continue
+        if item.get("interior_decisions_record"):
+            printed_already.append(f"{item['row']['citation']} -> {item['interior_decisions_record']}")
             continue
         key = record_key(item)
         path = SOURCES / (key[0] if key[0].isalpha() else "_other") / f"{key}.yaml"
@@ -687,15 +891,22 @@ def records_step(args) -> None:
         writer.writerow(["citation", "decided", "reason"])
         for item in sorted(held, key=lambda i: (int(i["row"]["volume"]), i["row"]["page"])):
             writer.writerow([item["row"]["citation"], item["row"]["decided"], item["held"]])
-    print(f"wrote {written} records; {len(held)} held back")
+    print(f"wrote {written} records; {len(held)} held back; {len(printed_already)} already have an Interior Decisions record:",
+          "; ".join(printed_already))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    steps = {"list": list_step, "select": select_step, "fetch": fetch_step, "store": store_step, "records": records_step}
+    steps = {"list": list_step, "select": select_step, "fetch": fetch_step, "archived": archived_step, "printed": printed_step,
+             "store": store_step, "records": records_step}
     for name in steps:
-        sub.add_parser(name).add_argument("--work", required=True)
+        step = sub.add_parser(name)
+        step.add_argument("--work", required=True)
+        if name == "archived":
+            step.add_argument("--results", nargs="+", required=True)
+        if name == "printed":
+            step.add_argument("--volumes", required=True)
     args = parser.parse_args()
     steps[args.command](args)
 
