@@ -263,7 +263,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["docket", "term", "source", "link", "review"],
+        "required": ["term", "source", "link", "review"],
         "properties": {
           "filed": {
             "type": "string",
@@ -272,7 +272,7 @@
           },
           "docket": {
             "type": "string",
-            "description": "The docket number the brief is listed under."
+            "description": "The docket number the brief is listed under (the list gives none for a few older briefs)."
           },
           "term": {
             "type": "integer",

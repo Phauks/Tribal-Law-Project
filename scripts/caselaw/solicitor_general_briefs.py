@@ -531,6 +531,13 @@ def storage_key(row: dict) -> str:
     return f"{TOPIC}/{row['term'] or 'unknown'}/{docket[0] if docket else 'no-docket'}-{slug(row['brief_type']) or 'brief'}-{row['id']}.pdf"
 
 
+def solicitor_general_title(brief: dict) -> str:
+    """The capture index title of a Solicitor General's brief: kind, docket, caption and day filed, where the list gives them."""
+    parts = ["Solicitor General brief", brief["brief_type"], brief["docket"] or None]
+    title = ", ".join(part for part in parts if part) + f": {brief['caption']}"
+    return (title + (f" (filed {brief['filed']})" if brief["filed"] else ""))[:300]
+
+
 def capture_row(mirror_captures, row: dict, brief: dict, key: str, size: int, sha256: str, existing: set) -> dict:
     if row["id"].startswith(DOCKET_ID):
         return mirror_captures.index_row(
@@ -539,10 +546,9 @@ def capture_row(mirror_captures, row: dict, brief: dict, key: str, size: int, sh
             nations="", obtained="downloaded from the Supreme Court's docket page (supremecourt.gov) by script",
             links=[row["url"], brief["page"]], record=brief["case"], redistribution="no", rights=DOCKET_RIGHTS,
             existing_keys=existing)
-    filed = f" (filed {brief['filed']})" if brief["filed"] else ""
     return mirror_captures.index_row(
-        key=key, size=size, digest=sha256, media="application/pdf", topic=TOPIC,
-        title=f"Solicitor General brief, {brief['brief_type']}, {brief['docket']}: {brief['caption']}{filed}"[:300],
+        key=key, size=size, digest=sha256, media="text/plain" if key.endswith(".txt") else "application/pdf", topic=TOPIC,
+        title=solicitor_general_title(brief),
         nations="", obtained="downloaded from the Solicitor General's Supreme Court briefs list (justice.gov/osg) by script",
         links=[row["url"], brief["page"]], record=brief["case"], redistribution="yes", rights=RIGHTS,
         existing_keys=existing)
@@ -581,11 +587,12 @@ def fetch(args: argparse.Namespace) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         fetched = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         result = {"fetched": fetched}
-        size = 0
+        size, content_type = 0, ""
         try:
             with client_for(row["url"]).open(row["url"]) as response, path.open("wb") as out:
                 result["http_status"] = str(response.status)
                 result["expected_bytes"] = response.headers.get("Content-Length") or row["expected_bytes"]
+                content_type = response.headers.get("Content-Type", "")
                 digest = hashlib.sha256()
                 while chunk := response.read(1 << 20):
                     digest.update(chunk)
@@ -599,16 +606,23 @@ def fetch(args: argparse.Namespace) -> None:
             result["status"], result["note"] = "failed", type(error).__name__
         if "status" not in result:
             head = path.read_bytes()[:1024]
+            # The Solicitor General's list serves some briefs of the 1980s and 1990s as plain text ("sg860095.txt").
+            plain_text = (content_type.startswith("text/plain") and not row["id"].startswith(DOCKET_ID)
+                          and b"<html" not in head.lower() and b"<!doctype" not in head.lower())
+            if plain_text:
+                key = key.removesuffix(".pdf") + ".txt"
+                path = path.rename(work / key)
+            media = "text/plain" if plain_text else "application/pdf"
             if size == 0:
                 result["status"], result["note"] = "missing", "empty file"
-            elif not head.startswith(b"%PDF"):
+            elif not (head.startswith(b"%PDF") or plain_text):
                 result["status"] = "refused" if b"<html" in head.lower() or b"<!doctype" in head.lower() else "failed"
                 result["note"] = "not a PDF: " + head[:40].decode("latin-1").strip()
             elif result["expected_bytes"] and int(result["expected_bytes"]) != size:
                 result["status"], result["note"] = "failed", f"short read: {size} of {result['expected_bytes']} bytes"
             else:
                 sha256 = digest.hexdigest()
-                if mirror_captures.store(s3, bucket, key, digest=sha256, content_type="application/pdf", path=path):
+                if mirror_captures.store(s3, bucket, key, digest=sha256, content_type=media, path=path):
                     result.update(status="done", bytes=str(size), sha256=sha256, r2_key=key, note="")
                 else:
                     result["status"], result["note"] = "failed", "upload did not verify"
@@ -653,8 +667,10 @@ def fetch(args: argparse.Namespace) -> None:
 def block_yaml(entries: list[dict]) -> str:
     lines = ["solicitor_general_briefs:"]
     for entry in entries:
-        lines.append(f"- docket: {json.dumps(entry['docket'])}")
-        lines.append(f"  term: {entry['term']}")
+        docket = re.sub(r"^Nos?\.\s*", "", entry["docket"])
+        lines.append(f"- term: {entry['term']}")
+        if docket:
+            lines.append(f"  docket: {json.dumps(docket)}")
         if entry["filed"]:
             lines.append(f"  filed: '{entry['filed']}'")
         if entry["brief_type"]:
