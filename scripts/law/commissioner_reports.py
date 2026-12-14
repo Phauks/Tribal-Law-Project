@@ -14,17 +14,26 @@ the congressional record gaps"):
   159-178"). They are stored unchanged and checked against the Archive's MD5.
 - 1929-1932: the Prelinger Library's bound volume on the Internet Archive (usindianaffairs29usdorich).
 
-Not reachable by script: 1921-1928 (HathiTrust refuses scripts; the University of Wisconsin's digital collection,
-whose item covers 1921-1932, disallows Anthropic's crawler in its robots.txt) and the Indian Affairs volume for fiscal
-1914 (Serial Set 6815, not on GovInfo). Those wait for Trevor.
+- 1921-1928: not reachable by script (HathiTrust refuses scripts; the University of Wisconsin Digital Collections item
+  AH64S4VDDFXXVS87, which covers 1921-1932, disallows Anthropic's crawler in its robots.txt). With Trevor's permission
+  (Dec. 14, 2026) a tab in his Chrome fetched each page's own JPEG from the collection and put each year's pages, in
+  order and unchanged, into one PDF (images only, no text layer); Trevor sent the eight PDFs through Intake. Their
+  SHA-256s, taken in the browser when the PDFs were made, are in
+  research/acquisition/commissioner-reports/wisconsin-checksums.csv; the intake step files an upload only when its
+  bytes match.
+
+Still missing: the Indian Affairs volume for fiscal 1914 (Serial Set 6815, not on GovInfo; HathiTrust only).
 
 Steps:
   fetch    Download each file into the bucket (commissioner-reports/<file>); the manifest records each file.
+  intake   File the 1921-1928 PDFs sent through Intake (wisconsin-uploads.csv): check each against its SHA-256, copy
+           it inside the bucket to commissioner-reports/<file>, and answer the site with intake/filed/<reference>.json
+           once the site has left the upload's note (run again until every upload is answered).
   index    Add the stored files to the capture index (through capture_index.write_rows).
   records  Write one record per report year, Unverified.
 
 Usage:
-  python3 scripts/law/commissioner_reports.py fetch | index | records
+  python3 scripts/law/commissioner_reports.py fetch | intake | index | records
 """
 from __future__ import annotations
 
@@ -79,6 +88,25 @@ ARCHIVE_FILES = [
 ]
 GOVINFO_1825 = "SERIALSET-00125_00_00-004-0002-0000"
 PRELINGER = ("usindianaffairs29usdorich", "b65bc5639e8e8b5862d8cfa7d0fe2ad2")
+WISCONSIN = "AH64S4VDDFXXVS87"
+WISCONSIN_CHECKSUMS = FOLDER / "wisconsin-checksums.csv"
+WISCONSIN_UPLOADS = FOLDER / "wisconsin-uploads.csv"
+# The title of each year's part, as the Wisconsin item lists it.
+WISCONSIN_TITLES = {
+    1921: "Report of the Commissioner of Indian Affairs to the Secretary of the Interior for the fiscal year ended June 30, 1921",
+    1922: "Report of the Commissioner of Indian Affairs to the Secretary of the Interior for the fiscal year ended June 30, 1922",
+    1923: "Report of the Commissioner of Indian Affairs to the Secretary of the Interior for the fiscal year ended June 30, 1923",
+    1924: "Annual report of the Commissioner of Indian Affairs to the Secretary of the Interior for fiscal year ended June 30, 1924",
+    1925: "Annual report of the Commissioner of Indian Affairs to the Secretary of the Interior for fiscal year ended June 30, 1925",
+    1926: "Annual report of the Commissioner of Indian Affairs to the Secretary of the Interior for fiscal year ended June 30, 1926",
+    1927: "Extracts from the annual report of the Secretary of the Interior fiscal year, 1927, relating to the Bureau of Indian affairs",
+    1928: "Extracts from the annual report of the Secretary of the Interior fiscal year, 1928, relating to the Bureau of Indian affairs",
+}
+
+
+def wisconsin_rows() -> list[dict]:
+    with WISCONSIN_CHECKSUMS.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
 
 
 def entries() -> list[dict]:
@@ -93,7 +121,11 @@ def entries() -> list[dict]:
     out.append({"id": "1929-1932", "years": "1929-1932", "url": f"https://archive.org/download/{item}/{item}.pdf", "key": f"{TOPIC}/{item}.pdf",
                 "md5": md5, "source": "prelinger",
                 "title": "Annual report of the Commissioner of Indian Affairs to the Secretary of the Interior for the fiscal year ended June 30, 1929 to 1932"})
-    return out
+    for row in wisconsin_rows():
+        out.append({"id": row["year"], "years": row["year"], "url": f"https://search.library.wisc.edu/digital/{WISCONSIN}/pages/{row['first_page']}",
+                    "key": f"{TOPIC}/{row['file']}", "md5": "", "source": "wisconsin", "title": WISCONSIN_TITLES[int(row["year"])],
+                    "file": row["file"], "pages": row["pages"], "sha256": row["sha256"], "bytes": row["bytes"]})
+    return sorted(out, key=lambda entry: entry["id"])
 
 
 def read_manifest() -> dict[str, dict]:
@@ -124,6 +156,8 @@ def fetch(args) -> None:
     s3, bucket = mirror_captures.client(), mirror_captures.bucket_name()
     work = Path(tempfile.mkdtemp(prefix="commissioner-reports-"))
     for entry in entries():
+        if entry["source"] == "wisconsin":
+            continue
         row = rows.setdefault(entry["id"], {"id": entry["id"], "url": entry["url"], "expected_bytes": "", "status": "todo"})
         if row["status"] == "done":
             continue
@@ -151,13 +185,55 @@ def fetch(args) -> None:
         write_manifest(rows)
 
 
+def intake(args) -> None:
+    """File the 1921-1928 uploads. An upload's bytes are filed once its virus check is clean (wisconsin-uploads.csv
+    names each upload's reference and key, read from the site's uploads table); the site is answered once it has
+    moved the upload on and left its note at intake/waiting/, so a later run answers whatever is still open."""
+    import intake_uploads
+
+    rows = read_manifest()
+    s3, bucket = mirror_captures.client(), mirror_captures.bucket_name()
+    wanted = {entry["file"]: entry for entry in entries() if entry["source"] == "wisconsin"}
+    with WISCONSIN_UPLOADS.open(encoding="utf-8", newline="") as handle:
+        uploads = {row["file"]: row for row in csv.DictReader(handle)}
+    for name, entry in sorted(wanted.items()):
+        upload = uploads.get(name)
+        if not upload:
+            print(f"{entry['id']}: not sent yet", flush=True)
+            continue
+        reference = upload["reference"]
+        row = rows.setdefault(entry["id"], {"id": entry["id"], "url": entry["url"], "expected_bytes": entry["bytes"], "status": "todo"})
+        if row["status"] != "done":
+            if intake_uploads.deep_hash(s3, bucket, upload["upload_key"]) != entry["sha256"]:
+                row.update(status="failed", note=f"{reference} does not match the SHA-256 taken when the PDF was made")
+                print(f"{entry['id']}: {row['note']}", flush=True)
+                write_manifest(rows)
+                continue
+            s3.copy_object(Bucket=bucket, Key=entry["key"], CopySource={"Bucket": bucket, "Key": upload["upload_key"]}, MetadataDirective="REPLACE",
+                           ContentType="application/pdf",
+                           Metadata={"sha256": entry["sha256"], "captured": dt.date.today().isoformat(), "records": record_key(entry)})
+            if mirror_captures.remote_state(s3, bucket, entry["key"]) != (int(entry["bytes"]), entry["sha256"]) \
+                    or intake_uploads.deep_hash(s3, bucket, entry["key"]) != entry["sha256"]:
+                sys.exit(f"{entry['id']}: the copy at {entry['key']} failed its check")
+            row.update(status="done", http_status="", bytes=entry["bytes"], sha256=entry["sha256"], r2_key=entry["key"],
+                       fetched=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), note=f"sent through Intake as {reference}")
+            write_manifest(rows)
+            print(f"{entry['id']}: filed {reference} as {entry['key']}", flush=True)
+        if mirror_captures.remote_state(s3, bucket, f"intake/waiting/{reference}.json"):
+            intake_uploads.write_note(s3, bucket, "filed", reference, {"reference": reference, "captureKey": entry["key"], "sha256": entry["sha256"]})
+            print(f"{entry['id']}: answered the site for {reference}", flush=True)
+        else:
+            print(f"{entry['id']}: {reference} not yet moved on by the site (open Intake), so not answered yet", flush=True)
+
+
 def record_key(entry: dict) -> str:
     return f"commissioner-of-indian-affairs-annual-report-{entry['years']}"
 
 
 def obtained(entry: dict) -> str:
     return {"govinfo": "downloaded from GovInfo", "archive": f"downloaded from the Internet Archive (item {ITEM})",
-            "prelinger": "downloaded from the Internet Archive (Prelinger Library scan)"}[entry["source"]]
+            "prelinger": "downloaded from the Internet Archive (Prelinger Library scan)",
+            "wisconsin": f"page images from University of Wisconsin Digital Collections item {WISCONSIN}, put into one PDF in Trevor's Chrome and sent through Intake"}[entry["source"]]
 
 
 def index(args) -> None:
@@ -191,7 +267,7 @@ def records(args) -> None:
         row = manifest.get(entry["id"], {})
         first = int(entry["years"][:4])
         details = {"govinfo": f"https://www.govinfo.gov/app/details/{GOVINFO_1825}", "archive": f"https://archive.org/details/{ITEM}/{urllib.parse.quote(entry['title'] + '.pdf')}",
-                   "prelinger": f"https://archive.org/details/{PRELINGER[0]}"}[entry["source"]]
+                   "prelinger": f"https://archive.org/details/{PRELINGER[0]}", "wisconsin": entry["url"]}[entry["source"]]
         record = {
             "key": record_key(entry), "kind": "federal-agency-document",
             "citation": {"type": "report", "title": f"Annual Report of the Commissioner of Indian Affairs, {entry['years']}",
@@ -206,7 +282,11 @@ def records(args) -> None:
                  "archive": (f"From the Internet Archive item {ITEM}, whose uploader named the file \"{entry['title']}\"."
                              + (" Before 1832 the report came from the head of the Indian Office in the War Department, before the post of Commissioner existed."
                                 if first < 1832 else "")),
-                 "prelinger": "The Prelinger Library's bound volume of the reports for the fiscal years 1929 to 1932, from the Internet Archive."}[entry["source"]]
+                 "prelinger": "The Prelinger Library's bound volume of the reports for the fiscal years 1929 to 1932, from the Internet Archive.",
+                 "wisconsin": (f"From the University of Wisconsin Digital Collections item {WISCONSIN}, which lists this part as \"{entry['title']}\". "
+                               f"The PDF holds the collection's {entry.get('pages')} page images in order, unchanged, with no text layer."
+                               + (" For this year the collection holds the Bureau of Indian Affairs part of the Secretary of the Interior's annual report, not a separate Commissioner's report."
+                                  if first >= 1927 else ""))}[entry["source"]]
         record |= {
             "rights": {"status": "no-permission-needed", "basis": "us-government-work",
                        "basis_note": "A report of the United States government, not subject to copyright (17 U.S.C. § 105).", "redistribution": True},
@@ -223,9 +303,9 @@ def records(args) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["fetch", "index", "records"])
+    parser.add_argument("command", choices=["fetch", "intake", "index", "records"])
     args = parser.parse_args()
-    {"fetch": fetch, "index": index, "records": records}[args.command](args)
+    {"fetch": fetch, "intake": intake, "index": index, "records": records}[args.command](args)
 
 
 if __name__ == "__main__":
