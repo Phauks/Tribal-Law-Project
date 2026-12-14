@@ -28,6 +28,19 @@ export const largestFileBytes: Record<UploadKind, number> = {
 	video: 5 * 1024 * megabyte
 };
 
+/**
+ * The largest document sent on Intake (docs/uploads.md, "Intake"), which only people
+ * who can review uploads may use: a bound volume of government documents runs to
+ * hundreds of megabytes. Everyone else keeps the limit above. Every file is still
+ * scanned, and the scanner takes files up to 2 GB.
+ */
+export const largestIntakeDocumentBytes = 1024 * megabyte;
+
+/** The largest file of a kind, for a file sent on Intake or any other way. */
+export function largestFileFor(kind: UploadKind, fromPullList: boolean): number {
+	return kind === 'document' && fromPullList ? largestIntakeDocumentBytes : largestFileBytes[kind];
+}
+
 /** The largest file of any kind, checked before the first piece arrives. */
 export const largestAnyFileBytes = Math.max(...Object.values(largestFileBytes));
 

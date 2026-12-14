@@ -34,7 +34,7 @@ Subcommands, in the order they are run:
            --private/held-for-privacy-review.csv, which never goes in git (decision record 0060). With --file, each opinion is
            built as an HTML page of the court's opinions only, without the
            publisher's head matter, uploaded to R2 under caselaw-access-project/
-           and added to research/capture-index.csv. Counts go to
+           and added to research/capture-index/. Counts go to
            research/state-court-opinions/summary.json and records.csv.
 
   release  Bring back cases a read check cleared of a privacy hold (--cleared, a private

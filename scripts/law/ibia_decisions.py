@@ -42,7 +42,7 @@ Steps:
            research/reviews/ibia-decisions-check.csv (no names for held-back
            decisions) and --work/decisions.json.
   file     Store each PDF in the bucket and add it to the capture index
-           (research/capture-index.csv). A file already in the index whose
+           (research/capture-index/). A file already in the index whose
            held status changed gets its row updated; nothing is uploaded again.
   records  Write content/sources/<letter>/<key>.yaml for each decision shown
            and research/ibia/held-back.csv for the rest.
@@ -70,7 +70,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "research/data-roadmap/2026-11-26-tier-2-and-3/ibia-decisions.csv"
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 CHECK = ROOT / "research/reviews/ibia-decisions-check.csv"
 HELD_BACK = ROOT / "research/ibia/held-back.csv"
 SOURCES = ROOT / "content/sources"
@@ -471,7 +474,7 @@ def records(args) -> None:
     work = Path(args.work)
     decisions = json.loads((work / "decisions.json").read_text(encoding="utf-8"))
     copies = {}
-    for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if row["key"].startswith(f"{TOPIC}/"):
             copies[row["key"].split("/", 1)[1]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     existing = {path.stem for path in SOURCES.rglob("*.yaml")}

@@ -35,7 +35,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import html
 import json
 import re
@@ -49,7 +48,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "research/raw/2026-11-24/executive-orders.json"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-24-federal-executive-order-records"
 TODAY = "2026-11-24"
@@ -290,7 +292,7 @@ def file(args) -> None:
     import mirror_captures  # noqa: E402
 
     work = Path(args.work)
-    filed = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    filed = {row["key"] for row in capture_index.read_rows()}
     staged = work / "staged"
     staged.mkdir(exist_ok=True)
     for item in plan():
@@ -319,7 +321,7 @@ def file(args) -> None:
 
 def stored_copies() -> dict[str, dict]:
     copies = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if row["key"].startswith("executive-orders/"):
             copies[Path(row["key"]).stem] = {"storage_key": row["key"], "checksum": row["sha256"],
                                              "media_type": row["media_type"], "bytes": int(row["bytes"])}

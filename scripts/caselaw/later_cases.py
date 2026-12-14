@@ -60,7 +60,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "content" / "sources"
-CAPTURE_INDEX = ROOT / "research" / "capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 CAP = "https://static.case.law"
 CASE_LAW_VIEWER = "https://case.law/caselaw/"
 SCDB = "http://scdb.wustl.edu/_brickFiles"
@@ -357,13 +360,12 @@ def held_cases() -> tuple[dict[str, str], dict[str, str]]:
 def served_copies() -> dict[str, str]:
     """The opinion copies this site serves, by the Caselaw Access Project's path (reporter/volume/case)."""
     found: dict[str, str] = {}
-    with CAPTURE_INDEX.open(encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle):
-            if row["topic"] not in COPY_TOPICS or row["media_type"] != "text/html" or row["redistribution"] != "yes":
-                continue
-            parts = row["key"].removesuffix(".html").split("/")
-            if len(parts) == 4:
-                found.setdefault("/".join(parts[1:]), row["key"])
+    for row in capture_index.read_rows():
+        if row["topic"] not in COPY_TOPICS or row["media_type"] != "text/html" or row["redistribution"] != "yes":
+            continue
+        parts = row["key"].removesuffix(".html").split("/")
+        if len(parts) == 4:
+            found.setdefault("/".join(parts[1:]), row["key"])
     return found
 
 
@@ -463,9 +465,8 @@ def bucket_client():
 
 def indexed_prints() -> list[str]:
     """The hand-pulled Westlaw prints in the capture index (PDF or text)."""
-    with CAPTURE_INDEX.open(encoding="utf-8", newline="") as handle:
-        return [row["key"] for row in csv.DictReader(handle)
-                if row["key"].startswith("westlaw/") and not row["key"].startswith(NOT_PRINTS) and row["key"].endswith((".pdf", ".txt"))]
+    return [row["key"] for row in capture_index.read_rows()
+            if row["key"].startswith("westlaw/") and not row["key"].startswith(NOT_PRINTS) and row["key"].endswith((".pdf", ".txt"))]
 
 
 def printed_citations(text: str) -> list[str]:

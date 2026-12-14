@@ -55,7 +55,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import re
@@ -68,7 +67,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-27-national-archives-films"
 SCRIPT = "scripts/law/national_archives_films.py"
@@ -374,7 +376,7 @@ def records(args) -> None:
     work = Path(args.work)
     items = [item for item in json.loads((work / "items.json").read_text(encoding="utf-8")) if item["verdict"] == "policy"]
     copies = {row["sha256"]: {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
-              for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")) if row["topic"] == TOPIC}
+              for row in capture_index.read_rows() if row["topic"] == TOPIC}
     written = 0
     for item in items:
         key = record_key(item)

@@ -15,7 +15,7 @@ approved collecting it on Dec. 13, 2026 (thread "Collect the congressional recor
 3. fetch    Each chamber-day or article granule's PDF, stored unchanged in the bucket at floor-debate/<granule>.pdf.
 4. details  Each granule's MODS record on GovInfo: the Record's volume, the printed pages, the Congress and session,
             the chamber. Written to details.csv.
-   index    Each stored granule into research/capture-index.csv, its page count from the printed page range.
+   index    Each stored granule into research/capture-index/, its page count from the printed page range.
 5. records  One congressional-document record for each stored granule, citing the Record by volume and page and
             naming, under legislative.laws, the Acts whose bill it names; an Act's page lists them under Legislative
             history.
@@ -388,7 +388,7 @@ def details(args) -> None:
 # ---------------------------------------------------------------- 4b. the capture index
 
 def index(args) -> None:
-    """Add each stored granule to research/capture-index.csv. Its page count comes from the Record's printed page range
+    """Add each stored granule to research/capture-index/. Its page count comes from the Record's printed page range
     (one PDF page to a printed page; eight sampled granules matched), so the index write need not read 190 GB back."""
     info = {row["granule"]: row for row in read_csv(DETAILS)}
     pages_path = ROOT / "research/copy-pages.csv"
