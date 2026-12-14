@@ -76,7 +76,8 @@ const collectionIcons: Record<string, Component> = {
 	charts: ChartColumn,
 	'glossary-terms': BookA,
 	forms: ClipboardList,
-	'indian-affairs-manual': BookText
+	'indian-affairs-manual': BookText,
+	'indian-health-manual': BookText
 };
 
 export const collectionIcon = (identifier: string): Component => collectionIcons[identifier] ?? FileText;

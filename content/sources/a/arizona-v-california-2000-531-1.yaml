@@ -137,6 +137,20 @@ argument_timing:
     checksum: 699d6916eafc2d1efd2293a9e821fec87ca0a569202cf35982b71d9eeddd6f06
     media_type: application/json
     bytes: 79405
+solicitor_general_briefs:
+- term: 1999
+  docket: "8"
+  caption: "Original: Arizona v. California - Exception of the United States"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/original-arizona-v-california-exception-united-states
+  link: https://www.justice.gov/osg/media/225726/dl
+  pages: 116
+  file:
+    storage_key: solicitor-general-briefs/1999/no-docket-brief-225726.pdf
+    checksum: ec40924128af7671aa8994e285624499e528adaf363989177fcac5879d33c0b2
+    media_type: application/pdf
+    bytes: 278301
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

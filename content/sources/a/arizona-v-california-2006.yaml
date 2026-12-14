@@ -96,6 +96,20 @@ reading_links:
     access: subscription
     link: https://advance.lexis.com/api/search?q=547%20U.S.%20150
     unchecked: true
+solicitor_general_briefs:
+- term: 2005
+  docket: "8"
+  caption: "Original: Arizona v. California - Joint Motion, memo in support and proposed consolidated decree"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/original-arizona-v-california-joint-motion-memo-support-and-proposed-consolidated-decree
+  link: https://www.justice.gov/osg/media/227351/dl
+  pages: 57
+  file:
+    storage_key: solicitor-general-briefs/2005/no-docket-brief-227351.pdf
+    checksum: 06fbe614607dabace21f196c3b5c2e968d8698251c6d8522cc66629bc13224be
+    media_type: application/pdf
+    bytes: 150381
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

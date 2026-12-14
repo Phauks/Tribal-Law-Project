@@ -327,10 +327,13 @@ const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(
 const stateCourtOpinions = () =>
 	[...sources().values()].filter((record) => isStateOpinion(record) && record.citation.title).map((record) => sourceItem(record, record.citation.authority));
 
-/** How many state court opinions the script held for a privacy review (research/state-court-opinions/summary.json). */
+/** How many state court opinions the scripts held for a privacy review: the Caselaw Access Project's set
+ * (research/state-court-opinions/summary.json) and CourtListener's since 2018 (its courtlistener/summary.json). */
 function heldBackStateOpinions(): number {
-	const file = path.join(repositoryRoot, 'research/state-court-opinions/summary.json');
-	return existsSync(file) ? Number((JSON.parse(readFileSync(file, 'utf8')) as { held_for_privacy_review?: number }).held_for_privacy_review ?? 0) : 0;
+	return ['research/state-court-opinions/summary.json', 'research/state-court-opinions/courtlistener/summary.json'].reduce((total, name) => {
+		const file = path.join(repositoryRoot, name);
+		return total + (existsSync(file) ? Number((JSON.parse(readFileSync(file, 'utf8')) as { held_for_privacy_review?: number }).held_for_privacy_review ?? 0) : 0);
+	}, 0);
 }
 
 const federalOpinionTopic = 'federal-court-indian-law';
@@ -390,6 +393,15 @@ const manualGenre = 'Indian Affairs Manual chapter';
 function indianAffairsManual(): CollectionItem[] {
 	return [...sources().values()]
 		.filter((record) => kindOf(record) === 'federal-agency-document' && (record.citation as { genre?: string }).genre === manualGenre)
+		.map((record) => sourceItem(record, (record.citation as { section?: string }).section));
+}
+
+const healthManualCollection = 'Indian Health Manual';
+
+/** The Indian Health Manual's chapters, exhibits and appendices, and the circulars, special general memorandums, transmittal notices and delegations of authority on its site: the Indian Health Service's own policy (scripts/law/indian_health_manual.py). */
+function indianHealthManual(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && (record.citation as { 'collection-title'?: string })['collection-title'] === healthManualCollection)
 		.map((record) => sourceItem(record, (record.citation as { section?: string }).section));
 }
 
@@ -646,6 +658,7 @@ export const collections: Collection[] = [
 	{ identifier: 'indian-affairs-manual', search: { group: 'law', label: 'Indian Affairs Manual chapter' }, title: 'Indian Affairs Manual', group: 'Federal law', detailHeader: 'Part', sourceKinds: ['federal-agency-document'], items: indianAffairsManual },
 	{ identifier: 'accountability-office-reports', search: { group: 'law', label: 'Government Accountability Office report' }, title: 'Government Accountability Office Reports', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['federal-agency-document'], items: accountabilityOfficeReports },
 	{ identifier: 'inspector-general-reports', search: { group: 'law', label: 'Inspector General report' }, title: 'Inspector General Reports', group: 'Federal law', detailHeader: 'Department', sourceKinds: ['federal-agency-document'], items: inspectorGeneralReports },
+	{ identifier: 'indian-health-manual', search: { group: 'law', label: 'Indian Health Manual document' }, title: 'Indian Health Manual', group: 'Federal law', detailHeader: 'Part or series', sourceKinds: ['federal-agency-document'], items: indianHealthManual },
 
 	// State law
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },

@@ -1,0 +1,55 @@
+key: new-mexico-statutes-73-14-20-1
+kind: state-statute
+citation:
+  type: legislation
+  title: Qualified elector list
+  title-short: N.M. Stat. Ann. § 73-14-20.1
+  container-title: New Mexico Statutes Annotated 1978
+  container-title-short: N.M. Stat. Ann.
+  section: 73-14-20.1
+  author:
+  - literal: New Mexico Compilation Commission
+  issued:
+    date-parts:
+    - - 1990
+  URL: https://nmonesource.com/nmos/nmsa/en/item/4409/index.do
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://nmonesource.com/nmos/nmsa/en/item/4409/index.do
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+shares_link_with:
+- new-mexico-statutes-73-14-20
+- new-mexico-statutes-73-2-41
+- new-mexico-statutes-73-21-3
+- new-mexico-statutes-73-25-3
+state_law:
+  relevance: incidental
+  citation: N.M. Stat. Ann. § 73-14-20.1 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NM
+topics:
+- state-indian-law
+found_in:
+- 2026-11-27-state-statutes-sweep
+notes: 'Indigo Book citation: N.M. Stat. Ann. § 73-14-20.1 (2026). History: 1978 Comp., § 73-14-20.1, enacted by Laws 1990, ch. 48, § 1; 1991, ch. 136, § 1; 1991, ch. 248, § 1; 1996, ch. 42, § 7; 1999, ch. 168, § 2; 2018, ch. 79, § 140; 2025, ch. 21, § 3. Text read from the New Mexico Compilation Commission''s PDF of the section''s chapter of the New Mexico Statutes Annotated 1978 on NMOneSource (nmonesource.com) on Dec. 13, 2026; the publisher''s annotations are left out. Found by the state statutes sweep (terms: pueblo; pueblos; tribal); AI reader''s verdict incidental: Conservancy elector lists use pueblo records and pueblo governing body lists. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_statutes/run.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law section: the sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: pueblo; pueblos; tribal'

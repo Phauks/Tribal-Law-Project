@@ -160,6 +160,35 @@ argument_timing:
     checksum: 92ffb5e66af1fd2e6466da4c25845ddac7792867a10fab2b15833b877c50c2e4
     media_type: application/json
     bytes: 77707
+solicitor_general_briefs:
+- term: 1998
+  docket: "98-387"
+  brief_type: "Merits Stage Brief"
+  caption: "Greater New Orleans Broadcasting Ass'n v. FCC - Merits"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/greater-new-orleans-broadcasting-assn-v-fcc-merits
+  link: https://www.justice.gov/osg/media/199426/dl
+  pages: 61
+  file:
+    storage_key: solicitor-general-briefs/1998/98-387-merits-stage-brief-199426.pdf
+    checksum: 3342e7f7606758cb7f191678ab6b69e1146f6f0dfb7cc8f75ebbf2122c6988f1
+    media_type: application/pdf
+    bytes: 160431
+  review: unverified
+- term: 1998
+  docket: "98-387"
+  brief_type: "Petition Stage Response"
+  caption: "Greater New Orleans Broad Ass'n v. U.S. - Opposition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/greater-new-orleans-broad-assn-v-us-opposition
+  link: https://www.justice.gov/osg/media/199526/dl
+  pages: 28
+  file:
+    storage_key: solicitor-general-briefs/1998/98-387-petition-stage-response-199526.pdf
+    checksum: 9a0decb5394807a29a7e4148749694c6f93e593ac473edff673ebb4ab3b24783
+    media_type: application/pdf
+    bytes: 57591
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work
