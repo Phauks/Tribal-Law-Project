@@ -1,0 +1,53 @@
+{
+  "state": "IN",
+  "code": "Indiana Code",
+  "edition": 2026,
+  "read": "2026-12-14",
+  "keyword_pass": {
+    "sections": 82127,
+    "live": 75492,
+    "strong": 117,
+    "weak_only": 245,
+    "repealed": 6635
+  },
+  "reading": {
+    "missing_answers": 0,
+    "rows": 226,
+    "core": 150,
+    "incidental": 76,
+    "by_pool": {
+      "A": {
+        "incidental": 64,
+        "core": 50,
+        "none": 3
+      },
+      "B": {
+        "none": 213,
+        "core": 20,
+        "incidental": 12
+      },
+      "C": {
+        "none": 300
+      },
+      "D": {
+        "none": 300
+      },
+      "E": {
+        "core": 80,
+        "none": 1
+      }
+    },
+    "meta": {
+      "live": 75492,
+      "A": 117,
+      "B": 245,
+      "E": 81,
+      "C": 746,
+      "C_sample": 300,
+      "D": 74303,
+      "D_sample": 300,
+      "items": 1043,
+      "batches": 7
+    }
+  }
+}
