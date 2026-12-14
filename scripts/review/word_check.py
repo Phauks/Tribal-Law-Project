@@ -76,3 +76,14 @@ def misread(text: str, language: str | None = None) -> tuple[int, int, str]:
     language = language or page_language(text)
     words = checked_words(text)
     return len(words), sum(1 for word in words if not is_read(word, language)), language
+
+
+def misread_any_case(text: str, language: str | None = None) -> tuple[int, int]:
+    """Words of three or more letters in any case, and how many are misread. For choosing between two engines'
+    readings of the same page, not for scoring a page: names count as misread in both readings alike, while the
+    lowercase measure (misread()) cannot see the capitalized gibberish tesseract makes of dotted table leaders
+    ("RAMP ORUS = csc ta ee Vocals" for "Railroads . . . . ."), which on table pages hides most of its errors."""
+    language = language or page_language(text)
+    words = [word for word in WORD.findall(joined(text)) if len(word) >= 3]
+    return len(words), sum(1 for word in words if not is_read(word.lower(), language))
+
