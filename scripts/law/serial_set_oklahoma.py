@@ -40,7 +40,7 @@ LIST = ROOT / "research" / "serial-set" / "2026-12-13-oklahoma-download-list.csv
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 RIGHTS = "Public domain: a document of the United States Congress, 1817-1899 (17 U.S.C. § 105)."
 PREFIX = "serial-set/oklahoma/"
-OLD_NOTE = re.compile(r"Linked to the university's copy, which refuses automated downloads; no copy is stored because [^.]+\.")
+OLD_NOTE = re.compile(r"Linked to the university(?:'|'')s copy, which refuses automated downloads; no copy is stored because [^.]+\.")
 NEW_NOTE = ("The copy is the University of Oklahoma Law Library's own scan, saved unchanged from the university's site "
             "through a web browser on {day}, because the site refuses automated downloads; no other public copy was found "
             "at GovInfo, the Internet Archive or HathiTrust.")
@@ -61,11 +61,14 @@ def fill(args) -> None:
     by_name = wanted()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8")) if args.manifest else {}
     counts: dict[str, int] = {}
+    # Only the listed files stay in the plan, so applying it files nothing else waiting on Intake.
+    kept = [entry for entry in plan["entries"] if Path((entry.get("file_name") or "").replace("\\", "/")).name in by_name]
+    if len(kept) < len(plan["entries"]):
+        print(f"left out {len(plan['entries']) - len(kept)} other waiting uploads")
+    plan["entries"] = kept
     for entry in plan["entries"]:
         name = Path((entry.get("file_name") or "").replace("\\", "/")).name
-        row = by_name.get(name)
-        if not row:
-            continue
+        row = by_name[name]
         outcome = "filed"
         browser = manifest.get(row["article"], {}).get("sha256")
         if entry.get("media_type") != "application/pdf":
@@ -94,7 +97,10 @@ def notes(args) -> None:
         text = path.read_text(encoding="utf-8")
         if f"storage_key: {PREFIX}" not in text:
             continue
-        text, count = OLD_NOTE.subn(lambda _: NEW_NOTE.format(day=args.day), text, count=1)
+        note = NEW_NOTE.format(day=args.day)
+        if re.search(r"(?m)^notes: '", text):  # a single-quoted YAML string doubles its apostrophes
+            note = note.replace("'", "''")
+        text, count = OLD_NOTE.subn(lambda _: note, text, count=1)
         if count:
             path.write_text(text, encoding="utf-8")
             changed += 1
