@@ -4,7 +4,7 @@ Thread "Improve OCR and lower processing cost," Dec. 13, 2026. Trevor asked: "we
 
 ## Short answer
 
-The OCR costs nothing today and should keep costing nothing. The repository is public, and "use of the standard GitHub-hosted runners is free and unlimited on public repositories" ([GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The same work on a Cloudflare Container would cost about $65 for the pages we need now and about $270 for every scanned page we hold. A plain Worker cannot run it at all. The only step that costs money is the planned summary pass, and the cheapest good option for it is Claude Haiku 5.5 through the Batch API, about $12.50 for every Serial Set document with each one cut to its first 90,000 tokens, plus about $10.60 for an Opus check of 2%.
+The OCR costs nothing today and should keep costing nothing. The repository is public, and "use of the standard GitHub-hosted runners is free and unlimited on public repositories" ([GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The same work on a Cloudflare Container would cost about $65 for the pages we need now and about $270 for every scanned page we hold. A plain Worker cannot run it at all. The only step that costs money is the planned summary pass, and the cheapest good option for it is Claude Haiku 5.5 through the Batch API, about $94 for every Serial Set document read whole, plus about $21 for an Opus check of 2%.
 
 The OCR itself is now better. A newer engine, PaddleOCR's PP-OCRv6 small models, replaces the old RapidOCR models in our vote. On the 28 benchmark pages where our reader really failed, misread words fell from 15.0% to 8.6%, the reader found 17% more well-read words, sideways pages went from 23.2% to 2.2%, and each page takes about half the CPU time it did (14.1 seconds a core, from 30.9).
 
@@ -30,10 +30,10 @@ Every change was scored with `scripts/review/word_check.py` on the same pages. S
 | Tesseract, best models, page rotation detected first | 18.6% | 3,374 | 8.2 |
 | PaddleOCR PP-OCRv5 mobile | 19.5% | 3,325 | 12.9 |
 | PaddleOCR PP-OCRv6 small | 12.0% | 3,999 | 10.8 |
-| PaddleOCR PP-OCRv6 medium (16 pages only) | 7.5% (small: 8.6% on the same 16) | about the same | about 300 |
+| PaddleOCR PP-OCRv6 medium (16 pages only) | 7.5% (small: 8.6% on the same 16) | about the same | 130 to 142 (small: 6, timed alone on the same pages) |
 | **New vote: tesseract + PP-OCRv6 small + text layer** | **8.6%** | **4,913** | **14.1** |
 
-Tesseract's best models and its binarization options moved little and cost three times the time. Tesseract's own page-rotation check missed the sideways pages, because a page with a level header and sideways columns looks level to it. PP-OCRv6 small was the clear winner: it reads speckled and faint typewriter pages tesseract garbles, it reads table labels without the leader gibberish, and its text-line finder sees when lines run up the page. The medium model was about a point better on the pages it finished but some thirty times slower on a CPU, so it was stopped.
+Tesseract's best models and its binarization options moved little and cost three times the time. Tesseract's own page-rotation check missed the sideways pages, because a page with a level header and sideways columns looks level to it. PP-OCRv6 small was the clear winner: it reads speckled and faint typewriter pages tesseract garbles, it reads table labels without the leader gibberish, and its text-line finder sees when lines run up the page. The medium model was about a point better on the pages it finished but more than twenty times slower on a CPU, so it was stopped. A second timing on Dec. 14, one page at a time with nothing else running, confirmed the gap: medium took 142 and 129 seconds on two pages that small read in 5.8 and 6.0 seconds (text finding 12 times slower, line reading about 25 times). The first timings ran four readers at once on four cores, which roughly doubled every engine's time, so the per-page seconds in this table overstate a lone reader's by about that much; the comparisons between engines hold.
 
 Surya and other transformer readers were not run: they need a GPU to run at a useful speed, and GitHub's free runners have none.
 
@@ -72,22 +72,24 @@ Pages: the 1,806 Serial Set documents coming from the University of Oklahoma, at
 
 A vision model as an extra vote on the pages still poor after the new OCR is cheap either way. Workers AI's free 10,000 neurons a day cover about 90 pages a day. Claude Haiku 5.5 through the Batch API would cost about $0.0003 a page, about $1.50 for 5,000 pages, reckoned from the image token rule (a 1,236 by 1,600 page is ⌈1,236/28⌉ × ⌈1,600/28⌉ = 2,610 tokens, [vision](https://platform.claude.com/docs/en/build-with-claude/vision)) at $0.05 a million input tokens and $0.25 output ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)); it was not tried here, as there is no Anthropic key.
 
-Summaries of every Serial Set document (7,378 documents with the OU ones, about 622,000 pages at about 800 tokens a page, measured on 25 served texts; 689 documents are longer than 100,000 tokens), with 800 tokens of instructions and 600 tokens of output a document:
+Summaries of every Serial Set document (7,378 documents with the OU ones, about 622,000 pages at about 800 tokens a page, measured on 25 served texts; 689 documents are longer than 100,000 tokens), with 800 tokens of instructions and 600 tokens of output a document. Every document is read whole: Trevor ruled on Dec. 14, 2026, "we are not cutting documents to review them . . . we are not cutting at 90k tokens, full stop."
 
-| Model | Whole documents | Each cut to its first 90,000 tokens |
-|---|---|---|
-| Claude Haiku 5.5, Batch API ($0.05 / $0.25 a million tokens; $0.25 / $1.25 for prompts over 100,000) | $94 | $12.50 |
-| Claude Haiku 5.5, standard | $189 | $25 |
-| Gemma 4 26B on Workers AI ($0.10 / $0.30) | $52 | $24 |
-| Llama 4 Scout on Workers AI ($0.27 / $0.85) | $140 | $65 |
-| Inkling 2 Small on Workers AI ($0.30 / $1.00) | $156 | $73 |
-| gpt-oss-120b on Workers AI ($0.35 / $0.75) | $180 | $83 |
-| Opus 5.5 check of 2% (147 documents), Batch API ($2 / $10) | n/a | $10.60 |
+| Model | Every document, read whole |
+|---|---|
+| Claude Haiku 5.5, Batch API ($0.05 / $0.25 a million tokens; $0.25 / $1.25 for prompts over 100,000) | $94 |
+| Claude Haiku 5.5, standard | $189 |
+| Gemma 4 26B on Workers AI ($0.10 / $0.30) | $52 |
+| Llama 4 Scout on Workers AI ($0.27 / $0.85) | $140 |
+| Inkling 2 Small on Workers AI ($0.30 / $1.00) | $156 |
+| gpt-oss-120b on Workers AI ($0.35 / $0.75) | $180 |
+| Opus 5.5 check of 2% (147 documents), Batch API ($2 / $10) | $21 |
 
-Workers AI prices are from its [pricing page](https://developers.cloudflare.com/workers-ai/platform/pricing/); Claude prices from [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing). Haiku's batch rate is half the cheapest Workers AI model's input price, and the Workers AI free allowance (about $0.11 of neurons a day) does not matter at this size. These are reckonings from page counts, not measured runs.
+Haiku 5.5 and Opus 5.5 read 1 million tokens at once ([Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [models overview](https://platform.claude.com/docs/en/models/overview)). Only 24 documents are longer (the longest about 1.3 million tokens); each is read in consecutive parts and the parts' notes summarized together, so no page is skipped. The Workers AI models read far less at once, so most long documents would go through them in many parts, and Gemma 4's lower price would come with that extra step.
+
+Workers AI prices are from its [pricing page](https://developers.cloudflare.com/workers-ai/platform/pricing/); Claude prices from [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing). The Workers AI free allowance (about $0.11 of neurons a day) does not matter at this size. These are reckonings from page counts, not measured runs.
 
 ## Recommendation
 
-Keep the OCR on GitHub runners with the new reader: it is free, it is already built, and 165,000 pages take about 8 hours on 20 free runners at once. Move it to a Cloudflare Container only if the repository ever goes private: GitHub would then bill $0.006 a minute for a 2-core runner ([runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)), about $115 for the 165,000 pages, and a Container at about $65 would be cheaper. Do not use a vision model as the reader; if Trevor wants the last poor pages better, let one vote on them only, and label those texts "Unverified." Run the summaries with Haiku 5.5 through the Batch API, documents cut to their first 90,000 tokens, after a 50-document pilot, with the key in Cloudflare; no model runs without Trevor's go-ahead.
+Keep the OCR on GitHub runners with the new reader: it is free, it is already built, and 165,000 pages take about 8 hours on 20 free runners at once. Move it to a Cloudflare Container only if the repository ever goes private: GitHub would then bill $0.006 a minute for a 2-core runner ([runner pricing](https://docs.github.com/en/billing/reference/actions-runner-pricing)), about $115 for the 165,000 pages, and a Container at about $65 would be cheaper. Do not use a vision model as the reader; if Trevor wants the last poor pages better, let one vote on them only, and label those texts "Unverified." Run the summaries with Haiku 5.5 through the Batch API, every document read whole, after a 50-document pilot, with the key in Cloudflare; no model runs without Trevor's go-ahead.
 
 Handwritten pages (the Russian-American Company letters and the like) are not worth machine reading at all; a person should transcribe them, or they should stay scan-only.
