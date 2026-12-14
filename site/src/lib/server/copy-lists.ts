@@ -192,6 +192,7 @@ const fixedGroups: Record<string, string> = {
 	// The Congressional Record's floor debate on the Acts we hold, 7,740 days and items (scripts/law/floor_debate.py, Dec. 14, 2026).
 	'floor-debate': 'Congressional Record floor debate',
 	'solicitor-opinions': 'Solicitor’s opinions',
+	'oversight-reports': 'Government Accountability Office and Inspector General reports',
 	// The Solicitor General's briefs in the Supreme Court's Native cases: in the other federal documents' list they pushed its
 	// second part past the accessibility check's 90 seconds (Dec. 14, 2026).
 	'solicitor-general-briefs': 'Solicitor General’s briefs',
@@ -309,6 +310,7 @@ function groupOf(copy: PublicCopy, names: Map<string, string>): string {
 	if (copy.topic === 'congress') return congressGroup(copy);
 	if (copy.topic === 'crs') return 'congressional-research-service';
 	if (copy.topic === 'solicitor-opinions') return 'solicitor-opinions';
+	if (copy.topic === 'oversight-reports') return 'oversight-reports';
 	if (copy.topic === 'solicitor-general-briefs') return 'solicitor-general-briefs';
 	if (copy.topic === 'national-archives-films') return 'indian-affairs-films';
 	// The state statutes (decision record 0068) and the sections of the United States Code each have lists of their own:
