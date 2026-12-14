@@ -551,6 +551,33 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://courts.menominee-nsn.gov/pdf/constitutionAndBylaws.pdf)
     returned HTTP 404, so it is not recorded.'
+- kind: constitution
+  title: MITW Constitution & Bylaws
+  link: https://menominee-nsn.gov/GovernmentPages/Documents/Tribal%20Constitution.pdf
+  source: menominee-indian-tribe-of-wisconsin-mitw-constitution-bylaws-426a7f22
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Administrative Flowchart
+  link: https://menominee-nsn.gov/GovernmentPages/MITWAdministrativeFlowchart.pdf
+  source: menominee-indian-tribe-of-wisconsin-administrative-flowchart-e5e899d9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Committee Flowchart
+  link: https://menominee-nsn.gov/GovernmentPages/MITWCommittee.pdf
+  source: menominee-indian-tribe-of-wisconsin-committee-flowchart-75a95e3c
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

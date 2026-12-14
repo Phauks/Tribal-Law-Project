@@ -1,0 +1,53 @@
+key: federal-register-91-28486
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Shoshone-Bannock Tribes, Notice of Approval of Shoshone-Bannock Tribal Certification Plan
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: '60106'
+  number: FR Doc. 91-28486
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-11-27/pdf/FR-1991-11-27.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 11
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-11-27/pdf/FR-1991-11-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-28486.pdf
+  checksum: 822ba7eee1ee734c765d505b68fc69eebc78a38578a5f2608a2260f9b1546c43
+  media_type: application/pdf
+  bytes: 1247599
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Shoshone-Bannock Tribes, Notice of Approval of Shoshone-Bannock Tribal Certification Plan, 56 Fed. Reg. 60,106 (Nov. 27, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-27, pages 70-70 of the scan), kept because it is about Indians or tribes (heading: Shoshone-Bannock Tribes, Notice of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-11-27 by script; not compared with the printed page

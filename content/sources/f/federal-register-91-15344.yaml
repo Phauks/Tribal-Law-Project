@@ -1,0 +1,53 @@
+key: federal-register-91-15344
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Non-APA, Consolidated Rules of Practice for Administrative Assessment of Civil Penalties; Proposed Rule ENVIRONMENTAL PROTECTION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 29994-30033
+  number: FR Doc. 91-15344
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-07-01/pdf/FR-1991-07-01.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 7
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-07-01/pdf/FR-1991-07-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-15482
+file:
+  storage_key: federal-register/1991/91-15344.pdf
+  checksum: 739d4f3fc7543bd1ccd2cda7c7131a978c4691e17f4d02180748c9d1d1f5708b
+  media_type: application/pdf
+  bytes: 4839932
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Non-APA, Consolidated Rules of Practice for Administrative Assessment of Civil Penalties; Proposed Rule ENVIRONMENTAL PROTECTION, 56 Fed. Reg. 29,994 (July 1, 1991). Cut from the day''s issue on GovInfo (FR-1991-07-01, pages 116-155 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-07-01 by script; not compared with the printed page

@@ -1,0 +1,54 @@
+key: federal-register-82-11149
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Application for Preliminary Permit
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: '17641'
+  number: FR Doc. 82-11149
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-04-23/pdf/FR-1982-04-23.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 4
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-04-23/pdf/FR-1982-04-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-11230
+- federal-register-82-11267
+file:
+  storage_key: federal-register/1982/82-11149.pdf
+  checksum: 7dce73a2712a0d7dd63e1e5b75b78d3c95954f1dae2f8c4d06a940d2d22aec75
+  media_type: application/pdf
+  bytes: 250822
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Application for Preliminary Permit, 47 Fed. Reg. 17,641 (Apr. 23, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-23, pages 185-185 of the scan), kept because it is about Indians or tribes (heading: canyon, Cherokee and Indian Creeks,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-04-23 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-87-18181
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Invitation ofA pplications fo r New Aw ards Under th e Library Services and Constru ction Act Sp ecial Project sG rants to Indian Trib es and Hawaiian Natives Program forF isca l Year 1988
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: '29718'
+  number: FR Doc. 87-18181
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-08-11/pdf/FR-1987-08-11.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 8
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-08-11/pdf/FR-1987-08-11.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-18211
+file:
+  storage_key: federal-register/1987/87-18181.pdf
+  checksum: 132394cbad92a0bdbec6a7a941f17ca4fa210beeba9a698ecf8a0aab2c2a003e
+  media_type: application/pdf
+  bytes: 301010
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Invitation ofA pplications fo r New Aw ards Under th e Library Services and Constru ction Act Sp ecial Project sG rants to Indian Trib es and Hawaiian Natives Program forF isca l Year 1988, 52 Fed. Reg. 29,718 (Aug. 11, 1987). Cut from the day''s issue on GovInfo (FR-1987-08-11, pages 72-72 of the scan), kept because it is about Indians or tribes (heading: G rants to Indian T rib es and Hawaiian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-08-11 by script; not compared with the printed page

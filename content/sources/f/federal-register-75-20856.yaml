@@ -1,0 +1,55 @@
+key: federal-register-75-20856
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: INDIAN MANPOWER PROGRAMS Fiscal Year 1976 Allocations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 33708-33712
+  number: FR Doc. 75-20856
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-08-11/pdf/FR-1975-08-11.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 8
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-08-11/pdf/FR-1975-08-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-20856.pdf
+  checksum: 931f5b6fe95fc9494b50685b2b272b1ecc0a301e484ac30fa3d2a8ca3c684535
+  media_type: application/pdf
+  bytes: 767120
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+- navajo-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: INDIAN MANPOWER PROGRAMS Fiscal Year 1976 Allocations, 40 Fed. Reg. 33,708 (Aug. 11, 1975). Cut from the day''s issue on GovInfo (FR-1975-08-11, pages 68-72 of the scan), kept because it is about Indians or tribes (heading: INDIAN MANPOWER PROGRAMS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-08-11 by script; not compared with the printed page

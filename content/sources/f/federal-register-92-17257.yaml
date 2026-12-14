@@ -1,0 +1,51 @@
+key: federal-register-92-17257
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Oceanic and Atmospheric Administration Pacific Coast Groundfish Fishery
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 32499-32511
+  number: FR Doc. 92-17257
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-07-22/pdf/FR-1992-07-22.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 7
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-07-22/pdf/FR-1992-07-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-17257.pdf
+  checksum: 2f5d969598fb96538f9c7b05a1501495abbb6b2cfbf735ed70456e64492a203c
+  media_type: application/pdf
+  bytes: 15947201
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Pacific Coast Groundfish Fishery, 57 Fed. Reg. 32,499 (July 22, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-22, pages 97-109 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-07-22 by script; not compared with the printed page

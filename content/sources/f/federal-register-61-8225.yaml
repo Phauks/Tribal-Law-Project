@@ -1,0 +1,53 @@
+key: federal-register-61-8225
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: UTE INDIAN TRIBE OF THE UINTAH AND OURAY RESERVATION IN UTAH Termination of Federal Supervision Over the Affairs of the Individual
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '8042'
+  number: FR Doc. 61-8225
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-08-26/pdf/FR-1961-08-26.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 8
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-08-26/pdf/FR-1961-08-26.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1961/61-8225.pdf
+  checksum: f9ce7eacc3e13865e530f746e6e5de305fe5560c625418f2cf1a0c0792e462f2
+  media_type: application/pdf
+  bytes: 1158917
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: UTE INDIAN TRIBE OF THE UINTAH AND OURAY RESERVATION IN UTAH Termination of Federal Supervision Over the Affairs of the Individual, 26 Fed. Reg. 8042 (Aug. 26, 1961). Cut from the day''s issue on GovInfo (FR-1961-08-26, pages 44-44 of the scan), kept because it is about Indians or tribes (heading: UTE INDIAN TRIBE OF THE UINTAH). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-08-26 by script; not compared with the printed page

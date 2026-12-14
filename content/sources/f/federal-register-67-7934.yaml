@@ -1,0 +1,51 @@
+key: federal-register-67-7934
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: CIVIL SERVICE COMMISSION CONTRACT NEGOTIATOR ET AL. Manpower Shortage; Notice of Hearing Under the provisions o f 5 U.S.C. 5723
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: 10227-10228
+  number: FR Doc. 67-7934
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-07-11/pdf/FR-1967-07-11.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 7
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-07-11/pdf/FR-1967-07-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1967/67-7934.pdf
+  checksum: cc137ff959a618967bc2eb4efe98359b6b7c6b4a2114f9de479dd16ff4a7dd18
+  media_type: application/pdf
+  bytes: 387163
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: CIVIL SERVICE COMMISSION CONTRACT NEGOTIATOR ET AL. Manpower Shortage; Notice of Hearing Under the provisions o f 5 U.S.C. 5723, 32 Fed. Reg. 10,227 (July 11, 1967). Cut from the day''s issue on GovInfo (FR-1967-07-11, pages 79-80 of the scan), kept because it is about Indians or tribes (heading: NURSE, DIVISION OF INDIAN HEALTH;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-07-11 by script; not compared with the printed page

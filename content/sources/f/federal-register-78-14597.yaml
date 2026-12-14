@@ -1,0 +1,54 @@
+key: federal-register-78-14597
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: CONTENTS Item s Commodity Credit Corporation. 1 Equal Employment Opportunity Commission....___ 2
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 23083-23169
+  number: FR Doc. 78-14597
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-05-30/pdf/FR-1978-05-30.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 5
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-05-30/pdf/FR-1978-05-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-78-14839
+- federal-register-78-14879
+file:
+  storage_key: federal-register/1978/78-14597.pdf
+  checksum: b5754b4c95ed051e1d4fe3be519a595456d5b14f0ce46efaa726c635c5e2da32
+  media_type: application/pdf
+  bytes: 10994808
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: CONTENTS Item s Commodity Credit Corporation. 1 Equal Employment Opportunity Commission....___ 2, 43 Fed. Reg. 23,083 (May 30, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-30, pages 173-231 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-05-30 by script; not compared with the printed page

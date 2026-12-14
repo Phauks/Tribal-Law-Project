@@ -1,0 +1,55 @@
+key: federal-register-88-24578
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Closing of Public Comment Period; Crow Tribe Abandoned Mine Land Reciamation Plan; Abandoned Mine Land Reclamation Program
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 42975-42977
+  number: FR Doc. 88-24578
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-10-25/pdf/FR-1988-10-25.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 10
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-10-25/pdf/FR-1988-10-25.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-24668
+file:
+  storage_key: federal-register/1988/88-24578.pdf
+  checksum: 8e6fe3549898b273004b11192107bdf8be7b6b8c77e7365232bd157e308e9efb
+  media_type: application/pdf
+  bytes: 877088
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- crow-tribe-of-montana
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Closing of Public Comment Period; Crow Tribe Abandoned Mine Land Reciamation Plan; Abandoned Mine Land Reclamation Program, 53 Fed. Reg. 42,975 (Oct. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-25, pages 53-55 of the scan), kept because it is about Indians or tribes (heading: Crow Tribe Abandoned Mine Land). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-10-25 by script; not compared with the printed page

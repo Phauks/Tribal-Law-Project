@@ -531,6 +531,42 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://kawnation.com/?page_id=3312) returned HTTP 404, so it
     is not recorded.'
+- kind: constitution
+  title: Constitution
+  link: https://www.kawnation.gov/wp-content/uploads/2022/05/1902KawIndianAllotmenRoll.pdf
+  source: kaw-nation-constitution-befb7c30
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: See Document
+  link: https://www.kawnation.gov/wp-content/uploads/2023/12/Tribal-Council-Rules-Of-Procedure-2021.pdf
+  source: kaw-nation-see-document-aa01efbb
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Established Rules & Code of Ethics
+  link: https://www.kawnation.gov/wp-content/uploads/2023/11/Kaw_11_Ethics.pdf
+  source: kaw-nation-established-rules-code-of-ethics-dca53996
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Election Ordinance
+  link: https://www.kawnation.gov/wp-content/uploads/2022/11/2018-Election-Ordinance.pdf
+  source: kaw-nation-election-ordinance-94ec0cb1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

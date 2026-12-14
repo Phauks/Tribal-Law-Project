@@ -1,0 +1,53 @@
+key: federal-register-52-6131
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 713— County and Community Committees Subpart — Selection and Functions of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '17'
+  page: 5057-5058
+  author:
+  - literal: U.S. Department of Agriculture
+  number: FR Doc. 52-6131
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1952-06-05/pdf/FR-1952-06-05.pdf
+  issued:
+    date-parts:
+    - - 1952
+      - 6
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1952-06-05/pdf/FR-1952-06-05.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1952/52-6131.pdf
+  checksum: 7fad6f1ef0758cec012139d5aa5bf97b037644cd33cc5f3c5152267db3bff0ae
+  media_type: application/pdf
+  bytes: 421013
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 713— County and Community Committees Subpart — Selection and Functions of, 17 Fed. Reg. 5057 (June 5, 1952). Cut from the day''s issue on GovInfo (FR-1952-06-05, pages 3-4 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1952-06-05 by script; not compared with the printed page

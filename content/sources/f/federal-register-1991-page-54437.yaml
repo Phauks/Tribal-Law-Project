@@ -1,0 +1,59 @@
+key: federal-register-1991-page-54437
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 54437-54528
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-10-21/pdf/FR-1991-10-21.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 10
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-10-21/pdf/FR-1991-10-21.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-20869
+- federal-register-91-21595
+- federal-register-91-21596
+- federal-register-91-22435
+- federal-register-91-22439
+- federal-register-91-25310
+- federal-register-91-25311
+file:
+  storage_key: federal-register/1991/page-54437.pdf
+  checksum: 190fcbacfc0325d0d02aad6a653aaae64f2786802ae825de4bc7d3db188b9eac
+  media_type: application/pdf
+  bytes: 95103134
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- comanche-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 56 Fed. Reg. 54,437 (Oct. 21, 1991). Cut from the day''s issue on GovInfo (FR-1991-10-21, pages 1585-1676 of the scan), kept because it is about Indians or tribes (names Indians or tribes 111 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-10-21 by script; not compared with the printed page

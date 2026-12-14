@@ -457,6 +457,16 @@ governing_documents:
   locator: Tribal Constitution section
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At NILL website
     .".'
+- kind: law-code
+  title: Tribal code (22 titles and ordinances on the nation's website)
+  link: https://www.reddingrancheria-nsn.gov/ufaq/tribal-ordinances/
+  source: redding-rancheria-subject-code-of-ethics-policy-and-procedure-a11fe6bf
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 22 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -1,0 +1,54 @@
+key: federal-register-77-2229
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: D EVELO PMENT ALD ISA B ILITIES PROGRAM Regulations on Grants to States, Nonprofit Agencies, Colleges and Other Organizations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 5219-5292
+  number: FR Doc. 77-2229
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-01-27/pdf/FR-1977-01-27.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 1
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-01-27/pdf/FR-1977-01-27.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-77-2310
+- federal-register-77-2660
+file:
+  storage_key: federal-register/1977/77-2229.pdf
+  checksum: 1e3fe62fd363bdb12763038099fa9a449faed34d8ce8faadf8e6555832259241
+  media_type: application/pdf
+  bytes: 4396682
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: D EVELO PMENT ALD ISA B ILITIES PROGRAM Regulations on Grants to States, Nonprofit Agencies, Colleges and Other Organizations, 42 Fed. Reg. 5219 (Jan. 27, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-27, pages 211-234 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-01-27 by script; not compared with the printed page

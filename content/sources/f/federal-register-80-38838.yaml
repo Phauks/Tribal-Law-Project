@@ -1,0 +1,56 @@
+key: federal-register-80-38838
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Services Will Be Provided HUMAN SERVICES Public Health Service Indian Health; Persons To Whom
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 82838-82841
+  number: FR Doc. 80-38838
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 12
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-38940
+- federal-register-80-38994
+- federal-register-80-39035
+- federal-register-80-39086
+file:
+  storage_key: federal-register/1980/80-38838.pdf
+  checksum: a66ea76faa84cef8fe0941894c3ebacfe40a318cebab74b90aa3a978873a0180
+  media_type: application/pdf
+  bytes: 741420
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Services Will Be Provided HUMAN SERVICES Public Health Service Indian Health; Persons To Whom, 45 Fed. Reg. 82,838 (Dec. 16, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-16, pages 190-193 of the scan), kept because it is about Indians or tribes (heading: Indian Health; Persons To Whom). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-12-16 by script; not compared with the printed page

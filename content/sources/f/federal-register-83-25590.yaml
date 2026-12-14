@@ -1,0 +1,58 @@
+key: federal-register-83-25590
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Isbeiia Indian Reservation, Michigan; Addition of Land Correction
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 42870-42871
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 83-25590
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-09-20/pdf/FR-1983-09-20.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 9
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-09-20/pdf/FR-1983-09-20.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-25591
+- federal-register-83-25592
+- federal-register-83-25593
+- federal-register-83-25594
+file:
+  storage_key: federal-register/1983/83-25590.pdf
+  checksum: 7ee410e6d7b82b946f11a1fd206178da8fe742476547b8806944a3cd83717663
+  media_type: application/pdf
+  bytes: 348809
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Isbeiia Indian Reservation, Michigan; Addition of Land Correction, 48 Fed. Reg. 42,870 (Sept. 20, 1983). Cut from the day''s issue on GovInfo (FR-1983-09-20, pages 76-77 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-09-20 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-79-407
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 1979 ENERGY FEDERAL LOAN GUARANTEES FOR GEOTHERMAL ENERGY
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 1566-1597
+  number: FR Doc. 79-407
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-01-05/pdf/FR-1979-01-05.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 1
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-01-05/pdf/FR-1979-01-05.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-407.pdf
+  checksum: b77b9f5976aa55f66797643173d707a9c1a1f1e830f6b2eac79300508849d298
+  media_type: application/pdf
+  bytes: 7676621
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 1979 ENERGY FEDERAL LOAN GUARANTEES FOR GEOTHERMAL ENERGY, 44 Fed. Reg. 1566 (Jan. 5, 1979). Cut from the day''s issue on GovInfo (FR-1979-01-05, pages 198-229 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-01-05 by script; not compared with the printed page

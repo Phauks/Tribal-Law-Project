@@ -1,0 +1,51 @@
+key: federal-register-89-3395
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Housing Program; demolition or Disposition of Public Housing Projects; Application Submission Deadline
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: '6772'
+  number: FR Doc. 89-3395
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-02-14/pdf/FR-1989-02-14.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-02-14/pdf/FR-1989-02-14.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-3395.pdf
+  checksum: 1eaf919102aac97fa8f8933be8a128d2f6790691292f576a77bc64bd1021c183
+  media_type: application/pdf
+  bytes: 290546
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Housing Program; demolition or Disposition of Public Housing Projects; Application Submission Deadline, 54 Fed. Reg. 6772 (Feb. 14, 1989). Cut from the day''s issue on GovInfo (FR-1989-02-14, pages 140-140 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-02-14 by script; not compared with the printed page

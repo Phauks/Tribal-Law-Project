@@ -1,0 +1,55 @@
+key: federal-register-75-23486
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: controls. resources lies in Federal ownership. Bureau of Land Management Timely and orderly development of this Geological Survey domestic energy resource is a matter of high priority to the Nation as a whole
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 41122-41138
+  author:
+  - literal: U.S. Department of the Interior A Major Portion of the Nation’S Coal
+  number: FR Doc. 75-23486
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-09-05/pdf/FR-1975-09-05.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 9
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-09-05/pdf/FR-1975-09-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-75-23497
+file:
+  storage_key: federal-register/1975/75-23486.pdf
+  checksum: 5eed579a998eb3362b1efd421bcbbae1e8e9ca7644f89ae77b1de44abb3af357
+  media_type: application/pdf
+  bytes: 3443310
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: controls. resources lies in Federal ownership. Bureau of Land Management Timely and orderly development of this Geological Survey domestic energy resource is a matter of high priority to the Nation as a whole, 40 Fed. Reg. 41,122 (Sept. 5, 1975). Cut from the day''s issue on GovInfo (FR-1975-09-05, pages 62-78 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-09-05 by script; not compared with the printed page

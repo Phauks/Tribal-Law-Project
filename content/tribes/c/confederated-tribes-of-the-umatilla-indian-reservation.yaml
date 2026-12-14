@@ -695,6 +695,25 @@ governing_documents:
   verification: title-only
   as_of: '1949'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
+- kind: court-rules
+  title: Court rules (4 files on the nation's website)
+  link: https://ctuir.org/departments/office-of-legal-counsel/codesstatuteslaws/court-rules-of-evidence/
+  source: confederated-tribes-of-the-umatilla-indian-reservation-court-rules-of-evidence-6dfbe18b
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 4 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: law-code
+  title: Tribal code (39 titles and ordinances on the nation's website)
+  link: https://ctuir.org/departments/office-of-legal-counsel/codesstatuteslaws/water-code/
+  source: confederated-tribes-of-the-umatilla-indian-reservation-advisory-committee-code-thru-res-23-028-with-subje-92eb7879
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 39 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

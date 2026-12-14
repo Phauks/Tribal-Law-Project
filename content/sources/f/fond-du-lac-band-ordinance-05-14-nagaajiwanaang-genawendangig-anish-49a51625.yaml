@@ -1,0 +1,50 @@
+key: fond-du-lac-band-ordinance-05-14-nagaajiwanaang-genawendangig-anish-49a51625
+kind: tribal-code
+citation:
+  type: legislation
+  title: 'Ordinance 05-14: Nagaajiwanaang Genawendangig Anishinaabemowin (Language Advisory Board) Bylaws'
+  author:
+  - literal: Fond du Lac Band
+  URL: https://www.fdlband.org/Documents/Government/Ordinance/05-14LanguageAdvisoryBoardBylaws2025-04-15.pdf?t=202505231440380
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.fdlband.org/Documents/Government/Ordinance/05-14LanguageAdvisoryBoardBylaws2025-04-15.pdf?t=202505231440380
+retrieved: '2026-12-14'
+file:
+  storage_key: constitutions/fond-du-lac-band/49a51625374f39a8.pdf
+  checksum: 49a51625374f39a8fcf26328a4315b09ec6ad9e720515778a9beba2df9edd9f0
+  media_type: application/pdf
+  bytes: 522862
+rights:
+  status: no-permission-needed
+  basis: fact-only
+  basis_note: A Native nation's own law, published on its website. Facts are recorded from it, and the copy is served
+    on this site (decision record 0031); the nation can ask to have it taken down.
+  redistribution: true
+tribes:
+- fond-du-lac-band
+jurisdictions:
+- level: tribal
+topics:
+- nation-website-documents
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-nation-sites
+notes: 'Found on the nation''s own website: the page https://www.fdlband.org/government/ordinances.php links to
+  it as "Ordinance 05-14: Nagaajiwanaang Genawendangig Anishinaabemowin (Language Advisory Board) Bylaws". Generated
+  by scripts/law/nation_site_documents.py; the kind (ordinance) and title were taken from the link and the document''s
+  opening text by script, and nobody has read the document against the record yet (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/nation_site_documents.py
+  date: '2026-12-14'
+  checks:
+  - check: listing
+    result: missing
+    detail: Kind and title read by script (link text or file name); the document was not read

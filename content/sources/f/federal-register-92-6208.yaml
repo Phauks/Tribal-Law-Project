@@ -1,0 +1,53 @@
+key: federal-register-92-6208
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part H, Chapter HG (Indian Health Service) of the Statement of Organization, Functions, and Delegations of Authority of the Services, Public Health Service (PHS)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 9261-9262
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 92-6208
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-03-17/pdf/FR-1992-03-17.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 3
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-03-17/pdf/FR-1992-03-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-6208.pdf
+  checksum: 6edc999df923eb2772e7f092828d362809770a2a666ba869a76374f7525772f0
+  media_type: application/pdf
+  bytes: 2523766
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part H, Chapter HG (Indian Health Service) of the Statement of Organization, Functions, and Delegations of Authority of the Services, Public Health Service (PHS), 57 Fed. Reg. 9261 (Mar. 17, 1992). Cut from the day''s issue on GovInfo (FR-1992-03-17, pages 105-106 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-03-17 by script; not compared with the printed page

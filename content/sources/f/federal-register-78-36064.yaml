@@ -1,0 +1,56 @@
+key: federal-register-78-36064
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: YUROK VOTING LIST Proposed Q u alific a tio ns for Vo tin g
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 60670-60672
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 78-36064
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-12-28/pdf/FR-1978-12-28.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 12
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-12-28/pdf/FR-1978-12-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-36064.pdf
+  checksum: f50caff930e83892e7250149f64d95e19d7fa9a6a0c9f09d9897936e94a67e86
+  media_type: application/pdf
+  bytes: 876601
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hoopa-valley-tribe
+- yurok-tribe-of-the-yurok-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: YUROK VOTING LIST Proposed Q u alific a tio ns for Vo tin g, 43 Fed. Reg. 60,670 (Dec. 28, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-28, pages 258-260 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-12-28 by script; not compared with the printed page

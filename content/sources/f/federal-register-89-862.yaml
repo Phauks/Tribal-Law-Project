@@ -1,0 +1,51 @@
+key: federal-register-89-862
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Programs as Described in Public Law 100-459, Departments of Commerce, Justice, State, the Judiciary, and Related Agencies Appropriations, 1989; Availability of Funds; Notice
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 1872-7
+  number: FR Doc. 89-862
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-01-17/pdf/FR-1989-01-17.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 1
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-01-17/pdf/FR-1989-01-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-862.pdf
+  checksum: 28a5086a47e6dc86c0295cef970f55aab9a648bf2acc87092d5b688a9ad85d0c
+  media_type: application/pdf
+  bytes: 4594401
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Programs as Described in Public Law 100-459, Departments of Commerce, Justice, State, the Judiciary, and Related Agencies Appropriations, 1989; Availability of Funds; Notice, 54 Fed. Reg. 1872 (Jan. 17, 1989). Cut from the day''s issue on GovInfo (FR-1989-01-17, pages 206-221 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-01-17 by script; not compared with the printed page

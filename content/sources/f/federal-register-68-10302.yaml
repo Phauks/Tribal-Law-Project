@@ -1,0 +1,51 @@
+key: federal-register-68-10302
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 8:46 ajn.] Office of the Secretary CERTAIN FEDERALLY OWNED LANDS IN NEW MEXICO Held by the U.S. in Trust for Indians of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '33'
+  page: '12108'
+  number: FR Doc. 68-10302
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1968-08-27/pdf/FR-1968-08-27.pdf
+  issued:
+    date-parts:
+    - - 1968
+      - 8
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1968-08-27/pdf/FR-1968-08-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1968/68-10302.pdf
+  checksum: 788432f0ff41a0aaf236e91ef1f260092f110d64b0645a8830fddd4dccf22762
+  media_type: application/pdf
+  bytes: 321723
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 8:46 ajn.] Office of the Secretary CERTAIN FEDERALLY OWNED LANDS IN NEW MEXICO Held by the U.S. in Trust for Indians of, 33 Fed. Reg. 12,108 (Aug. 27, 1968). Cut from the day''s issue on GovInfo (FR-1968-08-27, pages 30-30 of the scan), kept because it is about Indians or tribes (heading: Held by the U.S. in Trust for Indians of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1968-08-27 by script; not compared with the printed page

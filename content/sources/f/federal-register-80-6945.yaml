@@ -1,0 +1,55 @@
+key: federal-register-80-6945
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Sunshine Act Meetings 552b(e)(3). CONTENTS Item Commodity Futures Trading Commis-
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 14987-15077
+  number: FR Doc. 80-6945
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-07/pdf/FR-1980-03-07.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-07/pdf/FR-1980-03-07.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-7100
+- federal-register-80-7101
+- federal-register-80-7136
+file:
+  storage_key: federal-register/1980/80-6945.pdf
+  checksum: a7b6f1966d88d796bc36f05b03d15f39e715c48d5e8fc51fbd5290875daa8c9e
+  media_type: application/pdf
+  bytes: 33543062
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CONTENTS Item Commodity Futures Trading Commis-, 45 Fed. Reg. 14,987 (Mar. 7, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-07, pages 165-247 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-07 by script; not compared with the printed page

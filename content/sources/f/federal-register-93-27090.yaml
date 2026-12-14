@@ -1,0 +1,56 @@
+key: federal-register-93-27090
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: LATE CHARGES AND COLLECTION COSTS If I fail to make an installment payment within ten days after it becomes due, the U.S. Department of Education may collect a late charge that will not exceed six cents feu each dollar of each late installment. If I default on a loan
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 58853-58854
+  author:
+  - literal: U.S. Department of Education May Collect A Late Charge That Will Not
+  number: FR Doc. 93-27090
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-11-04/pdf/FR-1993-11-04.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 11
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-11-04/pdf/FR-1993-11-04.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-27106
+- federal-register-93-27107
+file:
+  storage_key: federal-register/1993/93-27090.pdf
+  checksum: d1a2a5b1eec890edf3dd7d2b5cce936c01e5fc7e11daf390d7e5d3397e39221a
+  media_type: application/pdf
+  bytes: 2211214
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: LATE CHARGES AND COLLECTION COSTS If I fail to make an installment payment within ten days after it becomes due, the U.S. Department of Education may collect a late charge that will not exceed six cents feu each dollar of each late installment. If I default on a loan, 58 Fed. Reg. 58,853 (Nov. 4, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-04, pages 129-130 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-11-04 by script; not compared with the printed page

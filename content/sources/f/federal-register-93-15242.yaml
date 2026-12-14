@@ -1,0 +1,56 @@
+key: federal-register-93-15242
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Corrections Bureau of Land Management Minnesota Chippewa Tribe; Transfer of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 34841-3
+  number: FR Doc. 93-15242
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-06-29/pdf/FR-1993-06-29.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 6
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-29/pdf/FR-1993-06-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-15261
+- federal-register-93-15271
+file:
+  storage_key: federal-register/1993/93-15242.pdf
+  checksum: ec57eff2276187d769a841cbf56ae8086d2b299a6510144523639b73ecd6a306
+  media_type: application/pdf
+  bytes: 9965576
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- minnesota-chippewa-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Corrections Bureau of Land Management Minnesota Chippewa Tribe; Transfer of, 58 Fed. Reg. 34,841 (June 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-29, pages 169-179 of the scan), kept because it is about Indians or tribes (heading: Minnesota Chippewa Tribe; Transfer of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-06-29 by script; not compared with the printed page

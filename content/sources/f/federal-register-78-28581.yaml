@@ -1,0 +1,53 @@
+key: federal-register-78-28581
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 46880-46887
+  author:
+  - literal: U.S. Department of Agriculture
+  number: FR Doc. 78-28581
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-10-11/pdf/FR-1978-10-11.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 10
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-10-11/pdf/FR-1978-10-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-28581.pdf
+  checksum: 1162b4cc5678ac44234eaaacb9b6347bc9c9f9222c880b4211dd2489849a6210
+  media_type: application/pdf
+  bytes: 2208546
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 43 Fed. Reg. 46,880 (Oct. 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-10-11, pages 72-79 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-10-11 by script; not compared with the printed page

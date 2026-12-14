@@ -1,0 +1,54 @@
+key: federal-register-48-3789
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: tion District Organizations and are sub­
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '13'
+  page: 2313-2314
+  number: FR Doc. 48-3789
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1948-04-29/pdf/FR-1948-04-29.pdf
+  issued:
+    date-parts:
+    - - 1948
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1948-04-29/pdf/FR-1948-04-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-48-3803
+- federal-register-48-3862
+file:
+  storage_key: federal-register/1948/48-3789.pdf
+  checksum: c0882fa828a550cbe6ec90d0d35cd196cac51d27ebfb6ee2eb99bac378d3eebd
+  media_type: application/pdf
+  bytes: 700772
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: tion District Organizations and are sub­, 13 Fed. Reg. 2313 (Apr. 29, 1948). Cut from the day''s issue on GovInfo (FR-1948-04-29, pages 7-8 of the scan), kept because it is about Indians or tribes (heading: District, Flathead Indian Irrigation Proj­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1948-04-29 by script; not compared with the printed page

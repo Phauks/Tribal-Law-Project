@@ -1,0 +1,51 @@
+key: federal-register-78-6504
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: price established in a bona fide j~.ra.ns-
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 10341-10342
+  number: FR Doc. 78-6504
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-03-13/pdf/FR-1978-03-13.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 3
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-03-13/pdf/FR-1978-03-13.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-6504.pdf
+  checksum: bb82de8cee2d90a2e9788ed6bf86209095b868317ed98c076ed54b0ac9ac7f33
+  media_type: application/pdf
+  bytes: 554532
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: price established in a bona fide j~.ra.ns-, 43 Fed. Reg. 10,341 (Mar. 13, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-13, pages 23-24 of the scan), kept because it is about Indians or tribes (heading: OPMENT, AND PRODUCTION gas) covering Federal and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-03-13 by script; not compared with the printed page

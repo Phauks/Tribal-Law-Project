@@ -1,0 +1,53 @@
+key: federal-register-53-6947
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Natural Gas Acts
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '18'
+  page: '4705'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 53-6947
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1953-08-08/pdf/FR-1953-08-08.pdf
+  issued:
+    date-parts:
+    - - 1953
+      - 8
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1953-08-08/pdf/FR-1953-08-08.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1953/53-6947.pdf
+  checksum: 8b0162d5a6db07d152a0598c711f1712cfae4d28154a53b282b93bef9ff284a1
+  media_type: application/pdf
+  bytes: 268580
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Natural Gas Acts, 18 Fed. Reg. 4705 (Aug. 8, 1953). Cut from the day''s issue on GovInfo (FR-1953-08-08, pages 5-5 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1953-08-08 by script; not compared with the printed page

@@ -1,0 +1,56 @@
+key: federal-register-92-2482
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Dated: January 24,1992. Everett R. Rhoades, A ssistant Surgeon General, Director. Indian Health Service; Statement of [FR Doc. 92-2482 Filed 1-31-92; 8:45 am]'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: '4051'
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 92-2482
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-02-03/pdf/FR-1992-02-03.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 2
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-02-03/pdf/FR-1992-02-03.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-2483
+- federal-register-92-2541
+file:
+  storage_key: federal-register/1992/92-2482.pdf
+  checksum: 511d41753b424336c778c5dde14321bc1aa604ffe03d9a4a740c2b338b6f17dd
+  media_type: application/pdf
+  bytes: 1011767
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Dated: January 24,1992. Everett R. Rhoades, A ssistant Surgeon General, Director. Indian Health Service; Statement of [FR Doc. 92-2482 Filed 1-31-92; 8:45 am], 57 Fed. Reg. 4051 (Feb. 3, 1992). Cut from the day''s issue on GovInfo (FR-1992-02-03, pages 151-151 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-02-03 by script; not compared with the printed page

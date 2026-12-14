@@ -17,9 +17,12 @@
 	// The table of files being sent (docs/uploads.md, "The upload table"),
 	// shared by Send files and Intake. Files are added by dropping them (or
 	// whole folders) anywhere on the page, or with the Files and Folder
-	// buttons. Each is sent in pieces of 10 MB, three files at a time; a
-	// stopped file picks up where it left off. There is no limit on how many
-	// files go in one batch (decision record 0038, "Limits").
+	// buttons. Each is sent in pieces of 10 MB; the oldest file gets the
+	// connection first, so files finish one after another, and each row shows
+	// how much of its file has gone, byte by byte (design/intake-upload-progress,
+	// approved Dec. 14, 2026). A stopped file picks up where it left off. There
+	// is no limit on how many files go in one batch (decision record 0038,
+	// "Limits").
 	import { fileSize } from '#lib/file-size.ts';
 	import { onMount, type Snippet } from 'svelte';
 	import AudioLines from '@lucide/svelte/icons/audio-lines';
@@ -43,7 +46,7 @@
 	import Upload from '@lucide/svelte/icons/upload';
 	import X from '@lucide/svelte/icons/x';
 	import { isZipName, unzipFiles, ZipProblem } from '#lib/unzip-files.ts';
-	import { refusedByName } from '#lib/uploads.ts';
+	import { pieceBytes, refusedByName } from '#lib/uploads.ts';
 	import { youtubeVideoIdentifier } from '#lib/video-links.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 
@@ -56,8 +59,10 @@
 		name: string;
 		size: number;
 		state: RowState;
-		/** 0 to 1. */
-		progress: number;
+		/** Bytes that have left this computer, counting pieces still on their way. */
+		sentBytes: number;
+		/** The last piece has arrived and the server is joining the pieces. */
+		finishing: boolean;
 		message: string;
 		/** A refused file cannot be sent again; a stopped one can. */
 		retryable: boolean;
@@ -65,6 +70,8 @@
 		reference: string | null;
 		/** A note that goes with this file only, in place of the page's (Intake). */
 		note: string;
+		/** Called once the file's first piece has gone, while it is being started. */
+		opened?: () => void;
 	}
 
 	interface Props {
@@ -106,16 +113,34 @@
 	}: Props = $props();
 
 	/**
-	 * Files sent at once. A small file spends most of its time waiting on the
-	 * server, so more at once is faster, until the connection is full. The
-	 * batch starts at six and adds one more each time the last round was
-	 * faster, up to ten; a refusal for going too fast, or a request that hears
-	 * nothing back, takes two away.
+	 * Requests on their way at once: starting a file, or one of its pieces. A
+	 * small file spends most of its time waiting on the server, so more at once
+	 * is faster, until the connection is full. The batch starts at six and adds
+	 * one more each time the last round was faster, up to ten; a refusal for
+	 * going too fast, or a request that hears nothing back, takes two away.
+	 *
+	 * The places go to the oldest file first, and a new file starts only when
+	 * no file already started is waiting for one. A large file then gets the
+	 * whole connection, several of its pieces at once, and finishes before the
+	 * next begins, instead of ten files each moving at a tenth of the speed
+	 * (design/intake-upload-progress).
 	 */
 	const firstAtOnce = 6;
 	const mostAtOnce = 10;
 	const fewestAtOnce = 2;
 	let strained = false;
+	let places = firstAtOnce;
+	let placesTaken = 0;
+	/**
+	 * The first pieces of files being started, in bytes. A file's first piece
+	 * goes alone, so many large files starting together would each sit at one
+	 * piece while the oldest waits; two pieces' worth at most lets many small
+	 * files start together but only two large ones.
+	 */
+	let openingBytes = 0;
+	const mostOpeningBytes = 2 * pieceBytes;
+	/** Pieces waiting for a place, oldest file first. */
+	const waitingForPlace: { order: number; go: () => void }[] = [];
 	/** A request that hears nothing back in this time is given up, so a stuck file frees its place. */
 	const requestTimeout = 60_000;
 	const pieceTimeout = 180_000;
@@ -138,9 +163,13 @@
 	let fileInput: HTMLInputElement | undefined = $state();
 	let folderInput: HTMLInputElement | undefined = $state();
 	let groupIdentifier = '';
+	/** Bytes of the files in the table that have left this computer, pieces sent before a stop included. */
 	let sentBytes = $state(0);
-	let startedAt = 0;
-	let bytesAtStart = 0;
+	/** Bytes sent since the page opened, for the speed: a file picked up after a stop does not count what went before. */
+	let movedBytes = 0;
+	/** Bytes a second, over the last ten seconds. */
+	let speed = $state(0);
+	let secondsLeft = $state<number | null>(null);
 
 	const counts = $derived({
 		all: rows.length + earlierHere().length,
@@ -171,10 +200,20 @@
 	);
 	// What the server says about a file sent from this page, once it has read the list again.
 	const earlierByReference = $derived(new Map(earlier.map((file) => [file.reference, file])));
+	/**
+	 * What the server says about a file this page has sent. The list is read
+	 * every few seconds, so it can have been read while the file was still
+	 * arriving, when the server calls it stopped; until it is read again, that
+	 * line is out of date and the row keeps its own word, "Sent".
+	 */
+	function listed(row: Row): EarlierFile | undefined {
+		const after = row.reference ? earlierByReference.get(row.reference) : undefined;
+		return row.state === 'sent' && after?.problem && !after.scan ? undefined : after;
+	}
 	/** Files still waiting for the virus check, or sent but not yet in the server's list. */
 	const stillChecking = $derived(
 		earlier.some((file) => file.scan === 'checking') ||
-			rows.some((row) => row.state === 'sent' && !row.link && row.reference !== null && !earlierByReference.has(row.reference))
+			rows.some((row) => row.state === 'sent' && !row.link && row.reference !== null && !listed(row))
 	);
 	$effect(() => {
 		if (!refresh || !stillChecking) return;
@@ -192,14 +231,45 @@
 	const doneCount = $derived(rows.filter((row) => row.state === 'sent').length);
 	const allShownChosen = $derived(shown.length > 0 && shown.every((row) => row.chosen || row.state === 'sending'));
 
+	// Once a second while sending: the speed over the last ten seconds, and how long the rest will take at it.
+	$effect(() => {
+		if (!running) return;
+		const readings: [number, number][] = [[performance.now(), movedBytes]];
+		const timer = setInterval(() => {
+			const at = performance.now();
+			readings.push([at, movedBytes]);
+			while (readings.length > 2 && readings[0][0] < at - 10_000) readings.shift();
+			const [firstAt, firstBytes] = readings[0];
+			const seconds = (at - firstAt) / 1000;
+			speed = seconds >= 3 ? (movedBytes - firstBytes) / seconds : 0;
+			const left = rows.reduce((sum, row) => (row.state === 'ready' || row.state === 'sending' ? sum + row.size - row.sentBytes : sum), 0);
+			secondsLeft = speed > 0 ? left / speed : null;
+		}, 1000);
+		return () => {
+			clearInterval(timer);
+			speed = 0;
+			secondsLeft = null;
+		};
+	});
+
 	function minutesLeft(): string {
-		const elapsed = (Date.now() - startedAt) / 1000;
-		const moved = sentBytes - bytesAtStart;
-		if (!running || elapsed < 5 || moved <= 0) return '';
-		const seconds = ((totalBytes - sentBytes) / moved) * elapsed;
-		if (seconds < 60) return 'less than a minute left';
-		const minutes = Math.round(seconds / 60);
+		if (!running || secondsLeft === null) return '';
+		if (secondsLeft < 60) return 'less than a minute left';
+		const minutes = Math.round(secondsLeft / 60);
 		return `about ${minutes} minute${minutes === 1 ? '' : 's'} left`;
+	}
+
+	/** How much of a file has gone, such as "73 of 87 MB" (design/intake-upload-progress). */
+	function sentOf(row: Row): string {
+		const total = fileSize(row.size);
+		const sent = row.sentBytes < 1024 ? '0 KB' : fileSize(row.sentBytes);
+		// The unit is said once when both are in it: "73 of 87 MB", but "412 KB of 87 MB".
+		const unit = ` ${total.split(' ').at(-1)}`;
+		return `${sent.endsWith(unit) ? sent.slice(0, -unit.length) : sent} of ${total}`;
+	}
+
+	function percentSent(row: Row): number {
+		return row.size > 0 ? Math.floor((row.sentBytes / row.size) * 100) : 0;
 	}
 
 	/** Adds files to the table. A ZIP is opened here and each file inside gets its own row. */
@@ -230,7 +300,8 @@
 					name: where,
 					size: file.size,
 					state: 'problem',
-					progress: 0,
+					sentBytes: 0,
+					finishing: false,
 					message: problem instanceof ZipProblem ? problem.message : 'This ZIP could not be opened.',
 					retryable: false,
 					chosen: false,
@@ -252,7 +323,8 @@
 				name: file.webkitRelativePath || file.name,
 				size: file.size,
 				state: refusal ? 'problem' : 'ready',
-				progress: 0,
+				sentBytes: 0,
+				finishing: false,
 				message: refusal ?? '',
 				retryable: !refusal,
 				chosen: false,
@@ -278,7 +350,8 @@
 				name: linkText.trim(),
 				size: 0,
 				state: 'ready',
-				progress: 0,
+				sentBytes: 0,
+				finishing: false,
 				message: '',
 				retryable: true,
 				chosen: false,
@@ -385,16 +458,77 @@
 		}
 	}
 
-	/** Sends one piece, trying again twice if the connection drops or nothing comes back. */
-	async function sendPiece(reference: string, number: number, piece: Blob): Promise<Response> {
+	/** Counts bytes that have left this computer for a file, or come back to it when a piece must go again. */
+	function moved(row: Row, bytes: number, now = true) {
+		row.sentBytes += bytes;
+		sentBytes += bytes;
+		if (now) movedBytes += bytes;
+	}
+
+	/** Waits for a place for one request; the oldest file's pieces go first. */
+	function takePlace(order: number): Promise<void> {
+		if (placesTaken < places && waitingForPlace.length === 0) {
+			placesTaken += 1;
+			return Promise.resolve();
+		}
+		return new Promise((go) => {
+			waitingForPlace.push({ order, go });
+			// The sort keeps the order of equals, so one file's pieces go in turn.
+			waitingForPlace.sort((first, second) => first.order - second.order);
+		});
+	}
+
+	/** Gives a place back, to the oldest file waiting, or to the next file in the table. */
+	let placeFreed: () => void = () => {};
+	function givePlace() {
+		placesTaken -= 1;
+		handOutPlaces();
+		placeFreed();
+	}
+
+	function handOutPlaces() {
+		while (placesTaken < places && waitingForPlace.length > 0) {
+			placesTaken += 1;
+			waitingForPlace.shift()!.go();
+		}
+	}
+
+	/**
+	 * Sends one piece with XMLHttpRequest, which, unlike fetch, tells how much
+	 * of the body has gone, so the row can move byte by byte. Tries again twice
+	 * if the connection drops or nothing comes back.
+	 */
+	async function sendPiece(row: Row, reference: string, number: number, piece: Blob): Promise<{ status: number; data: Record<string, unknown> }> {
 		for (let attempt = 1; ; attempt++) {
+			let gone = 0;
 			try {
-				return await fetch(`/uploads/pieces/${reference}/${number}`, {
-					method: 'PUT',
-					body: piece,
-					signal: AbortSignal.timeout(pieceTimeout)
+				return await new Promise((resolve, reject) => {
+					const request = new XMLHttpRequest();
+					request.open('PUT', `/uploads/pieces/${reference}/${number}`);
+					request.timeout = pieceTimeout;
+					request.upload.onprogress = (event) => {
+						const now = Math.min(event.loaded, piece.size);
+						moved(row, now - gone);
+						gone = now;
+					};
+					request.onload = () => {
+						let data: Record<string, unknown> = {};
+						try {
+							data = JSON.parse(request.responseText) as Record<string, unknown>;
+						} catch {
+							// expected: an answer that is not JSON; the row says it stopped.
+							data = {};
+						}
+						resolve({ status: request.status, data });
+					};
+					request.onerror = () => reject(new Error('The connection dropped.'));
+					request.ontimeout = () => reject(new Error('Nothing came back in time.'));
+					request.onabort = () => reject(new Error('The piece was stopped.'));
+					request.send(piece);
 				});
 			} catch (problem) {
+				// The bytes counted for this try went for nothing: take them back before sending the piece again.
+				moved(row, -gone);
 				if (attempt >= 3) throw problem;
 				await pause(2000 * attempt);
 			}
@@ -405,85 +539,136 @@
 		row.state = 'problem';
 		row.message = message;
 		row.retryable = canRetry;
+		row.finishing = false;
 	}
 
-	/** Returns false when the answers were refused, which stops the whole batch. */
+	/** Returns false when the answers were refused, which stops the whole batch. Called holding a place, which it gives back. */
 	async function sendLink(row: Row): Promise<boolean> {
 		row.state = 'sending';
-		const added = await post('/uploads/links', { link: row.link, groupIdentifier, ...extra() });
+		let added: Awaited<ReturnType<typeof post>>;
+		try {
+			added = await post('/uploads/links', { link: row.link, groupIdentifier, ...extra() });
+		} finally {
+			givePlace();
+		}
 		if (added.data.errors) {
 			row.state = 'ready';
 			refused?.(added.data.errors as Record<string, string>);
 			return false;
 		}
-		if (added.ok) {
-			row.state = 'sent';
-			row.progress = 1;
-		} else stop(row, String(added.data.message ?? 'It could not be added.'), false);
+		if (added.ok) row.state = 'sent';
+		else stop(row, String(added.data.message ?? 'It could not be added.'), false);
 		return true;
 	}
 
+	/**
+	 * Sends one file. It is called holding a place, used to start the file and
+	 * send its first missing piece; the first piece must arrive before the
+	 * others, because the server learns the kind of file from it. The rest then
+	 * go several at once, each waiting for a place of its own.
+	 */
 	async function sendFile(row: Row): Promise<boolean> {
 		const file = row.file!;
 		row.state = 'sending';
-		const started = await post('/uploads/pieces', {
-			fileName: file.name,
-			sizeBytes: file.size,
-			groupIdentifier,
-			...extra(),
-			...(row.note ? { note: row.note } : {})
-		});
-		if (!started.ok) {
-			if (started.data.errors) {
-				row.state = 'ready';
-				refused?.(started.data.errors as Record<string, string>);
-				return false;
+		let holding = true;
+		const letGo = () => {
+			if (holding) givePlace();
+			holding = false;
+		};
+		try {
+			const started = await post('/uploads/pieces', {
+				fileName: file.name,
+				sizeBytes: file.size,
+				groupIdentifier,
+				...extra(),
+				...(row.note ? { note: row.note } : {})
+			});
+			if (!started.ok) {
+				if (started.data.errors) {
+					row.state = 'ready';
+					refused?.(started.data.errors as Record<string, string>);
+					return false;
+				}
+				stop(row, String(started.data.message ?? 'It could not be sent.'), started.status !== 413 && started.status !== 403);
+				return true;
 			}
-			stop(row, String(started.data.message ?? 'It could not be sent.'), started.status !== 413 && started.status !== 403);
+			const reference = String(started.data.reference);
+			row.reference = reference;
+			const size = Number(started.data.pieceBytes);
+			const count = Number(started.data.pieceCount);
+			const received = new Set(started.data.received as number[]);
+			const pieceOf = (number: number) => file.slice((number - 1) * size, Math.min(number * size, file.size));
+			// Pieces that arrived before a stop count as sent, but not toward the speed.
+			moved(row, [...received].reduce((sum, number) => sum + pieceOf(number).size, 0) - row.sentBytes, false);
+			const missing = Array.from({ length: count }, (_, index) => index + 1).filter((number) => !received.has(number));
+			let stopped = false;
+
+			/** Sends one piece; false when the file stopped. */
+			const send = async (number: number): Promise<boolean> => {
+				// The pause button, or another piece's problem, can stop the file while this piece waits.
+				if (stopped || (row.state as RowState) !== 'sending') return false;
+				const piece = pieceOf(number);
+				let answer: Awaited<ReturnType<typeof sendPiece>>;
+				try {
+					answer = await sendPiece(row, reference, number, piece);
+				} catch {
+					// expected: the row says the connection dropped, and the piece can be sent again.
+					strained = true;
+					if (!stopped) stop(row, 'The connection dropped.');
+					stopped = true;
+					return false;
+				}
+				if (answer.status === 422) {
+					if (!stopped) stop(row, String(answer.data.reason ?? 'It could not be accepted.'), false);
+					stopped = true;
+					return false;
+				}
+				if (answer.status < 200 || answer.status >= 300) {
+					if (answer.status === 429) strained = true;
+					if (!stopped) stop(row, String(answer.data.message ?? 'It stopped.'));
+					stopped = true;
+					return false;
+				}
+				return true;
+			};
+
+			// A file with every piece already sent opens at once.
+			if (missing.length === 0) row.opened?.();
+			if (missing.length > 0) {
+				const first = missing.shift()!;
+				const carryOn = await send(first);
+				row.opened?.();
+				if (!carryOn) return true;
+				// The other pieces ask for their places before this one is given back, so it goes to them and not to a new file.
+				const rest = Promise.all(
+					missing.map(async (number) => {
+						await takePlace(row.key);
+						try {
+							await send(number);
+						} finally {
+							givePlace();
+						}
+					})
+				);
+				letGo();
+				await rest;
+				if (stopped || (row.state as RowState) !== 'sending') return true;
+			}
+			letGo();
+			row.finishing = true;
+			const done = await post(`/uploads/pieces/${reference}/finish`, {});
+			row.finishing = false;
+			if (!done.ok) {
+				// 422: refused, such as a second copy of a file already sent, so sending it again would not help.
+				stop(row, String(done.data.message ?? 'It could not be finished.'), done.status !== 422);
+				return true;
+			}
+			row.state = 'sent';
+			moved(row, row.size - row.sentBytes, false);
 			return true;
+		} finally {
+			letGo();
 		}
-		const reference = String(started.data.reference);
-		row.reference = reference;
-		const size = Number(started.data.pieceBytes);
-		const count = Number(started.data.pieceCount);
-		const received = new Set(started.data.received as number[]);
-		row.progress = received.size / count;
-		for (let number = 1; number <= count; number++) {
-			if (received.has(number)) continue;
-			// The pause button can change the state while a piece is on its way.
-			if ((row.state as RowState) === 'paused') return true;
-			const piece = file.slice((number - 1) * size, Math.min(number * size, file.size));
-			let response: Response;
-			try {
-				response = await sendPiece(reference, number, piece);
-			} catch {
-				// expected: the row says the connection dropped, and the piece can be sent again.
-				stop(row, 'The connection dropped.');
-				return true;
-			}
-			if (response.status === 422) {
-				const outcome = (await response.json()) as { reason: string };
-				stop(row, outcome.reason, false);
-				return true;
-			}
-			if (!response.ok) {
-				const outcome = (await response.json().catch(() => /* expected: an answer that is not JSON; the row says it stopped. */ ({}))) as { message?: string };
-				stop(row, outcome.message ?? 'It stopped.');
-				return true;
-			}
-			received.add(number);
-			row.progress = received.size / count;
-			sentBytes += piece.size;
-		}
-		const done = await post(`/uploads/pieces/${reference}/finish`, {});
-		if (!done.ok) {
-			// 422: refused, such as a second copy of a file already sent, so sending it again would not help.
-			stop(row, String(done.data.message ?? 'It could not be finished.'), done.status !== 422);
-			return true;
-		}
-		row.state = 'sent';
-		row.progress = 1;
-		return true;
 	}
 
 	async function sendAll() {
@@ -496,68 +681,78 @@
 		if (!ready()) return;
 		groupIdentifier ||= crypto.randomUUID();
 		running = true;
-		startedAt = Date.now();
-		bytesAtStart = sentBytes;
 		let stopped = false;
 		const next = () => (stopped ? undefined : rows.find((row) => row.state === 'ready'));
-		let atOnce = firstAtOnce;
 		let active = 0;
 		let roundStart = Date.now();
-		let roundBytes = sentBytes;
+		let roundBytes = movedBytes;
 		let roundFiles = 0;
 		let lastRate = 0;
 		strained = false;
+		places = firstAtOnce;
 		let allDone: () => void = () => {};
 		const done = new Promise<void>((resolve) => (allDone = resolve));
 
-		/** After each file: a full round at this many files sets the next round's number. */
+		/** After each file: a full round at this many places sets the next round's number. */
 		function adjust() {
 			if (strained) {
 				strained = false;
-				atOnce = Math.max(fewestAtOnce, atOnce - 2);
+				places = Math.max(fewestAtOnce, places - 2);
 				roundFiles = 0;
 				roundStart = Date.now();
-				roundBytes = sentBytes;
+				roundBytes = movedBytes;
 				return;
 			}
 			roundFiles += 1;
-			if (roundFiles < atOnce) return;
+			if (roundFiles < places) return;
 			const seconds = Math.max((Date.now() - roundStart) / 1000, 0.001);
 			// Files and bytes both count, so a round of small files and a round of large ones are each judged fairly.
-			const rate = roundFiles / seconds + (sentBytes - roundBytes) / (1024 * 1024) / seconds;
-			if (rate >= lastRate && atOnce < mostAtOnce) atOnce += 1;
+			const rate = roundFiles / seconds + (movedBytes - roundBytes) / (1024 * 1024) / seconds;
+			if (rate >= lastRate && places < mostAtOnce) places += 1;
 			lastRate = rate;
 			roundFiles = 0;
 			roundStart = Date.now();
-			roundBytes = sentBytes;
-			while (active < atOnce && next()) start();
+			roundBytes = movedBytes;
+			handOutPlaces();
 		}
 
-		async function worker() {
-			for (let row = next(); row; row = active > atOnce ? undefined : next()) {
-				try {
-					const carryOn = row.link ? await sendLink(row) : await sendFile(row);
-					if (!carryOn) stopped = true;
-				} catch (problem) {
-					sendProblem(problem, { code: 'uploads.send' });
-					strained = true;
-					stop(row, 'Something went wrong. Check your connection.');
-				}
-				adjust();
+		/** Starts the next files while a place is free and no file already started is waiting for one. */
+		function startMore() {
+			for (let row = next(); row && placesTaken < places && waitingForPlace.length === 0 && openingBytes < mostOpeningBytes; row = next()) {
+				// The place is taken before the file starts, so this loop sees it gone.
+				placesTaken += 1;
+				active += 1;
+				const sending = row;
+				const opening = Math.min(row.size, pieceBytes);
+				openingBytes += opening;
+				sending.opened = () => {
+					openingBytes -= opening;
+					sending.opened = undefined;
+				};
+				void (async () => {
+					try {
+						const carryOn = sending.link ? await sendLink(sending) : await sendFile(sending);
+						if (!carryOn) stopped = true;
+					} catch (problem) {
+						sendProblem(problem, { code: 'uploads.send' });
+						strained = true;
+						stop(sending, 'Something went wrong. Check your connection.');
+					}
+					sending.opened?.();
+					active -= 1;
+					adjust();
+					startMore();
+					if (active === 0) allDone();
+				})();
 			}
 		}
-		function start() {
-			active += 1;
-			void worker().finally(() => {
-				active -= 1;
-				if (active === 0) allDone();
-			});
-		}
+		placeFreed = startMore;
 		try {
-			for (let count = 0; count < atOnce && next(); count++) start();
+			startMore();
 			if (active === 0) allDone();
 			await done;
 		} finally {
+			placeFreed = () => {};
 			running = false;
 		}
 		if (!stopped && rows.length > 0 && rows.every((row) => row.state === 'sent')) finished?.(rows.length);
@@ -572,8 +767,14 @@
 		void sendAll();
 	}
 
+	/** Takes rows out of the table, and what they sent out of the total. */
+	function remove(gone: (row: Row) => boolean) {
+		for (const row of rows) if (gone(row)) sentBytes -= row.sentBytes;
+		rows = rows.filter((row) => !gone(row));
+	}
+
 	function removeChosen() {
-		rows = rows.filter((row) => !row.chosen || row.state === 'sending');
+		remove((row) => row.chosen && row.state !== 'sending');
 	}
 
 	/** Gives the chosen files that are not sent yet their own note. */
@@ -585,7 +786,7 @@
 
 	/** The second line of a row on a phone: its status, then its size or where it was filed (design/upload-table, mockup 4). */
 	function rowDetail(row: Row): string {
-		if (row.state === 'problem') return '';
+		if (row.state === 'problem' || row.state === 'sending') return '';
 		const after = row.reference ? earlierByReference.get(row.reference) : undefined;
 		if (after?.filedAs) return after.filedAs;
 		return row.link ? 'Video' : fileSize(row.size);
@@ -763,7 +964,7 @@
 								<td class="status" aria-live="polite">{@render rowStatus(row)}</td>
 								<td class="scan">
 									{#if row.state === 'sent' && !row.link}{@render scanBadge(
-											row.reference && earlierByReference.has(row.reference) ? earlierByReference.get(row.reference)?.scan : 'checking'
+											listed(row) ? listed(row)?.scan : 'checking'
 										)}{/if}
 								</td>
 								{#if filedColumn}<td class="small filed">{row.reference ? (earlierByReference.get(row.reference)?.filedAs ?? '') : ''}</td>{/if}
@@ -805,7 +1006,7 @@
 											type="button"
 											aria-label="Remove {row.name}"
 											title="Remove"
-											onclick={() => (rows = rows.filter((other) => other !== row))}
+											onclick={() => remove((other) => other === row)}
 										>
 											<X size={18} />
 										</button>
@@ -843,10 +1044,9 @@
 		{#if rows.length > 0}
 			<div class="foot">
 				<span>
-					<strong>{doneCount} of {rows.length} sent</strong>
-					<span class="small muted wide-only">
-						· {fileSize(sentBytes) || '0 KB'} of {fileSize(totalBytes) || '0 KB'}{#if minutesLeft()}
-							· {minutesLeft()}{/if}
+					<strong>{doneCount.toLocaleString('en-US')} of {rows.length.toLocaleString('en-US')} sent</strong>
+					<span class="small muted foot-detail">
+						<span class="wide-only">·</span> {sentBytes < 1024 ? '0 KB' : fileSize(sentBytes)} of {fileSize(totalBytes) || '0 KB'}{#if running && speed > 0}{' '}· {fileSize(speed)}/s{/if}{#if minutesLeft()}{' '}· {minutesLeft()}{/if}
 					</span>
 				</span>
 				<span class="bar wide" aria-hidden="true"><span style:width="{totalBytes ? Math.floor((sentBytes / totalBytes) * 100) : 0}%"></span></span>
@@ -877,12 +1077,19 @@
 
 {#snippet rowStatus(row: Row)}
 	{#if row.state === 'sending'}
-		<span class="small">Sending, {Math.floor(row.progress * 100)}%</span>
-		<span class="bar" aria-hidden="true"><span style:width="{Math.floor(row.progress * 100)}%"></span></span>
+		{#if row.finishing}
+			<span class="small sent-line"><strong>Finishing</strong> <span class="muted">· {fileSize(row.size)} sent</span></span>
+			<span class="bar" aria-hidden="true"><span style:width="100%"></span></span>
+		{:else}
+			<!-- The words change many times a second, so a screen reader hears the percent only at each tenth. -->
+			<span class="small sent-line" aria-hidden="true"><strong>{sentOf(row)}</strong> <span class="muted">· {percentSent(row)}%</span></span>
+			<span class="visually-hidden">Sending, {Math.floor(percentSent(row) / 10) * 10}% of {fileSize(row.size)}</span>
+			<span class="bar" aria-hidden="true"><span style:width="{percentSent(row)}%"></span></span>
+		{/if}
 	{:else if row.state === 'paused'}
-		<span class="small">Paused at {Math.floor(row.progress * 100)}%</span>
+		<span class="small">Paused at {sentOf(row)}</span>
 	{:else if row.state === 'sent'}
-		{@const after = row.reference ? earlierByReference.get(row.reference) : undefined}
+		{@const after = listed(row)}
 		{#if after}
 			<span class="state" class:done={after.done} class:bad={after.problem} class:muted={!after.done && !after.problem}>
 				{#if after.done}<CircleCheck size={16} aria-hidden="true" />{:else if after.problem}<CircleAlert
@@ -1099,6 +1306,17 @@
 	.status {
 		min-width: 11rem;
 	}
+	/* "73 of 87 MB · 84%": the amount sent, then the percent, the numbers in even columns (design/intake-upload-progress). */
+	.sent-line {
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.sent-line strong {
+		font-weight: var(--font-weight-semibold);
+	}
+	.sent-line .muted {
+		color: var(--color-ink-muted);
+	}
 	.state {
 		display: inline-flex;
 		gap: 6px;
@@ -1293,8 +1511,12 @@
 		.foot {
 			gap: var(--space-2) var(--space-3);
 		}
+		/* On a phone the amount, speed and time left go on their own line under the count (design/intake-upload-progress, mockup 4). */
+		.foot-detail {
+			display: block;
+		}
 		.bar.wide {
-			flex: 1;
+			flex: 1 1 100%;
 		}
 		.foot .grow {
 			display: none;

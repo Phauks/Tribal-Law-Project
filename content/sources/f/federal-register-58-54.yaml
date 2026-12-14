@@ -1,0 +1,53 @@
+key: federal-register-58-54
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Sec. ■ 2.19 Rights-of-way. 2.24 Archaeological permits. FUNCTIONS RELATING TO WELFARE MATTERS 2.253 Commitment of insane Indians
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '23'
+  page: 5397-5398
+  number: FR Doc. 58-54
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1958-07-16/pdf/FR-1958-07-16.pdf
+  issued:
+    date-parts:
+    - - 1958
+      - 7
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1958-07-16/pdf/FR-1958-07-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-58-5405
+file:
+  storage_key: federal-register/1958/58-54.pdf
+  checksum: 97eb84ebf8c3b7549d108624bce4fe8a51df3be381f8223f0c689a379d163dad
+  media_type: application/pdf
+  bytes: 359071
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Sec. ■ 2.19 Rights-of-way. 2.24 Archaeological permits. FUNCTIONS RELATING TO WELFARE MATTERS 2.253 Commitment of insane Indians, 23 Fed. Reg. 5397 (July 16, 1958). Cut from the day''s issue on GovInfo (FR-1958-07-16, pages 33-34 of the scan), kept because it is about Indians or tribes (heading: 2.253 Commitment of insane Indians.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1958-07-16 by script; not compared with the printed page

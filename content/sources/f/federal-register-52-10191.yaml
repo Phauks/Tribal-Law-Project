@@ -1,0 +1,55 @@
+key: federal-register-52-10191
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation and Maintenanc eC harges FORT HALL INDIAN IRRIGATION PROJECT, IDAHO
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '17'
+  page: '8397'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 52-10191
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1952-09-18/pdf/FR-1952-09-18.pdf
+  issued:
+    date-parts:
+    - - 1952
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1952-09-18/pdf/FR-1952-09-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-52-10194
+file:
+  storage_key: federal-register/1952/52-10191.pdf
+  checksum: 52e1891f8c6467f4b51a760b4ab4a9f4382f8c285ee3b836ddf89b5cce921bdb
+  media_type: application/pdf
+  bytes: 196324
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation and Maintenanc eC harges FORT HALL INDIAN IRRIGATION PROJECT, IDAHO, 17 Fed. Reg. 8397 (Sept. 18, 1952). Cut from the day''s issue on GovInfo (FR-1952-09-18, pages 23-23 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1952-09-18 by script; not compared with the printed page

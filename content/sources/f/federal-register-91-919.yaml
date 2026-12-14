@@ -1,0 +1,51 @@
+key: federal-register-91-919
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 1951, 1955, and 1965 Rural Cooperative Housing Loans; Final Rule Farmers Home Administration 1951, 1955, and 1965
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 2195-2258
+  number: FR Doc. 91-919
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-01-22/pdf/FR-1991-01-22.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 1
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-01-22/pdf/FR-1991-01-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-919.pdf
+  checksum: 88eb6585ebbcc411c5141c762e8f57c488051a1e9c99b4b468c1a6682b74eaea
+  media_type: application/pdf
+  bytes: 75902176
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 1951, 1955, and 1965 Rural Cooperative Housing Loans; Final Rule Farmers Home Administration 1951, 1955, and 1965, 56 Fed. Reg. 2195 (Jan. 22, 1991). Cut from the day''s issue on GovInfo (FR-1991-01-22, pages 79-142 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-01-22 by script; not compared with the printed page

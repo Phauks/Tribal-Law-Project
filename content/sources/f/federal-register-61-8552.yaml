@@ -1,0 +1,51 @@
+key: federal-register-61-8552
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 39. General Electric Company shall comply Order re Procedural Dates
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '8470'
+  number: FR Doc. 61-8552
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-09-08/pdf/FR-1961-09-08.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 9
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-09-08/pdf/FR-1961-09-08.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1961/61-8552.pdf
+  checksum: 34c8409c95242541d0be218d341f1a459dda3f1a70b4e2c0f1d0f95b3749cf16
+  media_type: application/pdf
+  bytes: 1335934
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 39. General Electric Company shall comply Order re Procedural Dates, 26 Fed. Reg. 8470 (Sept. 8, 1961). Cut from the day''s issue on GovInfo (FR-1961-09-08, pages 34-34 of the scan), kept because it is about Indians or tribes (heading: File No. BP-14000; Independent Indian­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-09-08 by script; not compared with the printed page

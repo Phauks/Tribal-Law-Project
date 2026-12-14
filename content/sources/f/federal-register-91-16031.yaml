@@ -1,0 +1,55 @@
+key: federal-register-91-16031
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Mashantucket Pequot Tribal Liquor Ordinances; Notice Bureau of Indian Affairs Mashantucket Pequot Tribal Liquor Ordinance
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 30846-30848
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 91-16031
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-07-05/pdf/FR-1991-07-05.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 7
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-07-05/pdf/FR-1991-07-05.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-16031.pdf
+  checksum: b24250e093a1718378e6df1d1188c56b570fb22801170dc977df3542cfec1b6e
+  media_type: application/pdf
+  bytes: 300383
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- mashantucket-pequot-indian-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Mashantucket Pequot Tribal Liquor Ordinances; Notice Bureau of Indian Affairs Mashantucket Pequot Tribal Liquor Ordinance, 56 Fed. Reg. 30,846 (July 5, 1991). Cut from the day''s issue on GovInfo (FR-1991-07-05, pages 178-180 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-07-05 by script; not compared with the printed page

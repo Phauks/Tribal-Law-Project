@@ -1,0 +1,53 @@
+key: federal-register-90-12458
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: COMMISSION ON CIVIL RIGHTS Agenda and Notice of Public Meeting; North Dakota Advisory Committee
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '21896'
+  number: FR Doc. 90-12458
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-05-30/pdf/FR-1990-05-30.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 5
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-05-30/pdf/FR-1990-05-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-12652
+file:
+  storage_key: federal-register/1990/90-12458.pdf
+  checksum: e31f3f605abcf838a5d594d1d751358258f83cc6897c0f35201ca71f9d8977a1
+  media_type: application/pdf
+  bytes: 1157640
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: COMMISSION ON CIVIL RIGHTS Agenda and Notice of Public Meeting; North Dakota Advisory Committee, 55 Fed. Reg. 21,896 (May 30, 1990). Cut from the day''s issue on GovInfo (FR-1990-05-30, pages 74-74 of the scan), kept because it is about Indians or tribes (heading: project on Native American housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-05-30 by script; not compared with the printed page

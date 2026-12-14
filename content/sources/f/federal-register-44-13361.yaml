@@ -1,0 +1,54 @@
+key: federal-register-44-13361
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 130— Orders Fixing Operations and Maintenance Charges WAPATO INDIAN IRRIGATION PROJECT, WASHINGTON
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '9'
+  page: '10763'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 44-13361
+  URL: https://www.govinfo.gov/content/pkg/FR-1944-09-02/pdf/FR-1944-09-02.pdf
+  issued:
+    date-parts:
+    - - 1944
+      - 9
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1944-09-02/pdf/FR-1944-09-02.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-44-13397
+file:
+  storage_key: federal-register/1944/44-13361.pdf
+  checksum: 7494d67072a169f1d2fd372e6b61db628823063288c6848f6051cf494f032adf
+  media_type: application/pdf
+  bytes: 320448
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 130— Orders Fixing Operations and Maintenance Charges WAPATO INDIAN IRRIGATION PROJECT, WASHINGTON, 9 Fed. Reg. 10,763 (Sept. 2, 1944). Cut from the day''s issue on GovInfo (FR-1944-09-02, pages 17-17 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1944-09-02 by script; not compared with the printed page

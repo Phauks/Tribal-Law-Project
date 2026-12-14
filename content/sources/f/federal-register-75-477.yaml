@@ -1,0 +1,53 @@
+key: federal-register-75-477
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: INDIAN ELEMENTARY AND SECONDARY SCHOOL ASSISTANCE Closing Date for Receipt of Application 'Notice is hereby given that pursuant to the authority contained in section 303
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 1535-1536
+  number: FR Doc. 75-477
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-01-08/pdf/FR-1975-01-08.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 1
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-01-08/pdf/FR-1975-01-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-75-883
+file:
+  storage_key: federal-register/1975/75-477.pdf
+  checksum: 1b57448bfe4aaea361458b6cedee6c27ac4da8209d13577de4b4b23bc67666c3
+  media_type: application/pdf
+  bytes: 382400
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: INDIAN ELEMENTARY AND SECONDARY SCHOOL ASSISTANCE Closing Date for Receipt of Application ''Notice is hereby given that pursuant to the authority contained in section 303, 40 Fed. Reg. 1535 (Jan. 8, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-08, pages 49-50 of the scan), kept because it is about Indians or tribes (heading: INDIAN ELEMENTARY AND SECONDARY). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-01-08 by script; not compared with the printed page

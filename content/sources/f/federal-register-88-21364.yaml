@@ -1,0 +1,56 @@
+key: federal-register-88-21364
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: COMMISSION ON CIVIL RIGHTS Amended Notice of Hearing on Indian Civil Rights Issues; Change of Venue
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: '36477'
+  number: FR Doc. 88-21364
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-09-20/pdf/FR-1988-09-20.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 9
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-09-20/pdf/FR-1988-09-20.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-21428
+- federal-register-88-21429
+- federal-register-88-21430
+- federal-register-88-21431
+file:
+  storage_key: federal-register/1988/88-21364.pdf
+  checksum: c1c72b2e35dd659d180403efe102ba133788494efd4f832633d9dd9e0a542403
+  media_type: application/pdf
+  bytes: 282551
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: COMMISSION ON CIVIL RIGHTS Amended Notice of Hearing on Indian Civil Rights Issues; Change of Venue, 53 Fed. Reg. 36,477 (Sept. 20, 1988). Cut from the day''s issue on GovInfo (FR-1988-09-20, pages 53-53 of the scan), kept because it is about Indians or tribes (heading: Amended Notice of Hearing on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-09-20 by script; not compared with the printed page

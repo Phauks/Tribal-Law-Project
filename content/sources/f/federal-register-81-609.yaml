@@ -1,0 +1,53 @@
+key: federal-register-81-609
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'In FR Doc. 80-37893, published at page 81154, in the issue of Tuesday, December 9,1980, make the following corrections: 1. On page 81154, second column'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 2365-2368
+  number: FR Doc. 81-609
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-01-09/pdf/FR-1981-01-09.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 1
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-01-09/pdf/FR-1981-01-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-81-823
+file:
+  storage_key: federal-register/1981/81-609.pdf
+  checksum: 6e21c601cdf62e425b2a01a119cdec73120d0a8fab633a461e561c0e57e88b70
+  media_type: application/pdf
+  bytes: 731864
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: In FR Doc. 80-37893, published at page 81154, in the issue of Tuesday, December 9,1980, make the following corrections: 1. On page 81154, second column, 46 Fed. Reg. 2365 (Jan. 9, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-09, pages 61-64 of the scan), kept because it is about Indians or tribes (names Indians or tribes 32 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-01-09 by script; not compared with the printed page

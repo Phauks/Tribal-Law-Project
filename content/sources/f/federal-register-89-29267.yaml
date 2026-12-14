@@ -1,0 +1,51 @@
+key: federal-register-89-29267
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Record of Decision on the Surplus Power Sale and Exchange Agreement with M -S-R Public Power Agency
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 51455-51461
+  number: FR Doc. 89-29267
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-12-15/pdf/FR-1989-12-15.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 12
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-15/pdf/FR-1989-12-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-29267.pdf
+  checksum: e06d72922e9b369eaf28c2f1d99f77454653666976abe0509bdcd71d3d8c8c7a
+  media_type: application/pdf
+  bytes: 2056360
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Record of Decision on the Surplus Power Sale and Exchange Agreement with M -S-R Public Power Agency, 54 Fed. Reg. 51,455 (Dec. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-15, pages 117-123 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-12-15 by script; not compared with the printed page

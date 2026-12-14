@@ -1,0 +1,55 @@
+key: federal-register-75-13314
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: INDIAN TRIBES PERFORMING LAW AND ORDER FUNCTIONS Determ ination
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: '22152'
+  number: FR Doc. 75-13314
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-05-21/pdf/FR-1975-05-21.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 5
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-05-21/pdf/FR-1975-05-21.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-75-13326
+file:
+  storage_key: federal-register/1975/75-13314.pdf
+  checksum: b891da5203a13482e0989eda6325a8eebaff17844e738c14823efc5e3e808404
+  media_type: application/pdf
+  bytes: 189314
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- seminole-tribe-of-florida
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: INDIAN TRIBES PERFORMING LAW AND ORDER FUNCTIONS Determ ination, 40 Fed. Reg. 22,152 (May 21, 1975). Cut from the day''s issue on GovInfo (FR-1975-05-21, pages 44-44 of the scan), kept because it is about Indians or tribes (heading: INDIAN TRIBES PERFORMING LAW AND). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-05-21 by script; not compared with the printed page

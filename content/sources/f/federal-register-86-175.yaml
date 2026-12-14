@@ -1,0 +1,53 @@
+key: federal-register-86-175
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Law and Order on Indian Reservations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: '400'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 86-175
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-01-06/pdf/FR-1986-01-06.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 1
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-01-06/pdf/FR-1986-01-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1986/86-175.pdf
+  checksum: 2dbf227ffb79160674c287c306bfa4a943ed15b792e64d219fb52db13b97d44f
+  media_type: application/pdf
+  bytes: 243460
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Law and Order on Indian Reservations, 51 Fed. Reg. 400 (Jan. 6, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-06, pages 72-72 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-01-06 by script; not compared with the printed page

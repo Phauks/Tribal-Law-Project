@@ -1,0 +1,51 @@
+key: federal-register-53-1600
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation and Maintenance Charges SALT RIVER INDIAN IRRIGATION PR O JEC T, ARIZONA
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '18'
+  page: 939-940
+  number: FR Doc. 53-1600
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1953-02-17/pdf/FR-1953-02-17.pdf
+  issued:
+    date-parts:
+    - - 1953
+      - 2
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1953-02-17/pdf/FR-1953-02-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1953/53-1600.pdf
+  checksum: f9bbce2e517fef3dd2a5c1989d5f9fe6fa4635a6def18dcd86b16284215eaab0
+  media_type: application/pdf
+  bytes: 609827
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation and Maintenance Charges SALT RIVER INDIAN IRRIGATION PR O JEC T, ARIZONA, 18 Fed. Reg. 939 (Feb. 17, 1953). Cut from the day''s issue on GovInfo (FR-1953-02-17, pages 15-16 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1953-02-17 by script; not compared with the printed page

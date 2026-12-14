@@ -465,6 +465,34 @@ governing_documents:
   locator: page heading
   note: 'Adopted: August 10, 2002; Confirmed Current: June 30, 2011. Full text linked from the National
     Indian Law Library page.'
+- kind: constitution
+  title: Constitution
+  link: https://ionemiwok.net/wp-content/uploads/2026/03/Ione-Band-Constitution.pdf
+  source: ione-band-of-miwok-indians-of-california-constitution-ff4c1eb1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: corporate-charter
+  title: Finance Committee Charter
+  link: https://ionemiwok.net/wp-content/uploads/2026/03/Finance-Committee-Charter.rs_.pdf
+  source: ione-band-of-miwok-indians-of-california-finance-committee-charter-cea3d026
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (20 titles and ordinances on the nation's website)
+  link: https://ionemiwok.net/citizens-portal/tribal_law/
+  source: ione-band-of-miwok-indians-of-california-code-of-conduct-72965726
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 20 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 gaming:
   compacts:
   - state: CA

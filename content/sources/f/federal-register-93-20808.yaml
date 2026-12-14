@@ -1,0 +1,57 @@
+key: federal-register-93-20808
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Regulatory Waiver Requests Granted by the Department of Housing and Urban Development
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 1-45527
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 93-20808
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-08-30/pdf/FR-1993-08-30.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 8
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-08-30/pdf/FR-1993-08-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-20978
+- federal-register-93-21019
+- federal-register-93-21020
+file:
+  storage_key: federal-register/1993/93-20808.pdf
+  checksum: 0af02910ce2b54aa6671728ff9fb2f13fb3388364f65c2ed2f89267a9ef2192b
+  media_type: application/pdf
+  bytes: 38117123
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Regulatory Waiver Requests Granted by the Department of Housing and Urban Development, 58 Fed. Reg. 1 (Aug. 30, 1993). Cut from the day''s issue on GovInfo (FR-1993-08-30, pages 98-129 of the scan), kept because it is about Indians or tribes (names Indians or tribes 66 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-08-30 by script; not compared with the printed page

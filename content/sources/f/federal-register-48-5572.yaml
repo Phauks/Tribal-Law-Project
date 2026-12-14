@@ -1,0 +1,53 @@
+key: federal-register-48-5572
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 3— Operation of the United States Ship "North Star ” Betw een Seattle , Washington , and Stations ' of the
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '13'
+  page: 3357-3358
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 48-5572
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1948-06-23/pdf/FR-1948-06-23.pdf
+  issued:
+    date-parts:
+    - - 1948
+      - 6
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1948-06-23/pdf/FR-1948-06-23.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1948/48-5572.pdf
+  checksum: f45b25f374655b6ad9f57d8c12a05f10e334b1e873ef8612189cc6654b2aa1dd
+  media_type: application/pdf
+  bytes: 685297
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 3— Operation of the United States Ship "North Star ” Betw een Seattle , Washington , and Stations '' of the, 13 Fed. Reg. 3357 (June 23, 1948). Cut from the day''s issue on GovInfo (FR-1948-06-23, pages 5-6 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1948-06-23 by script; not compared with the printed page

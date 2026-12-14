@@ -1,0 +1,53 @@
+key: federal-register-88-27955
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 222,241, 251,253, 254, 255, 256, 257, 258, 263, 298, 300,302, 307, 309,315, 324, 326,338,361, 366,367, 369, 370, 385,386, 387,388, 389, 390, 396, 538, 600,607,624,626,628,637,639,643
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 49141-49148
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 88-27955
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-12-06/pdf/FR-1988-12-06.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 12
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-12-06/pdf/FR-1988-12-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-27955.pdf
+  checksum: 73f0edf1f977a9e634269f03b69126ae4845bd5e4f62cfe29782a9cbb1336d60
+  media_type: application/pdf
+  bytes: 1954752
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 222,241, 251,253, 254, 255, 256, 257, 258, 263, 298, 300,302, 307, 309,315, 324, 326,338,361, 366,367, 369, 370, 385,386, 387,388, 389, 390, 396, 538, 600,607,624,626,628,637,639,643, 53 Fed. Reg. 49,141 (Dec. 6, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-06, pages 37-44 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-12-06 by script; not compared with the printed page

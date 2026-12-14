@@ -1,0 +1,50 @@
+key: federal-register-41-3765
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: f/if* . % Order Cancelling Reimbursable Charges Whereas the Act of Congress approved July 1,1932 (47 Stat. 364) authorizes and
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '6'
+  page: '2611'
+  number: FR Doc. 41-3765
+  URL: https://www.govinfo.gov/content/pkg/FR-1941-05-28/pdf/FR-1941-05-28.pdf
+  issued:
+    date-parts:
+    - - 1941
+      - 5
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1941-05-28/pdf/FR-1941-05-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1941/41-3765.pdf
+  checksum: 974a2f8156f2686d56a7502d65b8e7e89ef6b18a69df1428cf6aff33386f73cb
+  media_type: application/pdf
+  bytes: 277453
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: f/if* . % Order Cancelling Reimbursable Charges Whereas the Act of Congress approved July 1,1932 (47 Stat. 364) authorizes and, 6 Fed. Reg. 2611 (May 28, 1941). Cut from the day''s issue on GovInfo (FR-1941-05-28, pages 13-13 of the scan), kept because it is about Indians or tribes (heading: dians or tribes of Indians, and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1941-05-28 by script; not compared with the printed page

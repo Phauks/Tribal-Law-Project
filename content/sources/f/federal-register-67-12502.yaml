@@ -1,0 +1,53 @@
+key: federal-register-67-12502
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: T. 1 N„ R. 14 W „ Secs. 1 to 3, inclusive; Secs. 10 to 15, inclusive. Secs. 1 to 5, inclusive; Bureau of Land Management Secs. 8 to 17, inclusive
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: 14710-14716
+  author:
+  - literal: U.S. Department of the Interior T. 1 N., R. 19 W
+  number: FR Doc. 67-12502
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-10-24/pdf/FR-1967-10-24.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 10
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-10-24/pdf/FR-1967-10-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1967/67-12502.pdf
+  checksum: 51f31233d339f060e17614c37663c889ef1fdd1048bc5e6b7bdc1dca3664954f
+  media_type: application/pdf
+  bytes: 1093215
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: T. 1 N„ R. 14 W „ Secs. 1 to 3, inclusive; Secs. 10 to 15, inclusive. Secs. 1 to 5, inclusive; Bureau of Land Management Secs. 8 to 17, inclusive, 32 Fed. Reg. 14,710 (Oct. 24, 1967). Cut from the day''s issue on GovInfo (FR-1967-10-24, pages 30-36 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-10-24 by script; not compared with the printed page

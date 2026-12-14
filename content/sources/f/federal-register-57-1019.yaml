@@ -1,0 +1,55 @@
+key: federal-register-57-1019
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 577— Medical and Dental A ttendance PERSONS ELIGIBLE TO RECEIVE CARE
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '22'
+  page: 838-844
+  author:
+  - literal: U.S. Department of the Army
+  number: FR Doc. 57-1019
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1957-02-09/pdf/FR-1957-02-09.pdf
+  issued:
+    date-parts:
+    - - 1957
+      - 2
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1957-02-09/pdf/FR-1957-02-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-57-996
+file:
+  storage_key: federal-register/1957/57-1019.pdf
+  checksum: 878b5a8c1873189d69aa8a8ae3bc4b0dcd3a70ae9fb7956003422773ed476303
+  media_type: application/pdf
+  bytes: 2412892
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 577— Medical and Dental A ttendance PERSONS ELIGIBLE TO RECEIVE CARE, 22 Fed. Reg. 838 (Feb. 9, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-09, pages 34-40 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1957-02-09 by script; not compared with the printed page

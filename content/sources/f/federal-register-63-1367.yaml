@@ -1,0 +1,51 @@
+key: federal-register-63-1367
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 610— MINIMUM EN ROUTE IFR ALTITUDES Miscellaneous Amendments
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '28'
+  page: 1220-1226
+  number: FR Doc. 63-1367
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1963-02-07/pdf/FR-1963-02-07.pdf
+  issued:
+    date-parts:
+    - - 1963
+      - 2
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1963-02-07/pdf/FR-1963-02-07.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1963/63-1367.pdf
+  checksum: 4965d4bff93b00d62cd864005c4f22ba0bdb906943c29043beaa916b7f50f9b9
+  media_type: application/pdf
+  bytes: 7801533
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 610— MINIMUM EN ROUTE IFR ALTITUDES Miscellaneous Amendments, 28 Fed. Reg. 1220 (Feb. 7, 1963). Cut from the day''s issue on GovInfo (FR-1963-02-07, pages 28-34 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1963-02-07 by script; not compared with the printed page

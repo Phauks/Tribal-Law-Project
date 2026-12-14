@@ -1,0 +1,55 @@
+key: federal-register-93-2178
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Financial Assistance: The Shoshone- Bannock Tribes'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '6485'
+  number: FR Doc. 93-2178
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-01-29/pdf/FR-1993-01-29.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 1
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-01-29/pdf/FR-1993-01-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-2192
+file:
+  storage_key: federal-register/1993/93-2178.pdf
+  checksum: a13299d0cb92bacd9721f3b5ebdac1672ae3563352266ba2eefdb64ba741f511
+  media_type: application/pdf
+  bytes: 1166583
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Financial Assistance: The Shoshone- Bannock Tribes, 58 Fed. Reg. 6485 (Jan. 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-01-29, pages 55-55 of the scan), kept because it is about Indians or tribes (heading: Bannock Tribes). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-01-29 by script; not compared with the printed page

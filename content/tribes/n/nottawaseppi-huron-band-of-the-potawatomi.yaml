@@ -539,6 +539,25 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://nhbpi.com/sovereignty/constitution/) returned HTTP 404,
     so it is not recorded.'
+- kind: court-rules
+  title: Court rules (18 files on the nation's website)
+  link: https://nhbp-nsn.gov/tribal-court/
+  source: nottawaseppi-huron-band-of-the-potawatomi-chapter-1-procedures-for-the-adoption-of-court-rul-fff354c4
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 18 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: law-code
+  title: Tribal code (12 titles and ordinances on the nation's website)
+  link: https://nhbp-nsn.gov/gaming-commission/
+  source: nottawaseppi-huron-band-of-the-potawatomi-chapter-1-general-and-records-management-provision-a6e812f6
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 12 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: tribal-court

@@ -1,0 +1,55 @@
+key: federal-register-89-11437
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Delegation of Authority to Assistant Secretary for Public and Indian Housing With Respect to Ceiling Rents for Public and Indian Housing
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: '20644'
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 89-11437
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-05-12/pdf/FR-1989-05-12.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 5
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-05-12/pdf/FR-1989-05-12.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-11438
+file:
+  storage_key: federal-register/1989/89-11437.pdf
+  checksum: f1fa4f9c71efad38965f6ddc5334b52f630779b84d2d069cf45f700fecf1569d
+  media_type: application/pdf
+  bytes: 308661
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Delegation of Authority to Assistant Secretary for Public and Indian Housing With Respect to Ceiling Rents for Public and Indian Housing, 54 Fed. Reg. 20,644 (May 12, 1989). Cut from the day''s issue on GovInfo (FR-1989-05-12, pages 154-154 of the scan), kept because it is about Indians or tribes (heading: Secretary for Public and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-05-12 by script; not compared with the printed page

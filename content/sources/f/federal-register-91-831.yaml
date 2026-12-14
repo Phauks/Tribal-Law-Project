@@ -1,0 +1,55 @@
+key: federal-register-91-831
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Submission of Proposed Information Collection to OMB-—Comprehensive Housing Affordability Strategy
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 1400-1410
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 91-831
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-01-14/pdf/FR-1991-01-14.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 1
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-01-14/pdf/FR-1991-01-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-837
+file:
+  storage_key: federal-register/1991/91-831.pdf
+  checksum: d38fea89b6c6537b8014f759c222993f407ad63896802e32d7317251ae44d79f
+  media_type: application/pdf
+  bytes: 1455485
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Submission of Proposed Information Collection to OMB-—Comprehensive Housing Affordability Strategy, 56 Fed. Reg. 1400 (Jan. 14, 1991). Cut from the day''s issue on GovInfo (FR-1991-01-14, pages 64-74 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-01-14 by script; not compared with the printed page

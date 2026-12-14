@@ -1,0 +1,27 @@
+profile: content/tribes/g/gila-river-indian-community-of-the-gila-river-indian-reservation.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 3 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-bylaws-of-the-gila-river-indian-community-arizona-app-library-of-congress-60064581
+  - constitution-and-bylaws-of-the-gila-river-pima-maricopa-indian-communi-library-of-congress-36026690
+  - corporate-charter-of-the-gila-river-pima-maricopa-indian-community-ari-library-of-congress-38026750
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.gilariver.org/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: not-public
+  reason: The site's terms limit copying, so the files it links were listed, not downloaded; a person should read
+    the terms.
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

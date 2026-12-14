@@ -340,6 +340,24 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.lco-nsn.gov/lac-courte-oreilles-constitution.php)
     returned HTTP 404, so it is not recorded.'
+- kind: law-code
+  title: PDF
+  link: https://law.lco-nsn.gov/us/nsn/lco/council/resolutions/2026/adopted/2026-163.pdf
+  source: lac-courte-oreilles-band-of-lake-superior-chippewa-indians-o-pdf-bba617a9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: ENACTMENT OF CHAPTER CMP.3 OF THE LCOTCL
+  link: https://law.lco-nsn.gov/us/nsn/lco/council/resolutions/2026/adopted/Contracts-Ordinance.pdf
+  source: lac-courte-oreilles-band-of-lake-superior-chippewa-indians-o-enactment-of-chapter-cmp-3-of-the-lcotcl-945deec3
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

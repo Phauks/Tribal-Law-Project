@@ -573,6 +573,25 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.creeksupremecourt.com/mcn-code/) returned HTTP 404,
     so it is not recorded.'
+- kind: constitution
+  title: 1979 Constitution Vote
+  link: https://www.muscogeenation.com/wp-content/uploads/2022/08/1979-Constitution-Vote.pdf
+  source: the-muscogee-nation-1979-constitution-vote-1160a5c1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (10 titles and ordinances on the nation's website)
+  link: https://www.muscogeenation.com/secretary-of-the-nation/uniform-commercial-code/
+  source: the-muscogee-nation-mcn-ca-title-19-elections-a005d46f
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 10 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: court-of-appeals
   name: Supreme Court

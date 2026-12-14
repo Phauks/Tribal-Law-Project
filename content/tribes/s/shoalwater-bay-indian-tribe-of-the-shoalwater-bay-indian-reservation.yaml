@@ -508,6 +508,15 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.shoalwaterbay-nsn.gov/home/tribal-government/tribal-court/)
     returned HTTP 404, so it is not recorded.'
+- kind: court-rules
+  title: Rules of Criminal Procedure
+  link: https://www.shoalwaterbay-nsn.gov/assets/Tribal-Codes/Title-21/title-21-for-web-2018.pdf
+  source: shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-res-rules-of-criminal-procedure-211820e6
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

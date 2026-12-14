@@ -1,0 +1,53 @@
+key: federal-register-73-23226
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ways has submitted to the Federal Highcapability. Develops projects in fields of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '30016'
+  number: FR Doc. 73-23226
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-10-31/pdf/FR-1973-10-31.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 10
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-10-31/pdf/FR-1973-10-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-73-23227
+file:
+  storage_key: federal-register/1973/73-23226.pdf
+  checksum: 56337f921599dea8cbffa23128cf9d59c63702f802f20eaa19f8571b46ddb728
+  media_type: application/pdf
+  bytes: 210025
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ways has submitted to the Federal Highcapability. Develops projects in fields of, 38 Fed. Reg. 30,016 (Oct. 31, 1973). Cut from the day''s issue on GovInfo (FR-1973-10-31, pages 64-64 of the scan), kept because it is about Indians or tribes (heading: OFFICE O F NATIVE AMERICAN PROGRAMS other areas which promise potential for). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-10-31 by script; not compared with the printed page

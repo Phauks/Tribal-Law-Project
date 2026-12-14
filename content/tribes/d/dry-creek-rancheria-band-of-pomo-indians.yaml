@@ -402,6 +402,25 @@ governing_documents:
   locator: Tribal Code section
   note: 'Listed on the National Indian Law Library page under ''Tribal Code'' as: "At tribal court''s
     website .".'
+- kind: court-rules
+  title: DCR Civil Procedure
+  link: https://drycreekrancheria.com/wp-content/uploads/2025/06/2-DCR-Civil-Procedure-Certified-Copy.pdf
+  source: dry-creek-rancheria-band-of-pomo-indians-dcr-civil-procedure-edf493ef
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (60 titles and ordinances on the nation's website)
+  link: https://drycreekrancheria.com/tribal-law/
+  source: dry-creek-rancheria-band-of-pomo-indians-dcr-comprehensive-business-policy-code-6efaaa28
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 60 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -1,0 +1,53 @@
+key: federal-register-71-16206
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Determinations of Allocations Lasted below as required by sections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '36'
+  page: 21384-21385
+  author:
+  - literal: U.S. Department of Labor
+  number: FR Doc. 71-16206
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1971-11-06/pdf/FR-1971-11-06.pdf
+  issued:
+    date-parts:
+    - - 1971
+      - 11
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1971-11-06/pdf/FR-1971-11-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1971/71-16206.pdf
+  checksum: 411ef314b2ae608c0c6c8eb7640867250a9b103e33c4ff9e190a24f954340bda
+  media_type: application/pdf
+  bytes: 348571
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Determinations of Allocations Lasted below as required by sections, 36 Fed. Reg. 21,384 (Nov. 6, 1971). Cut from the day''s issue on GovInfo (FR-1971-11-06, pages 62-63 of the scan), kept because it is about Indians or tribes (heading: Indian tribes on Federal or State res­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1971-11-06 by script; not compared with the printed page

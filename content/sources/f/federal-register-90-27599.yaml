@@ -1,0 +1,54 @@
+key: federal-register-90-27599
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Cancellation of Environmental Impact Statement for Proposed Construction of an Industrial and Hazardous Waste Incineration Facility and Greenhouse Complex on Goshute Indian
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '49202'
+  number: FR Doc. 90-27599
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-11-26/pdf/FR-1990-11-26.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 11
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-11-26/pdf/FR-1990-11-26.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-27635
+- federal-register-90-27656
+file:
+  storage_key: federal-register/1990/90-27599.pdf
+  checksum: ba7e3d17ef3ee0c82a489bc0919ef27359f966919d4922c4a46ac3551ee1e389
+  media_type: application/pdf
+  bytes: 871762
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Cancellation of Environmental Impact Statement for Proposed Construction of an Industrial and Hazardous Waste Incineration Facility and Greenhouse Complex on Goshute Indian, 55 Fed. Reg. 49,202 (Nov. 26, 1990). Cut from the day''s issue on GovInfo (FR-1990-11-26, pages 192-192 of the scan), kept because it is about Indians or tribes (heading: Complex on Goshute Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-11-26 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-62-1963
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 34— ADMINISTRATION OFA PROGRAM OF VOCATIONAL TRAINING FOR ADULT INDIANS Financial Assistance for Trainees
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '27'
+  page: '1888'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 62-1963
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1962-02-28/pdf/FR-1962-02-28.pdf
+  issued:
+    date-parts:
+    - - 1962
+      - 2
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1962-02-28/pdf/FR-1962-02-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1962/62-1963.pdf
+  checksum: 4ec4224182ddeb8dc22fad1ee59c6deaf93002f60d2b1e98e6a646709bdc5091
+  media_type: application/pdf
+  bytes: 1293494
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 34— ADMINISTRATION OFA PROGRAM OF VOCATIONAL TRAINING FOR ADULT INDIANS Financial Assistance for Trainees, 27 Fed. Reg. 1888 (Feb. 28, 1962). Cut from the day''s issue on GovInfo (FR-1962-02-28, pages 16-16 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1962-02-28 by script; not compared with the printed page

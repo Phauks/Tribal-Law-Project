@@ -1,0 +1,51 @@
+key: federal-register-75-26193
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: There are no sun visors. Modification and Redelegation of Authority testing would cost approximately $8,000. Standard No. 208, Occupant Crash Office of the Secretary
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: '45217'
+  number: FR Doc. 75-26193
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-10-01/pdf/FR-1975-10-01.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 10
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-10-01/pdf/FR-1975-10-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-26193.pdf
+  checksum: e0c44bcc2d7ff3f5a611d8d51938bc5ad83c8ad79c34d0e091baf34bfb3fd243
+  media_type: application/pdf
+  bytes: 205797
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: There are no sun visors. Modification and Redelegation of Authority testing would cost approximately $8,000. Standard No. 208, Occupant Crash Office of the Secretary, 40 Fed. Reg. 45,217 (Oct. 1, 1975). Cut from the day''s issue on GovInfo (FR-1975-10-01, pages 71-71 of the scan), kept because it is about Indians or tribes (heading: certain Indian reservations and Indian Standard No. 214, Side Door Strength—). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-10-01 by script; not compared with the printed page

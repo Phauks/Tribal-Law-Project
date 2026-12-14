@@ -1,0 +1,58 @@
+key: federal-register-85-6322
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Individual Indian Money Accounts
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 10980-10981
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 85-6322
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-03-19/pdf/FR-1985-03-19.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 3
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-03-19/pdf/FR-1985-03-19.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-6494
+- federal-register-85-6516
+- federal-register-85-6522
+- federal-register-85-6551
+file:
+  storage_key: federal-register/1985/85-6322.pdf
+  checksum: 7f22a448e670460103277a0f82e3464ff72fa51d57f5125407e1d0da6fecc5b9
+  media_type: application/pdf
+  bytes: 375386
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Individual Indian Money Accounts, 50 Fed. Reg. 10,980 (Mar. 19, 1985). Cut from the day''s issue on GovInfo (FR-1985-03-19, pages 62-63 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-03-19 by script; not compared with the printed page

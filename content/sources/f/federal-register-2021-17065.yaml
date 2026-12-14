@@ -58,3 +58,7 @@ review:
   - check: citation
     result: missing
     detail: 'Federal Register API only: 86 FR 44041, published 2021-08-11'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250207081818/https://www.federalregister.gov/documents/2021/08/11/2021-17065/notice-of-inventory-completion-new-york-state-office-of-parks-recreation-and-historic-preservation
+  captured: '2025-02-07'

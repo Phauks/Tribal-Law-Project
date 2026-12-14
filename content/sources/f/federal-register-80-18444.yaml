@@ -1,0 +1,53 @@
+key: federal-register-80-18444
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: NAVAJO AND HOPI INDIAN RELOCATION COMMISSION Commission Operations and Relocation Procedures; Revision of Regulations Regarding Definition of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 41408-41410
+  author:
+  - literal: Navajo and Hopi Indian Relocation Commission
+  number: FR Doc. 80-18444
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-06-19/pdf/FR-1980-06-19.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 6
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-06-19/pdf/FR-1980-06-19.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-18444.pdf
+  checksum: ad87a4bd7c47eed5b8f277b64ca2721904ec1e9d6ec5618b1ffca8b9ad5bb3f9
+  media_type: application/pdf
+  bytes: 894856
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: NAVAJO AND HOPI INDIAN RELOCATION COMMISSION Commission Operations and Relocation Procedures; Revision of Regulations Regarding Definition of, 45 Fed. Reg. 41,408 (June 19, 1980). Cut from the day''s issue on GovInfo (FR-1980-06-19, pages 28-30 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (navajoandhopiindianrelocation). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-06-19 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-89-25490
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Superfund Response Action Contractor Indemnification; Proposed Policy; Request for Public Comment ENVIRONMENTAL PROTECTION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 46010-46029
+  number: FR Doc. 89-25490
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-10-31/pdf/FR-1989-10-31.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 10
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-10-31/pdf/FR-1989-10-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-25564
+file:
+  storage_key: federal-register/1989/89-25490.pdf
+  checksum: 57c6db147bc77aab2d24c642326db2e7e451609e5c6e721e60ff2f330d874608
+  media_type: application/pdf
+  bytes: 5319648
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Superfund Response Action Contractor Indemnification; Proposed Policy; Request for Public Comment ENVIRONMENTAL PROTECTION, 54 Fed. Reg. 46,010 (Oct. 31, 1989). Cut from the day''s issue on GovInfo (FR-1989-10-31, pages 292-311 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-10-31 by script; not compared with the printed page

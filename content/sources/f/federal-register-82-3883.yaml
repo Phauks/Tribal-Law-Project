@@ -1,0 +1,51 @@
+key: federal-register-82-3883
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: NUCLEAR REGULATORY COMMISSION Advisory Committee on Reactor Safeguards; Subcommittee on Safety Philosophy, Technology, and Criteria
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: '6508'
+  number: FR Doc. 82-3883
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-02-12/pdf/FR-1982-02-12.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 2
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-02-12/pdf/FR-1982-02-12.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1982/82-3883.pdf
+  checksum: b487b3a34540e2357af44ec639a36f0f0a64636f1c8ae80c1d0bf982dd3983bd
+  media_type: application/pdf
+  bytes: 299867
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: NUCLEAR REGULATORY COMMISSION Advisory Committee on Reactor Safeguards; Subcommittee on Safety Philosophy, Technology, and Criteria, 47 Fed. Reg. 6508 (Feb. 12, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-12, pages 100-100 of the scan), kept because it is about Indians or tribes (heading: of New York’s proposal for the Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-02-12 by script; not compared with the printed page

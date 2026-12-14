@@ -1,0 +1,53 @@
+key: federal-register-86-1271
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: “I have a dream,” he said, “that my four little children will one day live in a Nation where they will not be judged by the color of their skin, but by the content of their character . . . . This will be the day when all of God’s children will be able to sing with new meaning, ‘My country *tis of th
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 2872-2875
+  number: FR Doc. 86-1271
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-01-22/pdf/FR-1986-01-22.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 1
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-01-22/pdf/FR-1986-01-22.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-1278
+file:
+  storage_key: federal-register/1986/86-1271.pdf
+  checksum: d0218e79effd72ef8727fb4bebc5b2064a58a9daa36e7bca6b9c0a29247b2e76
+  media_type: application/pdf
+  bytes: 1006244
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: “I have a dream,” he said, “that my four little children will one day live in a Nation where they will not be judged by the color of their skin, but by the content of their character . . . . This will be the day when all of God’s children will be able to sing with new meaning, ‘My country *tis of th, 51 Fed. Reg. 2872 (Jan. 22, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-22, pages 10-13 of the scan), kept because it is about Indians or tribes (names Indians or tribes 28 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-01-22 by script; not compared with the printed page

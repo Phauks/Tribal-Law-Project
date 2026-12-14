@@ -1,0 +1,53 @@
+key: federal-register-91-12662
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Submission of Proposed information Collection to OMB—-Public and Indian Housing Drug Elimination Program NOFA
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 24402-24407
+  number: FR Doc. 91-12662
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-30/pdf/FR-1991-05-30.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-30/pdf/FR-1991-05-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-12720
+file:
+  storage_key: federal-register/1991/91-12662.pdf
+  checksum: 6e84d4627932544ce19ebca921f27690615ace5c5423997e7a879513c612aac5
+  media_type: application/pdf
+  bytes: 7644936
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Submission of Proposed information Collection to OMB—-Public and Indian Housing Drug Elimination Program NOFA, 56 Fed. Reg. 24,402 (May 30, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-30, pages 80-85 of the scan), kept because it is about Indians or tribes (heading: Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-30 by script; not compared with the printed page

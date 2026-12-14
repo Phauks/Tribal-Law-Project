@@ -1,0 +1,57 @@
+key: federal-register-79-3227
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ALASKA Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 6210-6213
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 79-3227
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-01-31/pdf/FR-1979-01-31.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 1
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-01-31/pdf/FR-1979-01-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-3231
+- federal-register-79-3233
+- federal-register-79-3307
+file:
+  storage_key: federal-register/1979/79-3227.pdf
+  checksum: d75978276c648e8d393ef498c0821d2a0ef9f2406f86234f291955d7869d1964
+  media_type: application/pdf
+  bytes: 1079217
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ALASKA Alaska Native Claims Selection, 44 Fed. Reg. 6210 (Jan. 31, 1979). Cut from the day''s issue on GovInfo (FR-1979-01-31, pages 146-149 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-01-31 by script; not compared with the printed page

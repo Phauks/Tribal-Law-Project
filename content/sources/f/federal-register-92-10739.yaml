@@ -1,0 +1,54 @@
+key: federal-register-92-10739
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Migratory Bird Hunting: Migratory Bird Hunting Regulations Proposals for Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Season'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 19863-19865
+  number: FR Doc. 92-10739
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-05-08/pdf/FR-1992-05-08.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 5
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-05-08/pdf/FR-1992-05-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-10762
+- federal-register-92-10781-again
+file:
+  storage_key: federal-register/1992/92-10739.pdf
+  checksum: f365e966e2c756600ecce7d3625d9993c24dd3c39b6fb69dce8bef29239365b7
+  media_type: application/pdf
+  bytes: 3434843
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Migratory Bird Hunting: Migratory Bird Hunting Regulations Proposals for Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Season, 57 Fed. Reg. 19,863 (May 8, 1992). Cut from the day''s issue on GovInfo (FR-1992-05-08, pages 83-85 of the scan), kept because it is about Indians or tribes (heading: Certain Federal Indian Reservations). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-05-08 by script; not compared with the printed page

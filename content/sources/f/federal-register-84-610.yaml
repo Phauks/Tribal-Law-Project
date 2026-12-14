@@ -1,0 +1,55 @@
+key: federal-register-84-610
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Geographic Composition of the Contract Health Service Delivery Areas (CHSDA’s) Established by Regulations of the Indian Health Service
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 1291-1293
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 84-610
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-01-10/pdf/FR-1984-01-10.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 1
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-01-10/pdf/FR-1984-01-10.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1984/84-610.pdf
+  checksum: e41d8e05bfc0b6ad8be9a469aa4d4952d6af20d397af40225e16d42d05d534d9
+  media_type: application/pdf
+  bytes: 858836
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- big-lagoon-rancheria
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Geographic Composition of the Contract Health Service Delivery Areas (CHSDA’s) Established by Regulations of the Indian Health Service, 49 Fed. Reg. 1291 (Jan. 10, 1984). Cut from the day''s issue on GovInfo (FR-1984-01-10, pages 129-131 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-01-10 by script; not compared with the printed page
