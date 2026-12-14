@@ -1,0 +1,53 @@
+key: federal-register-90-21890
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Waste Confidence Decision Review
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 38474-38514
+  number: FR Doc. 90-21890
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-09-18/pdf/FR-1990-09-18.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-09-18/pdf/FR-1990-09-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-21940
+file:
+  storage_key: federal-register/1990/90-21890.pdf
+  checksum: 3a663a0363511edbf4720692ed831362910ed8f5e86e457da5d2f4bbfc2d1c80
+  media_type: application/pdf
+  bytes: 50676172
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Waste Confidence Decision Review, 55 Fed. Reg. 38,474 (Sept. 18, 1990). Cut from the day''s issue on GovInfo (FR-1990-09-18, pages 178-218 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-09-18 by script; not compared with the printed page

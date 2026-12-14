@@ -1,0 +1,54 @@
+key: federal-register-93-14041
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Applicant KENAI PENINSULA BOROUGH SCHOOL DISTRICT ................................................................. A K YUKON-KUSKOKWINN HEALTH CORPORATION ................ .................................................... A K BLACKBELT TELECOMMUNICATIONS CO NSO RTIUM ............................
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 33067-33070
+  number: FR Doc. 93-14041
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-06-15/pdf/FR-1993-06-15.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 6
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-15/pdf/FR-1993-06-15.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-14064
+- federal-register-93-14065
+file:
+  storage_key: federal-register/1993/93-14041.pdf
+  checksum: 617a4d6f6786c22ad8cbfebbb67ccd869ba2ec7b44e309272b69c28a14e2b9c7
+  media_type: application/pdf
+  bytes: 4625406
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Applicant KENAI PENINSULA BOROUGH SCHOOL DISTRICT ................................................................. A K YUKON-KUSKOKWINN HEALTH CORPORATION ................ .................................................... A K BLACKBELT TELECOMMUNICATIONS CO NSO RTIUM ............................, 58 Fed. Reg. 33,067 (June 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-15, pages 73-76 of the scan), kept because it is about Indians or tribes (heading: AK-CHIN INDIAN CO M M UN ITY......................................... ..........). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-06-15 by script; not compared with the printed page

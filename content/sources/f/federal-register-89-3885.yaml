@@ -1,0 +1,55 @@
+key: federal-register-89-3885
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Onshore Oil and Gas Operations, Federal and Indian Oil and Gas Leases; Onshore Oil and Gas Order No. 4, Measurement of Oil; Final Rulemaking Bureau of Land Management
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 8084-8098
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 89-3885
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-02-24/pdf/FR-1989-02-24.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 2
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-02-24/pdf/FR-1989-02-24.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-3886
+file:
+  storage_key: federal-register/1989/89-3885.pdf
+  checksum: 7f0a93e94b69e72d91af56b9cabcaf0f52506035877857947ec49df0625feec3
+  media_type: application/pdf
+  bytes: 3912901
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Onshore Oil and Gas Operations, Federal and Indian Oil and Gas Leases; Onshore Oil and Gas Order No. 4, Measurement of Oil; Final Rulemaking Bureau of Land Management, 54 Fed. Reg. 8084 (Feb. 24, 1989). Cut from the day''s issue on GovInfo (FR-1989-02-24, pages 168-182 of the scan), kept because it is about Indians or tribes (heading: and Indian Oil and Gas Leases; Onshore). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-02-24 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-46-8504
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 130— Orders Fixing Operation and Maintenance Charges FLATHEAD IRRIGATION DISTRICT, t FLATHEAD INDIAN IRRIGATION PROJECT, MONTANA
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '11'
+  page: '5538'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 46-8504
+  URL: https://www.govinfo.gov/content/pkg/FR-1946-05-22/pdf/FR-1946-05-22.pdf
+  issued:
+    date-parts:
+    - - 1946
+      - 5
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1946-05-22/pdf/FR-1946-05-22.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-46-8505
+- federal-register-46-8506
+file:
+  storage_key: federal-register/1946/46-8504.pdf
+  checksum: b175c29fc3f9a03d0d77982a4535be777471a8d5dda3181adef20c920b564fdc
+  media_type: application/pdf
+  bytes: 321064
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 130— Orders Fixing Operation and Maintenance Charges FLATHEAD IRRIGATION DISTRICT, t FLATHEAD INDIAN IRRIGATION PROJECT, MONTANA, 11 Fed. Reg. 5538 (May 22, 1946). Cut from the day''s issue on GovInfo (FR-1946-05-22, pages 10-10 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1946-05-22 by script; not compared with the printed page

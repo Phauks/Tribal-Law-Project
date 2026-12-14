@@ -1,0 +1,53 @@
+key: federal-register-87-13013
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Uniform Administrative Requirements for Grants and Cooperative Agreements to State and Local Governments; Notice of Small Business Administration
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 21818-21862
+  number: FR Doc. 87-13013
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-06-09/pdf/FR-1987-06-09.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 6
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-06-09/pdf/FR-1987-06-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-13123
+file:
+  storage_key: federal-register/1987/87-13013.pdf
+  checksum: 571b0cba8b5727315aeea27d188c0b7bf5857481ee4a4d986a01a0fd7aa74428
+  media_type: application/pdf
+  bytes: 11746493
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Uniform Administrative Requirements for Grants and Cooperative Agreements to State and Local Governments; Notice of Small Business Administration, 52 Fed. Reg. 21,818 (June 9, 1987). Cut from the day''s issue on GovInfo (FR-1987-06-09, pages 176-220 of the scan), kept because it is about Indians or tribes (names Indians or tribes 51 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-06-09 by script; not compared with the printed page

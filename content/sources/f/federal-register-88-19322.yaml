@@ -1,0 +1,51 @@
+key: federal-register-88-19322
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Custody and Long-Term Care of Uranium Mill Tailings Sites
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 32395-32403
+  number: FR Doc. 88-19322
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-08-25/pdf/FR-1988-08-25.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 8
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-08-25/pdf/FR-1988-08-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-19322.pdf
+  checksum: 0d180c4dd57486e12a47dcb5c01c2ee560fe576a8f22f6a2e26369631c8364fe
+  media_type: application/pdf
+  bytes: 2396114
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Custody and Long-Term Care of Uranium Mill Tailings Sites, 53 Fed. Reg. 32,395 (Aug. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-25, pages 37-45 of the scan), kept because it is about Indians or tribes (names Indians or tribes 34 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-08-25 by script; not compared with the printed page

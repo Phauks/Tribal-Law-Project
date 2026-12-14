@@ -41,18 +41,24 @@ Steps:
            research/acquisition/federal-register-1936-1993/manifest.csv.
   cut      Download a shard of the issues, cut the documents and write one
            results file per issue plus the kept documents' pages and text
-           (run on GitHub by .github/workflows/federal-register-issues.yml).
+           (run on GitHub runners by a temporary workflow, Dec. 14, 2026).
   file     Store the kept documents from the downloaded results in the
-           bucket under federal-register/<document number>.pdf and .txt, add
-           them to the capture index and update the manifest.
-  records  Write content/sources/f/federal-register-<document number>.yaml
-           for each kept document.
+           bucket under federal-register/<year>/<id>.pdf and .txt, add them
+           to the capture index and update the manifest.
+  repair   Give its own id to each document whose number was read twice,
+           cut it again from its issue and correct the index rows of the
+           piece already stored under the shared key. Safe to run again.
+  records  Write content/sources/f/federal-register-<number>.yaml for each
+           document an Indian affairs office issued, whose heading names
+           Indians or tribes, or that names them ten times or more; list the
+           rest in candidates.csv for a later reading.
 
 Usage:
   python3 scripts/law/federal_register_issues.py plan
-  python3 scripts/law/federal_register_issues.py cut --shard 0 --shards 40 --out DIR
+  python3 scripts/law/federal_register_issues.py cut --shard 0 --shards 60 --out DIR
   python3 scripts/law/federal_register_issues.py cut --issues FR-1965-06-10 --out DIR
   python3 scripts/law/federal_register_issues.py file --results DIR
+  python3 scripts/law/federal_register_issues.py repair --results DIR
   python3 scripts/law/federal_register_issues.py records --results DIR
 """
 from __future__ import annotations
@@ -567,20 +573,58 @@ SHORT_WORDS = {"a", "an", "and", "as", "at", "by", "for", "i", "in", "is", "it",
 SUB_AGENCY = re.compile(r"^(?:[A-Z][\w.,'&-]*\s+){0,6}(?:Administration|Service|Commission|Bureau|Office|Agency|Board|Corps|Survey|Council|Division)\.?$")
 
 
-def mend(text: str) -> str:
-    """Undo the scans' letter spacing: "A u t h o r it y" and "B u re a u O rd er" become "Authority" and "Bureau Order"."""
+class Words:
+    """Word frequencies from the documents' own text, to put spaces back into letter-spaced headings whose word
+    breaks the scan lost ("G o v e r n in g t h e" -> "Governing the"), as the shortest-cost split into known words."""
+
+    def __init__(self, texts: list[Path] | None = None) -> None:
+        counts = collections.Counter()
+        for path in texts or []:
+            counts.update(word.lower() for word in re.findall(r"[A-Za-z]{2,}", path.read_text(encoding="utf-8", errors="replace")))
+        counts.update({"a": 1000, "i": 10})
+        ranked = [word for word, count in counts.most_common() if count >= 3]
+        import math
+        self.cost = {word: math.log((rank + 1) * math.log(len(ranked) + 2)) for rank, word in enumerate(ranked)}
+        self.longest = max((len(w) for w in self.cost), default=1)
+
+    def split(self, letters: str) -> list[str]:
+        lower = letters.lower()
+        best = [(0.0, 0)]
+        for end in range(1, len(lower) + 1):
+            choices = []
+            for start in range(max(0, end - self.longest), end):
+                word = lower[start:end]
+                cost = self.cost.get(word, 9e9 if len(word) > 1 else 30.0)
+                choices.append((best[start][0] + cost, end - start))
+            best.append(min(choices))
+        words, end = [], len(lower)
+        while end > 0:
+            size = best[end][1]
+            words.append(letters[end - size:end])
+            end -= size
+        return list(reversed(words))
+
+
+WORDS = Words()
+
+
+def mend(text: str, words: Words | None = None) -> str:
+    """Undo the scans' letter spacing: runs of one- and two-letter pieces are joined and split again into words."""
+    words = words or WORDS
     tokens, out, run = text.split(), [], []
 
     def flush():
-        if len(run) >= 3:
-            joined = "".join(run)
-            out.append(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", joined))
+        if len(run) >= 3 and words.cost:
+            pieces = words.split("".join(run))
+            out.append(" ".join(pieces))
+        elif len(run) >= 3:
+            out.append(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", "".join(run)))
         else:
             out.extend(run)
         run.clear()
 
     for token in tokens:
-        if len(token) <= 2 and token.isalpha() and token.lower() not in SHORT_WORDS - {"a", "i"} or (len(token) == 1 and token.isalpha()):
+        if len(token) <= 2 and token.isalpha():
             run.append(token)
         else:
             flush()
@@ -597,12 +641,21 @@ def tidy(text: str) -> str:
     return text
 
 
+JUNK_LINE = re.compile(r"^\W*\d{1,2},\s*[1lJI]\s*9\s*\d\s*\d\W*$|\bC\s?[O0Q]\s?[O0DQ]\s?[EfF]?\w?\s+[\dA-Z]{1,4}\s?\d{2,3}\s*-\s*\d|"
+                       r"^\W*B\W?[IiLl1!tH]\W?[LlI1U]{1,2}\W?\w{0,2}\W?[NG]\w{0,2}\s+C|^\W*REM\s?INDERS")
+
+
 def title_of(heading: list[str]) -> str:
     """The subject lines of the heading, without the agency, Code part, order number and date lines."""
-    kept, skipped_last = [], ""
+    kept, skipped_last, in_note = [], "", False
     for line in heading:
         line = line.strip()
         letters = squash(line)
+        if letters.startswith("thissectionofthefederal") or in_note:
+            in_note = not re.search(r"\.\s*$", line)  # the section's opening note, up to its last sentence
+            continue
+        if JUNK_LINE.search(line) or ("federalregister" in letters and "vol" in letters) or (letters.startswith("register") and "vol" in letters):
+            continue  # a running head, the date line under it, or a billing code the scan misread
         if re.match(r"^(agency|action|summary|crossreference)", letters) or (kept and DATE_LINE.match(letters)):
             break
         continuation = skipped_last and (re.search(r"(\b(and|of|the|for|on)|[\u00ad-])\s*$", skipped_last, re.I) or line[:1].islower()
@@ -651,13 +704,24 @@ def kept_documents(results: Path) -> list[dict]:
         issue = json.loads(path.read_text(encoding="utf-8"))
         for document in issue.get("documents", []):
             if document["tier"] in ("office", "subject"):
-                document = dict(document, package=issue["package"], folder=str(path.parent.parent))
+                document = dict(document, package=issue["package"], folder=str(path.parent.parent), id=document.get("id", document["document"]))
                 found.append(document)
+    # Record keys follow the 1994+ scheme (federal-register-<document number>). A piece with no filing line, and a number
+    # printed again in another year's issue, take the issue's year too, so no two records share a key.
+    plain = collections.Counter(_plain_key(document) for document in found if gets_record(document))
+    for document in found:
+        year = document["package"][3:7]
+        if document["id"].startswith("page-") or (plain[_plain_key(document)] > 1 and not document["id"].startswith(year[2:] + "-")):
+            document["record"] = f"federal-register-{year}-" + _plain_key(document).removeprefix("federal-register-")
     return found
 
 
+def _plain_key(document: dict) -> str:
+    return "federal-register-" + re.sub(r"[^a-z0-9]+", "-", document["id"].lower()).strip("-")
+
+
 def record_key(document: dict) -> str:
-    return "federal-register-" + re.sub(r"[^a-z0-9]+", "-", document["document"].lower()).strip("-")
+    return document.get("record") or _plain_key(document)
 
 
 def file(args) -> None:
@@ -679,31 +743,54 @@ def file(args) -> None:
             row.update({"status": issue["status"], "http_status": str(issue.get("http_status") or ""), "bytes": str(issue.get("bytes") or ""),
                         "sha256": issue.get("sha256", ""), "fetched": issue.get("fetched", ""),
                         "note": issue.get("note") or f"{len(issue.get('documents', []))} documents read, {len(kept)} kept"})
+    jobs = []
     for document in kept_documents(results):
-        folder, number = Path(document["folder"]), document["document"]
-        year, link = document["package"][3:7], ISSUE_PDF.format(document["package"])
-        first, last = document["pdf_pages"]
-        title = title_of(document["heading"]) or "Federal Register document"
+        folder, number = Path(document["folder"]), document["id"]
         for suffix, media in ((".pdf", "application/pdf"), (".txt", "text/plain")):
-            key = f"federal-register/{year}/{number}{suffix}"
+            key = f"federal-register/{document['package'][3:7]}/{number}{suffix}"
             local = folder / ("pdf" if suffix == ".pdf" else "text") / f"{number}{suffix}"
-            if key in filed or not local.exists():
-                continue
-            digest = mirror_captures.sha256_of(local)
-            if not mirror_captures.store(s3, bucket, key, digest=digest, content_type=media + ("; charset=utf-8" if suffix == ".txt" else ""), path=local):
+            if key not in filed and local.exists():
+                jobs.append((document, suffix, media, key, local))
+                filed.add(key)
+
+    def put(job):
+        document, suffix, media, key, local = job
+        digest = mirror_captures.sha256_of(local)
+        sent = mirror_captures.store(s3, bucket, key, digest=digest, content_type=media + ("; charset=utf-8" if suffix == ".txt" else ""), path=local)
+        return job, digest, sent
+
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(args.streams) as pool:
+        for (document, suffix, media, key, local), digest, sent in pool.map(put, jobs):
+            if not sent:
                 print("verification failed", key, file=sys.stderr)
                 failed += 1
                 continue
+            first, last = document["pdf_pages"]
+            title = title_of(document["heading"]) if not document["document"].startswith("page-") else ""
+            title = title or "Federal Register document"
             obtained = (f"pages {first}-{last} of the issue {document['package']} downloaded from GovInfo, kept unchanged by {SCRIPT}" if suffix == ".pdf"
                         else f"text layer of pages {first}-{last} of the issue {document['package']}, read column by column by {SCRIPT}")
             rows.append(mirror_captures.index_row(
                 key=key, size=local.stat().st_size, digest=digest, media=media, topic="federal-register",
-                title=title + (" (text from the scan)" if suffix == ".txt" else ""), nations="", obtained=f"{obtained}, {dt.date.today().isoformat()}",
-                links=[link], record=record_key(document), redistribution="yes", rights="United States government work (17 U.S.C. § 105).",
-                existing_keys=filed | {f"federal-register/{year}/{number}.pdf"}))
-            filed.add(key)
+                title=title + (" (text from the scan)" if suffix == ".txt" else ""), nations="", obtained=obtained,
+                links=[ISSUE_PDF.format(document["package"])], record=record_key(document), redistribution="yes",
+                rights="United States government work (17 U.S.C. § 105).", existing_keys=filed))
             added += 1
-    mirror_captures.write_index(rows)
+    # Page counts for the statistics come from the local copies, linked under their bucket keys, not from the bucket.
+    import tempfile
+    with tempfile.TemporaryDirectory() as links:
+        for document, suffix, media, key, local in jobs:
+            if suffix == ".pdf":
+                target = Path(links) / key
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.symlink_to(local.resolve())
+        sys.path.insert(0, str(ROOT / "scripts/library"))
+        import count_pages  # noqa: E402
+        ours = [row for row in rows if row["key"] in {job[3] for job in jobs}]
+        # Only this run's files: the shared counter would also fetch every other uncounted file from the bucket.
+        mirror_captures.count_new_pages = lambda _rows: count_pages.count_new(ours, [Path(links)])
+        mirror_captures.write_index(rows)
     write_manifest(list(manifest.values()))
     print(f"filed {added} files; {failed} failed")
 
@@ -717,17 +804,38 @@ def records(args) -> None:
     import federal_register_documents as later  # noqa: E402
     from nation_names import NationNames  # noqa: E402
 
-    stored = {}
-    with (ROOT / "research/capture-index.csv").open(encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            if row["key"].startswith("federal-register/") and re.match(r"federal-register/\d{4}/", row["key"]) and row["key"].endswith(".pdf"):
-                stored[row["records"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import mirror_captures  # noqa: E402
+
+    index = mirror_captures.load_index()
+    stored = {row["key"]: row for row in index if re.match(r"federal-register/\d{4}/", row["key"])}
     existing = later.existing_records()
     names = NationNames()
+    global WORDS
+    WORDS = Words(sorted(Path(args.results).rglob("text/*.txt")))
     written = skipped = 0
-    for document in kept_documents(Path(args.results)):
+    candidates = []
+    kept = kept_documents(Path(args.results))
+    older = earlier_records()
+    # Records cut from one issue share the issue's link; each names the later ones, so the link check knows they differ.
+    same_issue = collections.defaultdict(list)
+    for document in kept:
+        if gets_record(document) and not (number_of(document) in existing and existing[number_of(document)] != record_key(document)):
+            match = same_as_earlier(document, older)
+            if match:
+                existing[number_of(document)] = match
+            else:
+                same_issue[document["package"]].append(record_key(document))
+    for document in kept:
         key = record_key(document)
-        if document["document"] in existing and existing[document["document"]] != key:
+        if not gets_record(document):
+            candidates.append(document)
+            continue
+        if number_of(document) in existing and existing[number_of(document)] != key:
+            for suffix in (".pdf", ".txt"):
+                row = stored.get(f"federal-register/{document['package'][3:7]}/{document['id']}{suffix}")
+                if row:
+                    row.update({"records": existing[number_of(document)], "record_kinds": "source", "orphan": "no"})
             skipped += 1
             continue  # a record that already covers the document (a recognition list, say) keeps it
         path = SOURCES / "f" / f"{key}.yaml"
@@ -736,7 +844,7 @@ def records(args) -> None:
             continue
         year, month, day = (int(part) for part in document["package"][3:].split("-"))
         volume = year - 1935
-        text_path = Path(document["folder"]) / "text" / f"{document['document']}.txt"
+        text_path = Path(document["folder"]) / "text" / f"{document['id']}.txt"
         text = text_path.read_text(encoding="utf-8") if text_path.exists() else ""
         found_heading = not document["document"].startswith("page-")
         title = (title_of(document["heading"]) if found_heading else "") or "Federal Register document (heading not read from the scan)"
@@ -751,7 +859,7 @@ def records(args) -> None:
         if author:
             citation["author"] = [{"literal": author}]
         if not document["document"].startswith("page-"):
-            citation["number"] = f"FR Doc. {document['document']}"
+            citation["number"] = f"FR Doc. {number_of(document)}"
         if document.get("genre") in GENRES:
             citation["genre"] = GENRES[document["genre"]]
         citation.update({"URL": link, "issued": {"date-parts": [[year, month, day]]}, "accessed": {"date-parts": [[2026, 12, 13]]}})
@@ -762,8 +870,17 @@ def records(args) -> None:
                  f"kept because it is {why} ({document['why']}). Title, author, kind and page read from the scan's text by {SCRIPT}; "
                  "the scan's text has reading errors, and the title, page and kind have not been checked by a person (Unverified).")
         record = {"key": key, "kind": "federal-register-notice", "citation": citation, "original_link": link, "retrieved": "2026-12-13"}
-        if key in stored:
-            record["file"] = stored[key]
+        later_ones = sorted(other for other in same_issue[document["package"]] if other > key)
+        later_ones += sorted(earlier["key"] for earlier in older.get(document["package"], []))
+        if later_ones:
+            record["shares_link_with"] = later_ones
+        storage_key = f"federal-register/{year}/{document['id']}"
+        if storage_key + ".pdf" in stored:
+            row = stored[storage_key + ".pdf"]
+            record["file"] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
+        for suffix in (".pdf", ".txt"):  # the stored files name the record (its key may differ from the one they were filed under)
+            if storage_key + suffix in stored:
+                stored[storage_key + suffix].update({"records": key, "record_kinds": "source", "orphan": "no"})
         record["rights"] = RIGHTS
         record["jurisdictions"] = [{"level": "federal"}]
         nations = names.find(f"{title}. {text[:4000]}")
@@ -775,7 +892,165 @@ def records(args) -> None:
                                               "detail": f"Read from the scanned issue {document['package']} by script; not compared with the printed page"}]}})
         path.write_text(later.dump(record), encoding="utf-8")
         written += 1
-    print(f"wrote {written} records; {skipped} documents already had a record")
+    mirror_captures.count_new_pages = lambda _rows: None  # nothing new to count
+    mirror_captures.write_index(index)
+    print(f"wrote {written} records; {skipped} documents already had a record; {len(candidates)} stored without a record")
+    list_candidates(Path(args.results), candidates)
+
+
+def earlier_records() -> dict[str, list[dict]]:
+    """Records another session made from a 1936-1993 issue (a retrocession notice, a recognition list), by issue."""
+    import yaml  # noqa: PLC0415
+    found = collections.defaultdict(list)
+    for path in sorted(SOURCES.rglob("*.yaml")):
+        text = path.read_text(encoding="utf-8")
+        link = re.search(r"^original_link: https://www\.govinfo\.gov/content/pkg/(FR-19\d\d-\d\d-\d\d)/pdf/\1\.pdf$", text, re.M)
+        if not link or SESSION in text:
+            continue
+        record = yaml.safe_load(text)
+        page = str((record.get("citation") or {}).get("page") or "").split("-")[0]
+        found[link.group(1)].append({"key": record["key"], "page": int(page) if page.isdigit() else None,
+                                     "title": (record.get("citation") or {}).get("title", "")})
+    return found
+
+
+def same_as_earlier(document: dict, older: dict[str, list[dict]]) -> str:
+    """The key of an earlier record of the same document: same issue, its page inside the document, and a like title."""
+    def words(text: str) -> set[str]:
+        return {word for word in re.findall(r"[a-z]{4,}", text.lower())}
+    first, last = document.get("page"), document.get("end_page") or document.get("page")
+    heading = words(" ".join(document["heading"][:8]))
+    for earlier in older.get(document["package"], []):
+        if not (first and earlier["page"] and first <= earlier["page"] <= last):
+            continue
+        title = words(earlier["title"])
+        if title and len(title & heading) >= 0.5 * len(title):
+            return earlier["key"]
+    return ""
+
+
+def number_of(document: dict) -> str:
+    """The FR Doc. number as printed (a second filing line with the same number in one issue was read as "-again")."""
+    return document["document"].removesuffix("-again")
+
+
+def repair(args) -> None:
+    """Give every kept document its own key. A document number read twice (a filing line repeated in one issue, a
+    document printed again in a later issue, or a misread digit) and the pieces with no filing line ("page-N") shared one
+    key, so only one of them was stored. The one the capture index already describes keeps the key; each other one gets
+    "-<issue date>" (and "-2", "-3" within one issue), is cut again from its issue and is filed by the next `file`."""
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import mirror_captures  # noqa: E402
+
+    results = Path(args.results)
+    index = mirror_captures.load_index()
+    by_key = {row["key"]: row for row in index}
+    issues = {path: json.loads(path.read_text(encoding="utf-8")) for path in sorted(results.rglob("issues/*.json"))}
+    groups = collections.defaultdict(list)
+    for path, issue in issues.items():
+        for document in issue.get("documents", []):
+            if document["tier"] in ("office", "subject"):
+                groups[(issue["package"][3:7], document["document"])].append((path, issue, document))
+    recut = collections.defaultdict(list)
+    fixed = 0
+    for (year, number), found in groups.items():
+        if len(found) == 1:
+            continue
+        row = by_key.get(f"federal-register/{year}/{number}.pdf")
+        described = re.search(r"issue (FR-\d{4}-\d{2}-\d{2})", row["obtained"]).group(1) if row else None
+        mine = [item for item in found if item[1]["package"] == described]
+        # One folder held one file per number, so a number read twice in one shard kept the last piece's pages.
+        folder = mine[0][0].parent if mine else None
+        same_folder = [item for item in found if item[0].parent == folder]
+        bound = same_folder[-1] if same_folder else None
+        if bound is not None and row is not None and bound is not mine[0] and f"pages {bound[2]['pdf_pages'][0]}-{bound[2]['pdf_pages'][1]} of the issue {bound[1]['package']}" not in row["obtained"]:
+            first, last = bound[2]["pdf_pages"]
+            for suffix in (".pdf", ".txt"):
+                stored = by_key.get(f"federal-register/{year}/{number}{suffix}")
+                if stored:
+                    stored["obtained"] = re.sub(r"pages \d+-\d+ of the issue FR-[\d-]+", f"pages {first}-{last} of the issue {bound[1]['package']}", stored["obtained"])
+                    stored["link"] = ISSUE_PDF.format(bound[1]["package"])
+                    title = (title_of(bound[2]["heading"]) if not number.startswith("page-") else "") or "Federal Register document"
+                    stored["title"] = title + (" (text from the scan)" if suffix == ".txt" else "")
+                    fixed += 1
+        counts = collections.Counter()
+        for item in found:
+            if item is bound:
+                continue
+            path, issue, document = item
+            counts[issue["package"]] += 1
+            base = number_of(document) if not number.startswith("page-") else number
+            document["id"] = f"{base}-{issue['package'][3:]}" + (f"-{counts[issue['package']]}" if counts[issue["package"]] > 1 else "")
+            done = f"federal-register/{year}/{document['id']}.pdf" in by_key or (path.parent.parent / "pdf" / f"{document['id']}.pdf").exists()
+            if not done:  # an earlier repair already cut or filed it
+                recut[(path, issue["package"])].append(document)
+    scratch = results / "scratch"
+    scratch.mkdir(exist_ok=True)
+    for (path, package), wanted in recut.items():
+        pdf = scratch / f"{package}.pdf"
+        if not pdf.exists():
+            status, problem = download(ISSUE_PDF.format(package), pdf)
+            if problem:
+                sys.exit(f"{package}: {problem}")
+        from pypdf import PdfReader, PdfWriter
+        reader = PdfReader(str(pdf))
+        read = read_issue(pdf, int(package[3:7]))
+        pieces = {(d["document"], tuple(d["pdf_pages"])): d for d in documents(read, int(package[3:7]))}
+        out = path.parent.parent
+        for document in wanted:
+            piece = pieces[(document["document"], tuple(document["pdf_pages"]))]
+            writer = PdfWriter()
+            for number in range(document["pdf_pages"][0], document["pdf_pages"][1] + 1):
+                writer.add_page(reader.pages[number - 1])
+            (out / "pdf").mkdir(exist_ok=True)
+            with (out / "pdf" / f"{document['id']}.pdf").open("wb") as handle:
+                writer.write(handle)
+            (out / "text" / f"{document['id']}.txt").write_text("\n".join(piece["lines"]) + "\n", encoding="utf-8")
+        pdf.unlink()
+    for path, issue in issues.items():
+        path.write_text(json.dumps(issue, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    mirror_captures.count_new_pages = lambda _rows: None
+    mirror_captures.write_index(index)
+    print(f"{sum(len(v) for v in recut.values())} documents given their own key and cut again from {len(recut)} issues; {fixed} index rows corrected")
+
+
+def gets_record(document: dict) -> bool:
+    """A record for a document an Indian affairs office issued, whose heading names Indians or tribes, or that names
+    them ten times or more. One that names them three to nine times is stored but waits for a reading (candidates.csv)."""
+    return document["tier"] == "office" or document["why"].startswith("heading") or document["native_terms"] >= 10
+
+
+def list_candidates(results: Path, stored_only: list[dict]) -> None:
+    """candidates.csv: the stored documents without a record, and the documents that name Indians or tribes once or
+    twice (not stored), for a later reading. Their stored files lose the record key they were filed under."""
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import mirror_captures  # noqa: E402
+
+    rows = []
+    for path in sorted(results.rglob("issues/*.json")):
+        issue = json.loads(path.read_text(encoding="utf-8"))
+        for document in issue.get("documents", []):
+            stored = document["tier"] in ("office", "subject")
+            if document["tier"] == "mention" or (stored and not gets_record(document)):
+                rows.append({"issue": issue["package"], "document": document.get("id", document["document"]), "pdf_pages": "-".join(map(str, document["pdf_pages"])),
+                             "page": document.get("page") or "", "native_terms": document["native_terms"],
+                             "stored": f"federal-register/{issue['package'][3:7]}/{document.get('id', document['document'])}.pdf" if stored else "",
+                             "heading": " / ".join(document["heading"][:6])[:300]})
+    with (FOLDER / "candidates.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["issue", "document", "pdf_pages", "page", "native_terms", "stored", "heading"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(sorted(rows, key=lambda row: (row["issue"], row["document"])))
+    unrecorded = {f"federal-register/{d['package'][3:7]}/{d['id']}{suffix}" for d in stored_only for suffix in (".pdf", ".txt")}
+    index = mirror_captures.load_index()
+    changed = 0
+    for row in index:
+        if row["key"] in unrecorded and row["records"]:
+            row.update({"records": "", "record_kinds": "", "orphan": "yes"})
+            changed += 1
+    if changed:
+        mirror_captures.count_new_pages = lambda _rows: None  # nothing new to count
+        mirror_captures.write_index(index)
+    print(f"candidates.csv: {len(rows)} documents; {changed} stored files no longer name a record")
 
 
 def main() -> None:
@@ -787,10 +1062,11 @@ def main() -> None:
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--issues", nargs="*")
-    for name in ("file", "records"):
+    for name in ("file", "records", "repair"):
         sub.add_parser(name).add_argument("--results", required=True, help="the folder the workflow artifacts were unpacked into")
+    sub.choices["file"].add_argument("--streams", type=int, default=12, help="files sent to the bucket at once")
     args = parser.parse_args()
-    {"plan": plan, "cut": cut, "file": file, "records": records}[args.command](args)
+    {"plan": plan, "cut": cut, "file": file, "records": records, "repair": repair}[args.command](args)
 
 
 if __name__ == "__main__":

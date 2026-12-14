@@ -1,0 +1,57 @@
+key: federal-register-93-10693
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Gaming; Muckleshoot Indian Tribe; Notice Bureau of Indian Affaire Indian Gam ing; Muckleehoot Indian Tribe
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 27183-27186
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 93-10693
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-05-06/pdf/FR-1993-05-06.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 5
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-05-06/pdf/FR-1993-05-06.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-10694
+file:
+  storage_key: federal-register/1993/93-10693.pdf
+  checksum: fcca8276fe363b6f575d3493a2bf65f55de39bbd8bd3f44eba875be58d7d48d2
+  media_type: application/pdf
+  bytes: 3141055
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- muckleshoot-indian-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Gaming; Muckleshoot Indian Tribe; Notice Bureau of Indian Affaire Indian Gam ing; Muckleehoot Indian Tribe, 58 Fed. Reg. 27,183 (May 6, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-06, pages 283-286 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-05-06 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-1993-page-26447
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 26447-26504
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-05-03/pdf/FR-1993-05-03.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 5
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-05-03/pdf/FR-1993-05-03.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-10225
+- federal-register-93-10227
+- federal-register-93-10334
+- federal-register-93-10335
+- federal-register-93-10336
+file:
+  storage_key: federal-register/1993/page-26447.pdf
+  checksum: 890ba49edf96c04287e0b1194d741bd4747f721fa191663e6bc15353ca55dccd
+  media_type: application/pdf
+  bytes: 61476076
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 58 Fed. Reg. 26,447 (May 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-03, pages 233-290 of the scan), kept because it is about Indians or tribes (names Indians or tribes 52 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-05-03 by script; not compared with the printed page

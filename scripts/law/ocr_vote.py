@@ -113,27 +113,140 @@ def tesseract(image: Path, languages: str = "eng") -> str:
 ENGINE: dict = {}
 
 
-def second_reading(image: Path) -> str:
-    """The page read by a second engine, RapidOCR (PaddleOCR's models on ONNX Runtime), one line of text a line it
-    finds; empty when the package (rapidocr_onnxruntime) is not installed."""
-    if "rapid" not in ENGINE:
+def paddle_engine():
+    """PaddleOCR's PP-OCRv6 small models on ONNX Runtime, through RapidOCR 3 (package rapidocr), one thread; None when
+    the package is not installed. On the 28 failing pages of the Dec. 13, 2026 sample (research/ocr/benchmark/) it
+    misread 12.0% of words alone, where our whole earlier vote misread 15.0% and the old RapidOCR 1.2.3 models 19.5%."""
+    if "paddle" not in ENGINE:
         try:
-            from rapidocr_onnxruntime import RapidOCR
-            ENGINE["rapid"] = RapidOCR()
+            import logging
+            from rapidocr import ModelType, OCRVersion, RapidOCR
+            logging.getLogger("RapidOCR").setLevel(logging.ERROR)
+            ENGINE["paddle"] = RapidOCR(params={
+                "Det.ocr_version": OCRVersion.PPOCRV6, "Rec.ocr_version": OCRVersion.PPOCRV6,
+                "Det.model_type": ModelType.SMALL, "Rec.model_type": ModelType.SMALL,
+                "EngineConfig.onnxruntime.intra_op_num_threads": 1, "EngineConfig.onnxruntime.inter_op_num_threads": 1})
         except ImportError:
-            ENGINE["rapid"] = None
-    if ENGINE["rapid"] is None:
-        return ""
+            ENGINE["paddle"] = None
+    return ENGINE["paddle"]
+
+
+def in_reading_order(boxes: list, texts: list[str], width: int) -> str:
+    """The lines an engine found, as a reader reads them: top to bottom, and a page set in two or more columns
+    column by column. A gutter is a band of the page's width that no line crosses within a stretch of the page; a
+    line wider than a column (a heading, a table row) ends the stretch, so the columns above it are read before it.
+    Lines side by side at the same height (a table row's cells) are joined on one line."""
+    items = []
+    for box, text in zip(boxes, texts):
+        xs, ys = [point[0] for point in box], [point[1] for point in box]
+        items.append((min(xs), max(xs), min(ys), max(ys), text))
+    items.sort(key=lambda item: (item[2] + item[3]) / 2)
+
+    def gutters(group: list) -> list[float]:
+        if len(group) < 6:
+            return []
+        cover = [0] * (width // 10 + 2)
+        for left, right, *_ in group:
+            for cell in range(int(left) // 10, int(right) // 10 + 1):
+                cover[cell] += 1
+        found, run = [], None
+        body = [index for index, count in enumerate(cover) if count]
+        if not body:
+            return []
+        for index in range(body[0], body[-1] + 1):
+            if cover[index] == 0:
+                run = index if run is None else run
+            else:
+                if run is not None and index - run >= max(2, width // 400):
+                    left = sum(1 for item in group if item[1] <= run * 10)
+                    right = sum(1 for item in group if item[0] >= index * 10)
+                    if left >= 3 and right >= 3:
+                        found.append((run + index) * 5)
+                run = None
+        return found
+
+    def lines_of(group: list) -> list[str]:
+        out, row, row_bottom = [], [], None
+        for item in group:
+            middle = (item[2] + item[3]) / 2
+            if row and middle > row_bottom:
+                out.append("   ".join(text for *_, text in sorted(row)))
+                row = []
+            if not row:
+                row_bottom = item[3]
+            row.append(item)
+        if row:
+            out.append("   ".join(text for *_, text in sorted(row)))
+        return out
+
+    # Stretches between lines that cross every gutter of the page.
+    page_gutters = gutters(items)
+    if not page_gutters:
+        return "\n".join(lines_of(items))
+    lines, stretch = [], []
+
+    def flush() -> None:
+        edges = [0, *gutters(stretch), width + 1]
+        for left_edge, right_edge in zip(edges, edges[1:]):
+            column = [item for item in stretch if left_edge <= (item[0] + item[1]) / 2 < right_edge]
+            lines.extend(lines_of(column))
+        stretch.clear()
+
+    for item in items:
+        if any(item[0] < gutter < item[1] for gutter in page_gutters):
+            flush()
+            lines.extend(lines_of([item]))
+        else:
+            stretch.append(item)
+    flush()
+    return "\n".join(lines)
+
+
+def second_reading(image: Path) -> str:
+    """The page read by a second engine, PaddleOCR (paddle_engine()), in reading order; empty when the package is not
+    installed."""
+    return paddle_read(image)[0]
+
+
+def paddle_read(image: Path) -> tuple[str, bool]:
+    """PaddleOCR's reading of the page in reading order, and whether the page lies sideways: most of its text (by
+    letters) in boxes taller than they are wide, as on a Federal Register page set landscape across a portrait leaf."""
+    engine = paddle_engine()
+    if engine is None:
+        return "", False
     from PIL import Image
-    picture = Image.open(image)
-    if max(picture.size) > 2400:  # RapidOCR's text finder reads the whole image: 800 MB for a letter page at 300 dpi
-        picture.thumbnail((2400, 2400))
-        image = image.with_name(image.stem + "-second.png")
-        picture.save(image)
-    found, _ = ENGINE["rapid"](str(image))
-    if image.stem.endswith("-second"):
-        image.unlink(missing_ok=True)
-    return "\n".join(line[1] for line in found or [])
+    width = Image.open(image).size[0]
+    found = engine(str(image))
+    if not found.txts:
+        return "", False
+    boxes = [[tuple(point) for point in box] for box in found.boxes]
+    tall = sum(len(text) for box, text in zip(boxes, found.txts)
+               if max(y for _, y in box) - min(y for _, y in box) > 1.5 * (max(x for x, _ in box) - min(x for x, _ in box)))
+    return in_reading_order(boxes, list(found.txts), width), tall > 0.5 * sum(len(text) for text in found.txts)
+
+
+def upright(image: Path, language: str = "en") -> tuple[Path, str]:
+    """The page turned upright when PaddleOCR finds it sideways (turned each way, the one whose reading has more
+    well-read words wins), and PaddleOCR's reading of it."""
+    text, sideways = paddle_read(image)
+    if not sideways:
+        return image, text
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "review"))
+    from word_check import misread as measure
+    from PIL import Image
+    best = (image, text, -1)
+    for angle in (90, 270):
+        turned = image.with_name(f"{image.stem}-{angle}.png")
+        Image.open(image).rotate(angle, expand=True).save(turned)
+        reading, _ = paddle_read(turned)
+        words, bad, _ = measure(reading, language)
+        if words - 2 * bad > best[2]:
+            if best[0] != image:
+                best[0].unlink(missing_ok=True)
+            best = (turned, reading, words - 2 * bad)
+        else:
+            turned.unlink(missing_ok=True)
+    return best[0], best[1]
 
 
 def without_leaders(text: str, language: str = "en") -> str:
@@ -158,17 +271,21 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
 
       clear   tesseract on the page with the show-through removed (the base), in the page's language
       plain   tesseract on the page as scanned, which keeps faint print the clearing can lose
-      second  RapidOCR on the page as scanned
+      second  PaddleOCR (PP-OCRv6) on the page as scanned, its lines in reading order
       layer   the scan's own text layer, when it has one
 
-    The base is the clear reading, unless it lost much of what the plain reading found in good words (faint print).
-    Then the vote (vote()) mends the base's misread words from the other readings. On a page where every reading
+    The base is the clear reading, unless it lost much of what the plain reading found in good words (faint print),
+    or PaddleOCR's reading scores better (well-read words less twice the misread ones, in any case). Then the vote (vote()) mends the base's misread words from the other readings. On a page where every reading
     misses most words (a Native-language dictionary, a page of names), the base is kept unvoted, so an English word is
     never put in place of a word of another language."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "review"))
     from word_check import misread as measure, page_language
     image = render(pdf, page, folder)
     language = page_language(layer) if layer.strip() else "en"
+    turned, second = upright(image, language)
+    if turned != image:
+        image.unlink(missing_ok=True)
+        image = turned
     plain = tesseract(image, TESSERACT_LANGUAGES[language])
     if not layer.strip():
         language = page_language(plain)
@@ -177,12 +294,11 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
     clear_image = without_show_through(image)
     clear = without_leaders(tesseract(clear_image, TESSERACT_LANGUAGES[language]), language)
     plain = without_leaders(plain, language)
-    second = second_reading(image)
     clear_image.unlink(missing_ok=True)
     (clear_words, _, _), (plain_words, plain_bad, _) = measure(clear, language), measure(plain, language)
-    base, other = (clear, plain)
+    base, other, name = clear, plain, "tesseract-clear"
     if clear_words < 0.7 * plain_words and plain_bad / max(plain_words, 1) < 0.2:
-        base, other = plain, clear
+        base, other, name = plain, clear, "tesseract-plain"
     if max(clear_words, plain_words) < 40:
         # Faint or broken print (a 1939 constitution scanned in black and white, its strokes broken): tesseract finds
         # almost nothing until the strokes are thickened.
@@ -193,8 +309,16 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
         thick_image.unlink(missing_ok=True)
         thick_words, thick_bad, _ = measure(thick, language)
         if thick_words >= 2 * max(clear_words, plain_words, 10) and thick_bad / thick_words < 0.35:
-            base, other = thick, base
+            base, other, name = thick, base, "tesseract-thick"
     image.unlink(missing_ok=True)
+    # PaddleOCR's reading is the base when it holds more well-read words, less its misread ones, counted in any case,
+    # than tesseract's (tables with dotted leaders, degraded typewriter pages, speckled scans, sideways pages);
+    # tesseract's stays the base on the rest, where it finds lines PaddleOCR skips.
+    from word_check import misread_any_case
+    base_words, base_bad = misread_any_case(base, language)
+    second_words, second_bad = misread_any_case(second, language) if second.strip() else (0, 0)
+    if second.strip() and second_words - 2 * second_bad > base_words - 2 * base_bad:
+        base, second, name = second, base, "paddleocr"
     readings = [TOKEN.findall(text) for text in (layer, second, other) if text.strip()]
     base_words, base_bad, _ = measure(base, language)
     layer_words, layer_bad, _ = measure(layer, language) if layer.strip() else (0, 0, language)
@@ -202,8 +326,8 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
     text, changes, unsettled = (base, [], []) if foreign else vote(base, readings)
     words, bad, _ = measure(text, language)
     return {"text": text, "language": language, "words": words, "misread": bad, "changes": changes, "unsettled": unsettled,
-            "layer_words": layer_words, "layer_misread": layer_bad, "voted": not foreign,
-            "engines": ["tesseract-clear", "tesseract-plain"] + (["tesseract-thick"] if base is not clear and base is not plain else []) + (["rapidocr"] if second.strip() else []) + (["layer"] if layer.strip() else [])}
+            "layer_words": layer_words, "layer_misread": layer_bad, "voted": not foreign, "base": name,
+            "engines": ["tesseract-clear", "tesseract-plain"] + (["tesseract-thick"] if name == "tesseract-thick" else []) + (["paddleocr"] if second.strip() else []) + (["layer"] if layer.strip() else [])}
 
 
 def layer_reading(pdf: Path, page: int) -> str:

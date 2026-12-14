@@ -1,0 +1,55 @@
+key: federal-register-58-4300
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A ssistant A rea Director et al
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '23'
+  page: '4008'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 58-4300
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1958-06-07/pdf/FR-1958-06-07.pdf
+  issued:
+    date-parts:
+    - - 1958
+      - 6
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1958-06-07/pdf/FR-1958-06-07.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-58-4339
+file:
+  storage_key: federal-register/1958/58-4300.pdf
+  checksum: 7b0b25dc84c8379c3a950416ffb790a566a6b28279b1d16f07fe20237123f291
+  media_type: application/pdf
+  bytes: 195350
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A ssistant A rea Director et al, 23 Fed. Reg. 4008 (June 7, 1958). Cut from the day''s issue on GovInfo (FR-1958-06-07, pages 22-22 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1958-06-07 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-75-26298
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: comments, suggestions, nor objections United States. Instead, it added a new
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 45427-45436
+  author:
+  - literal: U.S. Department of Th E Treasury Income As Effectively Connected With A
+  number: FR Doc. 75-26298
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-10-02/pdf/FR-1975-10-02.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 10
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-10-02/pdf/FR-1975-10-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-26298.pdf
+  checksum: b51f3996632d664bdbcac3ce5dd74c9462f1cc84603142ad3f660c3930c07e74
+  media_type: application/pdf
+  bytes: 2136727
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: comments, suggestions, nor objections United States. Instead, it added a new, 40 Fed. Reg. 45,427 (Oct. 2, 1975). Cut from the day''s issue on GovInfo (FR-1975-10-02, pages 19-28 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-10-02 by script; not compared with the printed page

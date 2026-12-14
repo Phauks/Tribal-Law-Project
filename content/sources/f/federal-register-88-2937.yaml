@@ -1,0 +1,53 @@
+key: federal-register-88-2937
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Reopening of the Closing Date for Transmittal of Applications for New Awards Under the National Institute on Disability and Rehabilitation Research (NIDRR) in One Priority Area of the
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 4060-4061
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 88-2937
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-02-11/pdf/FR-1988-02-11.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 2
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-02-11/pdf/FR-1988-02-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-2937.pdf
+  checksum: 3317d1d309ec5d0041bc735b78a28af3d35d969fe8f1803a01b33efb6f16d524
+  media_type: application/pdf
+  bytes: 552157
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Reopening of the Closing Date for Transmittal of Applications for New Awards Under the National Institute on Disability and Rehabilitation Research (NIDRR) in One Priority Area of the, 53 Fed. Reg. 4060 (Feb. 11, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-11, pages 72-73 of the scan), kept because it is about Indians or tribes (heading: higher education and Indian tribes or). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-02-11 by script; not compared with the printed page

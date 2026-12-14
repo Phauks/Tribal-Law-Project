@@ -1,0 +1,53 @@
+key: federal-register-81-1455
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Oceanic and Atmos phe ric Admin istratio nT aking of Bowhead Whales by Ind ians, Aleu ts, or Eskimos for Subsistence Purposes
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 3942-3945
+  number: FR Doc. 81-1455
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-01-16/pdf/FR-1981-01-16.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 1
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-01-16/pdf/FR-1981-01-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-81-1687
+file:
+  storage_key: federal-register/1981/81-1455.pdf
+  checksum: 9a416f5fece01188b5d6430e798aa9ddf30285082b88030f78d246e64c1086d6
+  media_type: application/pdf
+  bytes: 654332
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Oceanic and Atmos phe ric Admin istratio nT aking of Bowhead Whales by Ind ians, Aleu ts, or Eskimos for Subsistence Purposes, 46 Fed. Reg. 3942 (Jan. 16, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-16, pages 152-155 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-01-16 by script; not compared with the printed page

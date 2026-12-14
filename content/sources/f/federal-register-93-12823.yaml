@@ -1,0 +1,53 @@
+key: federal-register-93-12823
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Native American Graves Protection and Repatriation Act Regulations; Proposed Rule Office of the Secretary RIN 1024-AC07
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 3-31134
+  author:
+  - literal: U.S. Department of the Interior__________
+  number: FR Doc. 93-12823
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-05-28/pdf/FR-1993-05-28.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 5
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-05-28/pdf/FR-1993-05-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-12823.pdf
+  checksum: 5698fd7c060c4b4a4986994d654eb1bfc952896f6e03eb6c348477a23bcd9e53
+  media_type: application/pdf
+  bytes: 17056360
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Native American Graves Protection and Repatriation Act Regulations; Proposed Rule Office of the Secretary RIN 1024-AC07, 58 Fed. Reg. 3 (May 28, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-28, pages 196-210 of the scan), kept because it is about Indians or tribes (heading: Native American Graves Protection and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-05-28 by script; not compared with the printed page

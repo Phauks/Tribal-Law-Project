@@ -1,0 +1,54 @@
+key: federal-register-85-19300
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ÎÀA-6661-C] Alaska Native Claims Selection; Eklutna, Inc
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: '32773'
+  number: FR Doc. 85-19300
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-08-14/pdf/FR-1985-08-14.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 8
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-08-14/pdf/FR-1985-08-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-19302
+- federal-register-85-19361
+file:
+  storage_key: federal-register/1985/85-19300.pdf
+  checksum: 35912a13bb09611f05a04e4de76b55f07aca5d4c3c486b4d5cf2466d6fd17dd9
+  media_type: application/pdf
+  bytes: 166228
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ÎÀA-6661-C] Alaska Native Claims Selection; Eklutna, Inc, 50 Fed. Reg. 32,773 (Aug. 14, 1985). Cut from the day''s issue on GovInfo (FR-1985-08-14, pages 91-91 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-08-14 by script; not compared with the printed page

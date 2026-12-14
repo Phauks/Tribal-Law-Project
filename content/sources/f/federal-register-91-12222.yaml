@@ -1,0 +1,51 @@
+key: federal-register-91-12222
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Property Suitable as Facilities to Assist the Homeless
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 23909-23930
+  number: FR Doc. 91-12222
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-24/pdf/FR-1991-05-24.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-24/pdf/FR-1991-05-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-12222.pdf
+  checksum: 6b524a6876e29a3bc81d02c2fddad2279b70d0ce84a98ec5c8ec40b54c3ae37a
+  media_type: application/pdf
+  bytes: 25316418
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Property Suitable as Facilities to Assist the Homeless, 56 Fed. Reg. 23,909 (May 24, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-24, pages 146-167 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-24 by script; not compared with the printed page

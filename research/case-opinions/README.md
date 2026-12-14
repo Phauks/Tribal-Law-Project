@@ -5,7 +5,7 @@
 | Column | What it holds |
 |---|---|
 | `record` | The case's source record key (`content/sources/`). |
-| `copy` | The served copy that holds the text (`research/capture-index.csv`, `/copies/<key>`). |
+| `copy` | The served copy that holds the text (`research/capture-index/`, `/copies/<key>`). |
 | `position` | The opinion's place among the copy's opinions, from 0. |
 | `kind` | `majority`, `concurrence`, `dissent` and the other kinds in `site/src/lib/case-opinions.ts`. |
 | `author` | The writer's surname: for a Supreme Court case from the record's opinions block or its bench where the copy's line matches one, otherwise read from the copy's writer line. Empty for a per curiam opinion or a line that names no one. |

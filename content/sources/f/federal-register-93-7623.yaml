@@ -1,0 +1,51 @@
+key: federal-register-93-7623
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Health Sendee Indian Health Sendee; Medical Reimbursement Rates for Calendar Year 1993; Inpatient and Outpatient Medical Care
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '17422'
+  number: FR Doc. 93-7623
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-04-02/pdf/FR-1993-04-02.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 4
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-04-02/pdf/FR-1993-04-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-7623.pdf
+  checksum: 7e89197d03791039745d87cdf6a899cf23df9980d8f1ec72ab4429871e06bda9
+  media_type: application/pdf
+  bytes: 1179891
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Health Sendee Indian Health Sendee; Medical Reimbursement Rates for Calendar Year 1993; Inpatient and Outpatient Medical Care, 58 Fed. Reg. 17,422 (Apr. 2, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-02, pages 112-112 of the scan), kept because it is about Indians or tribes (heading: Indian Health Sendee; Medical). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-04-02 by script; not compared with the printed page

@@ -1,0 +1,52 @@
+key: federal-register-46-2233
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'VOLUME 11 Regulations Snbchapter L—Irrigation Charges: Operation and Maintenance Part 130— Orders Fixing Operation and'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '11'
+  page: '1507'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 46-2233
+  URL: https://www.govinfo.gov/content/pkg/FR-1946-02-09/pdf/FR-1946-02-09.pdf
+  issued:
+    date-parts:
+    - - 1946
+      - 2
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1946-02-09/pdf/FR-1946-02-09.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1946/46-2233.pdf
+  checksum: e7c5509592d65840a0595ff5c8e35fb9122afbcf6679de7159e38efe078e2018
+  media_type: application/pdf
+  bytes: 17791682
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: VOLUME 11 Regulations Snbchapter L—Irrigation Charges: Operation and Maintenance Part 130— Orders Fixing Operation and, 11 Fed. Reg. 1507 (Feb. 9, 1946). Cut from the day''s issue on GovInfo (FR-1946-02-09, pages 1-1 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1946-02-09 by script; not compared with the printed page

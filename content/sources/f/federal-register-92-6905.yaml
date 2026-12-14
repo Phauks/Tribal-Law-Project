@@ -1,0 +1,55 @@
+key: federal-register-92-6905
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Nomination for National Indian Gaming Commission
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 10362-10363
+  author:
+  - literal: National Indian Gaming Commission
+  number: FR Doc. 92-6905
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-03-25/pdf/FR-1992-03-25.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 3
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-03-25/pdf/FR-1992-03-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-6905.pdf
+  checksum: e6e369abc051a2bbaab041bdc7c2a8116ccae9d98a3e501f9dd7a1b4d81e8e65
+  media_type: application/pdf
+  bytes: 2397953
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- cherokee-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Nomination for National Indian Gaming Commission, 57 Fed. Reg. 10,362 (Mar. 25, 1992). Cut from the day''s issue on GovInfo (FR-1992-03-25, pages 92-93 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (nationalindiangamingcommission). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-03-25 by script; not compared with the printed page

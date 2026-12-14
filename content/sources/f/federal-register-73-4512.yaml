@@ -1,0 +1,55 @@
+key: federal-register-73-4512
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: obifvti J,U ■ comments, suggestions, or Federal Coal Mine Health and Safety
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: 6697-6700
+  number: FR Doc. 73-4512
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-03-12/pdf/FR-1973-03-12.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 3
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-03-12/pdf/FR-1973-03-12.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-73-4663
+file:
+  storage_key: federal-register/1973/73-4512.pdf
+  checksum: 1f6120635cd0f5d37566b214db912585b21d0aaa74b566398f0422f1a808ddb9
+  media_type: application/pdf
+  bytes: 760688
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: obifvti J,U ■ comments, suggestions, or Federal Coal Mine Health and Safety, 38 Fed. Reg. 6697 (Mar. 12, 1973). Cut from the day''s issue on GovInfo (FR-1973-03-12, pages 43-46 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-03-12 by script; not compared with the printed page

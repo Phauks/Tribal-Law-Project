@@ -1,0 +1,53 @@
+key: federal-register-87-16235
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Delegation of Authority, Cooperative Agreements, and Contracts for Oil and Gas Inspections by Non-Federal Employees; Final Rulemaking Bureau of Land Management
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 27177-27184
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 87-16235
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-07-17/pdf/FR-1987-07-17.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 7
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-07-17/pdf/FR-1987-07-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-16235.pdf
+  checksum: 06d13d8dd4e29925513d140ec7bcdf73daa7ef69e1f1bf3530947131eb71c67e
+  media_type: application/pdf
+  bytes: 2002856
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Delegation of Authority, Cooperative Agreements, and Contracts for Oil and Gas Inspections by Non-Federal Employees; Final Rulemaking Bureau of Land Management, 52 Fed. Reg. 27,177 (July 17, 1987). Cut from the day''s issue on GovInfo (FR-1987-07-17, pages 251-258 of the scan), kept because it is about Indians or tribes (names Indians or tribes 99 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-07-17 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-92-24250
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Demolition and Disposition of Public and Indian Housing; Guidelines for Resident Organization Opportunity to Purchase; Notice URBAN DEVELOPM ENT
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 46071-46078
+  number: FR Doc. 92-24250
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-10-06/pdf/FR-1992-10-06.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 10
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-10-06/pdf/FR-1992-10-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-24250.pdf
+  checksum: 5b18849e22bc8305fbafd40071de87c4b881041d69fcddc3d15772f78c483b98
+  media_type: application/pdf
+  bytes: 7588212
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Demolition and Disposition of Public and Indian Housing; Guidelines for Resident Organization Opportunity to Purchase; Notice URBAN DEVELOPM ENT, 57 Fed. Reg. 46,071 (Oct. 6, 1992). Cut from the day''s issue on GovInfo (FR-1992-10-06, pages 109-116 of the scan), kept because it is about Indians or tribes (heading: Indian Housing; Guidelines for Resident). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-10-06 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-79-19496-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Technical and Supervisory Assistance Grants Program; Implementation Farmers Home Administration Technical and Supervisory Assistance
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 36887-9
+  number: FR Doc. 79-19496
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-06-22/pdf/FR-1979-06-22.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 6
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-06-22/pdf/FR-1979-06-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-19496-again.pdf
+  checksum: cbe68fc7e4749b45db48666eb695ff936a147d573aed59e7591b87d529f58e5c
+  media_type: application/pdf
+  bytes: 4369678
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Technical and Supervisory Assistance Grants Program; Implementation Farmers Home Administration Technical and Supervisory Assistance, 44 Fed. Reg. 36,887 (June 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-22, pages 471-488 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-06-22 by script; not compared with the printed page

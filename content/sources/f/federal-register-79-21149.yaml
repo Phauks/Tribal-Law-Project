@@ -1,0 +1,57 @@
+key: federal-register-79-21149
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Data Acquisition Activities
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 40411-40428
+  number: FR Doc. 79-21149
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-07-10/pdf/FR-1979-07-10.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 7
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-07-10/pdf/FR-1979-07-10.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-21153
+- federal-register-79-21154
+- federal-register-79-21200
+- federal-register-79-21318
+- federal-register-79-21319
+file:
+  storage_key: federal-register/1979/79-21149.pdf
+  checksum: d6f2556752ccd8248578a8e565361ad9c5be6721cede8f9fe954183341cb1556
+  media_type: application/pdf
+  bytes: 4981350
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Data Acquisition Activities, 44 Fed. Reg. 40,411 (July 10, 1979). Cut from the day''s issue on GovInfo (FR-1979-07-10, pages 145-162 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-07-10 by script; not compared with the printed page

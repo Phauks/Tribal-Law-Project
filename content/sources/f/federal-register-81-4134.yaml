@@ -1,0 +1,51 @@
+key: federal-register-81-4134
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 700, 716, 785, 948, 950 2220, 2250, 2260, 2270, 2300, 2310, 2320, 2340, 2350, 2920 5802, 5804-5806, 5809, 5812, 5814, 5817-5819, 5821, 5824-5828
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 10707-10708
+  number: FR Doc. 81-4134
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-02-04/pdf/FR-1981-02-04.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 2
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-02-04/pdf/FR-1981-02-04.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-4134.pdf
+  checksum: 7191af245e6ba57b85304cf66997c8bf8451a6b9ec6fb87b7528db69ec3bebe9
+  media_type: application/pdf
+  bytes: 328005
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 700, 716, 785, 948, 950 2220, 2250, 2260, 2270, 2300, 2310, 2320, 2340, 2350, 2920 5802, 5804-5806, 5809, 5812, 5814, 5817-5819, 5821, 5824-5828, 46 Fed. Reg. 10,707 (Feb. 4, 1981). Cut from the day''s issue on GovInfo (FR-1981-02-04, pages 11-12 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-02-04 by script; not compared with the printed page

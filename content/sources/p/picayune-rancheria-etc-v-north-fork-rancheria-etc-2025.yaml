@@ -1,0 +1,62 @@
+key: picayune-rancheria-etc-v-north-fork-rancheria-etc-2025
+kind: state-case
+citation:
+  type: legal_case
+  title: Picayune Rancheria etc. v. North Fork Rancheria etc.
+  authority: Court of Appeal of the State of California
+  issued:
+    date-parts:
+    - - 2025
+      - 12
+      - 16
+  URL: https://www.courtlistener.com/opinion/10759262/picayune-rancheria-etc-v-north-fork-rancheria-etc/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/10759262/picayune-rancheria-etc-v-north-fork-rancheria-etc/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+tribes:
+- picayune-rancheria-of-chukchansi-indians-of-california
+- north-fork-band-of-mono-indians
+nations_in_case:
+  checked: '2026-12-13'
+  named:
+  - nation: picayune-rancheria-of-chukchansi-indians-of-california
+    named_as: Picayune Rancheria
+    role: party
+    note: Matched by the script to the nation record of the same name; not yet checked.
+  - nation: north-fork-band-of-mono-indians
+    named_as: North Fork Rancheria
+    role: party
+    historical: true
+    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Docket F088551; no reporter citation yet. Decided by the Court of Appeal of the State of California on Dec. 16, 2025. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 32, at or above 10, the level kept without a reading.
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: score 32
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 2 matched, 0 not linked

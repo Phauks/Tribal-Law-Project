@@ -1,0 +1,53 @@
+key: federal-register-81-16647
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Irrigation Operation and Maintenance Charges; Water Charges and Related Information on the Flathead Irrigation Project, Montana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: '29988'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 81-16647
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-06-04/pdf/FR-1981-06-04.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 6
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-06-04/pdf/FR-1981-06-04.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-16647.pdf
+  checksum: ca00e10d9bd389f97d395a93a1396165b77eb21bc4649030d78db1cb6375a5e1
+  media_type: application/pdf
+  bytes: 170509
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Irrigation Operation and Maintenance Charges; Water Charges and Related Information on the Flathead Irrigation Project, Montana, 46 Fed. Reg. 29,988 (June 4, 1981). Cut from the day''s issue on GovInfo (FR-1981-06-04, pages 76-76 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-06-04 by script; not compared with the printed page

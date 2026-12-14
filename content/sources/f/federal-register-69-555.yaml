@@ -1,0 +1,53 @@
+key: federal-register-69-555
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Michigan, West Virginia, Pennsylvania, son may file a petition seeking recon­ New Hampshire, Indiana, Virginia, sideration of the following numbered Rhode Island, Connecticut, Maine, Kenproceedings within 20 days from the date DEPARTMENT OF THE INTERIOR tucky, Maryland, New Jersey, Massachuof public
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '34'
+  page: 637-640
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 69-555
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1969-01-16/pdf/FR-1969-01-16.pdf
+  issued:
+    date-parts:
+    - - 1969
+      - 1
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1969-01-16/pdf/FR-1969-01-16.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1969/69-555.pdf
+  checksum: 58f61f03a112e2e99e2436ecb3d8638fded65c18fcc06783ccfc3ca41b58fc9c
+  media_type: application/pdf
+  bytes: 762615
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Michigan, West Virginia, Pennsylvania, son may file a petition seeking recon­ New Hampshire, Indiana, Virginia, sideration of the following numbered Rhode Island, Connecticut, Maine, Kenproceedings within 20 days from the date DEPARTMENT OF THE INTERIOR tucky, Maryland, New Jersey, Massachuof public, 34 Fed. Reg. 637 (Jan. 16, 1969). Cut from the day''s issue on GovInfo (FR-1969-01-16, pages 51-54 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1969-01-16 by script; not compared with the printed page

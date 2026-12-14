@@ -1,0 +1,55 @@
+key: federal-register-93-6875
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Environmental Impact Statement for El Ranctyo Substation Project, New Mexico; Notice Bureau of Indian Affaire Intent To Prepare an Environmental
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 16334-16336
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 93-6875
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-03-25/pdf/FR-1993-03-25.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 3
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-03-25/pdf/FR-1993-03-25.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-6876
+file:
+  storage_key: federal-register/1993/93-6875.pdf
+  checksum: 3f9d15f82327083b80b0dce417ad41273f400874bd08c34cafaac68dc16a355d
+  media_type: application/pdf
+  bytes: 2739887
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Environmental Impact Statement for El Ranctyo Substation Project, New Mexico; Notice Bureau of Indian Affaire Intent To Prepare an Environmental, 58 Fed. Reg. 16,334 (Mar. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-25, pages 242-244 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-03-25 by script; not compared with the printed page

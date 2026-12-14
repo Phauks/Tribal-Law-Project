@@ -141,6 +141,35 @@ argument_timing:
     checksum: a3a674db3249084dfb2c3a89de05b1582edb1c2269c85b2bda855df98518e622
     media_type: application/json
     bytes: 76302
+solicitor_general_briefs:
+- term: 2003
+  docket: "03-107"
+  brief_type: "Merits Stage Brief"
+  caption: "United States v. Lara - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-lara-brief-merits
+  link: https://www.justice.gov/osg/media/203791/dl
+  pages: 58
+  file:
+    storage_key: solicitor-general-briefs/2003/03-107-merits-stage-brief-203791.pdf
+    checksum: 1431abc068ccc5a8ab2364cd23667da14c18e967b79ff9d50038e04b8e17de3a
+    media_type: application/pdf
+    bytes: 247812
+  review: unverified
+- term: 2003
+  docket: "03-107"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "United States v. Lara - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-lara-petition
+  link: https://www.justice.gov/osg/media/203351/dl
+  pages: 75
+  file:
+    storage_key: solicitor-general-briefs/2003/03-107-petition-for-writ-of-certiorari-203351.pdf
+    checksum: 51b40966e16f0e57a3285e92ceca28a7bf9d15f1e3c8f867cfc998dbb65a9126
+    media_type: application/pdf
+    bytes: 171070
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

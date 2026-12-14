@@ -1,0 +1,57 @@
+key: federal-register-85-13124
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Fish and Wildlife Consultation Procedures ÂGENCY: Bonneville Power Administration (BPA), DOE'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 23173-23180
+  number: FR Doc. 85-13124
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-05-31/pdf/FR-1985-05-31.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 5
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-05-31/pdf/FR-1985-05-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-13324
+- federal-register-85-13325
+- federal-register-85-13326
+- federal-register-85-13327
+- federal-register-85-13328
+file:
+  storage_key: federal-register/1985/85-13124.pdf
+  checksum: 508bad96c398a3a42c9172b687509a06ade7c5c06c7e790b26fe13981fd3a211
+  media_type: application/pdf
+  bytes: 1500868
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fish and Wildlife Consultation Procedures ÂGENCY: Bonneville Power Administration (BPA), DOE, 50 Fed. Reg. 23,173 (May 31, 1985). Cut from the day''s issue on GovInfo (FR-1985-05-31, pages 79-86 of the scan), kept because it is about Indians or tribes (names Indians or tribes 40 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-05-31 by script; not compared with the printed page

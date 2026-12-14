@@ -1,0 +1,51 @@
+key: federal-register-85-10401
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection; Aklachak, Ltd
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 18318-18319
+  number: FR Doc. 85-10401
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-04-30/pdf/FR-1985-04-30.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 4
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-04-30/pdf/FR-1985-04-30.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1985/85-10401.pdf
+  checksum: c47ef0893639f72927a635418c2b00e9ebb435d4aa71bd984acfc49a8d06739c
+  media_type: application/pdf
+  bytes: 362111
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection; Aklachak, Ltd, 50 Fed. Reg. 18,318 (Apr. 30, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-30, pages 108-109 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-04-30 by script; not compared with the printed page

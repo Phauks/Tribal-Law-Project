@@ -1,0 +1,53 @@
+key: federal-register-80-33385
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection; Cantwell Yedatene Na Corp. Correction
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 70984-70985
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 80-33385
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-10-27/pdf/FR-1980-10-27.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 10
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-10-27/pdf/FR-1980-10-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-33385.pdf
+  checksum: ab9b03864991f2bb62ae10b262cc37aafc35c43a64c7a5dbf178a53622c5a697
+  media_type: application/pdf
+  bytes: 556856
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection; Cantwell Yedatene Na Corp. Correction, 45 Fed. Reg. 70,984 (Oct. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-27, pages 258-259 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-10-27 by script; not compared with the printed page

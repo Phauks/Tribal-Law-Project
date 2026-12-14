@@ -1,0 +1,53 @@
+key: federal-register-63-12318
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 8:51 ajn.] COMMISSIONER, BUREAU OF INDIAN AFFAIRS Delegation of Authority With Respect to Commercial Fishing on Red Lake
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '28'
+  page: '12633'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 63-12318
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1963-11-27/pdf/FR-1963-11-27.pdf
+  issued:
+    date-parts:
+    - - 1963
+      - 11
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1963-11-27/pdf/FR-1963-11-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1963/63-12318.pdf
+  checksum: a4d14c0a5396281ce414647c5ddc92de31a952d26e745050212ac56686a6ce23
+  media_type: application/pdf
+  bytes: 1078155
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 8:51 ajn.] COMMISSIONER, BUREAU OF INDIAN AFFAIRS Delegation of Authority With Respect to Commercial Fishing on Red Lake, 28 Fed. Reg. 12,633 (Nov. 27, 1963). Cut from the day''s issue on GovInfo (FR-1963-11-27, pages 29-29 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1963-11-27 by script; not compared with the printed page

@@ -19,7 +19,7 @@ Subcommands:
            or from a garbled text layer. Records this review has already read
            (their note points to the review) are skipped. For each, lists the
            project's captures
-           (research/capture-index.csv) that may hold its text. Writes a JSON
+           (research/capture-index/) that may hold its text. Writes a JSON
            file of candidates.
   apply    Apply the final readings kept in
            research/reviews/2026-11-23-text-read-tier.json to the profiles and
@@ -37,7 +37,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import csv
 import json
 import pathlib
 import re
@@ -46,6 +45,8 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
 REVIEW = ROOT / "research/reviews/2026-11-23-text-read-tier.json"
 SEARCH_LOGS = ROOT / "research/search-logs/dispute-resolution"
 SESSION = "2026-11-23-text-read-tier"
@@ -133,7 +134,7 @@ def records():
 
 
 def select(args) -> None:
-    captures = list(csv.DictReader((ROOT / "research/capture-index.csv").open(encoding="utf-8")))
+    captures = list(capture_index.read_rows())
     by_record = collections.defaultdict(list)
     by_nation = collections.defaultdict(list)
     for row in captures:

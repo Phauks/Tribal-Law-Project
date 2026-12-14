@@ -1,0 +1,57 @@
+key: federal-register-80-31
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Delegation of Authority to the Secretary of the Interior 1. Purpose. This delegation authorizes the Secretary of the Interior to perform all functions in connection with the
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 843-844
+  number: FR Doc. 80-31
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-01-03/pdf/FR-1980-01-03.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 1
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-01-03/pdf/FR-1980-01-03.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-66
+- federal-register-80-67
+- federal-register-80-68
+- federal-register-80-96
+- federal-register-80-97
+file:
+  storage_key: federal-register/1980/80-31.pdf
+  checksum: f5ba570f71b4e4402a5dfa05eed35ca05136bde52fd6f0c87dec0ee0de015600
+  media_type: application/pdf
+  bytes: 573297
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Delegation of Authority to the Secretary of the Interior 1. Purpose. This delegation authorizes the Secretary of the Interior to perform all functions in connection with the, 45 Fed. Reg. 843 (Jan. 3, 1980). Cut from the day''s issue on GovInfo (FR-1980-01-03, pages 95-96 of the scan), kept because it is about Indians or tribes (heading: tribal land in the city of Shawnee,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-01-03 by script; not compared with the printed page

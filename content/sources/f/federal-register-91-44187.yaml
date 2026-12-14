@@ -1,0 +1,53 @@
+key: federal-register-91-44187
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Family Support Adm inistration RIN: 0970-A A 47 Aid to ’Families With Dependent Children; Adult Assistance Programs; Exclusion of Indian Trust Funds and'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 27419-27421
+  author:
+  - literal: U.S. Department of Health and Human Services
+  number: FR Doc. 91-44187
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-06-14/pdf/FR-1991-06-14.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 6
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-06-14/pdf/FR-1991-06-14.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-44187.pdf
+  checksum: ece85bac5e0f63a30fdc61eff885a8fe8830f4740c5f0e4aa88e5dc47c2286de
+  media_type: application/pdf
+  bytes: 460362
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Family Support Adm inistration RIN: 0970-A A 47 Aid to ’Families With Dependent Children; Adult Assistance Programs; Exclusion of Indian Trust Funds and, 56 Fed. Reg. 27,419 (June 14, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-14, pages 27-29 of the scan), kept because it is about Indians or tribes (heading: Exclusion of Indian Trust Funds and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-06-14 by script; not compared with the printed page

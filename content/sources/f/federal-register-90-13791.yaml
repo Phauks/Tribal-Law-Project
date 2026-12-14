@@ -1,0 +1,53 @@
+key: federal-register-90-13791
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: BMXINO COO£ 4J10-JA-* Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '24162'
+  number: FR Doc. 90-13791
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-06-14/pdf/FR-1990-06-14.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 6
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-06-14/pdf/FR-1990-06-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-13814
+file:
+  storage_key: federal-register/1990/90-13791.pdf
+  checksum: c3fc26ec25350102ddac3c832ebb704b732ff50d5d04f00665d8a7ae1ba920b5
+  media_type: application/pdf
+  bytes: 1183386
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: BMXINO COO£ 4J10-JA-* Alaska Native Claims Selection, 55 Fed. Reg. 24,162 (June 14, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-14, pages 102-102 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-06-14 by script; not compared with the printed page

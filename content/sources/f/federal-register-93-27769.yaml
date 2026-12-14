@@ -1,0 +1,53 @@
+key: federal-register-93-27769
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Lodging of Consent Decree Pursuant to the Clean Air Act; United States v. Western Mobile New Mexico, Inc
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '60055'
+  number: FR Doc. 93-27769
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-11-12/pdf/FR-1993-11-12.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 11
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-11-12/pdf/FR-1993-11-12.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-27788
+file:
+  storage_key: federal-register/1993/93-27769.pdf
+  checksum: 77b8653ed17a0db063ee4ce1d0a459f9ce39231d827131626e6dccb0013de9bc
+  media_type: application/pdf
+  bytes: 1276245
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Lodging of Consent Decree Pursuant to the Clean Air Act; United States v. Western Mobile New Mexico, Inc, 58 Fed. Reg. 60,055 (Nov. 12, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-12, pages 135-135 of the scan), kept because it is about Indians or tribes (heading: Pueblo Indian Lands near the City of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-11-12 by script; not compared with the printed page

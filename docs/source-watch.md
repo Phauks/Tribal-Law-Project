@@ -97,7 +97,7 @@ The Worker cannot read `content/` while it runs, so its own build writes an inde
 - Federal Register document numbers (`citation.number`, such as "FR Doc. 2022-01789"), volume and page.
 - U.S. Reports volume and page, docket numbers, CourtListener cluster numbers (the `courtlistener` block).
 - GovInfo package identifiers and links, normalized original links and Wayback links.
-- SHA-256 of every file in the capture index (`research/capture-index.csv`) and every record's `file.checksum`.
+- SHA-256 of every file in the capture index (`research/capture-index/`) and every record's `file.checksum`.
 - Each document history's identifier and the links of its versions.
 - Nation names and aliases, for the name matcher.
 
@@ -212,6 +212,7 @@ Collections are the identifiers in the collections registry. Nation page parts a
 | Regulations (`federal-regulations`) | `ecfr`; `federal-register` (rules and proposed rules) | A proposed rule is a candidate to note, not a record, until final. |
 | Executive Orders (`executive-orders`) | `federal-register` (presidential documents) | |
 | Federal Register Notices (`federal-register-notices`) | `federal-register` | |
+| Floor Debate (`floor-debate`) | Derived | Debate on a new Act is found by rerunning `scripts/law/floor_debate.py` (acts, search, fetch) once the statutes watchers add the Act. |
 
 ### Courts and cases
 

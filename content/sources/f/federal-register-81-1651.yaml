@@ -1,0 +1,56 @@
+key: federal-register-81-1651
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Research and Special Programs Administration and Federal Highway Administration Radioactive Materials; Routing and Driver Training and Routing Exemptions
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 9-5318
+  number: FR Doc. 81-1651
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-01-19/pdf/FR-1981-01-19.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 1
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-01-19/pdf/FR-1981-01-19.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-81-1768
+- federal-register-81-1840
+- federal-register-81-1854
+- federal-register-81-1874
+file:
+  storage_key: federal-register/1981/81-1651.pdf
+  checksum: 6bf42c9f973ed5478f641520ba0334e8d01bc3285ed3bfa7fd9883e61a2318fa
+  media_type: application/pdf
+  bytes: 6361383
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Research and Special Programs Administration and Federal Highway Administration Radioactive Materials; Routing and Driver Training and Routing Exemptions, 46 Fed. Reg. 9 (Jan. 19, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-19, pages 647-670 of the scan), kept because it is about Indians or tribes (names Indians or tribes 51 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-01-19 by script; not compared with the printed page

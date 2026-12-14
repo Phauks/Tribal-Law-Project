@@ -1,0 +1,55 @@
+key: federal-register-91-13371
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Joint Tribal/BIA/DOl A dvisory Task Force, Meeting; Notice Joint Tribal/BIA/DOl Advisory Task Force on Bureau of Indian Affairs Reorganization, Public Meeting
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 26318-26320
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 91-13371
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-06-06/pdf/FR-1991-06-06.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 6
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-06-06/pdf/FR-1991-06-06.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-13375
+file:
+  storage_key: federal-register/1991/91-13371.pdf
+  checksum: fe5966d78ecbbd81c06a4f446d4b3ef287183a718d8eb42e00143666f59d6641
+  media_type: application/pdf
+  bytes: 2559226
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Joint Tribal/BIA/DOl A dvisory Task Force, Meeting; Notice Joint Tribal/BIA/DOl Advisory Task Force on Bureau of Indian Affairs Reorganization, Public Meeting, 56 Fed. Reg. 26,318 (June 6, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-06, pages 336-338 of the scan), kept because it is about Indians or tribes (heading: Joint Tribal/BIA/DOl A dvisory Task). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-06-06 by script; not compared with the printed page

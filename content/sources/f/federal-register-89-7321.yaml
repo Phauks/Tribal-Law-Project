@@ -1,0 +1,53 @@
+key: federal-register-89-7321
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Corrections National Oceanic and Atmospheric Administration
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 12988-13019
+  number: FR Doc. 89-7321
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-03-29/pdf/FR-1989-03-29.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 3
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-03-29/pdf/FR-1989-03-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-7478
+file:
+  storage_key: federal-register/1989/89-7321.pdf
+  checksum: a8c7d09d3d11bd195e4ff3a755ee451d6c83e8e3ed4cc72547107ecbc557cb6a
+  media_type: application/pdf
+  bytes: 8085801
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Corrections National Oceanic and Atmospheric Administration, 54 Fed. Reg. 12,988 (Mar. 29, 1989). Cut from the day''s issue on GovInfo (FR-1989-03-29, pages 126-157 of the scan), kept because it is about Indians or tribes (names Indians or tribes 192 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-03-29 by script; not compared with the printed page

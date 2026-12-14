@@ -1,0 +1,50 @@
+key: federal-register-40-1314
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 403— Pro perty Management
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '5'
+  page: 1264-1274
+  number: FR Doc. 40-1314
+  URL: https://www.govinfo.gov/content/pkg/FR-1940-04-02/pdf/FR-1940-04-02.pdf
+  issued:
+    date-parts:
+    - - 1940
+      - 4
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1940-04-02/pdf/FR-1940-04-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1940/40-1314.pdf
+  checksum: f375100dc36a39cd8fe70b58300370806b9d08ca0ddb463bfc12907ec6068276
+  media_type: application/pdf
+  bytes: 3681816
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 403— Pro perty Management, 5 Fed. Reg. 1264 (Apr. 2, 1940). Cut from the day''s issue on GovInfo (FR-1940-04-02, pages 12-22 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1940-04-02 by script; not compared with the printed page

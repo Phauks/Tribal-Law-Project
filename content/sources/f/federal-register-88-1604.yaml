@@ -1,0 +1,53 @@
+key: federal-register-88-1604
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ary 27, 1 9 8 8 / N o tices 2295 Bureau of Indian Affairs Compliance With Section 5 of Pub. L. 100-95, the Wampanoag Tribal Council of Gay Head, fnc., Indian Claims
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 2295-2296
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 88-1604
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-01-27/pdf/FR-1988-01-27.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 1
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-01-27/pdf/FR-1988-01-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-1604.pdf
+  checksum: acfe4e3c32922758a1a0870d3f1a56db8dfbc851b54926dd1ad9022fa0e1eada
+  media_type: application/pdf
+  bytes: 524810
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ary 27, 1 9 8 8 / N o tices 2295 Bureau of Indian Affairs Compliance With Section 5 of Pub. L. 100-95, the Wampanoag Tribal Council of Gay Head, fnc., Indian Claims, 53 Fed. Reg. 2295 (Jan. 27, 1988). Cut from the day''s issue on GovInfo (FR-1988-01-27, pages 91-92 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-01-27 by script; not compared with the printed page

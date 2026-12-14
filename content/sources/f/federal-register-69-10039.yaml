@@ -1,0 +1,58 @@
+key: federal-register-69-10039
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Introduction or Possession of Intoxicating Beverages
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '34'
+  page: 13615-13616
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 69-10039
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1969-08-23/pdf/FR-1969-08-23.pdf
+  issued:
+    date-parts:
+    - - 1969
+      - 8
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1969-08-23/pdf/FR-1969-08-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-69-10045
+- federal-register-69-9972
+file:
+  storage_key: federal-register/1969/69-10039.pdf
+  checksum: 2fa76f94bb0a40ac3d57b26cafa6910e52e6f8c1231027ea2be1fe494095e6e0
+  media_type: application/pdf
+  bytes: 369426
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hoopa-valley-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Introduction or Possession of Intoxicating Beverages, 34 Fed. Reg. 13,615 (Aug. 23, 1969). Cut from the day''s issue on GovInfo (FR-1969-08-23, pages 35-36 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1969-08-23 by script; not compared with the printed page

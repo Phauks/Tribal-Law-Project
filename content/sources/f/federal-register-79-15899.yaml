@@ -1,0 +1,51 @@
+key: federal-register-79-15899
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: COMMUNITY SERVICES ADMINISTRATION Community Food and Nutrition Program (CFNP)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 29458-29476
+  number: FR Doc. 79-15899
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-05-21/pdf/FR-1979-05-21.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 5
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-05-21/pdf/FR-1979-05-21.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-15899.pdf
+  checksum: 55f5b1a2ea3d019742ccd1a2aa2496d4ed7847b73ec63b93aeb7231ed5a800ac
+  media_type: application/pdf
+  bytes: 4749372
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: COMMUNITY SERVICES ADMINISTRATION Community Food and Nutrition Program (CFNP), 44 Fed. Reg. 29,458 (May 21, 1979). Cut from the day''s issue on GovInfo (FR-1979-05-21, pages 38-56 of the scan), kept because it is about Indians or tribes (names Indians or tribes 19 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-05-21 by script; not compared with the printed page

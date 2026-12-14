@@ -1,0 +1,51 @@
+key: federal-register-89-28464
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Consolidated Edison Co. of New York, Inc. Indian Point Nuclear Generating Unit No. 2; Environmental Assessment and Finding of No Significant Impact
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 50459-50460
+  number: FR Doc. 89-28464
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-12-06/pdf/FR-1989-12-06.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 12
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-06/pdf/FR-1989-12-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-28464.pdf
+  checksum: 875430646b8679fc73e8686c459b8a4a8e4e7e59bba9bf48fa7466b0addf1d1e
+  media_type: application/pdf
+  bytes: 615089
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Consolidated Edison Co. of New York, Inc. Indian Point Nuclear Generating Unit No. 2; Environmental Assessment and Finding of No Significant Impact, 54 Fed. Reg. 50,459 (Dec. 6, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-06, pages 131-132 of the scan), kept because it is about Indians or tribes (heading: licensee), for operation of the Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-12-06 by script; not compared with the printed page

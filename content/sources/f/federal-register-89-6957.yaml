@@ -1,0 +1,51 @@
+key: federal-register-89-6957
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection; Sealaska Carp
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 12286-12287
+  number: FR Doc. 89-6957
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-03-24/pdf/FR-1989-03-24.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 3
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-03-24/pdf/FR-1989-03-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-6957.pdf
+  checksum: 5fc1209a7679e535725767733f5952eb2a1e4de5d40dc0150577a618aafb74e9
+  media_type: application/pdf
+  bytes: 567731
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection; Sealaska Carp, 54 Fed. Reg. 12,286 (Mar. 24, 1989). Cut from the day''s issue on GovInfo (FR-1989-03-24, pages 126-127 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-03-24 by script; not compared with the printed page

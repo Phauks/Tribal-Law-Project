@@ -1,0 +1,51 @@
+key: federal-register-90-27656
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Impact of Potential OH Spills in the Arctic Ocean on Alaska Natives
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '49144'
+  number: FR Doc. 90-27656
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-11-26/pdf/FR-1990-11-26.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 11
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-11-26/pdf/FR-1990-11-26.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1990/90-27656.pdf
+  checksum: cac59e24717e9a2ce2996ccbbc7bead15463a8e14b5b539be3e4fcde276b145a
+  media_type: application/pdf
+  bytes: 1281402
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Impact of Potential OH Spills in the Arctic Ocean on Alaska Natives, 55 Fed. Reg. 49,144 (Nov. 26, 1990). Cut from the day''s issue on GovInfo (FR-1990-11-26, pages 134-134 of the scan), kept because it is about Indians or tribes (heading: Arctic Ocean on Alaska Natives). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-11-26 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-87-17888
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Technical Changes to Performance Funding System
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 29357-29361
+  number: FR Doc. 87-17888
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-08-06/pdf/FR-1987-08-06.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 8
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-08-06/pdf/FR-1987-08-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-17888.pdf
+  checksum: c19e454177e74ec7e2908904306b72ff9cda28d49cc20a08b6b4c7b5b17f5762
+  media_type: application/pdf
+  bytes: 945147
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Technical Changes to Performance Funding System, 52 Fed. Reg. 29,357 (Aug. 6, 1987). Cut from the day''s issue on GovInfo (FR-1987-08-06, pages 193-197 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-08-06 by script; not compared with the printed page

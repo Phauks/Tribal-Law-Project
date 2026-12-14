@@ -1,0 +1,51 @@
+key: federal-register-93-525
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: will be allotted to the Indian Tribes and Alaska Native Villages based on the ENVIRONM ENTAL PR OTECTIO N 1990 Indian Set-Aside Project Priority
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 6-3
+  number: FR Doc. 93-525
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-01-11/pdf/FR-1993-01-11.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 1
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-01-11/pdf/FR-1993-01-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-525.pdf
+  checksum: b60daa92b06216ad88feeaff53eaa1d81596de297c6a50fedf2100de380e627e
+  media_type: application/pdf
+  bytes: 2219467
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: will be allotted to the Indian Tribes and Alaska Native Villages based on the ENVIRONM ENTAL PR OTECTIO N 1990 Indian Set-Aside Project Priority, 58 Fed. Reg. 6 (Jan. 11, 1993). Cut from the day''s issue on GovInfo (FR-1993-01-11, pages 76-77 of the scan), kept because it is about Indians or tribes (heading: will be allotted to the Indian Tribes and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-01-11 by script; not compared with the printed page

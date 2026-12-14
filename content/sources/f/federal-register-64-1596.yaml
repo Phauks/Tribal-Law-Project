@@ -1,0 +1,53 @@
+key: federal-register-64-1596
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Comptroller of the Currency Central Pennsylvania National Bank of Claysburg.” Bureau of Indian Affairs BANK OF WORCESTER AND NA­ On January 20, 1964, the Comptroller of the Currency granted this application. NEVADA AND UTAH TIONAL COMMERCIAL BANK AND
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '29'
+  page: 2544-2545
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 64-1596
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1964-02-18/pdf/FR-1964-02-18.pdf
+  issued:
+    date-parts:
+    - - 1964
+      - 2
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1964-02-18/pdf/FR-1964-02-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1964/64-1596.pdf
+  checksum: 4a99c2cbdd7d7574bb022f47c1a85716f296b68108596e0f3cfececcb0f50624
+  media_type: application/pdf
+  bytes: 563366
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Comptroller of the Currency Central Pennsylvania National Bank of Claysburg.” Bureau of Indian Affairs BANK OF WORCESTER AND NA­ On January 20, 1964, the Comptroller of the Currency granted this application. NEVADA AND UTAH TIONAL COMMERCIAL BANK AND, 29 Fed. Reg. 2544 (Feb. 18, 1964). Cut from the day''s issue on GovInfo (FR-1964-02-18, pages 8-9 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1964-02-18 by script; not compared with the printed page

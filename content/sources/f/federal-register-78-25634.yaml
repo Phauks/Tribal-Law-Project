@@ -1,0 +1,53 @@
+key: federal-register-78-25634
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 5 Quota levels were calculated on the basis of average annual imports during 1972-77
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 40556-40564
+  number: FR Doc. 78-25634
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-09-12/pdf/FR-1978-09-12.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 9
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-09-12/pdf/FR-1978-09-12.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-78-25678
+file:
+  storage_key: federal-register/1978/78-25634.pdf
+  checksum: 44a581db5b852f0d965b72fe0f4f5fcc1fc028a55807dc1f45f1af61ffb00301
+  media_type: application/pdf
+  bytes: 2081392
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 5 Quota levels were calculated on the basis of average annual imports during 1972-77, 43 Fed. Reg. 40,556 (Sept. 12, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-12, pages 118-126 of the scan), kept because it is about Indians or tribes (names Indians or tribes 132 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-09-12 by script; not compared with the printed page

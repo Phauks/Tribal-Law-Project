@@ -1,0 +1,58 @@
+key: federal-register-92-15243
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Plan fo r the Use o f the Fort Assiniboine and Sioux Indian Judgment Funds Awarded in 88L Before the United States Court; Notice
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 29160-29162
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 92-15243
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-06-30/pdf/FR-1992-06-30.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 6
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-06-30/pdf/FR-1992-06-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-15267
+- federal-register-92-15280
+file:
+  storage_key: federal-register/1992/92-15243.pdf
+  checksum: 0c19246af3a842929f181b0cfba271c72cda3089590df5bc7d960bd0d0913ac1
+  media_type: application/pdf
+  bytes: 2920097
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Plan fo r the Use o f the Fort Assiniboine and Sioux Indian Judgment Funds Awarded in 88L Before the United States Court; Notice, 57 Fed. Reg. 29,160 (June 30, 1992). Cut from the day''s issue on GovInfo (FR-1992-06-30, pages 174-176 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-06-30 by script; not compared with the printed page

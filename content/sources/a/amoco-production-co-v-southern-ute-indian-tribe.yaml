@@ -165,6 +165,35 @@ argument_timing:
     checksum: d8c9263b34279ca0108aebde6fd1405500a200794ebe26f8e89cadc5f0e65f64
     media_type: application/json
     bytes: 80619
+solicitor_general_briefs:
+- term: 1998
+  docket: "98-830"
+  brief_type: "Merits Stage Brief"
+  caption: "Amoco Production Co. v. Southern Ute Indian Tribe - Merits"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/amoco-production-co-v-southern-ute-indian-tribe-merits
+  link: https://www.justice.gov/osg/media/199456/dl
+  pages: 58
+  file:
+    storage_key: solicitor-general-briefs/1998/98-830-merits-stage-brief-199456.pdf
+    checksum: a4640c1d3d63e78ffc40ff9962cd78d1b2a0ee6ebd5378d2d98aefcb0a42bf70
+    media_type: application/pdf
+    bytes: 152050
+  review: unverified
+- term: 1998
+  docket: "98-830"
+  brief_type: "Petition Stage Response"
+  caption: "Amoco Production v. Southern Ute Tribe - Opposition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/amoco-production-v-southern-ute-tribe-opposition
+  link: https://www.justice.gov/osg/media/199766/dl
+  pages: 36
+  file:
+    storage_key: solicitor-general-briefs/1998/98-830-petition-stage-response-199766.pdf
+    checksum: 65c1283f6e43e669ed70b39b43730949e847444c3d9486b0066bd17f90fb4dcc
+    media_type: application/pdf
+    bytes: 71807
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

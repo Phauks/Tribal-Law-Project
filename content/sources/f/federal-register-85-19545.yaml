@@ -1,0 +1,57 @@
+key: federal-register-85-19545
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A ssistance fo r Local Educational A gencies in A reas A ffe cted by Federal A ctivities and A rrangem ents fo r Education ofC hildren W h ere Local Educational A gencies Can not Provide Suitable Free
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 33206-33217
+  number: FR Doc. 85-19545
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-08-16/pdf/FR-1985-08-16.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 8
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-08-16/pdf/FR-1985-08-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-19588
+- federal-register-85-19589
+- federal-register-85-19590
+- federal-register-85-19591
+- federal-register-85-19593
+file:
+  storage_key: federal-register/1985/85-19545.pdf
+  checksum: 06b0ff7971083f855459f727594a81a0af29e7d7f82fa16b31a1f906023311c1
+  media_type: application/pdf
+  bytes: 1903575
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A ssistance fo r Local Educational A gencies in A reas A ffe cted by Federal A ctivities and A rrangem ents fo r Education ofC hildren W h ere Local Educational A gencies Can not Provide Suitable Free, 50 Fed. Reg. 33,206 (Aug. 16, 1985). Cut from the day''s issue on GovInfo (FR-1985-08-16, pages 182-193 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-08-16 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-88-25238
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Period for Requiring a Consignee/ Purchaser Statement, International Import Certificate, and Indian Import Certificate
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 44002-44009
+  number: FR Doc. 88-25238
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-11-01/pdf/FR-1988-11-01.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 11
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-11-01/pdf/FR-1988-11-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-25241
+- federal-register-88-25257
+- federal-register-88-25258-again
+file:
+  storage_key: federal-register/1988/88-25238.pdf
+  checksum: 50bc2f778cf5d5ef97468aacc7d76a7ef987b883dc5dd8ddc5d518da944adb6c
+  media_type: application/pdf
+  bytes: 2011613
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Period for Requiring a Consignee/ Purchaser Statement, International Import Certificate, and Indian Import Certificate, 53 Fed. Reg. 44,002 (Nov. 1, 1988). Cut from the day''s issue on GovInfo (FR-1988-11-01, pages 10-17 of the scan), kept because it is about Indians or tribes (heading: Import Certificate, and Indian Import). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-11-01 by script; not compared with the printed page

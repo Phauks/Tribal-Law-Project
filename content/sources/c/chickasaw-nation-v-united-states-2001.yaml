@@ -168,6 +168,35 @@ argument_timing:
     checksum: c9441aef8cb562c7101faddfb725fac2b0d3cb0c2446f94424d10c2b7bde93e8
     media_type: application/json
     bytes: 66552
+solicitor_general_briefs:
+- term: 2000
+  docket: "00-507"
+  brief_type: "Merits Stage Brief"
+  caption: "Chickasaw Nation v. United States - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/chickasaw-nation-v-united-states-brief-merits
+  link: https://www.justice.gov/osg/media/233641/dl
+  pages: 41
+  file:
+    storage_key: solicitor-general-briefs/2000/00-507-merits-stage-brief-233641.pdf
+    checksum: 440dd071f87f5b2994110a207785386e187657b54f6a65500828212caf585f5d
+    media_type: application/pdf
+    bytes: 86228
+  review: unverified
+- term: 2000
+  docket: "00-507"
+  brief_type: "Petition Stage Response"
+  caption: "Chickasaw Nation v. United States - Response (Acquiescence)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/chickasaw-nation-v-united-states-response-acquiescence
+  link: https://www.justice.gov/osg/media/234116/dl
+  pages: 28
+  file:
+    storage_key: solicitor-general-briefs/2000/00-507-petition-stage-response-234116.pdf
+    checksum: 0a6a570d630db3626e90bc3388db6f58f8b3afa7d80cdfb3eaa68ea538054215
+    media_type: application/pdf
+    bytes: 74503
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

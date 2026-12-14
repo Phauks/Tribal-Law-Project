@@ -1,0 +1,53 @@
+key: federal-register-87-7564
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Invitation; Applications for New Awards Under the American Indian Vocational Rehabilitation Service Projects Program for Fiscal Year 1987 Purpose: This program supports'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 10919-10920
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 87-7564
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-04-06/pdf/FR-1987-04-06.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 4
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-04-06/pdf/FR-1987-04-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-7564.pdf
+  checksum: 381530eddac2845c4751dae2cf23b312b80391959eef74e19739b2b8cd321310
+  media_type: application/pdf
+  bytes: 578523
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Invitation; Applications for New Awards Under the American Indian Vocational Rehabilitation Service Projects Program for Fiscal Year 1987 Purpose: This program supports, 52 Fed. Reg. 10,919 (Apr. 6, 1987). Cut from the day''s issue on GovInfo (FR-1987-04-06, pages 53-54 of the scan), kept because it is about Indians or tribes (heading: Awards Under the American Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-04-06 by script; not compared with the printed page

@@ -1,0 +1,54 @@
+key: federal-register-85-1117
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 8ILLING CODE 4310-JA-M Alaska Native Claims Selection; Tozitna, Ltd
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: '2092'
+  number: FR Doc. 85-1117
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-01-15/pdf/FR-1985-01-15.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 1
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-01-15/pdf/FR-1985-01-15.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-1118
+- federal-register-85-1137
+file:
+  storage_key: federal-register/1985/85-1117.pdf
+  checksum: 561eab35d6d2c7e63dd4d7c1153284165888343eeceb46a6e371dd0d9424954c
+  media_type: application/pdf
+  bytes: 162353
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 8ILLING CODE 4310-JA-M Alaska Native Claims Selection; Tozitna, Ltd, 50 Fed. Reg. 2092 (Jan. 15, 1985). Cut from the day''s issue on GovInfo (FR-1985-01-15, pages 62-62 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-01-15 by script; not compared with the printed page

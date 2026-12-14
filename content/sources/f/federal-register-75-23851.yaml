@@ -1,0 +1,55 @@
+key: federal-register-75-23851
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ANCSA CORPORATIONS Permanent Rule
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 41818-41826
+  number: FR Doc. 75-23851
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-09-09/pdf/FR-1975-09-09.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 9
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-09-09/pdf/FR-1975-09-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-75-23861
+- federal-register-75-23892
+- federal-register-75-23953
+file:
+  storage_key: federal-register/1975/75-23851.pdf
+  checksum: 868412683f0cc1ecc0586c7956a62efca95ba36729e0e79b0f3647f03ea54067
+  media_type: application/pdf
+  bytes: 1761184
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ANCSA CORPORATIONS Permanent Rule, 40 Fed. Reg. 41,818 (Sept. 9, 1975). Cut from the day''s issue on GovInfo (FR-1975-09-09, pages 74-82 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Settlement Act of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-09-09 by script; not compared with the printed page

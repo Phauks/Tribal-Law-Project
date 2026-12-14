@@ -1,0 +1,51 @@
+key: federal-register-80-14750
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Response to Public Comment and Issuance of LEAA Program Announcement, Delinquency Prevention Through Capacity Building Law Enforcement Assistance
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 31885-31893
+  number: FR Doc. 80-14750
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-05-14/pdf/FR-1980-05-14.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 5
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-05-14/pdf/FR-1980-05-14.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-14750.pdf
+  checksum: 5e31a79946854af6c8f09c6b7d662c88c13b88ddf8f7944c69f79c709eccfa0b
+  media_type: application/pdf
+  bytes: 2080412
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Response to Public Comment and Issuance of LEAA Program Announcement, Delinquency Prevention Through Capacity Building Law Enforcement Assistance, 45 Fed. Reg. 31,885 (May 14, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-14, pages 183-191 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-05-14 by script; not compared with the printed page

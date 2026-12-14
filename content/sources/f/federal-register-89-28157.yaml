@@ -1,0 +1,51 @@
+key: federal-register-89-28157
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Revision of Fee Schedules
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 49762-49771
+  number: FR Doc. 89-28157
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-12-01/pdf/FR-1989-12-01.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 12
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-01/pdf/FR-1989-12-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-28157.pdf
+  checksum: 898fa1d9bcb4d674dea59a8549be2d2fd7bf83fb78c76fb2b49563190f7f7019
+  media_type: application/pdf
+  bytes: 2812973
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Revision of Fee Schedules, 54 Fed. Reg. 49,762 (Dec. 1, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-01, pages 28-37 of the scan), kept because it is about Indians or tribes (names Indians or tribes 41 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-12-01 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-65-9274
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: BUREAU AREA DIRECTORS Redelegation of Authority Regarding State and Local Regulation of Use of Indian Property
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '30'
+  page: 11284-11285
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 65-9274
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1965-09-02/pdf/FR-1965-09-02.pdf
+  issued:
+    date-parts:
+    - - 1965
+      - 9
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1965-09-02/pdf/FR-1965-09-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1965/65-9274.pdf
+  checksum: de6cd7e36cce2c34bc70fd3c3a8eb3ef9d52ef931eb8e6f9438a6e7b66462a62
+  media_type: application/pdf
+  bytes: 358140
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: BUREAU AREA DIRECTORS Redelegation of Authority Regarding State and Local Regulation of Use of Indian Property, 30 Fed. Reg. 11,284 (Sept. 2, 1965). Cut from the day''s issue on GovInfo (FR-1965-09-02, pages 18-19 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1965-09-02 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-93-1742
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Quarterly Status Tabulation of Water Service and Repayment Contract Negotiations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 6005-6011
+  number: FR Doc. 93-1742
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-01-25/pdf/FR-1993-01-25.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 1
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-01-25/pdf/FR-1993-01-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-1742.pdf
+  checksum: 7a2bb6279868a821be4f50895cd5bdc2974cc636d7c28d890484d5b99591ad16
+  media_type: application/pdf
+  bytes: 8265488
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Quarterly Status Tabulation of Water Service and Repayment Contract Negotiations, 58 Fed. Reg. 6005 (Jan. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-01-25, pages 97-103 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-01-25 by script; not compared with the printed page

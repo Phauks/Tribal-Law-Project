@@ -1,0 +1,53 @@
+key: federal-register-92-9453
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Announcement of Availability of Funds and Requests for Applications Under FY 1992 Demonstration Partnership Program; Notice HUMAN SERVICES
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 18234-18264
+  number: FR Doc. 92-9453
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-04-29/pdf/FR-1992-04-29.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-04-29/pdf/FR-1992-04-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-9952
+file:
+  storage_key: federal-register/1992/92-9453.pdf
+  checksum: e6aaee476f45b24357fdb465aa59ddfa84ca90a09c9ca2229af069ac3957f523
+  media_type: application/pdf
+  bytes: 32065126
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Announcement of Availability of Funds and Requests for Applications Under FY 1992 Demonstration Partnership Program; Notice HUMAN SERVICES, 57 Fed. Reg. 18,234 (Apr. 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-29, pages 164-194 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-04-29 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-91-11381
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: from dairy policy options« reported as 1991 1992 1993 1994 45.2 257.7 63.1 -95.0 • 0 . 8 -14.2 •60.2 •46.3 0 .0 0 .0 1 .0 -183.2
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 22583-22613
+  number: FR Doc. 91-11381
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-15/pdf/FR-1991-05-15.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-15/pdf/FR-1991-05-15.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-11479
+file:
+  storage_key: federal-register/1991/91-11381.pdf
+  checksum: 71743672273a6dcdb8f2a292e4007351a4060d11111055f02b0bced999db065b
+  media_type: application/pdf
+  bytes: 4182098
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: from dairy policy options« reported as 1991 1992 1993 1994 45.2 257.7 63.1 -95.0 • 0 . 8 -14.2 •60.2 •46.3 0 .0 0 .0 1 .0 -183.2, 56 Fed. Reg. 22,583 (May 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-15, pages 299-329 of the scan), kept because it is about Indians or tribes (names Indians or tribes 52 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-15 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-59-2449
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Section 11 of Order No. 2508, as amended (14 FJEt. 258; 16 F.R. 473,11620; 17 F.R. 1570; 19 F.R. 34, 4585 ; 20 F.R. 167; 22 F.R. 646, 1263), is further
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: '2282'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 59-2449
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-03-24/pdf/FR-1959-03-24.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 3
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-03-24/pdf/FR-1959-03-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1959/59-2449.pdf
+  checksum: abff6726802e6338705bdf9b48dcae838825f02c9b9424b050709c6761ecb262
+  media_type: application/pdf
+  bytes: 339246
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hoonah-indian-association
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Section 11 of Order No. 2508, as amended (14 FJEt. 258; 16 F.R. 473,11620; 17 F.R. 1570; 19 F.R. 34, 4585 ; 20 F.R. 167; 22 F.R. 646, 1263), is further, 24 Fed. Reg. 2282 (Mar. 24, 1959). Cut from the day''s issue on GovInfo (FR-1959-03-24, pages 16-16 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-03-24 by script; not compared with the printed page

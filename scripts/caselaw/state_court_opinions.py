@@ -34,7 +34,7 @@ Subcommands, in the order they are run:
            --private/held-for-privacy-review.csv, which never goes in git (decision record 0060). With --file, each opinion is
            built as an HTML page of the court's opinions only, without the
            publisher's head matter, uploaded to R2 under caselaw-access-project/
-           and added to research/capture-index.csv. Counts go to
+           and added to research/capture-index/. Counts go to
            research/state-court-opinions/summary.json and records.csv.
 
   release  Bring back cases a read check cleared of a privacy hold (--cleared, a private
@@ -53,6 +53,14 @@ federal reporters and its prepare step lays the results out in this script's --w
 layout. Federal records are kind federal-case, topic federal-court-indian-law, their
 counts go to research/federal-court-opinions/, and their copies are filed under
 federal-court-opinions/ in R2.
+
+With --courts state-courtlistener, excerpts, select and write work on the state and
+territorial courts' opinions since 2018 that scripts/caselaw/courtlistener_federal_opinions.py
+(--courts state) found in CourtListener's bulk files (Dec. 13, 2026; corpus gap 12).
+Their records are written as the state set's, under a session of their own, so the
+first set's records are never rewritten; their counts go to
+research/state-court-opinions/courtlistener/ and their copies are filed under
+state-court-opinions/courtlistener/ in R2. Give a --private folder of their own.
 
 Run from the repository root:
 
@@ -462,7 +470,7 @@ def select(args: argparse.Namespace) -> None:
     if missing:
         sys.exit(f"{missing} cases to read have no answer yet")
     (work / "selected.json").write_text(json.dumps(selected, indent=1))
-    data = FEDERAL_DATA if args.courts == "federal" else DATA
+    data = data_folder(args.courts)
     data.mkdir(parents=True, exist_ok=True)
     (data / "readings.json").write_text(json.dumps([{"id": key, "indian_law": value.get("indian_law"), "topic": value.get("topic", ""), "sure": value.get("sure")}
                                                     for key, value in sorted(readings.items(), key=lambda item: str(item[0]))], indent=0) + "\n")
@@ -480,6 +488,15 @@ FEDERAL_TOPIC = "federal-court-indian-law"
 # --courts federal: the lower federal courts' opinions (data tier 2), from scripts/caselaw/federal_indian_law_cases.py.
 FEDERAL_DATA = ROOT / "research" / "federal-court-opinions"
 FEDERAL_SESSION = "2026-11-26-federal-court-indian-law-opinions"
+# --courts state-courtlistener: the state and territorial courts' opinions since 2018, from CourtListener's bulk files.
+COURTLISTENER_STATE_DATA = ROOT / "research" / "state-court-opinions" / "courtlistener"
+COURTLISTENER_STATE_SESSION = "2026-12-13-state-court-opinions-courtlistener"
+COURTLISTENER_STATE_TODAY = "2026-12-13"
+TERRITORIES = {"Puerto Rico", "Guam", "American Samoa", "Virgin Islands", "Northern Mariana Islands"}
+
+
+def data_folder(courts: str) -> Path:
+    return {"federal": FEDERAL_DATA, "state-courtlistener": COURTLISTENER_STATE_DATA}.get(courts, DATA)
 # Federal courts whose reports the Project files with the states' (the District of Columbia's, mostly); their cases are federal.
 FEDERAL_COURT = re.compile(r"^United States |^Supreme Court of the District of Columbia$|^Court of Appeals of the District of Columbia$")
 # The copies' own topics, so they are never listed as Tribal court opinions, which use "caselaw-access-project".
@@ -686,13 +703,13 @@ def write(args: argparse.Namespace) -> None:
     import os  # noqa: PLC0415
     work = Path(args.work)
     federal = args.courts == "federal"
-    data, session = (FEDERAL_DATA, FEDERAL_SESSION) if federal else (DATA, SESSION)
+    data, session = data_folder(args.courts), {"federal": FEDERAL_SESSION, "state-courtlistener": COURTLISTENER_STATE_SESSION}.get(args.courts, SESSION)
     selected = {row["id"]: row for row in json.loads((work / "selected.json").read_text())}
     rows = [row for row in candidates(work) if row["id"] in selected]
     # release: cases a read check cleared of a privacy hold, added to the records an earlier run wrote.
     cleared: set = getattr(args, "cleared", set())
     adding = bool(cleared)
-    today = RELEASED if adding else TODAY
+    today = RELEASED if adding else COURTLISTENER_STATE_TODAY if args.courts == "state-courtlistener" else TODAY
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from supreme_court_native_cases import Nations  # noqa: PLC0415
     nations = Nations()
@@ -759,7 +776,7 @@ def write(args: argparse.Namespace) -> None:
         keys.add(key)
         first = parse_cite(cite_list[0]) if cite_list else None
         jurisdiction = (case.get("jurisdiction") or {}).get("name_long") or ""
-        territorial = "Terr" in jurisdiction or "Territory" in (row["court"] or "")
+        territorial = "Terr" in jurisdiction or "Territory" in (row["court"] or "") or jurisdiction in TERRITORIES
         named, not_linked = nations.propose(case.get("name") or case.get("name_abbreviation") or "")
         named = specific_names(named)
         if federal:
@@ -906,7 +923,7 @@ def release(args: argparse.Namespace) -> None:
     """Fetch the cleared cases into --work in write's layout, with the score and choice an earlier run gave them, then write them."""
     import csv  # noqa: PLC0415
     work = Path(args.work)
-    data = FEDERAL_DATA if args.courts == "federal" else DATA
+    data = data_folder(args.courts)
     with open(args.cleared, newline="", encoding="utf-8") as handle:
         cleared = [row for row in csv.DictReader(handle) if row["decision"] == "release"]
     readings = {answer["id"]: answer for answer in json.loads((data / "readings.json").read_text(encoding="utf-8"))}
@@ -997,7 +1014,8 @@ def release(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--courts", choices=["state", "federal"], default="state", help="state and territorial courts (tier 3) or the lower federal courts (tier 2)")
+    parser.add_argument("--courts", choices=["state", "federal", "state-courtlistener"], default="state",
+                        help="state and territorial courts (tier 3), the lower federal courts (tier 2), or the state courts' opinions since 2018 from CourtListener")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("scan")
     p.add_argument("--work", required=True)

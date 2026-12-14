@@ -1,0 +1,55 @@
+key: federal-register-82-32110
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Strengthening Program; Special Needs Program; Notice of Closing Date for Requests for Designation as an Eligible Institution and as an Institution Whose Enrollment Is at Least 45
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 52495-52497
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 82-32110
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-11-22/pdf/FR-1982-11-22.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 11
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-11-22/pdf/FR-1982-11-22.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-32111
+file:
+  storage_key: federal-register/1982/82-32110.pdf
+  checksum: d4b7c594935ef11a1b5e3e5698a8a7da45ccb52230b3cf9fd52a094caed5bf67
+  media_type: application/pdf
+  bytes: 919382
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Strengthening Program; Special Needs Program; Notice of Closing Date for Requests for Designation as an Eligible Institution and as an Institution Whose Enrollment Is at Least 45, 47 Fed. Reg. 52,495 (Nov. 22, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-22, pages 99-101 of the scan), kept because it is about Indians or tribes (heading: Percent Hispanic and Native American). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-11-22 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-73-25272
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: 32931-32942
+  author:
+  - literal: U.S. Department of Ju Stice
+  number: FR Doc. 73-25272
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-11-29/pdf/FR-1973-11-29.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 11
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-11-29/pdf/FR-1973-11-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-73-25331
+file:
+  storage_key: federal-register/1973/73-25272.pdf
+  checksum: 1c6e5b04abd6cf1f05b1a2c2f69ea7dfbe8febe85af01efc9fc98c039ed10bda
+  media_type: application/pdf
+  bytes: 2091651
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 38 Fed. Reg. 32,931 (Nov. 29, 1973). Cut from the day''s issue on GovInfo (FR-1973-11-29, pages 29-40 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-11-29 by script; not compared with the printed page

@@ -1,0 +1,52 @@
+key: federal-register-87-18516
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Règister Vol. 52, No. 157 § 9.25 [Corrected] 8. On page 29201, in the third column, in § 9.25(c), in the seventh line
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 30512-30534
+  number: FR Doc. 87-18516
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-08-14/pdf/FR-1987-08-14.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 8
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-08-14/pdf/FR-1987-08-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-18590
+file:
+  storage_key: federal-register/1987/87-18516.pdf
+  checksum: 8082837ff8b22d71ec10614c053da2d7313f2dae53bf40bb3f741a01e557e17c
+  media_type: application/pdf
+  bytes: 2970764
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Règister Vol. 52, No. 157 § 9.25 [Corrected] 8. On page 29201, in the third column, in § 9.25(c), in the seventh line, 52 Fed. Reg. 30,512 (Aug. 14, 1987). Cut from the day''s issue on GovInfo (FR-1987-08-14, pages 196-206 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-08-14 by script; not compared with the printed page

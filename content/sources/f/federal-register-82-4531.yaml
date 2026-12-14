@@ -1,0 +1,57 @@
+key: federal-register-82-4531
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Forest System Land and Resource Management Planning
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 7678-7696
+  author:
+  - literal: U.S. Department of Agriculture
+  number: FR Doc. 82-4531
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-02-22/pdf/FR-1982-02-22.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 2
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-02-22/pdf/FR-1982-02-22.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-4714
+- federal-register-82-4715
+- federal-register-82-4716
+file:
+  storage_key: federal-register/1982/82-4531.pdf
+  checksum: bc1dbe7227fa384982e0f0ce45342a9cb02ef94a3f9a4424db72ca8be6f71f1f
+  media_type: application/pdf
+  bytes: 5725010
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Forest System Land and Resource Management Planning, 47 Fed. Reg. 7678 (Feb. 22, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-22, pages 76-94 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-02-22 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-82-21775
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Loans for Geothermal Reservoir Confirmation Projects; Final Program Provision
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 34770-34777
+  author:
+  - literal: U.S. Department of Energy
+  number: FR Doc. 82-21775
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-08-11/pdf/FR-1982-08-11.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 8
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-08-11/pdf/FR-1982-08-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1982/82-21775.pdf
+  checksum: 3f386e6b41d0085343de6c40a12f6922ee5b67d3a3d054fa8e3023512901dc96
+  media_type: application/pdf
+  bytes: 2332184
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Loans for Geothermal Reservoir Confirmation Projects; Final Program Provision, 47 Fed. Reg. 34,770 (Aug. 11, 1982). Cut from the day''s issue on GovInfo (FR-1982-08-11, pages 8-15 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-08-11 by script; not compared with the printed page

@@ -1,0 +1,50 @@
+key: com-v-hidalgo-e-2021
+kind: state-case
+citation:
+  type: legal_case
+  title: Com. v. Hidalgo, E.
+  authority: Superior Court of Pennsylvania
+  issued:
+    date-parts:
+    - - 2021
+      - 12
+      - 21
+  URL: https://www.courtlistener.com/opinion/5310760/com-v-hidalgo-e/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/5310760/com-v-hidalgo-e/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: PA
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Docket 122 WDA 2021; no reporter citation yet. Decided by the Superior Court of Pennsylvania on Dec. 21, 2021. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 6; an AI reader read excerpts and judged it an Indian law case (treaty rights and state jurisdiction over enrolled tribal member).
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: 'score 6; reader: treaty rights and state jurisdiction over enrolled tribal member'
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked

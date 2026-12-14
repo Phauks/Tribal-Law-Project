@@ -1,0 +1,53 @@
+key: federal-register-92-3705
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Crow Irrigation Project; Operation and Maintenance Charges; Notice Bureau of Indian Affairs Crow Irrigation Project
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 5943-5946
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 92-3705
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-02-18/pdf/FR-1992-02-18.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 2
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-02-18/pdf/FR-1992-02-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-3705.pdf
+  checksum: c8966f97eba1c8dfd3170442cb7dc2c1909c3956d8393b94c36a664ed40ba490
+  media_type: application/pdf
+  bytes: 2554133
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Crow Irrigation Project; Operation and Maintenance Charges; Notice Bureau of Indian Affairs Crow Irrigation Project, 57 Fed. Reg. 5943 (Feb. 18, 1992). Cut from the day''s issue on GovInfo (FR-1992-02-18, pages 167-170 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-02-18 by script; not compared with the printed page

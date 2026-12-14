@@ -1,0 +1,53 @@
+key: federal-register-59-4056
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'The lands involved in the application be subject to occupancy or disposition are: until they have been classified'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: '3892'
+  number: FR Doc. 59-4056
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-05-14/pdf/FR-1959-05-14.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 5
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-05-14/pdf/FR-1959-05-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-59-4085
+file:
+  storage_key: federal-register/1959/59-4056.pdf
+  checksum: 207ce491e1b4d9d4521efda805d0397e31c3d2e03f435b528a4e1013c6f9cc89
+  media_type: application/pdf
+  bytes: 261563
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: The lands involved in the application be subject to occupancy or disposition are: until they have been classified, 24 Fed. Reg. 3892 (May 14, 1959). Cut from the day''s issue on GovInfo (FR-1959-05-14, pages 48-48 of the scan), kept because it is about Indians or tribes (heading: Sec. 25, Lots 1, 2, 5,6,7; WYANDOTTE TRIBE OF OKLAHOMA). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-05-14 by script; not compared with the printed page

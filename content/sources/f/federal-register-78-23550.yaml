@@ -1,0 +1,56 @@
+key: federal-register-78-23550
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PARTY HEALTH, EDUCATION, AND WELFARE Office of Education
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 37615-37659
+  number: FR Doc. 78-23550
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-08-23/pdf/FR-1978-08-23.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 8
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-08-23/pdf/FR-1978-08-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-78-23590
+- federal-register-78-23598
+- federal-register-78-23697
+- federal-register-78-23726
+file:
+  storage_key: federal-register/1978/78-23550.pdf
+  checksum: 86bd7dec8c53839e1cde2a48fec0c6916067ee21d41ae703a094fc287ad92d6f
+  media_type: application/pdf
+  bytes: 12655679
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PARTY HEALTH, EDUCATION, AND WELFARE Office of Education, 43 Fed. Reg. 37,615 (Aug. 23, 1978). Cut from the day''s issue on GovInfo (FR-1978-08-23, pages 197-241 of the scan), kept because it is about Indians or tribes (names Indians or tribes 52 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-08-23 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-93-15261
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ENVIRONMENTAL PROTECTION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 34797-1
+  number: FR Doc. 93-15261
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-06-29/pdf/FR-1993-06-29.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 6
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-29/pdf/FR-1993-06-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-15271
+file:
+  storage_key: federal-register/1993/93-15261.pdf
+  checksum: 76c071e6fe0398b60a40d8308102f3708e9dfc6643fcd505ead10d072a9a1782
+  media_type: application/pdf
+  bytes: 3590143
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ENVIRONMENTAL PROTECTION, 58 Fed. Reg. 34,797 (June 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-29, pages 125-127 of the scan), kept because it is about Indians or tribes (heading: Determination o f State/Tribal Municipal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-06-29 by script; not compared with the printed page

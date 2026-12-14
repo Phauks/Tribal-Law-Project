@@ -1,0 +1,51 @@
+key: federal-register-92-9952
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Administration for Children and Families Availability of Financial Assistance To Expand Head Start Enrollment; Notice HUMAN SERVICES Administration for Children and
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 18324-18342
+  number: FR Doc. 92-9952
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-04-29/pdf/FR-1992-04-29.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-04-29/pdf/FR-1992-04-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-9952.pdf
+  checksum: 16bb180dfbed0ef6775caeee41f23ce44483d437bf5ea4e51c5663b0d1788568
+  media_type: application/pdf
+  bytes: 18412649
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Administration for Children and Families Availability of Financial Assistance To Expand Head Start Enrollment; Notice HUMAN SERVICES Administration for Children and, 57 Fed. Reg. 18,324 (Apr. 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-29, pages 254-272 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-04-29 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-78-9131
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: FEDERAL ALASKA Alaska Nativa Claims Salaction Application
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 14540-14542
+  number: FR Doc. 78-9131
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-04-06/pdf/FR-1978-04-06.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 4
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-04-06/pdf/FR-1978-04-06.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-78-9133
+- federal-register-78-9134
+- federal-register-78-9140
+file:
+  storage_key: federal-register/1978/78-9131.pdf
+  checksum: 5e527b2961f8002d35eb3528cf4861709572d6674dbf64c88a5ef0f9b780693a
+  media_type: application/pdf
+  bytes: 939141
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: FEDERAL ALASKA Alaska Nativa Claims Salaction Application, 43 Fed. Reg. 14,540 (Apr. 6, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-06, pages 120-122 of the scan), kept because it is about Indians or tribes (heading: 12(a) o f the Alaska Native Claims Set­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-04-06 by script; not compared with the printed page

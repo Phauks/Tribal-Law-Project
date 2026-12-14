@@ -179,6 +179,35 @@ argument_timing:
     checksum: f4d3999fc6bbce5687ac548874c4be66681ca9470da9204182dd99ff14fc0254
     media_type: application/json
     bytes: 76670
+solicitor_general_briefs:
+- term: 2003
+  docket: "03-855"
+  brief_type: "Petition Stage Amicus Brief (Invitation)"
+  caption: "Sherrill v. Oneida - Amicus Invitation (Petition)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/sherrill-v-oneida-amicus-invitation-petition
+  link: https://www.justice.gov/osg/media/203321/dl
+  pages: 25
+  file:
+    storage_key: solicitor-general-briefs/2003/03-855-petition-stage-amicus-brief-invitation-203321.pdf
+    checksum: 5ba18703560416dc949263f997eed446bcf693287b2b91f1a8c5d550826af8c6
+    media_type: application/pdf
+    bytes: 150266
+  review: unverified
+- term: 2004
+  docket: "03-855"
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "City of Sherrill v. Oneida Indian Nation NY - Amicus (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/city-sherrill-v-oneida-indian-nation-ny-amicus-merits
+  link: https://www.justice.gov/osg/media/194766/dl
+  pages: 39
+  file:
+    storage_key: solicitor-general-briefs/2004/03-855-merits-stage-amicus-brief-194766.pdf
+    checksum: f5dc296df6ddb246e79f151597b5cee321a933ccb99391c117e975754c639798
+    media_type: application/pdf
+    bytes: 140160
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

@@ -1,0 +1,52 @@
+key: federal-register-71-18376
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Rules AND PROPERTY MANAGEMENT Affairs, Department of the Interior PART 14H-1— GENERAL Designation of Contracting Officer
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '36'
+  page: 23865-23866
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 71-18376
+  URL: https://www.govinfo.gov/content/pkg/FR-1971-12-16/pdf/FR-1971-12-16.pdf
+  issued:
+    date-parts:
+    - - 1971
+      - 12
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1971-12-16/pdf/FR-1971-12-16.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1971/71-18376.pdf
+  checksum: 86c1d9c4d6ed6102a5e7df75070914269d9323044862bc9f3cd98cd53f7526eb
+  media_type: application/pdf
+  bytes: 354945
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Rules AND PROPERTY MANAGEMENT Affairs, Department of the Interior PART 14H-1— GENERAL Designation of Contracting Officer, 36 Fed. Reg. 23,865 (Dec. 16, 1971). Cut from the day''s issue on GovInfo (FR-1971-12-16, pages 7-8 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1971-12-16 by script; not compared with the printed page

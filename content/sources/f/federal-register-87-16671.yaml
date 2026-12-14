@@ -1,0 +1,50 @@
+key: federal-register-87-16671
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection; Kootznoowoo, Inc
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 27592-27593
+  number: FR Doc. 87-16671
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-07-22/pdf/FR-1987-07-22.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 7
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-07-22/pdf/FR-1987-07-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-16671.pdf
+  checksum: 0ff149220e2d92c67d3bfde28756af9dda3442e4e60f6df8c7b521fd7eebb590
+  media_type: application/pdf
+  bytes: 616529
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection; Kootznoowoo, Inc, 52 Fed. Reg. 27,592 (July 22, 1987). Cut from the day''s issue on GovInfo (FR-1987-07-22, pages 76-77 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-07-22 by script; not compared with the printed page

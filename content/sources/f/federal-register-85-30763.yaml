@@ -1,0 +1,53 @@
+key: federal-register-85-30763
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Determination Regarding Right-of- Way Reservation on Lands Held in Trust for the Cocopah Indian Tribe of Arizona
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: '53201'
+  number: FR Doc. 85-30763
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-12-30/pdf/FR-1985-12-30.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 12
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-12-30/pdf/FR-1985-12-30.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1985/85-30763.pdf
+  checksum: 0adf3b90a997273f1c121b63ab1b1770150bf5f53a21cd1113faded7e14e8578
+  media_type: application/pdf
+  bytes: 188851
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- cocopah-tribe-of-arizona
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Determination Regarding Right-of- Way Reservation on Lands Held in Trust for the Cocopah Indian Tribe of Arizona, 50 Fed. Reg. 53,201 (Dec. 30, 1985). Cut from the day''s issue on GovInfo (FR-1985-12-30, pages 81-81 of the scan), kept because it is about Indians or tribes (heading: Trust for the Cocopah Indian Tribe of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-12-30 by script; not compared with the printed page

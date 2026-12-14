@@ -1,0 +1,54 @@
+key: federal-register-88-5083
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Semiannual Agenda of Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 13851-13894
+  number: FR Doc. 88-5083
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-04-25/pdf/FR-1988-04-25.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 4
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-04-25/pdf/FR-1988-04-25.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-6847
+- federal-register-88-8084
+- federal-register-88-8947
+file:
+  storage_key: federal-register/1988/88-5083.pdf
+  checksum: 1c6f8bedaf78683ccd58de60a4adc0da0f55138ef57265c91df217e2d09cc7ad
+  media_type: application/pdf
+  bytes: 9826580
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Semiannual Agenda of Regulations, 53 Fed. Reg. 13,851 (Apr. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-04-25, pages 327-370 of the scan), kept because it is about Indians or tribes (names Indians or tribes 58 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-04-25 by script; not compared with the printed page

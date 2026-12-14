@@ -24,7 +24,7 @@ aside. A page that differs is reported and not filed.
     python3 scripts/caselaw/relink_copies.py file --out DIR --upload     (as the site deploys)
 
 build writes the new pages and report.json to --out. file --index writes the
-changed pages' sizes and SHA-256 to research/capture-index.csv; file --upload
+changed pages' sizes and SHA-256 to research/capture-index/; file --upload
 replaces the files in the bucket under the same keys. The website serves a copy
 only when the bucket's file matches the index it was built with, so upload as
 the site deploys with the new index.
@@ -34,7 +34,6 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
-import csv
 import datetime
 import hashlib
 import html
@@ -49,7 +48,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from caselaw_sources import cap_case_link, fetch_bytes  # noqa: E402
-from copy_links import CAPTURE_INDEX, COPY_TOPICS, CitationLinks  # noqa: E402
+from copy_links import COPY_TOPICS, CitationLinks, capture_index  # noqa: E402
 import state_court_opinions as state_script  # noqa: E402
 import tribal_court_opinions as tribal_script  # noqa: E402
 
@@ -57,8 +56,7 @@ STATIC = "https://static.case.law"
 
 
 def copy_rows(keys: list[str] | None) -> list[dict]:
-    with open(CAPTURE_INDEX, newline="", encoding="utf-8") as handle:
-        rows = [row for row in csv.DictReader(handle) if row["topic"] in COPY_TOPICS and row["media_type"] == "text/html"]
+    rows = [row for row in capture_index.read_rows() if row["topic"] in COPY_TOPICS and row["media_type"] == "text/html"]
     return [row for row in rows if not keys or row["key"] in keys]
 
 
@@ -216,7 +214,7 @@ def main() -> None:
     one.add_argument("--no-external", action="store_true", help="link only to this site's pages; leave other citations as text")
     two = commands.add_parser("file")
     two.add_argument("--out", required=True)
-    two.add_argument("--index", action="store_true", help="write the new sizes and SHA-256 to research/capture-index.csv")
+    two.add_argument("--index", action="store_true", help="write the new sizes and SHA-256 to research/capture-index/")
     two.add_argument("--upload", action="store_true", help="upload the pages the bucket does not hold yet")
     arguments = parser.parse_args()
     {"build": build, "file": file}[arguments.command](arguments)

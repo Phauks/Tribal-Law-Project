@@ -1,0 +1,51 @@
+key: federal-register-55-256
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: RULE MAKING Indian Irrigation Project, Arizona, by increasing the basic water charges from $3.50 per acre per annum. The revised sections will read as follows
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '20'
+  page: '301'
+  number: FR Doc. 55-256
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1955-01-13/pdf/FR-1955-01-13.pdf
+  issued:
+    date-parts:
+    - - 1955
+      - 1
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1955-01-13/pdf/FR-1955-01-13.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1955/55-256.pdf
+  checksum: 16384d63ec9442e568fdd1b9d198604aef33fdbd5e5666909d051063f4c1112b
+  media_type: application/pdf
+  bytes: 351341
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: RULE MAKING Indian Irrigation Project, Arizona, by increasing the basic water charges from $3.50 per acre per annum. The revised sections will read as follows, 20 Fed. Reg. 301 (Jan. 13, 1955). Cut from the day''s issue on GovInfo (FR-1955-01-13, pages 13-13 of the scan), kept because it is about Indians or tribes (heading: Indian Irrigation Project, Arizona, by). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1955-01-13 by script; not compared with the printed page

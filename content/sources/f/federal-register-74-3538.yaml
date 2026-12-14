@@ -1,0 +1,57 @@
+key: federal-register-74-3538
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: MENOMINEE INDIAN TRIBE OF WISCONSIN Election for Menominee Restoration Committee
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: '5521'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 74-3538
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-02-13/pdf/FR-1974-02-13.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 2
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-02-13/pdf/FR-1974-02-13.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-74-3567
+file:
+  storage_key: federal-register/1974/74-3538.pdf
+  checksum: 7bfc4d8239b304c8dbc00720996048aa7d48ddc6bd168d43d50568454eca163c
+  media_type: application/pdf
+  bytes: 297117
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- menominee-indian-tribe-of-wisconsin
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: MENOMINEE INDIAN TRIBE OF WISCONSIN Election for Menominee Restoration Committee, 39 Fed. Reg. 5521 (Feb. 13, 1974). Cut from the day''s issue on GovInfo (FR-1974-02-13, pages 49-49 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-02-13 by script; not compared with the printed page

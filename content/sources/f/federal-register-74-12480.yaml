@@ -1,0 +1,53 @@
+key: federal-register-74-12480
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: VILLAGE O F LITN IK , ALASKA Final Decision Concerning Eligibility As A Native Village
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 19239-19241
+  number: FR Doc. 74-12480
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-05-31/pdf/FR-1974-05-31.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 5
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-05-31/pdf/FR-1974-05-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-74-12554
+file:
+  storage_key: federal-register/1974/74-12480.pdf
+  checksum: cad9a21eaed44b524cd182b7fceb07a4346b71a8ff6c25b7c54cdc7804f4b2f6
+  media_type: application/pdf
+  bytes: 968026
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: VILLAGE O F LITN IK , ALASKA Final Decision Concerning Eligibility As A Native Village, 39 Fed. Reg. 19,239 (May 31, 1974). Cut from the day''s issue on GovInfo (FR-1974-05-31, pages 45-47 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-05-31 by script; not compared with the printed page

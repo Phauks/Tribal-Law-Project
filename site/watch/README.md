@@ -35,7 +35,7 @@ The migration is already applied to the live database (`site/migrations/20261126
    - **Deploy command:** `npx wrangler deploy` (usually filled in already).
    - Open **Advanced settings** and set the **Root directory** (on some screens called **Path**) to `site/watch`.
 6. Select **Deploy**. The first build takes a few minutes.
-7. When it has finished, open the new Worker, then **Settings** > **Build** > **Build watch paths**, and set the included paths to `site/watch/*`, `site/src/lib/server/watch/*`, `content/*` and `research/capture-index.csv`. Then the Worker is rebuilt with a fresh index of the records only when those files change, not on every push.
+7. When it has finished, open the new Worker, then **Settings** > **Build** > **Build watch paths**, and set the included paths to `site/watch/*`, `site/src/lib/server/watch/*`, `content/*` and `research/capture-index/*`. Then the Worker is rebuilt with a fresh index of the records only when those files change, not on every push.
 
 To check it, open the progress page at `https://tribal-law-project-radar.trevordgoldsmith.workers.dev/`, which fills in within a few minutes. The site's Service checks page has two rows, "Source watch" and "Source watch models", which read the same progress from the bucket.
 

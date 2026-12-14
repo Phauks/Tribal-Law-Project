@@ -1,0 +1,53 @@
+key: federal-register-55-4345
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: AUTHORITY UNDER SPECIFIC ACTS
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '20'
+  page: '3834'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 55-4345
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1955-06-01/pdf/FR-1955-06-01.pdf
+  issued:
+    date-parts:
+    - - 1955
+      - 6
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1955-06-01/pdf/FR-1955-06-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1955/55-4345.pdf
+  checksum: dcf12607f369e1d7d901485bde73ed27239a01a354712691a073b85c06ea37dd
+  media_type: application/pdf
+  bytes: 323231
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: AUTHORITY UNDER SPECIFIC ACTS, 20 Fed. Reg. 3834 (June 1, 1955). Cut from the day''s issue on GovInfo (FR-1955-06-01, pages 20-20 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1955-06-01 by script; not compared with the printed page
