@@ -152,6 +152,31 @@ argument_timing:
     checksum: f89b5ac0a7dcd172ddd765496c061acf0dd00194bf0bfdd49281234f998aa684
     media_type: application/json
     bytes: 76537
+solicitor_general_briefs:
+- term: 1987
+  docket: "87-1165"
+  caption: "STATE OF CALIFORNIA, ET AL., PETITIONERS V. UNITED STATES OF AMERICA, ET AL."
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/state-california-et-al-petitioners-v-united-states-america-et-al-1
+  link: https://www.justice.gov/osg/media/218321/dl
+  file:
+    storage_key: solicitor-general-briefs/1987/87-1165-brief-218321.txt
+    checksum: e8162db6c2fdcd8512f10f0d4feca2c0d2dd3d56b7f21dd247de96c36e33c65c
+    media_type: text/plain
+    bytes: 39925
+  review: unverified
+- term: 1988
+  docket: "87-1165"
+  caption: "STATE OF CALIFORNIA, ET AL., PETITIONERS V. UNITED STATES OF AMERICA, ET AL."
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/state-california-et-al-petitioners-v-united-states-america-et-al
+  link: https://www.justice.gov/osg/media/209816/dl
+  file:
+    storage_key: solicitor-general-briefs/1988/87-1165-brief-209816.txt
+    checksum: 6450f6e4d8c59d433c676189c5cac636e8938fe0078187599a83a62e13b42269
+    media_type: text/plain
+    bytes: 121433
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

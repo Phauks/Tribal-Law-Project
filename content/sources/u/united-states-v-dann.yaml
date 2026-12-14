@@ -141,6 +141,31 @@ argument_timing:
     checksum: b38b5e38e1f0c36eb15ac8b69ef62202335055f0185f9446d9d47533ef1e5085
     media_type: application/json
     bytes: 31235
+solicitor_general_briefs:
+- term: 1983
+  docket: "83-1476"
+  caption: "UNITED STATES OF AMERICA, PETITIONER V. MARY DANN AND CARRIE DANN"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-america-petitioner-v-mary-dann-and-carrie-dann-0
+  link: https://www.justice.gov/osg/media/223836/dl
+  file:
+    storage_key: solicitor-general-briefs/1983/83-1476-brief-223836.txt
+    checksum: 556efba77c1b9f8556cbd189231d16eb67963b99f4f1211dc4851a1dc66d1e9b
+    media_type: text/plain
+    bytes: 48583
+  review: unverified
+- term: 1984
+  docket: "83-1476"
+  caption: "UNITED STATES OF AMERICA, PETITIONER V. MARY DANN AND CARRIE DANN"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-america-petitioner-v-mary-dann-and-carrie-dann
+  link: https://www.justice.gov/osg/media/223546/dl
+  file:
+    storage_key: solicitor-general-briefs/1984/83-1476-brief-223546.txt
+    checksum: 987878304495493be5ba937caed3c3556963e9b25dc20cf104c539ccc9a73b66
+    media_type: text/plain
+    bytes: 92199
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

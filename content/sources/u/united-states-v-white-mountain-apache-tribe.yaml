@@ -160,6 +160,35 @@ argument_timing:
     checksum: dd14247fa878ef17c39f1be3eeb6a830f38e20e7edc6b7c5eadf84345fff8146
     media_type: application/json
     bytes: 90459
+solicitor_general_briefs:
+- term: 2001
+  docket: "01-1067"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "United States v. White Mountain Apache Tribe - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-white-mountain-apache-tribe-petition
+  link: https://www.justice.gov/osg/media/219846/dl
+  pages: 91
+  file:
+    storage_key: solicitor-general-briefs/2001/01-1067-petition-for-writ-of-certiorari-219846.pdf
+    checksum: e1b1667d742cce56fc8cbe5c3436147e36b7969dc6efe3542ef5eafa23b171e3
+    media_type: application/pdf
+    bytes: 231348
+  review: unverified
+- term: 2002
+  docket: "01-1067"
+  brief_type: "Merits Stage Brief"
+  caption: "United States v. White Mountain Apache Tribe - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-white-mountain-apache-tribe-brief-merits
+  link: https://www.justice.gov/osg/media/193551/dl
+  pages: 50
+  file:
+    storage_key: solicitor-general-briefs/2002/01-1067-merits-stage-brief-193551.pdf
+    checksum: 4a7d1df6428cfba8b1b0796f93ea35a72acf4c7698303d875b2e974d53599d0c
+    media_type: application/pdf
+    bytes: 150115
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

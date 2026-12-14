@@ -182,6 +182,35 @@ argument_timing:
     checksum: 73ffa37a1a75f3f719383ce8bbc3c65159f398e392de64ee813736c7bac52971
     media_type: application/json
     bytes: 68189
+solicitor_general_briefs:
+- term: 2009
+  docket: "09-846"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "United States v. Tohono O'odham Nation - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-tohono-oodham-nation-petition
+  link: https://www.justice.gov/osg/media/202001/dl
+  pages: 138
+  file:
+    storage_key: solicitor-general-briefs/2009/09-846-petition-for-writ-of-certiorari-202001.pdf
+    checksum: 9200f0726973da234415c275b888f87d66df22daaaf34d2263621a42befb20cf
+    media_type: application/pdf
+    bytes: 364977
+  review: unverified
+- term: 2010
+  docket: "09-846"
+  brief_type: "Merits Stage Brief"
+  caption: "United States v. Tohono O'odham Nation - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-tohono-oodham-nation-brief-merits
+  link: https://www.justice.gov/osg/media/198081/dl
+  pages: 58
+  file:
+    storage_key: solicitor-general-briefs/2010/09-846-merits-stage-brief-198081.pdf
+    checksum: 585436ee1b78ba3f124e4306cca44f601e1b47665ce10f48d42f34aa6bfb1b7b
+    media_type: application/pdf
+    bytes: 287484
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

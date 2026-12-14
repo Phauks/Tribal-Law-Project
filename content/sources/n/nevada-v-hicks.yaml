@@ -145,6 +145,21 @@ argument_timing:
     checksum: 31e7dfb672bad03d3bf6cfabf2cf64006a9fae04feb5f2d1c19ca084e773e681
     media_type: application/json
     bytes: 84853
+solicitor_general_briefs:
+- term: 2000
+  docket: "99-1994"
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "Nevada v. Hicks - Amicus (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/nevada-v-hicks-amicus-merits
+  link: https://www.justice.gov/osg/media/233391/dl
+  pages: 38
+  file:
+    storage_key: solicitor-general-briefs/2000/99-1994-merits-stage-amicus-brief-233391.pdf
+    checksum: 21fbd2491190033ef16e4c34b4dd38567929dc5fae8416ba2dd37d63b4fbacc2
+    media_type: application/pdf
+    bytes: 192674
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work
