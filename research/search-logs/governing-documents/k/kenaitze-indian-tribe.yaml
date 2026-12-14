@@ -10,10 +10,9 @@ searches:
   address: https://www.kenaitze.org/
   query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
   outcome: found
-  reason: Read 150 pages; kept 21 governing documents the site links to.
+  reason: Read 150 pages; kept 20 governing documents the site links to.
   records:
   - kenaitze-indian-tribe-2016-02-tribal-records-ordinance-amended-and-signe-33af90b3
-  - kenaitze-indian-tribe-constitution-of-the-kenaitze-indian-tribe-298bee83
   - kenaitze-indian-tribe-grammar-book-63fc619f
   - kenaitze-indian-tribe-indian-tribe-s-tero-ordinance-2017-01-which-was-or-48be75bf
   - kenaitze-indian-tribe-ordinance-1985-05-kenaitze-indian-tribal-business-fafc7659
@@ -33,3 +32,12 @@ searches:
   - kenaitze-indian-tribe-tribal-court-codes-6cc6436f
   - kenaitze-indian-tribe-tribal-court-ordinance-99-01-f1598701
   - kenaitze-indian-tribe-tribal-employment-rights-ordinance-2017-01-57eab5d1
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: http://www.kenaize.org
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: error
+  reason: 'Not read: home page did not answer; worth trying again.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

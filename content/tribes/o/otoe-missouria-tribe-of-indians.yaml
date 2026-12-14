@@ -554,6 +554,24 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.omtribe.org/who-we-are-government-constitution)
     returned HTTP 404, so it is not recorded.'
+- kind: constitution
+  title: » Read Library Bylaws
+  link: https://www.omtribe.org/wp-content/uploads/librarybylaws.pdf
+  source: otoe-missouria-tribe-of-indians-read-library-bylaws-aa5707ee
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: OMCFSRC Ordinances
+  link: https://www.omtribe.org/wp-content/uploads/approved_ordinance_2018_pdf.pdf
+  source: otoe-missouria-tribe-of-indians-omcfsrc-ordinances-a101e30b
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: court-of-indian-offenses
   name: Southern Plains CFR Court (Court of Indian Offenses)

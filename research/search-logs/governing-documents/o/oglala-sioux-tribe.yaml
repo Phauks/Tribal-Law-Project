@@ -21,3 +21,14 @@ searches:
   query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
   outcome: not-found
   reason: Read 1 pages; the site links no constitution, code or ordinance file the script could see.
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.oglala.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 9 pages; kept 2 governing documents the site links to.
+  records:
+  - oglala-sioux-tribe-click-here-to-view-ordinance-12-08-d71b6ef9
+  - oglala-sioux-tribe-read-more-265cb1b8

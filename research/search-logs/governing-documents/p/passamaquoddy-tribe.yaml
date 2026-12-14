@@ -10,9 +10,7 @@ searches:
   address: https://www.passamaquoddy.com/
   query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
   outcome: found
-  reason: Read 85 pages; kept 1 governing documents the site links to.
-  records:
-  - passamaquoddy-tribe-tribalconstitution-1-d22b5741
+  reason: Read 85 pages; every governing document the site links to was already on file under another record.
 - date: '2026-12-13'
   searched_by: Claude (AI assistant)
   method: script
@@ -21,6 +19,4 @@ searches:
   query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
   outcome: blocked
   reason: 'Not read: robots.txt disallows the home page.'
-  records:
-  - passamaquoddy-tribe-tribalconstitution-1-d22b5741
 next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

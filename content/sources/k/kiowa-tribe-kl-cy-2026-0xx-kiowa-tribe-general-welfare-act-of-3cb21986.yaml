@@ -1,0 +1,51 @@
+key: kiowa-tribe-kl-cy-2026-0xx-kiowa-tribe-general-welfare-act-of-3cb21986
+kind: tribal-code
+citation:
+  type: legislation
+  title: KL-CY-2026-0XX Kiowa Tribe General Welfare Act of 2026 Sponsor-MPrimus II 2026-10-6-26 Reg Session CXIV-114
+    10-10-26.pdf
+  author:
+  - literal: Kiowa Tribe
+  URL: https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20Kiowa%20Tribe%20General%20Welfare%20Act%20of%202026%20Sponsor-MPrimus%20II%20%202026-10-6-26%20%20Reg%20Session%20CXIV-114%20%2010-10-26.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20Kiowa%20Tribe%20General%20Welfare%20Act%20of%202026%20Sponsor-MPrimus%20II%20%202026-10-6-26%20%20Reg%20Session%20CXIV-114%20%2010-10-26.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: tribal-law/nation-sites/kiowa-tribe/3cb219863d814c48.pdf
+  checksum: 3cb219863d814c481c34d599892258c32939702882b42e33313b55d48263ecc3
+  media_type: application/pdf
+  bytes: 391641
+rights:
+  status: no-permission-needed
+  basis: fact-only
+  basis_note: A Native nation's own law, published on its website. Facts are recorded from it, and the copy is served
+    on this site (decision record 0031); the nation can ask to have it taken down.
+  redistribution: true
+tribes:
+- kiowa-tribe
+jurisdictions:
+- level: tribal
+topics:
+- nation-website-documents
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-nation-sites
+notes: 'Found on the nation''s own website: the page https://www.kiowatribe.org/legislative links to it as "KL-CY-2026-0XX
+  Kiowa Tribe General Welfare Act of 2026 Sponsor-MPrimus II 2026-10-6-26 Reg Session CXIV-114 10-10-26.pdf". Generated
+  by scripts/law/nation_site_documents.py; the kind (statute) and title were taken from the link and the document''s
+  opening text by script, and nobody has read the document against the record yet (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/nation_site_documents.py
+  date: '2026-12-14'
+  checks:
+  - check: listing
+    result: missing
+    detail: Kind and title read by script (link text or file name); the document was not read

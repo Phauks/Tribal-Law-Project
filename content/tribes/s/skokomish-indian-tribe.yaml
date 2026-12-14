@@ -537,6 +537,25 @@ governing_documents:
   locator: Library of Congress catalog title
   note: Printed by the Office of Indian Affairs; the Library of Congress's copy is served on this site (decision
     record 0031). Found by script (Unverified).
+- kind: constitution
+  title: S.T.C. 9.01 – GENERAL PROVISIONS
+  link: http://www.skokomish.org/wp-content/uploads/2017/07/STC-9.01.pdf
+  source: skokomish-indian-tribe-s-t-c-9-01-general-provisions-85f2e2c1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (54 titles and ordinances on the nation's website)
+  link: https://skokomish.org/skokomish-codes-and-ordinances/
+  source: skokomish-indian-tribe-s-t-c-1-01-skokomish-enrollment-ordinance-11c65a00
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 54 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

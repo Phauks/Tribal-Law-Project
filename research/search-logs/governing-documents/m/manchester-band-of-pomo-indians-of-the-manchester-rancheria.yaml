@@ -13,3 +13,11 @@ searches:
   reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
   records:
   - corporate-charter-of-the-manchester-band-of-pomo-indians-of-the-manche-library-of-congress-37026496
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://mpapomotribe.com/tribal-council/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: not-found
+  reason: Read 40 pages; the site links no constitution, code or ordinance file the script could see.

@@ -1,6 +1,6 @@
 profile: content/tribes/h/haliwa-saponi-indian-tribe.yaml
 topic: governing-documents
-status: found
+status: none-found
 last_searched: '2026-12-13'
 searches:
 - date: '2026-12-13'
@@ -9,7 +9,5 @@ searches:
   place_kind: nation-website
   address: https://www.haliwa-saponi.gov/
   query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
-  outcome: found
-  reason: Read 31 pages; kept 1 governing documents the site links to.
-  records:
-  - haliwa-saponi-indian-tribe-public-notice-of-proposed-bylaw-b57194b6
+  outcome: not-found
+  reason: Read 31 pages; the site links no constitution, code or ordinance file the script could see.

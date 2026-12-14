@@ -14,3 +14,12 @@ searches:
   records:
   - constitution-and-by-laws-of-the-pyramid-lake-paiute-tribe-nevada-appro-library-of-congress-36026263
   - corporate-charter-of-the-pyramid-lake-paiute-tribe-of-the-pyramid-lake-library-of-congress-37026149
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://plpt.nsn.us/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: error
+  reason: 'Not read: home page did not answer; worth trying again.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

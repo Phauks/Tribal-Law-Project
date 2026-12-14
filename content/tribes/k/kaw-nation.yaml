@@ -540,34 +540,33 @@ governing_documents:
   as_of: '2026-12-14'
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: Proposed Constitution
-  link: https://www.kawnation.gov/wp-content/uploads/2022/10/proposed-constitution.pdf
-  source: kaw-nation-proposed-constitution-a7e8228a
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: corporate-charter
-  title: Election Results
-  link: https://www.kawnation.gov/wp-content/uploads/2022/11/Corporate-Charter-Election-Results1.pdf
-  source: kaw-nation-election-results-b422d198
+- kind: law-code
+  title: See Document
+  link: https://www.kawnation.gov/wp-content/uploads/2023/12/Tribal-Council-Rules-Of-Procedure-2021.pdf
+  source: kaw-nation-see-document-aa01efbb
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Tribal code (5 titles and ordinances on the nation's website)
-  link: https://www.kawnation.gov/kaw-nation-constitution-2/
-  source: kaw-nation-see-document-aa01efbb
+  title: Established Rules & Code of Ethics
+  link: https://www.kawnation.gov/wp-content/uploads/2023/11/Kaw_11_Ethics.pdf
+  source: kaw-nation-established-rules-code-of-ethics-dca53996
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: page of the nation's website that lists the code
-  note: The page links 5 code titles and ordinances, each kept as its own record (found by script, Unverified);
-    the site serves our copies (decision record 0031).
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Election Ordinance
+  link: https://www.kawnation.gov/wp-content/uploads/2022/11/2018-Election-Ordinance.pdf
+  source: kaw-nation-election-ordinance-94ec0cb1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -297,6 +297,34 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.bluelakerancheria-nsn.gov/govLawTribalCourt.html)
     returned HTTP 404, so it is not recorded.'
+- kind: constitution
+  title: IRA Constitution
+  link: https://www.bluelakerancheria-nsn.gov/wp-content/uploads/2024/09/BLR_Constitution-1.pdf
+  source: blue-lake-rancheria-ira-constitution-f9a451e2
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Rules of Evidence 294.2 KB
+  link: https://www.bluelakerancheria-nsn.gov/wp-content/uploads/2024/09/RULES-OF-EVIDENCE.pdf
+  source: blue-lake-rancheria-rules-of-evidence-294-2-kb-fc3ec302
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (79 titles and ordinances on the nation's website)
+  link: https://www.bluelakerancheria-nsn.gov/departments/Tribal-court/
+  source: blue-lake-rancheria-ordinance-no-88-05-prevention-and-control-of-fire-15a92e07
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 79 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

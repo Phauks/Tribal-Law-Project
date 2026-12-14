@@ -618,6 +618,11 @@ NOT_LAW_NAME = re.compile(
     r"benefits|budget|memorandum|\bmoa\b|\bmou\b|agreement|compact|release of information|notice|presentation|"
     r"testimony|comments|plan\b|grant|policy|policies|procedures? manual|job|employment|calendar|schedule|directory|"
     r"officer|position|vacanc|syllabus|opinion|decision|bill\b|senate|house of representatives|\bh\.\s?r\.|\bs\.\s?\d", re.I)
+# Words that make a file something other than an adopted law, whatever law it is about: news, explanations, drafts.
+NOT_ADOPTED_LAW = re.compile(
+    r"press[ _-]?release|handbook|newsletter|\bfaq\b|frequently asked|what is|election results|\bresults\b|\bnotice\b|flyer|"
+    r"brochure|presentation|progress|your voice|survey|questionnaire|town[ _-]?hall|meeting|minutes|agenda|\bletter\b|"
+    r"comments|testimony|\breport\b|draft|proposed|red-?lined?|summary|explained|overview|guide\b|starts this week|input", re.I)
 # A resolution that supports, requests or authorizes something is not a law, whatever words follow.
 NOT_LAW_RESOLUTION = re.compile(r"(?i)resolution|\bres\b|\bcllr\b|ecres", re.I)
 NOT_LAW_RESOLUTION_WORDS = re.compile(r"(?i)support|request|authoriz|apply|application|appoint|approv(e|al|ing) (of )?(the )?(contract|budget|grant|lease|agreement)|honor|recogniz|oppos", re.I)
@@ -645,7 +650,9 @@ def classify_one(path: Path, link_text: str, url: str) -> tuple[str, str, str]:
                 break
     if not kind:
         kind, why = "code", "listed with the nation's laws; nothing more in its name"
-    if NOT_LAW_RESOLUTION.search(words) and NOT_LAW_RESOLUTION_WORDS.search(words):
+    if NOT_ADOPTED_LAW.search(words):
+        kind, why = "other", "its name says it is news, an explanation or a draft, not an adopted law"
+    elif NOT_LAW_RESOLUTION.search(words) and NOT_LAW_RESOLUTION_WORDS.search(words):
         kind, why = "other", "a resolution that supports, requests or authorizes something"
     elif re.search(r"(?i)\bbill\b|senate|\bh\.\s?r\.\s?\d|\bs\.\s?\d{2,}", words):
         kind, why = "other", "a bill in Congress, not the nation's law"
@@ -869,14 +876,30 @@ def records_step(args) -> None:
     rows = [row for row in csv.DictReader((out / "classified.csv").open(encoding="utf-8"))]
     sites = {json.loads(line)["site"]: json.loads(line) for line in (out / "sites.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()}
     written: dict[str, dict] = {}
+    # A document another record already cites by the same address is that record's, not a new one.
+    def bare(link: str) -> str:
+        return re.sub(r"^https?://(www\.)?", "", (link or "").replace("%20", " ")).rstrip("/")
+    cited = set()
+    for path in SOURCES.glob("*/*.yaml"):
+        text = path.read_text(encoding="utf-8")
+        if "nation-website-documents" in text:
+            continue
+        found = re.search(r"(?m)^original_link: (.+)$", text)
+        if found:
+            cited.add(bare(found.group(1).strip("'\"")))
     profile_entries: dict[str, list[dict]] = defaultdict(list)
     found_by_nation: dict[str, list[str]] = defaultdict(list)
+    already_by_nation: Counter = Counter()
     for row in rows:
         if row.get("status") != "done" or row.get("kind") not in PROFILE_KIND or row["sha256"] not in stored or row["site"] in NOT_NATION_SITES \
                 or third_party_file(row["url"], row["site"]):
             continue
         key = record_key(row)
         if key in written:
+            continue
+        if bare(row["url"]) in cited:
+            for nation in row["nations"].split(";"):
+                already_by_nation[nation] += 1
             continue
         stored_row = index.get(stored[row["sha256"]], {})
         nations = row["nations"].split(";")
@@ -918,7 +941,16 @@ def records_step(args) -> None:
         # A nation that publishes its whole code as many files gets one entry per file only for constitutions,
         # charters and court rules; its code files are listed as records, and the profile links the page that lists them.
         laws = [entry for entry in entries if entry["kind"] == "law-code"]
-        others = [entry for entry in entries if entry["kind"] != "law-code"]
+        others = []
+        for kind in ("constitution", "corporate-charter", "court-rules"):
+            group = [entry for entry in entries if entry["kind"] == kind]
+            if len(group) > 3:
+                page = Counter(next(r["found_on"] for r in rows if r.get("status") == "done" and encoded(r["url"]) == entry["link"]) for entry in group).most_common(1)[0][0]
+                label = {"constitution": "Constitution documents", "corporate-charter": "Charter documents", "court-rules": "Court rules"}[kind]
+                group = [{**group[0], "title": f"{label} ({len(group)} files on the nation's website)", "link": encoded(page),
+                          "locator": "page of the nation's website that lists them",
+                          "note": f"The page links {len(group)} files of this kind, each kept as its own record (found by script, Unverified)."}]
+            others += group
         if len(laws) > 3:
             pages = Counter(next(r["found_on"] for r in rows if r.get("status") == "done" and encoded(r["url"]) == entry["link"]) for entry in laws)
             page = pages.most_common(1)[0][0]
@@ -928,10 +960,12 @@ def records_step(args) -> None:
         added += add_profile_documents(nation, others + laws)
     for site, result in sorted(sites.items()):
         for nation in [n for n in result["nations"].split(";") if n]:
-            outcome = {"done": "found" if found_by_nation.get(nation) else "not-found", "listed": "not-public",
+            outcome = {"done": "found" if found_by_nation.get(nation) or already_by_nation[nation] else "not-found", "listed": "not-public",
                        "refused": "blocked", "missing": "dead-link", "failed": "error", "skipped": "blocked"}.get(result["status"], "error")
             reason = {
-                "found": f"Read {result['pages']} pages; kept {len(found_by_nation.get(nation, []))} governing documents the site links to.",
+                "found": (f"Read {result['pages']} pages; kept {len(set(found_by_nation[nation]))} governing "
+                          f"document{'' if len(set(found_by_nation[nation])) == 1 else 's'} the site links to." if found_by_nation.get(nation)
+                          else f"Read {result['pages']} pages; every governing document the site links to was already on file under another record."),
                 "not-found": f"Read {result['pages']} pages; the site links no constitution, code or ordinance file the script could see.",
                 "not-public": "The site's terms limit copying, so the files it links were listed, not downloaded; a person should read the terms.",
                 "blocked": f"Not read: {result['note'] or 'the site refused the script'}.",

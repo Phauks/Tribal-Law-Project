@@ -424,15 +424,14 @@ governing_documents:
   as_of: '1939'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
 - kind: law-code
-  title: Tribal code (4 titles and ordinances on the nation's website)
-  link: https://www.kotzebueira.org/ordinance-26-01/
-  source: native-village-of-kotzebue-ordinance-26-01-posting-notice-december-2026-26d05a29
+  title: Download Ordinance 26-01
+  link: https://kotzebueira.b-cdn.net/wp-content/uploads/Ordinance-26-01-Tribal-Council-Structure-and-Elections.pdf
+  source: native-village-of-kotzebue-download-ordinance-26-01-efc8585e
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: page of the nation's website that lists the code
-  note: The page links 4 code titles and ordinances, each kept as its own record (found by script, Unverified);
-    the site serves our copies (decision record 0031).
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

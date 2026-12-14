@@ -551,28 +551,19 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.jamestowntribe.org/govdocs/gov_code.htm) returned
     HTTP 404, so it is not recorded.'
-- kind: court-rules
-  title: Title 19 Rules of Courts
-  link: https://jamestowntribe.org/wp-content/uploads/2018/05/Title_19_Rules_of_Courts_2_25_15.pdf
-  source: jamestown-sklallam-tribe-title-19-rules-of-courts-70de4db4
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: Tribal Constitution
-  link: https://jamestowntribe.org/wp-content/uploads/2024/05/Tribal-Constitution-as-Amended-11-8-22.pdf
-  source: jamestown-sklallam-tribe-tribal-constitution-6dcb017c
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: constitution
   title: Tribal Bylaws
   link: https://jamestowntribe.org/wp-content/uploads/2024/10/Jamestown-S-Klallam-Tribal-Council-Bylaws-9.19.2016.pdf
   source: jamestown-sklallam-tribe-tribal-bylaws-cbd1cb8f
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Title 19 Rules of Courts
+  link: https://jamestowntribe.org/wp-content/uploads/2018/05/Title_19_Rules_of_Courts_2_25_15.pdf
+  source: jamestown-sklallam-tribe-title-19-rules-of-courts-70de4db4
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'

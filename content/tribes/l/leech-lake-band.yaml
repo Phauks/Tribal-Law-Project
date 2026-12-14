@@ -240,24 +240,6 @@ governing_documents:
   locator: Minnesota section, entry 'Leech Lake Band of Ojibwe'
   note: 'Component reservation of the Minnesota Chippewa Tribe: Leech Lake Band. Title is the link text
     in the directory; link not re-checked and may be out of date.'
-- kind: court-rules
-  title: Judicial Code - Rules of Procedure
-  link: https://www.llojibwe.org/court/tcCodes/tc_coTITLE02-RulesofProcedure.pdf
-  source: leech-lake-band-judicial-code-rules-of-procedure-52149c06
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: court-rules
-  title: Juvenile Table of Contents
-  link: https://www.llojibwe.org/court/tcCodes/tc_Title4TableofContents.pdf
-  source: leech-lake-band-juvenile-table-of-contents-28d419ce
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: constitution
   title: constitution revised
   link: https://www.llojibwe.org/government/mctDocs/constitution_revised.pdf
@@ -276,15 +258,33 @@ governing_documents:
   as_of: '2026-12-14'
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Judicial Code - Rules of Procedure
+  link: https://www.llojibwe.org/court/tcCodes/tc_coTITLE02-RulesofProcedure.pdf
+  source: leech-lake-band-judicial-code-rules-of-procedure-52149c06
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Juvenile Table of Contents
+  link: https://www.llojibwe.org/court/tcCodes/tc_Title4TableofContents.pdf
+  source: leech-lake-band-juvenile-table-of-contents-28d419ce
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Tribal code (54 titles and ordinances on the nation's website)
+  title: Tribal code (48 titles and ordinances on the nation's website)
   link: https://www.llojibwe.org/court/tcCodes.html
   source: leech-lake-band-llbo-hazardous-substances-control-act-cca6af88
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
   locator: page of the nation's website that lists the code
-  note: The page links 54 code titles and ordinances, each kept as its own record (found by script, Unverified);
+  note: The page links 48 code titles and ordinances, each kept as its own record (found by script, Unverified);
     the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: peacemaking-program

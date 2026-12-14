@@ -301,6 +301,33 @@ governing_documents:
     in the directory; link not re-checked and may be out of date. Link check 2026-11-21: the link the
     source gives (http://whiteearth.com/community/index.html@page_id=582.html) returned HTTP 404, so it
     is not recorded.'
+- kind: constitution
+  title: Constitution documents (10 files on the nation's website)
+  link: https://www.whiteearth.com/community/community-council-bylaws
+  source: white-earth-band-elbow-lake-community-council-bylaws-opens-in-new-w-c2b62806
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 10 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: court-rules
+  title: White Earth Court of Appeals Rules of Appellate Procedure
+  link: https://www.whiteearth.com/media/pages/divisions/judicial-services/codes-ordinances/495e04e29b-1727297518/appellate.procedure.code.pdf
+  source: white-earth-band-white-earth-court-of-appeals-rules-of-appellate-pr-865c64bb
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: White Earth Rules of Civil Procedure
+  link: https://www.whiteearth.com/media/pages/divisions/judicial-services/codes-ordinances/7241a2d258-1727297553/we-rules-of-civil-procedure.pdf
+  source: white-earth-band-white-earth-rules-of-civil-procedure-f041b816
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

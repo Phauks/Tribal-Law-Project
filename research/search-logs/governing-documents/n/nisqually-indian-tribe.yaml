@@ -13,3 +13,12 @@ searches:
   reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
   records:
   - constitution-and-bylaws-of-the-nisqually-indian-community-of-the-nisqu-library-of-congress-51061512
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.nisqually-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: terms forbid automated access; read by a person before anything more.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

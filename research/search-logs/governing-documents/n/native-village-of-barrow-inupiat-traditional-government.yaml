@@ -1,6 +1,6 @@
 profile: content/tribes/n/native-village-of-barrow-inupiat-traditional-government.yaml
 topic: governing-documents
-status: none-found
+status: found
 last_searched: '2026-12-13'
 searches:
 - date: '2026-12-13'
@@ -11,3 +11,16 @@ searches:
   query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
   outcome: not-found
   reason: Read 1 pages; the site links no constitution, code or ordinance file the script could see.
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://nvb-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 124 pages; kept 4 governing documents the site links to.
+  records:
+  - native-village-of-barrow-inupiat-traditional-government-establishes-the-framework-for-tribal-court-proceed-7d164a9f
+  - native-village-of-barrow-inupiat-traditional-government-nvb-code-of-laws-title-1-court-procedures-bd1c46a3
+  - native-village-of-barrow-inupiat-traditional-government-this-code-sets-the-legal-standards-for-child-welfa-c2d0cea6
+  - native-village-of-barrow-inupiat-traditional-government-tribal-children-s-code-provides-the-legal-framewor-18292537

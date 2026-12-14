@@ -500,32 +500,14 @@ governing_documents:
   locator: Washington section, entry 'Confederated Tribes of the Colville Reservation'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
 - kind: constitution
-  title: Constitution of the Confederated Tribes of the Colville Reservation PDF
-  link: https://static1.squarespace.com/static/572d09c54c2f85ddda868946/t/5cbf795bee6eb054eb5dc416/1556052316113/CONSTITUTION+AND+BY+LAWS.pdf
+  title: Constitution documents (4 files on the nation's website)
+  link: https://www.colvilletribes.com/enrollment
   source: confederated-tribes-of-the-colville-reservation-constitution-of-the-confederated-tribes-of-the-col-f3f7ed1a
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: 8-2 Procedures for Proposing Constitutional Amendments
-  link: https://static1.squarespace.com/static/572d09c54c2f85ddda868946/t/5824b2a2cd0f68cb553abe35/1478800034820/8-2.pdf
-  source: confederated-tribes-of-the-colville-reservation-8-2-procedures-for-proposing-constitutional-amendm-7ba44200
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: 8-1-80 of the CCT Constitution ,
-  link: https://static1.squarespace.com/static/572d09c54c2f85ddda868946/t/63d2e0b7bad7574a07b6e42c/1674764472171/8-1+Membership++July+22+FINAL.pdf
-  source: confederated-tribes-of-the-colville-reservation-8-1-80-of-the-cct-constitution-dc027a6e
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: page of the nation's website that lists them
+  note: The page links 4 files of this kind, each kept as its own record (found by script, Unverified).
 - kind: court-rules
   title: Court of Appeals Court Rules Eff 2023
   link: https://www.colvilletribes.com/s/BRN3C2AF44FF359_002689.pdf
@@ -544,24 +526,15 @@ governing_documents:
   as_of: '2026-12-14'
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: Policy and Bylaws
-  link: https://www.colvilletribes.com/s/DonationPolicyandBylaws1018162.pdf
-  source: confederated-tribes-of-the-colville-reservation-policy-and-bylaws-8fb686d5
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Tribal code (11 titles and ordinances on the nation's website)
+  title: Tribal code (10 titles and ordinances on the nation's website)
   link: https://www.colvilletribes.com/enrollment
   source: confederated-tribes-of-the-colville-reservation-title-8-enrollment-referendums-and-elections-3d691868
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
   locator: page of the nation's website that lists the code
-  note: The page links 11 code titles and ordinances, each kept as its own record (found by script, Unverified);
+  note: The page links 10 code titles and ordinances, each kept as its own record (found by script, Unverified);
     the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: court-of-appeals
