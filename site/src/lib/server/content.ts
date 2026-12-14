@@ -27,12 +27,9 @@ function readText(relativePath: string): string {
 	return readFileSync(path.join(repositoryRoot, relativePath), 'utf8').normalize('NFC');
 }
 
-let captureIndexCache: Record<string, string>[] | undefined;
-
-/** Every row of the capture index (research/capture-index/, a folder of shards), in key order. Empty when the index is missing. */
+/** Every row of the capture index (research/capture-index/, a folder of shards), in key order. Empty when the index is missing. Read afresh each time and not kept: the rows take hundreds of megabytes, and each caller keeps only what it needs. */
 function captureIndexRows(): Record<string, string>[] {
-	captureIndexCache ??= readCaptureIndex(repositoryRoot);
-	return captureIndexCache;
+	return readCaptureIndex(repositoryRoot);
 }
 
 function readYaml<Record>(relativePath: string): Record {
