@@ -63,3 +63,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's search and MODS record were read, not the debate
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260807115455/https://www.govinfo.gov/app/details/CREC-2008-09-26/CREC-2008-09-26-pt1-PgS9660-2
+  captured: '2026-08-07'
