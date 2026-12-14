@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1942-12-30 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250204011142/https://www.govinfo.gov/content/pkg/FR-1942-12-30/pdf/FR-1942-12-30.pdf
+  captured: '2025-02-04'

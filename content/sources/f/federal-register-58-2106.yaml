@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1958-03-21 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250213142119/https://www.govinfo.gov/content/pkg/FR-1958-03-21/pdf/FR-1958-03-21.pdf
+  captured: '2025-02-13'
