@@ -88,7 +88,7 @@ def held_identifiers():
     packages, granules, kinds = set(), set(), collections.Counter()
     for path in sorted((ROOT / "content/sources").glob("*/*.yaml")):
         text = path.read_text(encoding="utf-8")
-        granules.update(re.findall(r"STATUTE-\d+-Pg\d+", text))
+        granules.update(re.findall(r"STATUTE-\d+-Pg[0-9A-Z]+(?:-\d+)?", text))
         record = yaml.load(text, Loader=yaml.CSafeLoader) or {}
         kinds[record.get("kind", "")] += 1
         package = (record.get("legislative") or {}).get("govinfo_package")
