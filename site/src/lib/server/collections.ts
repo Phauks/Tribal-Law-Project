@@ -393,6 +393,15 @@ function indianAffairsManual(): CollectionItem[] {
 		.map((record) => sourceItem(record, (record.citation as { section?: string }).section));
 }
 
+const healthManualCollection = 'Indian Health Manual';
+
+/** The Indian Health Manual's chapters, exhibits and appendices, and the circulars, special general memorandums, transmittal notices and delegations of authority on its site: the Indian Health Service's own policy (scripts/law/indian_health_manual.py). */
+function indianHealthManual(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && (record.citation as { 'collection-title'?: string })['collection-title'] === healthManualCollection)
+		.map((record) => sourceItem(record, (record.citation as { section?: string }).section));
+}
+
 const acknowledgmentOffice = 'U.S. Department of the Interior, Office of Federal Acknowledgment';
 
 /** The Department's documents in each federal acknowledgment petition: proposed findings, final determinations and the rest (scripts/law/acknowledgment_petitions.py). */
@@ -627,6 +636,7 @@ export const collections: Collection[] = [
 		items: () => landCessions().map((cession) => ({ title: `Royce cession ${cession.royce}`, href: `/nations/map?cession=${cession.royce}`, year: cession.dates[0] ? Number(cession.dates[0].slice(0, 4)) : undefined, detail: cession.schedule }))
 	},
 	{ identifier: 'indian-affairs-manual', search: { group: 'law', label: 'Indian Affairs Manual chapter' }, title: 'Indian Affairs Manual', group: 'Federal law', detailHeader: 'Part', sourceKinds: ['federal-agency-document'], items: indianAffairsManual },
+	{ identifier: 'indian-health-manual', search: { group: 'law', label: 'Indian Health Manual document' }, title: 'Indian Health Manual', group: 'Federal law', detailHeader: 'Part or series', sourceKinds: ['federal-agency-document'], items: indianHealthManual },
 
 	// State law
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
