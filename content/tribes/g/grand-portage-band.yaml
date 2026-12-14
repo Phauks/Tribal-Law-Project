@@ -255,6 +255,16 @@ governing_documents:
     Tribe, Minnesota. Listed on the National Indian Law Library page under ''Tribal Constitution'' as:
     "At Minnesota Chippewa Tribe''s website .". Link check 2026-11-21: the link the source gives (http://www.mnchippewatribe.org/pdf/constitution_revised.pdf)
     returned HTTP 404, so it is not recorded.'
+- kind: law-code
+  title: Tribal code (11 titles and ordinances on the nation's website)
+  link: https://www.grandportageband.com/tribal-land-resources/ordinances/
+  source: grand-portage-band-2026-election-ordinance-772864e9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 11 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -1,0 +1,51 @@
+key: federal-register-93-7513
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Substance Abuse Prevention and Treatment Block Grants; Interim Final Rule HUMAN SERVICES
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 17059-17080
+  number: FR Doc. 93-7513
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-03-31/pdf/FR-1993-03-31.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 3
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-03-31/pdf/FR-1993-03-31.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-7513.pdf
+  checksum: 129ff00e01e9b3d4b73fd26e8d6795469cfafdc3afc3c14856851e9f05d4a34e
+  media_type: application/pdf
+  bytes: 25263849
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Substance Abuse Prevention and Treatment Block Grants; Interim Final Rule HUMAN SERVICES, 58 Fed. Reg. 17,059 (Mar. 31, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-31, pages 307-328 of the scan), kept because it is about Indians or tribes (names Indians or tribes 30 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-03-31 by script; not compared with the printed page

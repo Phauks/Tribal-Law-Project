@@ -1,0 +1,55 @@
+key: federal-register-80-1246
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Employee Benefit Plans; Elapsed Time Method of Creating Service
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 2991-3022
+  author:
+  - literal: U.S. Department of Labor
+  number: FR Doc. 80-1246
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-01-15/pdf/FR-1980-01-15.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 1
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-01-15/pdf/FR-1980-01-15.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-1282
+file:
+  storage_key: federal-register/1980/80-1246.pdf
+  checksum: 9ee8f1bf067b5cf4e9e1ee1f13cad46b4df47dbfa1f892fcdfb822abd6e14dd7
+  media_type: application/pdf
+  bytes: 6379611
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Employee Benefit Plans; Elapsed Time Method of Creating Service, 45 Fed. Reg. 2991 (Jan. 15, 1980). Cut from the day''s issue on GovInfo (FR-1980-01-15, pages 165-196 of the scan), kept because it is about Indians or tribes (names Indians or tribes 37 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-01-15 by script; not compared with the printed page

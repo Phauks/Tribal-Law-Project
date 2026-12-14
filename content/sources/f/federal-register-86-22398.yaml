@@ -1,0 +1,55 @@
+key: federal-register-86-22398
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: '35434'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 86-22398
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-10-03/pdf/FR-1986-10-03.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 10
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-10-03/pdf/FR-1986-10-03.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-22454
+file:
+  storage_key: federal-register/1986/86-22398.pdf
+  checksum: 7b3cfd63ccc2088379157e308472012254f24f8bacceb9fe23b7d1561c8595f8
+  media_type: application/pdf
+  bytes: 289733
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 51 Fed. Reg. 35,434 (Oct. 3, 1986). Cut from the day''s issue on GovInfo (FR-1986-10-03, pages 98-98 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-10-03 by script; not compared with the printed page

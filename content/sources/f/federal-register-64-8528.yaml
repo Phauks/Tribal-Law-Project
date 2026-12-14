@@ -1,0 +1,52 @@
+key: federal-register-64-8528
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 8:47 ajn.] Bureau of Indian Affairs FORESTS Notice of Proposed . Rule Making
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '29'
+  page: 12032-12033
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 64-8528
+  URL: https://www.govinfo.gov/content/pkg/FR-1964-08-22/pdf/FR-1964-08-22.pdf
+  issued:
+    date-parts:
+    - - 1964
+      - 8
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1964-08-22/pdf/FR-1964-08-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1964/64-8528.pdf
+  checksum: 3ece4e7241c4a698aa28e16d959e4a18a3e6b149aeeb2b9fcf2a5ae0690aaf8f
+  media_type: application/pdf
+  bytes: 633936
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 8:47 ajn.] Bureau of Indian Affairs FORESTS Notice of Proposed . Rule Making, 29 Fed. Reg. 12,032 (Aug. 22, 1964). Cut from the day''s issue on GovInfo (FR-1964-08-22, pages 40-41 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1964-08-22 by script; not compared with the printed page

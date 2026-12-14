@@ -1,0 +1,50 @@
+key: federal-register-79-16292
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Central and Field Organization Functions
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 30451-30461
+  number: FR Doc. 79-16292
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-05-25/pdf/FR-1979-05-25.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 5
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-05-25/pdf/FR-1979-05-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-16292.pdf
+  checksum: b8e063e50002c140dca5aa153112f3ca2088207168a8447c5548efe026a0dcff
+  media_type: application/pdf
+  bytes: 2840895
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Central and Field Organization Functions, 44 Fed. Reg. 30,451 (May 25, 1979). Cut from the day''s issue on GovInfo (FR-1979-05-25, pages 151-161 of the scan), kept because it is about Indians or tribes (names Indians or tribes 19 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-05-25 by script; not compared with the printed page

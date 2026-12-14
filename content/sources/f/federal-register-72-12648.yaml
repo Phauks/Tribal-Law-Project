@@ -1,0 +1,55 @@
+key: federal-register-72-12648
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: The purpose of this amendment is to clarify the regulations concerning Indian allotments
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '37'
+  page: 16197-16199
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 72-12648
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1972-08-11/pdf/FR-1972-08-11.pdf
+  issued:
+    date-parts:
+    - - 1972
+      - 8
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1972-08-11/pdf/FR-1972-08-11.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-72-12680
+file:
+  storage_key: federal-register/1972/72-12648.pdf
+  checksum: f9afc6fc9030e857531e8504ae16cf19bd1287588ef736ada19c329ab691b3a0
+  media_type: application/pdf
+  bytes: 770034
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: The purpose of this amendment is to clarify the regulations concerning Indian allotments, 37 Fed. Reg. 16,197 (Aug. 11, 1972). Cut from the day''s issue on GovInfo (FR-1972-08-11, pages 37-39 of the scan), kept because it is about Indians or tribes (heading: clarify the regulations concerning Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1972-08-11 by script; not compared with the printed page

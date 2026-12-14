@@ -1,0 +1,53 @@
+key: federal-register-80-18110
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Environmental Policy Act; Revised EDA Directive
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 41028-41045
+  author:
+  - literal: U.S. Department of Commerce
+  number: FR Doc. 80-18110
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-06-17/pdf/FR-1980-06-17.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 6
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-06-17/pdf/FR-1980-06-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-18110.pdf
+  checksum: ca1a87aa7e7fc19a9a7211b55cc06e58dedb69a333635f19fface582b88fbba1
+  media_type: application/pdf
+  bytes: 5388824
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Environmental Policy Act; Revised EDA Directive, 45 Fed. Reg. 41,028 (June 17, 1980). Cut from the day''s issue on GovInfo (FR-1980-06-17, pages 74-91 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-06-17 by script; not compared with the printed page

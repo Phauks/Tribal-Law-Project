@@ -1,0 +1,54 @@
+key: federal-register-93-24429
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Nebraska; Partial Program Adequacy Determination of State/Tribe Municipal Solid Waste Landfill Permit Program
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 3-51821
+  number: FR Doc. 93-24429
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-10-05/pdf/FR-1993-10-05.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 10
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-10-05/pdf/FR-1993-10-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-24432
+- federal-register-93-24446
+file:
+  storage_key: federal-register/1993/93-24429.pdf
+  checksum: 1a611e2b7a818359b1c581217d7f9e7b39c316717c1eddc9b2e0ea8da9c7a67a
+  media_type: application/pdf
+  bytes: 3584743
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Nebraska; Partial Program Adequacy Determination of State/Tribe Municipal Solid Waste Landfill Permit Program, 58 Fed. Reg. 3 (Oct. 5, 1993). Cut from the day''s issue on GovInfo (FR-1993-10-05, pages 73-75 of the scan), kept because it is about Indians or tribes (heading: Determination of State/Tribe Municipal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-10-05 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-84-23214
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: The Indian School Equalization Program
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 34820-34821
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 84-23214
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-09-04/pdf/FR-1984-09-04.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 9
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-09-04/pdf/FR-1984-09-04.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-23335
+file:
+  storage_key: federal-register/1984/84-23214.pdf
+  checksum: 3290c26d15eb3bc9d082dc0f9718c9112bc2a56cf0a8ef4f3116862bad7f69a7
+  media_type: application/pdf
+  bytes: 540798
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: The Indian School Equalization Program, 49 Fed. Reg. 34,820 (Sept. 4, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-04, pages 30-31 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-09-04 by script; not compared with the printed page

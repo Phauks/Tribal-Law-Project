@@ -1,0 +1,55 @@
+key: federal-register-81-34350
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Plan for Use and Distribution of Confederated Tribes of the Colville Reservation Judgment Funds in Dockets 181-C, 342-70 and 343-70 Before the United States Court of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: '58369'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 81-34350
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-12-01/pdf/FR-1981-12-01.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 12
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-12-01/pdf/FR-1981-12-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-34350.pdf
+  checksum: 97be4f25373c7b91ea0c1692b13084cab61a7ae28af62a88b8e6f90b245c322c
+  media_type: application/pdf
+  bytes: 184763
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- confederated-tribes-of-the-colville-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Plan for Use and Distribution of Confederated Tribes of the Colville Reservation Judgment Funds in Dockets 181-C, 342-70 and 343-70 Before the United States Court of, 46 Fed. Reg. 58,369 (Dec. 1, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-01, pages 107-107 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-12-01 by script; not compared with the printed page

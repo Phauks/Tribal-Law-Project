@@ -513,6 +513,25 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://nezperce.org/~code/index.htm) returned HTTP 404, so
     it is not recorded.'
+- kind: court-rules
+  title: Rules of Procedure
+  link: https://nezperce.org/wp-content/uploads/2024/10/2024-10-22-Ch.-2.10-Criminal-Procedures-Re-Arraignment-FINAL.pdf
+  source: nez-perce-tribe-rules-of-procedure-48e10ad6
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (26 titles and ordinances on the nation's website)
+  link: https://nezperce.org/resources/tribal-code/
+  source: nez-perce-tribe-npt-code-title-12-cc44c01e
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 26 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: peacemaking-program
   name: Peacemaker Court

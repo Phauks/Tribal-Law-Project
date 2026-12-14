@@ -1,0 +1,57 @@
+key: federal-register-84-22802
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: '34096'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 84-22802
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-08-28/pdf/FR-1984-08-28.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 8
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-08-28/pdf/FR-1984-08-28.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-22864
+file:
+  storage_key: federal-register/1984/84-22802.pdf
+  checksum: 0517adb165d5deb80a757ff77091e89ed1d325b9215a345b102fa57455b2594e
+  media_type: application/pdf
+  bytes: 274108
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- native-village-of-tanana
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 49 Fed. Reg. 34,096 (Aug. 28, 1984). Cut from the day''s issue on GovInfo (FR-1984-08-28, pages 116-116 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-08-28 by script; not compared with the printed page

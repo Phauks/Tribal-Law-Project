@@ -1,0 +1,57 @@
+key: federal-register-92-10608
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Property Suitable as Facilities to Assist the Homeless
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 19917-19928
+  author:
+  - literal: U.S. Department of Housing and Urban Developm Ent
+  number: FR Doc. 92-10608
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-05-08/pdf/FR-1992-05-08.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 5
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-05-08/pdf/FR-1992-05-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-10739
+- federal-register-92-10762
+- federal-register-92-10781-again
+file:
+  storage_key: federal-register/1992/92-10608.pdf
+  checksum: c0ae51591b3d029f5740cd26ff08ce05d816ddbe55a8d41c421e699664544189
+  media_type: application/pdf
+  bytes: 12578571
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Property Suitable as Facilities to Assist the Homeless, 57 Fed. Reg. 19,917 (May 8, 1992). Cut from the day''s issue on GovInfo (FR-1992-05-08, pages 137-148 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-05-08 by script; not compared with the printed page

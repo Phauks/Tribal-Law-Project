@@ -232,6 +232,15 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At Tribe''s
     website .". Link check 2026-11-21: the link the source gives (https://www.lvpaiutetribe.com/tribal-court)
     returned HTTP 404, so it is not recorded.'
+- kind: law-code
+  title: Code Blue
+  link: https://www.lvpaiutetribe.com/_files/ugd/5d28dc_fdaba1ed588048f691738fd92bae81c1.pdf
+  source: las-vegas-tribe-of-paiute-indians-of-the-las-vegas-indian-co-code-blue-395de795
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

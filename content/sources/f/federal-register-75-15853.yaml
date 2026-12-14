@@ -1,0 +1,51 @@
+key: federal-register-75-15853
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Minority Business Enterprise Programs
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 25674-25676
+  number: FR Doc. 75-15853
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-06-18/pdf/FR-1975-06-18.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 6
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-06-18/pdf/FR-1975-06-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-15853.pdf
+  checksum: 04507e8bf4173adaf566427a206c30b33aee729c7761c469bfa7766924d42b4b
+  media_type: application/pdf
+  bytes: 558278
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Minority Business Enterprise Programs, 40 Fed. Reg. 25,674 (June 18, 1975). Cut from the day''s issue on GovInfo (FR-1975-06-18, pages 24-26 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-06-18 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-90-17383
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Debt Settlement— Community and Business Programs
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '30196'
+  number: FR Doc. 90-17383
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-07-25/pdf/FR-1990-07-25.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 7
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-07-25/pdf/FR-1990-07-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1990/90-17383.pdf
+  checksum: a6def64a5cc31cd9dbfcfa28c86fb4f79b9c5f8680b6905a82e90bb7523b1a2a
+  media_type: application/pdf
+  bytes: 1129900
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Debt Settlement— Community and Business Programs, 55 Fed. Reg. 30,196 (July 25, 1990). Cut from the day''s issue on GovInfo (FR-1990-07-25, pages 18-18 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-07-25 by script; not compared with the printed page

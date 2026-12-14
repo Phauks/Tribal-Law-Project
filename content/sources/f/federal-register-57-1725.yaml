@@ -1,0 +1,53 @@
+key: federal-register-57-1725
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 186— Leasing of Tribal Lands for Mining Part 195— Leasing of Lands in Crow I ndian Reservation , Montana , for Mining
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '22'
+  page: 1429-1430
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 57-1725
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1957-03-07/pdf/FR-1957-03-07.pdf
+  issued:
+    date-parts:
+    - - 1957
+      - 3
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1957-03-07/pdf/FR-1957-03-07.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1957/57-1725.pdf
+  checksum: 5fc114c7f028f69088cd4093c4345a4d2d08477de44103f47163e50c953b0f82
+  media_type: application/pdf
+  bytes: 577443
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 186— Leasing of Tribal Lands for Mining Part 195— Leasing of Lands in Crow I ndian Reservation , Montana , for Mining, 22 Fed. Reg. 1429 (Mar. 7, 1957). Cut from the day''s issue on GovInfo (FR-1957-03-07, pages 3-4 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1957-03-07 by script; not compared with the printed page

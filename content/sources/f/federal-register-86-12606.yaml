@@ -1,0 +1,53 @@
+key: federal-register-86-12606
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Consolidated Edison Co. of New York; Withdrawal of Application for Amendment to Facility Operating License
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 20385-1986
+  number: FR Doc. 86-12606
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-06-04/pdf/FR-1986-06-04.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 6
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-06-04/pdf/FR-1986-06-04.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-12630
+file:
+  storage_key: federal-register/1986/86-12606.pdf
+  checksum: eccdeab84c4f20be340e6a19da19f3572f11fff5d479213cbe14034fc6d968d0
+  media_type: application/pdf
+  bytes: 542813
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Consolidated Edison Co. of New York; Withdrawal of Application for Amendment to Facility Operating License, 51 Fed. Reg. 20,385 (June 4, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-04, pages 149-150 of the scan), kept because it is about Indians or tribes (heading: amendment application of the Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-06-04 by script; not compared with the printed page

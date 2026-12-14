@@ -1,0 +1,54 @@
+key: federal-register-85-15390
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Fish and Wildlife Service Endangered and Threatened Wildlife and Plants; Final Rule T o Determine Astragalus Humillimus To Be Endangered
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 26568-26572
+  number: FR Doc. 85-15390
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-06-27/pdf/FR-1985-06-27.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 6
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-06-27/pdf/FR-1985-06-27.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-15425
+- federal-register-85-15426
+file:
+  storage_key: federal-register/1985/85-15390.pdf
+  checksum: 03d8f81525286edf939cd1efca2d1d6453df7ee51357fc9e93ff83fbb39836a8
+  media_type: application/pdf
+  bytes: 910137
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fish and Wildlife Service Endangered and Threatened Wildlife and Plants; Final Rule T o Determine Astragalus Humillimus To Be Endangered, 50 Fed. Reg. 26,568 (June 27, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-27, pages 40-44 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-06-27 by script; not compared with the printed page

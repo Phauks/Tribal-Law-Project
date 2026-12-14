@@ -1,0 +1,52 @@
+key: federal-register-40-1242
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 21— L o ans to India nC hartered Corporations AMENDMENT OF REGULATIONS GOVERNING
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '5'
+  page: 1194-1198
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 40-1242
+  URL: https://www.govinfo.gov/content/pkg/FR-1940-03-28/pdf/FR-1940-03-28.pdf
+  issued:
+    date-parts:
+    - - 1940
+      - 3
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1940-03-28/pdf/FR-1940-03-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1940/40-1242.pdf
+  checksum: 9fedeb5fb0b4813cf721b514121a2386a6b9e57ec5f6162db753a88667365943
+  media_type: application/pdf
+  bytes: 1643874
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 21— L o ans to India nC hartered Corporations AMENDMENT OF REGULATIONS GOVERNING, 5 Fed. Reg. 1194 (Mar. 28, 1940). Cut from the day''s issue on GovInfo (FR-1940-03-28, pages 2-6 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1940-03-28 by script; not compared with the printed page

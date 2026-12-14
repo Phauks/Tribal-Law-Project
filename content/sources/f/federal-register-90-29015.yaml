@@ -1,0 +1,51 @@
+key: federal-register-90-29015
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Register of Historic Places; Notification of Pending Nominations Nominations for the follow ing properties being considered for listing in the National Register w ere received by
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 51165-51167
+  number: FR Doc. 90-29015
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-12-12/pdf/FR-1990-12-12.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 12
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-12-12/pdf/FR-1990-12-12.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1990/90-29015.pdf
+  checksum: 4a7f06813ed2ab2b542ab85c8510e3c0a6b84b13d962edaa37ea6650484cfd0a
+  media_type: application/pdf
+  bytes: 3620750
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Register of Historic Places; Notification of Pending Nominations Nominations for the follow ing properties being considered for listing in the National Register w ere received by, 55 Fed. Reg. 51,165 (Dec. 12, 1990). Cut from the day''s issue on GovInfo (FR-1990-12-12, pages 77-79 of the scan), kept because it is about Indians or tribes (names Indians or tribes 83 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-12-12 by script; not compared with the printed page

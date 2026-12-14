@@ -1,0 +1,55 @@
+key: federal-register-93-17701
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Adolescent Health Centers for American Indians/Alaska Natives; Grant Application Announcement
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 93-17701
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-07-26/pdf/FR-1993-07-26.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 7
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-07-26/pdf/FR-1993-07-26.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-17712
+- federal-register-93-17716
+file:
+  storage_key: federal-register/1993/93-17701.pdf
+  checksum: c1d587620b1f8ff2e5b7103811fb210931a51cd08b0d31abc7365569ad3745b8
+  media_type: application/pdf
+  bytes: 2204669
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Adolescent Health Centers for American Indians/Alaska Natives; Grant Application Announcement, 58 Fed. Reg. (July 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-26, pages 210-211 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-07-26 by script; not compared with the printed page

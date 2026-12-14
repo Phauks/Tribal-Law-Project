@@ -1,0 +1,51 @@
+key: federal-register-92-9858
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Eariy Intervention Program for Infants and Toddlers With Disabilities; Proposed Rulemaking RIN 1820-AA97 Early Intervention Program for Infants
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 18983-19012
+  number: FR Doc. 92-9858
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-05-01/pdf/FR-1992-05-01.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 5
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-05-01/pdf/FR-1992-05-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-9858.pdf
+  checksum: 9b85528045f8b445203e6b172ae0a2a46193567406a042b72d0aed12ee42e017
+  media_type: application/pdf
+  bytes: 33241801
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Eariy Intervention Program for Infants and Toddlers With Disabilities; Proposed Rulemaking RIN 1820-AA97 Early Intervention Program for Infants, 57 Fed. Reg. 18,983 (May 1, 1992). Cut from the day''s issue on GovInfo (FR-1992-05-01, pages 197-226 of the scan), kept because it is about Indians or tribes (names Indians or tribes 50 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-05-01 by script; not compared with the printed page

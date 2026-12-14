@@ -1,0 +1,53 @@
+key: federal-register-80-9564
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Application for Preliminary Permit
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 21020-21021
+  number: FR Doc. 80-9564
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-31/pdf/FR-1980-03-31.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-31/pdf/FR-1980-03-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-9635
+file:
+  storage_key: federal-register/1980/80-9564.pdf
+  checksum: 15695ea07cc247ecf948f36e35ab2224f5740b6a9530eea3bd192b7eff839c96
+  media_type: application/pdf
+  bytes: 639051
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Application for Preliminary Permit, 45 Fed. Reg. 21,020 (Mar. 31, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-31, pages 258-259 of the scan), kept because it is about Indians or tribes (heading: Passamaquoddy Tribal Council;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-31 by script; not compared with the printed page

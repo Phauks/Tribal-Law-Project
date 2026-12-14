@@ -1,0 +1,54 @@
+key: federal-register-92-15046
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 5 7 , N o . 1 2 5 / Monday , June 2 9 , 1 9 9 2 / Sunshine Act Meetings Corrections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 28906-28943
+  number: FR Doc. 92-15046
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-06-29/pdf/FR-1992-06-29.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 6
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-06-29/pdf/FR-1992-06-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-15155
+- federal-register-92-15173
+file:
+  storage_key: federal-register/1992/92-15046.pdf
+  checksum: 1a5e2bc91c1096bd08c57105a3c55a71252c5ce68f33428e61ba7179dfcf8e0e
+  media_type: application/pdf
+  bytes: 38975129
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 5 7 , N o . 1 2 5 / Monday , June 2 9 , 1 9 9 2 / Sunshine Act Meetings Corrections, 57 Fed. Reg. 28,906 (June 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-06-29, pages 140-177 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-06-29 by script; not compared with the printed page

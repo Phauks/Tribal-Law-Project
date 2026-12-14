@@ -1,0 +1,55 @@
+key: federal-register-46-18106
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: VOLUME 11 Regulations Part 01— Org anizatio n and Procedure
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '11'
+  page: '11637'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 46-18106
+  URL: https://www.govinfo.gov/content/pkg/FR-1946-10-09/pdf/FR-1946-10-09.pdf
+  issued:
+    date-parts:
+    - - 1946
+      - 10
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1946-10-09/pdf/FR-1946-10-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-46-18108
+- federal-register-46-18109
+file:
+  storage_key: federal-register/1946/46-18106.pdf
+  checksum: 22ec9fe35fe6190106a94d44c1be98ff405a4dc9bd6689b260b70bc400619ccf
+  media_type: application/pdf
+  bytes: 36438102
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: VOLUME 11 Regulations Part 01— Org anizatio n and Procedure, 11 Fed. Reg. 11,637 (Oct. 9, 1946). Cut from the day''s issue on GovInfo (FR-1946-10-09, pages 1-1 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1946-10-09 by script; not compared with the printed page

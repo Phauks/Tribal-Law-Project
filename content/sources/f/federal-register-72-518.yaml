@@ -1,0 +1,53 @@
+key: federal-register-72-518
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 137, see 25 U.S.C. 355nt (1970) ; Act of May 27, sponsibilities of the Secretary not nec­ (1970); Act of June 14, 1918, ch. 101, 40 Stat. such as escheat of estates of deceased
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '37'
+  page: 535-542
+  author:
+  - literal: U.S. Department of the Interior 1908, Ch. 199, 35 Stat. 312, See 25 U.S.C. 355Nt Essarily Involving State Court Functions
+  number: FR Doc. 72-518
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1972-01-13/pdf/FR-1972-01-13.pdf
+  issued:
+    date-parts:
+    - - 1972
+      - 1
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1972-01-13/pdf/FR-1972-01-13.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1972/72-518.pdf
+  checksum: f9cffb85e1ef78b270f9fb91e4f393ae1d68b619428b698e20ea6c9e16677b76
+  media_type: application/pdf
+  bytes: 2330432
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 137, see 25 U.S.C. 355nt (1970) ; Act of May 27, sponsibilities of the Secretary not nec­ (1970); Act of June 14, 1918, ch. 101, 40 Stat. such as escheat of estates of deceased, 37 Fed. Reg. 535 (Jan. 13, 1972). Cut from the day''s issue on GovInfo (FR-1972-01-13, pages 21-28 of the scan), kept because it is about Indians or tribes (names Indians or tribes 33 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1972-01-13 by script; not compared with the printed page

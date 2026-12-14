@@ -1,0 +1,51 @@
+key: federal-register-80-4594
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 9770-9793
+  number: FR Doc. 80-4594
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-02-13/pdf/FR-1980-02-13.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 2
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-02-13/pdf/FR-1980-02-13.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-4594.pdf
+  checksum: 0cb62960546c1650b43518c307acbfd42b1098183eec176994bd6e4a7e3ef62b
+  media_type: application/pdf
+  bytes: 7572596
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 45 Fed. Reg. 9770 (Feb. 13, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-13, pages 52-75 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-02-13 by script; not compared with the printed page

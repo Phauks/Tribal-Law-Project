@@ -1,0 +1,57 @@
+key: federal-register-77-34935
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Na tiv e Claim * Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 61896-61899
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 77-34935
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-12-07/pdf/FR-1977-12-07.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 12
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-12-07/pdf/FR-1977-12-07.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-77-34990
+file:
+  storage_key: federal-register/1977/77-34935.pdf
+  checksum: 88931e07d0b76868d0d02d0bbf0172ee990b44218fcdc1497c2c51097502924e
+  media_type: application/pdf
+  bytes: 1229989
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- native-village-of-karluk
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Na tiv e Claim * Selection, 42 Fed. Reg. 61,896 (Dec. 7, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-07, pages 60-63 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-12-07 by script; not compared with the printed page

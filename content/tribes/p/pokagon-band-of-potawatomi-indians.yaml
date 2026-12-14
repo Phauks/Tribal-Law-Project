@@ -630,6 +630,34 @@ governing_documents:
   as_of: '2022'
   locator: Indiana section, entry 'Pokagon Band of Potawatomi Indians'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: constitution
+  title: Pokagon Band Constitution
+  link: https://www.pokagonband-nsn.gov/wp-content/uploads/2023/04/tribal-constitution.pdf
+  source: pokagon-band-of-potawatomi-indians-pokagon-band-constitution-099813bc
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Court rules (11 files on the nation's website)
+  link: https://www.pokagonband-nsn.gov/government/tribal-courts/court-rules/
+  source: pokagon-band-of-potawatomi-indians-chapter-1-procedures-for-adoption-of-court-rules-u-2c27bd36
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 11 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: law-code
+  title: Tribal code (10 titles and ordinances on the nation's website)
+  link: https://www.pokagonband-nsn.gov/departments/housing-community-development/housing-programs/
+  source: pokagon-band-of-potawatomi-indians-educational-release-1b3f8510
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 10 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

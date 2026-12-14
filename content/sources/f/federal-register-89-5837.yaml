@@ -1,0 +1,54 @@
+key: federal-register-89-5837
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Unified Agenda of Federal Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 16575-16598
+  number: FR Doc. 89-5837
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-04-24/pdf/FR-1989-04-24.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 4
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-04-24/pdf/FR-1989-04-24.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-6178
+- federal-register-89-7105
+- federal-register-89-7775
+file:
+  storage_key: federal-register/1989/89-5837.pdf
+  checksum: 9b13df2726b2d6927553be9ff43fa9915f03bdcd640c31368dae7dff14ba1a06
+  media_type: application/pdf
+  bytes: 5048266
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Unified Agenda of Federal Regulations, 54 Fed. Reg. 16,575 (Apr. 24, 1989). Cut from the day''s issue on GovInfo (FR-1989-04-24, pages 259-282 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-04-24 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-83-18896
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Defense Acquisition Regulation; Final Rule Defense Acquisition Regulation
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 28823-28943
+  number: FR Doc. 83-18896
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-06-23/pdf/FR-1983-06-23.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 6
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-06-23/pdf/FR-1983-06-23.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1983/83-18896.pdf
+  checksum: 60f166b8b80218d4311fa4b219c7d58bcb7589ece1dbddbf8cafc968d0d4814d
+  media_type: application/pdf
+  bytes: 16582211
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Defense Acquisition Regulation; Final Rule Defense Acquisition Regulation, 48 Fed. Reg. 28,823 (June 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-06-23, pages 213-333 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-06-23 by script; not compared with the printed page

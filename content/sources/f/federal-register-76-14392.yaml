@@ -1,0 +1,53 @@
+key: federal-register-76-14392
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Law Enforcement Assistance Administration NATIONAL ADVISORY COMMITTEE ON CRIMINAL JUSTICE STANDARDS AND GOALS
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 20428-20429
+  number: FR Doc. 76-14392
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-05-18/pdf/FR-1976-05-18.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 5
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-05-18/pdf/FR-1976-05-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1976/76-14392.pdf
+  checksum: 98f24fb2287c7b880cb4cec374344e5864207cb77ffeb253d4ed38a6dfcec8a5
+  media_type: application/pdf
+  bytes: 594107
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Law Enforcement Assistance Administration NATIONAL ADVISORY COMMITTEE ON CRIMINAL JUSTICE STANDARDS AND GOALS, 41 Fed. Reg. 20,428 (May 18, 1976). Cut from the day''s issue on GovInfo (FR-1976-05-18, pages 50-51 of the scan), kept because it is about Indians or tribes (names Indians or tribes 35 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-05-18 by script; not compared with the printed page

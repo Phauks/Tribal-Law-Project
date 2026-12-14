@@ -1,0 +1,51 @@
+key: federal-register-89-17789
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Cooperative Agreement to Support Healthy Cities and Implementation of the Year 2000 National Health Objectives for Special Populations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 31578-31582
+  number: FR Doc. 89-17789
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-07-31/pdf/FR-1989-07-31.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 7
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-07-31/pdf/FR-1989-07-31.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-17789.pdf
+  checksum: 80c2c49441b5e3fe1d11928f69a17890b15e45e0f268164faad1a0c3fffbbfac
+  media_type: application/pdf
+  bytes: 1425059
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Cooperative Agreement to Support Healthy Cities and Implementation of the Year 2000 National Health Objectives for Special Populations, 54 Fed. Reg. 31,578 (July 31, 1989). Cut from the day''s issue on GovInfo (FR-1989-07-31, pages 94-98 of the scan), kept because it is about Indians or tribes (heading: Native Americans.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-07-31 by script; not compared with the printed page

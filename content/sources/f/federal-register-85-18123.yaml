@@ -1,0 +1,57 @@
+key: federal-register-85-18123
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection; Beaver Kwit’chin Corp. *
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: '31043'
+  number: FR Doc. 85-18123
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-07-31/pdf/FR-1985-07-31.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 7
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-07-31/pdf/FR-1985-07-31.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-18124
+- federal-register-85-18125
+- federal-register-85-18127
+- federal-register-85-18128
+- federal-register-85-18128-again
+file:
+  storage_key: federal-register/1985/85-18123.pdf
+  checksum: 3ffbd1793f0f3a2a49d618a220aab4cc0fec452aa687dcc8e69097041c535942
+  media_type: application/pdf
+  bytes: 170011
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection; Beaver Kwit’chin Corp. *, 50 Fed. Reg. 31,043 (July 31, 1985). Cut from the day''s issue on GovInfo (FR-1985-07-31, pages 127-127 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection; Beaver). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-07-31 by script; not compared with the printed page

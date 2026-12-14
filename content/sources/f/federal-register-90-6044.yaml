@@ -1,0 +1,52 @@
+key: federal-register-90-6044
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Food and Nutrition Service Special Supplemental Food Program for Women, Infants and Children (WIC); Food Cost Containment Requirements
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 9709-9719
+  author:
+  - literal: U.S. Department of Agriculture
+  number: FR Doc. 90-6044
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-03-15/pdf/FR-1990-03-15.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 3
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-03-15/pdf/FR-1990-03-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1990/90-6044.pdf
+  checksum: da74aa7b1c40398b1ef31cc08313f9e3b22f98ac028b1ad990917a3c7a5c7058
+  media_type: application/pdf
+  bytes: 13956705
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Food and Nutrition Service Special Supplemental Food Program for Women, Infants and Children (WIC); Food Cost Containment Requirements, 55 Fed. Reg. 9709 (Mar. 15, 1990). Cut from the day''s issue on GovInfo (FR-1990-03-15, pages 9-19 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-03-15 by script; not compared with the printed page

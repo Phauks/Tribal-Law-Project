@@ -1,0 +1,51 @@
+key: yavapai-apache-nation-of-the-camp-verde-indian-reservation-amendment-to-the-yan-rules-of-civil-procedure-to-a-3ae96f46
+kind: tribal-code
+citation:
+  type: legislation
+  title: AMENDMENT-TO-THE-YAN-RULES-OF-CIVIL-PROCEDURE-TO-AUTHORIZE-SERVICE-BY-ELECTRONIC-MAIL.pdf
+  author:
+  - literal: Yavapai-Apache Nation of the Camp Verde Indian Reservation, Arizona
+  URL: https://yavapai-apache.org/wp-content/uploads/2026/05/AMENDMENT-TO-THE-YAN-RULES-OF-CIVIL-PROCEDURE-TO-AUTHORIZE-SERVICE-BY-ELECTRONIC-MAIL.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://yavapai-apache.org/wp-content/uploads/2026/05/AMENDMENT-TO-THE-YAN-RULES-OF-CIVIL-PROCEDURE-TO-AUTHORIZE-SERVICE-BY-ELECTRONIC-MAIL.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: tribal-law/nation-sites/yavapai-apache-nation-of-the-camp-verde-indian-reservation/3ae96f46c12184f3.pdf
+  checksum: 3ae96f46c12184f38db8cd9c9a90c8dcf539206b602cf57d0bc17eae14c0723b
+  media_type: application/pdf
+  bytes: 1979398
+rights:
+  status: no-permission-needed
+  basis: fact-only
+  basis_note: A Native nation's own law, published on its website. Facts are recorded from it, and the copy is served
+    on this site (decision record 0031); the nation can ask to have it taken down.
+  redistribution: true
+tribes:
+- yavapai-apache-nation-of-the-camp-verde-indian-reservation
+jurisdictions:
+- level: tribal
+topics:
+- nation-website-documents
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-nation-sites
+notes: 'Found on the nation''s own website: the page https://yavapai-apache.org/documents/rules-of-civil-procedure/
+  links to it as "AMENDMENT-TO-THE-YAN-RULES-OF-CIVIL-PROCEDURE-TO-AUTHORIZE-SERVICE-BY-ELECTRONIC-MAIL.pdf". Generated
+  by scripts/law/nation_site_documents.py; the kind (code) and title were taken from the link and the document''s
+  opening text by script, and nobody has read the document against the record yet (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/nation_site_documents.py
+  date: '2026-12-14'
+  checks:
+  - check: listing
+    result: missing
+    detail: Kind and title read by script (listed with the nation's laws; nothing more in its name; no text layer
+      (scan or unreadable)); the document was not read

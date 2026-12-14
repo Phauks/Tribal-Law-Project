@@ -1,0 +1,51 @@
+key: federal-register-79-26558
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Santa Fe Energy Co., ODC Tribal Gulf Ute No. 3-9, JD79-11745; Preliminary Finding Regarding State of Wyoming Office Determination Issued August 17,1979
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '50095'
+  number: FR Doc. 79-26558
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-08-27/pdf/FR-1979-08-27.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 8
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-08-27/pdf/FR-1979-08-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-26558.pdf
+  checksum: 06452bdd430b71ce7e27ada1d20eb7f8f6db44bd2e306b6b3bb40f309ed6b581
+  media_type: application/pdf
+  bytes: 289622
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Santa Fe Energy Co., ODC Tribal Gulf Ute No. 3-9, JD79-11745; Preliminary Finding Regarding State of Wyoming Office Determination Issued August 17,1979, 44 Fed. Reg. 50,095 (Aug. 27, 1979). Cut from the day''s issue on GovInfo (FR-1979-08-27, pages 77-77 of the scan), kept because it is about Indians or tribes (heading: Santa Fe Energy Co., ODC Tribal Gulf). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-08-27 by script; not compared with the printed page

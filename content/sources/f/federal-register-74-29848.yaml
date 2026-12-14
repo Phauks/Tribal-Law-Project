@@ -1,0 +1,51 @@
+key: federal-register-74-29848
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: NAVAJO INDIANS Feed Grain Donations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: '44264'
+  number: FR Doc. 74-29848
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-12-23/pdf/FR-1974-12-23.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 12
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-12-23/pdf/FR-1974-12-23.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1974/74-29848.pdf
+  checksum: 2139aa700585759a8d66c8d164037f33ee30b6c6a708727aa9e0434eba0ac77c
+  media_type: application/pdf
+  bytes: 282319
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: NAVAJO INDIANS Feed Grain Donations, 39 Fed. Reg. 44,264 (Dec. 23, 1974). Cut from the day''s issue on GovInfo (FR-1974-12-23, pages 82-82 of the scan), kept because it is about Indians or tribes (heading: NAVAJO INDIANS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-12-23 by script; not compared with the printed page

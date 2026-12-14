@@ -1,0 +1,54 @@
+key: federal-register-91-27439
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Availability of Fiscal Year 1992 Special Tribal Court Funds; Notice Bureau of Indian Affairs Availability of Fiscal Year 1992 Special Tribal Court Funds
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 58152-58155
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 91-27439
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-11-15/pdf/FR-1991-11-15.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 11
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-11-15/pdf/FR-1991-11-15.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-27470
+file:
+  storage_key: federal-register/1991/91-27439.pdf
+  checksum: 0269ad4ed3f4ea37185879fd0c0bdd3cec098fe9fababef25e7fd85d44267e99
+  media_type: application/pdf
+  bytes: 3570702
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Availability of Fiscal Year 1992 Special Tribal Court Funds; Notice Bureau of Indian Affairs Availability of Fiscal Year 1992 Special Tribal Court Funds, 56 Fed. Reg. 58,152 (Nov. 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-15, pages 192-195 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-11-15 by script; not compared with the printed page

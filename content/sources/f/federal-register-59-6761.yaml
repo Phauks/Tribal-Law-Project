@@ -1,0 +1,53 @@
+key: federal-register-59-6761
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Ordinance Relating to Liquor Laws
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: 6656-6657
+  number: FR Doc. 59-6761
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-08-15/pdf/FR-1959-08-15.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 8
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-08-15/pdf/FR-1959-08-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1959/59-6761.pdf
+  checksum: c88941e17d1fea2ca7fd8f5c7c06e4dbaf653e214f379d9b7dacdbc184a43052
+  media_type: application/pdf
+  bytes: 549524
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- tulalip-tribes-of-washington
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Ordinance Relating to Liquor Laws, 24 Fed. Reg. 6656 (Aug. 15, 1959). Cut from the day''s issue on GovInfo (FR-1959-08-15, pages 22-23 of the scan), kept because it is about Indians or tribes (heading: TULALIP INDIAN RESERVATION). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-08-15 by script; not compared with the printed page

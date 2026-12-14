@@ -1,0 +1,53 @@
+key: federal-register-86-25824
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Oceanic and Atmospheric Administration Fraser River SoCkeye and Pink Salmon Fisheries; Inseason Orders
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 41509-41511
+  number: FR Doc. 86-25824
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-11-17/pdf/FR-1986-11-17.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 11
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-11-17/pdf/FR-1986-11-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-25895
+file:
+  storage_key: federal-register/1986/86-25824.pdf
+  checksum: 0d7cbd3bc4327ea839eb36952575a92aae59bcacc1c4c11edb514ff01f4afeb2
+  media_type: application/pdf
+  bytes: 631956
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Fraser River SoCkeye and Pink Salmon Fisheries; Inseason Orders, 51 Fed. Reg. 41,509 (Nov. 17, 1986). Cut from the day''s issue on GovInfo (FR-1986-11-17, pages 47-49 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-11-17 by script; not compared with the printed page

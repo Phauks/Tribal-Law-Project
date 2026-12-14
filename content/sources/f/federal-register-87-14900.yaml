@@ -1,0 +1,56 @@
+key: federal-register-87-14900
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Preliminary Determination of Funds Available for Realiotment
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: '24533'
+  author:
+  - literal: U.S. Department of Health and Human Services
+  number: FR Doc. 87-14900
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-07-01/pdf/FR-1987-07-01.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 7
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-07-01/pdf/FR-1987-07-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-14900.pdf
+  checksum: 6fd5bb7a4adb3cad9246b4129b94f2d3239005fe8e573607b2a187d4452681e3
+  media_type: application/pdf
+  bytes: 289499
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- narragansett-indian-tribe
+- delaware-tribe-of-indians
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Preliminary Determination of Funds Available for Realiotment, 52 Fed. Reg. 24,533 (July 1, 1987). Cut from the day''s issue on GovInfo (FR-1987-07-01, pages 99-99 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-07-01 by script; not compared with the printed page

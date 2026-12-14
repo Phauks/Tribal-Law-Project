@@ -1,0 +1,51 @@
+key: federal-register-79-14558
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Sunshine Act Meetings 552b(e)(3). CONTENTS Items Civil Aeronautics Board......................... 1 ,2
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 27805-27848
+  number: FR Doc. 79-14558
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-05-11/pdf/FR-1979-05-11.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 5
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-05-11/pdf/FR-1979-05-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-14558.pdf
+  checksum: 1172506f464be923bdf4e99b039851d03b454e3db6915619f137192a2ec499df
+  media_type: application/pdf
+  bytes: 11705029
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CONTENTS Items Civil Aeronautics Board......................... 1 ,2, 44 Fed. Reg. 27,805 (May 11, 1979). Cut from the day''s issue on GovInfo (FR-1979-05-11, pages 179-222 of the scan), kept because it is about Indians or tribes (names Indians or tribes 571 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-05-11 by script; not compared with the printed page

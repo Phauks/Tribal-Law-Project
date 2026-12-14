@@ -1,0 +1,55 @@
+key: federal-register-86-964-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Eradication of Cannabis on Non- Federal and Indian Lands in the Contiguous United States and Hawaii; Availability of a Supplement to the Draft Programmatic Environmental
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: '2443'
+  author:
+  - literal: U.S. Department of Ju Stic E
+  number: FR Doc. 86-964
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-01-16/pdf/FR-1986-01-16.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 1
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-01-16/pdf/FR-1986-01-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-965
+file:
+  storage_key: federal-register/1986/86-964-again.pdf
+  checksum: 15ed19ae99afcccb8f2123ef5fce0b877c8994c2ceb0561c9dfe493cec09243a
+  media_type: application/pdf
+  bytes: 289947
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Eradication of Cannabis on Non- Federal and Indian Lands in the Contiguous United States and Hawaii; Availability of a Supplement to the Draft Programmatic Environmental, 51 Fed. Reg. 2443 (Jan. 16, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-16, pages 115-115 of the scan), kept because it is about Indians or tribes (heading: Federal and Indian Lands in the). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-01-16 by script; not compared with the printed page

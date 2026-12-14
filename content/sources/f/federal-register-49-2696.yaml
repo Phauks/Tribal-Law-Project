@@ -1,0 +1,53 @@
+key: federal-register-49-2696
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 130— Operation and Maintenanc eC harges WIND RIVER INDIAN IRRIGATION PROJECT, WYOMING
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '14'
+  page: '1707'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 49-2696
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1949-04-09/pdf/FR-1949-04-09.pdf
+  issued:
+    date-parts:
+    - - 1949
+      - 4
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1949-04-09/pdf/FR-1949-04-09.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1949/49-2696.pdf
+  checksum: 30e39cb9d24c93a4620726a43040ebc1a3f20be7c219392cb904021c4644405e
+  media_type: application/pdf
+  bytes: 350284
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 130— Operation and Maintenanc eC harges WIND RIVER INDIAN IRRIGATION PROJECT, WYOMING, 14 Fed. Reg. 1707 (Apr. 9, 1949). Cut from the day''s issue on GovInfo (FR-1949-04-09, pages 5-5 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1949-04-09 by script; not compared with the printed page

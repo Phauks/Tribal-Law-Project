@@ -1,0 +1,52 @@
+key: federal-register-76-36911
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 213.3141 National Labor Relations Board. 213.3301b Revocation 6f exceptions. COMMISSION 213.3303 Executive Office of the President; States. 2138304 Department of State
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 55147-55171
+  author:
+  - literal: U.S. Department of State
+  number: FR Doc. 76-36911
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-12-17/pdf/FR-1976-12-17.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 12
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-12-17/pdf/FR-1976-12-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1976/76-36911.pdf
+  checksum: fe0c9168b3a56d4c7c6329448fc499013094e608a65895c0946064128613aa85
+  media_type: application/pdf
+  bytes: 7486203
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 213.3141 National Labor Relations Board. 213.3301b Revocation 6f exceptions. COMMISSION 213.3303 Executive Office of the President; States. 2138304 Department of State, 41 Fed. Reg. 55,147 (Dec. 17, 1976). Cut from the day''s issue on GovInfo (FR-1976-12-17, pages 11-35 of the scan), kept because it is about Indians or tribes (names Indians or tribes 22 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-12-17 by script; not compared with the printed page

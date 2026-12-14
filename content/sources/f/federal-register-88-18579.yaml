@@ -1,0 +1,55 @@
+key: federal-register-88-18579
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: FEDERAL EMERGENCY MANAGEMENT AGENCY Proposed Flood Elevation Determinations; California et al
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 31057-8
+  number: FR Doc. 88-18579
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-08-17/pdf/FR-1988-08-17.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 8
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-08-17/pdf/FR-1988-08-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-18597
+- federal-register-88-18598
+- federal-register-88-18640
+file:
+  storage_key: federal-register/1988/88-18579.pdf
+  checksum: e1129342666a98d3c8ee7538786dad7cfd20179e8b2fc6fb43bee875462a8738
+  media_type: application/pdf
+  bytes: 3607104
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: FEDERAL EMERGENCY MANAGEMENT AGENCY Proposed Flood Elevation Determinations; California et al, 53 Fed. Reg. 31,057 (Aug. 17, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-17, pages 93-109 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-08-17 by script; not compared with the printed page

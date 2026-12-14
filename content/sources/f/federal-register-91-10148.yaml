@@ -1,0 +1,54 @@
+key: federal-register-91-10148
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operating Permit Program; Proposed Rule; Notice of Opportunity for Public Hearing ENVIRONMENTAL PROTECTION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 21710-21781
+  number: FR Doc. 91-10148
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-10/pdf/FR-1991-05-10.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-10/pdf/FR-1991-05-10.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-11067
+- federal-register-91-9971
+file:
+  storage_key: federal-register/1991/91-10148.pdf
+  checksum: a65deed5b23c136f6119dad9f3a4299e6a98554c2b0acf72c56cf444fb7993e5
+  media_type: application/pdf
+  bytes: 91060841
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operating Permit Program; Proposed Rule; Notice of Opportunity for Public Hearing ENVIRONMENTAL PROTECTION, 56 Fed. Reg. 21,710 (May 10, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-10, pages 132-203 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-10 by script; not compared with the printed page

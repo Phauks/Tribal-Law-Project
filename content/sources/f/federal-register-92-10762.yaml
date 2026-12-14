@@ -1,0 +1,53 @@
+key: federal-register-92-10762
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: NOFA for Technical Assistance To Aid Lowand Moderate-Income Neighborhood Residents To Become Seif-Employed; Notice URBAN DEVELOPM ENT
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 20004-20011
+  number: FR Doc. 92-10762
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-05-08/pdf/FR-1992-05-08.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 5
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-05-08/pdf/FR-1992-05-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-10781-again
+file:
+  storage_key: federal-register/1992/92-10762.pdf
+  checksum: e7361ff38cc89f9cdc92071c20097fc75e52f34357e9402de2d18bd59b174b92
+  media_type: application/pdf
+  bytes: 8976241
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: NOFA for Technical Assistance To Aid Lowand Moderate-Income Neighborhood Residents To Become Seif-Employed; Notice URBAN DEVELOPM ENT, 57 Fed. Reg. 20,004 (May 8, 1992). Cut from the day''s issue on GovInfo (FR-1992-05-08, pages 224-231 of the scan), kept because it is about Indians or tribes (names Indians or tribes 35 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-05-08 by script; not compared with the printed page

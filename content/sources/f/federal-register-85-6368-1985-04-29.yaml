@@ -1,0 +1,58 @@
+key: federal-register-85-6368-1985-04-29
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'SPECIAL RULES APPLICABLE TO PUBLIC LAND HEARINGS AND APPEALS Priority: Undetermined Legal Authority: 43 U SC 1201; 43 USC'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 17342-17344
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 85-6368
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-04-29/pdf/FR-1985-04-29.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-04-29/pdf/FR-1985-04-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-6368-1985-04-29-2
+- federal-register-85-6368-1985-04-29-3
+- federal-register-85-6368-1985-04-29-4
+- federal-register-85-6368-again
+- federal-register-85-6387
+file:
+  storage_key: federal-register/1985/85-6368-1985-04-29.pdf
+  checksum: 3f4c43b1a63786de2bd1b17dfb9352f150edbdb1825d6f43eb4f60b472175b92
+  media_type: application/pdf
+  bytes: 709816
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: SPECIAL RULES APPLICABLE TO PUBLIC LAND HEARINGS AND APPEALS Priority: Undetermined Legal Authority: 43 U SC 1201; 43 USC, 50 Fed. Reg. 17,342 (Apr. 29, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-29, pages 370-372 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-04-29 by script; not compared with the printed page

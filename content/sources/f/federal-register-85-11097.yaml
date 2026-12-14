@@ -1,0 +1,53 @@
+key: federal-register-85-11097
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Fish and Wildlife Service Endangered and Threatened Wildlife and Plants; Determination of Carex Specuicola to bea Threatened Species With Critical Habitat
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 8-19374
+  number: FR Doc. 85-11097
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-05-08/pdf/FR-1985-05-08.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 5
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-05-08/pdf/FR-1985-05-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-11132
+file:
+  storage_key: federal-register/1985/85-11097.pdf
+  checksum: 95d3a5732abc4241e2f470b025fe969236adc40d99bb92c6c2a4dec672dbdc87
+  media_type: application/pdf
+  bytes: 999454
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fish and Wildlife Service Endangered and Threatened Wildlife and Plants; Determination of Carex Specuicola to bea Threatened Species With Critical Habitat, 50 Fed. Reg. 8 (May 8, 1985). Cut from the day''s issue on GovInfo (FR-1985-05-08, pages 73-78 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-05-08 by script; not compared with the printed page

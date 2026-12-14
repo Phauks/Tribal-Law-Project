@@ -1,0 +1,51 @@
+key: federal-register-85-18005
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Discretionary Grant Programs Under the Indian Education Act of 1972, as Amended; Application Notice Establishing Closing Dates for Transmittal of Certain Fiscal Year 1986
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 30869-30875
+  number: FR Doc. 85-18005
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-07-30/pdf/FR-1985-07-30.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 7
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-07-30/pdf/FR-1985-07-30.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1985/85-18005.pdf
+  checksum: 7b72405898ccb01145b65df5e3bf6dc278b0e7868ab50dfcd0ad33641d68e097
+  media_type: application/pdf
+  bytes: 1162737
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Discretionary Grant Programs Under the Indian Education Act of 1972, as Amended; Application Notice Establishing Closing Dates for Transmittal of Certain Fiscal Year 1986, 50 Fed. Reg. 30,869 (July 30, 1985). Cut from the day''s issue on GovInfo (FR-1985-07-30, pages 75-81 of the scan), kept because it is about Indians or tribes (heading: the Indian Education Act of 1972, as). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-07-30 by script; not compared with the printed page

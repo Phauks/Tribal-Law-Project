@@ -1,0 +1,54 @@
+key: federal-register-80-40254
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Feed Grain Donations for the Crow Creek and Lower Brule Indian Tribes in South Dakota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: '85801'
+  number: FR Doc. 80-40254
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-12-30/pdf/FR-1980-12-30.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 12
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-30/pdf/FR-1980-12-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-40255
+- federal-register-80-40407
+file:
+  storage_key: federal-register/1980/80-40254.pdf
+  checksum: 8bb88d86cbab0864e0e275a0952629198567e74b8cee94691bcbecea74defdaf
+  media_type: application/pdf
+  bytes: 251600
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Feed Grain Donations for the Crow Creek and Lower Brule Indian Tribes in South Dakota, 45 Fed. Reg. 85,801 (Dec. 30, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-30, pages 177-177 of the scan), kept because it is about Indians or tribes (heading: Creek and Lower Brule Indian Tribes in). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-12-30 by script; not compared with the printed page

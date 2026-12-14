@@ -434,6 +434,25 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At tribe''s
     website . (1970)". Link changed on 2026-11-22 from http://winnemuccaindiancolony.weebly.com/members.html,
     a page that leads to the text, to the text itself (research/reviews/2026-11-22-governing-documents-full.md).'
+- kind: constitution
+  title: WIC
+  link: https://winnemuccaindiancolony.org/wp-content/uploads/2022/05/constitution_and_bylaws_for_winnemucca_indian_colony.pdf
+  source: winnemucca-indian-colony-of-nevada-wic-cd1e9820
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (6 titles and ordinances on the nation's website)
+  link: https://winnemuccaindiancolony.org/
+  source: winnemucca-indian-colony-of-nevada-wic-law-and-order-code-38c4e804
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 6 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

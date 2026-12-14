@@ -1,0 +1,51 @@
+key: federal-register-57-6021
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: '2. Section 221.10 is revised to read as follows: § 221.10 Funds of deceased Indians'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '22'
+  page: '5874'
+  number: FR Doc. 57-6021
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1957-07-24/pdf/FR-1957-07-24.pdf
+  issued:
+    date-parts:
+    - - 1957
+      - 7
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1957-07-24/pdf/FR-1957-07-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1957/57-6021.pdf
+  checksum: d1371a45145c8185199839d4dd1631100d14c66407bf4be2931201dbc3c1fb7e
+  media_type: application/pdf
+  bytes: 294197
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 2. Section 221.10 is revised to read as follows: § 221.10 Funds of deceased Indians, 22 Fed. Reg. 5874 (July 24, 1957). Cut from the day''s issue on GovInfo (FR-1957-07-24, pages 22-22 of the scan), kept because it is about Indians or tribes (heading: § 221.10 Funds of deceased Indians.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1957-07-24 by script; not compared with the printed page

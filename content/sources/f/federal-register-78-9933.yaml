@@ -1,0 +1,64 @@
+key: federal-register-78-9933
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Eastern Creek Indians; Preparation, Certification and Approval of Roll
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 19187-19190
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 78-9933
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-04-02/pdf/FR-1979-04-02.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 4
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-04-02/pdf/FR-1979-04-02.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-8993
+- federal-register-79-9925
+- federal-register-79-9928-again
+- federal-register-79-9929
+- federal-register-79-9930
+- federal-register-79-9931
+- federal-register-79-996
+- federal-register-79-9990
+- federal-register-79-9991
+- federal-register-79-9992
+file:
+  storage_key: federal-register/1979/78-9933.pdf
+  checksum: 779a74cc0ddbd7adfbed07ea78fd00fda21c0f8ff0cd899f902867eb4fa99a8c
+  media_type: application/pdf
+  bytes: 1112579
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Eastern Creek Indians; Preparation, Certification and Approval of Roll, 44 Fed. Reg. 19,187 (Apr. 2, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-02, pages 19-22 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-04-02 by script; not compared with the printed page

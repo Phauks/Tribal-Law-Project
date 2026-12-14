@@ -499,6 +499,43 @@ governing_documents:
   as_of: '2022'
   locator: Washington section, entry 'Confederated Tribes of the Colville Reservation'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: constitution
+  title: Constitution documents (4 files on the nation's website)
+  link: https://www.colvilletribes.com/enrollment
+  source: confederated-tribes-of-the-colville-reservation-constitution-of-the-confederated-tribes-of-the-col-f3f7ed1a
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 4 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: court-rules
+  title: Court of Appeals Court Rules Eff 2023
+  link: https://www.colvilletribes.com/s/BRN3C2AF44FF359_002689.pdf
+  source: confederated-tribes-of-the-colville-reservation-court-of-appeals-court-rules-eff-2023-895a5374
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Court Rules, Eff 01-01-19
+  link: https://www.colvilletribes.com/s/COACR-TOC-Rules-packet-Eff-01-01-191.pdf
+  source: confederated-tribes-of-the-colville-reservation-court-rules-eff-01-01-19-4698c4ac
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (10 titles and ordinances on the nation's website)
+  link: https://www.colvilletribes.com/enrollment
+  source: confederated-tribes-of-the-colville-reservation-title-8-enrollment-referendums-and-elections-3d691868
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 10 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: court-of-appeals
   name: Court of Appeals

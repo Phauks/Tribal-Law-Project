@@ -1,0 +1,55 @@
+key: federal-register-73-8817
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A lim ited number o f seats— approxi­
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '11116'
+  number: FR Doc. 73-8817
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-05-04/pdf/FR-1973-05-04.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 5
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-05-04/pdf/FR-1973-05-04.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-73-8833
+- federal-register-73-8844
+- federal-register-73-8881
+file:
+  storage_key: federal-register/1973/73-8817.pdf
+  checksum: 3998c099a516d268371de16619bce9c6b00155fa676bbdddd32e66374b0f671f
+  media_type: application/pdf
+  bytes: 199832
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A lim ited number o f seats— approxi­, 38 Fed. Reg. 11,116 (May 4, 1973). Cut from the day''s issue on GovInfo (FR-1973-05-04, pages 64-64 of the scan), kept because it is about Indians or tribes (heading: INDIAN ED U CA TIO N FOR HEALTH [F R Doc.73-8817 F iled 5-3-73;8:45 a m ] lic. A). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-05-04 by script; not compared with the printed page

@@ -1,0 +1,52 @@
+key: federal-register-89-8828
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: NUCLEAR REGULATORY COMMISSION RIN 3150-AC44 Submission and Management of Records and Documents Related to
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 14925-14955
+  number: FR Doc. 89-8828
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-04-14/pdf/FR-1989-04-14.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 4
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-04-14/pdf/FR-1989-04-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-8906
+file:
+  storage_key: federal-register/1989/89-8828.pdf
+  checksum: 60021645c4f151b7bb66242c6f8b70f19d7f686d08bd6f69cdae3e046c757ef1
+  media_type: application/pdf
+  bytes: 9240684
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: NUCLEAR REGULATORY COMMISSION RIN 3150-AC44 Submission and Management of Records and Documents Related to, 54 Fed. Reg. 14,925 (Apr. 14, 1989). Cut from the day''s issue on GovInfo (FR-1989-04-14, pages 11-41 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-04-14 by script; not compared with the printed page

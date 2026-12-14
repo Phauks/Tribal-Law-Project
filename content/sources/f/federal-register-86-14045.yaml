@@ -1,0 +1,59 @@
+key: federal-register-86-14045
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Extension of Expiration Date for Grazing Permits Issued to Navajo Indians Living on Lands Partitioned to the Hopi Tribe
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: '23052'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 86-14045
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-06-25/pdf/FR-1986-06-25.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 6
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-06-25/pdf/FR-1986-06-25.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-14295
+- federal-register-86-14296
+- federal-register-86-14297
+file:
+  storage_key: federal-register/1986/86-14045.pdf
+  checksum: 18b654561331f9f95ca6dee75b95cfe2e712e4b464fd5008f1d49fbefeae63bd
+  media_type: application/pdf
+  bytes: 271067
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hopi-tribe-of-arizona
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Extension of Expiration Date for Grazing Permits Issued to Navajo Indians Living on Lands Partitioned to the Hopi Tribe, 51 Fed. Reg. 23,052 (June 25, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-25, pages 28-28 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-06-25 by script; not compared with the printed page

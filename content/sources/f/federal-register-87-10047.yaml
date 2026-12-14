@@ -1,0 +1,53 @@
+key: federal-register-87-10047
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Environmental Protection Agency Water Pollution Control; Underground Injection Control Programs on Indian Lands; Proposed Rule
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 17682-17693
+  number: FR Doc. 87-10047
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-05-11/pdf/FR-1987-05-11.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 5
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-05-11/pdf/FR-1987-05-11.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-10048
+file:
+  storage_key: federal-register/1987/87-10047.pdf
+  checksum: ce5f5742074c8fef0f4ff9f66a2b2e7a45468de553f48de582840e15045a0094
+  media_type: application/pdf
+  bytes: 2818286
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Environmental Protection Agency Water Pollution Control; Underground Injection Control Programs on Indian Lands; Proposed Rule, 52 Fed. Reg. 17,682 (May 11, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-11, pages 156-167 of the scan), kept because it is about Indians or tribes (heading: Injection Control Programs on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-05-11 by script; not compared with the printed page

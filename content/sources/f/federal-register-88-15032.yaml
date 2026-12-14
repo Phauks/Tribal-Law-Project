@@ -1,0 +1,58 @@
+key: federal-register-88-15032
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Seminole Indian Land Claims Settlem ent Act of 1987; Validation of Settlem ent Agreement
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 25214-25217
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 88-15032
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-07-05/pdf/FR-1988-07-05.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 7
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-07-05/pdf/FR-1988-07-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-15043
+- federal-register-88-15044
+file:
+  storage_key: federal-register/1988/88-15032.pdf
+  checksum: c6df9ecfc2712b3666011069e0175fe252a69f516f86bf0001c81e6ed7f914c8
+  media_type: application/pdf
+  bytes: 1160570
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- seminole-tribe-of-florida
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Seminole Indian Land Claims Settlem ent Act of 1987; Validation of Settlem ent Agreement, 53 Fed. Reg. 25,214 (July 5, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-05, pages 94-97 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-07-05 by script; not compared with the printed page

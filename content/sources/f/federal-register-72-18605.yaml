@@ -1,0 +1,55 @@
+key: federal-register-72-18605
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: '*See § 0.735-401 (d )'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '37'
+  page: 23262-23263
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 72-18605
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1972-11-01/pdf/FR-1972-11-01.pdf
+  issued:
+    date-parts:
+    - - 1972
+      - 11
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1972-11-01/pdf/FR-1972-11-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-72-18619
+file:
+  storage_key: federal-register/1972/72-18605.pdf
+  checksum: 17c2a3a7dbf394ff2c7d00984077400e1fa3a69ff53fba845e6ae1a381f6c19f
+  media_type: application/pdf
+  bytes: 589121
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: *See § 0.735-401 (d ), 37 Fed. Reg. 23,262 (Nov. 1, 1972). Cut from the day''s issue on GovInfo (FR-1972-11-01, pages 28-29 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1972-11-01 by script; not compared with the printed page

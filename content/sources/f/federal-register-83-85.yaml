@@ -1,0 +1,51 @@
+key: federal-register-83-85
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: IAA-421431 Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 347-348
+  number: FR Doc. 83-85
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-01-04/pdf/FR-1983-01-04.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 1
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-01-04/pdf/FR-1983-01-04.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1983/83-85.pdf
+  checksum: af761a640da043e4911ac5dfc7c560c61cd8dbf79ecd77fed19c2545e14df1b3
+  media_type: application/pdf
+  bytes: 332994
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: IAA-421431 Alaska Native Claims Selection, 48 Fed. Reg. 347 (Jan. 4, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-04, pages 165-166 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-01-04 by script; not compared with the printed page

@@ -1,0 +1,56 @@
+key: federal-register-80-8276
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: agreed on joint proposed decisions for the units, an appeal was filed on the final decisions for the initial inventory of the Idaho portions of the units. The Idaho State Director is postponing
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 20170-20173
+  number: FR Doc. 80-8276
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-27/pdf/FR-1980-03-27.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-27/pdf/FR-1980-03-27.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-9234
+- federal-register-80-9238
+file:
+  storage_key: federal-register/1980/80-8276.pdf
+  checksum: 46bab019e5e538fb3385c8db483691a849b6cfb6e96cab005838931890b4506f
+  media_type: application/pdf
+  bytes: 1109517
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- native-village-of-shaktoolik
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: agreed on joint proposed decisions for the units, an appeal was filed on the final decisions for the initial inventory of the Idaho portions of the units. The Idaho State Director is postponing, 45 Fed. Reg. 20,170 (Mar. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-27, pages 134-137 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-27 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-78-1363
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ALASKA NATIVE CLAIMS SELECTION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 2669-2671
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 78-1363
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-01-18/pdf/FR-1978-01-18.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 1
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-01-18/pdf/FR-1978-01-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-1363.pdf
+  checksum: 8d62244ab9a17bf4b73c2d668fdd9e708422644e9ae95042eeb00002c09292fc
+  media_type: application/pdf
+  bytes: 863426
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- chignik-bay-tribal-council
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ALASKA NATIVE CLAIMS SELECTION, 43 Fed. Reg. 2669 (Jan. 18, 1978). Cut from the day''s issue on GovInfo (FR-1978-01-18, pages 55-57 of the scan), kept because it is about Indians or tribes (heading: ALASKA NATIVE CLAIMS SELECTION). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-01-18 by script; not compared with the printed page

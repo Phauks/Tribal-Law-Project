@@ -1,0 +1,54 @@
+key: federal-register-92-20928
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Corrections Food and Nutrition Service
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 40728-40790
+  number: FR Doc. 92-20928
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-09-04/pdf/FR-1992-09-04.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 9
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-09-04/pdf/FR-1992-09-04.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-21256
+- federal-register-92-21335
+file:
+  storage_key: federal-register/1992/92-20928.pdf
+  checksum: e60b86820491b029fd2b66a9cae6ab6c97bbed4a33e0860ad87f07e4d6d78aef
+  media_type: application/pdf
+  bytes: 55369904
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Corrections Food and Nutrition Service, 57 Fed. Reg. 40,728 (Sept. 4, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-04, pages 148-210 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-09-04 by script; not compared with the printed page

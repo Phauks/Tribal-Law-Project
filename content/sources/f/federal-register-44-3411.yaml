@@ -1,0 +1,52 @@
+key: federal-register-44-3411
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 130— Order Fix ingO peration and Maintenance Charges UINTAH INDIAN IRRIGATION PROJECT, UTAH
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '9'
+  page: 2725-2726
+  number: FR Doc. 44-3411
+  URL: https://www.govinfo.gov/content/pkg/FR-1944-03-11/pdf/FR-1944-03-11.pdf
+  issued:
+    date-parts:
+    - - 1944
+      - 3
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1944-03-11/pdf/FR-1944-03-11.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-44-3412
+file:
+  storage_key: federal-register/1944/44-3411.pdf
+  checksum: 9632d4dc2db941459122f8caa2db927a8a7eaba6ee7b8d18a1203be0eab6a1b8
+  media_type: application/pdf
+  bytes: 13534481
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 130— Order Fix ingO peration and Maintenance Charges UINTAH INDIAN IRRIGATION PROJECT, UTAH, 9 Fed. Reg. 2725 (Mar. 11, 1944). Cut from the day''s issue on GovInfo (FR-1944-03-11, pages 1-2 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1944-03-11 by script; not compared with the printed page

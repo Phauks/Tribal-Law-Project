@@ -1,0 +1,54 @@
+key: federal-register-79-39877
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'available: territories by counties, incorporated Date: January 22,1980. places, and selected minor jursidictions Time: 8:30 a.m. Health Resources Administration which are on a comparable, uniform, Place: Room 115, Building 29, Bureau of and consistent basis, as needed for the Biologies, Food and Dru'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: '93'
+  number: FR Doc. 79-39877
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-01-02/pdf/FR-1980-01-02.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 1
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-01-02/pdf/FR-1980-01-02.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-39890
+- federal-register-79-39913
+file:
+  storage_key: federal-register/1980/79-39877.pdf
+  checksum: 76162a7df0758834690ec767217254bd01ac35a5c889cc61fbb3a1322dc489d3
+  media_type: application/pdf
+  bytes: 306344
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: available: territories by counties, incorporated Date: January 22,1980. places, and selected minor jursidictions Time: 8:30 a.m. Health Resources Administration which are on a comparable, uniform, Place: Room 115, Building 29, Bureau of and consistent basis, as needed for the Biologies, Food and Dru, 45 Fed. Reg. 93 (Jan. 2, 1980). Cut from the day''s issue on GovInfo (FR-1980-01-02, pages 101-101 of the scan), kept because it is about Indians or tribes (heading: from: W alter R. Dowdle, Ph.D., Assistant Service Act (included in the National ). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-01-02 by script; not compared with the printed page

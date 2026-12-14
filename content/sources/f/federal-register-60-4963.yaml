@@ -1,0 +1,50 @@
+key: federal-register-60-4963
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 1960 Food and Drug Administration Pesticide chemicals in or on raw
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '25'
+  page: 4843-4845
+  number: FR Doc. 60-4963
+  URL: https://www.govinfo.gov/content/pkg/FR-1960-06-02/pdf/FR-1960-06-02.pdf
+  issued:
+    date-parts:
+    - - 1960
+      - 6
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1960-06-02/pdf/FR-1960-06-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1960/60-4963.pdf
+  checksum: aee9ea0684e4f2805df1505334209829bf8ca6bd19aba7251b59262116f3701a
+  media_type: application/pdf
+  bytes: 60598355
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 1960 Food and Drug Administration Pesticide chemicals in or on raw, 25 Fed. Reg. 4843 (June 2, 1960). Cut from the day''s issue on GovInfo (FR-1960-06-02, pages 1-3 of the scan), kept because it is about Indians or tribes (heading: Commercial Indian fishing in). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1960-06-02 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-88-27184
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Corrections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 47900-47907
+  number: FR Doc. 88-27184
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-11-28/pdf/FR-1988-11-28.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 11
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-11-28/pdf/FR-1988-11-28.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-27282
+file:
+  storage_key: federal-register/1988/88-27184.pdf
+  checksum: 0b826ec5ec85940f7db3e9a82e08456d417a2c37b5a7f53a6e9f23c1b0933350
+  media_type: application/pdf
+  bytes: 1586717
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Corrections, 53 Fed. Reg. 47,900 (Nov. 28, 1988). Cut from the day''s issue on GovInfo (FR-1988-11-28, pages 110-117 of the scan), kept because it is about Indians or tribes (names Indians or tribes 90 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-11-28 by script; not compared with the printed page

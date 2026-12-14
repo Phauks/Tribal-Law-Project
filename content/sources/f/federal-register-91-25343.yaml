@@ -1,0 +1,55 @@
+key: federal-register-91-25343
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice o f Availability and Public Hearing Dates for aD raft Environmental Impact Statem ent Regarding Proposed Leases of the Fort Mojave Indian Reservation in Nevada, California, and Arizona
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 54713-54717
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 91-25343
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-10-22/pdf/FR-1991-10-22.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 10
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-10-22/pdf/FR-1991-10-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-25343.pdf
+  checksum: f18cc9697e536fa3d0fbff9703936a3873e46436e05528158e3e20c152d67417
+  media_type: application/pdf
+  bytes: 4321094
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- fort-mojave-indian-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice o f Availability and Public Hearing Dates for aD raft Environmental Impact Statem ent Regarding Proposed Leases of the Fort Mojave Indian Reservation in Nevada, California, and Arizona, 56 Fed. Reg. 54,713 (Oct. 22, 1991). Cut from the day''s issue on GovInfo (FR-1991-10-22, pages 193-197 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-10-22 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-84-25201
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Health Resources and Services Administration; Plan for the Review of Qualification Standards for Indians in the Excepted Service in the Indian Health Service
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 37474-37477
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 84-25201
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-09-24/pdf/FR-1984-09-24.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 9
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-09-24/pdf/FR-1984-09-24.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-25272
+file:
+  storage_key: federal-register/1984/84-25201.pdf
+  checksum: b217aeef4d3641847c68f963d668adf52d57b7bc5c661e322eac1771cdabf04a
+  media_type: application/pdf
+  bytes: 1019787
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Health Resources and Services Administration; Plan for the Review of Qualification Standards for Indians in the Excepted Service in the Indian Health Service, 49 Fed. Reg. 37,474 (Sept. 24, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-24, pages 114-117 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-09-24 by script; not compared with the printed page

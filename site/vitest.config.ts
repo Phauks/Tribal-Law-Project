@@ -13,7 +13,9 @@ export default defineConfig({
 		// (about 31,000 by Nov. 26, 2026) takes 15 to 30 seconds on a CI runner,
 		// so a test got 60 s. With the 12,392 lower federal court opinions (about
 		// 49,000 records, Nov. 27, 2026) such a test took up to 60 s on a laptop and
-		// more on a CI runner, so a test gets 180 s.
-		testTimeout: 180_000
+		// more on a CI runner, so a test gets 180 s. With about 102,000 records
+		// (Dec. 14, 2026) the sitemap test's setup alone passed 180 s on a CI runner,
+		// so tests and the setup hooks that read every record get 360 s.
+		testTimeout: 360_000
 	}
 });

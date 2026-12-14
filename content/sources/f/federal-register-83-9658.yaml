@@ -1,0 +1,53 @@
+key: federal-register-83-9658
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Emergency Loans; Clarification of Method of Determining Occurrence of a Natural Disaster
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 15881-15887
+  number: FR Doc. 83-9658
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-04-13/pdf/FR-1983-04-13.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 4
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-04-13/pdf/FR-1983-04-13.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-9730
+file:
+  storage_key: federal-register/1983/83-9658.pdf
+  checksum: c4e66e9a03aa70071b237d1169c4fd4444801d04477dcfe763be445542349ea5
+  media_type: application/pdf
+  bytes: 1361243
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Emergency Loans; Clarification of Method of Determining Occurrence of a Natural Disaster, 48 Fed. Reg. 15,881 (Apr. 13, 1983). Cut from the day''s issue on GovInfo (FR-1983-04-13, pages 29-35 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-04-13 by script; not compared with the printed page

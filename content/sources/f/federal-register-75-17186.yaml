@@ -1,0 +1,51 @@
+key: federal-register-75-17186
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Interim Evaluation Standards for Programs and Projects
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 27961-27962
+  number: FR Doc. 75-17186
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-07-02/pdf/FR-1975-07-02.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 7
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-07-02/pdf/FR-1975-07-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-17186.pdf
+  checksum: 9a15b728ba17d29329682f74a974f4601fe586f7f8668ecdf8da468e17ef00aa
+  media_type: application/pdf
+  bytes: 392887
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Interim Evaluation Standards for Programs and Projects, 40 Fed. Reg. 27,961 (July 2, 1975). Cut from the day''s issue on GovInfo (FR-1975-07-02, pages 47-48 of the scan), kept because it is about Indians or tribes (heading: NATIVE AMERICAN PROGRAMS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-07-02 by script; not compared with the printed page

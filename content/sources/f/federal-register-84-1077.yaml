@@ -1,0 +1,51 @@
+key: federal-register-84-1077
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 1920__________ Agricultural Stabilization and
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 1919-1920
+  number: FR Doc. 84-1077
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-01-16/pdf/FR-1984-01-16.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 1
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-01-16/pdf/FR-1984-01-16.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1984/84-1077.pdf
+  checksum: a835078d050039eca220917e89e5eb5f521f51c205fcb0cc7ff64f8238751ee8
+  media_type: application/pdf
+  bytes: 553003
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 1920__________ Agricultural Stabilization and, 49 Fed. Reg. 1919 (Jan. 16, 1984). Cut from the day''s issue on GovInfo (FR-1984-01-16, pages 59-60 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-01-16 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-52-801
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: un its in the Little Big Horn watershed; for non-Indian, non-irrigation district lands, under private ditches
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '17'
+  page: '660'
+  number: FR Doc. 52-801
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1952-01-22/pdf/FR-1952-01-22.pdf
+  issued:
+    date-parts:
+    - - 1952
+      - 1
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1952-01-22/pdf/FR-1952-01-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1952/52-801.pdf
+  checksum: 874acb7159373874631bd8a43b8b10efe99a8e80dbd91a2c1c33cfcb392647cc
+  media_type: application/pdf
+  bytes: 199736
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: un its in the Little Big Horn watershed; for non-Indian, non-irrigation district lands, under private ditches, 17 Fed. Reg. 660 (Jan. 22, 1952). Cut from the day''s issue on GovInfo (FR-1952-01-22, pages 30-30 of the scan), kept because it is about Indians or tribes (heading: shed; for non-Indian, non-irrigation). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1952-01-22 by script; not compared with the printed page

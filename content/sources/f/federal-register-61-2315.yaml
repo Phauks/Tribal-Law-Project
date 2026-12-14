@@ -1,0 +1,55 @@
+key: federal-register-61-2315
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: APPENDIX— PUBLIC LAND ORDERS UTAH Revoking the Departmental Order of August 17, 1905 (Affecting Uintah and Ouray Indian Reservation)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '2250'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 61-2315
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-03-17/pdf/FR-1961-03-17.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 3
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-03-17/pdf/FR-1961-03-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-61-2343
+file:
+  storage_key: federal-register/1961/61-2315.pdf
+  checksum: 8092711eb77876287e5a7f18d2a07ae70e10c83d87b255d9225af5e1cd92dc72
+  media_type: application/pdf
+  bytes: 1093172
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: APPENDIX— PUBLIC LAND ORDERS UTAH Revoking the Departmental Order of August 17, 1905 (Affecting Uintah and Ouray Indian Reservation), 26 Fed. Reg. 2250 (Mar. 17, 1961). Cut from the day''s issue on GovInfo (FR-1961-03-17, pages 6-6 of the scan), kept because it is about Indians or tribes (heading: and Ouray Indian Reservation)). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-03-17 by script; not compared with the printed page

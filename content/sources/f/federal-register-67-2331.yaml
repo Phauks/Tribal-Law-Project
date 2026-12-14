@@ -1,0 +1,53 @@
+key: federal-register-67-2331
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 8:49 a jn .] ELANCO PRODUCTS CO. Notice of Filing of Petition Regarding Pesticides
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: '3474'
+  number: FR Doc. 67-2331
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-03-02/pdf/FR-1967-03-02.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 3
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-03-02/pdf/FR-1967-03-02.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-67-2367
+file:
+  storage_key: federal-register/1967/67-2331.pdf
+  checksum: 340ad8da7e3ee6126683ba16f72cfd302f149fcbe37c34e774238b38d68bbc96
+  media_type: application/pdf
+  bytes: 174998
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 8:49 a jn .] ELANCO PRODUCTS CO. Notice of Filing of Petition Regarding Pesticides, 32 Fed. Reg. 3474 (Mar. 2, 1967). Cut from the day''s issue on GovInfo (FR-1967-03-02, pages 42-42 of the scan), kept because it is about Indians or tribes (heading: Co., 740 South Alabama Street, Indian­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-03-02 by script; not compared with the printed page
