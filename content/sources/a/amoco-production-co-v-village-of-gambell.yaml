@@ -157,6 +157,31 @@ argument_timing:
     checksum: 460112e481f9065518011c753420d12f04edc020a836482c438bf5ca42251516
     media_type: application/json
     bytes: 66709
+solicitor_general_briefs:
+- term: 1985
+  docket: "85-1406"
+  caption: "DONALD P. HODEL, SECRETARY OF THE INTERIOR, ET AL., PETITIONERS V. PEOPLE OF THE VILLAGE OF GAMBELL, ET AL."
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/donald-p-hodel-secretary-interior-et-al-petitioners-v-people-village-gambell-et-al
+  link: https://www.justice.gov/osg/media/214101/dl
+  file:
+    storage_key: solicitor-general-briefs/1985/85-1406-brief-214101.txt
+    checksum: 3fd2760c5866d5bfe2b4b83187d16875e7e29940ad86a8006f9b6132b4c2f9e8
+    media_type: text/plain
+    bytes: 21214
+  review: unverified
+- term: 1986
+  docket: "85-1239 and 85-1406"
+  caption: "AMOCO PRODUCTION COMPANY, ET AL., PETITIONERS V. PEOPLE OF THE VILLAGE OF GAMBELL, ET AL. DONALD P. HODEL, SECRETARY OF THE INTERIOR, ET AL., PETITIONERS V. PEOPLE OF THE VILLAGE OF GAMBELL, ET AL."
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/amoco-production-company-et-al-petitioners-v-people-village-gambell-et-al-donald-p-hodel
+  link: https://www.justice.gov/osg/media/205896/dl
+  file:
+    storage_key: solicitor-general-briefs/1986/85-1239-brief-205896.txt
+    checksum: 3d0d347d5d13c4c38cc10bb0663eab6a6bfcbb359e6d56840c29e90b2b45aabe
+    media_type: text/plain
+    bytes: 44783
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

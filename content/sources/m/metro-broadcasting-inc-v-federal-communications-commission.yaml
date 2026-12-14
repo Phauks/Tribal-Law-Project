@@ -198,6 +198,31 @@ argument_timing:
     checksum: ced5098a2dc71092e660eaf510dc8fbedf048826ffc79040e790bf9d7488d7b2
     media_type: application/json
     bytes: 147188
+solicitor_general_briefs:
+- term: 1989
+  docket: "89-453"
+  caption: "METRO BROADCASTING, INC., PETITIONER V. FEDERAL COMMUNICATIONS COMMISSION, ET AL."
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/metro-broadcasting-inc-petitioner-v-federal-communications-commission-et-al
+  link: https://www.justice.gov/osg/media/211421/dl
+  file:
+    storage_key: solicitor-general-briefs/1989/89-453-brief-211421.txt
+    checksum: 9eca5dbc9c34bff0687894b754db50be1dfa5ecbf3aa5b3e95a1b890f603a751
+    media_type: text/plain
+    bytes: 73992
+  review: unverified
+- term: 1989
+  docket: "89-700"
+  caption: "ASTROLINE COMMUNICATIONS COMPANY LIMITED PARTNERSHIP, PETITIONER V. SHURBERG BROADCASTING OF HARTFORD, INC., ET AL."
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/astroline-communications-company-limited-partnership-petitioner-v-shurberg-broadcasting
+  link: https://www.justice.gov/osg/media/211161/dl
+  file:
+    storage_key: solicitor-general-briefs/1989/89-700-brief-211161.txt
+    checksum: 41c1225fa7807bb4d0c5d8afc52cb49267b88859ea5e075e681311468850a07b
+    media_type: text/plain
+    bytes: 68771
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

@@ -325,7 +325,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The unit tests alone took 850 to 1,135 s on Dec. 14, 2026; at 20 minutes the job was cut off after every test had passed.
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: site

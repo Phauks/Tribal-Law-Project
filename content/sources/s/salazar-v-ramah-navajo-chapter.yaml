@@ -177,6 +177,35 @@ argument_timing:
     checksum: b2f6382f350cff70bf33bcf3b1c2cc7a7336c9196c4c77cf3bb4cd3688345510
     media_type: application/json
     bytes: 89843
+solicitor_general_briefs:
+- term: 2011
+  docket: "11-551"
+  brief_type: "Merits Stage Brief"
+  caption: "Salazar v. Ramah Navajo Chapter - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/salazar-v-ramah-navajo-chapter-brief-merits
+  link: https://www.justice.gov/osg/media/196911/dl
+  pages: 101
+  file:
+    storage_key: solicitor-general-briefs/2011/11-551-merits-stage-brief-196911.pdf
+    checksum: 1dcb1f16dce1172a1f78e28d3093233c98e24eeb852c0a2e21886cfda2d73bf0
+    media_type: application/pdf
+    bytes: 371097
+  review: unverified
+- term: 2011
+  docket: "11-551"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "Salazar v. Ramah Navajo Chapter - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/salazar-v-ramah-navajo-chapter-petition
+  link: https://www.justice.gov/osg/media/196561/dl
+  pages: 170
+  file:
+    storage_key: solicitor-general-briefs/2011/11-551-petition-for-writ-of-certiorari-196561.pdf
+    checksum: e82fa79c737f2c2288ae9d1aefc1ac740b8103eda61321070be8514abf273052
+    media_type: application/pdf
+    bytes: 521271
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work
