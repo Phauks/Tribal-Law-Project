@@ -159,6 +159,35 @@ argument_timing:
     checksum: ef95cda16ea1b31a0db45a683e0e3bef1f6adbb6c2104507ab5e4d8de365028e
     media_type: application/json
     bytes: 79464
+solicitor_general_briefs:
+- term: 2002
+  docket: "02-626"
+  brief_type: "Petition Stage Amicus Brief (Invitation)"
+  caption: "S. Fla. Water Mgmt. Dist. v. Miccosukee Tribe - Amicus Invitation (Petition)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/s-fla-water-mgmt-dist-v-miccosukee-tribe-amicus-invitation-petition
+  link: https://www.justice.gov/osg/media/193171/dl
+  pages: 24
+  file:
+    storage_key: solicitor-general-briefs/2002/02-626-petition-stage-amicus-brief-invitation-193171.pdf
+    checksum: 6a3d0836e78b812b490cd5f949a0c0522b1b50909417800f805bae0d8716be61
+    media_type: application/pdf
+    bytes: 87567
+  review: unverified
+- term: 2003
+  docket: "02-626"
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "South Florida Water Management v. Miccosukee Tribe of Indians - Amicus (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/south-florida-water-management-v-miccosukee-tribe-indians-amicus-merits
+  link: https://www.justice.gov/osg/media/203526/dl
+  pages: 40
+  file:
+    storage_key: solicitor-general-briefs/2003/02-626-merits-stage-amicus-brief-203526.pdf
+    checksum: 01e6d711d72433d0acb89b200ef7e962bf3e2d6984a46d5db120b1f2af0b6d6a
+    media_type: application/pdf
+    bytes: 108052
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

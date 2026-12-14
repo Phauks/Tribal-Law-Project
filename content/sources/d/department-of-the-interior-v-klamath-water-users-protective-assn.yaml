@@ -152,6 +152,49 @@ argument_timing:
     checksum: f38d56d403778e9a3deae5880e01f934f21959d0a480df3fa2816a9ba9871155
     media_type: application/json
     bytes: 56098
+solicitor_general_briefs:
+- term: 1999
+  docket: "99-1871"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "U.S. Dep't of the Interior v. Klamath Water Users Protective Ass'n - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/us-dept-interior-v-klamath-water-users-protective-assn-petition
+  link: https://www.justice.gov/osg/media/225901/dl
+  pages: 108
+  file:
+    storage_key: solicitor-general-briefs/1999/99-1871-petition-for-writ-of-certiorari-225901.pdf
+    checksum: 940827bb1a1db1e4d467558c6f3b6bf87e8f4e104571328cba1a887c15a6b5c4
+    media_type: application/pdf
+    bytes: 241898
+  review: unverified
+- term: 2000
+  docket: "99-1871"
+  brief_type: "Merits Stage Brief"
+  caption: "United States Dep't of the Interior v. Klamath Water Users Protective Ass'n - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-dept-interior-v-klamath-water-users-protective-assn-brief-merits
+  link: https://www.justice.gov/osg/media/233546/dl
+  pages: 57
+  file:
+    storage_key: solicitor-general-briefs/2000/99-1871-merits-stage-brief-233546.pdf
+    checksum: e9ca3fb4da84a2f20d1a0d05f92514f78352b098a7eba5a7042f4ede1f3f2373
+    media_type: application/pdf
+    bytes: 147907
+  review: unverified
+- term: 2000
+  docket: "99-1871"
+  brief_type: "Petition Stage Reply Brief"
+  caption: "U.S. Dep't of the Interior v. Klamath Water Users Protective Ass'n - Reply (Petition)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/us-dept-interior-v-klamath-water-users-protective-assn-reply-petition
+  link: https://www.justice.gov/osg/media/233046/dl
+  pages: 12
+  file:
+    storage_key: solicitor-general-briefs/2000/99-1871-petition-stage-reply-brief-233046.pdf
+    checksum: 082257e74689ffd8268df88a08d195a941f9adba545ca5b83c98c704bfef9404
+    media_type: application/pdf
+    bytes: 49481
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work
