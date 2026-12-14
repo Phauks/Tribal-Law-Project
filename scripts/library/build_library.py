@@ -86,7 +86,10 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = REPO / "research" / "capture-index.csv"
+sys.path.insert(0, str(REPO / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 OPINIONS_INDEX = REPO / "research" / "tribal-court-opinions" / "opinions.csv"
 DEFAULT_BUCKET = "tribal-law-project-files"
 LIBRARY_PREFIX = "_library/"
@@ -551,8 +554,7 @@ def file_sha256(path: Path) -> str:
 
 
 def load_capture_index() -> dict[str, dict]:
-    with CAPTURE_INDEX.open(encoding="utf-8", newline="") as handle:
-        return {row["key"]: row for row in csv.DictReader(handle)}
+    return {row["key"]: row for row in capture_index.read_rows()}
 
 
 def known_files(work: Path) -> dict[tuple[str, int], str]:

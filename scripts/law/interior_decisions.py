@@ -433,10 +433,11 @@ def records(args) -> None:
     years = volume_years(every)
     picked = chosen(work)
     copies = {}
-    with (ROOT / "research/capture-index.csv").open(encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            if row["key"].startswith(f"{TOPIC}/"):
-                copies[row["key"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import capture_index  # noqa: E402
+    for row in capture_index.read_rows():
+        if row["key"].startswith(f"{TOPIC}/"):
+            copies[row["key"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     names = NationNames()
     by_volume: dict[int, list[str]] = {}
     for item in picked:

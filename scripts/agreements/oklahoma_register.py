@@ -24,7 +24,7 @@ Subcommands, in the order they are run:
             gaming filings' matches to the compacts the project already holds.
             Then apply the facts: python3 scripts/jurisdiction/apply.py research/state-agreements/oklahoma/nation-facts.json
   file-copies  Upload each filed PDF to the bucket (oklahoma-secretary-of-state/file-<file>.pdf)
-            and add it to research/capture-index.csv with redistribution "yes" (decision record 0060).
+            and add it to research/capture-index/ with redistribution "yes" (decision record 0060).
 
 Run from the repository root:
 

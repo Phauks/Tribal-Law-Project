@@ -70,7 +70,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 MANIFEST = ROOT / "research/acquisition/attorney-general-opinions/manifest.csv"
 MANIFEST_FIELDS = ["id", "url", "expected_bytes", "status", "http_status", "bytes", "sha256", "r2_key", "fetched", "note"]
 SOURCES = ROOT / "content/sources"
@@ -794,7 +797,7 @@ def records(args) -> None:
     opinions = json.loads((work / "opinions.json").read_text(encoding="utf-8"))
     urls = {row["id"]: row["url"] for row in read_manifest()}
     copies = {}
-    for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         copies[row["sha256"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     names = NationNames()
     # Opinions cut from one volume link to that volume (at their own pages, which lint_records sets aside): each lists the others

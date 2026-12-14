@@ -659,6 +659,28 @@
         "laws": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/slug" }, "uniqueItems": true, "description": "Keys of the federal statute records it is part of the legislative history of (a report on the bill that became the law), or, for a Congressional Research Service product, the laws Congress.gov relates it to." },
         "held": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/calendarDate" }, "description": "The days a hearing was held." },
         "govinfo_package": { "type": "string", "pattern": "^[A-Z]+-[A-Za-z0-9_.-]+$", "description": "The document's package on GovInfo, such as CRPT-118srpt12 or SERIALSET-13736_00_00-009-0157-0000." },
+        "document_type": {
+          "enum": [
+            "annual-report",
+            "presidential-message",
+            "committee-report",
+            "executive-letter",
+            "executive-report",
+            "legislature-memorial",
+            "memorial-or-petition",
+            "resolution",
+            "bill",
+            "testimony",
+            "treaty-papers",
+            "financial-statement",
+            "reference",
+            "study",
+            "roll-or-list",
+            "correspondence",
+            "other"
+          ],
+          "description": "What kind of paper a Serial Set document is, from a closed list, so the Serial Set collection can be filtered by it (scripts/law/serial_set_titles.py, Dec. 14, 2026; Trevor: \"making it so the documents can be found\"). Shown as: Annual report; Message from the President; Committee report; Letter from an executive officer; Report of an executive office or commission; Memorial or resolution of a state or territorial legislature; Memorial, petition or protest; Resolution of Congress; Bill; Testimony or hearing; Treaty or agreement; Estimate, account or statement; Compilation or reference work; Study or survey; Roll, census or list; Correspondence and papers; Other."
+        },
         "crs_status": { "enum": ["active", "archived"], "description": "For a Congressional Research Service product: whether Congress.gov lists it as current or archived." }
       }
     },

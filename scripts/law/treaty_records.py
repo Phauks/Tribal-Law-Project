@@ -53,7 +53,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 TREATIES = ROOT / "research/raw/2026-11-23/treaties.json"
 AGREEMENTS = ROOT / "research/raw/2026-11-24/osu-agreements.json"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 CHECK = ROOT / "research/reviews/2026-11-24-treaty-text-check.csv"
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-24-federal-treaty-records"
@@ -206,7 +209,7 @@ def file(args) -> None:
     sys.path.insert(0, str(ROOT / "scripts/captures"))
     import mirror_captures  # noqa: E402
 
-    filed = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    filed = {row["key"] for row in capture_index.read_rows()}
     checked = {row["key"] for row in csv.DictReader(CHECK.open(encoding="utf-8")) if row["result"].startswith("ok")}
     existing = existing_treaty_records()
     for treaty in ratified():
@@ -226,7 +229,7 @@ def file(args) -> None:
 
 def stored_copies() -> dict[str, dict]:
     copies = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if row["key"].startswith(("treaties/", "jurisdiction/treaty-")):
             copies[f"treaties/{Path(row['key']).name}"] = {"storage_key": row["key"], "checksum": row["sha256"],
                                   "media_type": row["media_type"], "bytes": int(row["bytes"])}

@@ -11,7 +11,7 @@ original and the Archive lose it.
 Steps, in order:
 
   plan     List the directly cited source records with an original link and
-           no capture in research/capture-index.csv. A record counts as having
+           no capture in research/capture-index/. A record counts as having
            a capture when an index row names it under `records`, or when a row's
            `link` is the record's original link (those rows get the record added
            to `records` by `index`).
@@ -26,7 +26,7 @@ Steps, in order:
            access-denied page instead of the cited page.
   drop     Delete the objects listed in a file (such as deep's --blocked list)
            and log those records as failed.
-  index    Add the log's results to research/capture-index.csv: one row per new
+  index    Add the log's results to research/capture-index/: one row per new
            object, and the record key on rows that already held the file.
 
 A copy's `redistribution` follows its source record, as decision record 0030
