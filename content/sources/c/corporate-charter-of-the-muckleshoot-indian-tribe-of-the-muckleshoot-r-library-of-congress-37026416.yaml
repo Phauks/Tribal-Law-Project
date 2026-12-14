@@ -53,3 +53,7 @@ review:
   - check: listing
     result: missing
     detail: Only the catalog title was read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20240812230443/https://www.loc.gov/item/37026416/
+  captured: '2024-08-12'

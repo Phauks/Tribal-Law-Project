@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260814173214/https://www.delawarenation-nsn.gov/wp-content/uploads/2024/12/Revised-DN-Election-Ordinance.pdf
+  captured: '2026-08-14'

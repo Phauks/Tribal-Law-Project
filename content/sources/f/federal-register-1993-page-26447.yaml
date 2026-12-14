@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1993-05-03 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20240627065223/https://www.govinfo.gov/content/pkg/FR-1993-05-03/pdf/FR-1993-05-03.pdf
+  captured: '2024-06-27'

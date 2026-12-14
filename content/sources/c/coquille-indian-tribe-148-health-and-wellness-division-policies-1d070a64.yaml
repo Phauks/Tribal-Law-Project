@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260516230424/https://www.coquilletribe.org/wp-content/uploads/2026/04/Chapter-148-Health-and-Wellness-Division-Policies.pdf
+  captured: '2026-05-16'
