@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Only the file name and catalog entry were read, not the report
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260705134043/https://www.govinfo.gov/app/details/SERIALSET-00125_00_00-004-0002-0000
+  captured: '2026-07-05'

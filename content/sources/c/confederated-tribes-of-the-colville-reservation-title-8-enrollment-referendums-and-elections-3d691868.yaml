@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261122082740/https://static1.squarespace.com/static/572d09c54c2f85ddda868946/t/5824b289cd0f68cb553abc3f/1478800009413/TITLE%2B8.pdf
+  captured: '2026-11-22'

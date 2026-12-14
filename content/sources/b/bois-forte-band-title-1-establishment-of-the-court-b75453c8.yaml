@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260514015703/https://boisforte.com/wp-content/uploads/2026/05/1-Establishment-of-the-Court-FINAL.pdf
+  captured: '2026-05-14'

@@ -50,3 +50,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20251229023509/https://www.bluelakerancheria-nsn.gov/wp-content/uploads/2024/09/11-04.pdf
+  captured: '2025-12-29'

@@ -50,3 +50,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513225604/https://brothertownindians.org/wp-content/uploads/2022/05/From-the-book_The-Indian-History-of-an-American-Institution_Native-Americans-and-Dartmouth_-Chapter-2-only-Samson-Occom.pdf
+  captured: '2026-05-13'

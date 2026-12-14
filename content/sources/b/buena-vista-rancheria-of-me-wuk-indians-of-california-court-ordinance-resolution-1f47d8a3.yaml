@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260718030615/https://www.bvtribe.com/documents/Signed%20Court%20reso%20MDD%202021.pdf
+  captured: '2026-07-18'

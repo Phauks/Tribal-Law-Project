@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260904225335/https://ctclusi.org/wp-content/uploads/2025/08/Ch-4-9-Guardian-Minor-4-13-2025-Final.pdf
+  captured: '2026-09-04'

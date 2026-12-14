@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260717054229/https://tlingithaida.kinsta.cloud/wp-content/uploads/ECRes.25-72.pdf
+  captured: '2026-07-17'
