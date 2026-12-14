@@ -173,6 +173,35 @@ argument_timing:
     checksum: 3055bdb8ad3092d40fc80ecdeed7b165a9fe09e093b0f6d57c48c9aabaf43f8e
     media_type: application/json
     bytes: 79473
+solicitor_general_briefs:
+- term: 2007
+  docket: "07-526"
+  brief_type: "Petition Stage Response"
+  caption: "Carcieri v. Kempthorne - Opposition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/carcieri-v-kempthorne-opposition
+  link: https://www.justice.gov/osg/media/201386/dl
+  pages: 29
+  file:
+    storage_key: solicitor-general-briefs/2007/07-526-petition-stage-response-201386.pdf
+    checksum: 488a5a83ef0c9b6abc3423abf84f595610c0bf46bf1e4a9af3631a0aa72e98bb
+    media_type: application/pdf
+    bytes: 116195
+  review: unverified
+- term: 2008
+  docket: "07-526"
+  brief_type: "Merits Stage Brief"
+  caption: "Carcieri v. Kempthorne - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/carcieri-v-kempthorne-brief-merits
+  link: https://www.justice.gov/osg/media/216216/dl
+  pages: 118
+  file:
+    storage_key: solicitor-general-briefs/2008/07-526-merits-stage-brief-216216.pdf
+    checksum: d727f20c14e9917e9028ce740abf71ceb1aec3c0b5163298743e5557472f8646
+    media_type: application/pdf
+    bytes: 316825
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

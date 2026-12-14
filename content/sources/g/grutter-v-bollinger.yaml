@@ -172,6 +172,21 @@ argument_timing:
     checksum: f2049a348c7a7ccb5094f88ef18f3ec358110db0e1b2ed073e1deaa89f929391
     media_type: application/json
     bytes: 82257
+solicitor_general_briefs:
+- term: 2002
+  docket: "02-241"
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "Grutter v. Bollinger - Amicus (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/grutter-v-bollinger-amicus-merits
+  link: https://www.justice.gov/osg/media/193436/dl
+  pages: 36
+  file:
+    storage_key: solicitor-general-briefs/2002/02-241-merits-stage-amicus-brief-193436.pdf
+    checksum: 58ec4779c5f601b9f394bfc0f5d8a228067c570e4a7b4fb8b21d8cbbfe93765a
+    media_type: application/pdf
+    bytes: 106150
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work
