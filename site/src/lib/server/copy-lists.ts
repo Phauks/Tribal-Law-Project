@@ -186,9 +186,11 @@ const fixedGroups: Record<string, string> = {
 	acknowledgment: 'Federal acknowledgment documents',
 	...Object.fromEntries(congressLists.map((list) => [list.slug, list.title])),
 	'congressional-research-service': 'Congressional Research Service reports',
-	// The Serial Set's documents on Indian affairs, 1817 to 1899: in the other federal documents' list they made a 29 MiB page,
+	// The Serial Set's documents on Indian affairs: in the other federal documents' list they made a 29 MiB page,
 	// over Cloudflare's 25 MiB limit for one file (Nov. 27, 2026).
-	'serial-set': 'Congressional Serial Set, 1817 to 1899',
+	'serial-set': 'Congressional Serial Set',
+	// The Congressional Record's floor debate on the Acts we hold, 7,740 days and items (scripts/law/floor_debate.py, Dec. 14, 2026).
+	'floor-debate': 'Congressional Record floor debate',
 	'solicitor-opinions': 'Solicitor’s opinions',
 	// Films are large; a list of their own keeps them out of the documents' offline sets.
 	'indian-affairs-films': 'Indian Affairs films',
@@ -210,7 +212,7 @@ const fixedGroups: Record<string, string> = {
  * the others add "-2", "-3" and so on. One page of thousands of rows is too big for a Worker asset
  * and for the accessibility check, which gives up on a page after 90 seconds.
  */
-const pagedGroups = new Set(['federal-court-opinions', 'state-court-opinions', 'serial-set', 'federal-register']);
+const pagedGroups = new Set(['federal-court-opinions', 'state-court-opinions', 'serial-set', 'floor-debate', 'federal-register']);
 const pageSize = 2500;
 let pageCache: Map<string, { slug: string; parts: number }> | undefined;
 
