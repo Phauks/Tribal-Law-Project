@@ -182,6 +182,37 @@ argument_timing:
     checksum: 1010e0c84575de44cd2e0d62527c72f06f87e7dcf94903a283dff7c21a3c0149
     media_type: application/json
     bytes: 73557
+solicitor_general_briefs:
+- term: 2015
+  docket: "14-1406"
+  filed: '2015-08-19'
+  brief_type: "Petition Stage Response"
+  caption: "State of Nebraska v. Parker"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/state-nebraska-v-parker
+  link: https://www.justice.gov/osg/media/797626/dl
+  pages: 16
+  file:
+    storage_key: solicitor-general-briefs/2015/14-1406-petition-stage-response-797626.pdf
+    checksum: d3f6c44cc8306e383657712562741cd6af311ba72a35fca33c3bea385bf8150f
+    media_type: application/pdf
+    bytes: 142463
+  review: unverified
+- term: 2015
+  docket: "14-1406"
+  filed: '2015-12-16'
+  brief_type: "Merits Stage Brief"
+  caption: "Nebraska v. Parker"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/nebraska-v-parker
+  link: https://www.justice.gov/osg/media/809566/dl
+  pages: 68
+  file:
+    storage_key: solicitor-general-briefs/2015/14-1406-merits-stage-brief-809566.pdf
+    checksum: 55e972a2503828f5080a257921382af51c0e67514febced2f23c4ab368e76a7f
+    media_type: application/pdf
+    bytes: 377930
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

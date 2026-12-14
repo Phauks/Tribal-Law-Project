@@ -179,6 +179,35 @@ argument_timing:
     checksum: c82bef812718d761f973c42da8fada93c87e96444dc9df28bac6d754f2bc9365
     media_type: application/json
     bytes: 70851
+solicitor_general_briefs:
+- term: 2010
+  docket: "10-382"
+  brief_type: "Merits Stage Brief"
+  caption: "United States v. Jicarilla Apache Nation - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-jicarilla-apache-nation-brief-merits
+  link: https://www.justice.gov/osg/media/198156/dl
+  pages: 62
+  file:
+    storage_key: solicitor-general-briefs/2010/10-382-merits-stage-brief-198156.pdf
+    checksum: d540a7f0d05af5729fe37a26e9f64a3e1ecd03a5a800af5b2eb3f10e4b12c427
+    media_type: application/pdf
+    bytes: 531873
+  review: unverified
+- term: 2010
+  docket: "10-382"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "United States v. Jicarilla Apache Nation - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-jicarilla-apache-nation-petition
+  link: https://www.justice.gov/osg/media/197821/dl
+  pages: 42
+  file:
+    storage_key: solicitor-general-briefs/2010/10-382-petition-for-writ-of-certiorari-197821.pdf
+    checksum: da8bf44a0ac417da0742418cb099b860902ed4983ae9d92a6311ebc3064adfe8
+    media_type: application/pdf
+    bytes: 377710
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

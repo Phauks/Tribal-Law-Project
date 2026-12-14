@@ -163,6 +163,22 @@ argument_timing:
     checksum: 8b40c9efd76eda6ccd201799dac1052cd08daf212eb88f87b3d453150c83aa78
     media_type: application/json
     bytes: 72767
+solicitor_general_briefs:
+- term: 2016
+  docket: "15-1500"
+  filed: '2016-11-21'
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "Lewis v. Clarke"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/lewis-v-clarke
+  link: https://www.justice.gov/osg/media/869861/dl
+  pages: 42
+  file:
+    storage_key: solicitor-general-briefs/2016/15-1500-merits-stage-amicus-brief-869861.pdf
+    checksum: 25418f651f5edb3ed19c0e446c962d674ee373361b16248fb712d3aae9fef1a8
+    media_type: application/pdf
+    bytes: 253535
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

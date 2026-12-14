@@ -179,6 +179,21 @@ argument_timing:
     checksum: a94ef0c37cccf00021977d98d21c1d85b98880f93ab80952efa1876d8295030c
     media_type: application/json
     bytes: 76482
+solicitor_general_briefs:
+- term: 2002
+  docket: "02-516"
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "Gratz v. Bollinger - Amicus (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/gratz-v-bollinger-amicus-merits
+  link: https://www.justice.gov/osg/media/193481/dl
+  pages: 30
+  file:
+    storage_key: solicitor-general-briefs/2002/02-516-merits-stage-amicus-brief-193481.pdf
+    checksum: 59e53e45db5e33792588bc865b330a7ed115df293999979a026a829c33eadcd9
+    media_type: application/pdf
+    bytes: 90417
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

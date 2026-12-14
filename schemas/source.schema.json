@@ -257,6 +257,116 @@
         }
       }
     },
+    "solicitor_general_briefs": {
+      "type": "array",
+      "description": "The United States' briefs in the case, filed by the Office of the Solicitor General and listed on justice.gov/osg (every term since October 1982): petitions, petition-stage responses and replies, amicus briefs at the Court's invitation or uninvited, merits briefs, replies, merits amicus briefs and post-argument briefs. Listed and stored by scripts/caselaw/solicitor_general_briefs.py; the plan is research/supreme-court-coverage/solicitor-general-briefs.csv.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "source", "link", "review"],
+        "properties": {
+          "filed": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day the brief was filed, as the Solicitor General's list dates it (the list gives no day for briefs before the 2013 term)."
+          },
+          "docket": {
+            "type": "string",
+            "description": "The docket number the brief is listed under (the list gives none for a few older briefs)."
+          },
+          "term": {
+            "type": "integer",
+            "description": "The Supreme Court term the list files the brief under."
+          },
+          "brief_type": {
+            "type": "string",
+            "description": "The kind of brief, in the list's words (\"Merits Stage Amicus Brief\", \"Petition Stage Amicus Brief (Invitation)\"); the list gives none for some older briefs, whose caption may say (\"Brief (Merits)\")."
+          },
+          "caption": {
+            "type": "string",
+            "description": "The caption the list gives the brief."
+          },
+          "source": {
+            "type": "string",
+            "description": "Who publishes the brief (the Office of the Solicitor General)."
+          },
+          "page": {
+            "type": "string",
+            "format": "uri",
+            "description": "The brief's page on justice.gov."
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "The brief's file at its source."
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Pages in the stored file."
+          },
+          "file": {
+            "$ref": "#/properties/file"
+          },
+          "review": {
+            "type": "string",
+            "enum": ["unverified", "reviewed"],
+            "description": "unverified: matched to the case by script, by its docket number; reviewed: a person has read the brief and confirmed it belongs to the case."
+          }
+        }
+      }
+    },
+    "docket_briefs": {
+      "type": "array",
+      "description": "The parties' and the other amici's petitions, briefs and replies on the Supreme Court's docket page, which links every filing since electronic filing began in November 2017 (the United States' own briefs are under solicitor_general_briefs). Their authors hold the copyright, so the site links the Court's file and the bucket keeps only a private copy. Listed and stored by scripts/caselaw/solicitor_general_briefs.py; the plan is research/supreme-court-coverage/docket-briefs.csv.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["docket", "filed", "description", "source", "link", "review"],
+        "properties": {
+          "docket": {
+            "type": "string",
+            "description": "The docket number the filing is entered under."
+          },
+          "filed": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day of the docket entry."
+          },
+          "description": {
+            "type": "string",
+            "description": "The docket entry, in the Court's words (\"Brief amicus curiae of National Congress of American Indians Fund filed.\")."
+          },
+          "document": {
+            "type": "string",
+            "description": "Which of the entry's documents this is, in the docket's words (\"Main Document\", \"Petition\", \"Appendix\")."
+          },
+          "source": {
+            "type": "string",
+            "description": "Who publishes the file (\"Supreme Court of the United States\")."
+          },
+          "page": {
+            "type": "string",
+            "format": "uri",
+            "description": "The case's docket page."
+          },
+          "link": {
+            "type": "string",
+            "format": "uri",
+            "description": "The file on the Court's site."
+          },
+          "private_copy": {
+            "type": "boolean",
+            "description": "Whether the bucket keeps a private copy (never served)."
+          },
+          "review": {
+            "type": "string",
+            "enum": ["unverified", "reviewed"],
+            "description": "unverified: listed by script from the docket page; reviewed: a person has checked it."
+          }
+        }
+      }
+    },
     "argument_transcripts": {
       "type": "array",
       "description": "Official transcripts of the court hearing the case argued, one per day of argument. For the Supreme Court, from the Court's own site, which has one for every argument since the October 1968 term (the Court's library scans before the 2000 term). Listed and stored by scripts/caselaw/supreme_court_argument_transcripts.py; the plan is research/supreme-court-coverage/argument-transcripts.csv.",

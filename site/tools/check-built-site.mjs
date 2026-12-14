@@ -59,7 +59,8 @@ function htmlFiles(folder) {
 	for (const name of readdirSync(folder)) {
 		const full = path.join(folder, name);
 		if (statSync(full).isDirectory()) {
-			if (name !== '_app') found.push(...htmlFiles(full));
+			// The parts of a page too large for Cloudflare (tools/split-large-files.mjs) are pieces of its bytes, not pages: the Worker joins them at the page's own address.
+			if (name !== '_app' && full !== path.join(output, partsFolder)) found.push(...htmlFiles(full));
 		} else if (name.endsWith('.html')) {
 			found.push(full);
 		}
@@ -67,8 +68,7 @@ function htmlFiles(folder) {
 	return found;
 }
 
-const partsPath = path.join(output, partsFolder);
-const pages = htmlFiles(output).filter((file) => !file.startsWith(`${partsPath}${path.sep}`));
+const pages = htmlFiles(output);
 /** Pages split into parts, by the file each would be: the reader gets them joined (tools/joined-files-worker.js). */
 const joinedPages = new Map();
 if (existsSync(path.join(output, partsListFile))) {
