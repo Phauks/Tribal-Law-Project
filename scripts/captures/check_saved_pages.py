@@ -64,8 +64,7 @@ FAILED_TITLES = [
 
 
 def index_rows() -> list[dict]:
-    with INDEX_CSV.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+    return mirror_captures.capture_index.read_rows()
 
 
 def served_pages(rows: list[dict]) -> list[dict]:

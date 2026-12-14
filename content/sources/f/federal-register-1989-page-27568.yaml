@@ -1,0 +1,50 @@
+key: federal-register-1989-page-27568
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 27568-27634
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-06-29/pdf/FR-1989-06-29.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 6
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-06-29/pdf/FR-1989-06-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/page-27568.pdf
+  checksum: af80fcd4d67cf0ce7c7211ea0a820a6dc0e423640080db1a71f8c47d762b006e
+  media_type: application/pdf
+  bytes: 14342331
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 54 Fed. Reg. 27,568 (June 29, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-29, pages 234-300 of the scan), kept because it is about Indians or tribes (names Indians or tribes 23 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-06-29 by script; not compared with the printed page

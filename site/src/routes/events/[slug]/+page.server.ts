@@ -1,5 +1,4 @@
 import { fail } from '@sveltejs/kit';
-import { fileSize } from '#lib/file-size.ts';
 import {
 	attendanceLabels,
 	eventKindLabels,
@@ -35,12 +34,6 @@ function initialsOf(name: string): string {
 	const words = name.split(/\s+/).filter((word) => /\p{L}/u.test(word));
 	const letters = words.length > 1 ? [words[0], words[words.length - 1]] : words;
 	return letters.map((word) => (word.match(/\p{L}/u)?.[0] ?? '').toUpperCase()).join('');
-}
-
-/** "PDF, 2.4 MB": a file's kind from its name, and its size. */
-function fileKind(name: string): string {
-	const extension = name.includes('.') ? name.split('.').pop()?.toUpperCase() : undefined;
-	return extension && extension.length <= 5 ? extension : 'File';
 }
 
 /**
@@ -93,8 +86,8 @@ export const load: PageServerLoad = async (event) => {
 				return {
 					address: `/events/${found.slug}/materials/${material.identifier}`,
 					title: material.title,
-					size: fileSize(material.sizeBytes),
-					kind: fileKind(material.fileName),
+					fileName: material.fileName,
+					bytes: material.sizeBytes,
 					sha256: material.sha256,
 					ready: mayServe(scan),
 					checking: stillScanning(scan)

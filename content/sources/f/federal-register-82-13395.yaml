@@ -1,0 +1,53 @@
+key: federal-register-82-13395
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: SMALL BUSINESS ADMINISTRATION Minority Small Business and Capital Ownership Development Assistance; Minority Group Consideration; Asian Indian Americans
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: '21372'
+  number: FR Doc. 82-13395
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-05-18/pdf/FR-1982-05-18.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 5
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-05-18/pdf/FR-1982-05-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-13408
+file:
+  storage_key: federal-register/1982/82-13395.pdf
+  checksum: 24fcb673e5e26b605882cbe799732c28c135508ad1a759e2a55cdbf555fbf5d6
+  media_type: application/pdf
+  bytes: 281492
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: SMALL BUSINESS ADMINISTRATION Minority Small Business and Capital Ownership Development Assistance; Minority Group Consideration; Asian Indian Americans, 47 Fed. Reg. 21,372 (May 18, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-18, pages 150-150 of the scan), kept because it is about Indians or tribes (heading: request that it consider Asian Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-05-18 by script; not compared with the printed page

@@ -341,6 +341,34 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (https://www.quapawtribe.com/DocumentCenter/View/5045) returned
     HTTP 404, so it is not recorded.'
+- kind: corporate-charter
+  title: Charter documents (6 files on the nation's website)
+  link: https://www.quapawtribe.com/222/Downstream-Development-Authority
+  source: quapaw-nation-cyber-security-incident-response-team-cirt-charter-c8a40ed5
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 6 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: court-rules
+  title: 'Resolution 052023-H: Adopting Court Rules'
+  link: https://quapawnation.com/DocumentCenter/View/10932
+  source: quapaw-nation-resolution-052023-h-adopting-court-rules-54ee38b9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (33 titles and ordinances on the nation's website)
+  link: https://www.quapawtribe.com/588/Codes
+  source: quapaw-nation-quapaw-nation-code-of-ethics-d9d9a1b0
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 33 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -10,7 +10,7 @@
 //   node tools/collect-historic-maps.mjs fetch [--work folder]    downloads the Bureau's areas, then each kept map's record and scans from the Library (slowly: the Library turns away fast robots)
 //   node tools/collect-historic-maps.mjs build [--work folder]    makes the JPEGs and thumbnails, writes geography/historic-map-scans.json and the maps' source records
 //   node tools/collect-historic-maps.mjs upload [--work folder]   puts every file in the bucket, skipping files already there with the same SHA-256 (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CLOUDFLARE_ACCOUNT_ID or R2_ACCOUNT_ID)
-//   node tools/collect-historic-maps.mjs index [--work folder]    adds a row for each uploaded file to research/capture-index.csv, so the site serves the scans as copies (/copies/historic-maps/...)
+//   node tools/collect-historic-maps.mjs index [--work folder]    adds a row for each uploaded file to research/capture-index/, so the site serves the scans as copies (/copies/historic-maps/...)
 //
 // Turning the JPEG 2000 scans into JPEGs needs ImageMagick (`magick` or `convert`) with OpenJPEG. None of these maps is drawn on the website's map yet: the scans are not georeferenced, and the Bureau's areas wait for a mockup of a layer for them.
 
@@ -404,7 +404,7 @@ async function upload() {
 }
 
 
-/** Adds the uploaded files to the capture index (research/capture-index.csv), replacing rows with the same key. */
+/** Adds the uploaded files to the capture index (research/capture-index/), replacing rows with the same key. */
 function index() {
 	const work = option('work', '/tmp/historic-maps');
 	const scans = JSON.parse(readFileSync(scansPath, 'utf8'));
@@ -434,7 +434,7 @@ function index() {
 	];
 	// Each row replaces any row with the same key, and the index stays in key order (tools/capture-index.mjs).
 	addToCaptureIndex(rows);
-	console.log(`Indexed ${rows.length} files in research/capture-index.csv.`);
+	console.log(`Indexed ${rows.length} files in research/capture-index/.`);
 }
 
 const command = process.argv[2];

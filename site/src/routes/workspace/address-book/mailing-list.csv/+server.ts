@@ -7,6 +7,7 @@
 import { csvDocument, csvResponse } from '#lib/csv.ts';
 import { listContacts, mailingList } from '#lib/server/address-book.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { madeName } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
@@ -26,6 +27,5 @@ export const GET: RequestHandler = async (event) => {
 		]
 	);
 	const body = csvDocument([header, ...lines], { guardFormulas: true });
-	const day = new Date().toISOString().slice(0, 10);
-	return csvResponse(body, { fileName: `mailing-list-${day}.csv`, private: true });
+	return csvResponse(body, { fileName: madeName('mailing-list.csv'), private: true });
 };

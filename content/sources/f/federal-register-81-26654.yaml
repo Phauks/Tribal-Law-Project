@@ -1,0 +1,57 @@
+key: federal-register-81-26654
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Fort Peck Asslniboine and Sioux Tribes; Plan for the Use and Distribution of Fort Peck Assiniboine and Sioux Tribes Judgment Funds in Docket 184 Before the United States
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: '45696'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 81-26654
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-09-14/pdf/FR-1981-09-14.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 9
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-09-14/pdf/FR-1981-09-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-81-28627
+file:
+  storage_key: federal-register/1981/81-26654.pdf
+  checksum: a1f6a0d714f970a13194100251e8534358e45adef6f4d07ae3581f13893e7ffe
+  media_type: application/pdf
+  bytes: 189866
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fort Peck Asslniboine and Sioux Tribes; Plan for the Use and Distribution of Fort Peck Assiniboine and Sioux Tribes Judgment Funds in Docket 184 Before the United States, 46 Fed. Reg. 45,696 (Sept. 14, 1981). Cut from the day''s issue on GovInfo (FR-1981-09-14, pages 112-112 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-09-14 by script; not compared with the printed page

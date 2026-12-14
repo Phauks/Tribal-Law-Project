@@ -1,0 +1,53 @@
+key: federal-register-92-16292
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Submission of Proposed information Collections to OMB
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 30978-30979
+  number: FR Doc. 92-16292
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-07-13/pdf/FR-1992-07-13.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 7
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-07-13/pdf/FR-1992-07-13.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-16312
+file:
+  storage_key: federal-register/1992/92-16292.pdf
+  checksum: 655a2f4e40fd1624425187162ba24aaa3362d035d8927ebf73558345d7d9947c
+  media_type: application/pdf
+  bytes: 2163537
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Submission of Proposed information Collections to OMB, 57 Fed. Reg. 30,978 (July 13, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-13, pages 92-93 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-07-13 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-80-4170
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Sunshine Act Meetings 552b(e)(3). CONTENTS Item s Civil Aeronautics Board.... ...... 1
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 9843-1
+  number: FR Doc. 80-4170
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-02-13/pdf/FR-1980-02-13.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 2
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-02-13/pdf/FR-1980-02-13.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-4594
+file:
+  storage_key: federal-register/1980/80-4170.pdf
+  checksum: a87401f63a5728a22a3f3c82774d2cbd9815ceb9ee9709d3a210c1ac6295ac70
+  media_type: application/pdf
+  bytes: 12331377
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CONTENTS Item s Civil Aeronautics Board.... ...... 1, 45 Fed. Reg. 9843 (Feb. 13, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-13, pages 125-162 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-02-13 by script; not compared with the printed page

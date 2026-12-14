@@ -1,0 +1,53 @@
+key: federal-register-56-8763
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 352— Processing Loans to I ndividuals LOANS TO RESTRICTED INDIANS
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '21'
+  page: 8266-8267
+  number: FR Doc. 56-8763
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1956-10-30/pdf/FR-1956-10-30.pdf
+  issued:
+    date-parts:
+    - - 1956
+      - 10
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1956-10-30/pdf/FR-1956-10-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-56-8765
+file:
+  storage_key: federal-register/1956/56-8763.pdf
+  checksum: f37eb1cad0196be92f3b247cf07fd07a6d1f76e490dd26b9a21f4e1006cdadbb
+  media_type: application/pdf
+  bytes: 397072
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 352— Processing Loans to I ndividuals LOANS TO RESTRICTED INDIANS, 21 Fed. Reg. 8266 (Oct. 30, 1956). Cut from the day''s issue on GovInfo (FR-1956-10-30, pages 16-17 of the scan), kept because it is about Indians or tribes (heading: LOANS TO RESTRICTED INDIANS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1956-10-30 by script; not compared with the printed page

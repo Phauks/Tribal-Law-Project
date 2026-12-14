@@ -1,0 +1,55 @@
+key: federal-register-60-12115
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Amdt. 11] SUPERINTENDENTS AND OTHER DESIGNATED EMPLOYEES Redelegation of Authority
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '25'
+  page: '13989'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 60-12115
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1960-12-30/pdf/FR-1960-12-30.pdf
+  issued:
+    date-parts:
+    - - 1960
+      - 12
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1960-12-30/pdf/FR-1960-12-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-60-12127
+file:
+  storage_key: federal-register/1960/60-12115.pdf
+  checksum: 9dc3b75f3ef9987cdaae93a567a30ac5ffdf1959968b7f72a252e58e7d4dc1cd
+  media_type: application/pdf
+  bytes: 1129340
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Amdt. 11] SUPERINTENDENTS AND OTHER DESIGNATED EMPLOYEES Redelegation of Authority, 25 Fed. Reg. 13,989 (Dec. 30, 1960). Cut from the day''s issue on GovInfo (FR-1960-12-30, pages 47-47 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1960-12-30 by script; not compared with the printed page

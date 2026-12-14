@@ -1,0 +1,54 @@
+key: federal-register-87-20465
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Rent Supplement, Section 236, Section 8 and Public and Indian Housing Programs; Definition of Income Final Rule and
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 34105-34115
+  number: FR Doc. 87-20465
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-09-09/pdf/FR-1987-09-09.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 9
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-09-09/pdf/FR-1987-09-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-20505
+- federal-register-87-20692
+file:
+  storage_key: federal-register/1987/87-20465.pdf
+  checksum: 47f137c8a254eb5dab0cb3425972216644a8e77cf35ef5c192f199df595bbeca
+  media_type: application/pdf
+  bytes: 2402605
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Rent Supplement, Section 236, Section 8 and Public and Indian Housing Programs; Definition of Income Final Rule and, 52 Fed. Reg. 34,105 (Sept. 9, 1987). Cut from the day''s issue on GovInfo (FR-1987-09-09, pages 199-209 of the scan), kept because it is about Indians or tribes (heading: and Public and Indian Housing Programs;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-09-09 by script; not compared with the printed page

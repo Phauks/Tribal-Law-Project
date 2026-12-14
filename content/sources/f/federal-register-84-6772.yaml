@@ -1,0 +1,55 @@
+key: federal-register-84-6772
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Standing Rock Sioux Tribe; Plan for the Use and Distribution of the Standing Rock Sioux Tribe Judgment Funds in Docket 119 Before the United States Court of Claims
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 9622-9623
+  number: FR Doc. 84-6772
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-03-14/pdf/FR-1984-03-14.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 3
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-03-14/pdf/FR-1984-03-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-6859
+file:
+  storage_key: federal-register/1984/84-6772.pdf
+  checksum: f29cd262bcbc9184e35b0a4958715f63754cdc570d5d2cfab79ec9d01c63b2ac
+  media_type: application/pdf
+  bytes: 544427
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Standing Rock Sioux Tribe; Plan for the Use and Distribution of the Standing Rock Sioux Tribe Judgment Funds in Docket 119 Before the United States Court of Claims, 49 Fed. Reg. 9622 (Mar. 14, 1984). Cut from the day''s issue on GovInfo (FR-1984-03-14, pages 72-73 of the scan), kept because it is about Indians or tribes (heading: Standing Rock Sioux Tribe; Plan for). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-03-14 by script; not compared with the printed page

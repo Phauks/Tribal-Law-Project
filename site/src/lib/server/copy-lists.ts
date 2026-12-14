@@ -186,10 +186,16 @@ const fixedGroups: Record<string, string> = {
 	acknowledgment: 'Federal acknowledgment documents',
 	...Object.fromEntries(congressLists.map((list) => [list.slug, list.title])),
 	'congressional-research-service': 'Congressional Research Service reports',
-	// The Serial Set's documents on Indian affairs, 1817 to 1899: in the other federal documents' list they made a 29 MiB page,
+	// The Serial Set's documents on Indian affairs: in the other federal documents' list they made a 29 MiB page,
 	// over Cloudflare's 25 MiB limit for one file (Nov. 27, 2026).
-	'serial-set': 'Congressional Serial Set, 1817 to 1899',
+	'serial-set': 'Congressional Serial Set',
+	// The Congressional Record's floor debate on the Acts we hold, 7,740 days and items (scripts/law/floor_debate.py, Dec. 14, 2026).
+	'floor-debate': 'Congressional Record floor debate',
 	'solicitor-opinions': 'Solicitor’s opinions',
+	'oversight-reports': 'Government Accountability Office and Inspector General reports',
+	// The Solicitor General's briefs in the Supreme Court's Native cases: in the other federal documents' list they pushed its
+	// second part past the accessibility check's 90 seconds (Dec. 14, 2026).
+	'solicitor-general-briefs': 'Solicitor General’s briefs',
 	// Films are large; a list of their own keeps them out of the documents' offline sets.
 	'indian-affairs-films': 'Indian Affairs films',
 	...Object.fromEntries(repatriationLists.map((list) => [list.slug, list.title])),
@@ -210,7 +216,7 @@ const fixedGroups: Record<string, string> = {
  * the others add "-2", "-3" and so on. One page of thousands of rows is too big for a Worker asset
  * and for the accessibility check, which gives up on a page after 90 seconds.
  */
-const pagedGroups = new Set(['federal-court-opinions', 'state-court-opinions', 'serial-set', 'federal-register']);
+const pagedGroups = new Set(['federal-court-opinions', 'state-court-opinions', 'serial-set', 'floor-debate', 'federal-register']);
 const pageSize = 2500;
 let pageCache: Map<string, { slug: string; parts: number }> | undefined;
 
@@ -304,6 +310,8 @@ function groupOf(copy: PublicCopy, names: Map<string, string>): string {
 	if (copy.topic === 'congress') return congressGroup(copy);
 	if (copy.topic === 'crs') return 'congressional-research-service';
 	if (copy.topic === 'solicitor-opinions') return 'solicitor-opinions';
+	if (copy.topic === 'oversight-reports') return 'oversight-reports';
+	if (copy.topic === 'solicitor-general-briefs') return 'solicitor-general-briefs';
 	if (copy.topic === 'national-archives-films') return 'indian-affairs-films';
 	// The state statutes (decision record 0068) and the sections of the United States Code each have lists of their own:
 	// in the other federal documents' list they made a 49 MiB page, over Cloudflare's 25 MiB limit for one file (Nov. 28, 2026).

@@ -1,0 +1,56 @@
+key: federal-register-83-33335
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Native American Programs; Final Rule HUMAN SERVICES Office of Human Development Services Native American Programs
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 55815-55823
+  author:
+  - literal: U.S. Department of Health and Human Services
+  number: FR Doc. 83-33335
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-12-15/pdf/FR-1983-12-15.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 12
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-12-15/pdf/FR-1983-12-15.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-33336
+- federal-register-83-33404
+file:
+  storage_key: federal-register/1983/83-33335.pdf
+  checksum: 3a952694768bf5afd7bad3fee6f4b5d8e8a85f3a7e15af2da10de5cded4788cf
+  media_type: application/pdf
+  bytes: 1237107
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Native American Programs; Final Rule HUMAN SERVICES Office of Human Development Services Native American Programs, 48 Fed. Reg. 55,815 (Dec. 15, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-15, pages 105-113 of the scan), kept because it is about Indians or tribes (heading: Native American Programs; Final Rule). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-12-15 by script; not compared with the printed page

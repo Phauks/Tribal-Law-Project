@@ -1,0 +1,53 @@
+key: federal-register-91-23523
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Fish and Wildlife Service Migratory Bird Hunting: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Late Season; Final Rule'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 49624-49632
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 91-23523
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-09-30/pdf/FR-1991-09-30.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 9
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-09-30/pdf/FR-1991-09-30.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-23523.pdf
+  checksum: 4a95cabea40e5554128d18085b25b6f5849d431b91750b18c7873d05c56008f6
+  media_type: application/pdf
+  bytes: 913297
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fish and Wildlife Service Migratory Bird Hunting: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Late Season; Final Rule, 56 Fed. Reg. 49,624 (Sept. 30, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-30, pages 248-256 of the scan), kept because it is about Indians or tribes (heading: Indian Reservations and Ceded Lands for). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-09-30 by script; not compared with the printed page

@@ -366,7 +366,7 @@ def read_transcript(path: Path) -> dict:
         raw = re.split(r"[,*]?\s*\b(?:ESQ|ESC|ES[O0]|EBO|ON\s+BEHALF|FOR\s+THE)\b", m.group(1), maxsplit=1, flags=re.I)[0]
         raw = re.sub(r"\s+ON$", "", raw.strip(" ,.:*#"), flags=re.I)
         raw = re.sub(r"^(?:[A-Z]\s+)?(?:PAGE|PACE|FACE)\b\W*", "", raw, flags=re.I)
-        raw = re.sub(r"^(?:M[RS]S?|NS)\.?\s+", "", raw)
+        raw = re.sub(r"^(?:M[RS]S?|NS|GEN(?:ERAL)?)\.?\s+", "", raw)
         name = clean_name(raw)
         if not name:
             continue
@@ -446,7 +446,8 @@ def clean_name(raw: str) -> str:
     """A counsel's name from a heading or the appearances, without what a scan adds: "ROBERT P» WILL" is Robert P. Will,
     "DREW So DAYS, III" Drew S. Days, III, "IAN Aa MACPEERSON, ESQOJ" Ian A. Macpeerson."""
     raw = re.split(r"\s\d{2,}\s|,?\s*\bESQ\w*", raw, maxsplit=1, flags=re.I)[0]
-    raw = re.sub(r"^(?:M[RS]S?|NS)\W?\d?\s+", "", raw.strip())
+    # "GEN. D. JOHN SAUER": the Solicitor General's title, which the appearances give after the name.
+    raw = re.sub(r"^(?:M[RS]S?|NS|GEN(?:ERAL)?)\W?\d?\s+", "", raw.strip(), flags=re.I)
     raw = re.sub(r"(?<=\b[A-Z])(?:[,*•»=]|[oa](?=\s))", ".", raw)
     raw = re.sub(r"\b0\.", "O.", raw)
     raw = re.sub(r"\s+,", ",", raw)

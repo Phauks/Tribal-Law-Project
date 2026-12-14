@@ -1,0 +1,55 @@
+key: federal-register-93-7806
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: N OFA for Emergency Shelter Grants Set-Aside for Indian Tribes and Alaskan Native Villages
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 17765-17771
+  number: FR Doc. 93-7806
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-04-05/pdf/FR-1993-04-05.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 4
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-04-05/pdf/FR-1993-04-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-7826
+- federal-register-93-7828
+- federal-register-93-7829
+file:
+  storage_key: federal-register/1993/93-7806.pdf
+  checksum: fcb95c2b5a4cbef357b95f8184590d58d61b583175a5a5d4261b624c21cd319e
+  media_type: application/pdf
+  bytes: 8197626
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: N OFA for Emergency Shelter Grants Set-Aside for Indian Tribes and Alaskan Native Villages, 58 Fed. Reg. 17,765 (Apr. 5, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-05, pages 285-291 of the scan), kept because it is about Indians or tribes (heading: Set-Aside for Indian Tribes and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-04-05 by script; not compared with the printed page

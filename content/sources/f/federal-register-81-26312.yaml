@@ -1,0 +1,55 @@
+key: federal-register-81-26312
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Settlement; Reduction of Land Overselections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: '45164'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 81-26312
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-09-10/pdf/FR-1981-09-10.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 9
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-09-10/pdf/FR-1981-09-10.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-81-26455
+file:
+  storage_key: federal-register/1981/81-26312.pdf
+  checksum: ce8e5321225c70924b22abcd588c537a76f92c22049a55268d5b14c2117e4e1b
+  media_type: application/pdf
+  bytes: 180642
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Settlement; Reduction of Land Overselections, 46 Fed. Reg. 45,164 (Sept. 10, 1981). Cut from the day''s issue on GovInfo (FR-1981-09-10, pages 64-64 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Settlement;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-09-10 by script; not compared with the printed page

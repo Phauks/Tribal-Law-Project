@@ -1,0 +1,53 @@
+key: federal-register-78-18164
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ALASKA NATIVE CLAIMS SELECTION Publication
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 28563-28564
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 78-18164
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-06-30/pdf/FR-1978-06-30.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 6
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-06-30/pdf/FR-1978-06-30.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-18164.pdf
+  checksum: 7b0435940f8e957277fb3062484f1626644e34e2f1003c399220c47ba82f8865
+  media_type: application/pdf
+  bytes: 573293
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ALASKA NATIVE CLAIMS SELECTION Publication, 43 Fed. Reg. 28,563 (June 30, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-30, pages 151-152 of the scan), kept because it is about Indians or tribes (heading: ALASKA NATIVE CLAIMS SELECTION). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-06-30 by script; not compared with the printed page

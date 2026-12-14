@@ -1,0 +1,51 @@
+key: federal-register-79-4361
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: POSTAL SERVICE RESTRICTIONS O N PRIVATE CARRIAGE OF LETTERS
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 7982-7988
+  number: FR Doc. 79-4361
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-02-08/pdf/FR-1979-02-08.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 2
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-02-08/pdf/FR-1979-02-08.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1979/79-4361.pdf
+  checksum: d4dfef5207cbed8e6494f78b1faba7dc74f5f3e90db31a28e5be26273c6f287f
+  media_type: application/pdf
+  bytes: 1927776
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: POSTAL SERVICE RESTRICTIONS O N PRIVATE CARRIAGE OF LETTERS, 44 Fed. Reg. 7982 (Feb. 8, 1979). Cut from the day''s issue on GovInfo (FR-1979-02-08, pages 58-64 of the scan), kept because it is about Indians or tribes (names Indians or tribes 34 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-02-08 by script; not compared with the printed page

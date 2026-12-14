@@ -155,6 +155,365 @@ argument_timing:
     checksum: 0d89b326cae39036ac435aadae97a5b6da1f64ee91f5f0c546e7ae341d11b016
     media_type: application/json
     bytes: 123182
+solicitor_general_briefs:
+- term: 2020
+  docket: "20-543"
+  filed: '2020-10-23'
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "Mnuchin v. Confederated Tribes of Chehalis Reservation"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/mnuchin-v-confederated-tribes-chehalis-reservation
+  link: https://www.justice.gov/osg/media/1102751/dl
+  pages: 186
+  file:
+    storage_key: solicitor-general-briefs/2020/20-543-petition-for-writ-of-certiorari-1102751.pdf
+    checksum: 9b44edfbcc15185e3eb6f7aee2d0a134f54c01860bb04a8f68044a0d5250025c
+    media_type: application/pdf
+    bytes: 1179739
+  review: unverified
+- term: 2020
+  docket: "20-543"
+  filed: '2020-12-28'
+  brief_type: "Petition Stage Reply Brief"
+  caption: "Mnuchin v. Confederated Tribes of the Chehalis Reservation"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/mnuchin-v-confederated-tribes-chehalis-reservation-0
+  link: https://www.justice.gov/osg/media/1113046/dl
+  pages: 15
+  file:
+    storage_key: solicitor-general-briefs/2020/20-543-petition-stage-reply-brief-1113046.pdf
+    checksum: a5bae6ac1fbdba631e254cb7f97597f375ac7237affa665b8d83f54b2d681fcf
+    media_type: application/pdf
+    bytes: 220271
+  review: unverified
+- term: 2020
+  docket: "20-543 and 20-544"
+  filed: '2021-02-22'
+  brief_type: "Merits Stage Brief"
+  caption: "Yellen v. Confederated Tribes of the Chehalis Reservation/Alaska Native Village Corp. Assoc. v. Confederated Tribes of the Chehalis Reservation"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/yellen-v-confederated-tribes-chehalis-reservationalaska-native-village-corp-assoc-v
+  link: https://www.justice.gov/osg/media/1125751/dl
+  pages: 77
+  file:
+    storage_key: solicitor-general-briefs/2020/20-543-merits-stage-brief-1125751.pdf
+    checksum: e379749ca0655c65d0188b70e7665b6d8128dd5e713730f798e2b3ca177dc168
+    media_type: application/pdf
+    bytes: 623767
+  review: unverified
+- term: 2020
+  docket: "20-543 and 20-544"
+  filed: '2021-04-08'
+  brief_type: "Merits Stage Reply Brief"
+  caption: "Yellen v. Confederated Tribes of the Chehalis Reservation"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/yellen-v-confederated-tribes-chehalis-reservation
+  link: https://www.justice.gov/osg/media/1137921/dl
+  pages: 28
+  file:
+    storage_key: solicitor-general-briefs/2020/20-543-merits-stage-reply-brief-1137921.pdf
+    checksum: 2f648138322f771ce19cc53e8bdd3d3ad4feec6e369fb3929cdf6566eec7c566
+    media_type: application/pdf
+    bytes: 304256
+  review: unverified
+docket_briefs:
+- docket: "20-544"
+  filed: '2020-10-21'
+  description: "Petition for a writ of certiorari filed. (Response due November 25, 2020)"
+  document: "Petition"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/158436/20201021172150745_ANCs%20CARES%20Act%20cert%20petition%20FINAL.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-10-21'
+  description: "Petition for a writ of certiorari filed. (Response due November 25, 2020)"
+  document: "Appendix"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/158436/20201021172201615_ANCs%20CARES%20Act%20pet.%20app.%20FINAL.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-10-23'
+  description: "Petition for a writ of certiorari filed. (Response due November 25, 2020)"
+  document: "Petition"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/158657/20201023150604947_ANC%20-%20Petition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-10-23'
+  description: "Petition for a writ of certiorari filed. (Response due November 25, 2020)"
+  document: "Appendix"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/158657/20201023150618326_ANC%20Appendix.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-11-04'
+  description: "Brief amicus curiae of State of Alaska filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/159685/20201104175627623_Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-11-04'
+  description: "Brief amicus curiae of State of Alaska filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/159686/20201104175833388_Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-11-23'
+  description: "Brief amicus curiae of Alaska Federation of Natives filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/161508/20201123114630234_00180495.PDF"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-11-23'
+  description: "Brief amicus curiae of Alaska Federation of Natives filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/161514/20201123115122001_00180495.PDF"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-12-16'
+  description: "Brief of respondents Confederated Tribes of the Chehalis Reservation, et al., et al. in opposition filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/163907/20201216112052604_USSC%2020-543%20_%2020-544%20Brief%20in%20Opposition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-12-16'
+  description: "Brief of respondents Ute Indian Tribe of the Uintah and Ouray Reservation in opposition filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/163986/20201216173843525_40436%20pdf%20Rasmussen.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-12-16'
+  description: "Brief of respondents Cheyenne River Sioux Tribe, et al. in opposition filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/164003/20201216190037635_USSC%2020-543%20CRST%20Brief%20in%20Opposition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-12-16'
+  description: "Brief of respondents Confederated Tribes of the Chehalis Reservation, et al., et al. in opposition filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/163910/20201216112634370_USSC%2020-543%20_%2020-544%20Brief%20in%20Opposition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-12-16'
+  description: "Brief of respondents Cheyenne River Sioux Tribe, et al. in opposition filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/164006/20201216190301159_USSC%2020-544%20CRST%20Brief%20in%20Opposition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-12-16'
+  description: "Brief of respondents Ute Indian Tribe of the Uintah and Ouray Reservation in opposition filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/164220/20201218185540325_2020.12.16%20Ute%20Brief%20in%20Opposition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-544"
+  filed: '2020-12-23'
+  description: "Reply of petitioners Alaska Native Village Corporation Association, Inc., et al. filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-544.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-544/164577/20201223112520502_ANCs%20cert%20reply_Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2020-12-28'
+  description: "Reply of petitioner Steven T. Mnuchin, Secretary of the Treasury filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/164842/20201228201656152_20-543%20Mnuchin%20v.%20Confederated%20Tribes%20Cert%20Reply.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-02-22'
+  description: "Brief of petitioners Alaska Native Village Corporation Association, Inc., et al. filed. (in No. 20-544)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/169530/20210222130534513_20-544%20ts%20ANC%20merits%20brief%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-02-22'
+  description: "Brief of petitioner Janet L. Yellen, Secretary of the Treasury filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/169644/20210222203236898_20-543tsUnitedStates.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-02-22'
+  description: "Joint appendix filed. (Statement of costs filed 5/12/21). VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/169645/20210222210647549_Yellen%20v.%20Confederated%20Tribes%20Full%20J.A%20-%20final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-02-26'
+  description: "Brief amici curiae of US Senators Lisa Murkowski, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/170232/20210226154236910_Amici%20Brief%20FINAL.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-02-26'
+  description: "Brief amicus curiae of State of Alaska filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/170270/20210226174439973_20-543%20Alaska%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-01'
+  description: "Brief amicus curiae of Alaska Federation of Natives filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/170414/20210301134046827_00185471.PDF"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-01'
+  description: "Brief amicus curiae of Association of Alaska Housing Authorities filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/170423/20210301134436929_AAHA%20Amicus%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-01'
+  description: "Brief amicus curiae of Cook Inlet Region, Inc. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/170433/20210301135740634_CIRI%20-%20Supreme%20Court%20amicus%20brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-24'
+  description: "Brief of respondents Confederated Tribes of the Chehalis Reservation, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/172813/20210324123414884_20-543%20Brief%20for%20Respondents%20Confederated%20Tribes%20of%20the%20Chehalis%20Reservation%20et%20al.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-24'
+  description: "Brief of respondent Ute Indian Tribe of the Uintah and Ouray Reservation filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/172899/20210324175512067_40562%20pdf%20Rasmussen.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of National Congress of American Indians, et al. filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/173484/20210331124614264_2021-03-31%20Nos%2020-534%2020-544%20Amicus%20Brief%20-%20NCAI.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of Professors and Historians filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/173498/20210331130940130_ANVYellen%20Professor%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Representative Raúl M. Grijalva filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/173585/20210331155434477_20-543%2020-544%20bsacRepresentativeGrijalva.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of States of Utah, et al. filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/173588/20210408163631590_20210408-163422-95753269-00000351.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of Five Indian Tribes filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/173596/20210331160445404_20-543%20Amici%20Brief%20of%20Five%20Indian%20Tribes.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-04-09'
+  description: "Reply of petitioner Janet L. Yellen, Secretary of the Treasury filed. VIDED. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/175321/20210409122436949_20-543rbUnitedStates.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-543"
+  filed: '2021-04-09'
+  description: "Reply of petitioners Alaska Native Village Corporation Association, Inc., et al. filed (in No. 20-544). (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-543.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-543/175330/20210409132111186_20-544%20ANCs%20merits%20reply%20Final.pdf"
+  private_copy: true
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

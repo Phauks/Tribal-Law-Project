@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
@@ -76,7 +77,7 @@
 			<p class="small">
 				Latest seal (entry {data.seals.latestSequence}): <code class="seal">{data.seals.latestSeal}</code>.
 				Keeping a copy of this somewhere outside Cloudflare, now and then, lets you prove later that
-				nothing before it was rewritten. <a href="/workspace/activity/export" download>Download the whole log with its seals</a>.
+				nothing before it was rewritten. <FileDownload label="The whole activity log with its seals" text="Download the whole log with its seals" checks={false} files={[{ address: '/workspace/activity/export', name: null, extension: '.jsonl' }]} />
 			</p>
 		{/if}
 	</div>

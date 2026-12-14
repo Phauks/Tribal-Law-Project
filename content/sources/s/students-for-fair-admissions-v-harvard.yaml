@@ -190,18 +190,1869 @@ argument_timing:
   - name: "Seth P. Waxman"
     title: "Washington, D.C."
     for: "the Respondent"
-  - name: "Gen. Elizabeth B. Prelogar"
+  - name: "Elizabeth B. Prelogar"
+    title: "Solicitor General"
     for: "the United States, as Amicus Curiae, Supporting the Respondent"
   sections:
   - {label: "Norris", counsel: "Cameron T. Norris", t: 9.8}
   - {label: "Waxman", counsel: "Seth P. Waxman", t: 2077.6}
-  - {label: "Prelogar", counsel: "Gen. Elizabeth B. Prelogar", t: 5496.4}
+  - {label: "Prelogar", counsel: "Elizabeth B. Prelogar", t: 5496.4}
   - {label: "Rebuttal", counsel: "Cameron T. Norris", t: 6733.4}
   file:
     storage_key: supreme-court-transcripts/timed/students-for-fair-admissions-v-harvard/2022-10-31.json
-    checksum: 61aab1f4a57777abfee4cd39c3e8aaf74c03a2096580991044d5663c70d41c7d
+    checksum: 117db55c30d99b185b91edb2de5b31d768bb647ee8870ae9802255f56d9f2e5b
     media_type: application/json
-    bytes: 145261
+    bytes: 145268
+solicitor_general_briefs:
+- term: 2021
+  docket: "20-1199"
+  filed: '2022-08-01'
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "Students for Fair Admissions v. President and Fellows of Harvard College"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/students-fair-admissions-v-president-and-fellows-harvard-college
+  link: https://www.justice.gov/jmd/media/1238726/dl
+  pages: 45
+  file:
+    storage_key: solicitor-general-briefs/2021/20-1199-merits-stage-amicus-brief-1238726.pdf
+    checksum: fbefc61d7660f0cb042f6cac7bb927dba1d80a111895c0e1ec8fec62a4091852
+    media_type: application/pdf
+    bytes: 438945
+  review: unverified
+- term: 2021
+  docket: "21-707"
+  filed: '2022-08-01'
+  brief_type: "Merits Stage Amicus Brief"
+  caption: "Students for Fair Admissions v. University of North Carolina"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/students-fair-admissions-v-university-north-carolina
+  link: https://www.justice.gov/jmd/media/1238721/dl
+  pages: 45
+  file:
+    storage_key: solicitor-general-briefs/2021/21-707-merits-stage-amicus-brief-1238721.pdf
+    checksum: 34645d2f03a95d8a61000cbfc0061e926b7648a5cc20a1506c75871df75126ae
+    media_type: application/pdf
+    bytes: 405177
+  review: unverified
+docket_briefs:
+- docket: "20-1199"
+  filed: '2021-02-25'
+  description: "Petition for a writ of certiorari filed. (Response due March 31, 2021)"
+  document: "Petition"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/169941/20210225095525027_Harvard%20Cert%20Petn%20Feb%2025.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-02-25'
+  description: "Petition for a writ of certiorari filed. (Response due March 31, 2021)"
+  document: "Appendix"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/169941/20210225095533757_Students%20Appendix.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-23'
+  description: "Brief amici curiae of Gail Heriot and Peter N. Kirsanow filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/172700/20210323130348278_40801%20Kirsanow%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-25'
+  description: "Brief amicus curiae of Professor David E. Bernstein filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/172988/20210325143528301_Bernstein%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-25'
+  description: "Brief amicus curiae of Southeastern Legal Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173009/20210325155427645_20210325%20No.%2020-1199%20SLF%20tsac.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-26'
+  description: "Brief amicus curiae of Economists in Support of Petitioner filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173121/20210326144324529_SFFA%20v%20Harvard%20Brief%20of%20Economists%20as%20Amici%20Curiae%20in%20Support%20of%20Petitioners.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-29'
+  description: "Brief amicus curiae of National Association of Scholars filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173238/20210329142437694_Amicus%20Brief%20for%20Cert%20Ptn.%203.29.21.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-30'
+  description: "Brief amicus curiae of Texas filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173322/20210330112426851_20-1199%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-30'
+  description: "Brief amicus curiae of Speech First filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173352/20210330140007559_tsac%20Speech%20First%2020-1199%20PDFA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-30'
+  description: "Brief amici curiae of Pacific Legal Foundation, Reason Foundation, Center for Equal Opportunity, Individual Rights Foundation, Chinese American Citizens Alliance - Greater New York, Coalition for TJ, and Yi Fang Chen filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173382/20210330164638558_AMICUS%20CURIAE%20BRIEF%20FINAL.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of The Asian American Coalition For Education and The Asian American Legal Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173409/20210331102742153_20-1199%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of The Louis D. Brandeis Center for Human Rights Under Law and the Silicon Valley Chinese Association Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173420/20210331104529484_Amicus%20brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of The Liberty Justice Center filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173437/20210331111711223_20-1199%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of The Californians for Equal Rights Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173440/20210331112428593_Petition%20Stage%20Final%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Jewish Coalition for Religious Liberty filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173454/20210331115206206_20-1199%20Amicus%20Brief%20of%20The%20Jewish%20Coalition%20for%20Religious%20Liberty.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Former Attorney General Edwin Meese III filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173457/20210331122210147_210128a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Hamilton Lincoln Law Institute filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173488/20210331125456187_SFFA%20v%20Harvard%20amicus%20final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of Judicial Watch, Inc. and Allied Educational Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173494/20210331132404544_210127a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Richard Sander in support of neither filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173516/20210331135938337_20-1199%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Center for Constitutional Jurisprudence filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173577/20210331154223457_20-1199%20CCJ%20Amicus%20ISO%20Cert.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amicus curiae of Former Federal Officials of the Department of Education's Office for Civil Rights filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173598/20210331160446484_2021.03.31%20SFFA%20Amicus.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-03-31'
+  description: "Brief amici curiae of State of Oklahoma, et al. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/173604/20210331161510903_2021.03.31%20Amicus%20of%20OK%20et%20al..pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-05-17'
+  description: "Brief of respondent President and Fellows of Harvard College in opposition filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/179362/20210517111311678_20-1199%20Brief%20in%20Opposition.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-05-24'
+  description: "Reply of petitioner Students for Fair Admissions, Inc. filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/179984/20210524145831656_20-1199%20Harvard%20Reply%20Brief%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-11-11'
+  description: "Petition for a writ of certiorari before judgment filed. (Response due December 15, 2021)"
+  document: "Petition"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/199684/20211111164129792_UNC%20Cert%20Petition%20-%20Nov%2011%20-%20330pm%20002.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-11-11'
+  description: "Petition for a writ of certiorari before judgment filed. (Response due December 15, 2021)"
+  document: "Appendix"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/199684/20211111164136730_SFFA%20Appendix.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-11-19'
+  description: "Reply in Support of Motion to Expedite and Opposition to Motions for an Extension filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/200788/20211119223118882_Reply%20iso%20Mot%20to%20Exp%20.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-08'
+  description: "Brief amicus curiae of Californians for Equal Rights Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/204558/20211208193701415_Petition%20Stage%20Final%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-13'
+  description: "Brief amicus curiae of Professor David Bernstein filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/204890/20211213155629038_UNC%20Amicus%20Brief%2012-10-2021.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-14'
+  description: "Brief amicus curiae of National Association of Scholars filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/204957/20211214105646450_Amicus%20Brief%20for%20Cert%20Ptn%20UNC.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-14'
+  description: "Brief amici curiae of Pacific Legal Foundation, et al. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/204996/20211214135606775_21-707%20AC%20Brief%20of%20PLF.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-14'
+  description: "Brief amici curiae of Former Federal Officials of the Department of Education's Office for Civil Rights filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205089/20211214175918207_2021.12.14%20SFFA%20Amicus%20v.%20UNC.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-15'
+  description: "Brief amici curiae of Judicial Watch, Inc. and Allied Educational Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205128/20211215105256227_210233a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-15'
+  description: "Brief amicus curiae of Cato Institute filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205155/20211215121449223_SFFA%20v%20UNC%20cert-stage.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-15'
+  description: "Brief amici curiae of Speech First and Southeastern Legal Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205182/20211215135217987_21-707%20tsac%20Speech%20First%20et%20al%20PDFA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-15'
+  description: "Brief amicus curiae of Liberty Justice Center filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205214/20211215144048899_SFFA%202%20amicus%20vf.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-15'
+  description: "Brief amici curiae of Oklahoma, et al. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205231/20211215151252142_Ok%20SFA%20Amicus%20Main%2012.15.2021.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-15'
+  description: "Brief amici curiae of Asian American Coalition for Education and the Asian American Legal Foundation filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205251/20211215160503067_21-707_Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-20'
+  description: "Brief of respondents University respondents in opposition filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205720/20211220130451024_21-707%20-%20University%20Resp.%20Brief%20in%20Opp.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-20'
+  description: "Brief of respondents Cecilia Polanco, et al. in opposition filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/205765/20211220151648527_2021.12.20%20RspdtStdts%20Opp%20to%20Writ%20Final%20for%20Filing%20PDFA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-12-21'
+  description: "Supplemental brief of respondent President and Fellows of Harvard College filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/205870/20211221113323476_20-1199%20Supplemental%20Brief%20for%20Respondent.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2021-12-22'
+  description: "Supplemental brief of petitioner Students for Fair Admissions, Inc. filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/206195/20211222152144344_20-1199%20Supp%20Brief%20Harvard%20CVSG%20Response.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2021-12-23'
+  description: "Reply of petitioner Students for Fair Admissions, Inc. filed. (Distributed)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/206365/20211223143654693_21-707%20Reply%20Brief%20-%20FINAL.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Brief of petitioner Students for Fair Admissions, Inc. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222325/20220502145522418_20-1199%2021-707%20SFFA%20Brief%20to%20file%20final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix -4 Volumes (as to 20-1199) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222327/20220502145702300_20-1199%20Volume%20I.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix -4 Volumes (as to 20-1199) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222327/20220502145710361_20-1199%20Volume%20II.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix -4 Volumes (as to 20-1199) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222327/20220502145802616_20-1199%20Volume%20III.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix -4 Volumes (as to 20-1199) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222327/20220502145901917_20-1199%20Volume%20IV.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix - 3 volumes (as to 21-707) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222330/20220502150330963_21-707%20JA%20Vol%201.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix - 3 volumes (as to 21-707) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222330/20220502150338804_21-707%20JA%20Vol%202.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-02'
+  description: "Joint appendix - 3 volumes (as to 21-707) filed (statement of costs filed)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222330/20220502151757578_21-707%20JA%20Vol%203.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-03'
+  description: "Brief amicus curiae of Professor David E. Bernstein filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222366/20220503133652435_Bernstein%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-03'
+  description: "Brief amici curiae of The Liberty Justice Center and Momoko Takahashi filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222412/20220503155222988_SFFA%203%20amicus%20FINAL%203A.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-04'
+  description: "Brief amicus curiae of Southeastern Legal Foundation filed (in 20-1199)."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222496/20220504151521316_20220504%20SLF%20Amicus%20Brief%20Merits.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-05'
+  description: "Brief amicus curiae of Professor Fiona A. Harrison in Support of Neither Party filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222577/20220505115415644_Harvard%20Amicus%20Brief%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-05'
+  description: "Brief amicus curiae of The Louis D. Brandeis Center for Human Rights Under Law and the Silicon Valley Chinese Association Foundation filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222636/20220505155405005_2022.05.05%20Merits%20Brief%20in%20Support%20of%20Petitioner%20-%20SFFA%20v.%20Havard%20and%20SFFA%20v.%20UNC.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-05'
+  description: "Brief amici curiae of Pacific Legal Foundation, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222643/20220505160636226_20-1199%20AC%20brief%20final2.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-06'
+  description: "Brief amicus curiae of LONANG Institute filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222680/20220506140349045_20-1199%2021-707%20tsac%20LONANG.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-06'
+  description: "Brief amicus curiae of Speech First filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222686/20220506142245145_20-1199-tsac-Speech%20First.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-06'
+  description: "Brief amicus curiae of National Association of Scholars filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222709/20220506155806833_20-1199%2021-707%20Amicus%20BOM.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-06'
+  description: "Brief amici curiae of Former Federal Officials of the Department of Education's Office for Civil Rights filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222710/20220506160451513_2022.05.06%20SFFA%20v%20Harvard%20and%20UNC%20Amici%20Merits%20Stage.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Foundation Against Intolerance & Racism filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222736/20220509090924571_20-1199%20Amicus%20BOM.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of The Californians for Equal Rights Foundation filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222744/20220509100545520_Merit%20Stage%20-%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Parents Defending Education filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222749/20220509102524289_PDE%20Amicus%20Brief%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of American Center for Law & Justice and Devon Westhill filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222755/20220509105110808_20-1199%20and%2021-707%20Amicus%20Brief%20of%20the%20American%20Center%20for%20Law%20and%20Justice%20and%20Devon%20Westhill.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of The State of Texas filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222756/20220509105115620_20-1199%20-%2021-707%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of United States Senators and Representatives filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222763/20220509110623685_20-1199%2021-707%20tsacUnitedStatesSenatorsAndRepresentatives.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Economists in Support of Petitioner filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222766/20220509111752174_20-1199%20Amicus%20Brief%20of%20Economists.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Jewish Coalition for Religious Liberty in support of neither party filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222769/20220509113423067_2022.05.09%2020-1199%20Amicus%20Brief%20of%20the%20Jewish%20Coalition%20for%20Religious%20Liberty.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Hamilton Lincoln Law Institute filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222774/20220509124941553_SFFA%20v%20Harvard%20HLLI-Shapiro%20amicus.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Project 21 filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222776/20220509120231240_20-1199%20Amicus%20Brief%20of%20Project%2021.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Judicial Watch, Inc. and Allied Educational Foundation filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222801/20220509133745878_220501a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Defense of Freedom Institute for Policy Studies filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222804/20220509134732801_DFI%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Richard Sander filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222805/20220509134743957_20-1199%2021-707%20Amicus%20BOM.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Gail Heriot, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222820/20220509141059132_20-1199%2021-707%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Former Attorney General Edwin Meese III filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222821/20220509143547971_20-1199%20and%2021-707%20Amicus%20Meese%20Supp.%20Pet.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Claremont Institutes Center for Constitutional Jurisprudence filed.VIDED"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222846/20220509154516708_20-1199%20and%2021-454%20CCJ%20Amicus%20tsac%20.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Veterans for Fairness and Merit filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222848/20220509154943084_Amicus%20Brief%20of%20Veterans%20for%20Fairness%20and%20Merit%20Supp%20Petitioner.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Oklahoma, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222849/20220509155246082_OkSFA%20Merits%20Amicus%20MAIN%20May%209%202022%20E%20File.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Legal Insurrection Foundation filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222854/20220509155854351_20-1199%20and%2021-707_Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of The Asian American Coalition For Education and The Asian American Legal Foundation filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222864/20220509170313641_20-1199%20and%2021-707%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Ann M. Killenbeck, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222869/20220509172305987_20-1199%2021-707%20ac%20Killenback%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of America First Legal Foundation in support of neither party filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222871/20220510094724165_SFFA%20v.%20Harvard%20AFL%20Amicus.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amicus curiae of Freedom X filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222873/20220509173050691_20-1199%2021-707%20tsac%20Freedom%20X.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-05-09'
+  description: "Brief amici curiae of Mark Keith Robinson and Winsome Earle-Sears filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/222877/20220509173517989_20-1199%20and%2021-707%20Amicus%20Robinson%20Supp.%20Pet.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-19'
+  description: "Brief amicus curiae of David Boyle filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/230442/20220719232941987_20-1199and21-707_bsac_DavidBoyle.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-25'
+  description: "Brief of respondent President and Fellows of Harvard College filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/230739/20220725122633156_20-1199%20bs.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-25'
+  description: "Brief amici curiae of 25 Harvard Student and Alumni Organizations filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/230747/20220725132032325_2022-07-22%20FINAL%20Harvard%20Student%20Alum%20Orgs%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-25'
+  description: "Brief of University Respondents filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/230779/20220725144111091_21-707_Response%20brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-25'
+  description: "Brief of Respondent-Students Cecilia Polanco, et al. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/230788/20220725145945750_Respondent%20Students%20Merits%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-25'
+  description: "Brief amici curiae of NAACP Legal Defense & Educational Fund, Inc. & National Association for the Advancement of Colored People filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/230795/20220725154816100_21-707%20Amicus%20Brief%20of%20NAACP%20Legal%20Defense%20and%20Educational%20Fund%20Inc.%20et%20al.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-27'
+  description: "Brief amici curiae of Human Rights Advocates, et al. filed. VIDED. (Aug. 3, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232703/20220803133941470_Amicus%20Brief%20of%20Human%20Rights%20Advocates%20and%20Human%20Rights%20First.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-27'
+  description: "Brief amici curiae of Human Rights Advocates, et al. filed. VIDED. (Aug. 3, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232705/20220803134142364_Amicus%20Brief%20of%20Human%20Rights%20Advocates%20and%20Human%20Rights%20First.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-28'
+  description: "Brief amici curiae of Association of American Medical Colleges, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232119/20220728171113348_20-1199%20and%2021-707%20Amicus%20Brief%20for%20Association%20of%20American%20Medical%20Colleges%20et%20al.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-28'
+  description: "Brief amici curiae of Association of American Medical Colleges, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232120/20220728171307159_20-1199%20and%2021-707%20Amicus%20Brief%20for%20Association%20of%20American%20Medical%20Colleges%20et%20al.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-29'
+  description: "Brief amicus curiae of HR Policy Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232191/20220729135455179_Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-29'
+  description: "Brief amici curiae of 25 Diverse, California-Focused Bar Associations, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232203/20220729145209750_Amicus%20Br.%20ISO%20Harvard%20-%20SCt%20-%20pdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-29'
+  description: "Brief amici curiae of 1,241 Social Scientists and Scholars on College Access, et al. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232212/20220729151949725_20-1199%20bsac%201241%20Social%20Scientists%20and%20Scholars.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-29'
+  description: "Brief amicus curiae of The Council of the Great City Schools filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232217/20220729154446488_CGCS%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-07-29'
+  description: "Brief amicus curiae of Professor F. Andrew Hessick filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232229/20220804153752568_3750_00.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-29'
+  description: "Brief amicus curiae of HR Policy Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232194/20220729140133602_Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-29'
+  description: "Brief amici curiae of 25 Diverse, California-Focused Bar Associations, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232207/20220729145749141_Amicus%20Br.%20ISO%20Harvard%20-%20SCt%20-%20pdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-29'
+  description: "Brief amicus curiae of The Council of the Great City Schools filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232220/20220729154749933_CGCS%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-07-29'
+  description: "Brief amicus curiae of Professor F. Andrew Hessick filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232233/20220804154004674_3750_00.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Georgetown University, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232263/20220801134435855_20-1199%20-%2021-707%20-%20Georgetown%20et%20al.%20amicus%20brief%20supporting%20Respondents.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Asian American Legal Defense and Education Fund, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232267/20220801090234268_20-1199%20Amicus%20Brief%20of%20Asian%20American%20Legal%20Defense%20and%20Education%20Fund.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of Constitutional Accountability Center filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232275/20220801092534397_SFFA%20Amicus%20Brief%20FINAL%20FOR%20FILING.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of The American Bar Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232284/20220801104335076_20-1199_21-707%20Amicus%20Curiae%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of Anti-Defamation League filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232297/20220801111912499_220702a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Deborah Cohen and 67 Other Professors filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232307/20220801115541328_2022.08.01%2020-1199%20Amicus%20Brief%20of%20Deborah%20Cohen%20and%2067%20Other%20Professors.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Civil Liberties Union, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232315/20220801122607703_20-1199%2020-707%20Students%20for%20Fair%20Admissions%20v%20President%20and%20Fellows%20et%20al%20Brief%20of%20Amici%20Curiae%20ACLU%20et%20al%20in%20Support%20of%20Respondents.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Educational Research Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232329/20220801131706384_AERA%20SFFA%20Brief%20-%20Revised%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Applied Materials, Inc., et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232331/20220801131857426_220704a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National School Boards Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232335/20220801132324814_Nos._20-1199_21-707_AmiciNatlSchlBdsAssocetal.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Massachusetts Institute of Technology, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232350/20220801134144863_20-1199%20and%2021-707%20MIT%20et%20al%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of President and Chancellors of the University of California filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232355/20220801134931730_20-1199%20bsac%20University%20of%20California.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Major American Business Enterprises filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232357/20220801135424028_Nos.%2020-1199%2021-707%20-%20Brief%20for%20Major%20American%20Business%20Enterprises%20Supporting%20Respondents.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Asian Pacific American Bar Association, et al. and National LGBTQ+ Bar Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232362/20220801140645092_20-1199%2021-707%20bsac%20National%20Asian%20Pacific%20American%20Bar%20Association%20And%20National%20LGBTQ%20Bar%20Association.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Admissions and Testing Professionals filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232376/20220801142018406_amicus-Brief-final.PDF"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Robert C. \"Bobby\" Scott, Member of Congress, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232377/20220801142100516_20-1199%20and%2021-707%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Faith Organizations, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232380/20220801142431329_20-1199%20and%2021-707%20Amici%20Curiae%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Legal Scholars Defending Race-Conscious Admissions filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232386/20220801142646237_220703a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American G.I. Forum, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232397/20220801143331765_20-1199%20Brief%20of%20Amici%20Curiae.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Massachusetts et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232403/20220801145212598_Brief%20of%20Massachusetts%20et%20al.%20in%20Nos.%2020-1199%2021-707.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of HBCU Leaders and National Association for Equal Opportunity in Higher Education filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232406/20220801145423083_FINAL%20HBCU%20Amicus.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Women's Law Center and 37 Additional Organizations Committed to Race and Gender Equality filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232412/20220801150201475_20-1199%20and%2021-707_BRIEF%20OF%20AMICI%20CURIAE%20NATIONAL%20WOMENS%20LAW%20CENTER%20AND%2037%20ADDITIONAL%20ORGANIZATIONS%20COMMITTED%20TO%20RACE%20AND%20GENDER%20EQUALITY.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of National Black Law Students Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232415/20220801150508366_Amicus%20Brief%20of%20National%20Black%20Law%20Students%20Association.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Brown University, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232422/20220801150520881_20-1199%20%2021-707%20bsac%20Universities.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Individual Scientists filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232427/20220801151425242_Individual%20Scientists%20Amicus%20Brief%20PDFA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of The American Psychological Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232429/20220801152225681_2022-08-01%20Nos.%2020-1199%20and%2021-707%20%20American%20Psychological%20Assn%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Black Women Law Scholars filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232433/20220801152717806_SFFA%20Amicus%20Brief%20final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of The University of Michigan filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232447/20220801155455154_Nos.%2020-1199%2021-707%20U-M%20amicus%20ISO%20resps..pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Deans of U.S. Law Schools filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232454/20220801155734670_20-1199%2021-707%20bsac%20Deans%20Of%20U.S.%20Law%20Schools.pdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Association for Access, Equity and Diversity and Fund for Leadership, Equity, Access and Diversity filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232455/20220801155643998_42618%20pdf%20Tyler.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Professors of History and Law filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232463/20220801160903406_Harvard%20UNC%20Final%20PDF.pdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Multicultural Media, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232464/20220801161123500_20-1199%20and%2021-707%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of United States Senators and Former Senators filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232469/20220801161644001_RSAC%20Nos%20201199%2021707.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of National Academy of Education filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232474/20220801162213736_20-1199%20and%2021-707%20bsac%20National%20Academy%20Of%20EducationpdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of American Federation of Teachers filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232482/20220801162615752_20-1199%20and%2021-707%20bsac%20American%20Federation%20of%20Teachers.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Southern Governors filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232487/20220801163548019_Amicus%20Brief%20Nos.%2020-1199%2021-707%20Southern%20Governors.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Students and Alumni of Harvard College filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232492/20220801165215990_20-1199%20-%20Brief%20for%20Students%20and%20Alumni%20of%20Harvard%20College.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Washington Bar Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232500/20220801172159876_220705a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of College Board, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232511/20220801173811465_CollegeBoard_Amicus%20Main%20EFILE%20Jul%2031%2022.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Amherst, Barnard, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232512/20220801174102841_20-1199%20and%2021-707_Brief%20of%20Amici%20Curiae%20Amherst%20et%20al%20Colleges%20and%20Bucknell%20et%20al%20Universities.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Asian Americans Advancing Justice, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232519/20220801174908763_AAAJ_Amicus%20Main%20EFILE%20Aug%2001%2022.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Association of Basketball Coaches, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232521/20220801175554030_NABC%20WBCA%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Adm. Charles S. Abbot, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232531/20220801183329801_20-1199%20and%2021-707_Brief%20of%20Amici%20Curiae%20Former%20Military%20Leaders.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of The Law Firm Antiracism Alliance filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232552/20220801225504443_SFFA%2020-1199%2021-707%20LFAA%20Amicus%20and%20App%20COMBINED.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Education Association et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/232978/20220808150344191_Replacement%20NEA%20et%20al%20amicus%20FAIR%20v%20Harvard-UNC%20Nos%2020-1199%20and%2021-707.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Council on Education and 39 Other Higher Education Associations filed. VIDED. (Aug. 10, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/233222/20220810172130296_CORRECTED%20-%20ACE%20Amicus%20SFFA%20v%20Harvard%20UNC%208-10-2022%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Youth Advocates and Experts on Educational Access filed. VIDED. (Aug. 11, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/233239/20220811102448307_20-1199%2021-707%20bsac%20ECRA%20Revised%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Empirical Scholars filed. VIDED. (Aug. 11, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/233307/20220811155948327_20-1199%2021-707%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Professors of Economics filed. (Aug. 16, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/233367/20220812151927973_Corrected%20Economics%20Profs.%20amicus%20brief%20-%20Appendix%20-%20SFFA%20v.%20Harvard%20-%20No.%2020-1199.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Asian American Legal Defense and Education Fund, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232268/20220801090403986_20-1199%20Amicus%20Brief%20of%20Asian%20American%20Legal%20Defense%20and%20Education%20Fund.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of Constitutional Accountability Center filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232278/20220801092947307_SFFA%20Amicus%20Brief%20FINAL%20FOR%20FILING.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of The American Bar Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232287/20220801105146369_20-1199_21-707%20Amicus%20Curiae%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Deborah Cohen and 67 Other Professors filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232309/20220801120112258_2022.08.01%2020-1199%20Amicus%20Brief%20of%20Deborah%20Cohen%20and%2067%20Other%20Professors.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Educational Research Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232333/20220801131934562_AERA%20SFFA%20Brief%20-%20Revised%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National School Boards Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232338/20220801132650742_Nos._20-1199_21-707_AmiciNatlSchlBdsAssocetal.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Applied Materials, Inc., et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232339/20220801132755057_220704a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of 1,246 American Social Science Researchers and Scholars filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232351/20220801134151807_20220801%20Brief%20of%201246%20Social%20Scientists%20as%20Amici%20in%20Support%20of%20Respondent.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Massachusetts Institute of Technology, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232354/20220801134817016_20-1199%20and%2021-707%20MIT%20et%20al%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Georgetown University, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232356/20220801135136855_20-1199%20-%2021-707%20-%20Georgetown%20et%20al.%20amicus%20brief%20supporting%20Respondents.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of President and Chancellors of the University of California filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232363/20220801140524045_20-1199%2021-707%20bsac%20University%20of%20California.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Major American Business Enterprises filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232365/20220801140714358_Nos.%2020-1199%2021-707%20-%20Brief%20for%20Major%20American%20Business%20Enterprises%20Supporting%20Respondents.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Asian Pacific American Bar Association, et al. and National LGBTQ+ Bar Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232367/20220801141224702_20-1199%2021-707%20bsac%20National%20Asian%20Pacific%20American%20Bar%20Association%20And%20National%20LGBTQ%20Bar%20Association.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Robert C. \"Bobby\" Scott, Member of Congress, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232385/20220801142619673_20-1199%20and%2021-707%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Faith Organizations, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232387/20220801142714626_20-1199%20and%2021-707%20Amici%20Curiae%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Admissions and Testing Professionals filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232388/20220801142716485_amicus-Brief-final.PDF"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Legal Scholars Defending Race-Conscious Admissions filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232396/20220801143102380_220703a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Massachusetts et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232405/20220801145340552_Brief%20of%20Massachusetts%20et%20al.%20in%20Nos.%2020-1199%2021-707.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of HBCU Leaders and National Association for Equal Opportunity in Higher Education filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232410/20220801145716193_FINAL%20HBCU%20Amicus.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Civil Liberties Union et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232421/20220801150455538_20-1199%2021-707%20Students%20for%20Fair%20Admissions%20v%20President%20and%20Fellows%20et%20al%20Brief%20of%20Amici%20Curiae%20ACLU%20et%20al%20in%20Support%20of%20Respondents.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Women's Law Center and 37 Additional Organizations Committed to Race and Gender Equality filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232423/20220801150558710_20-1199%20and%2021-707_BRIEF%20OF%20AMICI%20CURIAE%20NATIONAL%20WOMENS%20LAW%20CENTER%20AND%2037%20ADDITIONAL%20ORGANIZATIONS%20COMMITTED%20TO%20RACE%20AND%20GENDER%20EQUALITY.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of National Black Law Students Association filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232426/20220801151041398_Amicus%20Brief%20of%20National%20Black%20Law%20Students%20Association.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Brown University, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232434/20220801152722728_20-1199%20%2021-707%20bsac%20Universities.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of The American Psychological Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232435/20220801152748025_2022-08-01%20Nos.%2020-1199%20and%2021-707%20%20American%20Psychological%20Assn%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Black Women Law Scholars filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232437/20220801152959275_SFFA%20Amicus%20Brief%20final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of The University of Michigan filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232452/20220801155548779_Nos.%2020-1199%2021-707%20U-M%20amicus%20ISO%20resps..pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Deans of U.S. Law Schools filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232458/20220801160137717_20-1199%2021-707%20bsac%20Deans%20Of%20U.S.%20Law%20Schools.pdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Association for Access, Equity and Diversity and Fund for Leadership, Equity, Access and Diversity filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232459/20220801160234546_42618%20pdf%20Tyler.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Multicultural Media, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232461/20220801160527858_20-1199%20and%2021-707%20Amici%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Professors of History and Law filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232466/20220801161237875_Harvard%20UNC%20Final%20PDF.pdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of United States Senators and Former Senators filed. VIDED"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232472/20220801161944142_RSAC%20Nos%20201199%2021707.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of National Academy of Education filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232484/20220801162622924_20-1199%20and%2021-707%20bsac%20National%20Academy%20Of%20EducationpdfA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of American Federation of Teachers filed. VIDED"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232485/20220801162703752_20-1199%20and%2021-707%20bsac%20American%20Federation%20of%20Teachers.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Southern Governors filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232489/20220801163754035_Amicus%20Brief%20Nos.%2020-1199%2021-707%20Southern%20Governors.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Washington Bar Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232502/20220801172943096_220705a%20Amicus%20Brief%20for%20efiling.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of College Board, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232513/20220801173926231_CollegeBoard_Amicus%20Main%20EFILE%20Jul%2031%2022.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Association of Basketball Coaches, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232514/20220801174634185_NABC%20WBCA%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Amherst, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232518/20220801174754648_20-1199%20and%2021-707_Brief%20of%20Amici%20Curiae%20Amherst%20et%20al%20Colleges%20and%20Bucknell%20et%20al%20Universities.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Asian Americans Advancing Justice, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232520/20220801175021092_AAAJ_Amicus%20Main%20EFILE%20Aug%2001%2022.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Adm. Charles S. Abbot, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232535/20220801184536974_20-1199%20and%2021-707_Brief%20of%20Amici%20Curiae%20Former%20Military%20Leaders.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amicus curiae of Law Firm Antiracism Alliance filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232626/20220802143353717_SFFA%2020-1199%2021-707%20LFAA%20Amicus%20and%20App%20COMBINED.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American G.I. Forum, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232643/20220802153916902_20-1199%20Brief%20of%20Amici%20Curiae.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Individual Scientists filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232873/20220805124355279_Individual%20Scientists%20Amicus%20Brief%20PDFA.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of National Education Association, et al. filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/232981/20220808150512259_Replacement%20NEA%20et%20al%20amicus%20FAIR%20v%20Harvard-UNC%20Nos%2020-1199%20and%2021-707.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of American Council on Education and 39 Other Higher Education Associations filed. VIDED. (Aug. 8, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/233224/20220810172420109_CORRECTED%20-%20ACE%20Amicus%20SFFA%20v%20Harvard%20UNC%208-10-2022%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Youth Advocates and Experts on Educational Access filed. VIDED. (Aug. 11, 2022)"
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/233240/20220811102647000_20-1199%2021-707%20bsac%20ECRA%20Revised%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-01'
+  description: "Brief amici curiae of Empirical Scholars filed. VIDED."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/233308/20220811160131090_20-1199%2021-707%20Amicus%20Brief.pdf"
+  private_copy: true
+  review: unverified
+- docket: "20-1199"
+  filed: '2022-08-24'
+  description: "Reply of petitioner Students for Fair Admissions, Inc. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/20-1199.html
+  link: "https://www.supremecourt.gov/DocketPDF/20/20-1199/234416/20220824170445364_20-1199%20Reply%20Brief%20Harvard%20Final.pdf"
+  private_copy: true
+  review: unverified
+- docket: "21-707"
+  filed: '2022-08-24'
+  description: "Reply of petitioner Students for Fair Admissions, Inc. filed."
+  document: "Main Document"
+  source: Supreme Court of the United States
+  page: https://www.supremecourt.gov/docket/docketfiles/html/public/21-707.html
+  link: "https://www.supremecourt.gov/DocketPDF/21/21-707/234417/20220824170858314_21-707%20Reply%20Brief%20Final.pdf"
+  private_copy: true
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

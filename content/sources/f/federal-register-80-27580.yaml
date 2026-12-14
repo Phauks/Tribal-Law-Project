@@ -1,0 +1,51 @@
+key: federal-register-80-27580
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Water and Power Resources Service Contract Negotiations With the Ute Mountain Ute Indian Tribe; Intent To Continue Repayment Contract Negotiations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: '59642'
+  number: FR Doc. 80-27580
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-09-10/pdf/FR-1980-09-10.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 9
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-09-10/pdf/FR-1980-09-10.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-27580.pdf
+  checksum: dec51a178289ca24a3999a828bec7d03026cc1edec61a45f4c0880738cf2eaef
+  media_type: application/pdf
+  bytes: 286791
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Water and Power Resources Service Contract Negotiations With the Ute Mountain Ute Indian Tribe; Intent To Continue Repayment Contract Negotiations, 45 Fed. Reg. 59,642 (Sept. 10, 1980). Cut from the day''s issue on GovInfo (FR-1980-09-10, pages 102-102 of the scan), kept because it is about Indians or tribes (heading: Mountain Ute Indian Tribe; Intent To). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-09-10 by script; not compared with the printed page

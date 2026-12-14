@@ -1,0 +1,53 @@
+key: federal-register-91-4339
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Alaska Native Claims Selection: Publication'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: '7717'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 91-4339
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-02-25/pdf/FR-1991-02-25.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 2
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-02-25/pdf/FR-1991-02-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-4339.pdf
+  checksum: f04a19a261613e0217971942aa9914acaa38a4f74c23123d5d562791191f86a6
+  media_type: application/pdf
+  bytes: 1194679
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection: Publication, 56 Fed. Reg. 7717 (Feb. 25, 1991). Cut from the day''s issue on GovInfo (FR-1991-02-25, pages 177-177 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection:). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-02-25 by script; not compared with the printed page

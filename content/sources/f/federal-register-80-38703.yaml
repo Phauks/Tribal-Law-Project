@@ -1,0 +1,57 @@
+key: federal-register-80-38703
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Feed Grain Donations for the Rosebud Sioux Indian Tribe in South Dakota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: '82683'
+  number: FR Doc. 80-38703
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 12
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-38838
+- federal-register-80-38940
+- federal-register-80-38994
+- federal-register-80-39035
+- federal-register-80-39086
+file:
+  storage_key: federal-register/1980/80-38703.pdf
+  checksum: fd46f140169819468d6490bba130a5233b12e10c0083cfdb8e700b4982d028be
+  media_type: application/pdf
+  bytes: 279979
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Feed Grain Donations for the Rosebud Sioux Indian Tribe in South Dakota, 45 Fed. Reg. 82,683 (Dec. 16, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-16, pages 73-73 of the scan), kept because it is about Indians or tribes (heading: Sioux Indian Tribe in South Dakota). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-12-16 by script; not compared with the printed page

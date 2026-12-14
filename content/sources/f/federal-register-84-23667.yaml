@@ -1,0 +1,55 @@
+key: federal-register-84-23667
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Community Development Block Grants for Indian Tribes and Alaskan Native Villages
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 35367-35379
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 84-23667
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-09-07/pdf/FR-1984-09-07.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 9
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-09-07/pdf/FR-1984-09-07.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-23689
+file:
+  storage_key: federal-register/1984/84-23667.pdf
+  checksum: 60e5c49c478555a473e3ed95a685add526fe52e0879b3beb2db95605bbdec801
+  media_type: application/pdf
+  bytes: 3661731
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Community Development Block Grants for Indian Tribes and Alaskan Native Villages, 49 Fed. Reg. 35,367 (Sept. 7, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-07, pages 43-55 of the scan), kept because it is about Indians or tribes (heading: for Indian Tribes and Alaskan Native). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-09-07 by script; not compared with the printed page

@@ -16,16 +16,8 @@
 import { dataChartList, dataChartTableLink, dataTopicLink, dataTopicList } from './data-chart-list.ts';
 import { citePage, indigoDate } from './citation-styles.ts';
 
-/**
- * A file's extension as readers see it on a format button, ".docx" from "/a/b.docx". Trevor asked on
- * Nov. 23, 2026 that buttons show the extension rather than a format's name, since "Word" could be
- * the old .doc as well as .docx.
- */
-export function fileExtension(link: string): string {
-	const name = link.split(/[?#]/)[0].split('/').at(-1) ?? '';
-	const dot = name.lastIndexOf('.');
-	return dot > 0 ? name.slice(dot).toLowerCase() : '';
-}
+/** A file's extension as readers see it on a format button (src/lib/downloads.ts). */
+export { fileExtension } from './downloads.ts';
 
 /** A format the browser makes from the page as shown, offered on every page. */
 export interface PageFormat {
@@ -66,6 +58,8 @@ export interface PageFileLink {
 	/** The file format as readers know it, such as "CSV" or "JSON". */
 	format: string;
 	link: string;
+	/** The name the file is saved under, where the address's own last part says too little ("1.mp3"). */
+	name?: string;
 }
 
 /** A file the page offers, in one or more formats. The menu shows one row for it, with a button for each format. */
@@ -75,7 +69,7 @@ export interface PageFile {
 	/** One line on what the file is for. */
 	description: string;
 	/** Picks the icon and the group the menu lists the file under. */
-	kind: 'data' | 'table' | 'sources' | 'contact' | 'map';
+	kind: 'recording' | 'transcript' | 'data' | 'table' | 'sources' | 'contact' | 'map';
 	links: PageFileLink[];
 }
 
@@ -85,6 +79,8 @@ export interface PageFile {
  * a mapping program (Trevor asked on Nov. 23, 2026 that downloads be better separated).
  */
 const fileGroups: { heading: string; kinds: PageFile['kind'][] }[] = [
+	// An argument's recording and transcripts (Trevor asked on Dec. 3, 2026 that they come from the same menu as the rest).
+	{ heading: 'This argument', kinds: ['recording', 'transcript'] },
 	{ heading: 'Data', kinds: ['data', 'table'] },
 	{ heading: 'Sources for a citation manager', kinds: ['sources'] },
 	{ heading: 'Contacts for an address book', kinds: ['contact'] },

@@ -5,7 +5,7 @@ into sections (`parse`). Each record is matched to its section by key (the adapt
 exact `original_link` when one section alone has that address. The script writes one UTF-8 text per record (the catchline, the
 section's text and its history line, as the adapter splits them: no publisher annotations or editor's notes), uploads it to the
 private bucket at `state-statutes/<state>/<record key>.txt`, checks its size and SHA-256 there, and keeps the capture index rows
-for the `index` step, which adds them to research/capture-index.csv through capture_index.write_rows.
+for the `index` step, which adds them to research/capture-index/ through capture_index.write_rows.
 
   python3 scripts/law/state_statutes/texts.py run WA          # fetch, parse, match, write, upload and check one state
   python3 scripts/law/state_statutes/texts.py run WA --full   # the same, reading the whole code (no narrowing)

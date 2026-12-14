@@ -1,0 +1,54 @@
+key: federal-register-90-2502
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Maine; Filing of Plat of Dependent Resurvey and Survey
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '3777'
+  number: FR Doc. 90-2502
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-02-05/pdf/FR-1990-02-05.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 2
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-02-05/pdf/FR-1990-02-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-2515
+- federal-register-90-2568
+file:
+  storage_key: federal-register/1990/90-2502.pdf
+  checksum: 4f60b2ba47b688285bd43a95f677a734b20e6df2ebf6209b3a772e4c6a430625
+  media_type: application/pdf
+  bytes: 305626
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Maine; Filing of Plat of Dependent Resurvey and Survey, 55 Fed. Reg. 3777 (Feb. 5, 1990). Cut from the day''s issue on GovInfo (FR-1990-02-05, pages 71-71 of the scan), kept because it is about Indians or tribes (heading: held in trust for the Penobscot Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-02-05 by script; not compared with the printed page

@@ -1,0 +1,54 @@
+key: federal-register-80-32652
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 69562-69563
+  number: FR Doc. 80-32652
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-10-21/pdf/FR-1980-10-21.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 10
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-10-21/pdf/FR-1980-10-21.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-32653
+- federal-register-80-32973
+file:
+  storage_key: federal-register/1980/80-32652.pdf
+  checksum: 1c5f2df90998e0ef7cafd68f112bf9f25ba7ad179804cf35ea138091d88a7cf9
+  media_type: application/pdf
+  bytes: 572433
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 45 Fed. Reg. 69,562 (Oct. 21, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-21, pages 166-167 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-10-21 by script; not compared with the printed page

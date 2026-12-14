@@ -1,0 +1,51 @@
+key: federal-register-92-11200
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Restricted Use Pesticides; Proposed Rule 20380 Federal Register / V Agricultural Marketing Service
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 20378-20388
+  number: FR Doc. 92-11200
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-05-12/pdf/FR-1992-05-12.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 5
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-05-12/pdf/FR-1992-05-12.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-11200.pdf
+  checksum: 807dd8f2728e9d311563ce97fbf74523906b7b1ebbe0c5bb53fbcc6bc8a30228
+  media_type: application/pdf
+  bytes: 13262748
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Restricted Use Pesticides; Proposed Rule 20380 Federal Register / V Agricultural Marketing Service, 57 Fed. Reg. 20,378 (May 12, 1992). Cut from the day''s issue on GovInfo (FR-1992-05-12, pages 198-208 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-05-12 by script; not compared with the printed page

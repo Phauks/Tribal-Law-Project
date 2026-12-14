@@ -1,0 +1,55 @@
+key: federal-register-77-11590
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: SENECA INDIANS Plan for the Use and Distribution of Seneca Indians Judgment Funds Awarded in Dockets 84, 342-Band Cand 368, 342-F, and 342-1 Before the Indian
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 20681-20682
+  author:
+  - literal: Indian Claims Commission
+  number: FR Doc. 77-11590
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-04-21/pdf/FR-1977-04-21.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 4
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-04-21/pdf/FR-1977-04-21.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1977/77-11590.pdf
+  checksum: 00c53a5273eaf661df09fc9b34c2a36fe2edca7abe551064a156b449d1fb306c
+  media_type: application/pdf
+  bytes: 368298
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- seneca-nation-of-indians
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: SENECA INDIANS Plan for the Use and Distribution of Seneca Indians Judgment Funds Awarded in Dockets 84, 342-Band Cand 368, 342-F, and 342-1 Before the Indian, 42 Fed. Reg. 20,681 (Apr. 21, 1977). Cut from the day''s issue on GovInfo (FR-1977-04-21, pages 75-76 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianclaimscommission). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-04-21 by script; not compared with the printed page

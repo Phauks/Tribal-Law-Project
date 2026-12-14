@@ -1,0 +1,51 @@
+key: federal-register-86-10410
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Statement of Organization, Functions and Delegations of Authority Part H, Chapter HB (Health Resources and Services Administration) of the Statement of Organization, Functions
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 17249-17252
+  number: FR Doc. 86-10410
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-05-09/pdf/FR-1986-05-09.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 5
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-05-09/pdf/FR-1986-05-09.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1986/86-10410.pdf
+  checksum: 1469a316f2ef9664a8d173bea3b53653264f84f79f17321dbecc20b15ce3b121
+  media_type: application/pdf
+  bytes: 1172658
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Statement of Organization, Functions and Delegations of Authority Part H, Chapter HB (Health Resources and Services Administration) of the Statement of Organization, Functions, 51 Fed. Reg. 17,249 (May 9, 1986). Cut from the day''s issue on GovInfo (FR-1986-05-09, pages 91-94 of the scan), kept because it is about Indians or tribes (heading: Headquarters components of the Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-05-09 by script; not compared with the printed page

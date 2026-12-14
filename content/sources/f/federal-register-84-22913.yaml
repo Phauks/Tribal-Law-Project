@@ -1,0 +1,51 @@
+key: federal-register-84-22913
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: '! A A -8492-A ] Alaska Native Claims Selection'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: '34309'
+  number: FR Doc. 84-22913
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-08-29/pdf/FR-1984-08-29.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 8
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-08-29/pdf/FR-1984-08-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1984/84-22913.pdf
+  checksum: ec79c675260aa0caaf58ba95533319b265901d16ccd4e23036dd6b7c92ee0049
+  media_type: application/pdf
+  bytes: 287465
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ! A A -8492-A ] Alaska Native Claims Selection, 49 Fed. Reg. 34,309 (Aug. 29, 1984). Cut from the day''s issue on GovInfo (FR-1984-08-29, pages 123-123 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-08-29 by script; not compared with the printed page

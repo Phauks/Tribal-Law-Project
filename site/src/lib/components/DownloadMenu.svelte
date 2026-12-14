@@ -19,20 +19,23 @@
 	import { version } from '$app/env';
 	import { page } from '$app/state';
 	import { siteName } from '#lib';
-	import { datedFileName, datedName } from '#lib/download-names.ts';
+	import { savedName, saveMade } from '#lib/downloads.ts';
+	import { datedName } from '#lib/download-names.ts';
 	import { mapTableOnScreen } from '#lib/map-table-on-screen.svelte.ts';
+	import { pageFilesOnScreen } from '#lib/page-files-on-screen.svelte.ts';
 	import { buildTime } from '#lib/offline-collections.ts';
 	import { fileExtension, groupedFiles, pageDownloads, pageFormats, type PageFile, type PageFormat } from '#lib/page-downloads.ts';
 	import Download from '@lucide/svelte/icons/download';
 	import FileBraces from '@lucide/svelte/icons/file-braces';
 	import FileSpreadsheet from '@lucide/svelte/icons/file-spreadsheet';
 	import FileText from '@lucide/svelte/icons/file-text';
+	import FileMusic from '@lucide/svelte/icons/file-music';
+	import ScrollText from '@lucide/svelte/icons/scroll-text';
 	import HardDriveDownload from '@lucide/svelte/icons/hard-drive-download';
 	import FileCheck from '@lucide/svelte/icons/file-check';
 			import ContactRound from '@lucide/svelte/icons/contact-round';
 	import MapIcon from '@lucide/svelte/icons/map';
 	import LibraryBig from '@lucide/svelte/icons/library-big';
-	import { saveFile } from '#lib/save-file.ts';
 	import { onMount } from 'svelte';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { closeWhenLeft } from '#lib/close-when-left.ts';
@@ -42,8 +45,10 @@
 	// Saved files carry the date of the build they came from, as record-2026-11-23.json (src/lib/download-names.ts).
 	const built = buildTime(version);
 	const offers = $derived(pageDownloads(page.url.pathname, mapTableOnScreen));
-	const groups = $derived(groupedFiles(offers.files));
+	const groups = $derived(groupedFiles([...(pageFilesOnScreen.path === page.url.pathname ? pageFilesOnScreen.files : []), ...offers.files]));
 	const fileIcons: Record<PageFile['kind'], typeof FileBraces> = {
+		recording: FileMusic,
+		transcript: ScrollText,
 		data: FileBraces,
 		table: FileSpreadsheet,
 		sources: LibraryBig,
@@ -120,6 +125,8 @@
 	async function savePage(format: PageFormat) {
 		const main = document.querySelector('#main-content');
 		if (!main) return;
+		let body: BlobPart;
+		let fileName: string;
 		try {
 			const { pageFileName, readPage } = await import('#lib/page-document.ts');
 			const versions = page.data.versions as { content?: string } | undefined;
@@ -130,20 +137,21 @@
 				contentVersion: versions?.content,
 				made: new Date()
 			});
-			let body: BlobPart;
 			if (format.id === 'markdown') body = (await import('#lib/page-markdown.ts')).pageMarkdown(read);
 			else {
 				const office = await import('#lib/office-documents.ts');
 				body = (format.id === 'word' ? office.pageWord(read) : office.pageOpenDocument(read)) as Uint8Array<ArrayBuffer>;
 			}
-			const fileName = datedName(pageFileName(location.pathname, format.extension), built);
-			saveFile(new Blob([body], { type: format.mediaType }), fileName);
-			close(true);
-			message = `Saved ${fileName}.`;
+			fileName = datedName(pageFileName(location.pathname, format.extension), built);
 		} catch (problem) {
 			sendProblem(problem, { code: 'page.download', place: format.id });
 			message = `The page could not be saved as ${format.format}. Please try again.`;
+			return;
 		}
+		// Saved, and a failure reported, as every download is (src/lib/downloads.ts).
+		const saved = saveMade(new Blob([body], { type: format.mediaType }), fileName, { code: 'page.download', place: format.id });
+		if (saved.saved) close(true);
+		message = saved.message;
 	}
 
 	function pageTitle(): string {
@@ -203,7 +211,7 @@
 							<span class="choice-name">{file.label}</span>
 							<span class="formats">
 								{#each file.links as link (link.link)}
-									<a class="format" href={link.link} download={datedFileName(link.link, built)} onclick={() => close()} aria-label="{file.label}, {link.format} file, {fileExtension(link.link)}" title={link.format}>{fileExtension(link.link)}</a>
+									<a class="format" href={link.link} download={savedName({ address: link.link, name: link.name }, built)} onclick={() => close()} aria-label="{file.label}, {link.format} file, {fileExtension(link.link)}" title={link.format}>{fileExtension(link.link)}</a>
 								{/each}
 							</span>
 							</span>

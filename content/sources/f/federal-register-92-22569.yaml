@@ -1,0 +1,55 @@
+key: federal-register-92-22569
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Environmental Policy Act; Revised Policy and Procedures
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 43180-43213
+  number: FR Doc. 92-22569
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-09-18/pdf/FR-1992-09-18.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-09-18/pdf/FR-1992-09-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-22587
+- federal-register-92-22622
+- federal-register-92-22699
+file:
+  storage_key: federal-register/1992/92-22569.pdf
+  checksum: 9b3da04563291ed181788ed770b6bef8c02a2e9f5d370bcdea3659491f112962
+  media_type: application/pdf
+  bytes: 35238314
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Environmental Policy Act; Revised Policy and Procedures, 57 Fed. Reg. 43,180 (Sept. 18, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-18, pages 66-99 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-09-18 by script; not compared with the printed page

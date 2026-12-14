@@ -1,0 +1,58 @@
+key: federal-register-80-39742
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Proposed Findings for Federal Acknowledgement of the Tunica-Biloxi Indian Tribe of Louisiana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 84872-84873
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 80-39742
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-12-23/pdf/FR-1980-12-23.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 12
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-23/pdf/FR-1980-12-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-39761
+- federal-register-80-39805
+file:
+  storage_key: federal-register/1980/80-39742.pdf
+  checksum: a87b3b6ff39614a3f23a2c348fc192a028be272e036a2cbac968c7117636e247
+  media_type: application/pdf
+  bytes: 538957
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- tunica-biloxi-indian-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Proposed Findings for Federal Acknowledgement of the Tunica-Biloxi Indian Tribe of Louisiana, 45 Fed. Reg. 84,872 (Dec. 23, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-23, pages 126-127 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-12-23 by script; not compared with the printed page

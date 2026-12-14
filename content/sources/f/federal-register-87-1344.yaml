@@ -1,0 +1,51 @@
+key: federal-register-87-1344
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Management Native American Relationships Policy
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 2452-2458
+  number: FR Doc. 87-1344
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-01-22/pdf/FR-1987-01-22.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 1
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-01-22/pdf/FR-1987-01-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-1344.pdf
+  checksum: 84b8aa04f5563b78fefd71d5b0fcff9f00a13413aada1af723081cfbf06c4aee
+  media_type: application/pdf
+  bytes: 2006169
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Management Native American Relationships Policy, 52 Fed. Reg. 2452 (Jan. 22, 1987). Cut from the day''s issue on GovInfo (FR-1987-01-22, pages 72-78 of the scan), kept because it is about Indians or tribes (heading: Management Native American). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-01-22 by script; not compared with the printed page

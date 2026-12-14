@@ -1,0 +1,55 @@
+key: federal-register-88-5060
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Fish and Wildlife Service Proposed 1988-89 Migratory Game Bird Hunting Regulations (Preliminary); Fish and Wildlife Service Proposed 1988-69 Migratory Game
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 7699-7714
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 88-5060
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-03-09/pdf/FR-1988-03-09.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 3
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-03-09/pdf/FR-1988-03-09.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-5159
+file:
+  storage_key: federal-register/1988/88-5060.pdf
+  checksum: 5038ac0b6fd0d65133960d821e0324738c3682cd4ad8112a00d6f097890cec73
+  media_type: application/pdf
+  bytes: 3764395
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fish and Wildlife Service Proposed 1988-89 Migratory Game Bird Hunting Regulations (Preliminary); Fish and Wildlife Service Proposed 1988-69 Migratory Game, 53 Fed. Reg. 7699 (Mar. 9, 1988). Cut from the day''s issue on GovInfo (FR-1988-03-09, pages 207-222 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-03-09 by script; not compared with the printed page

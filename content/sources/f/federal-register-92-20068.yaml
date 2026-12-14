@@ -1,0 +1,51 @@
+key: federal-register-92-20068
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Corrections SECURITIES AND EXCHANGE COMMISSION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 38351-38401
+  number: FR Doc. 92-20068
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-08-24/pdf/FR-1992-08-24.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 8
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-08-24/pdf/FR-1992-08-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-20068.pdf
+  checksum: 915eaa769beda8e488f8c3697cf20d04497fbb92fed1caf0d4dc0c52ea4d9c19
+  media_type: application/pdf
+  bytes: 56995052
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Corrections SECURITIES AND EXCHANGE COMMISSION, 57 Fed. Reg. 38,351 (Aug. 24, 1992). Cut from the day''s issue on GovInfo (FR-1992-08-24, pages 125-175 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-08-24 by script; not compared with the printed page

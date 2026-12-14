@@ -1,0 +1,50 @@
+key: federal-register-1976-page-1397
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 1397-1466
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-01-07/pdf/FR-1976-01-07.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 1
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-01-07/pdf/FR-1976-01-07.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1976/page-1397.pdf
+  checksum: ebaf6f9f59e291e0629dad3932ba24acf493fd4b8e974eccdf8535f6281d79cf
+  media_type: application/pdf
+  bytes: 23853798
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 41 Fed. Reg. 1397 (Jan. 7, 1976). Cut from the day''s issue on GovInfo (FR-1976-01-07, pages 123-192 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-01-07 by script; not compared with the printed page

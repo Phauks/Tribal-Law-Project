@@ -54,7 +54,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "research/raw/2026-11-24/title-25.json"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 REFRESH = ROOT / "research/reviews/title-25-refresh.csv"
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-24-title-25-records"
@@ -223,7 +226,7 @@ def file(args) -> None:
 
     raw = json.loads(RAW.read_text(encoding="utf-8"))
     work = Path(args.work)
-    filed = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    filed = {row["key"] for row in capture_index.read_rows()}
     year = raw["code"]["edition"]
     existing = existing_parts()
     jobs = []
@@ -251,7 +254,7 @@ def file(args) -> None:
 
 def stored_copies() -> dict[str, dict]:
     copies = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if row["key"].startswith(("united-states-code/", "code-of-federal-regulations/")) and "/title-25-" in row["key"]:
             copies[row["key"]] = {"storage_key": row["key"], "checksum": row["sha256"],
                                   "media_type": row["media_type"], "bytes": int(row["bytes"])}

@@ -1,0 +1,51 @@
+key: federal-register-70-10697
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Project, Yakima Indian Reservation, Wash
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '35'
+  page: '13022'
+  number: FR Doc. 70-10697
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1970-08-15/pdf/FR-1970-08-15.pdf
+  issued:
+    date-parts:
+    - - 1970
+      - 8
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1970-08-15/pdf/FR-1970-08-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1970/70-10697.pdf
+  checksum: 1b55a614c3705e935d79a8a370a9a0f656e1afc6fd4e9e30636e4e984b58a373
+  media_type: application/pdf
+  bytes: 282743
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Project, Yakima Indian Reservation, Wash, 35 Fed. Reg. 13,022 (Aug. 15, 1970). Cut from the day''s issue on GovInfo (FR-1970-08-15, pages 24-24 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1970-08-15 by script; not compared with the printed page

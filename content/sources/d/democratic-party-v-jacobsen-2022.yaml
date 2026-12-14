@@ -1,0 +1,53 @@
+key: democratic-party-v-jacobsen-2022
+kind: state-case
+citation:
+  type: legal_case
+  title: Democratic Party v. Jacobsen
+  authority: Montana Supreme Court
+  container-title: MT
+  volume: '2022'
+  page: '184'
+  issued:
+    date-parts:
+    - - 2022
+      - 9
+      - 21
+  URL: https://www.courtlistener.com/opinion/8243022/democratic-party-v-jacobsen/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/8243022/democratic-party-v-jacobsen/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: MT
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Published at 2022 MT 184. Decided by the Montana Supreme Court on Sept. 21, 2022. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 11; an AI reader read excerpts and judged it an Indian law case (voting restrictions burden on Native American voters on reservations).
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: 'score 11; reader: voting restrictions burden on Native American voters on reservations'
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked

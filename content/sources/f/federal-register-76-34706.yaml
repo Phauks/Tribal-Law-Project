@@ -1,0 +1,51 @@
+key: federal-register-76-34706
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PAPAGO TRIBAL UTILITY AUTHORITY AND
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '51879'
+  number: FR Doc. 76-34706
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-11-24/pdf/FR-1976-11-24.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 11
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-11-24/pdf/FR-1976-11-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1976/76-34706.pdf
+  checksum: 12c883afd376a8a9942007d491f092eee544b56116a221efc1c7d574ae06c73e
+  media_type: application/pdf
+  bytes: 334612
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PAPAGO TRIBAL UTILITY AUTHORITY AND, 41 Fed. Reg. 51,879 (Nov. 24, 1976). Cut from the day''s issue on GovInfo (FR-1976-11-24, pages 109-109 of the scan), kept because it is about Indians or tribes (heading: PAPAGO TRIBAL UTILITY AUTHORITY AND). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-11-24 by script; not compared with the printed page

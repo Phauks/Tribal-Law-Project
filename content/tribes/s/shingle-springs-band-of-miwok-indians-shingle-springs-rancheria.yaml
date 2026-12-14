@@ -497,6 +497,16 @@ governing_documents:
   as_of: '2022'
   locator: California section, entry 'Shingle Springs Band of Miwok Indians'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: law-code
+  title: Tribal code (5 titles and ordinances on the nation's website)
+  link: https://shinglespringsrancheria.com/departments/gaming-ordinances-and-regulations/
+  source: shingle-springs-band-of-miwok-indians-shingle-springs-ranche-articles-of-association-7626fc1d
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 5 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

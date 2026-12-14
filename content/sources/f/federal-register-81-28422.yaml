@@ -1,0 +1,53 @@
+key: federal-register-81-28422
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Privacy Act of 1974; Systems of Records, Annual Publication
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 52640-52670
+  author:
+  - literal: U.S. Department of Health and Human Services
+  number: FR Doc. 81-28422
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-10-27/pdf/FR-1981-10-27.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 10
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-10-27/pdf/FR-1981-10-27.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-28422.pdf
+  checksum: fbb231f3ed42242b21d4f128527c2e00a09730f969664d4e8468d90c7a5a83c1
+  media_type: application/pdf
+  bytes: 5540332
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Privacy Act of 1974; Systems of Records, Annual Publication, 46 Fed. Reg. 52,640 (Oct. 27, 1981). Cut from the day''s issue on GovInfo (FR-1981-10-27, pages 264-294 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-10-27 by script; not compared with the printed page

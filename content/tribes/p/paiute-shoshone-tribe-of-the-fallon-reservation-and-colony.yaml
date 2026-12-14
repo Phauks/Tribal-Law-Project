@@ -363,6 +363,34 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At Great Basin
     College website .". Link check 2026-11-21: the link the source gives (https://www.gbcnv.edu/gbia/manuscripts/paiutes/fallon_paiute_shoshone/constitution_and_bylaws.pdf)
     returned HTTP 404, so it is not recorded.'
+- kind: court-rules
+  title: L and O Code Title 2 Rules of Civil Procedures (PDF)
+  link: https://www.fpst.org/DocumentCenter/View/181/L-and-O-Code-Title-2-Rules-of-Civil-Procedures-PDF
+  source: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony-l-and-o-code-title-2-rules-of-civil-procedures-pdf-41a21aa6
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: L and O Code Title 3 Rules of Evidence (PDF)
+  link: https://www.fpst.org/DocumentCenter/View/182/L-and-O-Code-Title-3-Rules-of-Evidence-PDF
+  source: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony-l-and-o-code-title-3-rules-of-evidence-pdf-ea1d9fc4
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (19 titles and ordinances on the nation's website)
+  link: https://www.fpst.org/243/Law-Order-Codes
+  source: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony-l-and-o-code-title-1-tribal-court-pdf-8a4a8f71
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 19 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

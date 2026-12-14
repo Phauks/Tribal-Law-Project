@@ -1,0 +1,51 @@
+key: federal-register-93-901
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: KLUNO CODE 4310-AO-M Bureau of Land Management Alaska Native Claim s Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '8'
+  number: FR Doc. 93-901
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-01-15/pdf/FR-1993-01-15.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 1
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-01-15/pdf/FR-1993-01-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-901.pdf
+  checksum: 79b1f452056a1ebd934a9699d2aeacc4443183111829e6e31ae424e89d2297bc
+  media_type: application/pdf
+  bytes: 1203370
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: KLUNO CODE 4310-AO-M Bureau of Land Management Alaska Native Claim s Selection, 58 Fed. Reg. 8 (Jan. 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-01-15, pages 156-156 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claim s Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-01-15 by script; not compared with the printed page

@@ -11,10 +11,9 @@
 	// The list is a <details> element, so it opens without scripts too, and
 	// then its links go to the published files. Escape closes it and a click
 	// elsewhere closes it.
-	import { datedName } from '#lib/download-names.ts';
+	import { madeName, saveMade } from '#lib/downloads.ts';
 	import { rowsToCsv, type TableColumn, type TableRow } from '#lib/tables/table-definition.ts';
 	import Download from '@lucide/svelte/icons/download';
-	import { saveFile } from '#lib/save-file.ts';
 	import { closeDetailsWhenLeft } from '#lib/close-when-left.ts';
 
 	let {
@@ -46,10 +45,10 @@
 	let details: HTMLDetailsElement | undefined = $state();
 
 	// The rows shown, saved with the day they were saved, as nations-2026-11-23.csv (src/lib/download-names.ts).
-	const savedName = (extension: string) => datedName(`${name}.${extension}`, new Date());
+	const savedName = (extension: string) => madeName(`${name}.${extension}`);
 
 	function save(contents: BlobPart, type: string, extension: string) {
-		saveFile(new Blob([contents], { type }), savedName(extension));
+		saveMade(new Blob([contents], { type }), savedName(extension), { code: 'table.download', place: extension });
 	}
 
 	function close() {

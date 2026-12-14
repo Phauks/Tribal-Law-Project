@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { heldFileAnswer, openScannedFile } from '#lib/server/file-scans.ts';
 import { requirePermission, storage } from '#lib/server/workspace.ts';
+import { attachment } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 /**
@@ -31,11 +32,10 @@ export const GET: RequestHandler = async (event) => {
 
 	const name = source.fileName ?? 'file';
 	// Header values must be plain ASCII; the full name goes in filename*.
-	const plainName = name.replace(/[^\x20-\x7e]|["\\]/g, '_');
 	return new Response(object.body as unknown as ReadableStream, {
 		headers: {
 			'content-type': source.fileType ?? 'application/octet-stream',
-			'content-disposition': `attachment; filename="${plainName}"; filename*=UTF-8''${encodeURIComponent(name)}`,
+			'content-disposition': attachment(name),
 			'x-content-type-options': 'nosniff',
 			'cache-control': 'no-store'
 		}

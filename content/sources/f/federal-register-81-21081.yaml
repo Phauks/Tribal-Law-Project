@@ -1,0 +1,51 @@
+key: federal-register-81-21081
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Contract price ($ 000 ) 403
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 37430-37432
+  number: FR Doc. 81-21081
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-07-20/pdf/FR-1981-07-20.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 7
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-07-20/pdf/FR-1981-07-20.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-21081.pdf
+  checksum: 13e7d418b4dd36ca617b90b623753211371d9191cde478185070c8ff7dcbf3ba
+  media_type: application/pdf
+  bytes: 517464
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Contract price ($ 000 ) 403, 46 Fed. Reg. 37,430 (July 20, 1981). Cut from the day''s issue on GovInfo (FR-1981-07-20, pages 202-204 of the scan), kept because it is about Indians or tribes (names Indians or tribes 82 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-07-20 by script; not compared with the printed page

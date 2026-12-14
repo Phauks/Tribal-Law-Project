@@ -11,6 +11,7 @@ import { copyPagePath } from '#lib/public-copies.ts';
 import { filterSitemapEntries, type SiteRestrictions } from '#lib/restricted-files.ts';
 import { openToSearchEngines, robotsText } from '#lib/search-engines.ts';
 import { indexXml, maxEntriesPerPart, sitemapLeavesOutStubs, partNamePattern, splitPart, urlsetXml, withNationChanges, type BuiltSitemapPart, type SitemapEntry } from '#lib/sitemap.ts';
+import { readCaptureIndex } from '#lib/server/capture-index.ts';
 import { collections } from '#lib/server/collections.ts';
 import { nationsForReview, publicCopies, repositoryRoot, sources } from '#lib/server/content.ts';
 import { itemLink } from '#lib/server/search-index.ts';
@@ -32,7 +33,7 @@ beforeAll(() => {
 	parts = sitemapParts(new Set([stubForTest]));
 	pages = new Set(parts.flatMap((part) => part.entries.map((entry) => entry.path)));
 	// Reading every record the first time takes a while.
-}, 180_000);
+}, 360_000);
 
 describe('the sitemap grows with the collections', () => {
 	it('lists every page of every collection, so a new record or collection is in it from the next build', () => {
@@ -85,7 +86,7 @@ describe('the sitemap grows with the collections', () => {
 
 describe('held, restricted and private pages never appear', () => {
 	it('leaves out every copy held for a privacy review, and every copy not cleared to share', () => {
-		const rows = parseCsv(read('research/capture-index.csv'));
+		const rows = readCaptureIndex(repositoryRoot);
 		const held = rows.filter((row) => /held back for a privacy review/i.test(row.rights));
 		expect(held.length).toBeGreaterThan(0);
 		for (const row of rows.filter((candidate) => candidate.redistribution !== 'yes' || held.includes(candidate))) {

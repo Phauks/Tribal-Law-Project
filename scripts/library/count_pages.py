@@ -44,7 +44,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library  # noqa: E402  (scripts/library/library.py: the bucket client and the library's local copy)
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = ROOT / "research" / "capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 OUTPUT = ROOT / "research" / "copy-pages.csv"
 PDF = "application/pdf"
 
@@ -60,8 +63,7 @@ def served_pdfs(rows) -> dict[str, str]:
 
 def wanted_files() -> dict[str, str]:
     """Every PDF the capture index allows the website to serve."""
-    with CAPTURE_INDEX.open(newline="", encoding="utf-8") as handle:
-        return served_pdfs(csv.DictReader(handle))
+    return served_pdfs(capture_index.read_rows())
 
 
 def read_existing() -> dict[str, int]:

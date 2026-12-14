@@ -1,0 +1,53 @@
+key: federal-register-63-5670
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 118— MINNESOTA DRAINAGE Revocation
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '28'
+  page: '5300'
+  author:
+  - literal: U.S. Department of the Interior Having Completed the Transfer of Certain
+  number: FR Doc. 63-5670
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1963-05-29/pdf/FR-1963-05-29.pdf
+  issued:
+    date-parts:
+    - - 1963
+      - 5
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1963-05-29/pdf/FR-1963-05-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1963/63-5670.pdf
+  checksum: bc94157082b575767fd6e148604a0af59f603c0c7b9ad16dafc0266c27c0b9d5
+  media_type: application/pdf
+  bytes: 1184242
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 118— MINNESOTA DRAINAGE Revocation, 28 Fed. Reg. 5300 (May 29, 1963). Cut from the day''s issue on GovInfo (FR-1963-05-29, pages 12-12 of the scan), kept because it is about Indians or tribes (heading: of ceded Indian lands to tribal owner­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1963-05-29 by script; not compared with the printed page

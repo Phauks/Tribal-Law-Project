@@ -19,8 +19,7 @@
 	import { bibtexFile, risFile, type CitationItem } from '#lib/citation-formats.ts';
 	import { citationStyles, citePage, citeRecord, defaultCitationStyle, isCitationStyle, type CitationStyle, type CitedRecord } from '#lib/citation-styles.ts';
 	import { copyRichText } from '#lib/clipboard.ts';
-	import { datedName } from '#lib/download-names.ts';
-	import { saveFile } from '#lib/save-file.ts';
+	import { madeName, saveMade } from '#lib/downloads.ts';
 	import { pageDownloads } from '#lib/page-downloads.ts';
 	import Check from '@lucide/svelte/icons/check';
 	import Copy from '@lucide/svelte/icons/copy';
@@ -167,7 +166,7 @@
 				: extension === 'bib'
 					? [bibtexFile([item]), 'application/x-bibtex']
 					: [JSON.stringify([item], null, 2), 'application/vnd.citationstyles.csl+json'];
-		saveFile(new Blob([contents], { type }), datedName(`${item.id}-citation.${extension}`, new Date()));
+		message = saveMade(new Blob([contents], { type }), madeName(`${item.id}-citation.${extension}`), { code: 'cite.download', place: extension }).message;
 	}
 
 	const files = [

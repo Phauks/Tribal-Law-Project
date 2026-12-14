@@ -1,0 +1,51 @@
+key: federal-register-92-17749
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Jo b Training Partnership Act; Indian and Native American Employment and Training Programs; Proposed Designation Procedures for Grantees for Program Years 1993-94
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 33368-33372
+  number: FR Doc. 92-17749
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-07-28/pdf/FR-1992-07-28.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 7
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-07-28/pdf/FR-1992-07-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1992/92-17749.pdf
+  checksum: d2af90017c6079cf60411a03ff975546d0b34c39bbf0393b4390dbc34c8dd14a
+  media_type: application/pdf
+  bytes: 6057093
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Jo b Training Partnership Act; Indian and Native American Employment and Training Programs; Proposed Designation Procedures for Grantees for Program Years 1993-94, 57 Fed. Reg. 33,368 (July 28, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-28, pages 112-116 of the scan), kept because it is about Indians or tribes (heading: Jo b Training Partnership Act; Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-07-28 by script; not compared with the printed page

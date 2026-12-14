@@ -1,0 +1,53 @@
+key: federal-register-60-325
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Hearing Respecting Indian Application for Restoration of Lands in “ Mineral Strip” to Tribal Ownership
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '25'
+  page: 223-224
+  number: FR Doc. 60-325
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1960-01-12/pdf/FR-1960-01-12.pdf
+  issued:
+    date-parts:
+    - - 1960
+      - 1
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1960-01-12/pdf/FR-1960-01-12.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1960/60-325.pdf
+  checksum: 6607685eb1542ef2357c92061efa1ef384f8b705cf1f5a8320b97676a1c88af9
+  media_type: application/pdf
+  bytes: 2482174
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Hearing Respecting Indian Application for Restoration of Lands in “ Mineral Strip” to Tribal Ownership, 25 Fed. Reg. 223 (Jan. 12, 1960). Cut from the day''s issue on GovInfo (FR-1960-01-12, pages 13-14 of the scan), kept because it is about Indians or tribes (heading: Notice of Hearing Respecting Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1960-01-12 by script; not compared with the printed page

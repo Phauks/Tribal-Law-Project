@@ -18,6 +18,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { documentHistories, glossary, nations, publicCopies, publicCopyFor, repositoryRoot, sources, type SourceRecord } from './content.ts';
 import { parseCsv } from '../csv.ts';
+import { documentTypeLabel } from '../document-types.ts';
 import { stateName } from '../nation-labels.ts';
 import { biographies, biographyPath } from './biographies.ts';
 import { peopleIndex } from './justice-pages.ts';
@@ -327,10 +328,13 @@ const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(
 const stateCourtOpinions = () =>
 	[...sources().values()].filter((record) => isStateOpinion(record) && record.citation.title).map((record) => sourceItem(record, record.citation.authority));
 
-/** How many state court opinions the script held for a privacy review (research/state-court-opinions/summary.json). */
+/** How many state court opinions the scripts held for a privacy review: the Caselaw Access Project's set
+ * (research/state-court-opinions/summary.json) and CourtListener's since 2018 (its courtlistener/summary.json). */
 function heldBackStateOpinions(): number {
-	const file = path.join(repositoryRoot, 'research/state-court-opinions/summary.json');
-	return existsSync(file) ? Number((JSON.parse(readFileSync(file, 'utf8')) as { held_for_privacy_review?: number }).held_for_privacy_review ?? 0) : 0;
+	return ['research/state-court-opinions/summary.json', 'research/state-court-opinions/courtlistener/summary.json'].reduce((total, name) => {
+		const file = path.join(repositoryRoot, name);
+		return total + (existsSync(file) ? Number((JSON.parse(readFileSync(file, 'utf8')) as { held_for_privacy_review?: number }).held_for_privacy_review ?? 0) : 0);
+	}, 0);
 }
 
 const federalOpinionTopic = 'federal-court-indian-law';
@@ -393,6 +397,15 @@ function indianAffairsManual(): CollectionItem[] {
 		.map((record) => sourceItem(record, (record.citation as { section?: string }).section));
 }
 
+const healthManualCollection = 'Indian Health Manual';
+
+/** The Indian Health Manual's chapters, exhibits and appendices, and the circulars, special general memorandums, transmittal notices and delegations of authority on its site: the Indian Health Service's own policy (scripts/law/indian_health_manual.py). */
+function indianHealthManual(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && (record.citation as { 'collection-title'?: string })['collection-title'] === healthManualCollection)
+		.map((record) => sourceItem(record, (record.citation as { section?: string }).section));
+}
+
 const acknowledgmentOffice = 'U.S. Department of the Interior, Office of Federal Acknowledgment';
 
 /** The Department's documents in each federal acknowledgment petition: proposed findings, final determinations and the rest (scripts/law/acknowledgment_petitions.py). */
@@ -422,6 +435,23 @@ function solicitorOpinions(): CollectionItem[] {
 	return [...sources().values()]
 		.filter((record) => kindOf(record) === 'federal-agency-document' && record.citation.author?.some((author) => author.literal === solicitorOffice))
 		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
+}
+
+/** The office's names before and after July 7, 2004 (Pub. L. No. 108-271). */
+const accountabilityOffice = new Set(['U.S. General Accounting Office', 'U.S. Government Accountability Office']);
+
+/** The Government Accountability Office's reports, testimony and decisions on Native affairs (scripts/law/oversight_reports.py), each listed with its number. */
+function accountabilityOfficeReports(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && record.citation.author?.some((author) => accountabilityOffice.has(author.literal ?? '')))
+		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
+}
+
+/** The Inspectors General's reports on Native affairs: Interior, Health and Human Services, Justice and the Treasury (scripts/law/oversight_reports.py), each listed with its department. */
+function inspectorGeneralReports(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && genreOf(record) === 'Inspector General report')
+		.map((record) => sourceItem(record, record.citation.author?.[0]?.literal?.replace(/^U\.S\. Department of (?:the )?/, '').replace(/, Office of (?:the )?Inspector General$/, '')));
 }
 
 /** The Bureau of Indian Affairs' films and sound recordings on federal Indian policy at the National Archives, Record Group 75 (scripts/law/national_archives_films.py). */
@@ -454,12 +484,24 @@ function isEarlySerialSet(record: SourceRecord): boolean {
 }
 
 /**
- * The Congressional Serial Set's documents on American Indians and Alaska Natives, 1817-1899: those in the University of
- * Oklahoma's index (scripts/law/serial_set.py) and the reports on Indian affairs scripts/law/congressional_documents.py
- * found, each with its citation. They are listed here rather than among the committee reports and documents.
+ * The Congressional Serial Set's documents on American Indians and Alaska Natives: those in the University of Oklahoma's
+ * index, 1817-1899 (scripts/law/serial_set.py), the reports on Indian affairs before 1900 scripts/law/congressional_documents.py
+ * found, and the Serial Set documents of every year GovInfo holds with Native titles (scripts/law/serial_set_govinfo.py),
+ * each with its citation. They are listed here rather than among the committee reports and documents.
  */
 function serialSetDocuments(): CollectionItem[] {
-	return [...sources().values()].filter(isEarlySerialSet).map((record) => sourceItem(record, (record.citation as { number?: string }).number));
+	// The Type column lets a reader narrow the list to one kind of paper, such as memorials or letters (Dec. 14, 2026).
+	return [...sources().values()].filter(isEarlySerialSet).map((record) => sourceItem(record, documentTypeLabel(record.legislative?.document_type) ?? genreOf(record)));
+}
+
+/**
+ * The Congressional Record's days and items that name the bill of an Act we hold together with Native people, 1883 on
+ * (scripts/law/floor_debate.py), each with its citation; an Act's page lists its own under Legislative history.
+ */
+function floorDebate(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'congressional-document' && (record.topics ?? []).includes('floor-debate'))
+		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
 }
 
 function nationNameOf(): (id: string) => string {
@@ -603,7 +645,8 @@ export const collections: Collection[] = [
 	{ identifier: 'federal-acknowledgment', search: { group: 'law', label: 'Acknowledgment document' }, title: 'Federal Acknowledgment Petitions', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: acknowledgmentDocuments },
 	{ identifier: 'solicitor-opinions', search: { group: 'law', label: 'Solicitor’s opinion' }, title: 'Solicitor’s Opinions', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['federal-agency-document'], items: solicitorOpinions },
 	{ identifier: 'indian-affairs-films', search: { group: 'law', label: 'Indian Affairs film or recording' }, title: 'Indian Affairs Films and Recordings', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: indianAffairsFilms },
-	{ identifier: 'serial-set', search: { group: 'law', label: 'Serial Set document' }, title: 'Congressional Serial Set, 1817–1899', group: 'Federal law', detailHeader: 'Citation', sourceKinds: ['congressional-document'], items: serialSetDocuments },
+	{ identifier: 'serial-set', search: { group: 'law', label: 'Serial Set document' }, title: 'Congressional Serial Set', group: 'Federal law', detailHeader: 'Type', sourceKinds: ['congressional-document'], items: serialSetDocuments },
+	{ identifier: 'floor-debate', search: { group: 'law', label: 'Floor debate' }, title: 'Floor Debate (Congressional Record)', group: 'Federal law', detailHeader: 'Citation', sourceKinds: ['congressional-document'], items: floorDebate },
 	{ identifier: 'national-indian-gaming-commission', search: { group: 'law', label: 'Gaming Commission document' }, title: 'Gaming Commission Opinions and Actions', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: gamingCommissionDocuments },
 	{
 		identifier: 'water-rights-settlements',
@@ -627,6 +670,9 @@ export const collections: Collection[] = [
 		items: () => landCessions().map((cession) => ({ title: `Royce cession ${cession.royce}`, href: `/nations/map?cession=${cession.royce}`, year: cession.dates[0] ? Number(cession.dates[0].slice(0, 4)) : undefined, detail: cession.schedule }))
 	},
 	{ identifier: 'indian-affairs-manual', search: { group: 'law', label: 'Indian Affairs Manual chapter' }, title: 'Indian Affairs Manual', group: 'Federal law', detailHeader: 'Part', sourceKinds: ['federal-agency-document'], items: indianAffairsManual },
+	{ identifier: 'accountability-office-reports', search: { group: 'law', label: 'Government Accountability Office report' }, title: 'Government Accountability Office Reports', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['federal-agency-document'], items: accountabilityOfficeReports },
+	{ identifier: 'inspector-general-reports', search: { group: 'law', label: 'Inspector General report' }, title: 'Inspector General Reports', group: 'Federal law', detailHeader: 'Department', sourceKinds: ['federal-agency-document'], items: inspectorGeneralReports },
+	{ identifier: 'indian-health-manual', search: { group: 'law', label: 'Indian Health Manual document' }, title: 'Indian Health Manual', group: 'Federal law', detailHeader: 'Part or series', sourceKinds: ['federal-agency-document'], items: indianHealthManual },
 
 	// State law
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },

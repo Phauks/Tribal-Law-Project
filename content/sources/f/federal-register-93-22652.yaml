@@ -1,0 +1,51 @@
+key: federal-register-93-22652
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Tennessee: Final Determination of Adequacy of State/Tribal Municipal Solid Waste Permit Program'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 48519-48521
+  number: FR Doc. 93-22652
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-09-16/pdf/FR-1993-09-16.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 9
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-09-16/pdf/FR-1993-09-16.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1993/93-22652.pdf
+  checksum: 6c0156ac42d01dfd0a03a34f9443b926b13fbd2485b3a28ce6bb23df4d90a891
+  media_type: application/pdf
+  bytes: 3586014
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Tennessee: Final Determination of Adequacy of State/Tribal Municipal Solid Waste Permit Program, 58 Fed. Reg. 48,519 (Sept. 16, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-16, pages 85-87 of the scan), kept because it is about Indians or tribes (heading: Adequacy of State/Tribal Municipal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-09-16 by script; not compared with the printed page

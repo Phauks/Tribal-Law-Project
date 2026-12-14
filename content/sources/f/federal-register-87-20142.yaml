@@ -1,0 +1,53 @@
+key: federal-register-87-20142
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Education Personnel; Proposed Rule Bureau of Indian Affairs Education Personnel
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 33380-33390
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 87-20142
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-09-02/pdf/FR-1987-09-02.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 9
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-09-02/pdf/FR-1987-09-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1987/87-20142.pdf
+  checksum: d10c8820dddbfe75f074c778bafe4fabe53892709415b05a3862587bd4a7dc87
+  media_type: application/pdf
+  bytes: 2947698
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Education Personnel; Proposed Rule Bureau of Indian Affairs Education Personnel, 52 Fed. Reg. 33,380 (Sept. 2, 1987). Cut from the day''s issue on GovInfo (FR-1987-09-02, pages 172-182 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-09-02 by script; not compared with the printed page

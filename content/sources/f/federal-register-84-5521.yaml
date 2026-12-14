@@ -1,0 +1,55 @@
+key: federal-register-84-5521
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Presidential Commission on Indian Reservation Economies; Public Hearings and Site Visits
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: '7661'
+  author:
+  - literal: U.S. Department of Th E Interior
+  number: FR Doc. 84-5521
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-03-01/pdf/FR-1984-03-01.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 3
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-03-01/pdf/FR-1984-03-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-5623
+file:
+  storage_key: federal-register/1984/84-5521.pdf
+  checksum: 0cb99418d740360cfaba12f74c5374c4f16de3c1f628380a01f01ec9675813fa
+  media_type: application/pdf
+  bytes: 273295
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Presidential Commission on Indian Reservation Economies; Public Hearings and Site Visits, 49 Fed. Reg. 7661 (Mar. 1, 1984). Cut from the day''s issue on GovInfo (FR-1984-03-01, pages 117-117 of the scan), kept because it is about Indians or tribes (heading: Presidential Commission on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-03-01 by script; not compared with the printed page

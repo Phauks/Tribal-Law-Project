@@ -1,0 +1,53 @@
+key: federal-register-88-3296
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Job Training Partnership Act; Native American Programs; Proposed Total Allocations and Allocation Formulas for Program Year 1988 Regular Program and Calendar Year 1988
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 4749-4788
+  number: FR Doc. 88-3296
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-02-17/pdf/FR-1988-02-17.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 2
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-02-17/pdf/FR-1988-02-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-3322
+file:
+  storage_key: federal-register/1988/88-3296.pdf
+  checksum: be2fda2616e99deb903ac85c0f20868a7ecd2b2482614c93f6b6413f71901398
+  media_type: application/pdf
+  bytes: 12803680
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Job Training Partnership Act; Native American Programs; Proposed Total Allocations and Allocation Formulas for Program Year 1988 Regular Program and Calendar Year 1988, 53 Fed. Reg. 4749 (Feb. 17, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-17, pages 167-206 of the scan), kept because it is about Indians or tribes (names Indians or tribes 150 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-02-17 by script; not compared with the printed page

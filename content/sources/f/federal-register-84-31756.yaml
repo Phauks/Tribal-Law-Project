@@ -1,0 +1,57 @@
+key: federal-register-84-31756
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Intent To Propose Rulemaking To Require the Designation of a Single Payor for Each Federal and Indian Lease
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 47624-47628
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 84-31756
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-12-06/pdf/FR-1984-12-06.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 12
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-12-06/pdf/FR-1984-12-06.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-31766
+- federal-register-84-31822
+- federal-register-84-31837
+file:
+  storage_key: federal-register/1984/84-31756.pdf
+  checksum: fe9feb45d9c161fded100ef6df6ad0bdff7f5db64ffe715c4de889bac1616301
+  media_type: application/pdf
+  bytes: 1495115
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Intent To Propose Rulemaking To Require the Designation of a Single Payor for Each Federal and Indian Lease, 49 Fed. Reg. 47,624 (Dec. 6, 1984). Cut from the day''s issue on GovInfo (FR-1984-12-06, pages 44-48 of the scan), kept because it is about Indians or tribes (heading: Payor for Each Federal and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-12-06 by script; not compared with the printed page

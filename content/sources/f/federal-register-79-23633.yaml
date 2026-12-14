@@ -1,0 +1,57 @@
+key: federal-register-79-23633
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Rhode Island Indian Claims Settlement Act; Findings Pursuant to Section 7
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '45261'
+  number: FR Doc. 79-23633
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-08-01/pdf/FR-1979-08-01.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 8
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-08-01/pdf/FR-1979-08-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-23648
+- federal-register-79-23649
+- federal-register-79-23650
+- federal-register-79-23678
+- federal-register-79-23834
+file:
+  storage_key: federal-register/1979/79-23633.pdf
+  checksum: b60b6e1c4963c8f0e6fb751052178a603ddbc9c57409f6166c93ffa0c37c65c5
+  media_type: application/pdf
+  bytes: 256136
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Rhode Island Indian Claims Settlement Act; Findings Pursuant to Section 7, 44 Fed. Reg. 45,261 (Aug. 1, 1979). Cut from the day''s issue on GovInfo (FR-1979-08-01, pages 153-153 of the scan), kept because it is about Indians or tribes (heading: Rhode Island Indian Claims Settlement). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-08-01 by script; not compared with the printed page

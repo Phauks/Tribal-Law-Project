@@ -26,7 +26,7 @@ import {
 	filedAccessLevels,
 	isOneOf,
 	largestAnyFileBytes,
-	largestFileBytes,
+	largestFileFor,
 	origins,
 	permittedUses,
 	pieceBytes,
@@ -506,8 +506,9 @@ export async function receivePiece(
 			await refuseFile(database, bucket, upload, type.reason);
 			return { accepted: false, reason: type.reason };
 		}
-		if (upload.size_bytes > largestFileBytes[type.kind]) {
-			const reason = `${uploadKindLabels[type.kind]} files can be at most ${fileSize(largestFileBytes[type.kind])}.`;
+		const largest = largestFileFor(type.kind, upload.from_pull_list === 1);
+		if (upload.size_bytes > largest) {
+			const reason = `${uploadKindLabels[type.kind]} files can be at most ${fileSize(largest)}.`;
 			await refuseFile(database, bucket, upload, reason);
 			return { accepted: false, reason };
 		}

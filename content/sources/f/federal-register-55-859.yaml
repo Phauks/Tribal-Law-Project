@@ -1,0 +1,53 @@
+key: federal-register-55-859
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Ute In dia nT ribe of the Uintah and Ouray Reser v a tio nn otice of propo sed membership ro lls
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '20'
+  page: 708-718
+  number: FR Doc. 55-859
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1955-02-02/pdf/FR-1955-02-02.pdf
+  issued:
+    date-parts:
+    - - 1955
+      - 2
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1955-02-02/pdf/FR-1955-02-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1955/55-859.pdf
+  checksum: b4aa0152394f96300ae2eace68faa3e63f5eb4286be2eed0763af244cfe5a10a
+  media_type: application/pdf
+  bytes: 3415014
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Ute In dia nT ribe of the Uintah and Ouray Reser v a tio nn otice of propo sed membership ro lls, 20 Fed. Reg. 708 (Feb. 2, 1955). Cut from the day''s issue on GovInfo (FR-1955-02-02, pages 8-18 of the scan), kept because it is about Indians or tribes (heading: the Ute Indian Tribe of the Uintah and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1955-02-02 by script; not compared with the printed page

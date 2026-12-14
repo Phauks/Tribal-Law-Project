@@ -1,0 +1,53 @@
+key: federal-register-73-23238
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: $30 to $39.99.... 4 4 4 4 5 5 5 5 $40 to $49.99.... 6 7- 7 7 8 8 8 8 $60 to $69.99.... 8 10 10 10 11 11 12 12 $60 to $69.99.... 10 12 13 13 14 14 15 16 Office of the Secretary $70 to $79.99___ 12 15 16 16 17 17 18 19'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '30119'
+  number: FR Doc. 73-23238
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-11-01/pdf/FR-1973-11-01.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 11
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-11-01/pdf/FR-1973-11-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-73-23331
+file:
+  storage_key: federal-register/1973/73-23238.pdf
+  checksum: 5d3864d965638fa3cac3d34c42924a6cb1ca60e5c814c6386dbcb33683dee256
+  media_type: application/pdf
+  bytes: 167157
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: $30 to $39.99.... 4 4 4 4 5 5 5 5 $40 to $49.99.... 6 7- 7 7 8 8 8 8 $60 to $69.99.... 8 10 10 10 11 11 12 12 $60 to $69.99.... 10 12 13 13 14 14 15 16 Office of the Secretary $70 to $79.99___ 12 15 16 16 17 17 18 19'', 38 Fed. Reg. 30,119 (Nov. 1, 1973). Cut from the day''s issue on GovInfo (FR-1973-11-01, pages 29-29 of the scan), kept because it is about Indians or tribes (heading: $80 to $89.99.... 14 18 19 19 20 21 21 22 YAKIMA INDIAN LANDS IN W ASHINGTON). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-11-01 by script; not compared with the printed page

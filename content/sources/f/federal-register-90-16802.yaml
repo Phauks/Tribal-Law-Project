@@ -1,0 +1,54 @@
+key: federal-register-90-16802
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Hearing on Fiscal Year 1989 Plan for Services to Indian Infants and Toddlers With Handicaps and Their Families
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 29425-29426
+  number: FR Doc. 90-16802
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-07-19/pdf/FR-1990-07-19.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 7
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-07-19/pdf/FR-1990-07-19.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-16925
+- federal-register-90-46856
+file:
+  storage_key: federal-register/1990/90-16802.pdf
+  checksum: dafd7edb0b40aa4f75f4a9796f13e4e5671ad930d06c60ddb72ec6f8241f580e
+  media_type: application/pdf
+  bytes: 2574066
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Hearing on Fiscal Year 1989 Plan for Services to Indian Infants and Toddlers With Handicaps and Their Families, 55 Fed. Reg. 29,425 (July 19, 1990). Cut from the day''s issue on GovInfo (FR-1990-07-19, pages 95-96 of the scan), kept because it is about Indians or tribes (heading: Plan for Services to Indian Infants and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-07-19 by script; not compared with the printed page

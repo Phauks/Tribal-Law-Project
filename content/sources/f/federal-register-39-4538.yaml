@@ -1,0 +1,50 @@
+key: federal-register-39-4538
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indians may be included in an approved BC PB itum ino us oal roducers oard for family program, but their expenditure D N 20, C , J
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '4'
+  page: '4797'
+  number: FR Doc. 39-4538
+  URL: https://www.govinfo.gov/content/pkg/FR-1939-12-08/pdf/FR-1939-12-08.pdf
+  issued:
+    date-parts:
+    - - 1939
+      - 12
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1939-12-08/pdf/FR-1939-12-08.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1939/39-4538.pdf
+  checksum: ded80bb36129f5ebb43ad5befb51573101698fc5e30346f478e85456156355eb
+  media_type: application/pdf
+  bytes: 327634
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indians may be included in an approved BC PB itum ino us oal roducers oard for family program, but their expenditure D N 20, C , J, 4 Fed. Reg. 4797 (Dec. 8, 1939). Cut from the day''s issue on GovInfo (FR-1939-12-08, pages 7-7 of the scan), kept because it is about Indians or tribes (heading: ent Indians an initial payment of not). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1939-12-08 by script; not compared with the printed page

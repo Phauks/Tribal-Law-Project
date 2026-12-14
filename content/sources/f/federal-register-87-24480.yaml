@@ -1,0 +1,53 @@
+key: federal-register-87-24480
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Revision of Oil Product Valuation Regulations and Related Topics
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 39844-39889
+  number: FR Doc. 87-24480
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-10-23/pdf/FR-1987-10-23.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 10
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-10-23/pdf/FR-1987-10-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-24615
+file:
+  storage_key: federal-register/1987/87-24480.pdf
+  checksum: 931ac3e807cf774b750bcc27e690c79d0c78d849329109c1eb70ca4485290a26
+  media_type: application/pdf
+  bytes: 12554568
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Revision of Oil Product Valuation Regulations and Related Topics, 52 Fed. Reg. 39,844 (Oct. 23, 1987). Cut from the day''s issue on GovInfo (FR-1987-10-23, pages 242-287 of the scan), kept because it is about Indians or tribes (names Indians or tribes 278 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-10-23 by script; not compared with the printed page

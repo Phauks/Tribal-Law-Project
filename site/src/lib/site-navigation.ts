@@ -239,7 +239,8 @@ export const navigationSections: NavigationSection[] = [
 					{ label: 'Committee Reports', link: '/stats/committee-reports', icon: 'file-text', count: 'committee-reports' },
 					{ label: 'Committee Prints', link: '/stats/committee-prints', icon: 'scroll-text', count: 'committee-prints' },
 					{ label: 'Research Service Reports', link: '/stats/congressional-research-service-reports', icon: 'library', count: 'congressional-research-service-reports' },
-					{ label: 'Serial Set, 1817–1899', link: '/stats/serial-set', icon: 'archive', count: 'serial-set' }
+					{ label: 'Floor Debate', link: '/stats/floor-debate', icon: 'landmark', count: 'floor-debate' },
+					{ label: 'Serial Set', link: '/stats/serial-set', icon: 'archive', count: 'serial-set' }
 				]
 			},
 			{

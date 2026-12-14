@@ -1,0 +1,53 @@
+key: federal-register-82-19548-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Akima Indian Nation; Plan for the Use and Distribution of the Confederated Tribes and Bands of the Yakima Indian Nation Judgment Funds in Docket 310-74 Before the United States Court
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 31433-31434
+  number: FR Doc. 82-19548
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-07-20/pdf/FR-1982-07-20.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 7
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-07-20/pdf/FR-1982-07-20.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-19632
+file:
+  storage_key: federal-register/1982/82-19548-again.pdf
+  checksum: adfc8f38bd411767714af9a6657557045547e1b3d3eb70f1f5ab892c8240db1a
+  media_type: application/pdf
+  bytes: 541930
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Akima Indian Nation; Plan for the Use and Distribution of the Confederated Tribes and Bands of the Yakima Indian Nation Judgment Funds in Docket 310-74 Before the United States Court, 47 Fed. Reg. 31,433 (July 20, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-20, pages 69-70 of the scan), kept because it is about Indians or tribes (heading: Akima Indian Nation; Plan for the Use). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-07-20 by script; not compared with the printed page

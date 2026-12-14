@@ -1,10 +1,10 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	// One file sent about the nation, for its nation reviewer: see it, read
 	// what the sender said about it, and comment for the nation. The sender's
 	// name and the reviewers' own notes are not shown here.
 	import { fileSize } from '#lib/file-size.ts';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-	import Download from '@lucide/svelte/icons/download';
 	import { onMount } from 'svelte';
 	import { nationNames } from '#lib/nation-names.ts';
 	import {
@@ -72,7 +72,7 @@
 	{/if}
 	{#if upload.source === 'file'}
 		<p class="small downloads">
-			<a href={fileAddress} download><Download size={14} aria-hidden="true" /> Download the file</a>
+			<FileDownload label="The file sent" text="Download the file" checks={false} files={[{ address: fileAddress, name: null }]} />
 			· Files are checked for viruses and hidden programs before they are shown. Open downloads with care all the same.
 		</p>
 	{/if}

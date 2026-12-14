@@ -1,0 +1,51 @@
+key: federal-register-76-25516
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 201— EXTEN SIO NS OFC RED IT BY FEDERAL RESER VE BANKS Seasonal Credit
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 36807-36810
+  number: FR Doc. 76-25516
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-09-01/pdf/FR-1976-09-01.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 9
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-09-01/pdf/FR-1976-09-01.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1976/76-25516.pdf
+  checksum: 1b75c8b26b4c8cf6f6d81ae3b44f4240940f03fa9fb76d6e15c2ca04724f85e6
+  media_type: application/pdf
+  bytes: 1267473
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 201— EXTEN SIO NS OFC RED IT BY FEDERAL RESER VE BANKS Seasonal Credit, 41 Fed. Reg. 36,807 (Sept. 1, 1976). Cut from the day''s issue on GovInfo (FR-1976-09-01, pages 33-36 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-09-01 by script; not compared with the printed page

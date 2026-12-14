@@ -1,0 +1,53 @@
+key: federal-register-75-27555
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'ning at 7:30 p.m. on November 11, 1975, Matters to be discussed at this meeting in the Bureau of Indian Affairs Conferinclude: ence Room, Federal Building, Gallup, 1. The role of National Park Service [INT FES 75-85] New Mexico; at 7:30 p.m. on November advisory commissions. N O RTH COUNTRY TRAIL'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 47812-47813
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 75-27555
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-10-10/pdf/FR-1975-10-10.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 10
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-10-10/pdf/FR-1975-10-10.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-27555.pdf
+  checksum: 39859c4736a729ddf1895ed4debdfb37dd4fa76a57b237c9faea5a4df249a3ad
+  media_type: application/pdf
+  bytes: 384585
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ning at 7:30 p.m. on November 11, 1975, Matters to be discussed at this meeting in the Bureau of Indian Affairs Conferinclude: ence Room, Federal Building, Gallup, 1. The role of National Park Service [INT FES 75-85] New Mexico; at 7:30 p.m. on November advisory commissions. N O RTH COUNTRY TRAIL, 40 Fed. Reg. 47,812 (Oct. 10, 1975). Cut from the day''s issue on GovInfo (FR-1975-10-10, pages 72-73 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-10-10 by script; not compared with the printed page

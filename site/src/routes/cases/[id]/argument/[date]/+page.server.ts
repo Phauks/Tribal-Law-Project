@@ -3,31 +3,18 @@
  * the design Trevor approved on Nov. 28, 2026, design/argument-audio/transcript-player/round-3-approved/).
  *
  * The day's players data comes with the case's built data; the timed
- * transcript is read from the bucket when a reader opens the page, and only
- * the file the built data names, byte for byte, so the page is drawn whole
- * for a reader without scripts too.
+ * transcript is read from the bucket when a reader opens the page
+ * (src/lib/server/argument-transcript.ts), and only the file the built data
+ * names, byte for byte, so the page is drawn whole for a reader without
+ * scripts too.
  */
-import { error } from '@sveltejs/kit';
-import type { CasePage } from '#lib/server/case-pages.ts';
-import type { TimedTranscript } from '#lib/case-arguments.ts';
-import { builtPageData } from '#lib/server/page-data.ts';
-import { workerEnvironment } from '#lib/server/environment.ts';
-
+import { readArgumentTranscript } from '#lib/server/argument-transcript.ts';
 import type { PageServerLoad } from './$types';
-import { sha256Hex } from '#lib/hex-digest.ts';
 
 export const prerender = false;
 
 export const load: PageServerLoad = async ({ params, url, setHeaders }) => {
-	const page = await builtPageData<CasePage>('cases', params.id, url);
-	const day = page.arguments?.find((argument) => argument.date === params.date);
-	if (!day) error(404, 'This site has no recording of the case argued on that day.');
-	const bucket = workerEnvironment().sourceDocuments;
-	if (!bucket) error(503, 'The transcript cannot be read right now.');
-	const stored = await bucket.get(day.timed.key);
-	const bytes = stored ? await stored.arrayBuffer() : undefined;
-	if (!bytes || bytes.byteLength !== day.timed.bytes || (await sha256Hex(bytes)) !== day.timed.sha256) error(503, 'The transcript cannot be read right now.');
-	const transcript = JSON.parse(new TextDecoder().decode(bytes)) as TimedTranscript;
+	const { page, day, transcript } = await readArgumentTranscript(params.id, params.date, url);
 	setHeaders({ 'cache-control': 'public, max-age=3600' });
 	return {
 		key: page.key,

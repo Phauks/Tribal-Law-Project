@@ -1,0 +1,55 @@
+key: federal-register-61-10800
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 1962. 11:35 a.m.1 of February 26, 1944 (58 Stat. 102; 16 components. U.S.C. 631h), it is proposed to amend 50 Under section 201 (q) of the Federal Bureau of Indian Affairs CFR Part 215 by deleting all of Sub­ Food, Drug, and Cosmetic Act, the term
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: 10639-10640
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 61-10800
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-11-14/pdf/FR-1961-11-14.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 11
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-11-14/pdf/FR-1961-11-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-61-10803
+file:
+  storage_key: federal-register/1961/61-10800.pdf
+  checksum: ce68a6f705f449ce8f2642decb56fc5adc54e632841d64b9872219f6f3946731
+  media_type: application/pdf
+  bytes: 2516872
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 1962. 11:35 a.m.1 of February 26, 1944 (58 Stat. 102; 16 components. U.S.C. 631h), it is proposed to amend 50 Under section 201 (q) of the Federal Bureau of Indian Affairs CFR Part 215 by deleting all of Sub­ Food, Drug, and Cosmetic Act, the term, 26 Fed. Reg. 10,639 (Nov. 14, 1961). Cut from the day''s issue on GovInfo (FR-1961-11-14, pages 13-14 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-11-14 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-80-3672
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Consolidated Bahweting Ojibwa and Mackinac Tribes; Receipt of Petition for Federal Acknowledgment of Existence as an Indian Tribe
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 7888-7889
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 80-3672
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-02-05/pdf/FR-1980-02-05.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 2
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-02-05/pdf/FR-1980-02-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-3686
+file:
+  storage_key: federal-register/1980/80-3672.pdf
+  checksum: 628223a50cc2e17ea0cad5abf8cb0fe3ea9f4592c6abd527a30e3a3478854e52
+  media_type: application/pdf
+  bytes: 579417
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Consolidated Bahweting Ojibwa and Mackinac Tribes; Receipt of Petition for Federal Acknowledgment of Existence as an Indian Tribe, 45 Fed. Reg. 7888 (Feb. 5, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-05, pages 126-127 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-02-05 by script; not compared with the printed page

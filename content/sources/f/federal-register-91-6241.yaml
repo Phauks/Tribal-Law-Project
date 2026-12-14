@@ -1,0 +1,51 @@
+key: federal-register-91-6241
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Joint United States and Canadian Voluntary Guidelines for Control of Ballast-Water Discharges from Ships in the Great Lakes; Notice Coast Guard
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 11328-11337
+  number: FR Doc. 91-6241
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-03-15/pdf/FR-1991-03-15.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 3
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-03-15/pdf/FR-1991-03-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-6241.pdf
+  checksum: b4e0220550b9d2ab64325d7312f937355de6707e4f76dd23745c670ce5a83d03
+  media_type: application/pdf
+  bytes: 9869138
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Joint United States and Canadian Voluntary Guidelines for Control of Ballast-Water Discharges from Ships in the Great Lakes; Notice Coast Guard, 56 Fed. Reg. 11,328 (Mar. 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-03-15, pages 286-295 of the scan), kept because it is about Indians or tribes (names Indians or tribes 57 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-03-15 by script; not compared with the printed page

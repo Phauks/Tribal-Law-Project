@@ -3,6 +3,7 @@ import { bibtexFile } from '#lib/citation-formats.ts';
 import { nations } from '#lib/server/content.ts';
 import { nationCitationItems } from '#lib/server/nation-citations.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
+import { attachment } from '#lib/downloads.ts';
 
 // The sources one nation's page cites, as BibTeX for LaTeX tools (src/lib/citation-formats.ts).
 // Trevor asked for it on Nov. 23, 2026.
@@ -16,7 +17,7 @@ export const GET: RequestHandler = ({ params }) => {
 	return new Response(bibtexFile(items), {
 		headers: {
 			'content-type': 'application/x-bibtex; charset=utf-8',
-			'content-disposition': `attachment; filename="${params.id}-sources.bib"`
+			'content-disposition': attachment(`${params.id}-sources.bib`)
 		}
 	});
 };

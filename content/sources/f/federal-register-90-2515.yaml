@@ -1,0 +1,57 @@
+key: federal-register-90-2515
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Environmental Impact Statement (EIS) for Three Proposed Leases; Fort Mojave Indian Reservation (FMIR) in Arizona and Nevada
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 3775-3776
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 90-2515
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-02-05/pdf/FR-1990-02-05.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 2
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-02-05/pdf/FR-1990-02-05.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-2568
+file:
+  storage_key: federal-register/1990/90-2515.pdf
+  checksum: f9479518908010ddf997a71c9d540715cde89492c5c0dfa03f1989e3e9734c38
+  media_type: application/pdf
+  bytes: 598782
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- fort-mojave-indian-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Environmental Impact Statement (EIS) for Three Proposed Leases; Fort Mojave Indian Reservation (FMIR) in Arizona and Nevada, 55 Fed. Reg. 3775 (Feb. 5, 1990). Cut from the day''s issue on GovInfo (FR-1990-02-05, pages 69-70 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-02-05 by script; not compared with the printed page

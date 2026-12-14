@@ -1,0 +1,31 @@
+profile: content/tribes/j/jicarilla-apache-nation.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 2 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-by-laws-of-the-jicarilla-apache-tribe-of-the-jicarill-library-of-congress-37028947
+  - corporate-charter-of-the-jicarilla-apache-tribe-of-the-jicarilla-reser-library-of-congress-38026080
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://jicarillaoga.com/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 17 pages; kept 6 governing documents the site links to.
+  records:
+  - jicarilla-apache-nation-janc-title-11-taxation-2024-edition-aec0dde7
+  - jicarilla-apache-nation-janc-title-14-environmental-protection-2024-editio-ab34a486
+  - jicarilla-apache-nation-ordinance-94-o-285-1-gas-valuation-adopted-01-19-1-7a82e091
+  - jicarilla-apache-nation-ordinance-change-oil-and-gas-crossing-permit-signe-bfa29ce0
+  - jicarilla-apache-nation-ordinance-change-plugging-and-abandonment-signed-0-5014c946
+  - jicarilla-apache-nation-title-18-oil-gas-2024-edition-44329e2f

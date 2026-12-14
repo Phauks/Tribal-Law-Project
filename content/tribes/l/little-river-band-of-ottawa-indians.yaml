@@ -593,6 +593,34 @@ governing_documents:
   as_of: '2022'
   locator: Michigan section, entry 'Little River Band of Ottawa Indians'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: constitution
+  title: Constitution documents (8 files on the nation's website)
+  link: https://www.lrboi-nsn.gov/government/constitution
+  source: little-river-band-of-ottawa-indians-procedures-for-tribal-council-review-of-constituti-cad0e183
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 8 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: court-rules
+  title: Court rules (7 files on the nation's website)
+  link: https://www.lrboi-nsn.gov/tribal-court-rules
+  source: little-river-band-of-ottawa-indians-chapter-4-rules-of-civil-procedure-b87ad91f
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 7 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: law-code
+  title: Tribal code (111 titles and ordinances on the nation's website)
+  link: https://www.lrboi-nsn.gov/government/tribal-code
+  source: little-river-band-of-ottawa-indians-tribal-court-case-codes-a4382356
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 111 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

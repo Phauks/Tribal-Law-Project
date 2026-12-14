@@ -1,0 +1,53 @@
+key: federal-register-82-11267
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Food and Nutrition Service Food Stamp Program; 1980 Amendments to the Food Stamp Act of 1977; Policy Interpretations; and Miscellaneous Technical Amendments
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 17753-17783
+  author:
+  - literal: U.S. Department of Agriculture
+  number: FR Doc. 82-11267
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-04-23/pdf/FR-1982-04-23.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 4
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-04-23/pdf/FR-1982-04-23.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1982/82-11267.pdf
+  checksum: 22a38ec0ff813333bc5496c2cedf05efce1ecd9476404036bd42cae093f06a22
+  media_type: application/pdf
+  bytes: 7799834
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Food and Nutrition Service Food Stamp Program; 1980 Amendments to the Food Stamp Act of 1977; Policy Interpretations; and Miscellaneous Technical Amendments, 47 Fed. Reg. 17,753 (Apr. 23, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-23, pages 289-319 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-04-23 by script; not compared with the printed page

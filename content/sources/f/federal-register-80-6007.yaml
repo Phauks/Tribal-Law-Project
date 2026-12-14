@@ -1,0 +1,51 @@
+key: federal-register-80-6007
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: B IL LIN GCO OE 4 1 1 0 -9 2 -M
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 10699-10717
+  number: FR Doc. 80-6007
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-02-15/pdf/FR-1980-02-15.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 2
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-02-15/pdf/FR-1980-02-15.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-6007.pdf
+  checksum: 9f47804ac9f433bb4a354746b4ba32b44d34538f7f019997d1a61cdd79ae496a
+  media_type: application/pdf
+  bytes: 5387896
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: B IL LIN GCO OE 4 1 1 0 -9 2 -M, 45 Fed. Reg. 10,699 (Feb. 15, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-15, pages 361-379 of the scan), kept because it is about Indians or tribes (names Indians or tribes 22 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-02-15 by script; not compared with the printed page

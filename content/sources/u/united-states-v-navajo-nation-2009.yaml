@@ -150,20 +150,64 @@ argument_timing:
   - {key: supreme-court-audio/national-archives/gold-series/267a-1567-february23.mp3, seconds: 7517.02}
   span: [221.7, 3871.2]
   counsel:
-  - name: "Gen. Edwin S. Kneedler"
+  - name: "Edwin S. Kneedler"
+    title: "Acting Solicitor General"
     for: "the Petitioner"
   - name: "Carter G. Phillips"
     title: "Washington, D.C."
     for: "the Respondent"
   sections:
-  - {label: "Kneedler", counsel: "Gen. Edwin S. Kneedler", t: 318.5}
+  - {label: "Kneedler", counsel: "Edwin S. Kneedler", t: 318.5}
   - {label: "Phillips", counsel: "Carter G. Phillips", t: 1501.2}
-  - {label: "Rebuttal", counsel: "Gen. Edwin S. Kneedler", t: 3352.9}
+  - {label: "Rebuttal", counsel: "Edwin S. Kneedler", t: 3352.9}
   file:
     storage_key: supreme-court-transcripts/timed/united-states-v-navajo-nation-2009/2009-02-23.json
-    checksum: 633d79f4496c4adc2ecf804333801227127b36a3df9fb42ccaeab20faaa1553d
+    checksum: 4c860c151cfc1b8751b8e0effdcf174740ccd2703b3de5f0087f4396d08d6e84
     media_type: application/json
-    bytes: 72797
+    bytes: 72806
+solicitor_general_briefs:
+- term: 2007
+  docket: "07-1410"
+  brief_type: "Petition for Writ of Certiorari"
+  caption: "United States v. Navajo Nation - Petition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-navajo-nation-petition
+  link: https://www.justice.gov/osg/media/200441/dl
+  pages: 39
+  file:
+    storage_key: solicitor-general-briefs/2007/07-1410-petition-for-writ-of-certiorari-200441.pdf
+    checksum: 74953b794b9ba9fd24e7bbbb0c5825492c791dceff3dc0324d7d6a060e8055c3
+    media_type: application/pdf
+    bytes: 145748
+  review: unverified
+- term: 2008
+  docket: "07-1410"
+  brief_type: "Merits Stage Brief"
+  caption: "United States v. Navajo Nation - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-navajo-nation-brief-merits-0
+  link: https://www.justice.gov/osg/media/216281/dl
+  pages: 63
+  file:
+    storage_key: solicitor-general-briefs/2008/07-1410-merits-stage-brief-216281.pdf
+    checksum: b4367dd4e87d6849ac5ae6cc9ad304ce9c90321746d5c19e487c78730847b295
+    media_type: application/pdf
+    bytes: 207151
+  review: unverified
+- term: 2008
+  docket: "07-1410"
+  brief_type: "Petition Stage Reply Brief"
+  caption: "United States v. Navajo Nation - Reply (Petition)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/united-states-v-navajo-nation-reply-petition
+  link: https://www.justice.gov/osg/media/215891/dl
+  pages: 15
+  file:
+    storage_key: solicitor-general-briefs/2008/07-1410-petition-stage-reply-brief-215891.pdf
+    checksum: a530e1deadc1824d8b4bcd74b7a6e51b1aeb0c5b8c7473f406186d3379b2b3b5
+    media_type: application/pdf
+    bytes: 88960
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

@@ -1,0 +1,53 @@
+key: federal-register-88-4275
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federally Mandated Exclusions From Income in the Rent Supplement
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 6036-6037
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 88-4275
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-02-29/pdf/FR-1988-02-29.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 2
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-02-29/pdf/FR-1988-02-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-4275.pdf
+  checksum: 2fcd494b4bcb09371b557cf09bb764678b9922d3d4e0383bdda1da77154800ca
+  media_type: application/pdf
+  bytes: 562127
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federally Mandated Exclusions From Income in the Rent Supplement, 53 Fed. Reg. 6036 (Feb. 29, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-29, pages 76-77 of the scan), kept because it is about Indians or tribes (heading: Indian Housing Programs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-02-29 by script; not compared with the printed page

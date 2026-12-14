@@ -1,0 +1,56 @@
+key: federal-register-89-22809
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Relating to Country of Origin Marking of Native American-Style Jewelry
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 39520-2
+  number: FR Doc. 89-22809
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-09-27/pdf/FR-1989-09-27.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 9
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-09-27/pdf/FR-1989-09-27.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-22867
+- federal-register-89-22868
+- federal-register-89-22869
+- federal-register-89-22870
+file:
+  storage_key: federal-register/1989/89-22809.pdf
+  checksum: 5d3086053e5b4af667d5753e1a42946ebe3c55173bc976e1c9c4daec465e219a
+  media_type: application/pdf
+  bytes: 1522307
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Relating to Country of Origin Marking of Native American-Style Jewelry, 54 Fed. Reg. 39,520 (Sept. 27, 1989). Cut from the day''s issue on GovInfo (FR-1989-09-27, pages 14-18 of the scan), kept because it is about Indians or tribes (heading: of Native American-Style Jewelry). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-09-27 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-66-4953
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Pursuant to Resolution No. C-23-66 of the Tribal Council of the Seminole Tribe of Florida, adopted January 14,1966, and
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '31'
+  page: '6795'
+  number: FR Doc. 66-4953
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1966-05-06/pdf/FR-1966-05-06.pdf
+  issued:
+    date-parts:
+    - - 1966
+      - 5
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1966-05-06/pdf/FR-1966-05-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1966/66-4953.pdf
+  checksum: 948fd0a422ac60ae357982ba600e56adebc29289dd7c8dccc79380e890801c27
+  media_type: application/pdf
+  bytes: 318034
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- seminole-tribe-of-florida
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Pursuant to Resolution No. C-23-66 of the Tribal Council of the Seminole Tribe of Florida, adopted January 14,1966, and, 31 Fed. Reg. 6795 (May 6, 1966). Cut from the day''s issue on GovInfo (FR-1966-05-06, pages 31-31 of the scan), kept because it is about Indians or tribes (heading: HOLLYWOOD INDIAN). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1966-05-06 by script; not compared with the printed page

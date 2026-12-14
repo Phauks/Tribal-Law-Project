@@ -1,11 +1,11 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	// Review and file one upload (docs/uploads.md): look at the file and what
 	// the checks found, read what the sender said, ask them a question, and
 	// file it, keep it for reference, or say why it was not used.
 	import { fileSize } from '#lib/file-size.ts';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { onMount } from 'svelte';
-	import Download from '@lucide/svelte/icons/download';
 	import ShieldAlert from '@lucide/svelte/icons/shield-alert';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import { nationNames } from '#lib/nation-names.ts';
@@ -140,9 +140,9 @@
 			{/if}
 			{#if upload.source === 'file' && upload.original_key && !upload.deleted_at && upload.status !== 'sending' && servable}
 				<p class="small downloads">
-					<a href="{fileAddress}?original" download><Download size={14} aria-hidden="true" /> Download the file as sent</a>
+					<FileDownload label="The file as sent" text="Download the file as sent" checks={false} files={[{ address: `${fileAddress}?original`, name: null }]} />
 					{#if upload.preview_key}
-						· <a href={fileAddress} download>Download the copy without location</a>
+						<FileDownload label="The copy without location" text="Download the copy without location" checks={false} files={[{ address: fileAddress, name: null }]} />
 					{/if}
 				</p>
 			{/if}

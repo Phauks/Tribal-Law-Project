@@ -381,6 +381,15 @@ governing_documents:
   as_of: '2022'
   locator: North Carolina section, entry 'Eastern Band of Cherokee'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: law-code
+  title: Chapter 25
+  link: https://www.ebci.gov/wp-content/uploads/2024/11/Chapter-25.pdf
+  source: eastern-band-of-cherokee-indians-chapter-25-bdd71dbd
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

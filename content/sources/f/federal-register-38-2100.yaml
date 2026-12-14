@@ -1,0 +1,50 @@
+key: federal-register-38-2100
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: T. 5 S., R. 5 W., all exclusive of Gila Bend plan of any unit. 9:53 a. m .] Indian Reservation; Sec . 2. The Secretary of the Interior is
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '3'
+  page: 1795-1800
+  number: FR Doc. 38-2100
+  URL: https://www.govinfo.gov/content/pkg/FR-1938-07-21/pdf/FR-1938-07-21.pdf
+  issued:
+    date-parts:
+    - - 1938
+      - 7
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1938-07-21/pdf/FR-1938-07-21.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1938/38-2100.pdf
+  checksum: 0c6019cae3aec0a64566fe68f9665641acf6ec4627b11101c03800025041d06a
+  media_type: application/pdf
+  bytes: 1294703
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: T. 5 S., R. 5 W., all exclusive of Gila Bend plan of any unit. 9:53 a. m .] Indian Reservation; Sec . 2. The Secretary of the Interior is, 3 Fed. Reg. 1795 (July 21, 1938). Cut from the day''s issue on GovInfo (FR-1938-07-21, pages 17-22 of the scan), kept because it is about Indians or tribes (heading: Indian Reservation; S ec . 2. The Secretary of the Interior is). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1938-07-21 by script; not compared with the printed page

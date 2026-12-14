@@ -1,0 +1,57 @@
+key: federal-register-90-1341
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Intent T o Prepare an Environmental Impact Statement (EIS) for the Proposed Construction of BIA Route 48 on the Fort Apache Indian Reservation, Navajo County; Arizona
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '2154'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 90-1341
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-01-22/pdf/FR-1990-01-22.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 1
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-01-22/pdf/FR-1990-01-22.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-1380
+file:
+  storage_key: federal-register/1990/90-1341.pdf
+  checksum: a43c4afec5d9918891f970126e6d122bba5cb096eda89dbcc08b1d358b579573
+  media_type: application/pdf
+  bytes: 308943
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- apache-tribe-of-oklahoma
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Intent T o Prepare an Environmental Impact Statement (EIS) for the Proposed Construction of BIA Route 48 on the Fort Apache Indian Reservation, Navajo County; Arizona, 55 Fed. Reg. 2154 (Jan. 22, 1990). Cut from the day''s issue on GovInfo (FR-1990-01-22, pages 118-118 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-01-22 by script; not compared with the printed page

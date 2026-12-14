@@ -1,0 +1,51 @@
+key: federal-register-48-11385
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A mendment of Executive Order N o . 1888
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '13'
+  page: 8648-8683
+  number: FR Doc. 48-11385
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1948-12-29/pdf/FR-1948-12-29.pdf
+  issued:
+    date-parts:
+    - - 1948
+      - 12
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1948-12-29/pdf/FR-1948-12-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1948/48-11385.pdf
+  checksum: 7f01bef08b6dd59b1a98803c07efa3f990f0fb3e41de98e4c01cd00ad3627ab0
+  media_type: application/pdf
+  bytes: 12656967
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A mendment of Executive Order N o . 1888, 13 Fed. Reg. 8648 (Dec. 29, 1948). Cut from the day''s issue on GovInfo (FR-1948-12-29, pages 72-107 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1948-12-29 by script; not compared with the printed page

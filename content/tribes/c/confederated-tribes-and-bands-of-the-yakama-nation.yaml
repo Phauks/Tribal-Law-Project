@@ -321,6 +321,16 @@ governing_documents:
   locator: page heading
   note: October 2009 edition. The National Indian Law Library page gives the table of contents (and may
     link to the nation's own copy); full text is not hosted there.
+- kind: law-code
+  title: Tribal code (4 titles and ordinances on the nation's website)
+  link: https://yakama.com/covid-19/
+  source: confederated-tribes-and-bands-of-the-yakama-nation-60-title-lx-60-water-code-2016-edition-v-3-202-d1634cc3
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 4 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

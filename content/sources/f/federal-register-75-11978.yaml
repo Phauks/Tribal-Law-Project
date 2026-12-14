@@ -1,0 +1,53 @@
+key: federal-register-75-11978
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: EDUCATION, ANDW ELFARE Social Security Administration SUPPLEMENTAL SECURITY INCOME FOR THE AGED, BLIND, AND DISABLED Exclusion From Income and Resources
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 19831-19832
+  number: FR Doc. 75-11978
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-05-07/pdf/FR-1975-05-07.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 5
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-05-07/pdf/FR-1975-05-07.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-11978.pdf
+  checksum: b5017b6c7d6cc74fd52fa4ea9db95e9f1e829a57eb83412476ddc3984ceb65f9
+  media_type: application/pdf
+  bytes: 404617
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: EDUCATION, ANDW ELFARE Social Security Administration SUPPLEMENTAL SECURITY INCOME FOR THE AGED, BLIND, AND DISABLED Exclusion From Income and Resources, 40 Fed. Reg. 19,831 (May 7, 1975). Cut from the day''s issue on GovInfo (FR-1975-05-07, pages 45-46 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-05-07 by script; not compared with the printed page

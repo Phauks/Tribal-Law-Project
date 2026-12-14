@@ -1,0 +1,53 @@
+key: federal-register-77-24641
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: LAW AND ORDER ON INDIAN RESERVATIONS Law Enforcement Standards
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 42694-42695
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 77-24641
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-08-24/pdf/FR-1977-08-24.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 8
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-08-24/pdf/FR-1977-08-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1977/77-24641.pdf
+  checksum: 2200b86da4b3619ff3ef6280b36d250f4ee9a006b6554ea3f7171945c7ddebe0
+  media_type: application/pdf
+  bytes: 416779
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: LAW AND ORDER ON INDIAN RESERVATIONS Law Enforcement Standards, 42 Fed. Reg. 42,694 (Aug. 24, 1977). Cut from the day''s issue on GovInfo (FR-1977-08-24, pages 32-33 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-08-24 by script; not compared with the printed page

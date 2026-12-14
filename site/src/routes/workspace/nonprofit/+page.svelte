@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FileDownload from '#lib/components/FileDownload.svelte';
 	import { daysBetween, dueStateLabels, longDay, monthNames, stageLabels } from '#lib/nonprofit.ts';
 	import type { PageProps } from './$types';
 	import DateField from '#lib/components/DateField.svelte';
@@ -56,7 +57,7 @@
 {/if}
 
 <p class="small">
-	<a href="/workspace/nonprofit/calendar.ics" download>Add the due dates to a calendar</a>: a calendar file with each open due date and reminders 30 and 7 days before. Download it again after the dates change.
+	<FileDownload label="The nonprofit’s due dates, calendar file" text="Add the due dates to a calendar" checks={false} files={[{ address: '/workspace/nonprofit/calendar.ics', name: null }]} />: a calendar file with each open due date and reminders 30 and 7 days before. Download it again after the dates change.
 	<a href="/workspace/service-checks">Check the linked services</a>.
 </p>
 

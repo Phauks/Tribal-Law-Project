@@ -1,0 +1,52 @@
+key: federal-register-38-3198
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'desist from: (1) Representing that the use of the'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '3'
+  page: 2562-2563
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 38-3198
+  URL: https://www.govinfo.gov/content/pkg/FR-1938-10-26/pdf/FR-1938-10-26.pdf
+  issued:
+    date-parts:
+    - - 1938
+      - 10
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1938-10-26/pdf/FR-1938-10-26.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1938/38-3198.pdf
+  checksum: 17e79eebf8608f0624a81e21bd74b87460ccea17fa30182de6e3115c2eb13ede
+  media_type: application/pdf
+  bytes: 425993
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: desist from: (1) Representing that the use of the, 3 Fed. Reg. 2562 (Oct. 26, 1938). Cut from the day''s issue on GovInfo (FR-1938-10-26, pages 6-7 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1938-10-26 by script; not compared with the printed page

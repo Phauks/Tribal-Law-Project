@@ -16,9 +16,13 @@
 //   update downloads only what changed (section 10, "Updates").
 // - The tiled map's data gives every land area in the table a dot inside the
 //   area's box that leads to its row (section 11).
+// - A page too large for Cloudflare is checked as one page, joined from the
+//   parts tools/split-large-files.mjs cut it into: a part after the first is
+//   a slice of the page, not a page.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { partsFolder, partsListFile } from './split-large-files.mjs';
 
 const output = '.svelte-kit/cloudflare/client';
 const required = [
@@ -55,7 +59,8 @@ function htmlFiles(folder) {
 	for (const name of readdirSync(folder)) {
 		const full = path.join(folder, name);
 		if (statSync(full).isDirectory()) {
-			if (name !== '_app') found.push(...htmlFiles(full));
+			// The parts of a page too large for Cloudflare (tools/split-large-files.mjs) are pieces of its bytes, not pages: the Worker joins them at the page's own address.
+			if (name !== '_app' && full !== path.join(output, partsFolder)) found.push(...htmlFiles(full));
 		} else if (name.endsWith('.html')) {
 			found.push(full);
 		}
@@ -64,6 +69,17 @@ function htmlFiles(folder) {
 }
 
 const pages = htmlFiles(output);
+/** Pages split into parts, by the file each would be: the reader gets them joined (tools/joined-files-worker.js). */
+const joinedPages = new Map();
+if (existsSync(path.join(output, partsListFile))) {
+	const split = JSON.parse(readFileSync(path.join(output, partsListFile), 'utf8'));
+	for (const [address, { parts }] of Object.entries(split)) {
+		if (!address.endsWith('.html')) continue;
+		const file = path.join(output, address.replace(/^\//, ''));
+		joinedPages.set(file, Buffer.concat(parts.map((part) => readFileSync(path.join(output, part.replace(/^\//, ''))))).toString('utf8'));
+		pages.push(file);
+	}
+}
 
 if (existsSync(path.join(output, 'offline-fingerprints.json'))) {
 	const fingerprints = JSON.parse(readFileSync(path.join(output, 'offline-fingerprints.json'), 'utf8'));
@@ -77,7 +93,7 @@ if (existsSync(path.join(output, 'offline-fingerprints.json'))) {
 	}
 }
 for (const file of pages) {
-	const html = readFileSync(file, 'utf8');
+	const html = joinedPages.get(file) ?? readFileSync(file, 'utf8');
 	const name = path.relative(output, file);
 	// A prerendered redirect (the old address of a merged nation profile) is only a script and a
 	// meta refresh; check that the page it sends readers to was built instead.

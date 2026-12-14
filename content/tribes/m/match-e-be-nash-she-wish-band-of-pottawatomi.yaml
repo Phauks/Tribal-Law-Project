@@ -363,6 +363,25 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Code'' as: "At tribal court''s
     website . Tribal Court Rules and Ordinances.". Link check 2026-11-21: the link the source gives (https://gunlaketribe-nsn.gov/departments/tribal-justice/tribal-court/rules-ordinances-forms-court-opinions/)
     returned HTTP 404, so it is not recorded.'
+- kind: court-rules
+  title: Court rules (6 files on the nation's website)
+  link: https://gunlaketribe-nsn.gov/tribal-justice/tribal-court/rules-ordinances-forms-court-opinions/
+  source: match-e-be-nash-she-wish-band-of-pottawatomi-court-rules-of-ethics-for-tribal-court-personnel-p-c92f3ffc
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 6 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: law-code
+  title: Tribal code (7 titles and ordinances on the nation's website)
+  link: https://gunlaketribe-nsn.gov/tribal-justice/tribal-court/rules-ordinances-forms-court-opinions/
+  source: match-e-be-nash-she-wish-band-of-pottawatomi-judicial-ordinance-34078572
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 7 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

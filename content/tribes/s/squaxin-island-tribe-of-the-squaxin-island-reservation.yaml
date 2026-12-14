@@ -446,6 +446,34 @@ governing_documents:
   as_of: '2022'
   locator: Washington section, entry 'Squaxin Island Tribe'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: constitution
+  title: Squaxin Island Tribe Constitution
+  link: https://squaxinisland.org/wp-content/uploads/2010/04/constitution_treaty.pdf
+  source: squaxin-island-tribe-of-the-squaxin-island-reservation-squaxin-island-tribe-constitution-bf8c47bb
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: constitution
+  title: CONSTITUTION AND BYLAWS
+  link: https://squaxinisland.org/wp-content/uploads/2018/03/Squaxin-Island-Tribe-Constitution.pdf
+  source: squaxin-island-tribe-of-the-squaxin-island-reservation-constitution-and-bylaws-c23f5812
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (8 titles and ordinances on the nation's website)
+  link: https://squaxinisland.org/government/departments/community-development/long-range-transportation-plan/
+  source: squaxin-island-tribe-of-the-squaxin-island-reservation-enrollment-ordinance-820328a2
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 8 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

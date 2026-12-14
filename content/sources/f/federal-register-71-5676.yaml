@@ -1,0 +1,55 @@
+key: federal-register-71-5676
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Ordinance Relating to Application of Federal Indian Liquor Laws
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '36'
+  page: '7693'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 71-5676
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1971-04-23/pdf/FR-1971-04-23.pdf
+  issued:
+    date-parts:
+    - - 1971
+      - 4
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1971-04-23/pdf/FR-1971-04-23.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1971/71-5676.pdf
+  checksum: 5487589386e784f40e49f07d1f552b402fe9b3652c54b65d9bf09325ac793f72
+  media_type: application/pdf
+  bytes: 298989
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- pueblo-of-tesuque
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Ordinance Relating to Application of Federal Indian Liquor Laws, 36 Fed. Reg. 7693 (Apr. 23, 1971). Cut from the day''s issue on GovInfo (FR-1971-04-23, pages 51-51 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1971-04-23 by script; not compared with the printed page

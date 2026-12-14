@@ -1,0 +1,53 @@
+key: federal-register-78-9661
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A R IZO N A PUBLIC SERVICE CO. Notice o f Filing o f Supplement to Agreem ent
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '15354'
+  author:
+  - literal: U.S. Department of Energy
+  number: FR Doc. 78-9661
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-04-12/pdf/FR-1978-04-12.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 4
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-04-12/pdf/FR-1978-04-12.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-9661.pdf
+  checksum: e0f3b14e342a79d44ee8eff3d77930a8ebb746d433ce8e0522f6e469f5b78b61
+  media_type: application/pdf
+  bytes: 290453
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A R IZO N A PUBLIC SERVICE CO. Notice o f Filing o f Supplement to Agreem ent, 43 Fed. Reg. 15,354 (Apr. 12, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-12, pages 50-50 of the scan), kept because it is about Indians or tribes (heading: behalf of the San Carlos Indian Irriga­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-04-12 by script; not compared with the printed page

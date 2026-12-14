@@ -1,0 +1,53 @@
+key: federal-register-92-1213
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Housing Management Assessment Program; Interim Rule and Notice of Submission of Proposed Information Collection to OMB
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 2158-2201
+  number: FR Doc. 92-1213
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-01-17/pdf/FR-1992-01-17.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 1
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-01-17/pdf/FR-1992-01-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-1292
+file:
+  storage_key: federal-register/1992/92-1213.pdf
+  checksum: 6887bcd83ba5c6fb51976a6c40243747a7f9e9df613e2c04d821e76384eeedc4
+  media_type: application/pdf
+  bytes: 51076699
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Housing Management Assessment Program; Interim Rule and Notice of Submission of Proposed Information Collection to OMB, 57 Fed. Reg. 2158 (Jan. 17, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-17, pages 162-205 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing; Office of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-01-17 by script; not compared with the printed page

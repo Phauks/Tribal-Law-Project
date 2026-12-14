@@ -1,0 +1,47 @@
+key: west-virginia-statutes-48-2-603
+kind: state-statute
+citation:
+  type: legislation
+  title: Certain acts, records, and proceedings not to be given effect in this state
+  title-short: W. Va. Code § 48-2-603
+  container-title: West Virginia Code
+  container-title-short: W. Va. Code
+  section: 48-2-603
+  author:
+  - literal: West Virginia Legislature
+  URL: https://code.wvlegislature.gov/48-2-603/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://code.wvlegislature.gov/48-2-603/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+state_law:
+  relevance: incidental
+  citation: W. Va. Code § 48-2-603 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WV
+topics:
+- state-indian-law
+found_in:
+- 2026-12-14-state-statutes-west-virginia
+notes: 'Indigo Book citation: W. Va. Code § 48-2-603 (2026). Text read from the West Virginia Legislature''s online West Virginia Code (code.wvlegislature.gov) on Dec. 13, 2026. Found by the state statutes sweep (terms: tribe); AI reader''s verdict incidental: Same-sex marriage recognition denies effect to tribal acts. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_statutes/run.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law section: the sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribe'

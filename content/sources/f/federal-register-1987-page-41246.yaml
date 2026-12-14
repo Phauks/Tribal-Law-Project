@@ -1,0 +1,58 @@
+key: federal-register-1987-page-41246
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 41246-41290
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-10-26/pdf/FR-1987-10-26.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 10
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-10-26/pdf/FR-1987-10-26.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-21236
+- federal-register-87-21236-1987-10-26-3
+- federal-register-87-21243
+- federal-register-87-21545
+- federal-register-87-21792
+- federal-register-87-21913
+- federal-register-87-22219
+- federal-register-87-24769
+file:
+  storage_key: federal-register/1987/page-41246.pdf
+  checksum: dfbcfef209f5dd1ef336e39a41a3877f6f9aaecb001fe5c9d9ef996c2a268a96
+  media_type: application/pdf
+  bytes: 11324949
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 52 Fed. Reg. 41,246 (Oct. 26, 1987). Cut from the day''s issue on GovInfo (FR-1987-10-26, pages 1284-1328 of the scan), kept because it is about Indians or tribes (names Indians or tribes 35 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-10-26 by script; not compared with the printed page

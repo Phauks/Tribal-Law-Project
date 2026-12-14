@@ -1,0 +1,51 @@
+key: federal-register-80-28939
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Opportunities (Turnkey HI Program); Indian Housing; and Public Housing Development Phase; Maximum Limit on Total Development Cost (TDC)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 62148-62151
+  number: FR Doc. 80-28939
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-09-18/pdf/FR-1980-09-18.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-09-18/pdf/FR-1980-09-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-28939.pdf
+  checksum: 9adae9ebbbc8c5547a5856e56454ebe2793820683674b993803e1b8afebf95f9
+  media_type: application/pdf
+  bytes: 1038831
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Opportunities (Turnkey HI Program); Indian Housing; and Public Housing Development Phase; Maximum Limit on Total Development Cost (TDC), 45 Fed. Reg. 62,148 (Sept. 18, 1980). Cut from the day''s issue on GovInfo (FR-1980-09-18, pages 150-153 of the scan), kept because it is about Indians or tribes (heading: Indian Housing; and Public Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-09-18 by script; not compared with the printed page

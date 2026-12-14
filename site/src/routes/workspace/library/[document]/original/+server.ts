@@ -8,6 +8,7 @@ import { error } from '@sveltejs/kit';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { libraryDocument } from '#lib/server/source-library.ts';
 import { requirePermission } from '#lib/server/workspace.ts';
+import { contentDisposition } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = false;
@@ -27,7 +28,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(object.body as unknown as ReadableStream, {
 		headers: {
 			'Content-Type': isPdf ? 'application/pdf' : 'application/octet-stream',
-			'Content-Disposition': `${isPdf ? 'inline' : 'attachment'}; filename="${name}"`,
+			'Content-Disposition': contentDisposition(name, isPdf ? 'inline' : 'attachment'),
 			'Content-Length': String(object.size),
 			'Cache-Control': 'private, no-store',
 			'X-Content-Type-Options': 'nosniff',

@@ -145,6 +145,7 @@ Run by hand, never in continuous integration. They build [`research/tribal-law/`
 | Script | Does | Needs |
 | --- | --- | --- |
 | `law/collect_law_texts.py` | `targets` lists every law code, court rules and dispute resolution link the profiles cite; `fetch` downloads each one and the chapters its index page links to, pacing each site; `scan` cuts the passages around dispute resolution terms into batches for reviewers; `merge` checks their quotations against the text and writes the provision files | `scripts/requirements.txt`, `curl`, `pdftotext`, `pandoc` |
+| `law/nation_site_documents.py` | `targets` lists every nation website the profiles give; `crawl` reads each site (robots.txt and its terms first, one request a second per host; run on GitHub in shards) and downloads the files its pages link as governing documents; `merge`, `classify`, `file` and `records` join the shards, name each file's kind, store and index the files, and write Unverified records, profile entries and governing-documents search logs (Dec. 13, 2026). Unlike the scripts above it, its copies are served (decision record 0031) | `requests`, `beautifulsoup4`, `boto3`, `pdftotext` |
 | `law/second_pass.py` | `prepare` writes review batches of the hard cases and a fixed random sample; `apply` writes the second reader's verdicts beside the provisions | Python 3 standard library |
 
 ## Supreme Court people
@@ -177,6 +178,7 @@ Run by hand, in this order, never in continuous integration. They build the cata
 | `constitutions/collect_seeds.py` | Lists each federal profile's governing-document links and official websites | `scripts/requirements.txt` |
 | `constitutions/fetch_documents.py` | Fetches those links and crawls each nation's site for constitution links (one request a second per host), saving each document and its text | `pip install requests beautifulsoup4 lxml`, `pdftotext` |
 | `constitutions/find_more_versions.py` | `listed` adds the Tribal Law and Policy Institute list and looks up dead links in the Wayback Machine; `versions` lists earlier captures of known links | `requests` |
+| `constitutions/library_of_congress_constitutions.py` | `fetch` downloads the Library of Congress's constitutions, bylaws and corporate charters of 1934 on from its file server (tile.loc.gov; www.loc.gov refuses scripts); `file` stores them in the bucket and indexes them; `records` writes Unverified source records, profile entries where a profile had none, and matches older names through `research/acquisition/library-of-congress/nation-matches.csv` | `scripts/requirements.txt`, `boto3`, `curl` |
 | `constitutions/fetch_library_of_congress.py` | Downloads the PDF of each Library of Congress item the profiles cite, through the item's JSON view | `pip install requests`, `pdfinfo`, `pdftotext` |
 | `constitutions/fetch_archive_collection.py` | Downloads the Bureau of Indian Affairs constitution files on the Internet Archive and matches each file name to a nation | `requests` |
 | `constitutions/combine_found.py` | Joins the fetched lists into one | Python 3 standard library |

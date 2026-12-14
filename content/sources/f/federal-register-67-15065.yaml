@@ -1,0 +1,50 @@
+key: federal-register-67-15065
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'PART 213— EXCEPTED SERVICE Part 213 is revised to read as follows: Subpart A— General Provisions Sec. 213.101 Definitions'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: 20921-20941
+  number: FR Doc. 67-15065
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-12-29/pdf/FR-1967-12-29.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 12
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-12-29/pdf/FR-1967-12-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1967/67-15065.pdf
+  checksum: 6783a7c885d890909bac70c3e3bd33a8bf20cba052cbc5cde7d8e57ffe1ba655
+  media_type: application/pdf
+  bytes: 4102481
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 213— EXCEPTED SERVICE Part 213 is revised to read as follows: Subpart A— General Provisions Sec. 213.101 Definitions, 32 Fed. Reg. 20,921 (Dec. 29, 1967). Cut from the day''s issue on GovInfo (FR-1967-12-29, pages 5-25 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-12-29 by script; not compared with the printed page

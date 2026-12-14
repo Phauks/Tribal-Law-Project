@@ -1,0 +1,53 @@
+key: federal-register-50-4907
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 85— Admission of Patients In to Indian Hospitals and Sanatoria PAYMENT FOR CARE BY INDIAN EMPLOYEES
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '15'
+  page: '3622'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 50-4907
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1950-06-09/pdf/FR-1950-06-09.pdf
+  issued:
+    date-parts:
+    - - 1950
+      - 6
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1950-06-09/pdf/FR-1950-06-09.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1950/50-4907.pdf
+  checksum: 6070ecd30a05b5a1c55d4f8e9e226dbaea4aaf0f47953d679ab3dc69a54ceba1
+  media_type: application/pdf
+  bytes: 226790
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 85— Admission of Patients In to Indian Hospitals and Sanatoria PAYMENT FOR CARE BY INDIAN EMPLOYEES, 15 Fed. Reg. 3622 (June 9, 1950). Cut from the day''s issue on GovInfo (FR-1950-06-09, pages 20-20 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1950-06-09 by script; not compared with the printed page

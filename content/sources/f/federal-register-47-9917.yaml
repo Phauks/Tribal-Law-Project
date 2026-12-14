@@ -1,0 +1,51 @@
+key: federal-register-47-9917
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: The regulations under this chapter are
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '12'
+  page: 7156-7248
+  number: FR Doc. 47-9917
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1947-11-05/pdf/FR-1947-11-05.pdf
+  issued:
+    date-parts:
+    - - 1947
+      - 11
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1947-11-05/pdf/FR-1947-11-05.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1947/47-9917.pdf
+  checksum: ebfa53d888c4b73adc8a508cfd4ce0a835d13bcee902bf9ff4044f44ff29c96f
+  media_type: application/pdf
+  bytes: 34612708
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: The regulations under this chapter are, 12 Fed. Reg. 7156 (Nov. 5, 1947). Cut from the day''s issue on GovInfo (FR-1947-11-05, pages 4-96 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1947-11-05 by script; not compared with the printed page

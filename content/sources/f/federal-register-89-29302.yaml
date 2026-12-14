@@ -1,0 +1,56 @@
+key: federal-register-89-29302
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Employment and Training Administration Job Training Partnership Act Title: III National Reserve Grants; Notice of Availability of Funds and Application Procedures for Program Year 1988'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 51826-51839
+  author:
+  - literal: U.S. Department of Labor
+  number: FR Doc. 89-29302
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-12-18/pdf/FR-1989-12-18.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 12
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-18/pdf/FR-1989-12-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-29337
+- federal-register-89-29344
+file:
+  storage_key: federal-register/1989/89-29302.pdf
+  checksum: 02a9df5203822932ab548a0f73b377aac7b2551747c389a19ac6489efb58408d
+  media_type: application/pdf
+  bytes: 3674003
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Employment and Training Administration Job Training Partnership Act Title: III National Reserve Grants; Notice of Availability of Funds and Application Procedures for Program Year 1988, 54 Fed. Reg. 51,826 (Dec. 18, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-18, pages 98-111 of the scan), kept because it is about Indians or tribes (names Indians or tribes 23 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-12-18 by script; not compared with the printed page

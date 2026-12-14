@@ -547,6 +547,25 @@ governing_documents:
   as_of: '2022'
   locator: Oregon section, entry 'Coquille Indian Tribe'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: court-rules
+  title: Court rules (5 files on the nation's website)
+  link: https://www.coquilletribe.org/2-19-constitution-and-ordinances/
+  source: coquille-indian-tribe-index-of-supplemental-court-rules-b911bed0
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists them
+  note: The page links 5 files of this kind, each kept as its own record (found by script, Unverified).
+- kind: law-code
+  title: Tribal code (85 titles and ordinances on the nation's website)
+  link: https://www.coquilletribe.org/2-19-constitution-and-ordinances/
+  source: coquille-indian-tribe-coquille-restoration-act-4fa5741d
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 85 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

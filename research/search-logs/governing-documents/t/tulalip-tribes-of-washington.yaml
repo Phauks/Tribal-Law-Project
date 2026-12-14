@@ -1,0 +1,32 @@
+profile: content/tribes/t/tulalip-tribes-of-washington.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 2 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-by-laws-for-the-tulalip-tribes-washington-approved-ja-library-of-congress-36026319
+  - corporate-charter-of-the-tulalip-tribes-of-the-tulalip-reservation-was-library-of-congress-37026061
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.tulaliptribes-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 150 pages; kept 7 governing documents the site links to.
+  records:
+  - tulalip-tribes-of-washington-2023-comprehensive-land-use-plan-chapter-2-888910b2
+  - tulalip-tribes-of-washington-amendment-to-tulalip-tribal-code-chapter-4-25-d67a5ec8
+  - tulalip-tribes-of-washington-amendment-to-tulalip-tribe-code-chapter-3-35-458f3522
+  - tulalip-tribes-of-washington-building-codes-and-how-they-help-you-ab0a64b0
+  - tulalip-tribes-of-washington-communicable-diseases-code-10c5adb8
+  - tulalip-tribes-of-washington-title-7-permit-fees-55bbe8ac
+  - tulalip-tribes-of-washington-wa-indian-tribes-and-the-growth-management-act-25ef8dc6

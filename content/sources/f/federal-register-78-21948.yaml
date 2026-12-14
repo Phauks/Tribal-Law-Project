@@ -1,0 +1,53 @@
+key: federal-register-78-21948
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 470— APPROPRIATE TECHNOL­ OGY SMALL GRANTS PROGRAM Program Guidelines
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 35020-35025
+  number: FR Doc. 78-21948
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-08-08/pdf/FR-1978-08-08.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 8
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-08-08/pdf/FR-1978-08-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-78-21977
+file:
+  storage_key: federal-register/1978/78-21948.pdf
+  checksum: cdbff5d25083f5f443acacf56267c1684b05e764d4461d64499e2b22437fcc53
+  media_type: application/pdf
+  bytes: 1735903
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 470— APPROPRIATE TECHNOL­ OGY SMALL GRANTS PROGRAM Program Guidelines, 43 Fed. Reg. 35,020 (Aug. 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-08-08, pages 16-21 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-08-08 by script; not compared with the printed page

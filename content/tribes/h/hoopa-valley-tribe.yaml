@@ -537,6 +537,33 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (https://www.hoopa-nsn.gov/wp-content/uploads/2015/07/HVTConstitutionAndBylaws.pdf)
     returned HTTP 404, so it is not recorded.'
+- kind: constitution
+  title: Constitution and Bylaws of the Hoopa Valley Tribe as amended June 19, 2012 (PDF, 4MB)
+  link: http://www.hoopa-nsn.gov/wp-content/uploads/2022/09/hvt-constitution-and-bylaws.pdf
+  source: hoopa-valley-tribe-constitution-and-bylaws-of-the-hoopa-valley-tribe-c610465f
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: corporate-charter
+  title: Charter of the Hoopa Grocery Enterprise (Amended 2.14.19)
+  link: https://www.hoopa-nsn.gov/wp-content/uploads/2019/04/Executed-Charter-of-the-Hoopa-Grocery-Enterprise-Amended-2.14.19.pdf
+  source: hoopa-valley-tribe-charter-of-the-hoopa-grocery-enterprise-amended-2-a52b6b5a
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: corporate-charter
+  title: Charter of Education Department
+  link: https://www.hoopa-nsn.gov/wp-content/uploads/2014/11/Charter-of-Education-Dept.pdf
+  source: hoopa-valley-tribe-charter-of-education-department-0818e028
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

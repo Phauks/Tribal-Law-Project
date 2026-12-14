@@ -24,7 +24,7 @@
 //
 // The 1909 map alone: `build --only 1909`, `upload --only 1909` and `index --only 1909`, with the scan at <work>/oia-1909/oia-1909.jpg and its warped tiles at <work>/oia-1909/scan-tiles/ (python3 ../scripts/maps/oia_1909_reservations.py warp --work <that folder> --scan <the scan>).
 //
-// "index" adds a row for each file it uploaded (not the tiles) to research/capture-index.csv, replacing rows with the same key, so the site serves the sheets and the volume as copies (/copies/historic-maps/...) and every file in the bucket is accounted for.
+// "index" adds a row for each file it uploaded (not the tiles) to research/capture-index/, replacing rows with the same key, so the site serves the sheets and the volume as copies (/copies/historic-maps/...) and every file in the bucket is accounted for.
 //
 // "build" records each tile set's key, size and SHA-256 in geography/map-tiles.json. "upload" puts the tiles, the sheets, the volume and every downloaded source file in the bucket (skipping a file already there with the same SHA-256), with credentials from the environment: R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and CLOUDFLARE_ACCOUNT_ID (or R2_ACCOUNT_ID). Upload before the change to geography/map-tiles.json is merged.
 
@@ -694,7 +694,7 @@ function layerSources(work) {
 
 const roycesRecord = 'royce-1899-indian-land-cessions-in-the-united-states';
 
-/** Adds the uploaded files to the capture index (research/capture-index.csv). */
+/** Adds the uploaded files to the capture index (research/capture-index/). */
 function index() {
 	const work = option('work', '/tmp/historic-maps');
 	const sheets = JSON.parse(readFileSync(sheetsPath, 'utf8'));
@@ -733,7 +733,7 @@ function index() {
 	];
 	// Each row replaces any row with the same key, and the index stays in key order (tools/capture-index.mjs).
 	addToCaptureIndex(rows);
-	console.log(`Indexed ${rows.length} files in research/capture-index.csv.`);
+	console.log(`Indexed ${rows.length} files in research/capture-index/.`);
 }
 
 const command = process.argv[2];
