@@ -1,0 +1,53 @@
+key: utah-paiute-tribal-housing-v-workforce-services-2019
+kind: state-case
+citation:
+  type: legal_case
+  title: Utah Paiute Tribal Housing v. Workforce Services
+  authority: Utah Court of Appeals
+  container-title: UT App
+  volume: '2019'
+  page: '191'
+  issued:
+    date-parts:
+    - - 2019
+      - 11
+      - 21
+  URL: https://www.courtlistener.com/opinion/5310271/utah-paiute-tribal-housing-v-workforce-services/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/5310271/utah-paiute-tribal-housing-v-workforce-services/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: UT
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Published at 2019 UT App 191. Decided by the Utah Court of Appeals on Nov. 21, 2019. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 10, at or above 10, the level kept without a reading.
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: score 10
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked

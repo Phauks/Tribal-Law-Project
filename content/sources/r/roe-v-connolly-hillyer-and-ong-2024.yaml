@@ -1,0 +1,53 @@
+key: roe-v-connolly-hillyer-and-ong-2024
+kind: state-case
+citation:
+  type: legal_case
+  title: Roe v. Connolly, Hillyer & Ong
+  authority: Ohio Court of Appeals
+  container-title: N.E.3d
+  volume: '236'
+  page: '331'
+  issued:
+    date-parts:
+    - - 2024
+      - 2
+      - 13
+  URL: https://www.courtlistener.com/opinion/9475111/roe-v-connolly-hillyer-ong/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/9475111/roe-v-connolly-hillyer-ong/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: OH
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Published at 236 N.E.3d 331; 2024 Ohio 553. Decided by the Ohio Court of Appeals on Feb. 13, 2024. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 4; an AI reader read excerpts and judged it an Indian law case (tribal gaming (IGRA) legality advice; Native cultural center casino).
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: 'score 4; reader: tribal gaming (IGRA) legality advice; Native cultural center casino'
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked

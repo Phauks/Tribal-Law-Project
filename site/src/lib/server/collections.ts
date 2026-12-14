@@ -327,10 +327,13 @@ const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(
 const stateCourtOpinions = () =>
 	[...sources().values()].filter((record) => isStateOpinion(record) && record.citation.title).map((record) => sourceItem(record, record.citation.authority));
 
-/** How many state court opinions the script held for a privacy review (research/state-court-opinions/summary.json). */
+/** How many state court opinions the scripts held for a privacy review: the Caselaw Access Project's set
+ * (research/state-court-opinions/summary.json) and CourtListener's since 2018 (its courtlistener/summary.json). */
 function heldBackStateOpinions(): number {
-	const file = path.join(repositoryRoot, 'research/state-court-opinions/summary.json');
-	return existsSync(file) ? Number((JSON.parse(readFileSync(file, 'utf8')) as { held_for_privacy_review?: number }).held_for_privacy_review ?? 0) : 0;
+	return ['research/state-court-opinions/summary.json', 'research/state-court-opinions/courtlistener/summary.json'].reduce((total, name) => {
+		const file = path.join(repositoryRoot, name);
+		return total + (existsSync(file) ? Number((JSON.parse(readFileSync(file, 'utf8')) as { held_for_privacy_review?: number }).held_for_privacy_review ?? 0) : 0);
+	}, 0);
 }
 
 const federalOpinionTopic = 'federal-court-indian-law';
