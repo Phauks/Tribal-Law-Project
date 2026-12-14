@@ -212,6 +212,7 @@ Collections are the identifiers in the collections registry. Nation page parts a
 | Regulations (`federal-regulations`) | `ecfr`; `federal-register` (rules and proposed rules) | A proposed rule is a candidate to note, not a record, until final. |
 | Executive Orders (`executive-orders`) | `federal-register` (presidential documents) | |
 | Federal Register Notices (`federal-register-notices`) | `federal-register` | |
+| Floor Debate (`floor-debate`) | Derived | Debate on a new Act is found by rerunning `scripts/law/floor_debate.py` (acts, search, fetch) once the statutes watchers add the Act. |
 
 ### Courts and cases
 
