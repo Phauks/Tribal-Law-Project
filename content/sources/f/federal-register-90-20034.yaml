@@ -1,0 +1,53 @@
+key: federal-register-90-20034
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part H, Chapter HG (Indian Health Service) of the Statement of Organization, Functions, and Delegations of Authority of the Services, (52 FR 47053-67, December 11
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 34764-34766
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 90-20034
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-08-24/pdf/FR-1990-08-24.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 8
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-08-24/pdf/FR-1990-08-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1990/90-20034.pdf
+  checksum: 2b62b9f86aa93309c79475bbed8263e0e335fa06eefd4976073e329af70b5512
+  media_type: application/pdf
+  bytes: 3776627
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part H, Chapter HG (Indian Health Service) of the Statement of Organization, Functions, and Delegations of Authority of the Services, (52 FR 47053-67, December 11, 55 Fed. Reg. 34,764 (Aug. 24, 1990). Cut from the day''s issue on GovInfo (FR-1990-08-24, pages 98-100 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-08-24 by script; not compared with the printed page

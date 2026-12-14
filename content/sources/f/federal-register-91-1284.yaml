@@ -1,0 +1,56 @@
+key: federal-register-91-1284
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Family Violence Prevention and Services
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 2026-2032
+  number: FR Doc. 91-1284
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-01-18/pdf/FR-1991-01-18.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 1
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-01-18/pdf/FR-1991-01-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-1311
+- federal-register-91-3274
+file:
+  storage_key: federal-register/1991/91-1284.pdf
+  checksum: a16918434acb5586adc398acdd895d13018280515fa88863fc5acc1ef500b34b
+  media_type: application/pdf
+  bytes: 7644492
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- navajo-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Family Violence Prevention and Services, 56 Fed. Reg. 2026 (Jan. 18, 1991). Cut from the day''s issue on GovInfo (FR-1991-01-18, pages 126-132 of the scan), kept because it is about Indians or tribes (names Indians or tribes 254 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-01-18 by script; not compared with the printed page

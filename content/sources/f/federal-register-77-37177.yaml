@@ -1,0 +1,55 @@
+key: federal-register-77-37177
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: IRRIGATION OPERATION AND MAINTENANCE CHARGES Wider Charges and Related Information on the Fort HaH Irrigation Project, Idaho
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 65277-65278
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 77-37177
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-12-30/pdf/FR-1977-12-30.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 12
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-12-30/pdf/FR-1977-12-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-77-37178
+file:
+  storage_key: federal-register/1977/77-37177.pdf
+  checksum: 70eb6acc011890eb0758a6e79c80959f8b08e1f7b0c27ef5f499075061ef2ebd
+  media_type: application/pdf
+  bytes: 356227
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: IRRIGATION OPERATION AND MAINTENANCE CHARGES Wider Charges and Related Information on the Fort HaH Irrigation Project, Idaho, 42 Fed. Reg. 65,277 (Dec. 30, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-30, pages 161-162 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-12-30 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-83-31505
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Presidential Commission on Indian Reservation Economies; Meeting
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: '52984'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 83-31505
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-11-23/pdf/FR-1983-11-23.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 11
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-11-23/pdf/FR-1983-11-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-31612
+file:
+  storage_key: federal-register/1983/83-31505.pdf
+  checksum: 6b2bb2f2a11c9a1fd0dae3b5f32913dd5bb3c255db0f2b1c0c3954fe17997a96
+  media_type: application/pdf
+  bytes: 170672
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Presidential Commission on Indian Reservation Economies; Meeting, 48 Fed. Reg. 52,984 (Nov. 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-11-23, pages 126-126 of the scan), kept because it is about Indians or tribes (heading: Presidential Commission on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-11-23 by script; not compared with the printed page

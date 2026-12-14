@@ -1,0 +1,53 @@
+key: federal-register-66-3941
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Amdt. 18] SUPERINTENDENTS AND PROJECT ENGINEER Redelegation of Authority Regarding Lands and Minerals
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '31'
+  page: '5721'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 66-3941
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1966-04-13/pdf/FR-1966-04-13.pdf
+  issued:
+    date-parts:
+    - - 1966
+      - 4
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1966-04-13/pdf/FR-1966-04-13.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1966/66-3941.pdf
+  checksum: 9b03190ca1f95e449df39ddfb41d150910d4a834c4698570fd7fd1d152867f6b
+  media_type: application/pdf
+  bytes: 321603
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Amdt. 18] SUPERINTENDENTS AND PROJECT ENGINEER Redelegation of Authority Regarding Lands and Minerals, 31 Fed. Reg. 5721 (Apr. 13, 1966). Cut from the day''s issue on GovInfo (FR-1966-04-13, pages 45-45 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1966-04-13 by script; not compared with the printed page

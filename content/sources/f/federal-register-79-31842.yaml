@@ -1,0 +1,56 @@
+key: federal-register-79-31842
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Authorization of Funds To Assist in the Construction of Community Hospitals; Delegations of Authority
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '59669'
+  number: FR Doc. 79-31842
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-10-16/pdf/FR-1979-10-16.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 10
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-10-16/pdf/FR-1979-10-16.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-31875
+- federal-register-79-31876
+- federal-register-79-31879
+- federal-register-79-31963
+file:
+  storage_key: federal-register/1979/79-31842.pdf
+  checksum: 35d3a87c3de71c46468cf50b4557088d3a54ae62bfd598a241a4f01b78a759d4
+  media_type: application/pdf
+  bytes: 300646
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Authorization of Funds To Assist in the Construction of Community Hospitals; Delegations of Authority, 44 Fed. Reg. 59,669 (Oct. 16, 1979). Cut from the day''s issue on GovInfo (FR-1979-10-16, pages 189-189 of the scan), kept because it is about Indians or tribes (heading: which will serve both Indians and non-). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-10-16 by script; not compared with the printed page

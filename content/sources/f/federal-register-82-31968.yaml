@@ -1,0 +1,53 @@
+key: federal-register-82-31968
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Site Security; Onshore Federal and Indian (Except Osage) Oil and Gas Leases
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 52396-52399
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 82-31968
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-11-19/pdf/FR-1982-11-19.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 11
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-11-19/pdf/FR-1982-11-19.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1982/82-31968.pdf
+  checksum: 65dc51b76ac30283e46f0c49054008f48cf5affa597db8cec16a97125dfbe50f
+  media_type: application/pdf
+  bytes: 851083
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Site Security; Onshore Federal and Indian (Except Osage) Oil and Gas Leases, 47 Fed. Reg. 52,396 (Nov. 19, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-19, pages 270-273 of the scan), kept because it is about Indians or tribes (heading: Indian (Except Osage) Oil and Gas). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-11-19 by script; not compared with the printed page

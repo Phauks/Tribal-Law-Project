@@ -1,0 +1,54 @@
+key: federal-register-61-10973
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation and Maintenance Charges Basis and purpose. Notice is hereby given that pursuant to the authority vested in the Secretary of the Interior by the acts of April 4, 1910 (36 Stat
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '10808'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 61-10973
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-11-18/pdf/FR-1961-11-18.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 11
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-11-18/pdf/FR-1961-11-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-61-10977
+file:
+  storage_key: federal-register/1961/61-10973.pdf
+  checksum: feea449337a1fdab5728a4c4f0ef9aa6d9d2c27f5031f73b18ff64a2b83d1d07
+  media_type: application/pdf
+  bytes: 1268841
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation and Maintenance Charges Basis and purpose. Notice is hereby given that pursuant to the authority vested in the Secretary of the Interior by the acts of April 4, 1910 (36 Stat, 26 Fed. Reg. 10,808 (Nov. 18, 1961). Cut from the day''s issue on GovInfo (FR-1961-11-18, pages 24-24 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-11-18 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-77-16319
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: MONTANA Transfer ofS ubm arg inal Lands, Fort Belknap India nR eservation
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 29566-29567
+  number: FR Doc. 77-16319
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-06-09/pdf/FR-1977-06-09.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 6
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-06-09/pdf/FR-1977-06-09.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1977/77-16319.pdf
+  checksum: cdfadb161099b809379b49ca5d7510481cf3c0a16e23ea25a2921d622b0835b9
+  media_type: application/pdf
+  bytes: 380884
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: MONTANA Transfer ofS ubm arg inal Lands, Fort Belknap India nR eservation, 42 Fed. Reg. 29,566 (June 9, 1977). Cut from the day''s issue on GovInfo (FR-1977-06-09, pages 106-107 of the scan), kept because it is about Indians or tribes (heading: Fort Belknap Indian Community of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-06-09 by script; not compared with the printed page

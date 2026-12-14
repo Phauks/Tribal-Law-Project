@@ -1,0 +1,53 @@
+key: federal-register-83-1697
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Navajo Tribe; Plan for the Use and Distribution of Navajo Tribe Judgment Funds in Docket 229 Before the United States Court of Claims
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: '2841'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 83-1697
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-01-21/pdf/FR-1983-01-21.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 1
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-01-21/pdf/FR-1983-01-21.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1983/83-1697.pdf
+  checksum: 2ca2d12da112f684ae0944a7dcf52e2c792bf77d2444078db874be369712291d
+  media_type: application/pdf
+  bytes: 183848
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Navajo Tribe; Plan for the Use and Distribution of Navajo Tribe Judgment Funds in Docket 229 Before the United States Court of Claims, 48 Fed. Reg. 2841 (Jan. 21, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-21, pages 125-125 of the scan), kept because it is about Indians or tribes (heading: Navajo Tribe; Plan for the Use and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-01-21 by script; not compared with the printed page

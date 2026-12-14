@@ -1,0 +1,53 @@
+key: federal-register-85-19584
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Food and Nutrition Service Donation of Food for Use in the United States, Its Territories and Possessions and Areas Under its Jurisdiction; Food and Nutrition Service
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 33467-33497
+  number: FR Doc. 85-19584
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-08-19/pdf/FR-1985-08-19.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 8
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-08-19/pdf/FR-1985-08-19.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-85-19729
+file:
+  storage_key: federal-register/1985/85-19584.pdf
+  checksum: d89392b8d4813ed592a6bfc4d0fa463907628538d3c6675e393c9969cd049069
+  media_type: application/pdf
+  bytes: 5397883
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Food and Nutrition Service Donation of Food for Use in the United States, Its Territories and Possessions and Areas Under its Jurisdiction; Food and Nutrition Service, 50 Fed. Reg. 33,467 (Aug. 19, 1985). Cut from the day''s issue on GovInfo (FR-1985-08-19, pages 147-177 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-08-19 by script; not compared with the printed page

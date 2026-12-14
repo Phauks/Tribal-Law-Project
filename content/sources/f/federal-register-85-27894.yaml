@@ -1,0 +1,51 @@
+key: federal-register-85-27894
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Proposed Rulemaking 525, 526,527, 537, 561, 573, and 574 Bilingual Education; General Provisions; Basic Programs (Programs
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 48349-48370
+  number: FR Doc. 85-27894
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-11-22/pdf/FR-1985-11-22.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 11
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-11-22/pdf/FR-1985-11-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1985/85-27894.pdf
+  checksum: b690be6f39d3eafcfd614db452e90fdfe2826459685b33aacf6d0d483e2c866c
+  media_type: application/pdf
+  bytes: 3462637
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Proposed Rulemaking 525, 526,527, 537, 561, 573, and 574 Bilingual Education; General Provisions; Basic Programs (Programs, 50 Fed. Reg. 48,349 (Nov. 22, 1985). Cut from the day''s issue on GovInfo (FR-1985-11-22, pages 197-218 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-11-22 by script; not compared with the printed page

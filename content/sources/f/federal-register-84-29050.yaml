@@ -1,0 +1,58 @@
+key: federal-register-84-29050
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 44288-44289
+  author:
+  - literal: U.S. Department of Health and Human Services
+  number: FR Doc. 84-29050
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-11-06/pdf/FR-1984-11-06.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 11
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-11-06/pdf/FR-1984-11-06.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-84-29098
+- federal-register-84-29149
+file:
+  storage_key: federal-register/1984/84-29050.pdf
+  checksum: a1c990ce80d20e4386fd1572509abc2a4eb78c5822cdbdafa40928ac7be9f4c4
+  media_type: application/pdf
+  bytes: 560545
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- the-osage-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 49 Fed. Reg. 44,288 (Nov. 6, 1984). Cut from the day''s issue on GovInfo (FR-1984-11-06, pages 22-23 of the scan), kept because it is about Indians or tribes (heading: Indian Health; Preference in). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-11-06 by script; not compared with the printed page

@@ -1,0 +1,54 @@
+key: federal-register-76-3169
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: AMERICAN INDIAN POLICY REVIEW COM M ISSION COMMISSION PROCEEDINGS AND TASK FORCE REPORTS Hearings
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '4962'
+  number: FR Doc. 76-3169
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-02-03/pdf/FR-1976-02-03.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 2
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-02-03/pdf/FR-1976-02-03.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-76-3218
+- federal-register-76-9093
+file:
+  storage_key: federal-register/1976/76-3169.pdf
+  checksum: 5670d56fa5ad6508caae594ec5874b0ff20bd3e75863fce8f75221fb45c8b4e9
+  media_type: application/pdf
+  bytes: 306634
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: AMERICAN INDIAN POLICY REVIEW COM M ISSION COMMISSION PROCEEDINGS AND TASK FORCE REPORTS Hearings, 41 Fed. Reg. 4962 (Feb. 3, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-03, pages 94-94 of the scan), kept because it is about Indians or tribes (heading: A M ER IC A N INDIAN POLICY). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-02-03 by script; not compared with the printed page

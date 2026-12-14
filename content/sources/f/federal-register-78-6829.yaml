@@ -1,0 +1,51 @@
+key: federal-register-78-6829
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: NTL-1 AND NTL-1A ONSHORE FEDERAL AND INDIAN OIL AND G AS LEASES Request for Comments
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '10982'
+  number: FR Doc. 78-6829
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-03-16/pdf/FR-1978-03-16.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 3
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-03-16/pdf/FR-1978-03-16.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1978/78-6829.pdf
+  checksum: de20c9d4c5226094d4b225bf27ea32715f2c5f1c30de5de1c49aa2130643707f
+  media_type: application/pdf
+  bytes: 283165
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: NTL-1 AND NTL-1A ONSHORE FEDERAL AND INDIAN OIL AND G AS LEASES Request for Comments, 43 Fed. Reg. 10,982 (Mar. 16, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-16, pages 94-94 of the scan), kept because it is about Indians or tribes (heading: INDIAN OIL AND G AS LEASES). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-03-16 by script; not compared with the printed page

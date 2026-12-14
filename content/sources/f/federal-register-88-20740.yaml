@@ -1,0 +1,53 @@
+key: federal-register-88-20740
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Certain Provisions of the Agricultural Credit Act of 1987 and Additional Amendments of Portions of Farmer Program Regulations; Interim Rule with Request for Comments
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 35635-35798
+  number: FR Doc. 88-20740
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-09-14/pdf/FR-1988-09-14.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 9
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-09-14/pdf/FR-1988-09-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-20919
+file:
+  storage_key: federal-register/1988/88-20740.pdf
+  checksum: 710c64172331725305098a1b5f6f480d532712f5f8324b7153725fc2836f9f58
+  media_type: application/pdf
+  bytes: 46147382
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Certain Provisions of the Agricultural Credit Act of 1987 and Additional Amendments of Portions of Farmer Program Regulations; Interim Rule with Request for Comments, 53 Fed. Reg. 35,635 (Sept. 14, 1988). Cut from the day''s issue on GovInfo (FR-1988-09-14, pages 201-364 of the scan), kept because it is about Indians or tribes (names Indians or tribes 121 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-09-14 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-54-1218
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 21— General Credit to Indians MISCELLANEOUS • AMENDMENTS
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '19'
+  page: 997-998
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 54-1218
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1954-02-20/pdf/FR-1954-02-20.pdf
+  issued:
+    date-parts:
+    - - 1954
+      - 2
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1954-02-20/pdf/FR-1954-02-20.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1954/54-1218.pdf
+  checksum: ea6eb66662eb6edb9cb7385207e4993d2cfe4582098675fb79c510b784b2d99d
+  media_type: application/pdf
+  bytes: 408598
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 21— General Credit to Indians MISCELLANEOUS • AMENDMENTS, 19 Fed. Reg. 997 (Feb. 20, 1954). Cut from the day''s issue on GovInfo (FR-1954-02-20, pages 7-8 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1954-02-20 by script; not compared with the printed page

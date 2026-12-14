@@ -1,0 +1,55 @@
+key: federal-register-81-36915
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Preparation Of A Roll Of Mohave Descendants Enrolled As Members Of
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 62648-62651
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 81-36915
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-12-28/pdf/FR-1981-12-28.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 12
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-12-28/pdf/FR-1981-12-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-36915.pdf
+  checksum: 763b09bdb9b01ac16e7bd7019ea28831208c169bcd40cf7834847c2475036b0e
+  media_type: application/pdf
+  bytes: 679937
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Preparation Of A Roll Of Mohave Descendants Enrolled As Members Of, 46 Fed. Reg. 62,648 (Dec. 28, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-28, pages 14-17 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-12-28 by script; not compared with the printed page

@@ -1,0 +1,50 @@
+key: federal-register-1977-page-20879
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '20879'
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-04-22/pdf/FR-1977-04-22.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 4
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-04-22/pdf/FR-1977-04-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1977/page-20879.pdf
+  checksum: 7875edae87538ae915ef3033a6c37152f5fa7abff0a2f0f6add1c228f57e2b1d
+  media_type: application/pdf
+  bytes: 19862800
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 42 Fed. Reg. 20,879 (Apr. 22, 1977). Cut from the day''s issue on GovInfo (FR-1977-04-22, pages 81-264 of the scan), kept because it is about Indians or tribes (names Indians or tribes 31 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-04-22 by script; not compared with the printed page

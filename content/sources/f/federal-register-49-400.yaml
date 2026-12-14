@@ -1,0 +1,53 @@
+key: federal-register-49-400
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 10 Health and welfare matters. 11 Funds and fiscal matters. 12 Education. 13 Lands and minerals. 14 Oil leases; Osage Indian Agency
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '14'
+  page: 258-260
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 49-400
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1949-01-18/pdf/FR-1949-01-18.pdf
+  issued:
+    date-parts:
+    - - 1949
+      - 1
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1949-01-18/pdf/FR-1949-01-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1949/49-400.pdf
+  checksum: b26796fc57017bd8c8b825a527ce754c4e59960fe8a4b3de973da573ec2d4e19
+  media_type: application/pdf
+  bytes: 1052546
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 10 Health and welfare matters. 11 Funds and fiscal matters. 12 Education. 13 Lands and minerals. 14 Oil leases; Osage Indian Agency, 14 Fed. Reg. 258 (Jan. 18, 1949). Cut from the day''s issue on GovInfo (FR-1949-01-18, pages 20-22 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (officeofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1949-01-18 by script; not compared with the printed page

@@ -1,0 +1,52 @@
+key: federal-register-46-15425
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 01— Organization and ProcedureS ubpart A— Organ izatio n e sta b lish ment Sec. 01.0 Creation
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '11'
+  page: 219-224
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 46-15425
+  URL: https://www.govinfo.gov/content/pkg/FR-1946-09-11/pdf/FR-1946-09-11.pdf
+  issued:
+    date-parts:
+    - - 1946
+      - 9
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1946-09-11/pdf/FR-1946-09-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1946/46-15425.pdf
+  checksum: b08c871f35c100889e1eadb09fbbde37c859572a8bc9c44a05cbd85f2994693f
+  media_type: application/pdf
+  bytes: 8115201
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 01— Organization and ProcedureS ubpart A— Organ izatio n e sta b lish ment Sec. 01.0 Creation, 11 Fed. Reg. 219 (Sept. 11, 1946). Cut from the day''s issue on GovInfo (FR-1946-09-11, pages 347-352 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (officeofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1946-09-11 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-85-27394
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Education A ct, Part B; Indian Fellowship Program
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 47420-47421
+  number: FR Doc. 85-27394
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-11-18/pdf/FR-1985-11-18.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 11
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-11-18/pdf/FR-1985-11-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1985/85-27394.pdf
+  checksum: 03c4f14ebf6766486e8d22a72d58e46fb9208d2f469f3b4a0c2b2bfa3104e8d9
+  media_type: application/pdf
+  bytes: 360914
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Education A ct, Part B; Indian Fellowship Program, 50 Fed. Reg. 47,420 (Nov. 18, 1985). Cut from the day''s issue on GovInfo (FR-1985-11-18, pages 74-75 of the scan), kept because it is about Indians or tribes (heading: Indian Education A ct, Part B; Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-11-18 by script; not compared with the printed page

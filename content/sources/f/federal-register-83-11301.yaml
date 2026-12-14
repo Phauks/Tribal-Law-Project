@@ -1,0 +1,55 @@
+key: federal-register-83-11301
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Chuichu Indian Irrigation Project, Arizona; Assessment Rate for Operation and Maintenance of Irrigation Facilities
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 19476-19477
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 83-11301
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-04-29/pdf/FR-1983-04-29.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-04-29/pdf/FR-1983-04-29.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-11500
+file:
+  storage_key: federal-register/1983/83-11301.pdf
+  checksum: a89951b17de088aa00e44f09324627d3906706bee315422a4c2e576d8c1d692c
+  media_type: application/pdf
+  bytes: 357123
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Chuichu Indian Irrigation Project, Arizona; Assessment Rate for Operation and Maintenance of Irrigation Facilities, 48 Fed. Reg. 19,476 (Apr. 29, 1983). Cut from the day''s issue on GovInfo (FR-1983-04-29, pages 136-137 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-04-29 by script; not compared with the printed page

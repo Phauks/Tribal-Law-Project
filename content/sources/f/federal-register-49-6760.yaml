@@ -1,0 +1,53 @@
+key: federal-register-49-6760
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 2— Taxon Un jus tE nrichm ent Under the Revenue Act of 1936
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '14'
+  page: 5199-5201
+  author:
+  - literal: U.S. Department of the Treasury
+  number: FR Doc. 49-6760
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1949-08-19/pdf/FR-1949-08-19.pdf
+  issued:
+    date-parts:
+    - - 1949
+      - 8
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1949-08-19/pdf/FR-1949-08-19.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1949/49-6760.pdf
+  checksum: 741deabe4da38bb598331f960a9119d0752f1b7b785f3d8a31ff647c971351f7
+  media_type: application/pdf
+  bytes: 850393
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 2— Taxon Un jus tE nrichm ent Under the Revenue Act of 1936, 14 Fed. Reg. 5199 (Aug. 19, 1949). Cut from the day''s issue on GovInfo (FR-1949-08-19, pages 27-29 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1949-08-19 by script; not compared with the printed page

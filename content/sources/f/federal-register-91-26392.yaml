@@ -1,0 +1,57 @@
+key: federal-register-91-26392
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part H, Chapter HG (Indian Health Service) of the Statement of Organization, Functions, and Delegations of Authority of the Services, Public Health Service (PHS)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: '56233'
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 91-26392
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-11-01/pdf/FR-1991-11-01.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 11
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-11-01/pdf/FR-1991-11-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-91-26556
+- federal-register-91-26565
+- federal-register-91-28434
+- federal-register-91-28435
+file:
+  storage_key: federal-register/1991/91-26392.pdf
+  checksum: 95dfc9c457fbf0ebc0c922619573823e4a8acc0f689726f947b9a63e0743f426
+  media_type: application/pdf
+  bytes: 1233909
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part H, Chapter HG (Indian Health Service) of the Statement of Organization, Functions, and Delegations of Authority of the Services, Public Health Service (PHS), 56 Fed. Reg. 56,233 (Nov. 1, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-01, pages 95-95 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-11-01 by script; not compared with the printed page

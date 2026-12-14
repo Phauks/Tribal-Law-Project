@@ -1,0 +1,53 @@
+key: federal-register-82-5239
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Big Cypress National Preserve, Florida; Indian Use and Occupancy Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: '8382'
+  number: FR Doc. 82-5239
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-02-26/pdf/FR-1982-02-26.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 2
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-02-26/pdf/FR-1982-02-26.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-5273
+file:
+  storage_key: federal-register/1982/82-5239.pdf
+  checksum: 73e18149cae0e934dcdbcc1050f6c1777d2ed9c2fc1c81a6f89e609ba7237b49
+  media_type: application/pdf
+  bytes: 285784
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Big Cypress National Preserve, Florida; Indian Use and Occupancy Regulations, 47 Fed. Reg. 8382 (Feb. 26, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-26, pages 72-72 of the scan), kept because it is about Indians or tribes (heading: Florida; Indian Use and Occupancy). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-02-26 by script; not compared with the printed page

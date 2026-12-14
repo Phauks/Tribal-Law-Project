@@ -1,0 +1,53 @@
+key: federal-register-86-10197
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Annual Contributions for Operating Subsidy-Performance Funding System; Determination of Operating Subsidy
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 16834-16841
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 86-10197
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-05-07/pdf/FR-1986-05-07.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 5
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-05-07/pdf/FR-1986-05-07.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1986/86-10197.pdf
+  checksum: bb1dcd6a8783be162d7fc2dfa3a6fbe8e6f82b4c6838a44ce08285bbb969169d
+  media_type: application/pdf
+  bytes: 2328098
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Annual Contributions for Operating Subsidy-Performance Funding System; Determination of Operating Subsidy, 51 Fed. Reg. 16,834 (May 7, 1986). Cut from the day''s issue on GovInfo (FR-1986-05-07, pages 36-43 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-05-07 by script; not compared with the printed page

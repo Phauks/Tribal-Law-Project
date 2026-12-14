@@ -1,0 +1,51 @@
+key: federal-register-82-32606
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Creation of Advisory Committee on Minerals Accountability
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 53952-53953
+  number: FR Doc. 82-32606
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-11-30/pdf/FR-1982-11-30.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 11
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-11-30/pdf/FR-1982-11-30.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1982/82-32606.pdf
+  checksum: 753f1670fde7f8fd2cb1285e66558d9350ee1ee872f76b8e55996f9a552fd5ea
+  media_type: application/pdf
+  bytes: 553467
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Creation of Advisory Committee on Minerals Accountability, 47 Fed. Reg. 53,952 (Nov. 30, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-30, pages 134-135 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-11-30 by script; not compared with the printed page

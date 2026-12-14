@@ -1,0 +1,51 @@
+key: federal-register-81-6334
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: / Vol. 46, No. 37 / We dn esd ay, Febru ary 2 5 ,1 9 8 1 / Presid en tial Docum ents o f the Act to the ex ten t n ecessa ry to im plem ent the provisions ofS ectio n 2101
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 13970-13987
+  number: FR Doc. 81-6334
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-02-25/pdf/FR-1981-02-25.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 2
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-02-25/pdf/FR-1981-02-25.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1981/81-6334.pdf
+  checksum: ec35d1912a734ebc5827100cdf8530fc5a45d836b3b47525cb1f06c509eca278
+  media_type: application/pdf
+  bytes: 3428837
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: / Vol. 46, No. 37 / We dn esd ay, Febru ary 2 5 ,1 9 8 1 / Presid en tial Docum ents o f the Act to the ex ten t n ecessa ry to im plem ent the provisions ofS ectio n 2101, 46 Fed. Reg. 13,970 (Feb. 25, 1981). Cut from the day''s issue on GovInfo (FR-1981-02-25, pages 14-31 of the scan), kept because it is about Indians or tribes (names Indians or tribes 59 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-02-25 by script; not compared with the printed page

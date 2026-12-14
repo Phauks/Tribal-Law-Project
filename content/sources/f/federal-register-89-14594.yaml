@@ -1,0 +1,53 @@
+key: federal-register-89-14594
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Housing Drug Elimination Program; URBAN DEVELOPMENT Office of the Secretary
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 26152-26162
+  number: FR Doc. 89-14594
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-06-21/pdf/FR-1989-06-21.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 6
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-06-21/pdf/FR-1989-06-21.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-14598
+file:
+  storage_key: federal-register/1989/89-14594.pdf
+  checksum: a3bd54d14136d047cbec2ab6947805c81d2c00334ccfa11122b31b296a7087b9
+  media_type: application/pdf
+  bytes: 3169900
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Housing Drug Elimination Program; URBAN DEVELOPMENT Office of the Secretary, 54 Fed. Reg. 26,152 (June 21, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-21, pages 144-154 of the scan), kept because it is about Indians or tribes (names Indians or tribes 39 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-06-21 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-77-36214
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A lask aNa tiv e Claim s Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 63822-63823
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 77-36214
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-12-20/pdf/FR-1977-12-20.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 12
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-12-20/pdf/FR-1977-12-20.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1977/77-36214.pdf
+  checksum: 56688d90a61b15b2021d8bc8e3222ab73cbdffff9d052e387fbbf403d5fceefd
+  media_type: application/pdf
+  bytes: 383700
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A lask aNa tiv e Claim s Selection, 42 Fed. Reg. 63,822 (Dec. 20, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-20, pages 66-67 of the scan), kept because it is about Indians or tribes (heading: known as th e Moquawkie Indian Res­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-12-20 by script; not compared with the printed page

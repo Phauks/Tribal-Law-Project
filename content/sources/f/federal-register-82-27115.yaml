@@ -1,0 +1,62 @@
+key: federal-register-82-27115
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 43439-43441
+  number: FR Doc. 82-27115
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-10-01/pdf/FR-1982-10-01.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 10
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-10-01/pdf/FR-1982-10-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-27116
+- federal-register-82-27117
+- federal-register-82-27118
+- federal-register-82-27119
+- federal-register-82-27120
+- federal-register-82-27121
+- federal-register-82-27122
+- federal-register-82-27124
+file:
+  storage_key: federal-register/1982/82-27115.pdf
+  checksum: e624a128e9321bce2ee0f51ec5bf92151fb4acb219579fed17635f461f01629b
+  media_type: application/pdf
+  bytes: 888715
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- native-village-of-ruby
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 47 Fed. Reg. 43,439 (Oct. 1, 1982). Cut from the day''s issue on GovInfo (FR-1982-10-01, pages 97-99 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-10-01 by script; not compared with the printed page

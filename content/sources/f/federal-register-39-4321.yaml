@@ -1,0 +1,52 @@
+key: federal-register-39-4321
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 276— LICENSED INDIAN TRADERS
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '4'
+  page: '4670'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 39-4321
+  URL: https://www.govinfo.gov/content/pkg/FR-1939-11-23/pdf/FR-1939-11-23.pdf
+  issued:
+    date-parts:
+    - - 1939
+      - 11
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1939-11-23/pdf/FR-1939-11-23.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1939/39-4321.pdf
+  checksum: 9321b39c18c2cd6f25a9dfe615ac135aefdf9501d00aa75a21291ccd3bad92a2
+  media_type: application/pdf
+  bytes: 327241
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 276— LICENSED INDIAN TRADERS, 4 Fed. Reg. 4670 (Nov. 23, 1939). Cut from the day''s issue on GovInfo (FR-1939-11-23, pages 4-4 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1939-11-23 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-82-2456
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 4600-4602
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 82-2456
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-02-01/pdf/FR-1982-02-01.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 2
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-02-01/pdf/FR-1982-02-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-82-2457
+file:
+  storage_key: federal-register/1982/82-2456.pdf
+  checksum: 2fbbe80c982a5d901ea1e5214c4514f31139b16d42703d0bc79016503a73caa5
+  media_type: application/pdf
+  bytes: 805955
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selections, 47 Fed. Reg. 4600 (Feb. 1, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-01, pages 120-122 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selections). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-02-01 by script; not compared with the printed page

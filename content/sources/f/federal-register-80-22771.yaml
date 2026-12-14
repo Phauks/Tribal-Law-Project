@@ -1,0 +1,56 @@
+key: federal-register-80-22771
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Tribal Purchase of Interests Under Special Statutes
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 50329-50333
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 80-22771
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-07-29/pdf/FR-1980-07-29.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 7
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-07-29/pdf/FR-1980-07-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-22771.pdf
+  checksum: cb4b10ebec747f228e29a689f8a0d0e8dabe3f2c2c74a63b3687ccacb4948d9a
+  media_type: application/pdf
+  bytes: 1476669
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- nez-perce-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Tribal Purchase of Interests Under Special Statutes, 45 Fed. Reg. 50,329 (July 29, 1980). Cut from the day''s issue on GovInfo (FR-1980-07-29, pages 35-39 of the scan), kept because it is about Indians or tribes (heading: Tribal Purchase of Interests Under). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-07-29 by script; not compared with the printed page

@@ -1,0 +1,56 @@
+key: federal-register-87-28288
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Blackfeet Tribe of the Blackfeet Indian Reservation, MT; Ordinance Amending Laws Relating to the Use and Distribution of Liquor
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 46842-46844
+  number: FR Doc. 87-28288
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-12-10/pdf/FR-1987-12-10.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 12
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-12-10/pdf/FR-1987-12-10.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-28299
+- federal-register-87-28400
+file:
+  storage_key: federal-register/1987/87-28288.pdf
+  checksum: 3aeff43902ab865bfc07b303af63a8d82599c2a473b30c3c6038501a1e3fbb6c
+  media_type: application/pdf
+  bytes: 822081
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Blackfeet Tribe of the Blackfeet Indian Reservation, MT; Ordinance Amending Laws Relating to the Use and Distribution of Liquor, 52 Fed. Reg. 46,842 (Dec. 10, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-10, pages 120-122 of the scan), kept because it is about Indians or tribes (heading: Blackfeet Tribe of the Blackfeet Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-12-10 by script; not compared with the printed page

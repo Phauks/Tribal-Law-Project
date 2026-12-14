@@ -1,0 +1,53 @@
+key: federal-register-88-23862
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Agricultural Stabilization and Conservation Service Feed Grain Donations for the Fort Berthold Reservation Indian Tribes in North Dakota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: '40482'
+  number: FR Doc. 88-23862
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-10-17/pdf/FR-1988-10-17.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 10
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-10-17/pdf/FR-1988-10-17.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-23862.pdf
+  checksum: cb6ea2153ed7694d614927ddb28d5aaa645f944fba08d0c38bd0b293562b0a12
+  media_type: application/pdf
+  bytes: 263136
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- three-affiliated-tribes-of-the-fort-berthold-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Agricultural Stabilization and Conservation Service Feed Grain Donations for the Fort Berthold Reservation Indian Tribes in North Dakota, 53 Fed. Reg. 40,482 (Oct. 17, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-17, pages 96-96 of the scan), kept because it is about Indians or tribes (heading: Berthold Reservation Indian Tribes in). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-10-17 by script; not compared with the printed page

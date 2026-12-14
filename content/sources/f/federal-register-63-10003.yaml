@@ -1,0 +1,55 @@
+key: federal-register-63-10003
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: PART 74— GOVERNMENT OF INDIAN VILLAGES, OSAGE RESERVATION, OKLAHOMA
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '28'
+  page: 10202-10204
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 63-10003
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1963-09-18/pdf/FR-1963-09-18.pdf
+  issued:
+    date-parts:
+    - - 1963
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1963-09-18/pdf/FR-1963-09-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1963/63-10003.pdf
+  checksum: ea291c89cfcab52ff7430dab2bca17cb1854c948698b91ce730b7e547caa34a1
+  media_type: application/pdf
+  bytes: 3856860
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- the-osage-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: PART 74— GOVERNMENT OF INDIAN VILLAGES, OSAGE RESERVATION, OKLAHOMA, 28 Fed. Reg. 10,202 (Sept. 18, 1963). Cut from the day''s issue on GovInfo (FR-1963-09-18, pages 18-20 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1963-09-18 by script; not compared with the printed page

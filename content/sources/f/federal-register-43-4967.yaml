@@ -1,0 +1,50 @@
+key: federal-register-43-4967
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Part 130— Order Fixing Operation and Maintenance Charges RINCON INDIAN IRRIGATION PROJECT, CALIFORNIA
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '8'
+  page: '4155'
+  number: FR Doc. 43-4967
+  URL: https://www.govinfo.gov/content/pkg/FR-1943-04-02/pdf/FR-1943-04-02.pdf
+  issued:
+    date-parts:
+    - - 1943
+      - 4
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1943-04-02/pdf/FR-1943-04-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1943/43-4967.pdf
+  checksum: a65b701c59927c9d5933d8da1c32aefba8af7e46a72b4f1989e1a2e1b33ddfe7
+  media_type: application/pdf
+  bytes: 324975
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Part 130— Order Fixing Operation and Maintenance Charges RINCON INDIAN IRRIGATION PROJECT, CALIFORNIA, 8 Fed. Reg. 4155 (Apr. 2, 1943). Cut from the day''s issue on GovInfo (FR-1943-04-02, pages 11-11 of the scan), kept because it is about Indians or tribes (heading: RINCON INDIAN IRRIGATION PROJECT,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1943-04-02 by script; not compared with the printed page

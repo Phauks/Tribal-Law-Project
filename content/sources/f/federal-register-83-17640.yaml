@@ -1,0 +1,57 @@
+key: federal-register-83-17640
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Colville Confederated Tribes, Washington; Ordinance Providing for the Regulation of Intoxicating Beverages
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 30189-30195
+  number: FR Doc. 83-17640
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-06-30/pdf/FR-1983-06-30.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 6
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-06-30/pdf/FR-1983-06-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-17641
+- federal-register-83-17660
+- federal-register-83-17842
+file:
+  storage_key: federal-register/1983/83-17640.pdf
+  checksum: 42dc76b4cb2aeb4fbe9f9b2bd0c6de29f612a4cf928fd7a95922d25089007129
+  media_type: application/pdf
+  bytes: 1195526
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- confederated-tribes-of-the-colville-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Colville Confederated Tribes, Washington; Ordinance Providing for the Regulation of Intoxicating Beverages, 48 Fed. Reg. 30,189 (June 30, 1983). Cut from the day''s issue on GovInfo (FR-1983-06-30, pages 115-121 of the scan), kept because it is about Indians or tribes (heading: Colville Confederated Tribes,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-06-30 by script; not compared with the printed page

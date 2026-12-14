@@ -1,0 +1,55 @@
+key: federal-register-86-5677
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Maine; Filing of Plat of Dependent Resurvey and Survey
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: '9123'
+  number: FR Doc. 86-5677
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-03-17/pdf/FR-1986-03-17.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 3
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-03-17/pdf/FR-1986-03-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-5725
+file:
+  storage_key: federal-register/1986/86-5677.pdf
+  checksum: 23ddd164ece44d5af85a622fcfd16164dd4358cf566a8fa9069c543d32a90030
+  media_type: application/pdf
+  bytes: 270803
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- passamaquoddy-tribe
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Maine; Filing of Plat of Dependent Resurvey and Survey, 51 Fed. Reg. 9123 (Mar. 17, 1986). Cut from the day''s issue on GovInfo (FR-1986-03-17, pages 137-137 of the scan), kept because it is about Indians or tribes (heading: Tribe in Township 4 Northern Division,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-03-17 by script; not compared with the printed page

@@ -1,0 +1,53 @@
+key: federal-register-51-9820
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: '> Chief , Branch ofL ands DELEGATION OF AUTHORITY RELATING TO'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '16'
+  page: '8252'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 51-9820
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1951-08-18/pdf/FR-1951-08-18.pdf
+  issued:
+    date-parts:
+    - - 1951
+      - 8
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1951-08-18/pdf/FR-1951-08-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1951/51-9820.pdf
+  checksum: 1d33d2a04c5af1d4bddea6e0ff3529380ef2472f6d3f70520d11083036a46902
+  media_type: application/pdf
+  bytes: 299242
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: > Chief , Branch ofL ands DELEGATION OF AUTHORITY RELATING TO, 16 Fed. Reg. 8252 (Aug. 18, 1951). Cut from the day''s issue on GovInfo (FR-1951-08-18, pages 26-26 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1951-08-18 by script; not compared with the printed page

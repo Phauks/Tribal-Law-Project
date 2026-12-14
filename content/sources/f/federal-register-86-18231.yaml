@@ -1,0 +1,53 @@
+key: federal-register-86-18231
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Oceanic and Atmospheric Administration Ocean Salmon Fisheries Off the Coasts of Washington, Oregon, and California
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 28954-28955
+  author:
+  - literal: U.S. Department of Commerce
+  number: FR Doc. 86-18231
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-08-13/pdf/FR-1986-08-13.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 8
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-08-13/pdf/FR-1986-08-13.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1986/86-18231.pdf
+  checksum: b55ec459493fc95b1095429817be4945c0386b218e79d4aec2f0110f237f9eac
+  media_type: application/pdf
+  bytes: 554881
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Ocean Salmon Fisheries Off the Coasts of Washington, Oregon, and California, 51 Fed. Reg. 28,954 (Aug. 13, 1986). Cut from the day''s issue on GovInfo (FR-1986-08-13, pages 40-41 of the scan), kept because it is about Indians or tribes (names Indians or tribes 44 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-08-13 by script; not compared with the printed page

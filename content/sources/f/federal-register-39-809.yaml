@@ -1,0 +1,52 @@
+key: federal-register-39-809
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Section 410 is amended to read as poration. When such funds are deshall be available for inspection by the follows: posited in an Individual Indian Money'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '4'
+  page: 1210-1211
+  number: FR Doc. 39-809
+  URL: https://www.govinfo.gov/content/pkg/FR-1939-03-14/pdf/FR-1939-03-14.pdf
+  issued:
+    date-parts:
+    - - 1939
+      - 3
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1939-03-14/pdf/FR-1939-03-14.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-39-810
+file:
+  storage_key: federal-register/1939/39-809.pdf
+  checksum: 178d58c85b530b203cbb4dfc4a07da56e9d5dd6d5313485cf2044697ab8087dd
+  media_type: application/pdf
+  bytes: 615985
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Section 410 is amended to read as poration. When such funds are deshall be available for inspection by the follows: posited in an Individual Indian Money, 4 Fed. Reg. 1210 (Mar. 14, 1939). Cut from the day''s issue on GovInfo (FR-1939-03-14, pages 16-17 of the scan), kept because it is about Indians or tribes (heading: follows: posited in an Individual Indian Money). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1939-03-14 by script; not compared with the printed page

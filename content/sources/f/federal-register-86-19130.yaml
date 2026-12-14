@@ -1,0 +1,55 @@
+key: federal-register-86-19130
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: I NTEREST 1/ 40 1/ 40 1/ 40 1/ 3
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 33409-33471
+  number: FR Doc. 86-19130
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-09-19/pdf/FR-1986-09-19.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 9
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-09-19/pdf/FR-1986-09-19.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-86-20881
+- federal-register-86-21194
+- federal-register-86-21195
+file:
+  storage_key: federal-register/1986/86-19130.pdf
+  checksum: c3dfb4151dec1735e4ecb20bb057ce00aea4277cfcf9fe1e447ca5e40c1280cd
+  media_type: application/pdf
+  bytes: 11942635
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: I NTEREST 1/ 40 1/ 40 1/ 40 1/ 3, 51 Fed. Reg. 33,409 (Sept. 19, 1986). Cut from the day''s issue on GovInfo (FR-1986-09-19, pages 181-243 of the scan), kept because it is about Indians or tribes (names Indians or tribes 51 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-09-19 by script; not compared with the printed page

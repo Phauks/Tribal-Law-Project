@@ -1,0 +1,52 @@
+key: federal-register-45-10885
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Mil kR iver Project , Mont . ORDER OF REVOCATION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '10'
+  page: 7541-7542
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 45-10885
+  URL: https://www.govinfo.gov/content/pkg/FR-1945-06-22/pdf/FR-1945-06-22.pdf
+  issued:
+    date-parts:
+    - - 1945
+      - 6
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1945-06-22/pdf/FR-1945-06-22.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1945/45-10885.pdf
+  checksum: e98d1a0a9e0c533d0e26193dcd09d7d4dd0905bfd948aa157e8d65f09971b9a3
+  media_type: application/pdf
+  bytes: 655386
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Mil kR iver Project , Mont . ORDER OF REVOCATION, 10 Fed. Reg. 7541 (June 22, 1945). Cut from the day''s issue on GovInfo (FR-1945-06-22, pages 23-24 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1945-06-22 by script; not compared with the printed page

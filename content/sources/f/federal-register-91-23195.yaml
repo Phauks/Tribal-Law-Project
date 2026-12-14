@@ -1,0 +1,51 @@
+key: federal-register-91-23195
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Low Income Housing, Housing Assistance Payments (Section 8); Fair Market Rent Schedules for Existing Housing, Loan Management and Property Disposition, Moderate Rehabilitation, and Housing
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 49021-49101
+  number: FR Doc. 91-23195
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-09-26/pdf/FR-1991-09-26.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 9
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-09-26/pdf/FR-1991-09-26.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-23195.pdf
+  checksum: 409951eaa00cf316414160c914ccf436cd3770c16eea6a4961ba2a9ba6af1346
+  media_type: application/pdf
+  bytes: 6355442
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Low Income Housing, Housing Assistance Payments (Section 8); Fair Market Rent Schedules for Existing Housing, Loan Management and Property Disposition, Moderate Rehabilitation, and Housing, 56 Fed. Reg. 49,021 (Sept. 26, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-26, pages 309-389 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-09-26 by script; not compared with the printed page

@@ -1,0 +1,55 @@
+key: federal-register-79-15722
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Service Co. of New Mexico’s Four Corners to Ambrosia Lake to Albuquerque 500 kV Transmission Line; Intent To Prepare an Environmental Impact Statement and
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '29541'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 79-15722
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-05-21/pdf/FR-1979-05-21.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 5
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-05-21/pdf/FR-1979-05-21.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-79-15899
+file:
+  storage_key: federal-register/1979/79-15722.pdf
+  checksum: 43ee1f9f5ca5aa46704e8a8bbbeb674bcb88f5563e270e189ba827ea42db0c37
+  media_type: application/pdf
+  bytes: 265251
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Service Co. of New Mexico’s Four Corners to Ambrosia Lake to Albuquerque 500 kV Transmission Line; Intent To Prepare an Environmental Impact Statement and, 44 Fed. Reg. 29,541 (May 21, 1979). Cut from the day''s issue on GovInfo (FR-1979-05-21, pages 121-121 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-05-21 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-89-13109
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ICO-942-09-4520-12] Colorado; Fifing of Plats of Survey
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: '23712'
+  number: FR Doc. 89-13109
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-06-02/pdf/FR-1989-06-02.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 6
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-06-02/pdf/FR-1989-06-02.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-13109.pdf
+  checksum: 4f1c0887c8df7218d3e2dae8e62f37d0e4f63516ffc0af4c48cdb40354cc185e
+  media_type: application/pdf
+  bytes: 288172
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ICO-942-09-4520-12] Colorado; Fifing of Plats of Survey, 54 Fed. Reg. 23,712 (June 2, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-02, pages 92-92 of the scan), kept because it is about Indians or tribes (heading: boundary of the Southern Ute Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-06-02 by script; not compared with the printed page

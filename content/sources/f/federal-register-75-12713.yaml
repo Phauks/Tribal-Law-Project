@@ -1,0 +1,51 @@
+key: federal-register-75-12713
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: J[Airspace Docket No. 75-SO-411 PART 71— DESIGNATION OF FEDERAL
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 20951-20955
+  number: FR Doc. 75-12713
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-05-14/pdf/FR-1975-05-14.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 5
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-05-14/pdf/FR-1975-05-14.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-12713.pdf
+  checksum: 51ee8629c5a936604989962fc0ae37ac5d1c3238e32fcb0039ccb52a340570d2
+  media_type: application/pdf
+  bytes: 919807
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: J[Airspace Docket No. 75-SO-411 PART 71— DESIGNATION OF FEDERAL, 40 Fed. Reg. 20,951 (May 14, 1975). Cut from the day''s issue on GovInfo (FR-1975-05-14, pages 23-27 of the scan), kept because it is about Indians or tribes (heading: Title 25— Indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-05-14 by script; not compared with the printed page

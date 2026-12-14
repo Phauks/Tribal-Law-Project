@@ -1,0 +1,55 @@
+key: federal-register-87-191
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Payments by Electronic Funds Transfer
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 687-690
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 87-191
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-01-08/pdf/FR-1987-01-08.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 1
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-01-08/pdf/FR-1987-01-08.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-87-315
+file:
+  storage_key: federal-register/1987/87-191.pdf
+  checksum: d0d32bafaa3b30d5f81ccd2ef81a0c9b0f551210f88c733c420142507a4eb49f
+  media_type: application/pdf
+  bytes: 1110709
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Payments by Electronic Funds Transfer, 52 Fed. Reg. 687 (Jan. 8, 1987). Cut from the day''s issue on GovInfo (FR-1987-01-08, pages 33-36 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-01-08 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-89-20534
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Amendment Relating to the Country o f Origin Marking of Native American- Style Arts and Crafts
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 36039-36040
+  number: FR Doc. 89-20534
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-08-31/pdf/FR-1989-08-31.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 8
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-08-31/pdf/FR-1989-08-31.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-20534.pdf
+  checksum: 30de058100d34b305d17ed802c0c9c2b565306bdf8750b1989b6b9f80b1e0f7a
+  media_type: application/pdf
+  bytes: 587912
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Amendment Relating to the Country o f Origin Marking of Native American- Style Arts and Crafts, 54 Fed. Reg. 36,039 (Aug. 31, 1989). Cut from the day''s issue on GovInfo (FR-1989-08-31, pages 25-26 of the scan), kept because it is about Indians or tribes (heading: Origin Marking of Native American-). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-08-31 by script; not compared with the printed page

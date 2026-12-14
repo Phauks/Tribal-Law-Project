@@ -1,0 +1,51 @@
+key: federal-register-64-8653
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 8:49 a jn .] Public Health Service ORGANIZATION AND FUNCTIONS Revised Statement of Delegations of Authority
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '29'
+  page: 12142-12148
+  number: FR Doc. 64-8653
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1964-08-26/pdf/FR-1964-08-26.pdf
+  issued:
+    date-parts:
+    - - 1964
+      - 8
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1964-08-26/pdf/FR-1964-08-26.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1964/64-8653.pdf
+  checksum: 752afa6feabfe5b4a50323bddcf1055aff4fccca2d67e9a3a3c126d7b2417943
+  media_type: application/pdf
+  bytes: 2255290
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 8:49 a jn .] Public Health Service ORGANIZATION AND FUNCTIONS Revised Statement of Delegations of Authority, 29 Fed. Reg. 12,142 (Aug. 26, 1964). Cut from the day''s issue on GovInfo (FR-1964-08-26, pages 40-46 of the scan), kept because it is about Indians or tribes (names Indians or tribes 35 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1964-08-26 by script; not compared with the printed page

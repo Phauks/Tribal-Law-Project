@@ -1,0 +1,51 @@
+key: federal-register-80-2587
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Sunshine Act Meetings
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 17307-17519
+  number: FR Doc. 80-2587
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-18/pdf/FR-1980-03-18.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-18/pdf/FR-1980-03-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-2587.pdf
+  checksum: 97ec5e2e57302cb3b052c8d1830a024f63e253e2900f64e0c68e9fdfc1b5b7a3
+  media_type: application/pdf
+  bytes: 21318867
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Sunshine Act Meetings, 45 Fed. Reg. 17,307 (Mar. 18, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-18, pages 193-271 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-18 by script; not compared with the printed page

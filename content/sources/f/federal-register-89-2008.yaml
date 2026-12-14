@@ -1,0 +1,55 @@
+key: federal-register-89-2008
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Request for Applications for Planning of Detention Centers
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: '4340'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 89-2008
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-01-30/pdf/FR-1989-01-30.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 1
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-01-30/pdf/FR-1989-01-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-89-2009
+file:
+  storage_key: federal-register/1989/89-2008.pdf
+  checksum: 97f86efe33723c2bd4002fabc151eec5e6e4a5e81a9bce7d328bcf606173d505
+  media_type: application/pdf
+  bytes: 275459
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Request for Applications for Planning of Detention Centers, 54 Fed. Reg. 4340 (Jan. 30, 1989). Cut from the day''s issue on GovInfo (FR-1989-01-30, pages 100-100 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-01-30 by script; not compared with the printed page

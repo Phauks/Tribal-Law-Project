@@ -1,0 +1,53 @@
+key: federal-register-83-19874
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Advisory Council on Indian Education; Meeting
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 33514-33515
+  number: FR Doc. 83-19874
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-07-22/pdf/FR-1983-07-22.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 7
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-07-22/pdf/FR-1983-07-22.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-83-19920
+file:
+  storage_key: federal-register/1983/83-19874.pdf
+  checksum: f8a7508fd7afa1b84a47970daa8a949df6998f25c57f883ac4d8ff535735526c
+  media_type: application/pdf
+  bytes: 365380
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Advisory Council on Indian Education; Meeting, 48 Fed. Reg. 33,514 (July 22, 1983). Cut from the day''s issue on GovInfo (FR-1983-07-22, pages 56-57 of the scan), kept because it is about Indians or tribes (heading: National Advisory Council on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-07-22 by script; not compared with the printed page

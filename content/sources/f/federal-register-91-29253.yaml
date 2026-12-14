@@ -1,0 +1,53 @@
+key: federal-register-91-29253
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Privacy Act of 1974; Addition of Routine Use and Minor Alteration to an Existing System of Records
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 63956-63957
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 91-29253
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-12-06/pdf/FR-1991-12-06.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 12
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-12-06/pdf/FR-1991-12-06.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1991/91-29253.pdf
+  checksum: 0a2149f8baf0acaac8f4a6a3dd0d0c23ba3058523c8e08599d53c4d59cbbda68
+  media_type: application/pdf
+  bytes: 2272214
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Privacy Act of 1974; Addition of Routine Use and Minor Alteration to an Existing System of Records, 56 Fed. Reg. 63,956 (Dec. 6, 1991). Cut from the day''s issue on GovInfo (FR-1991-12-06, pages 104-105 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-12-06 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-88-3467
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Family Violence Prevention and Services
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 4895-4899
+  number: FR Doc. 88-3467
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-02-18/pdf/FR-1988-02-18.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 2
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-02-18/pdf/FR-1988-02-18.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-3467.pdf
+  checksum: 65c595d67db436d4992dbaa529d3316cd0f8b9e8ce75b37d94d7513394b7f24b
+  media_type: application/pdf
+  bytes: 1242270
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Family Violence Prevention and Services, 53 Fed. Reg. 4895 (Feb. 18, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-18, pages 75-79 of the scan), kept because it is about Indians or tribes (names Indians or tribes 167 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-02-18 by script; not compared with the printed page

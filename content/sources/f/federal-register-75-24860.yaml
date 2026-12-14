@@ -1,0 +1,56 @@
+key: federal-register-75-24860
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Lake County_________ Do. Mellette County_____ Do. Roosevelt County___ Do. Shannon County.___ -Do. Rosebud County___ - Do. Washabaugh County. Do. DEPARTMENT OF HEALTH, Valley County______ Do. Utah: EDUCATION, AND WELFARE Nebraska: Carbon County______ Spanish'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: '43045'
+  author:
+  - literal: U.S. Department of Health
+  number: FR Doc. 75-24860
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-09-18/pdf/FR-1975-09-18.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-09-18/pdf/FR-1975-09-18.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-75-24885
+- federal-register-75-25007
+file:
+  storage_key: federal-register/1975/75-24860.pdf
+  checksum: 7b5ca797e03b0f11c7320bc8b6df281bd2f6471b9cc3d7d5f9f4b4e6a93c7486
+  media_type: application/pdf
+  bytes: 193030
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Lake County_________ Do. Mellette County_____ Do. Roosevelt County___ Do. Shannon County.___ -Do. Rosebud County___ - Do. Washabaugh County. Do. DEPARTMENT OF HEALTH, Valley County______ Do. Utah: EDUCATION, AND WELFARE Nebraska: Carbon County______ Spanish, 40 Fed. Reg. 43,045 (Sept. 18, 1975). Cut from the day''s issue on GovInfo (FR-1975-09-18, pages 39-39 of the scan), kept because it is about Indians or tribes (heading: San Juan County American Indian.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-09-18 by script; not compared with the printed page

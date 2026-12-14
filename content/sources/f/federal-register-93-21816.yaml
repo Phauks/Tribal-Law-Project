@@ -1,0 +1,58 @@
+key: federal-register-93-21816
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: BJLUNO CODE 783V01-F
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 57371-57375
+  author:
+  - literal: National Indian Gaming Commission
+  number: FR Doc. 93-21816
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-10-25/pdf/FR-1993-10-25.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 10
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-10-25/pdf/FR-1993-10-25.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-93-22923
+- federal-register-93-23534
+- federal-register-93-23536
+- federal-register-93-26130
+- federal-register-93-26197
+file:
+  storage_key: federal-register/1993/93-21816.pdf
+  checksum: b5e6e22d7d45b0657fae2c9a88956b53f3399f82035d39ccd317fc9bb7ffb02b
+  media_type: application/pdf
+  bytes: 4472110
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: BJLUNO CODE 783V01-F, 58 Fed. Reg. 57,371 (Oct. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-10-25, pages 1605-1609 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (nationalindiangamingcommission). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-10-25 by script; not compared with the printed page

@@ -1,0 +1,56 @@
+key: federal-register-78-33658
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: ALASKA NATIVE CLAIM S SELECTION
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 56282-56283
+  number: FR Doc. 78-33658
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-12-01/pdf/FR-1978-12-01.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 12
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-12-01/pdf/FR-1978-12-01.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-78-33659
+- federal-register-78-33679
+file:
+  storage_key: federal-register/1978/78-33658.pdf
+  checksum: 2602d055b10626fa48eeb5f58adf8d08c67002ba40145b38d50932cb25d891eb
+  media_type: application/pdf
+  bytes: 549221
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- native-village-of-tatitlek
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ALASKA NATIVE CLAIM S SELECTION, 43 Fed. Reg. 56,282 (Dec. 1, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-01, pages 92-93 of the scan), kept because it is about Indians or tribes (heading: sions of Sec. 12 of the Alaska Native). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-12-01 by script; not compared with the printed page

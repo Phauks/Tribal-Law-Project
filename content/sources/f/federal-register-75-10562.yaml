@@ -1,0 +1,54 @@
+key: federal-register-75-10562
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: FEDERAL POWER COMM ISSION ARIZONA PUBLIC SERVICE CO. Amendment to Supplement to Agreement
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: '17877'
+  number: FR Doc. 75-10562
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-04-23/pdf/FR-1975-04-23.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 4
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-04-23/pdf/FR-1975-04-23.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-75-10586
+- federal-register-75-10817
+file:
+  storage_key: federal-register/1975/75-10562.pdf
+  checksum: 89c94afeb5f26253bd0e8c0cd479050de4fcf9472496d7848d115d4346345ceb
+  media_type: application/pdf
+  bytes: 182677
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: FEDERAL POWER COMM ISSION ARIZONA PUBLIC SERVICE CO. Amendment to Supplement to Agreement, 40 Fed. Reg. 17,877 (Apr. 23, 1975). Cut from the day''s issue on GovInfo (FR-1975-04-23, pages 61-61 of the scan), kept because it is about Indians or tribes (heading: Navajo Tribal Utility Authority (NTUA),). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-04-23 by script; not compared with the printed page

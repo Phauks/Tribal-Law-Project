@@ -1,0 +1,55 @@
+key: federal-register-80-6925
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Abandoned Mine Land Reclamation Program r DEPARTMENT OF THE INTERIOR Office of Surface Mining Reclamation and Enforcement
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 14807-14819
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 80-6925
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-06/pdf/FR-1980-03-06.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-06/pdf/FR-1980-03-06.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-80-6982
+file:
+  storage_key: federal-register/1980/80-6925.pdf
+  checksum: 862fd8aed61821b7ba271f2fb0977dc474a14c5223f9b5c3f69378df6aa63949
+  media_type: application/pdf
+  bytes: 3194814
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Abandoned Mine Land Reclamation Program r DEPARTMENT OF THE INTERIOR Office of Surface Mining Reclamation and Enforcement, 45 Fed. Reg. 14,807 (Mar. 6, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-06, pages 267-279 of the scan), kept because it is about Indians or tribes (names Indians or tribes 32 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-06 by script; not compared with the printed page

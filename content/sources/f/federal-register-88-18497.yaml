@@ -1,0 +1,58 @@
+key: federal-register-88-18497
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Housing Program; Demolition or Disposition of Public Housing Projects
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 30984-30989
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 88-18497
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-08-17/pdf/FR-1988-08-17.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 8
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-08-17/pdf/FR-1988-08-17.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-88-18579
+- federal-register-88-18597
+- federal-register-88-18598
+- federal-register-88-18640
+file:
+  storage_key: federal-register/1988/88-18497.pdf
+  checksum: 38f48c9a69d0e87d0b34778fe6950ba5e9d3fc4f09a7412e37a62a33c5746343
+  media_type: application/pdf
+  bytes: 1729464
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Housing Program; Demolition or Disposition of Public Housing Projects, 53 Fed. Reg. 30,984 (Aug. 17, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-17, pages 20-25 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-08-17 by script; not compared with the printed page

@@ -1,0 +1,52 @@
+key: federal-register-38-1666
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Regulations for Loans From the United States to Individual Indians
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '3'
+  page: 1406-1408
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 38-1666
+  URL: https://www.govinfo.gov/content/pkg/FR-1938-06-14/pdf/FR-1938-06-14.pdf
+  issued:
+    date-parts:
+    - - 1938
+      - 6
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1938-06-14/pdf/FR-1938-06-14.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1938/38-1666.pdf
+  checksum: 3d0c7a66f3477b4249d343ce90568120cce8ed6d6d59776c722b23b254d1efe6
+  media_type: application/pdf
+  bytes: 609894
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Regulations for Loans From the United States to Individual Indians, 3 Fed. Reg. 1406 (June 14, 1938). Cut from the day''s issue on GovInfo (FR-1938-06-14, pages 8-10 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1938-06-14 by script; not compared with the printed page

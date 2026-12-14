@@ -1,0 +1,51 @@
+key: federal-register-75-31626
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: N A TIO N AL ADVISORY COUNCIL ON INDIAN EDUCATION Notice of Meeting
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 54454-54456
+  number: FR Doc. 75-31626
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-11-24/pdf/FR-1975-11-24.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 11
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-11-24/pdf/FR-1975-11-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1975/75-31626.pdf
+  checksum: a0167360349c5e4d76ff505684937308d49729a5476eb7716501ea4dc8c47c6a
+  media_type: application/pdf
+  bytes: 607904
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: N A TIO N AL ADVISORY COUNCIL ON INDIAN EDUCATION Notice of Meeting, 40 Fed. Reg. 54,454 (Nov. 24, 1975). Cut from the day''s issue on GovInfo (FR-1975-11-24, pages 46-48 of the scan), kept because it is about Indians or tribes (heading: INDIAN EDUCATION). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-11-24 by script; not compared with the printed page

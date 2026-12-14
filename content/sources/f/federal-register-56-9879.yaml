@@ -1,0 +1,54 @@
+key: federal-register-56-9879
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 1 “ That no duty shall be levied, collected, or payable under the Tariff Act o f 1930, as
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '21'
+  page: 9564-9565
+  number: FR Doc. 56-9879
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1956-12-04/pdf/FR-1956-12-04.pdf
+  issued:
+    date-parts:
+    - - 1956
+      - 12
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1956-12-04/pdf/FR-1956-12-04.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-56-9880
+- federal-register-56-9881
+file:
+  storage_key: federal-register/1956/56-9879.pdf
+  checksum: 3bf9309e50412f60a722ce3baf9207f5c6ede60a5e8406726edc7d4dea29bebb
+  media_type: application/pdf
+  bytes: 627580
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: 1 “ That no duty shall be levied, collected, or payable under the Tariff Act o f 1930, as, 21 Fed. Reg. 9564 (Dec. 4, 1956). Cut from the day''s issue on GovInfo (FR-1956-12-04, pages 118-119 of the scan), kept because it is about Indians or tribes (heading: TITLE 25— INDIANS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1956-12-04 by script; not compared with the printed page

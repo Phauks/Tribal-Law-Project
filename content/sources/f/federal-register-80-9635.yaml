@@ -1,0 +1,51 @@
+key: federal-register-80-9635
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Grants for State and Community Programs on Aging EDUCATION, AND WELFARE Office of Human Development Services
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 21124-21166
+  number: FR Doc. 80-9635
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-31/pdf/FR-1980-03-31.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-31/pdf/FR-1980-03-31.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1980/80-9635.pdf
+  checksum: 7d72750ac31c1a608bf459773781405cd5040f8cd584e79d7d6e8b01c2d53e08
+  media_type: application/pdf
+  bytes: 12437963
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Grants for State and Community Programs on Aging EDUCATION, AND WELFARE Office of Human Development Services, 45 Fed. Reg. 21,124 (Mar. 31, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-31, pages 372-414 of the scan), kept because it is about Indians or tribes (names Indians or tribes 49 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-31 by script; not compared with the printed page

@@ -1,0 +1,57 @@
+key: federal-register-92-23309
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Fish and Wildlife Service Migratory Bird Hunting: Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Late Season; Final Rule'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 44470-44478
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 92-23309
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-09-25/pdf/FR-1992-09-25.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 9
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-09-25/pdf/FR-1992-09-25.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-92-23320
+- federal-register-92-23326
+- federal-register-92-23327
+file:
+  storage_key: federal-register/1992/92-23309.pdf
+  checksum: 069448d55ab99590a340b964f0d8bbecbf8e9f5bd38e76e5bd12631a8580bc67
+  media_type: application/pdf
+  bytes: 8448493
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Fish and Wildlife Service Migratory Bird Hunting: Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Late Season; Final Rule, 57 Fed. Reg. 44,470 (Sept. 25, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-25, pages 176-184 of the scan), kept because it is about Indians or tribes (heading: Certain Federal Indian Reservations and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-09-25 by script; not compared with the printed page

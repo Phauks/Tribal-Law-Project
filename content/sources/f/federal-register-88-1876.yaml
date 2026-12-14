@@ -1,0 +1,51 @@
+key: federal-register-88-1876
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Food and Drug Administration Cumulative List of Orphan Drug and Biological Designations; Notice HUMAN SERVICES Food and Drug Administration
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 2678-2700
+  number: FR Doc. 88-1876
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-01-29/pdf/FR-1988-01-29.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 1
+      - 29
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-01-29/pdf/FR-1988-01-29.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1988/88-1876.pdf
+  checksum: b8be7ccc87fddec7b08af26293b262f48a95ca767219394250c0c0c0d03bee0b
+  media_type: application/pdf
+  bytes: 5517409
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Food and Drug Administration Cumulative List of Orphan Drug and Biological Designations; Notice HUMAN SERVICES Food and Drug Administration, 53 Fed. Reg. 2678 (Jan. 29, 1988). Cut from the day''s issue on GovInfo (FR-1988-01-29, pages 108-130 of the scan), kept because it is about Indians or tribes (names Indians or tribes 49 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-01-29 by script; not compared with the printed page

@@ -1,0 +1,51 @@
+key: federal-register-83-704
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 1176-1181
+  number: FR Doc. 83-704
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-01-11/pdf/FR-1983-01-11.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 1
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-01-11/pdf/FR-1983-01-11.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1983/83-704.pdf
+  checksum: df0aafb69542bc230fa42cedaaba6931960a32c88bd9f5a2982b853bbeb4c037
+  media_type: application/pdf
+  bytes: 1102508
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 48 Fed. Reg. 1176 (Jan. 11, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-11, pages 20-25 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-01-11 by script; not compared with the printed page

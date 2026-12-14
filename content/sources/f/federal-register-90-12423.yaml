@@ -1,0 +1,56 @@
+key: federal-register-90-12423
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Register document (heading not read from the scan)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 21938-21940
+  author:
+  - literal: Indian Health Service
+  number: FR Doc. 90-12423
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-05-30/pdf/FR-1990-05-30.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 5
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-05-30/pdf/FR-1990-05-30.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-90-12458
+- federal-register-90-12652
+file:
+  storage_key: federal-register/1990/90-12423.pdf
+  checksum: 1ea4515c830081f2f2cd1c29f9236451f42dc53026bca80dde322c716868e15b
+  media_type: application/pdf
+  bytes: 3629608
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 55 Fed. Reg. 21,938 (May 30, 1990). Cut from the day''s issue on GovInfo (FR-1990-05-30, pages 116-118 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-05-30 by script; not compared with the printed page

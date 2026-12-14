@@ -1,0 +1,55 @@
+key: federal-register-63-8209
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'ilar submission of information, 12:12 p jn .] Approxroadless area are as follows: Starting at Name of area Reservation State imate Bureau of Indian Affairs acreage the point where U.S. Highway No. 666'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '28'
+  page: 7948-7949
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 63-8209
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1963-08-03/pdf/FR-1963-08-03.pdf
+  issued:
+    date-parts:
+    - - 1963
+      - 8
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1963-08-03/pdf/FR-1963-08-03.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-63-8247
+file:
+  storage_key: federal-register/1963/63-8209.pdf
+  checksum: ca34abd440a6f53c2970a79468ec917535db372053cb92df5908be1b007e5ac4
+  media_type: application/pdf
+  bytes: 2102219
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: ilar submission of information, 12:12 p jn .] Approxroadless area are as follows: Starting at Name of area Reservation State imate Bureau of Indian Affairs acreage the point where U.S. Highway No. 666, 28 Fed. Reg. 7948 (Aug. 3, 1963). Cut from the day''s issue on GovInfo (FR-1963-08-03, pages 22-23 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1963-08-03 by script; not compared with the printed page

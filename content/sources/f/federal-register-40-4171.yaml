@@ -1,0 +1,50 @@
+key: federal-register-40-4171
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: or Acting Public Printer. Trade Commission, held at its office in 11:41 a. m.]
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '5'
+  page: 3912-3913
+  number: FR Doc. 40-4171
+  URL: https://www.govinfo.gov/content/pkg/FR-1940-10-05/pdf/FR-1940-10-05.pdf
+  issued:
+    date-parts:
+    - - 1940
+      - 10
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1940-10-05/pdf/FR-1940-10-05.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1940/40-4171.pdf
+  checksum: 990bf1e785938cef305e0453e528edfe8142429a5db90625e376635695be7b20
+  media_type: application/pdf
+  bytes: 625862
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: or Acting Public Printer. Trade Commission, held at its office in 11:41 a. m.], 5 Fed. Reg. 3912 (Oct. 5, 1940). Cut from the day''s issue on GovInfo (FR-1940-10-05, pages 2-3 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1940-10-05 by script; not compared with the printed page

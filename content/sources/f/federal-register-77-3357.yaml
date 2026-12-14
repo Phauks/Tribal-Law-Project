@@ -1,0 +1,51 @@
+key: federal-register-77-3357
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: No. 0-3171-38-167 & (A) ] MINNESOTT BEACH Hearing
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '6643'
+  number: FR Doc. 77-3357
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-02-03/pdf/FR-1977-02-03.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 2
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-02-03/pdf/FR-1977-02-03.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1977/77-3357.pdf
+  checksum: 1fffe00f3281bdb48bddb38a8fe08151c234d0db575ef2b85c6667e0bd27d653
+  media_type: application/pdf
+  bytes: 181710
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: No. 0-3171-38-167 & (A) ] MINNESOTT BEACH Hearing, 42 Fed. Reg. 6643 (Feb. 3, 1977). Cut from the day''s issue on GovInfo (FR-1977-02-03, pages 75-75 of the scan), kept because it is about Indians or tribes (heading: 1. Minnesott Beach, Indian Trace). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-02-03 by script; not compared with the printed page

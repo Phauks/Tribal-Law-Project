@@ -1,0 +1,52 @@
+key: federal-register-39-1178
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: A mendment of theR egulations Gov ­
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '4'
+  page: '1512'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 39-1178
+  URL: https://www.govinfo.gov/content/pkg/FR-1939-04-08/pdf/FR-1939-04-08.pdf
+  issued:
+    date-parts:
+    - - 1939
+      - 4
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1939-04-08/pdf/FR-1939-04-08.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1939/39-1178.pdf
+  checksum: 4f8d960b1ab35bf854b2edef770c2c36f2b63d2e801305aaf2acff18dc144f27
+  media_type: application/pdf
+  bytes: 315402
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: A mendment of theR egulations Gov ­, 4 Fed. Reg. 1512 (Apr. 8, 1939). Cut from the day''s issue on GovInfo (FR-1939-04-08, pages 4-4 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1939-04-08 by script; not compared with the printed page

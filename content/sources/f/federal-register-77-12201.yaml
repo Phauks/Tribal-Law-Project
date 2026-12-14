@@ -1,0 +1,56 @@
+key: federal-register-77-12201
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: administered by the USDA-Forest Servremaining capacity cost associated with ice, USDI-Bureau of Land Management, this traffic; and that it is estimated that USDI-National Park Service, USDI- [Order 77-4-121; Dockets 30160 and 30161]
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 21635-21636
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 77-12201
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-04-28/pdf/FR-1977-04-28.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 4
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-04-28/pdf/FR-1977-04-28.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-77-12238
+- federal-register-77-12246
+file:
+  storage_key: federal-register/1977/77-12201.pdf
+  checksum: 3c52ca033269abc4c4112c36046e63d1929f051c99259dcff1d6879575b2e114
+  media_type: application/pdf
+  bytes: 417902
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: administered by the USDA-Forest Servremaining capacity cost associated with ice, USDI-Bureau of Land Management, this traffic; and that it is estimated that USDI-National Park Service, USDI- [Order 77-4-121; Dockets 30160 and 30161], 42 Fed. Reg. 21,635 (Apr. 28, 1977). Cut from the day''s issue on GovInfo (FR-1977-04-28, pages 43-44 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-04-28 by script; not compared with the printed page

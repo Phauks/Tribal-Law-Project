@@ -1,0 +1,53 @@
+key: federal-register-73-7927
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: o f the Interior. FAIRS, DEPARTMENT OF THE IN TERIOR FEE, CERTIFICATES O F COMPETENCY, SALES SALE OF CERTAIN INDIAN LANDS PART 121— ISSUANCE OF PA TEN TS IN Sec
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: 10080-10085
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 73-7927
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-04-24/pdf/FR-1973-04-24.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 4
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-04-24/pdf/FR-1973-04-24.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1973/73-7927.pdf
+  checksum: 862d5c85ac185e99d7a6383498940fd1d3401f5f7d6a1716e44e34ba82b33b87
+  media_type: application/pdf
+  bytes: 1206049
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: o f the Interior. FAIRS, DEPARTMENT OF THE IN TERIOR FEE, CERTIFICATES O F COMPETENCY, SALES SALE OF CERTAIN INDIAN LANDS PART 121— ISSUANCE OF PA TEN TS IN Sec, 38 Fed. Reg. 10,080 (Apr. 24, 1973). Cut from the day''s issue on GovInfo (FR-1973-04-24, pages 22-27 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-04-24 by script; not compared with the printed page

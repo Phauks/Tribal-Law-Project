@@ -1,0 +1,51 @@
+key: federal-register-89-30341
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Revised Final OMB Sequester Report to the President and Congress for Fiscal Year 1990
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 53435-9
+  number: FR Doc. 89-30341
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-12-28/pdf/FR-1989-12-28.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 12
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-28/pdf/FR-1989-12-28.pdf
+retrieved: '2026-12-13'
+file:
+  storage_key: federal-register/1989/89-30341.pdf
+  checksum: 1d8f6a0e317dfc1904a06ee5786fc9f06aa79219bbb74d5b6f10ad5d02f7e978
+  media_type: application/pdf
+  bytes: 6126726
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Revised Final OMB Sequester Report to the President and Congress for Fiscal Year 1990, 54 Fed. Reg. 53,435 (Dec. 28, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-28, pages 141-171 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-12-28 by script; not compared with the printed page

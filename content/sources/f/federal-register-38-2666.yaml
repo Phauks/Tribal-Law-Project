@@ -1,0 +1,52 @@
+key: federal-register-38-2666
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Postponements of Effective Date of Parts of Section 403 At a session of the Civil Aeronautics
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '3'
+  page: 2222-2223
+  number: FR Doc. 38-2666
+  URL: https://www.govinfo.gov/content/pkg/FR-1938-09-13/pdf/FR-1938-09-13.pdf
+  issued:
+    date-parts:
+    - - 1938
+      - 9
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.govinfo.gov/content/pkg/FR-1938-09-13/pdf/FR-1938-09-13.pdf
+retrieved: '2026-12-13'
+shares_link_with:
+- federal-register-38-2668
+file:
+  storage_key: federal-register/1938/38-2666.pdf
+  checksum: 6b0ce288042e3cda6d17d049c62b15cce3b5ef0b92688901f08d9d6bbee4078a
+  media_type: application/pdf
+  bytes: 394115
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Postponements of Effective Date of Parts of Section 403 At a session of the Civil Aeronautics, 3 Fed. Reg. 2222 (Sept. 13, 1938). Cut from the day''s issue on GovInfo (FR-1938-09-13, pages 10-11 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_issues.py
+  date: '2026-12-13'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1938-09-13 by script; not compared with the printed page
