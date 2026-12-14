@@ -31,7 +31,7 @@ Anyone who is signed in can send the project documents, pictures, sound recordin
 
 | Kind | Types | Largest |
 | --- | --- | --- |
-| Document | PDF, Word (.docx), Excel (.xlsx), OpenDocument text and spreadsheet, plain text, CSV, Markdown | 100 MB |
+| Document | PDF, Word (.docx), Excel (.xlsx), OpenDocument text and spreadsheet, plain text, CSV, Markdown | 100 MB (1 GB on Intake) |
 | Picture | JPEG, PNG, WebP, GIF, TIFF, HEIC | 50 MB |
 | Sound recording | MP3, M4A, WAV, FLAC, Ogg | 1 GB |
 | Video | MP4, MOV, WebM, or a YouTube link | 5 GB |
@@ -84,7 +84,7 @@ A comment from the nation appears on the reviewer's page for that upload, marked
 
 ## Intake
 
-Intake is for files that go straight to the research library, without a reviewer: what the lead author fetched for the pull list (`research/documents-to-get.md` in project files), and any other document the project should keep (general intake). It is for people with `review-uploads`.
+Intake is for files that go straight to the research library, without a reviewer: what the lead author fetched for the pull list (`research/documents-to-get.md` in project files), and any other document the project should keep (general intake). It is for people with `review-uploads`. A document sent on Intake may be up to 1 GB, not 100 MB, because a bound volume of government documents can run to hundreds of megabytes (the Serial Set volumes from the University of Oklahoma, Dec. 2026); it is scanned like any other file (`largestFileFor` in `site/src/lib/uploads.ts`).
 
 1. The page sends each file like any other, with `pulled: true` and the file's note, if it has one, in place of the answers (`POST /uploads/pieces`). The upload is marked `from_pull_list` (migration `20261123T2057_add_pulled_uploads.sql`) and kept out of the review queue and its counts.
 2. Finishing a file wakes the scanner's desk through the `scanDesks` binding (`src/lib/server/scanner-wake.ts`), so the check starts within seconds; the scanner's minute round is the backstop. The table has a Virus check column (Checking, Clean or Flagged), and while a file is being checked the Intake page reads the list again every 4 seconds, which also moves checked files on (up to 200 a load). Once the virus check passes, the Worker leaves a note for the intake script in the bucket, `intake/waiting/<reference>.json`, with the file's key, name, size and type and the sender's note.

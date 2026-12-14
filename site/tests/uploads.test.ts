@@ -619,6 +619,27 @@ describe('pulled files', () => {
 		return (await uploadByReference(database, started.reference))!;
 	}
 
+	it('take a document over 100 MB on Intake only', async () => {
+		const sizeBytes = 150 * 1024 * 1024;
+		const first = new Uint8Array(pieceBytes);
+		first.set(pdf);
+		const firstPiece = async (pulled: boolean) => {
+			const started = await startUpload(
+				database,
+				fake.bucket,
+				pulled
+					? { accountIdentifier: sender, groupIdentifier: crypto.randomUUID(), fileName: 'volume.pdf', sizeBytes, wayIn: 'send-files', fromPullList: true, note: null }
+					: { accountIdentifier: sender, groupIdentifier: crypto.randomUUID(), fileName: 'other-volume.pdf', sizeBytes, wayIn: 'send-files', answers },
+				allowances.unlimited
+			);
+			return receivePiece(database, fake.bucket, (await uploadByReference(database, started.reference))!, 1, first);
+		};
+		expect((await firstPiece(true)).accepted).toBe(true);
+		const refused = await firstPiece(false);
+		expect(refused.accepted).toBe(false);
+		expect(refused.accepted ? '' : refused.reason).toMatch(/at most 100 MB/);
+	});
+
 	it('need no answers, stay out of the review queue and are offered for intake once clean', async () => {
 		const upload = await sendPulled();
 		expect(upload.status).toBe('waiting-for-review');
