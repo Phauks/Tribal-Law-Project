@@ -48,7 +48,7 @@ Keys follow the other statute records: `public-law-<congress>-<number>` and `pri
 
 `research/acquisition/statutes-at-large/not-written.csv` lists the 144 granules that got no new record:
 
-- 111 Acts the site already held under another link, found by record key or by the volume, page and chapter (or date) a record cites. 33 of those records had no stored copy and now have this one.
+- 111 Acts the site already held under another link, found by record key or by the volume, page and chapter (or date) a record cites. 11 of those records had no stored copy and now have this one.
 - 33 treaties printed in the Statutes at Large. Their PDFs are stored; matching them to the treaty records is left for the treaty text review (`research/reviews/2026-11-28-treaty-text-matches.csv`).
 
 ## Running it again

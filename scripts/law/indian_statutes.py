@@ -364,6 +364,8 @@ def held_citations() -> tuple[dict[str, str], dict[tuple[str, str], list[tuple[s
         if SESSION in text:
             continue
         keys[path.stem] = str(path)
+        if text.startswith("file:") or "\nfile:" in text:
+            has_file[path.stem] = {"present": True}
         if "Stat" not in text:
             continue
         record = yaml.safe_load(text)
@@ -381,7 +383,7 @@ def held_citations() -> tuple[dict[str, str], dict[tuple[str, str], list[tuple[s
         date = "-".join(f"{part:02d}" if index else str(part) for index, part in enumerate(issued[0])) if issued[0] else ""
         for found_page in found:
             pages.setdefault(found_page, []).append((chapter.group(1).lower() if chapter else "", date, path.stem))
-        has_file[path.stem] = record.get("file") or {}
+        has_file[path.stem] = record.get("file") or has_file.get(path.stem) or {}
     return keys, pages, has_file
 
 
@@ -406,6 +408,8 @@ def attach(path: Path, copy: dict) -> None:
     block = "file:\n" + "".join(f"  {name}: {copy[name]}\n" for name in ("storage_key", "checksum", "media_type", "bytes"))
     if "\nrights:" not in text:
         raise SystemExit(f"no rights field to place the copy above in {path}")
+    if text.startswith("file:") or "\nfile:" in text:
+        raise SystemExit(f"{path} already has a stored copy")
     path.write_text(text.replace("\nrights:", "\n" + block + "rights:", 1), encoding="utf-8")
 
 
