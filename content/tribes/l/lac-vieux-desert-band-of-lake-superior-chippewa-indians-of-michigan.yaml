@@ -510,6 +510,34 @@ governing_documents:
   locator: Michigan section, entry 'Lac Vieux Desert Band of Lake Superior Chippewa Indians'
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the site did not respond.'
+- kind: constitution
+  title: LVD Constitution
+  link: https://lvd-nsn.gov//media/banners/LVD%20Constitution1.pdf
+  source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-lvd-constitution-9ea6f6c1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: LVD Court Rules of 2022 Chapter 1. General Provisions
+  link: https://lvd-nsn.gov///media/banners/Lac%20Vieux%20Desert%20Tribal%20Court%20Rules.pdf
+  source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-lvd-court-rules-of-2022-chapter-1-general-provisio-bbbc61df
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (16 titles and ordinances on the nation's website)
+  link: https://lvd-nsn.gov/Content/Codes--Ordinances.cfm
+  source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-cannabis-ordinance-14295969
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 16 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

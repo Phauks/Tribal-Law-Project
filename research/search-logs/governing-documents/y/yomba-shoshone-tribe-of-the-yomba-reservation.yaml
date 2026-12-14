@@ -13,3 +13,15 @@ searches:
   reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
   records:
   - corporate-charter-of-the-yomba-shoshone-tribe-of-the-yomba-reservation-library-of-congress-40029072
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.yombatribe.com/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 81 pages; kept 3 governing documents the site links to.
+  records:
+  - yomba-shoshone-tribe-of-the-yomba-reservation-constitution-f90bc71b
+  - yomba-shoshone-tribe-of-the-yomba-reservation-election-943bd41d
+  - yomba-shoshone-tribe-of-the-yomba-reservation-enrollment-bb8647a4

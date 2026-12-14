@@ -14,3 +14,12 @@ searches:
   records:
   - constitution-and-by-laws-for-the-swinomish-indians-of-the-swinomish-re-library-of-congress-36026226
   - corporate-charter-of-the-swinomish-indian-tribal-community-washington-library-of-congress-37026190
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.swinomish-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: home page answered 403.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

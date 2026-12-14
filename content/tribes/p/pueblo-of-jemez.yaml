@@ -531,3 +531,32 @@ review:
 sensitivity:
   tribal_review_required: false
   restricted: false
+governing_documents:
+- kind: court-rules
+  title: Rules of Criminal Procedure
+  link: https://www.jemezpueblo.org/wp-content/uploads/2026/04/2.-Title-II-Rules-of-Criminal-Procedure.pdf
+  source: pueblo-of-jemez-rules-of-criminal-procedure-546b2288
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Rules of Civil Procedure
+  link: https://www.jemezpueblo.org/wp-content/uploads/2026/06/18.-Title-XVIII-Rule-of-Civil-Procedures.pdf
+  source: pueblo-of-jemez-rules-of-civil-procedure-2a54a4ea
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (20 titles and ordinances on the nation's website)
+  link: https://www.jemezpueblo.org/government/tribal-court/
+  source: pueblo-of-jemez-criminal-code-a207f466
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 20 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).

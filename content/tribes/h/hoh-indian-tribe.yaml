@@ -296,6 +296,15 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://hohtribe-nsn.org/?page_id=1446) returned HTTP 404, so
     it is not recorded.'
+- kind: constitution
+  title: Hoh Tribe Constitution
+  link: https://hohtribe-nsn.org/wp-content/uploads/2024/08/2024-07-08-Amended-Hoh-Tribe-Constitution-1.pdf
+  source: hoh-indian-tribe-hoh-tribe-constitution-f022552e
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

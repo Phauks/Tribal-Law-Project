@@ -14,3 +14,12 @@ searches:
   records:
   - constitution-and-by-laws-of-the-eastern-shawnee-tribe-of-oklahoma-rati-library-of-congress-40029055
   - corporate-charter-of-the-eastern-shawnee-tribe-of-oklahoma-ratified-de-library-of-congress-41050787
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.estoo-nsn.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: home page answered 403.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

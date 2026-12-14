@@ -14,3 +14,11 @@ searches:
   records:
   - constitution-and-by-laws-of-the-akiak-native-community-approved-may-11-library-of-congress-50061162
   - corporate-charter-of-the-akiak-native-community-alaska-approved-may-11-library-of-congress-50061241
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://akiaknativecommunity.org/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: not-found
+  reason: Read 1 pages; the site links no constitution, code or ordinance file the script could see.

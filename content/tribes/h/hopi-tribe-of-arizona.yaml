@@ -480,6 +480,34 @@ governing_documents:
   verification: title-only
   as_of: '1936'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
+- kind: constitution
+  title: Constitution and By-Laws of the Hopi Tribe
+  link: https://www.hopi-nsn.gov/wp-content/uploads/2021/09/Constitution.pdf
+  source: hopi-tribe-of-arizona-constitution-and-by-laws-of-the-hopi-tribe-7b171cbc
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Hopi Rules of Civil Procedure
+  link: https://www.hopi-nsn.gov/wp-content/uploads/2013/05/Hopi-Rules-of-Civil-Procedure.pdf
+  source: hopi-tribe-of-arizona-hopi-rules-of-civil-procedure-08779283
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (13 titles and ordinances on the nation's website)
+  link: https://www.hopi-nsn.gov/tribal-services/enrollment/amendment-and-bylaws/
+  source: hopi-tribe-of-arizona-ordinance-34-a80fd57b
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 13 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -293,6 +293,25 @@ governing_documents:
   locator: Tribal Code section
   note: 'Listed on the National Indian Law Library page under ''Tribal Code'' as: "At tribe''s website
     . Enrollment Ordinance.".'
+- kind: court-rules
+  title: Rules of Court
+  link: https://maliseets.net/files/2026/02/Rules_of_Court.pdf
+  source: houlton-band-of-maliseet-indians-rules-of-court-db98c286
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (6 titles and ordinances on the nation's website)
+  link: https://maliseets.net/maliseet-healing-to-wellness-court/
+  source: houlton-band-of-maliseet-indians-enrollment-ordnance-88633bbc
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 6 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: HBMI Tribal Court

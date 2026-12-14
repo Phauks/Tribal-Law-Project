@@ -13,3 +13,20 @@ searches:
   reason: Kept 1 printed constitution or charter files from the Library of Congress's law collection.
   records:
   - corporate-charter-of-the-native-village-of-unalakleet-alaska-ratified-library-of-congress-40029068
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.nativevillageofunalakleet.org/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: not-found
+  reason: Read 26 pages; the site links no constitution, code or ordinance file the script could see.
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: http://www.unalakleet.net
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: error
+  reason: 'Not read: home page did not answer; worth trying again.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

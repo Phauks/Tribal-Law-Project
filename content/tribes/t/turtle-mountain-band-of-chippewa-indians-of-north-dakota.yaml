@@ -583,6 +583,15 @@ governing_documents:
   locator: North Dakota section, entry 'Turtle Mountain Band of Chippewa Indians'
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the site did not respond.'
+- kind: law-code
+  title: PDF
+  link: https://law.tmchippewa.com/us/nsn/tmchippewa/council/resolutions/2025/adopted/512-07-25.pdf
+  source: turtle-mountain-band-of-chippewa-indians-of-north-dakota-pdf-fc9b9900
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

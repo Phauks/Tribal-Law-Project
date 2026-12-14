@@ -14,3 +14,12 @@ searches:
   records:
   - constitution-and-by-laws-of-the-fort-mcdowell-mohave-apache-community-library-of-congress-37026189
   - corporate-charter-of-the-fort-mcdowell-mohave-apache-community-arizona-library-of-congress-38026857
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.fmyn.org/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: robots.txt disallows the home page.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

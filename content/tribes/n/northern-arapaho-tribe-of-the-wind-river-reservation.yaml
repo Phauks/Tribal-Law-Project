@@ -449,6 +449,25 @@ governing_documents:
   locator: page heading
   note: 'Updated: Nov. 1, 2004. The National Indian Law Library page gives the table of contents (and
     may link to the nation''s own copy); full text is not hosted there.'
+- kind: court-rules
+  title: NORTHERN ARAPAHO CODE
+  link: https://northernarapaho.com/wp-content/uploads/2026/07/006_Title_2023_20Rules_20of_20Crim_20Proc_20Type.pdf
+  source: northern-arapaho-tribe-of-the-wind-river-reservation-northern-arapaho-code-36b2c23b
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (24 titles and ordinances on the nation's website)
+  link: https://northernarapaho.com/?page_id=111
+  source: northern-arapaho-tribe-of-the-wind-river-reservation-this-publication-of-the-northern-arapaho-code-cont-4de4d9ee
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 24 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

@@ -14,3 +14,12 @@ searches:
   records:
   - constitution-and-by-laws-of-the-ute-indian-tribe-of-the-uintah-and-our-library-of-congress-37026342
   - corporate-charter-of-the-ute-indian-tribe-of-the-uintah-and-ouray-rese-library-of-congress-38026922
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://utetribe.com/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: robots.txt disallows the home page.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

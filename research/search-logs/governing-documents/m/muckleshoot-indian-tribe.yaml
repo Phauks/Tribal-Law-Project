@@ -14,3 +14,12 @@ searches:
   records:
   - constitution-and-bylaws-for-the-muckleshoot-indian-tribe-of-the-muckle-library-of-congress-36026669
   - corporate-charter-of-the-muckleshoot-indian-tribe-of-the-muckleshoot-r-library-of-congress-37026416
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://www.muckleshoot.nsn.us/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: home page answered 200 with a browser check.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

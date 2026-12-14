@@ -16,3 +16,12 @@ searches:
   - constitution-and-by-laws-of-the-shivwits-band-of-paiute-indians-of-the-library-of-congress-40029191
   - corporate-charter-of-the-kanosh-band-of-paiute-indians-of-the-kanosh-r-library-of-congress-46026411
   - corporate-charter-of-the-shivwits-band-of-paiute-indians-of-the-shivwi-library-of-congress-42038555
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://pitu.gov/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: blocked
+  reason: 'Not read: home page answered 202 with a browser check.'
+next_steps: Open the site in a browser, with Trevor's permission, or read its terms.

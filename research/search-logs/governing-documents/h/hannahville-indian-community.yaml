@@ -14,3 +14,11 @@ searches:
   records:
   - constitution-and-bylaws-of-the-hannahville-indian-community-michigan-a-library-of-congress-36026899
   - corporate-charter-of-the-wisconsin-potawatomies-of-the-hannahville-ind-library-of-congress-38026409
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://hannahville.net/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: not-found
+  reason: Read 6 pages; the site links no constitution, code or ordinance file the script could see.

@@ -594,3 +594,23 @@ review:
 sensitivity:
   tribal_review_required: false
   restricted: false
+governing_documents:
+- kind: constitution
+  title: Constitution
+  link: https://www.eyak-nsn.gov/wp-content/uploads/2026/02/Constitution-of-the-Native-Village-of-Eyak-APPROVED-2-11-23-ADOPTED-2-21-23.pdf
+  source: native-village-of-eyak-constitution-59fc5497
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (5 titles and ordinances on the nation's website)
+  link: https://www.eyak-nsn.gov/governance/
+  source: native-village-of-eyak-election-code-94b25ae4
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 5 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).

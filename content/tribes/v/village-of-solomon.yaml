@@ -335,3 +335,22 @@ review:
 sensitivity:
   tribal_review_required: false
   restricted: false
+governing_documents:
+- kind: constitution
+  title: Voter Guide
+  link: https://www.villageofsolomon.org/s/2026-CONSTITUTIONAL-AMENDMENT-VOTER-GUIDE.pdf
+  source: village-of-solomon-voter-guide-2c6d26ce
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: VOS Election Ordinance (PDF)
+  link: https://www.villageofsolomon.org/s/VOS-Ordinance0602.pdf
+  source: village-of-solomon-vos-election-ordinance-pdf-1f10246d
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).

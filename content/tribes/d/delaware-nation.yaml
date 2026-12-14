@@ -527,6 +527,25 @@ governing_documents:
   locator: Tribal Constitution section
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At tribe''s
     website .".'
+- kind: constitution
+  title: Delaware Nation Constitution & By-Laws
+  link: https://www.delawarenation-nsn.gov/wp-content/uploads/2019/06/Delaware-Nation-Constitution-Revised-3-16-19.pdf
+  source: delaware-nation-delaware-nation-constitution-by-laws-f093fae9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (10 titles and ordinances on the nation's website)
+  link: https://www.delawarenation-nsn.gov/supreme-court-affirms-indian-child-welfare-act/
+  source: delaware-nation-delaware-nation-election-ordinance-amended-approve-29960db2
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 10 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

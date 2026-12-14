@@ -78,6 +78,24 @@ FILE_BYTES_LIMIT = 80_000_000
 MIN_DELAY = 1.0           # seconds between requests to one host
 SITE_MINUTES = 40         # time to read one site's pages before downloading what it found
 
+# Hosts of files a nation's page links to that belong to someone else: a government, a library, another organization.
+# A file there is that publisher's copy, not the nation's, and is not kept from this crawl.
+THIRD_PARTY_FILE_HOSTS = ("narf.org", "archive.org", "tribalselfgov.org", "cct-cbc.com", "supremecourt.gov", "justia.com")
+
+
+def third_party_file(url: str, site: str) -> bool:
+    host = urllib.parse.urlparse(url).netloc.lower()
+    domain = registered_domain(host)
+    if domain == site.split("/")[0]:
+        return False
+    if any(domain.endswith(other) for other in THIRD_PARTY_FILE_HOSTS):
+        return True
+    # A state or federal government's file (but not a nation's own .gov or -nsn.gov site).
+    return (host.endswith(".gov") or ".state." in host or host.endswith((".us",))) and "nsn" not in host and "tribe" not in host and "nation" not in host
+
+
+# Addresses a profile lists that are not the nation's own site (a state's tribal relations office).
+NOT_NATION_SITES = {"sd.gov"}
 SKIPPED_DOMAINS = {"facebook.com", "m.facebook.com", "instagram.com", "twitter.com", "x.com", "linkedin.com", "youtube.com"}
 CODE_PUBLISHERS = ("ecode360.com", "municode.com", "codepublishing.com", "amlegal.com", "codelibrary.amlegal.com",
                    "library.municode.com", "law.justia.com", "lexisnexis.com", "westlaw.com")
@@ -171,6 +189,8 @@ def targets(args) -> None:
         skip = ""
         if registered_domain(site.split("/")[0]) in SKIPPED_DOMAINS:
             skip = "social media page"
+        elif site in NOT_NATION_SITES:
+            skip = "a state government's site, not the nation's own"
         elif len(row["nations"]) > 1 and "/" not in site:
             skip = f"shared by {len(row['nations'])} nations (not one nation's own site)"
         rows.append({"site": site, "start": row["start"], "nations": ";".join(row["nations"]),
@@ -320,6 +340,9 @@ class Visit:
             plain = re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", body))
             plain = " ".join(plain.split())
             for sentence in re.split(r"(?<=[.;])\s+", plain):
+                # A run of menu words with no full stop is not a term of use.
+                if len(sentence) > 500:
+                    continue
                 if AUTOMATED.search(sentence) and re.search(r"(?i)\b(not|prohibit|forbid|without)", sentence):
                     self.result["terms_automated"].append(f"{where}: {sentence[:300]}")
                 elif COPYING.search(sentence):
@@ -576,7 +599,7 @@ LINK_KINDS = [
     ("constitution", re.compile(r"\bconstitution", re.I)),
     ("court-rules", re.compile(r"rules of (civil|criminal|appellate|court|evidence|procedure)|court rules|rules of the court", re.I)),
     ("ordinance", re.compile(r"\bordinance", re.I)),
-    ("code", re.compile(r"\bcodes?\b|\btitle[ _-]*[0-9ivx]+\b|\bchapter[ _-]*[0-9]+|codified|law[ _-]and[ _-]order", re.I)),
+    ("code", re.compile(r"\bcodes?\b|\btitle[ _-]*[0-9ivx]+\b|\bchapter[ _-]*[0-9]+|\bch\.?[ _-]*[0-9]+|codified|law[ _-]and[ _-]order", re.I)),
     ("bylaws", re.compile(r"\bby-?\s?laws\b", re.I)),
     ("charter", re.compile(r"\bcharter\b", re.I)),
     ("statute", re.compile(r"\b(act|statute|laws?)\b", re.I)),
@@ -589,6 +612,16 @@ TEXT_KINDS = [
     ("code", re.compile(r"\bcode\b|\btitle\s+[0-9ivx]+\b|\bchapter\s+[0-9]+\b|\bcodified\b", re.I)),
     ("bylaws", re.compile(r"\bby-?\s?laws\b", re.I)),
 ]
+# A file whose own name says it is something else: a report, a form, a letter, election results, an agreement.
+NOT_LAW_NAME = re.compile(
+    r"report|results|letter|newsletter|minutes|agenda|\bforms?\b|application|request|guide|brochure|flyer|handbook|"
+    r"benefits|budget|memorandum|\bmoa\b|\bmou\b|agreement|compact|release of information|notice|presentation|"
+    r"testimony|comments|plan\b|grant|policy|policies|procedures? manual|job|employment|calendar|schedule|directory|"
+    r"officer|position|vacanc|syllabus|opinion|decision|bill\b|senate|house of representatives|\bh\.\s?r\.|\bs\.\s?\d", re.I)
+# A resolution that supports, requests or authorizes something is not a law, whatever words follow.
+NOT_LAW_RESOLUTION = re.compile(r"(?i)resolution|\bres\b|\bcllr\b|ecres", re.I)
+NOT_LAW_RESOLUTION_WORDS = re.compile(r"(?i)support|request|authoriz|apply|application|appoint|approv(e|al|ing) (of )?(the )?(contract|budget|grant|lease|agreement)|honor|recogniz|oppos", re.I)
+STRONG_LAW_NAME = re.compile(r"constitution|\bcode\b|ordinance|statute|\bact\b|\btitle[ _-]*[0-9ivx]+\b|\bchapter[ _-]*[0-9]+|\bch\.?[ _-]*[0-9]+|by-?laws|charter|rules of", re.I)
 NOT_LAW = re.compile(r"newsletter|meeting minutes|agenda|job (description|announcement)|application for|annual report|"
                      r"request for proposals|invitation to bid|press release|budget|audit report|employment opportunit", re.I)
 
@@ -612,6 +645,14 @@ def classify_one(path: Path, link_text: str, url: str) -> tuple[str, str, str]:
                 break
     if not kind:
         kind, why = "code", "listed with the nation's laws; nothing more in its name"
+    if NOT_LAW_RESOLUTION.search(words) and NOT_LAW_RESOLUTION_WORDS.search(words):
+        kind, why = "other", "a resolution that supports, requests or authorizes something"
+    elif re.search(r"(?i)\bbill\b|senate|\bh\.\s?r\.\s?\d|\bs\.\s?\d{2,}", words):
+        kind, why = "other", "a bill in Congress, not the nation's law"
+    elif NOT_LAW_NAME.search(words) and not STRONG_LAW_NAME.search(words):
+        kind, why = "other", "its name says it is another kind of document"
+    elif re.search(r"(?i)resolution", words) and not STRONG_LAW_NAME.search(words) and not re.search(r"(?i)amend|adopt|enact", words):
+        kind, why = "other", "a resolution that names no law"
     if NOT_LAW.search(head[:600]) and kind not in ("constitution", "code", "ordinance"):
         kind, why = "other", "opening text names another kind of document"
     if not head.strip():
@@ -796,7 +837,8 @@ def document_title(row: dict) -> str:
 def file_step(args) -> None:
     out = Path(args.out)
     rows = [row for row in csv.DictReader((out / "classified.csv").open(encoding="utf-8")) if row.get("status") == "done"]
-    keep = [row for row in rows if row.get("kind") in PROFILE_KIND]
+    keep = [row for row in rows if row.get("kind") in PROFILE_KIND and row["site"] not in NOT_NATION_SITES
+            and not third_party_file(row["url"], row["site"])]
     by_sha: dict[str, dict] = {}
     for row in keep:
         item = by_sha.setdefault(row["sha256"], {**row, "links": []})
@@ -830,7 +872,8 @@ def records_step(args) -> None:
     profile_entries: dict[str, list[dict]] = defaultdict(list)
     found_by_nation: dict[str, list[str]] = defaultdict(list)
     for row in rows:
-        if row.get("status") != "done" or row.get("kind") not in PROFILE_KIND or row["sha256"] not in stored:
+        if row.get("status") != "done" or row.get("kind") not in PROFILE_KIND or row["sha256"] not in stored or row["site"] in NOT_NATION_SITES \
+                or third_party_file(row["url"], row["site"]):
             continue
         key = record_key(row)
         if key in written:
@@ -848,9 +891,12 @@ def records_step(args) -> None:
             "file": {"storage_key": stored_row.get("key", stored[row["sha256"]]), "checksum": row["sha256"],
                      "media_type": stored_row.get("media_type") or MEDIA.get(row["extension"], "application/octet-stream"),
                      "bytes": int(stored_row.get("bytes") or row.get("bytes") or 0)},
-            "rights": {"status": "no-permission-needed", "basis": "fact-only",
-                       "basis_note": "A Native nation's own law, published on its website. Facts are recorded from it, and the copy is served on this site (decision record 0031); the nation can ask to have it taken down.",
-                       "redistribution": True},
+            "rights": ({"status": "no-permission-needed", "basis": "fact-only",
+                        "basis_note": "A Native nation's own law, published on its website. Facts are recorded from it, and the copy is served on this site (decision record 0031); the nation can ask to have it taken down.",
+                        "redistribution": True} if stored_row.get("redistribution") == "yes" else
+                       {"status": "no-permission-needed", "basis": "fact-only",
+                        "basis_note": f"A Native nation's own law, published on its website. The same file was already kept from another publisher ({stored_row.get('key', '')}), whose rights note governs the stored copy; facts are recorded from it and the nation's own link is given.",
+                        "redistribution": False}),
             "tribes": nations, "jurisdictions": [{"level": "tribal"}], "topics": ["nation-website-documents"],
             "access": {"open": True, "pull_from": ["free-web"]}, "found_in": [SESSION],
             "notes": (f"Found on the nation's own website: the page {encoded(row['found_on'])} links to it as \"{' '.join(row['link_text'].split())[:150]}\". "
@@ -866,7 +912,7 @@ def records_step(args) -> None:
             profile_entries[nation].append({
                 "kind": PROFILE_KIND[kind], "title": title, "link": encoded(row["url"]), "source": key,
                 "confidence": "medium", "verification": "title-only", "as_of": TODAY, "locator": "link text on the nation's website",
-                "note": "Found on the nation's own website by script (Unverified); the site serves our copy (decision record 0031)."})
+                "note": "Found on the nation's own website by script (Unverified)." + (" The site serves our copy (decision record 0031)." if record["rights"]["redistribution"] else "")})
     added = 0
     for nation, entries in sorted(profile_entries.items()):
         # A nation that publishes its whole code as many files gets one entry per file only for constitutions,

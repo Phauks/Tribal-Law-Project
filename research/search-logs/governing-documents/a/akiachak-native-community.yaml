@@ -14,3 +14,11 @@ searches:
   records:
   - constitution-and-by-laws-of-the-akiachak-native-community-approved-aug-library-of-congress-50061122
   - corporate-charter-of-the-akiachak-native-community-alaska-approved-aug-library-of-congress-50061141
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://akiachak.org/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: not-found
+  reason: Read 5 pages; the site links no constitution, code or ordinance file the script could see.

@@ -345,3 +345,23 @@ review:
 sensitivity:
   tribal_review_required: false
   restricted: false
+governing_documents:
+- kind: constitution
+  title: 1996 Constitution and Bylaws
+  link: https://meherrinnation.org/wp-content/uploads/2026/07/1996-Meherrin-Tribal-Constitution-and-Bylaws.pdf
+  source: meherrin-tribe-of-north-carolina-1996-constitution-and-bylaws-cc9f603f
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (4 titles and ordinances on the nation's website)
+  link: https://meherrinnation.org/history-culture/history/1990-native-american-languages-act-nala/
+  source: meherrin-tribe-of-north-carolina-native-american-languages-act-nala-of-1990-bf5388be
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 4 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).

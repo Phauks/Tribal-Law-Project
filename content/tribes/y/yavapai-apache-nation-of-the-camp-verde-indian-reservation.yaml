@@ -542,6 +542,25 @@ governing_documents:
   verification: title-only
   as_of: '1937'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
+- kind: court-rules
+  title: Rules of Criminal
+  link: https://yavapai-apache.org/wp-content/uploads/2023/03/Rules-of-Criminal-Procedure-7-29-21.pdf
+  source: yavapai-apache-nation-of-the-camp-verde-indian-reservation-rules-of-criminal-99735b27
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (44 titles and ordinances on the nation's website)
+  link: https://yavapai-apache.org/documents/
+  source: yavapai-apache-nation-of-the-camp-verde-indian-reservation-enrollment-code-a3ee690e
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 44 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
