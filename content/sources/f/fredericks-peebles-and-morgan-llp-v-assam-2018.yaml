@@ -1,0 +1,53 @@
+key: fredericks-peebles-and-morgan-llp-v-assam-2018
+kind: state-case
+citation:
+  type: legal_case
+  title: Fredericks Peebles & Morgan LLP v. Assam
+  authority: Nebraska Supreme Court
+  container-title: Neb.
+  volume: '300'
+  page: '670'
+  issued:
+    date-parts:
+    - - 2018
+      - 8
+      - 3
+  URL: https://www.courtlistener.com/opinion/4523532/fredericks-peebles-morgan-llp-v-assam/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/4523532/fredericks-peebles-morgan-llp-v-assam/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: NE
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Published at 300 Neb. 670; 915 N.W.2d 770. Decided by the Nebraska Supreme Court on Aug. 3, 2018. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 5; an AI reader read excerpts and judged it an Indian law case (tribal sovereign immunity bars collection of fees from tribal clients).
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: 'score 5; reader: tribal sovereign immunity bars collection of fees from tribal clients'
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked

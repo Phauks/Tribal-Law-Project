@@ -1,0 +1,50 @@
+key: medina-v-chee-2023
+kind: state-case
+citation:
+  type: legal_case
+  title: Medina v. Chee
+  authority: Arizona Court of Appeals
+  issued:
+    date-parts:
+    - - 2023
+      - 10
+      - 5
+  URL: https://www.courtlistener.com/opinion/9430301/medina-v-chee/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/9430301/medina-v-chee/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: AZ
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Docket 1 CA-CV 22-0709; no reporter citation yet. Decided by the Arizona Court of Appeals on Oct. 5, 2023. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 83, at or above 10, the level kept without a reading.
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: score 83
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked

@@ -160,6 +160,35 @@ argument_timing:
     checksum: 40c012b9b08e37024dce0bdd2da1f73b5c3b1140afb20f34b5fa5fadf668f906
     media_type: application/json
     bytes: 73340
+solicitor_general_briefs:
+- term: 2000
+  docket: "00-189"
+  brief_type: "Merits Stage Brief"
+  caption: "Idaho v. United States - Brief (Merits)"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/idaho-v-united-states-brief-merits
+  link: https://www.justice.gov/osg/media/233621/dl
+  pages: 57
+  file:
+    storage_key: solicitor-general-briefs/2000/00-189-merits-stage-brief-233621.pdf
+    checksum: aeb2a26cb693e8f715007882e8aaba31d1ec13d623943ef230680226a29312a4
+    media_type: application/pdf
+    bytes: 167867
+  review: unverified
+- term: 2000
+  docket: "00-189"
+  brief_type: "Petition Stage Response"
+  caption: "Idaho v. United States - Opposition"
+  source: Office of the Solicitor General, United States Department of Justice
+  page: https://www.justice.gov/osg/brief/idaho-v-united-states-opposition
+  link: https://www.justice.gov/osg/media/233946/dl
+  pages: 27
+  file:
+    storage_key: solicitor-general-briefs/2000/00-189-petition-stage-response-233946.pdf
+    checksum: 5e93a22d929658eabc32ece3ffdc760eab0f4d707465805e4b89b4bc6fc53266
+    media_type: application/pdf
+    bytes: 74649
+  review: unverified
 rights:
   status: no-permission-needed
   basis: us-government-work

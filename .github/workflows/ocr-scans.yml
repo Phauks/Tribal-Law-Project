@@ -1,5 +1,5 @@
 # Reads the served scans whose text is missing or rough with our own OCR, for
-# scripts/law/ocr_scans.py: tesseract and RapidOCR, voted with each scan's
+# scripts/law/ocr_scans.py: tesseract and PaddleOCR (PP-OCRv6 small, through RapidOCR), voted with each scan's
 # text layer. Runs when a branch other than main changes a request file under
 # research/ocr-requests/, or by hand. Uses no secrets: the scans are fetched
 # from the site's own copies and checked against their SHA-256, and the
@@ -62,7 +62,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-deu
-          pip install -q wordfreq==3.1.1 Pillow==12.3.0 PyYAML==6.0.3 rapidocr_onnxruntime==1.2.3
+          pip install -q wordfreq==3.1.1 Pillow==12.3.0 PyYAML==6.0.3 rapidocr==3.10.1 onnxruntime==1.32.0
       - name: Read the shard's scans
         timeout-minutes: 330
         run: python3 scripts/law/ocr_scans.py read --request "${{ needs.plan.outputs.request }}" --shard ${{ matrix.shard }} --out readings
