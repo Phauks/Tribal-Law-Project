@@ -4,7 +4,8 @@
 on the Serial Set's re-read pages: "14.7% misread words is a lot").
 
 Each page is read by scripts/law/ocr_vote.py read_page: tesseract on the page with the show-through removed and as
-scanned, in the page's language, RapidOCR as a second engine, and the scan's own text layer, voted word by word.
+scanned, in the page's language, PaddleOCR (PP-OCRv6, through RapidOCR) as a second engine that also turns sideways
+pages upright, and the scan's own text layer, voted word by word.
 
 Two kinds of work, both listed in one request file:
 
@@ -340,7 +341,7 @@ def write(args: argparse.Namespace) -> None:
             row.update({
                 "key": target, "bytes": str(len(data)), "sha256": digest, "media_type": "text/plain", "topic": pdf["topic"],
                 "title": f"{pdf['title'] or pdf['key']} (text from the scan)", "nations": pdf["nations"],
-                "obtained": f"OCR of the served scan {pdf['key']} (tesseract and RapidOCR, voted with the scan's text layer) by {TOOL}, {today}",
+                "obtained": f"OCR of the served scan {pdf['key']} (tesseract and PaddleOCR, voted with the scan's text layer) by {TOOL}, {today}",
                 "link": pdf["link"], "captured": today, "records": pdf["records"], "record_kinds": pdf["record_kinds"],
                 "derived_from": pdf["key"], "rights": pdf["rights"], "redistribution": pdf["redistribution"], "keep_local": "no",
                 "orphan": pdf["orphan"],
@@ -399,7 +400,7 @@ def write(args: argparse.Namespace) -> None:
             counts["upload check failed"] += 1
             continue
         row = by_key.pop(text_key)
-        note = f"; {len(replaced)} pages re-read by our OCR (tesseract and RapidOCR, voted with the text layer) by {TOOL}, {today}"
+        note = f"; {len(replaced)} pages re-read by our OCR (tesseract and PaddleOCR, voted with the text layer) by {TOOL}, {today}"
         row.update({"key": new_key, "bytes": str(len(data)), "sha256": digest, "obtained": row["obtained"].split("; ")[0] + note})
         by_key[new_key] = row
         counts["texts updated"] += 1
