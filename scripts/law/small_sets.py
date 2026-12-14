@@ -22,7 +22,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import re
 import subprocess
@@ -36,7 +35,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 LIST = ROOT / "research/data-roadmap/small-sets.yaml"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-24-data-roadmap-first-sets"
 TODAY = "2026-11-24"
@@ -148,7 +150,7 @@ def file(args) -> None:
 
 def copies_by_hash() -> dict[str, dict]:
     copies = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         copies.setdefault(row["sha256"], {"storage_key": row["key"], "checksum": row["sha256"],
                                           "media_type": row["media_type"], "bytes": int(row["bytes"])})
     return copies

@@ -42,7 +42,6 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import csv
 import datetime as dt
 import json
 import re
@@ -55,7 +54,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-26-federal-register-indian-affairs"
 SCRIPT = "scripts/law/federal_register_documents.py"
@@ -116,7 +118,7 @@ def listing(office: str, year: int) -> list[dict]:
 def stored_by_number() -> dict[str, dict]:
     """PDFs of Federal Register documents already in the bucket, by document number."""
     stored = {}
-    for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if not row["key"].endswith(".pdf") or row["redistribution"] != "yes":
             continue
         for link in row["link"].split():

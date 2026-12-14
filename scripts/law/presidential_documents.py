@@ -35,7 +35,6 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import csv
 import datetime as dt
 import hashlib
 import json
@@ -49,7 +48,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-26-presidential-documents"
 SCRIPT = "scripts/law/presidential_documents.py"
@@ -234,7 +236,7 @@ def records(args) -> None:
     # Three 1994 documents have no PDF on GovInfo; their records link the Federal Register's page and have no stored copy.
     documents = json.loads((work / "documents.json").read_text(encoding="utf-8"))
     copies = {row["sha256"]: {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
-              for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8"))}
+              for row in capture_index.read_rows()}
     existing = existing_keys()
     names = NationNames()
     written = kept = 0

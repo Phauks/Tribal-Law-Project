@@ -16,6 +16,7 @@ import type { ReadingLinks } from '../reading-links.ts';
 import type { StoryRecord } from '../story-visibility.ts';
 import { imageMayBeShown, type OfficialImageRecord, type ServableImage } from '../official-images.ts';
 import { parseCsv } from '../csv.ts';
+import { readCaptureIndex } from './capture-index.ts';
 import { copiesByLink, copyPreference, linkForMatching, servedMediaTypes, type PublicCopy } from '../public-copies.ts';
 import type { RecordBox } from '../essays/record-boxes.ts';
 import { applyRecordText, type RecordTextWords } from '../record-text.ts';
@@ -24,6 +25,11 @@ export const repositoryRoot = path.resolve(process.cwd(), '..');
 
 function readText(relativePath: string): string {
 	return readFileSync(path.join(repositoryRoot, relativePath), 'utf8').normalize('NFC');
+}
+
+/** Every row of the capture index (research/capture-index/, a folder of shards), in key order. Empty when the index is missing. Read afresh each time and not kept: the rows take hundreds of megabytes, and each caller keeps only what it needs. */
+function captureIndexRows(): Record<string, string>[] {
+	return readCaptureIndex(repositoryRoot);
 }
 
 function readYaml<Record>(relativePath: string): Record {
@@ -641,8 +647,7 @@ function isWithheld(copy: PublicCopy): boolean {
  */
 function indexedCopies(): PublicCopy[] {
 	if (!indexedCopyCache) {
-		const indexPath = 'research/capture-index.csv';
-		const rows = existsSync(path.join(repositoryRoot, indexPath)) ? parseCsv(readText(indexPath)) : [];
+		const rows = captureIndexRows();
 		const namesReplaced = redactedOpinionKeys();
 		const charsets = copyCharsets();
 		const pages = copyPageCounts();
@@ -714,11 +719,11 @@ const opinionTopics = new Set(['state-court-opinions', 'caselaw-access-project',
  * document.
  */
 export function copyMoves(): Record<string, string> {
-	const indexPath = 'research/capture-index.csv';
-	if (!existsSync(path.join(repositoryRoot, indexPath))) return {};
+	const rows = captureIndexRows();
+	if (!rows.length) return {};
 	const served = copiesByLink(withoutSharedStatuteLinks(publicCopies()));
 	const moves: Record<string, string> = {};
-	for (const row of parseCsv(readText(indexPath))) {
+	for (const row of rows) {
 		if (row.media_type !== 'text/html' || row.derived_from || opinionTopics.has(row.topic)) continue;
 		for (const link of row.link.split(/\s+/)) {
 			const matching = linkForMatching(link);
@@ -849,9 +854,7 @@ export function storedStatuteText(recordKey: string): PublicCopy | undefined {
 
 /** The SHA-256 of every file in the capture index, for the source watch's known-identifiers index (src/lib/server/watch/known-build.ts). */
 export function captureIndexSha256s(): string[] {
-	const indexPath = 'research/capture-index.csv';
-	if (!existsSync(path.join(repositoryRoot, indexPath))) return [];
-	return parseCsv(readText(indexPath))
+	return captureIndexRows()
 		.map((row) => row.sha256)
 		.filter((sha256) => /^[0-9a-f]{64}$/.test(sha256 ?? ''));
 }

@@ -23,10 +23,10 @@ Page numbers (#p282) and footnote links inside the page are kept as they are.
 
 from __future__ import annotations
 
-import csv
 import html
 import json
 import re
+import sys
 import urllib.parse
 from collections import Counter
 from pathlib import Path
@@ -35,7 +35,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "content" / "sources"
-CAPTURE_INDEX = ROOT / "research" / "capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 REPORTERS = ROOT / "research" / "tribal-court-opinions" / "cap-reporters.json"
 CASE_LAW_VIEWER = "https://case.law/caselaw/"
 COPY_TOPICS = {"caselaw-access-project", "state-court-opinions", "federal-court-opinions"}
@@ -122,15 +125,14 @@ class CitationLinks:
                     self.by_path.setdefault("/".join(match.groups()), link)
 
     def _read_copies(self) -> None:
-        with open(CAPTURE_INDEX, newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                if row["topic"] not in COPY_TOPICS or row["media_type"] != "text/html" or row["redistribution"] != "yes":
-                    continue
-                parts = row["key"].removesuffix(".html").split("/")
-                if len(parts) != 4:
-                    continue
-                path = "/".join(parts[1:])  # the Project's own path: reporter/volume/case
-                self.by_path.setdefault(path, "/copies/view/" + urllib.parse.quote(row["key"]))
+        for row in capture_index.read_rows():
+            if row["topic"] not in COPY_TOPICS or row["media_type"] != "text/html" or row["redistribution"] != "yes":
+                continue
+            parts = row["key"].removesuffix(".html").split("/")
+            if len(parts) != 4:
+                continue
+            path = "/".join(parts[1:])  # the Project's own path: reporter/volume/case
+            self.by_path.setdefault(path, "/copies/view/" + urllib.parse.quote(row["key"]))
 
     def target(self, cite: str, paths: list[str]) -> tuple[str, str | None]:
         """("ours" | "external" | "text", link) for one citation."""

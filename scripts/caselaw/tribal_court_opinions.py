@@ -18,7 +18,7 @@ without restriction in March 2024), and writes:
   the repository.
 
 With --file-captures, the script also files two kinds of capture in the R2
-bucket and the capture index (research/capture-index.csv):
+bucket and the capture index (research/capture-index/):
 
 - each volume zip, as a private archive (redistribution "no");
 - each opinion as its own web page, caselaw-access-project/<reporter>/<volume>/<case>.html,
@@ -67,7 +67,10 @@ FOLDER = ROOT / "research" / "tribal-court-opinions"
 SETTINGS = FOLDER / "sources.yaml"
 SOURCES = ROOT / "content" / "sources"
 TRIBES = ROOT / "content" / "tribes"
-CAPTURE_INDEX = ROOT / "research" / "capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 CAPTURE_TOPIC = "caselaw-access-project"
 OPINION_FIELDS = ["case_id", "citation", "other_citations", "name", "decision_date", "court", "nations",
                   "docket_number", "words", "topics", "reporter", "volume", "copy_key", "volume_key", "link"]
@@ -129,8 +132,7 @@ def filed_captures() -> dict[str, str]:
     """SHA-256 -> capture key, from the capture index."""
     if not CAPTURE_INDEX.exists():
         return {}
-    with CAPTURE_INDEX.open(encoding="utf-8", newline="") as handle:
-        return {row["sha256"]: row["key"] for row in csv.DictReader(handle)}
+    return {row["sha256"]: row["key"] for row in capture_index.read_rows()}
 
 
 def file_capture(zip_path: Path, reporter: dict, volume: dict, captures: Path, filed: dict[str, str]) -> str:

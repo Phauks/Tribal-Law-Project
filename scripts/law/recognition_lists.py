@@ -26,7 +26,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import re
 import subprocess
@@ -38,7 +37,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "research/raw/2026-11-24/recognition-lists.json"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-24-federal-recognition-lists"
 TODAY = "2026-11-24"
@@ -179,7 +181,7 @@ def file(args) -> None:
     sys.path.insert(0, str(ROOT / "scripts/captures"))
     import mirror_captures  # noqa: E402
 
-    filed = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    filed = {row["key"] for row in capture_index.read_rows()}
     for item in plan():
         local = Path(args.work) / "pdf" / item["local"]
         if f"recognition-lists/{item['key']}.pdf" in filed or not local.exists():
@@ -194,7 +196,7 @@ def file(args) -> None:
 def stored_copies() -> dict[str, dict]:
     """Stored copies by record key: this script's, and a list's PDF filed earlier for its record (such as the 2026 list under govinfo/)."""
     copies = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         block = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
         if row["key"].startswith("recognition-lists/"):
             copies[Path(row["key"]).stem] = block

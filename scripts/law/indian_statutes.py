@@ -64,7 +64,10 @@ import yaml  # noqa: E402
 GAP_LIST = ROOT / "research/data-roadmap/2026-12-13-corpus-gaps/statutes-at-large-not-held.csv"
 MANIFEST = ROOT / "research/acquisition/statutes-at-large/manifest.csv"
 RAW = ROOT / "research/raw/2026-12-13/indian-statutes.json"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-12-13-indian-statutes"
 REVIEW = ROOT / "research/acquisition/statutes-at-large/not-written.csv"
@@ -187,7 +190,7 @@ def stored_copies() -> dict[str, dict]:
     """The stored copy of each granule: its own file, or a stored file with the same bytes (GovInfo serves a few
     granules as one PDF, which the bucket keeps once)."""
     copies, by_digest = {}, {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         copy = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
         by_digest.setdefault(row["sha256"], copy)
         match = re.search(r"(STATUTE-\d+-Pg[0-9A-Za-z-]+)\.pdf$", row["key"])
