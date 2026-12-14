@@ -425,6 +425,25 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.nooksacktribe.org/wp-content/uploads/2011/11/2016_02_04_11_28_33.pdf)
     returned HTTP 404, so it is not recorded.'
+- kind: court-rules
+  title: Title 10 – Tribal Court System and Court Rules
+  link: https://eadn-wc04-17114753.nxedge.io/wp-content/uploads/2025/11/Title-10-3.7.23-reso-23-034.pdf
+  source: nooksack-indian-tribe-title-10-tribal-court-system-and-court-rules-de7cf574
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (32 titles and ordinances on the nation's website)
+  link: https://nooksacktribe.org/nooksack-tribal-court/laws-ordinances/laws-ordinances/
+  source: nooksack-indian-tribe-title-2-records-act-0d0b9955
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 32 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

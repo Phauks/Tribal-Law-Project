@@ -532,6 +532,25 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.yuroktribe.org/government/councilsupport/YurokTribeOrdinances.htm)
     returned HTTP 404, so it is not recorded.'
+- kind: constitution
+  title: The Constitution of the
+  link: https://www.yuroktribe.org/_files/ugd/23c897_c0e0fcc446c042e1ac1c93f9d2cc7fa7.pdf
+  source: yurok-tribe-of-the-yurok-reservation-the-constitution-of-the-5386db5c
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (7 titles and ordinances on the nation's website)
+  link: https://www.yuroktribe.org/reports-and-publications
+  source: yurok-tribe-of-the-yurok-reservation-enrollment-ordinance-d548275a
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 7 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Yurok Justice Center

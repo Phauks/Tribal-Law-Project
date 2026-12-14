@@ -525,6 +525,34 @@ governing_documents:
   as_of: '2022'
   locator: Oklahoma section, entry 'Comanche Nation of Oklahoma'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
+- kind: court-rules
+  title: Rules of Appellate Procedure
+  link: https://www.comanchenation.com/sites/default/files/fileattachments/government/page/5648/comanche_nation_rules_of_appellate_procedure.pdf
+  source: comanche-nation-rules-of-appellate-procedure-d8d433e9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: court-rules
+  title: Rules of Appellate Procedures
+  link: https://www.comanchenation.com/sites/default/files/fileattachments/government/page/2269/comanche_nation_rules_of_appellate_procedure_1.pdf
+  source: comanche-nation-rules-of-appellate-procedures-d8d433e9
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (27 titles and ordinances on the nation's website)
+  link: https://www.comanchenation.com/government/page/tribal-codes-and-ordinances
+  source: comanche-nation-election-ordinance-amended-08-02-25-a2b2d44e
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 27 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

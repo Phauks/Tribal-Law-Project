@@ -666,6 +666,34 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.cherokee.org/Portals/AttorneyGeneral/Users/213/13/213/Word%20Searchable%20Full%20Code.pdf?ver=2015-10-22-083614-130)
     returned HTTP 404, so it is not recorded.'
+- kind: constitution
+  title: Estimated Cost of Constitutional Convention Special Election
+  link: https://www.cherokee.gov/media/4x4p4cfz/memo-estimated-cost-of-constitutional-convention-special-election-final.pdf
+  source: cherokee-nation-estimated-cost-of-constitutional-convention-specia-e2ae2e10
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: corporate-charter
+  title: Advising Intent to Terminate ᏧᎾᏕᎶᏆᏍᏗ Public School Charter
+  link: https://www.cherokee.gov/media/houfbgjw/memoadminmemoimmersioncharterchfinal20260506.pdf
+  source: cherokee-nation-advising-intent-to-terminate-public-school-charter-7b3fcec1
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (13 titles and ordinances on the nation's website)
+  link: https://www.cherokee.gov/our-government/gaming-commission/statutes-and-regulations/
+  source: cherokee-nation-indian-child-welfare-act-57bfac57
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 13 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

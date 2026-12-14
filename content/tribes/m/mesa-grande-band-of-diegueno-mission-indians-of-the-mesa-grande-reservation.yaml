@@ -404,6 +404,24 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Code'' as: "At tribe''s website
     .". Link check 2026-11-21: the link the source gives (http://nebula.wsimg.com/567372326ed4e1609fdb030cdc02abfc?AccessKeyId=90E638307C2FCCDC5F73&disposition=0&alloworigin=1)
     returned HTTP 404, so it is not recorded.'
+- kind: court-rules
+  title: Tribal Court Rules
+  link: https://www.mesagrandeband-nsn.gov/wp-content/uploads/Mesa-Grande-Tribal-Court-Rules9194276.2.pdf
+  source: mesa-grande-band-of-diegueno-mission-indians-of-the-mesa-gra-tribal-court-rules-ec394bc4
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Judicial Ordinance
+  link: https://www.mesagrandeband-nsn.gov/wp-content/uploads/Mesa-Grande-Judicial-Ordinance9053693.3.pdf
+  source: mesa-grande-band-of-diegueno-mission-indians-of-the-mesa-gra-judicial-ordinance-5ff069b8
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

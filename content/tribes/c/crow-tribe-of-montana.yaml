@@ -625,6 +625,34 @@ governing_documents:
   locator: Montana section, entry 'Crow Tribe'
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the site did not respond.'
+- kind: constitution
+  title: The Crow Constitution and ​By-Laws of 2001
+  link: http://www.crow-nsn.gov/uploads/1/5/6/0/15609006/2001-constitution.pdf
+  source: crow-tribe-of-montana-the-crow-constitution-and-by-laws-of-2001-e49e7f07
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: constitution
+  title: here
+  link: http://www.crow-nsn.gov/uploads/1/5/6/0/15609006/constitution___by-laws_of_the_crow_tribe_of_indians.pdf
+  source: crow-tribe-of-montana-here-9899119d
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: link text on the nation's website
+  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Tribal code (33 titles and ordinances on the nation's website)
+  link: http://www.crow-nsn.gov/crow-lawspolicies.html
+  source: crow-tribe-of-montana-rules-of-order-a4277acc
+  confidence: medium
+  verification: title-only
+  as_of: '2026-12-14'
+  locator: page of the nation's website that lists the code
+  note: The page links 33 code titles and ordinances, each kept as its own record (found by script, Unverified);
+    the site serves our copies (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court

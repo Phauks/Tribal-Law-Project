@@ -1,0 +1,37 @@
+profile: content/tribes/m/minnesota-chippewa-tribe.yaml
+topic: governing-documents
+status: found
+last_searched: '2026-12-13'
+searches:
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: library-of-congress
+  address: https://tile.loc.gov/storage-services/service/ll/llscd/ (items on research/harvard-resources/library-of-congress-items-not-in-our-records.csv)
+  query: Constitutions, bylaws and corporate charters dated 1934 or later (scripts/constitutions/library_of_congress_constitutions.py)
+  outcome: found
+  reason: Kept 2 printed constitution or charter files from the Library of Congress's law collection.
+  records:
+  - constitution-and-bylaws-of-the-minnesota-chippewa-tribe-minnesota-appr-library-of-congress-36026761
+  - corporate-charter-of-the-minnesota-chippewa-tribe-of-the-consolidated-library-of-congress-38026308
+- date: '2026-12-13'
+  searched_by: Claude (AI assistant)
+  method: script
+  place_kind: nation-website
+  address: https://mnchippewatribe.org/
+  query: Links to constitutions, bylaws, charters, codes, ordinances and court rules, up to 150 pages (scripts/law/nation_site_documents.py)
+  outcome: found
+  reason: Read 116 pages; kept 12 governing documents the site links to.
+  records:
+  - minnesota-chippewa-tribe-2026-election-ordinance-772864e9
+  - minnesota-chippewa-tribe-chapter-1-anishinaabe-akiing-cccc3ae7
+  - minnesota-chippewa-tribe-chapter-2-treaties-and-international-law-b04a498a
+  - minnesota-chippewa-tribe-chapter-3-methodology-0faeb919
+  - minnesota-chippewa-tribe-chapter-5-cumulative-impacts-2ed8f7d8
+  - minnesota-chippewa-tribe-chapter-6-conclusions-and-recommendations-7f4e03c8
+  - minnesota-chippewa-tribe-enrollment-ordinance-f794b37d
+  - minnesota-chippewa-tribe-learn-more-2115d64c
+  - minnesota-chippewa-tribe-mctlandordinance3-b5f950ef
+  - minnesota-chippewa-tribe-mctlandordinance8-e4e38be9
+  - minnesota-chippewa-tribe-ordinance-19-chemical-dependency-license-applicati-769bf78b
+  - minnesota-chippewa-tribe-resolution-116-03-9848414f
