@@ -890,12 +890,13 @@ def records_step(args) -> None:
     profile_entries: dict[str, list[dict]] = defaultdict(list)
     found_by_nation: dict[str, list[str]] = defaultdict(list)
     already_by_nation: Counter = Counter()
+    written_links: set[str] = set()  # one record per address, even when two sites (or http and https) link it
     for row in rows:
         if row.get("status") != "done" or row.get("kind") not in PROFILE_KIND or row["sha256"] not in stored or row["site"] in NOT_NATION_SITES \
                 or third_party_file(row["url"], row["site"]):
             continue
         key = record_key(row)
-        if key in written:
+        if key in written or bare(row["url"]) in written_links:
             continue
         if bare(row["url"]) in cited:
             for nation in row["nations"].split(";"):
@@ -930,6 +931,7 @@ def records_step(args) -> None:
         }
         write_source(record)
         written[key] = record
+        written_links.add(bare(row["url"]))
         for nation in nations:
             found_by_nation[nation].append(key)
             profile_entries[nation].append({
