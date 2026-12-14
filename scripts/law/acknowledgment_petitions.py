@@ -48,7 +48,6 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import csv
 import hashlib
 import html
 import json
@@ -62,7 +61,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPTURE_INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+CAPTURE_INDEX = capture_index.INDEX
 SOURCES = ROOT / "content/sources"
 SESSION = "2026-11-26-acknowledgment-petitions"
 SCRIPT = "scripts/law/acknowledgment_petitions.py"
@@ -272,7 +274,7 @@ def records(args) -> None:
     petitions = json.loads((work / "petitions.json").read_text(encoding="utf-8"))
     names = NationNames()
     copies = {}
-    for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         copies[row["sha256"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     # Petitions decided together (the three Southeastern Cherokee Confederacy groups) link one finding: each keeps a record, listing the others.
     by_link: dict[str, list[str]] = {}
@@ -443,7 +445,7 @@ def link(args) -> None:
             if address:
                 by_address[address.lower()] = key
     copies = {}
-    for row in csv.DictReader(CAPTURE_INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         if row["key"].startswith("acknowledgment/"):
             for address in row["link"].split():
                 copies.setdefault(address, {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])})

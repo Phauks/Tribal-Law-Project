@@ -50,7 +50,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "content/sources"
 RESEARCH = ROOT / "research/historic-nation-laws"
-INDEX = ROOT / "research/capture-index.csv"
+sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+import capture_index  # noqa: E402
+
+INDEX = capture_index.INDEX
 LIBRARY_LIST = ROOT / "research/harvard-resources/library-of-congress-items-not-in-our-records.csv"
 SESSION = "2026-11-27-historic-nation-laws"
 SCRIPT = "scripts/law/historic_nation_laws.py"
@@ -248,7 +251,7 @@ def file(args) -> None:
 
     work = Path(args.work)
     volumes = json.loads((work / "volumes.json").read_text(encoding="utf-8"))
-    known = {row["key"] for row in csv.DictReader(INDEX.open(encoding="utf-8"))}
+    known = {row["key"] for row in capture_index.read_rows()}
     for volume in volumes:
         if not volume["file"] or stored_key(volume) in known:
             continue
@@ -262,7 +265,7 @@ def file(args) -> None:
 
 def copies() -> dict[str, dict]:
     out = {}
-    for row in csv.DictReader(INDEX.open(encoding="utf-8")):
+    for row in capture_index.read_rows():
         out[row["key"]] = {"storage_key": row["key"], "checksum": row["sha256"], "media_type": row["media_type"], "bytes": int(row["bytes"])}
     return out
 
