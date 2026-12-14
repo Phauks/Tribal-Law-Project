@@ -467,13 +467,24 @@ function isEarlySerialSet(record: SourceRecord): boolean {
 }
 
 /**
- * The Congressional Serial Set's documents on American Indians and Alaska Natives, 1817-1899: those in the University of
- * Oklahoma's index (scripts/law/serial_set.py) and the reports on Indian affairs scripts/law/congressional_documents.py
- * found, each with its citation. They are listed here rather than among the committee reports and documents.
+ * The Congressional Serial Set's documents on American Indians and Alaska Natives: those in the University of Oklahoma's
+ * index, 1817-1899 (scripts/law/serial_set.py), the reports on Indian affairs before 1900 scripts/law/congressional_documents.py
+ * found, and the Serial Set documents of every year GovInfo holds with Native titles (scripts/law/serial_set_govinfo.py),
+ * each with its citation. They are listed here rather than among the committee reports and documents.
  */
 function serialSetDocuments(): CollectionItem[] {
 	// The Type column lets a reader narrow the list to one kind of paper, such as memorials or letters (Dec. 14, 2026).
 	return [...sources().values()].filter(isEarlySerialSet).map((record) => sourceItem(record, documentTypeLabel(record.legislative?.document_type) ?? genreOf(record)));
+}
+
+/**
+ * The Congressional Record's days and items that name the bill of an Act we hold together with Native people, 1883 on
+ * (scripts/law/floor_debate.py), each with its citation; an Act's page lists its own under Legislative history.
+ */
+function floorDebate(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'congressional-document' && (record.topics ?? []).includes('floor-debate'))
+		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
 }
 
 function nationNameOf(): (id: string) => string {
@@ -617,7 +628,8 @@ export const collections: Collection[] = [
 	{ identifier: 'federal-acknowledgment', search: { group: 'law', label: 'Acknowledgment document' }, title: 'Federal Acknowledgment Petitions', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: acknowledgmentDocuments },
 	{ identifier: 'solicitor-opinions', search: { group: 'law', label: 'Solicitor’s opinion' }, title: 'Solicitor’s Opinions', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['federal-agency-document'], items: solicitorOpinions },
 	{ identifier: 'indian-affairs-films', search: { group: 'law', label: 'Indian Affairs film or recording' }, title: 'Indian Affairs Films and Recordings', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: indianAffairsFilms },
-	{ identifier: 'serial-set', search: { group: 'law', label: 'Serial Set document' }, title: 'Congressional Serial Set, 1817–1899', group: 'Federal law', detailHeader: 'Type', sourceKinds: ['congressional-document'], items: serialSetDocuments },
+	{ identifier: 'serial-set', search: { group: 'law', label: 'Serial Set document' }, title: 'Congressional Serial Set', group: 'Federal law', detailHeader: 'Type', sourceKinds: ['congressional-document'], items: serialSetDocuments },
+	{ identifier: 'floor-debate', search: { group: 'law', label: 'Floor debate' }, title: 'Floor Debate (Congressional Record)', group: 'Federal law', detailHeader: 'Citation', sourceKinds: ['congressional-document'], items: floorDebate },
 	{ identifier: 'national-indian-gaming-commission', search: { group: 'law', label: 'Gaming Commission document' }, title: 'Gaming Commission Opinions and Actions', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: gamingCommissionDocuments },
 	{
 		identifier: 'water-rights-settlements',
