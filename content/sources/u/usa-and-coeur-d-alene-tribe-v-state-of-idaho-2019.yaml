@@ -1,0 +1,57 @@
+key: usa-and-coeur-d-alene-tribe-v-state-of-idaho-2019
+kind: state-case
+citation:
+  type: legal_case
+  title: USA & Coeur d'Alene Tribe v. State of Idaho
+  authority: Idaho Supreme Court
+  issued:
+    date-parts:
+    - - 2019
+      - 9
+      - 5
+  URL: https://www.courtlistener.com/opinion/4658821/usa-coeur-dalene-tribe-v-state-of-idaho/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/4658821/usa-coeur-dalene-tribe-v-state-of-idaho/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+tribes:
+- coeur-dalene-tribe
+nations_in_case:
+  checked: '2026-12-13'
+  named:
+  - nation: coeur-dalene-tribe
+    named_as: Alene Tribe
+    role: party
+    historical: true
+    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+jurisdictions:
+- level: state
+  state: ID
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Docket 45381/82/83/84; no reporter citation yet. Decided by the Idaho Supreme Court on Sept. 5, 2019. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 100, at or above 10, the level kept without a reading.
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: score 100
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 1 matched, 0 not linked

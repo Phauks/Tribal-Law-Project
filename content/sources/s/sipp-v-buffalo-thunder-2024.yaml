@@ -1,0 +1,50 @@
+key: sipp-v-buffalo-thunder-2024
+kind: state-case
+citation:
+  type: legal_case
+  title: Sipp v. Buffalo Thunder
+  authority: Supreme Court of New Mexico
+  issued:
+    date-parts:
+    - - 2024
+      - 1
+      - 16
+  URL: https://www.courtlistener.com/opinion/10701742/sipp-v-buffalo-thunder/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 13
+original_link: https://www.courtlistener.com/opinion/10701742/sipp-v-buffalo-thunder/
+retrieved: '2026-12-13'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-13'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-13'
+  named: []
+jurisdictions:
+- level: state
+  state: NM
+topics:
+- state-court-indian-law
+found_in:
+- 2026-12-13-state-court-opinions-courtlistener
+notes: Docket S-1-SC-39169; no reporter citation yet. Decided by the Supreme Court of New Mexico on Jan. 16, 2024. Found by scripts/caselaw/courtlistener_federal_opinions.py and scripts/caselaw/state_court_opinions.py in CourtListener's bulk files, with an Indian law term score of 55, at or above 10, the level kept without a reading.
+review:
+  status: unverified
+  by: scripts/caselaw/state_court_opinions.py
+  date: '2026-12-13'
+  checks:
+  - check: 'Indian law case: the term score and, below the score kept without a reading, an AI reader''s judgment of excerpts'
+    result: agree
+    detail: score 55
+  - check: Nations named in the caption, matched to nation records by name
+    result: agree
+    detail: 0 matched, 0 not linked
