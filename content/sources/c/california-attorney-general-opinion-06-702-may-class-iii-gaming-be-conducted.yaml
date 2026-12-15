@@ -1,0 +1,48 @@
+key: california-attorney-general-opinion-06-702-may-class-iii-gaming-be-conducted
+kind: state-agency-document
+citation:
+  type: report
+  title: May Class III gaming be conducted on individual "allotment land" or "trust land" held in the name of individual Indians outside the boundaries of an Indian reservation or on land upon which a tribal government did not exercise governmental power until after 1988?
+  author:
+  - literal: California Attorney General
+  genre: Attorney general opinion
+  number: 06-702
+  issued:
+    date-parts:
+    - - 2006
+      - 11
+      - 15
+  URL: https://oag.ca.gov/system/files/opinions/pdfs/06-702.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://oag.ca.gov/system/files/opinions/pdfs/06-702.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the California Attorney General''s yearly index of opinions (oag.ca.gov/opinions/yearly-index), which gives each opinion''s number, the question asked, the conclusion and the date. The listing prints: Summary: Question: May Class III gaming be conducted on individual "allotment land" or "trust land" held in the name of individual Indians outside the boundaries of an Indian reservation or on land upon which a tribal government did not exercise governmental power until after 1988? Conclusion: Class III gaming may be conducted on “allotment land” or “trust land” held in the name of individual Indians outside the boundaries of an Indian reservation or on land upon which a tribal government did not exercise governmental power until after 1988 under limited circumstances.; Official citation: 89 Ops.Cal.Atty.Gen. 252. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indians; indian; tribal; reservation. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indians; indian; tribal; reservation; the opinion''s text was not read'

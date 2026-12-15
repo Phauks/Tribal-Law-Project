@@ -124,7 +124,8 @@ const kindLabels: Record<string, string> = {
 	'executive-order': 'Executive order',
 	'intergovernmental-agreement': 'Treaty',
 	'state-statute': 'State statute',
-	'state-regulation': 'State regulation'
+	'state-regulation': 'State regulation',
+	'state-agency-document': 'State agency document'
 };
 
 const dateLabels: Record<string, string> = {
@@ -136,14 +137,15 @@ const dateLabels: Record<string, string> = {
 	'executive-order': 'Signed',
 	'intergovernmental-agreement': 'Signed',
 	'state-statute': 'Enacted',
-	'state-regulation': 'Adopted'
+	'state-regulation': 'Adopted',
+	'state-agency-document': 'Issued'
 };
 
 /** How a state statute or rule section bears on Native nations (schemas/source.schema.json, state_law.relevance). */
 const relevanceLabels: Record<string, string> = { core: 'Core', incidental: 'Incidental' };
 
-/** A state statute or a state administrative rule (scripts/law/state_statutes/, scripts/law/state_rules/). */
-const isStateLaw = (record: SourceRecord) => record.kind === 'state-statute' || record.kind === 'state-regulation';
+/** A state statute, a state administrative rule or a state agency's document such as an attorney general opinion (scripts/law/state_statutes/, scripts/law/state_rules/, scripts/law/state_attorney_general_opinions.py). */
+const isStateLaw = (record: SourceRecord) => record.kind === 'state-statute' || record.kind === 'state-regulation' || record.kind === 'state-agency-document';
 
 /** Every federal law, treaty and order with a record, the laws that get a page. */
 export function lawKeys(): string[] {
@@ -258,7 +260,7 @@ function lawContent(key: string): LawPage {
 		{ field: 'state', label: 'State', items: isStateLaw(record) ? stateNamesOf(record).map((text) => ({ text })) : [] },
 		{ field: 'indian-law', label: 'Indian law', items: record.state_law ? [{ text: relevanceLabels[record.state_law.relevance] ?? record.state_law.relevance }] : [] },
 		{ field: 'act', label: 'Act', items: record.state_law?.act ? [{ text: record.state_law.act }] : [] },
-		{ field: 'agency', label: 'Agency', items: record.kind === 'federal-agency-document' ? (record.citation.author ?? []).flatMap((author) => (author.literal ? [{ text: author.literal }] : [])) : [] },
+		{ field: 'agency', label: 'Agency', items: record.kind === 'federal-agency-document' || record.kind === 'state-agency-document' ? (record.citation.author ?? []).flatMap((author) => (author.literal ? [{ text: author.literal }] : [])) : [] },
 		...legislativeFacts(record),
 		{ field: 'number', label: 'Number', items: number ? [{ text: number }] : [] },
 		// A chapter of the Code is dated by the edition it was read from, not enacted on one day.

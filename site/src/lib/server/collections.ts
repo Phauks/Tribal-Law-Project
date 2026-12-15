@@ -312,9 +312,15 @@ function treaties(): CollectionItem[] {
 const stateStatutes = () => stateLaw('state-statute');
 const stateRegulations = () => stateLaw('state-regulation');
 
-function stateLaw(kind: string): CollectionItem[] {
+/** State attorney general opinions on Indian affairs, kind state-agency-document with the genre "Attorney general opinion", each with its state (scripts/law/state_attorney_general_opinions.py). */
+const stateAttorneyGeneralOpinions = () => stateLaw('state-agency-document', (record) => (record.citation as { genre?: string }).genre === 'Attorney general opinion');
+
+/** Reports of state Indian affairs commissions and offices, and state agencies' tribal consultation and government-to-government reports: kind state-agency-document with any genre but "Attorney general opinion", each with its state (scripts/law/state_indian_affairs_reports.py). */
+const stateIndianAffairsReports = () => stateLaw('state-agency-document', (record) => (record.citation as { genre?: string }).genre !== 'Attorney general opinion');
+
+function stateLaw(kind: string, keep: (record: SourceRecord) => boolean = () => true): CollectionItem[] {
 	return [...sources().values()]
-		.filter((record) => kindOf(record) === kind)
+		.filter((record) => kindOf(record) === kind && keep(record))
 		.map((record) => {
 			const short = (record.citation as { 'title-short'?: string })['title-short'];
 			const states = ((record as SourceRecord & { jurisdictions?: { level?: string; state?: string }[] }).jurisdictions ?? []).flatMap((entry) => (entry.level === 'state' && entry.state ? [stateName(entry.state)] : []));
@@ -681,6 +687,8 @@ export const collections: Collection[] = [
 	// State law
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
 	{ identifier: 'state-regulations', search: { group: 'law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
+	{ identifier: 'state-attorney-general-opinions', search: { group: 'law', label: 'State attorney general opinion' }, title: 'State Attorney General Opinions', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateAttorneyGeneralOpinions, breakdown: stateBreakdown },
+	{ identifier: 'state-indian-affairs-reports', search: { group: 'law', label: 'State Indian affairs report' }, title: 'State Indian Affairs Reports', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateIndianAffairsReports, breakdown: stateBreakdown },
 
 	// Courts and cases
 	{ identifier: 'supreme-court-cases', search: { group: 'case', label: 'Court case' }, title: 'U.S. Supreme Court Cases', group: 'Courts and cases', items: casesBy(supremeCourt) },

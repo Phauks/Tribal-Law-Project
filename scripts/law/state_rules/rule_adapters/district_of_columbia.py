@@ -121,7 +121,9 @@ class DistrictOfColumbia(Rules):
                 unread.append(entry['number'])
             lines = whole.split('\n')
             # The first line repeats the number and heading ("100\tGENERAL PROVISIONS").
-            section = entry['number'].split('-', 1)[1]
+            # A few contents entries leave the title off the number ("2200" in chapter 29-22); put it back.
+            number = entry['number'] if '-' in entry['number'] else f"{entry['title']}-{entry['number']}"
+            section = number.split('-', 1)[1]
             if lines and re.match(r'\s*' + re.escape(section) + r'\b', lines[0]):
                 lines = lines[1:]
             body = '\n'.join(lines)
@@ -132,8 +134,8 @@ class DistrictOfColumbia(Rules):
             status = 'repealed' if re.search(r'\b(?:REPEALED|RESERVED|EXPIRED|RECODIFIED)\b|\[Repealed\]|\[Reserved\]', heading, re.I) \
                 or re.match(r'\[?(?:REPEALED|RESERVED|Repealed|Reserved)\b', text) or not text else 'live'
             first = REGISTER.search(history)
-            yield Section(number=entry['number'], heading=heading, text=text,
-                          url=SITE + 'SectionList.aspx?SectionNumber=' + urllib.parse.quote(entry['number']),
+            yield Section(number=number, heading=heading, text=text,
+                          url=SITE + 'SectionList.aspx?SectionNumber=' + urllib.parse.quote(number),
                           title=entry['chapter'], title_name=f"Title {entry['title']} {entry['title_name']}; Chapter {entry['chapter']} {entry['chapter_name']}",
                           history=history, status=status,
                           act=f'{first.group(1)} DCR {first.group(2)}' if first else '',

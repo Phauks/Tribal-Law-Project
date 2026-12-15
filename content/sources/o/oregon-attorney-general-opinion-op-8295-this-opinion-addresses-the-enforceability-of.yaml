@@ -1,0 +1,48 @@
+key: oregon-attorney-general-opinion-op-8295-this-opinion-addresses-the-enforceability-of
+kind: state-agency-document
+citation:
+  type: report
+  title: This opinion addresses the enforceability of an 1865 treaty with the Warm Springs tribe with respect to the tribe’s off-reservation hunting rights.
+  author:
+  - literal: Oregon Attorney General
+  genre: Attorney general opinion
+  number: OP 8295
+  issued:
+    date-parts:
+    - - 2019
+      - 2
+      - 20
+  URL: https://www.doj.state.or.us/wp-content/uploads/2019/02/op8295.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.doj.state.or.us/wp-content/uploads/2019/02/op8295.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: OR
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Oregon Department of Justice''s list of attorney general opinions (doj.state.or.us), which gives each opinion''s number, requester, date and a one-sentence summary. The listing prints: Requested by: Governor Kate Brown. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribe; warm springs; reservation. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribe; warm springs; reservation; the opinion''s text was not read'

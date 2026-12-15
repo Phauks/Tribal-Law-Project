@@ -1,0 +1,46 @@
+key: wisconsin-children-and-families-tribal-consultation-agency-highlights-2025
+kind: state-agency-document
+citation:
+  type: report
+  title: Agency Highlights, 2025 Tribal Consultation
+  author:
+  - literal: Wisconsin Department of Children and Families
+  genre: Report
+  issued:
+    date-parts:
+    - - 2025
+  URL: https://dcf.wisconsin.gov/files/tribal/pdf/dcf-highlights-25.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://dcf.wisconsin.gov/files/tribal/pdf/dcf-highlights-25.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WI
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+- tribal-consultation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Department of Children and Families'' Agency Highlights prepared for its yearly tribal consultation. Listed in the Wisconsin Department of Children and Families'' tribal consultation page (dcf.wisconsin.gov/node/750). The listing prints: Agency Highlights. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

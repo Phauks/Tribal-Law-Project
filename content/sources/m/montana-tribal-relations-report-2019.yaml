@@ -1,0 +1,45 @@
+key: montana-tribal-relations-report-2019
+kind: state-agency-document
+citation:
+  type: report
+  title: 2019 Tribal Relations Report
+  author:
+  - literal: Montana Governor's Office of Indian Affairs
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2019
+  URL: https://gov.mt.gov/_docs/tribalnations/SFY-2019_-Tribal-Relations-Report.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://gov.mt.gov/_docs/tribalnations/SFY-2019_-Tribal-Relations-Report.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: MT
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Governor''s annual Tribal Relations Report to the Indian Nations of Montana (MCA 2-15-143). Listed in the Montana Governor''s Office of Indian Affairs reports page (tribalnations.mt.gov/Reports). Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

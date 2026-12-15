@@ -1,0 +1,45 @@
+key: north-carolina-commission-of-indian-affairs-annual-report-2009-2010
+kind: state-agency-document
+citation:
+  type: report
+  title: North Carolina Commission of Indian Affairs Annual Report, 2009-10
+  author:
+  - literal: North Carolina Commission of Indian Affairs
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2010
+  URL: https://www.doa.nc.gov/media/1758/open
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.doa.nc.gov/media/1758/open
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NC
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the North Carolina Commission of Indian Affairs'' annual report. Listed in the North Carolina Department of Administration''s American Indian Affairs page of statistics, reports and documents (doa.nc.gov). The listing prints: "2009-10" under Annual Reports. The year given is the last year of the period the listing names. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

@@ -1,0 +1,45 @@
+key: arizona-state-museum-discoveries-report-2024-2025
+kind: state-agency-document
+citation:
+  type: report
+  title: 'Duty to Report Discoveries: Annual Report by State Museum, 2024-2025'
+  author:
+  - literal: Arizona State Museum
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2025
+  URL: https://gotr.azgovernor.gov/file/60372/download?token=3SBdurf5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://gotr.azgovernor.gov/file/60372/download?token=3SBdurf5
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: AZ
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Arizona State Museum''s annual report under A.R.S. 41-844 (duty to report discoveries of human remains and funerary objects). Listed in the Arizona Governor''s Office on Tribal Relations annual reports page (gotr.azgovernor.gov/gotr/annual-reports). The listing prints: "2024-2025 ASM Report" under "Duty to Report Discoveries - Annual Report by State Museum". The year given is the last year of the period the listing names. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

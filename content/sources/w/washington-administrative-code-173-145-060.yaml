@@ -1,0 +1,47 @@
+key: washington-administrative-code-173-145-060
+kind: state-regulation
+citation:
+  type: legislation
+  title: FCAAP project application process
+  title-short: Wash. Admin. Code § 173-145-060
+  container-title: Washington Administrative Code
+  container-title-short: Wash. Admin. Code
+  section: 173-145-060
+  author:
+  - literal: Washington State Code Reviser
+  URL: https://app.leg.wa.gov/WAC/default.aspx?cite=173-145-060
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://app.leg.wa.gov/WAC/default.aspx?cite=173-145-060
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: Wash. Admin. Code § 173-145-060 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WA
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Wash. Admin. Code § 173-145-060 (2026). History: [Statutory Authority: RCW 86.26.105. WSR 01-02-006 (Order 00-13), § 173-145-060, filed 12/21/00, effective 1/21/01. Statutory Authority: Chapter 86.26 RCW. WSR 87-04-022 (Order 86-36), § 173-145-060, filed 1/28/87; WSR 85-14-002 (Order DE 85-10), § 173-145-060, filed 6/21/85.]. Text read from the Washington State Code Reviser''s file of the section (lawfilesext.leg.wa.gov/law/WAC) on Dec. 15, 2026. Found by the state rules sweep (terms: indian tribes; indian; tribes); AI reader''s verdict incidental: Flood project applicants must review proposals with affected Indian tribes. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: indian tribes; indian; tribes'

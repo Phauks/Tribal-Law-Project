@@ -1,0 +1,48 @@
+key: maine-attorney-general-opinion-03-7-analysis-of-the-proposed-maine-tribal
+kind: state-agency-document
+citation:
+  type: report
+  title: Analysis of the proposed Maine Tribal Gaming Act
+  author:
+  - literal: Maine Attorney General
+  genre: Attorney general opinion
+  number: 03-7
+  issued:
+    date-parts:
+    - - 2003
+      - 10
+      - 16
+  URL: https://lldc.mainelegislature.org/Open/AG/Opinions/2003/ag_20031016.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://lldc.mainelegislature.org/Open/AG/Opinions/2003/ag_20031016.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ME
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Maine State Law and Legislative Reference Library''s master list of attorney general opinions and memoranda (legislature.maine.gov/lawlib/lldl/agops/agmaster.html), which gives each opinion''s date, subject line, author and recipient, and links the library''s scan. The listing prints: From: G. Steven Rowe, AG; To: Michael P. Cantara, Commissioner, Department of Public Safety; Statutes: 5 MRSA 8071 ff; 8 MRSA 261-A ff; 8 MRSA 371 ff; 15 MRSA 704; 17 MRSA 311 ff; 17 MRSA 330 ff; 17-A MRSA 951 ff; 22 MRSA 2381 ff; 28-A MRSA 263; 28-A MRSA 1651; 28-A MRSA 2051 ff; 30 MRSA 6201 ff; 30-A MRSA 404; 30-A MRSA 405; 30-A MRSA 2671; 32 MRSA 8116; 36 MRSA 1751 ff; 36 MRSA 4361 ff; 36 MRSA 4401 ff; 36 MRSA 5102; 36 MRSA 5200; 25 USCA 1721 ff; 25 USCA 2701 ff. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribal. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribal; the opinion''s text was not read'

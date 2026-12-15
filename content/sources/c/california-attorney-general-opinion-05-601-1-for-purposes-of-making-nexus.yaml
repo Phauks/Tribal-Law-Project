@@ -1,0 +1,48 @@
+key: california-attorney-general-opinion-05-601-1-for-purposes-of-making-nexus
+kind: state-agency-document
+citation:
+  type: report
+  title: 1. For purposes of making nexus grants from the Indian Gaming Special Distribution Fund to public agencies impacted by tribal gaming, what constitutes a "local government jurisdiction"? 2. What projects are eligible for the distribution of grants to public entitites from the Indian Gaming Special Distribution Fund?
+  author:
+  - literal: California Attorney General
+  genre: Attorney general opinion
+  number: 05-601
+  issued:
+    date-parts:
+    - - 2006
+      - 4
+      - 26
+  URL: https://oag.ca.gov/system/files/opinions/pdfs/05-601.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://oag.ca.gov/system/files/opinions/pdfs/05-601.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the California Attorney General''s yearly index of opinions (oag.ca.gov/opinions/yearly-index), which gives each opinion''s number, the question asked, the conclusion and the date. The listing prints: Summary: Question: 1. For purposes of making nexus grants from the Indian Gaming Special Distribution Fund to public agencies impacted by tribal gaming, what constitutes a "local government jurisdiction"? 2. What projects are eligible for the distribution of grants to public entitites from the Indian Gaming Special Distribution Fund? Conclusion: 1. For purposes of making nexus grants from the Indian Gaming Special Distribution Fund to public agencies impacted by tribal gaming, a “local government jurisdiction” refers to the geographical area over which a city or county exercises authority. 2. The projects that are eligible for the distribution of grants to public entities from the Indian Gaming Special Distribution Fund must involve law enforcement, fire services, emergency medical services, environmental impacts, water supplies, waste disposal, behavioral, health, planning and adjacent land uses, public health, roads, recreation and youth programs, or child care programs.; Official citation: 89 Ops.Cal.Atty.Gen. 78. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian; tribal. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; tribal; the opinion''s text was not read'

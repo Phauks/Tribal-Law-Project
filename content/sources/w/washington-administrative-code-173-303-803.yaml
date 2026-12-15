@@ -1,0 +1,47 @@
+key: washington-administrative-code-173-303-803
+kind: state-regulation
+citation:
+  type: legislation
+  title: Permit application requirements
+  title-short: Wash. Admin. Code § 173-303-803
+  container-title: Washington Administrative Code
+  container-title-short: Wash. Admin. Code
+  section: 173-303-803
+  author:
+  - literal: Washington State Code Reviser
+  URL: https://app.leg.wa.gov/WAC/default.aspx?cite=173-303-803
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://app.leg.wa.gov/WAC/default.aspx?cite=173-303-803
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: Wash. Admin. Code § 173-303-803 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WA
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Wash. Admin. Code § 173-303-803 (2026). History: [Statutory Authority: Chapters 70.105, 70.105D, and 15.54 RCW and RCW 70.105.007. WSR 04-24-065 (Order 03-10), § 173-303-803, filed 11/30/04, effective 1/1/05; WSR 00-11-040 (Order 99-01), § 173-303-803, filed 5/10/00, effective 6/10/00.]. Text read from the Washington State Code Reviser''s file of the section (lawfilesext.leg.wa.gov/law/WAC) on Dec. 15, 2026. Found by the state rules sweep (terms: tribal lands; tribal); AI reader''s verdict incidental: Hazardous waste permit Part A must state whether facility is on tribal lands. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribal lands; tribal'

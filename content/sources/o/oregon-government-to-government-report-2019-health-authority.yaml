@@ -1,0 +1,46 @@
+key: oregon-government-to-government-report-2019-health-authority
+kind: state-agency-document
+citation:
+  type: report
+  title: 2019 Annual Report - OHA
+  author:
+  - literal: Oregon Health Authority
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2019
+  URL: https://www.oregonlegislature.gov/cis/GovToGovReports/2019%20%28OHA%29.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.oregonlegislature.gov/cis/GovToGovReports/2019%20%28OHA%29.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: OR
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+- tribal-consultation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the annual report each Oregon state agency gives the Governor and the Legislative Commission on Indian Services on its government-to-government relations with the tribes (ORS 182.166), as the commission''s library lists them. Listed in the Oregon Legislative Commission on Indian Services'' library of government-to-government reports (oregonlegislature.gov/cis/GovToGovReports/), which gives each report''s title, department, subject area and year. The listing prints: Document Title "2019 Annual Report - OHA"; Department ""; Report Subject Area ""; Year 2019. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

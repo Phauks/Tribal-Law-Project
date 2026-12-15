@@ -51,7 +51,9 @@ The state rules sweep reads each state's administrative code with the state stat
 | Florida | 14,822 | 68 | 457 | 78 | 3 | 75 | 0 of 600 |
 | Oregon | 40,837 | 839 | 1,166 | 1,163 | 223 | 940 | 0 of 600 |
 | South Carolina | 4,853 | 32 | 76 | 40 | 13 | 27 | 0 of 477 |
-| Total, 26 states | 414,091 |  |  | 4,883 | 1,183 | 3,700 |  |
+| Washington | 51,199 | 743 | 924 | 1,054 | 105 | 949 | 1 of 600 |
+| District of Columbia | 20,359 | 25 | 275 | 21 | 0 | 21 | 0 of 507 |
+| Total, 27 states and the District | 485,649 |  |  | 5,958 | 1,288 | 4,670 |  |
 
 "Rules in force" counts the sections each state's code prints as live (repealed, reserved and expired sections are left out). A recall-sample miss is a rule the keyword pass did not flag that a reader called core or incidental. Each state's results are in research/state-rules/<state>/indian-law-sections.csv and its records (kind state-regulation) in content/sources/.
 
@@ -79,9 +81,15 @@ Maryland: the official COMAR site publishes the text under a Creative Commons no
 
 Kentucky: 58 emergency regulations were treated as not in force, because each lapses unless an ordinary regulation replaces it.
 
+## Washington and the District of Columbia
+
+Washington's rules were read from the Legislature's lawfilesext share (one page per section), because app.leg.wa.gov's robots.txt disallows all agents; 57,366 sections, 51,199 in force. Two strong hits a reader called none are settled as incidental (research/state-rules/wa/settled.json): WAC 222-12-044, which names tribal governments among the participants in forest practices cooperative forums, and WAC 173-26-191, which names tribes among the parties a shoreline cumulative-effects analysis may involve.
+
+The District of Columbia's rules were fetched on GitHub's runners. The runner converted only part of the Word files before its LibreOffice step ended, so the rest (6,809) were converted in the cloud session from the same downloaded files; one (29-908) would not convert. Four contents entries print the section number without its title (2200 in chapter 29-22); the adapter puts the title back.
+
 ## Still running
 
-Washington (60,454 sections, read from the Legislature's lawfilesext share because app.leg.wa.gov's robots.txt disallows all), Virginia and the District of Columbia (fetched on GitHub's runners) are added when their downloads finish.
+Virginia (fetched on GitHub's runners at its 10-second Crawl-delay) is added when its download finishes.
 
 ## States not read
 
