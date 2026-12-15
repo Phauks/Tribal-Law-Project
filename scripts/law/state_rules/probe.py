@@ -9,9 +9,11 @@ from __future__ import annotations
 import csv
 import json
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 USER_AGENT = 'TribalLawProject/1.0 (research archive)'
 CHALLENGE = ('Just a moment', 'cf-challenge', '_cf_chl_opt', 'Access Denied', 'Request Rejected', 'captcha', 'Incapsula')
@@ -53,6 +55,17 @@ def main() -> int:
         challenge = next((mark for mark in CHALLENGE if mark.lower() in head.lower()), '')
         rows.append({'state': state, 'url': url, 'status': status, 'bytes': size, 'challenge': challenge, 'robots': robots(url)})
         print(state, status, size, challenge, url, flush=True)
+    # grab: keep the whole answer for each address, so a session that cannot reach the host can read its pages' structure.
+    folder = Path(sys.argv[2]).parent / 'grab'
+    for index, url in enumerate(request.get('grab', [])):
+        folder.mkdir(parents=True, exist_ok=True)
+        try:
+            body = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': USER_AGENT}), timeout=60).read()
+        except Exception as error:  # noqa: BLE001 - recorded, not raised
+            body = f'{type(error).__name__}: {error}'.encode()
+        (folder / f'{index:03d}.bin').write_bytes(body)
+        (folder / f'{index:03d}.url').write_text(url)
+        time.sleep(6)
     with open(sys.argv[2], 'w', newline='') as file:
         writer = csv.DictWriter(file, ['state', 'url', 'status', 'bytes', 'challenge', 'robots'], delimiter='\t')
         writer.writeheader()
