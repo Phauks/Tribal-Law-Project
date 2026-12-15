@@ -9,5 +9,44 @@
     "live": 19612,
     "strong": 64,
     "weak_only": 229
+  },
+  "reading": {
+    "missing_answers": 0,
+    "rows": 82,
+    "core": 14,
+    "incidental": 68,
+    "by_pool": {
+      "A": {
+        "core": 12,
+        "incidental": 43,
+        "none": 9
+      },
+      "B": {
+        "none": 203,
+        "core": 1,
+        "incidental": 25
+      },
+      "C": {
+        "none": 300
+      },
+      "D": {
+        "none": 300
+      },
+      "E": {
+        "core": 1
+      }
+    },
+    "meta": {
+      "live": 19612,
+      "A": 64,
+      "B": 229,
+      "E": 1,
+      "C": 479,
+      "C_sample": 300,
+      "D": 18839,
+      "D_sample": 300,
+      "items": 894,
+      "batches": 45
+    }
   }
 }
