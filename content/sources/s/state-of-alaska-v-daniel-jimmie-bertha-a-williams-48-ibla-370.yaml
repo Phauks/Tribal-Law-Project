@@ -56,3 +56,7 @@ review:
   - check: decided
     result: missing
     detail: index 1980-07-11; digest not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260325043640/https://www.oha.doi.gov/IBLA/Ibladecisions/048IBLA/048IBLA370.pdf
+  captured: '2026-03-25'

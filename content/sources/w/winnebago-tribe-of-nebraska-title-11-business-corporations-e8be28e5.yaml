@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416202439/https://winnebagotribe.com/wp-content/uploads/2025/07/2025-07-07-TITLE-11-Business-Corporation-Code.pdf
+  captured: '2026-04-16'

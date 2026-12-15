@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513104830/https://swo-nsn.gov/media/yvndiibv/chapter-29-protection-orders-code-approved-26-023.pdf
+  captured: '2026-05-13'

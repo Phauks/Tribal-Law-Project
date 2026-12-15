@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260714032014/https://8pj.162.myftpupload.com/wp-content/uploads/2024/07/By-Laws-TERO2015-Final.pdf
+  captured: '2026-07-14'

@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260520003841/https://www.wmat.us/Legal/00%20-%20Truancy%20Code%20-%2010022019%20-%20IN%20EFFECT.pdf
+  captured: '2026-05-20'

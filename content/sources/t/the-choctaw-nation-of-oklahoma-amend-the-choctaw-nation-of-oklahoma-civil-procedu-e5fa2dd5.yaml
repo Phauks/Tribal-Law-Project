@@ -50,3 +50,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260202191033/https://www.choctawnation.com/wp-content/uploads/2023/07/cb-89-23.pdf
+  captured: '2026-02-02'

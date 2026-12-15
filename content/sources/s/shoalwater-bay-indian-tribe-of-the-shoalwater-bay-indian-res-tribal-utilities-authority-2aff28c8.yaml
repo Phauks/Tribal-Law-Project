@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260109174915/https://www.shoalwaterbay-nsn.gov/assets/Tribal-Codes/Title-22/Title-22-Tribal-Utitlities-Authority-Code-1993.pdf
+  captured: '2026-01-09'

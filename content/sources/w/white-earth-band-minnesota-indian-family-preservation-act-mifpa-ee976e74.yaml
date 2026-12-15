@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260113204355/https://www.whiteearth.com/media/pages/divisions/indian-child-welfare/resources/142da8ab0a-1727362978/11-minnesota-indian-family-preservation-act.pdf
+  captured: '2026-01-13'

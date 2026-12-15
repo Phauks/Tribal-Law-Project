@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260520003251/https://www.wmat.us/Legal/00%20-%20Housing%20&%20Construction%20Code%20-%20071112%20IN%20EFFECT.pdf
+  captured: '2026-05-20'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513091614/https://swo-nsn.gov/media/eztbyx3c/chapter-55-public-code-of-conduct.pdf
+  captured: '2026-05-13'

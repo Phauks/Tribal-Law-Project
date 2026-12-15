@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260712060738/https://www.mhanation.com/wp-content/uploads/2026/06/Title-II-06.26.26-1.pdf
+  captured: '2026-07-12'

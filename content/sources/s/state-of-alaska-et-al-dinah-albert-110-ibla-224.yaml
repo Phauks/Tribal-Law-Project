@@ -57,3 +57,7 @@ review:
   - check: decided
     result: missing
     detail: index 1989-08-24; digest not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260325042004/https://www.oha.doi.gov/IBLA/Ibladecisions/110IBLA/110IBLA224.pdf
+  captured: '2026-03-25'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260109184623/https://www.shoalwaterbay-nsn.gov/assets/Tribal-Codes/Title-8/TITLE-8-BUILDING-01-17-2023.pdf
+  captured: '2026-01-09'

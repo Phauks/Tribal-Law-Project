@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260207054551/https://www.choctawnation.com/wp-content/uploads/2023/10/claims-and-immunities-act-official-version.pdf
+  captured: '2026-02-07'

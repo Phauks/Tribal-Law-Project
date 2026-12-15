@@ -58,3 +58,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's package summary was read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260705115335/https://www.govinfo.gov/app/details/SERIALSET-05152_00_00-040-0238-0000
+  captured: '2026-07-05'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513092808/https://swo-nsn.gov/media/1xmbsr01/chapter-48-adult-protection-code.pdf
+  captured: '2026-05-13'
