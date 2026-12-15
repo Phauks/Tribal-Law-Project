@@ -1,0 +1,47 @@
+key: maine-attorney-general-opinion-1973-09-11-clarification-of-provisions-of-p-l
+kind: state-agency-document
+citation:
+  type: report
+  title: Clarification of provisions of P.L. 1973, C. 571, Sec. 53-C, respecting education of Indian children
+  author:
+  - literal: Maine Attorney General
+  genre: Attorney general opinion
+  issued:
+    date-parts:
+    - - 1973
+      - 9
+      - 11
+  URL: https://lldc.mainelegislature.org/Open/AG/Opinions/1973/ag_19730911b.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://lldc.mainelegislature.org/Open/AG/Opinions/1973/ag_19730911b.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ME
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Maine State Law and Legislative Reference Library''s master list of attorney general opinions and memoranda (legislature.maine.gov/lawlib/lldl/agops/agmaster.html), which gives each opinion''s date, subject line, author and recipient, and links the library''s scan. The listing prints: From: George C. West, Deputy AG; To: Asa A. Gordon, Deputy Commissioner, Educational and Cultural Services; Statutes: 5 MRSA 711; 20 MRSA 1452. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; the opinion''s text was not read'

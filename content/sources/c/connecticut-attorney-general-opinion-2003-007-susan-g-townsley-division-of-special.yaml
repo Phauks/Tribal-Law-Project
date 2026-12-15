@@ -1,0 +1,48 @@
+key: connecticut-attorney-general-opinion-2003-007-susan-g-townsley-division-of-special
+kind: state-agency-document
+citation:
+  type: report
+  title: Susan G. Townsley, Division of Special Revenue, 2003-007 Formal Opinion, Attorney General of Connecticut
+  author:
+  - literal: Connecticut Attorney General
+  genre: Attorney general opinion
+  number: 2003-007
+  issued:
+    date-parts:
+    - - 2003
+      - 5
+      - 8
+  URL: https://portal.ct.gov/ag/opinions/2003-formal-opinions/susan-g-townsley-division-of-special-revenue-2003007-formal-opinion-attorney-general-of-connecticut
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://portal.ct.gov/ag/opinions/2003-formal-opinions/susan-g-townsley-division-of-special-revenue-2003007-formal-opinion-attorney-general-of-connecticut
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CT
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Connecticut Attorney General''s formal opinions by year (portal.ct.gov/ag/opinions/<year>-formal-opinions), which gives each opinion''s addressee and number and, for most, its opening lines. The listing prints: Summary: We write to clarify our April 14, 2003 opinion concerning whether the Mashantucket Pequot Tribe (the "Tribe") could conduct Casino Night events at Foxwoods Casino ("Foxwoods") to benefit state charities. This issue had arisen in the wake of action by the Connecticut General Assembly earlier this year repealing the Games of Chance Act, which had allowed charities to run Las Vegas Nights events within the state as fundraisers, subject to the provisions of the Act. As a result of this repeal, charitable organizations may no longer legally conduct Las Vegas Night events in this State. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribe; mashantucket; pequot. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribe; mashantucket; pequot; the opinion''s text was not read'

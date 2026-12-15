@@ -51,6 +51,7 @@ const kindNames: Record<string, string> = {
 	'federal-register-notice': 'Federal Register notice',
 	'federal-agency-document': 'Federal agency document',
 	'congressional-document': 'Congressional document',
+	'state-agency-document': 'State agency document',
 	'executive-order': 'Executive order',
 	'federal-case': 'Court case',
 	'tribal-case': 'Court case',

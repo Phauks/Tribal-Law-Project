@@ -1,0 +1,48 @@
+key: connecticut-attorney-general-opinion-1998-015-george-f-wandrak-division-of-special
+kind: state-agency-document
+citation:
+  type: report
+  title: George F. Wandrak, Division of Special Revenue, 1998-015 Formal Opinion, Attorney General of Connecticut
+  author:
+  - literal: Connecticut Attorney General
+  genre: Attorney general opinion
+  number: 1998-015
+  issued:
+    date-parts:
+    - - 1998
+      - 9
+      - 28
+  URL: https://portal.ct.gov/ag/opinions/1998-formal-opinions/george-f-wandrak-division-of-special-revenue-1998015-formal-opinion-attorney-general-of-connecticut
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://portal.ct.gov/ag/opinions/1998-formal-opinions/george-f-wandrak-division-of-special-revenue-1998015-formal-opinion-attorney-general-of-connecticut
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CT
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Connecticut Attorney General''s formal opinions by year (portal.ct.gov/ag/opinions/<year>-formal-opinions), which gives each opinion''s addressee and number and, for most, its opening lines. The listing prints: Summary: This is in response to your request for opinion pertaining to reimbursement of regulatory costs under the Mashantucket Pequot Gaming Procedures, 56 Fed. Reg. 24996 (May 31, 1991) (Procedures). You ask whether the Procedures, which allow you to assess the Mashantucket Pequot Tribe (Tribe) for "reasonable and necessary costs" of regulating and investigating operations at Foxwoods, include reimbursement of indirect as well as direct costs. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribe; mashantucket; pequot. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribe; mashantucket; pequot; the opinion''s text was not read'

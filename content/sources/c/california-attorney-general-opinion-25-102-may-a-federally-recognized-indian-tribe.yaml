@@ -1,0 +1,48 @@
+key: california-attorney-general-opinion-25-102-may-a-federally-recognized-indian-tribe
+kind: state-agency-document
+citation:
+  type: report
+  title: May a federally recognized Indian tribe located exclusively within the exterior boundaries of the State of California conduct intrastate commercial cannabis activity with state licensees off tribal lands without obtaining a commercial cannabis license from the California Department of Cannabis Control, if the tribe has adopted laws substantially comparable to California’s cannabis regulatory framework?
+  author:
+  - literal: California Attorney General
+  genre: Attorney general opinion
+  number: 25-102
+  issued:
+    date-parts:
+    - - 2026
+      - 5
+      - 28
+  URL: https://oag.ca.gov/system/files/opinions/pdfs/25-102.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://oag.ca.gov/system/files/opinions/pdfs/25-102.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the California Attorney General''s yearly index of opinions (oag.ca.gov/opinions/yearly-index), which gives each opinion''s number, the question asked, the conclusion and the date. The listing prints: Summary: Question: May a federally recognized Indian tribe located exclusively within the exterior boundaries of the State of California conduct intrastate commercial cannabis activity with state licensees off tribal lands without obtaining a commercial cannabis license from the California Department of Cannabis Control, if the tribe has adopted laws substantially comparable to California’s cannabis regulatory framework? Conclusion: No. With limited exceptions, California law requires every entity that engages in intrastate commercial cannabis activity with California licensees to hold a license issued by the Department of Cannabis Control. To engage in such activity off tribal lands, a tribe must hold a California commercial cannabis license.; Official citation: 109 Ops.Cal.Atty.Gen. 58. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian; tribe; tribal. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; tribe; tribal; the opinion''s text was not read'

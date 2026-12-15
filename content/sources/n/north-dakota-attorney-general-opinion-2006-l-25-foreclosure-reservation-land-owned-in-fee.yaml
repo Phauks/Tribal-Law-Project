@@ -1,0 +1,48 @@
+key: north-dakota-attorney-general-opinion-2006-l-25-foreclosure-reservation-land-owned-in-fee
+kind: state-agency-document
+citation:
+  type: report
+  title: Foreclosure - reservation land owned in fee by enrolled tribal member - subject to state foreclosure
+  author:
+  - literal: North Dakota Attorney General
+  genre: Attorney general opinion
+  number: 2006-L-25
+  issued:
+    date-parts:
+    - - 2006
+      - 8
+      - 28
+  URL: https://attorneygeneral.nd.gov/wp-content/uploads/2023/02/2006-L-25.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://attorneygeneral.nd.gov/wp-content/uploads/2023/02/2006-L-25.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ND
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the North Dakota Attorney General''s Cumulative Subject Index (attorneygeneral.nd.gov/wp-content/uploads/2023/01/CumulativeIndex.pdf, current to Sept. 16, 2026), under its INDIANS heading or in a line under another heading that names Indians or tribes, with the date, recipient and file from the Attorney General''s opinions table (attorneygeneral.nd.gov/opinions-search/). The listing prints: Subject: COUNTIES: Sheriff - foreclosure duties - reservation land owned in fee by enrolled tribal member | DEBTOR/CREDITOR: Foreclosure - reservation land owned in fee by enrolled tribal member - subject to state foreclosure | INDIANS: Foreclosure - reservation land owned in fee by enrolled tribal member - subject to state foreclosure | INDIANS: Jurisdiction - reservation land owned in fee by enrolled tribal member - subject to state foreclosure | LAW ENFORCEMENT: Sheriff - foreclosure duties - reservation land owned in fee by enrolled tribal member | REAL ESTATE: Foreclosure - reservation land owned in fee by enrolled tribal member - subject to state foreclosure; Issued to: Wade G. Enget, Mountrail County State’s Attorney; Type: Legal. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribal; indians; reservation. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribal; indians; reservation; the opinion''s text was not read'
