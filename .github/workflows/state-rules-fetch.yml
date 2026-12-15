@@ -1,0 +1,55 @@
+# Runs the state rules sweep's network steps on a GitHub runner, for states whose administrative code sites refuse cloud
+# sessions or take longer than a cloud session's two hours (research/acquisition/playbook.md). Runs when a branch other than
+# main changes research/state-rules/fetch-request.json, or by hand. Uses no secrets.
+#
+# probe: ask each listed address once and record what came back (scripts/law/state_rules/probe.py).
+# fetch: run `scripts/law/state_rules/run.py fetch <state>` for each listed state.
+# Everything comes back as an artifact kept for three days; nothing is committed. State rules are public government texts.
+# The request file is removed from the branch before it merges.
+name: state rules fetch
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "research/state-rules/fetch-request.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Probe
+        run: |
+          mkdir -p out
+          python3 scripts/law/state_rules/probe.py research/state-rules/fetch-request.json out/probe.tsv
+      - name: Fetch
+        timeout-minutes: 330
+        env:
+          STATE_RULES_WORK: ${{ github.workspace }}/work
+        run: |
+          for state in $(python3 -c "import json; print(' '.join(json.load(open('research/state-rules/fetch-request.json')).get('fetch', [])))"); do
+            echo "::group::$state"
+            python3 scripts/law/state_rules/run.py fetch "$state" || echo "$state fetch failed"
+            echo "::endgroup::"
+          done
+      - name: Pack
+        if: always()
+        run: |
+          mkdir -p out work
+          for dir in work/*/; do [ -d "$dir" ] && tar -czf "out/$(basename "$dir").tar.gz" -C work "$(basename "$dir")"; done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: state-rules
+          path: out/
+          retention-days: 3

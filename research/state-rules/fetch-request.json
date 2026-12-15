@@ -1,0 +1,23 @@
+{
+  "note": "Read by .github/workflows/state-rules-fetch.yml on a branch other than main: probe asks each address once; fetch runs the rules sweep's fetch step for each state on the runner. Removed from the branch before it merges.",
+  "probe": [
+    ["OK", "https://rules.ok.gov/code"],
+    ["AZ", "https://apps.azsos.gov/public_services/CodeTOC.htm"],
+    ["AZ", "https://www.azsos.gov/rules/arizona-administrative-code"],
+    ["CA", "https://govt.westlaw.com/calregs/Index"],
+    ["NY", "https://govt.westlaw.com/nycrr/"],
+    ["MA", "https://www.mass.gov/code-of-massachusetts-regulations-cmr"],
+    ["ME", "https://www.maine.gov/sos/cec/rules/rules.html"],
+    ["MS", "https://www.sos.ms.gov/adminsearch/default.aspx"],
+    ["TN", "https://sos.tn.gov/publications/services/effective-rules-and-regulations-of-the-state-of-tennessee"],
+    ["TN", "https://publications.tnsosfiles.com/rules/"],
+    ["IL", "https://www.ilga.gov/commission/jcar/admincode/titles.html"],
+    ["IL", "https://ftp.ilga.gov/JCAR/AdminCode/"],
+    ["NH", "https://gc.nh.gov/rules/about_rules/listagencies.htm"],
+    ["WI", "https://docs.legis.wisconsin.gov/code/admin_code"],
+    ["AR", "https://sos-rules-reg.ark.org/"],
+    ["OH", "https://codes.ohio.gov/ohio-administrative-code"],
+    ["PA", "https://www.pacodeandbulletin.gov/"]
+  ],
+  "fetch": []
+}
