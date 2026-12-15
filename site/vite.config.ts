@@ -855,6 +855,21 @@ export default defineConfig({
 			}
 		})
 	],
+	build: {
+		rolldownOptions: {
+			output: {
+				codeSplitting: {
+					groups: [
+						// Every Lucide icon the site uses, in one file. Each was a file of its
+						// own, about 300 bytes, and a law page asked for some 150 of them
+						// before it could start (Dec. 15, 2026: 175 scripts in all); the
+						// 244 icons together are one small file, kept by the browser for every page.
+						{ name: 'icons', test: /[\\/]@lucide[\\/]svelte[\\/]dist[\\/]icons[\\/]/ }
+					]
+				}
+			}
+		}
+	},
 	server: {
 		fs: {
 			// The site reads the content, schemas and changelogs one folder up.

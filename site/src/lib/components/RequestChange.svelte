@@ -50,6 +50,14 @@
 	let sent = $state<Sent | undefined>();
 	/** What a link filled in, kept until the dialog is opened from the flag again. */
 	let preset = $state<RequestPreset | undefined>();
+	/**
+	 * Whether the dialog has been opened on this page. Its form is drawn only
+	 * from then: the form's "are you a person?" check loads Cloudflare's
+	 * script and runs its test, about 1.8 MB, and while the form was drawn
+	 * with every page, every page did that as it opened, beside the page's own
+	 * files (Dec. 15, 2026). A form sent before the check is ready waits for it.
+	 */
+	let opened = $state(false);
 
 	const kindChoices = $derived(
 		(kind === 'replace-name' ? [...offeredKinds.slice(0, 5), 'replace-name' as const, ...offeredKinds.slice(5)] : offeredKinds).map((value) => ({
@@ -126,6 +134,15 @@
 
 	function open() {
 		if (sent || preset || (onErrorPage && Object.keys(values).length === 0)) reset();
+		void show();
+	}
+
+	/** Draws the form, the first time, then opens the dialog, so focus goes to the form as before. */
+	async function show() {
+		if (!opened) {
+			opened = true;
+			await tick();
+		}
 		modal?.open();
 	}
 
@@ -138,7 +155,7 @@
 			...(next.material && !next.record ? { material: next.material } : {}),
 			...(next.details ? { details: next.details } : {})
 		};
-		modal?.open();
+		void show();
 	}
 
 	/** A new choice keeps what the reader typed; the old choice's messages go. */
@@ -185,7 +202,7 @@
 				<RequestSent {sent} headingLevel={3} />
 			</div>
 			<p><button class="button" type="button" onclick={() => modal?.close()}>Close</button></p>
-		{:else}
+		{:else if opened}
 			{#snippet kindChoice()}
 				<div class="field kind-choice">
 					<Dropdown label="What would you like to do?" choices={kindChoices} value={kind} onchange={choose} />
