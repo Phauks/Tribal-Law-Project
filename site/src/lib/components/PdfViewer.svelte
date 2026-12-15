@@ -19,6 +19,9 @@
 	import FileText from '@lucide/svelte/icons/file-text';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { pdfDecoderFolder } from '#lib/pdf-decoders.ts';
+	// pdf.js's worker, which reads the file: its address only, so the page can
+	// ask for it from the start (below). It is the larger part of pdf.js.
+	import workerAddress from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 	interface Props {
 		/** The file's address on this site, /copies/<key>. */
@@ -54,9 +57,9 @@
 		let watcher: IntersectionObserver | undefined;
 		(async () => {
 			try {
-				const [pdfjs, worker] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]);
+				const pdfjs = await import('pdfjs-dist');
 				library = pdfjs;
-				pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+				pdfjs.GlobalWorkerOptions.workerSrc = workerAddress;
 				// The image decoders: without them, scanned pages stored as JPEG 2000 or JBIG2 draw blank.
 				pdf = await pdfjs.getDocument({ url: file, wasmUrl: pdfDecoderFolder(pdfjs.version, import.meta.env.DEV) }).promise;
 				if (stopped) return;
@@ -86,6 +89,7 @@
 		})();
 		return () => {
 			stopped = true;
+			closed = true;
 			watcher?.disconnect();
 			void pdf?.destroy?.();
 		};
@@ -96,9 +100,69 @@
 		return Math.max(0.25, (holder.clientWidth || width || 800) / pageWidth);
 	}
 
-	async function draw(number: number, holder: HTMLElement): Promise<void> {
+	/**
+	 * Pages are drawn one at a time, the page nearest the top of the pages
+	 * first, and the words over them only once no page waits to be drawn.
+	 * Drawn all at once, each page's words (a scan's hidden text, thousands of
+	 * pieces each measured in turn) held up the pictures of the others: the
+	 * first page of a 16-page Congressional Record stayed blank for over a
+	 * second after its file had come (Dec. 15, 2026).
+	 */
+	const waiting = new Map<number, HTMLElement>();
+	const wordsToDo: { number: number; page: any; viewport: any; scale: number; holder: HTMLElement }[] = []; // eslint-disable-line @typescript-eslint/no-explicit-any -- pdf.js page and viewport
+	let working = false;
+	/** Set when the viewer leaves the page: no page is drawn after. */
+	let closed = false;
+
+	function draw(number: number, holder: HTMLElement): void {
 		if (drawn.has(number) || !pdf) return;
 		drawn.add(number);
+		waiting.set(number, holder);
+		void work();
+	}
+
+	/** The waiting page nearest the top of what the frame shows. */
+	function nextPage(): number {
+		const top = frame?.getBoundingClientRect().top ?? 0;
+		let best = 0;
+		let bestDistance = Infinity;
+		for (const [number, holder] of waiting) {
+			const distance = Math.abs(holder.getBoundingClientRect().top - top);
+			if (distance < bestDistance) [best, bestDistance] = [number, distance];
+		}
+		return best;
+	}
+
+	/** Lets the browser answer the reader between pages' words. */
+	function quietMoment(): Promise<void> {
+		return new Promise((resolve) => ('requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 300 }) : setTimeout(resolve, 0)));
+	}
+
+	async function work(): Promise<void> {
+		if (working) return;
+		working = true;
+		try {
+			while (pdf && !closed && (waiting.size > 0 || wordsToDo.length > 0)) {
+				if (waiting.size > 0) {
+					const number = nextPage();
+					const holder = waiting.get(number) as HTMLElement;
+					waiting.delete(number);
+					await paint(number, holder);
+				} else {
+					wordsToDo.sort((a, b) => a.number - b.number);
+					await quietMoment();
+					// A page waiting to be drawn goes first.
+					if (waiting.size > 0 || closed) continue;
+					await words(wordsToDo.shift() as (typeof wordsToDo)[number]);
+				}
+			}
+		} finally {
+			working = false;
+		}
+	}
+
+	/** The page's picture, then its words in their turn. */
+	async function paint(number: number, holder: HTMLElement): Promise<void> {
 		try {
 			const page = await pdf.getPage(number);
 			const base = page.getViewport({ scale: 1 });
@@ -109,6 +173,18 @@
 			canvas.width = Math.floor(viewport.width * ratio);
 			canvas.height = Math.floor(viewport.height * ratio);
 			await page.render({ canvas, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] }).promise;
+			holder.classList.add('painted');
+			wordsToDo.push({ number, page, viewport, scale, holder });
+		} catch (problem) {
+			// The page stays a blank sheet, to be drawn again when it next comes near the screen.
+			drawn.delete(number);
+			if (navigator.onLine) sendProblem(problem, { code: 'document.pdf-page', path: location.pathname, place: 'PdfViewer' });
+		}
+	}
+
+	/** The layer of the page's words over its picture, so a reader can select, find and cite a passage. */
+	async function words({ number, page, viewport, scale, holder }: (typeof wordsToDo)[number]): Promise<void> {
+		try {
 			const layer = holder.querySelector('.textLayer') as HTMLDivElement;
 			layer.style.setProperty('--scale-factor', String(scale));
 			layer.style.setProperty('--total-scale-factor', String(scale));
@@ -116,12 +192,22 @@
 			await textLayer.render();
 			holder.classList.add('drawn');
 		} catch (problem) {
-			// The page stays a blank sheet, to be drawn again when it next comes near the screen.
+			// The picture stays; the words are tried again with it when the page next comes near the screen.
+			holder.querySelector('.textLayer')?.replaceChildren();
 			drawn.delete(number);
 			if (navigator.onLine) sendProblem(problem, { code: 'document.pdf-page', path: location.pathname, place: 'PdfViewer' });
 		}
 	}
 </script>
+
+<svelte:head>
+	<!--
+		The worker comes with the page's other files rather than after them. It
+		was asked for only once the page had started and pdf.js had come, and the
+		file only once it had, one after another (Dec. 15, 2026).
+	-->
+	<link rel="modulepreload" href={workerAddress} />
+</svelte:head>
 
 <div class="pdf-viewer" bind:clientWidth={width}>
 	<p class="pdf-bar">
@@ -141,6 +227,7 @@
 				<section class="pdf-page" id="pdf-page-{index + 1}" data-page={index + 1} aria-label="Page {index + 1}" style:aspect-ratio="{size.width} / {size.height}">
 					<canvas aria-hidden="true"></canvas>
 					<div class="textLayer"></div>
+					<span class="pdf-page-waiting" aria-hidden="true">Loading page {index + 1}…</span>
 				</section>
 			{/each}
 		{/if}
@@ -195,6 +282,20 @@
 		display: block;
 		width: 100%;
 		height: 100%;
+	}
+
+	/* A sheet not drawn yet says so, rather than standing blank and white. */
+	.pdf-page-waiting {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		color: var(--color-ink-muted);
+		font-size: var(--font-size-small);
+	}
+
+	.pdf-page:global(.painted) .pdf-page-waiting {
+		display: none;
 	}
 
 	.pdf-loading,

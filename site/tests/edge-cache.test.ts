@@ -46,6 +46,19 @@ describe('what the edge may keep', () => {
 		expect(edgePolicy('GET', '/sitemaps/built/parts.json', ok()).control).toBe('no-store');
 	});
 
+	it('keeps a copy’s file a day, purged with nations’ choices, but none of the copies’ pages', () => {
+		const kept = { control: 'public, max-age=86400', tags: ['record-pages', 'nation-restrictions'] };
+		expect(edgePolicy('GET', '/copies/floor-debate/GPO-CRECB-1884-pt3-v15-24-1.pdf', ok())).toEqual(kept);
+		expect(edgePolicy('GET', '/copies/opinions/navajo/1999-12.html', ok())).toEqual(kept);
+		// A copy a nation restricts answers no-store or sends the reader on (src/routes/copies/[...key]).
+		expect(edgePolicy('GET', '/copies/opinions/navajo/1999-12.html', ok({ 'cache-control': 'no-store' })).control).toBe('no-store');
+		expect(edgePolicy('GET', '/copies/opinions/navajo/1999-12.html', ok({}, 302)).control).toBe('no-store');
+		expect(edgePolicy('GET', '/copies/floor-debate/x.pdf', ok({}, 206)).control).toBe('no-store');
+		for (const path of ['/copies', '/copies/list.csv', '/copies/offline.json', '/copies/offline/federal.json', '/copies/details/0a.json', '/copies/list/navajo-nation', '/copies/view/floor-debate/x.pdf', '/copies/view/floor-debate/x.pdf/__data.json', '/copies/x/__data.json']) {
+			expect(edgePolicy('GET', path, ok()).control, path).toBe('no-store');
+		}
+	});
+
 	it('keeps the home page row of sponsors five minutes, but never a sponsor’s own pages', () => {
 		expect(edgePolicy('GET', '/sponsor/row.json', ok())).toEqual({ control: 'public, max-age=300', tags: ['sponsors'] });
 		expect(edgePolicy('GET', '/sponsor', ok()).control).toBe('no-store');

@@ -27,13 +27,16 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
 	}
 	const environment = workerEnvironment();
 	const database = environment.database;
+	// The four are asked at once: one after another, each waited on the database in turn, and every nation's page waited on all four (a nation page's Worker time was 675 ms in the middle, Dec. 15, 2026).
 	const overlay = database
 		? pageOverlay(
 				params.id,
-				await liveChanges(database, params.id),
-				await claimOf(database, params.id),
-				await pageHistorySummary(database, `/nations/${params.id}`),
-				await nationPageRestrictions(database, params.id, () => restrictableList(params.id, url, fetch, environment.ASSETS), restrictableCopyMap)
+				...(await Promise.all([
+					liveChanges(database, params.id),
+					claimOf(database, params.id),
+					pageHistorySummary(database, `/nations/${params.id}`),
+					nationPageRestrictions(database, params.id, () => restrictableList(params.id, url, fetch, environment.ASSETS), restrictableCopyMap)
+				]))
 			)
 		: undefined;
 	return json(overlay ?? { stamp: null, slots: {} }, { headers: { 'Cache-Control': 'no-store' } });

@@ -48,6 +48,14 @@ export const edgeCacheRules = [
 	// opinions are (src/routes/copies/reading/[...key]), and kept and purged
 	// as they are. A copy a nation chose to cite only answers 403, never kept.
 	{ pattern: /^\/copies\/reading\/.+\.json$/, seconds: day, tags: ['record-pages', 'nation-restrictions'], statuses: [200] },
+	// The copies themselves (src/routes/copies/[...key]), such as a scanned
+	// Congressional Record PDF: the same file for every reader, kept and purged
+	// as their words are. The site's PDF viewer reads a file in pieces, and
+	// each piece ran the Worker, which read the bucket (0.4 to 0.7 s each from
+	// the east coast, Dec. 15, 2026). The edge asks the Worker for the whole
+	// file once and answers every piece from it (Workers Cache, "Range
+	// requests"). A copy a nation restricts answers no-store or a redirect, never kept.
+	{ pattern: /^\/copies\/(?!(?:view|reading|details|offline|list)(?:[/.]|$))(?!.*\/__data\.json$)[^?#]+\.[a-z0-9]+$/, seconds: day, tags: ['record-pages', 'nation-restrictions'], statuses: [200] },
 	// Map tiles: each tile set's name changes whenever its file does
 	// (src/lib/server/map-tile-serving.ts), and pictures of the U.S. Geological
 	// Survey's maps change seldom (src/lib/server/map-imagery.ts).
