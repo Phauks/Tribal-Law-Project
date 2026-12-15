@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260105230057/https://nhbp-nsn.gov/wp-content/uploads/2025/07/Chapter-6-Investigations-Final20250618.pdf
+  captured: '2026-01-05'

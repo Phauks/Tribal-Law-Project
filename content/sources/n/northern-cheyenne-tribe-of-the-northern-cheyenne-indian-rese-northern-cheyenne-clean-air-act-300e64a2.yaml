@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260311073402/http://www.cheyennenation.com/nct/epd/Northern%20Cheyenne%20Clean%20Air%20Act%20(final%2012-5-16).pdf
+  captured: '2026-03-11'

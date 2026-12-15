@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260218222433/https://cheyennenation.com/nct/judicial/Revised%20Law%20and%20Order%20Code%20adopted%206-2-2025.NEWLOC.pdf
+  captured: '2026-02-18'

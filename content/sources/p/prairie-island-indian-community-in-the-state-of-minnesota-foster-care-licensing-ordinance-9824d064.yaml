@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260124044229/https://prairieisland.org/uploads/Foster-Care-Licensing-Ordinance_12.17.2025final.pdf
+  captured: '2026-01-24'

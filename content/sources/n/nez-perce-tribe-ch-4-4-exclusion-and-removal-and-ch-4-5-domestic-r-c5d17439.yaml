@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260207200108/https://nezperce.org/wp-content/uploads/2024/08/Ch.-4-4-and-4-5-includes-TOC.pdf
+  captured: '2026-02-07'

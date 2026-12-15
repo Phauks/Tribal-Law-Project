@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260207200104/https://nezperce.org/wp-content/uploads/2024/09/2024-09-24-Protection-Order-FINAL.pdf
+  captured: '2026-02-07'
