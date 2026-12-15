@@ -5,9 +5,43 @@
   "read": "2026-12-15",
   "keyword_pass": {
     "sections": 25467,
-    "live": 15197,
-    "strong": 18,
-    "weak_only": 235,
-    "repealed": 10270
+    "live": 20359,
+    "strong": 25,
+    "weak_only": 275,
+    "repealed": 5108
+  },
+  "reading": {
+    "missing_answers": 0,
+    "rows": 21,
+    "core": 0,
+    "incidental": 21,
+    "by_pool": {
+      "A": {
+        "incidental": 18,
+        "none": 7
+      },
+      "B": {
+        "none": 272,
+        "incidental": 3
+      },
+      "C": {
+        "none": 207
+      },
+      "D": {
+        "none": 300
+      }
+    },
+    "meta": {
+      "live": 20359,
+      "A": 25,
+      "B": 275,
+      "E": 0,
+      "C": 207,
+      "C_sample": 207,
+      "D": 19852,
+      "D_sample": 300,
+      "items": 807,
+      "batches": 41
+    }
   }
 }
