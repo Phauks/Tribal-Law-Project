@@ -1,0 +1,46 @@
+key: new-mexico-state-tribal-collaboration-act-report-2026-higher-education-department
+kind: state-agency-document
+citation:
+  type: report
+  title: 'State-Tribal Collaboration Act Report, 2026: New Mexico Higher Education Department'
+  author:
+  - literal: New Mexico Higher Education Department
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2026
+  URL: https://www.iad.nm.gov/wp-content/uploads/2026/09/NMHED-STCA-Annual-Report-New-Mexico-Higher-Education-Final.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.iad.nm.gov/wp-content/uploads/2026/09/NMHED-STCA-Annual-Report-New-Mexico-Higher-Education-Final.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NM
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+- tribal-consultation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the yearly report each state agency makes under the State-Tribal Collaboration Act (NMSA 1978, section 11-18-4(C)), as the Indian Affairs Department lists them. Listed in the New Mexico Indian Affairs Department''s State-Tribal Collaboration Act annual reports page (iad.nm.gov/programs-and-funding/tribal-collaboration/annual-reports/). The listing prints: "Higher Education Department" under Reports from Other Agencies (no year printed; the year is from the file name or, failing that, the upload folder). Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

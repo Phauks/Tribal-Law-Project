@@ -315,6 +315,9 @@ const stateRegulations = () => stateLaw('state-regulation');
 /** State attorney general opinions on Indian affairs, kind state-agency-document with the genre "Attorney general opinion", each with its state (scripts/law/state_attorney_general_opinions.py). */
 const stateAttorneyGeneralOpinions = () => stateLaw('state-agency-document', (record) => (record.citation as { genre?: string }).genre === 'Attorney general opinion');
 
+/** Reports of state Indian affairs commissions and offices, and state agencies' tribal consultation and government-to-government reports: kind state-agency-document with any genre but "Attorney general opinion", each with its state (scripts/law/state_indian_affairs_reports.py). */
+const stateIndianAffairsReports = () => stateLaw('state-agency-document', (record) => (record.citation as { genre?: string }).genre !== 'Attorney general opinion');
+
 function stateLaw(kind: string, keep: (record: SourceRecord) => boolean = () => true): CollectionItem[] {
 	return [...sources().values()]
 		.filter((record) => kindOf(record) === kind && keep(record))
@@ -685,6 +688,7 @@ export const collections: Collection[] = [
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
 	{ identifier: 'state-regulations', search: { group: 'law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
 	{ identifier: 'state-attorney-general-opinions', search: { group: 'law', label: 'State attorney general opinion' }, title: 'State Attorney General Opinions', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateAttorneyGeneralOpinions, breakdown: stateBreakdown },
+	{ identifier: 'state-indian-affairs-reports', search: { group: 'law', label: 'State Indian affairs report' }, title: 'State Indian Affairs Reports', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateIndianAffairsReports, breakdown: stateBreakdown },
 
 	// Courts and cases
 	{ identifier: 'supreme-court-cases', search: { group: 'case', label: 'Court case' }, title: 'U.S. Supreme Court Cases', group: 'Courts and cases', items: casesBy(supremeCourt) },

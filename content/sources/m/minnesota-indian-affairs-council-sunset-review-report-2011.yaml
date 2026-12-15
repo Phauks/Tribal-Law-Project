@@ -1,0 +1,47 @@
+key: minnesota-indian-affairs-council-sunset-review-report-2011
+kind: state-agency-document
+citation:
+  type: report
+  title: Minnesota Indian Affairs Council Report to the Legislature in Compliance with Minnesota Statutes Section 3D.06 (Sunset Review)
+  author:
+  - literal: Minnesota Indian Affairs Council
+  genre: Report
+  issued:
+    date-parts:
+    - - 2011
+      - 12
+      - 12
+  URL: https://www.lrl.mn.gov/docs/2011/mandated/110995.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.lrl.mn.gov/docs/2011/mandated/110995.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: MN
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Minnesota Indian Affairs Council''s report to the Legislature for the Sunset Advisory Commission''s review (Minn. Stat. 3D.06). Listed in the Minnesota Legislative Reference Library''s mandated reports database (lrl.mn.gov/mndocs/), on the detail page of the mandate, which gives each report''s title, publisher, publication date, coverage and date received, and links the library''s copy. The listing prints: publication date "December 12, 2011", coverage "", received 12/19/2011. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

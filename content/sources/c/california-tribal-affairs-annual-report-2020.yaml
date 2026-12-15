@@ -1,0 +1,45 @@
+key: california-tribal-affairs-annual-report-2020
+kind: state-agency-document
+citation:
+  type: report
+  title: Tribal Affairs 2020 Annual Report
+  author:
+  - literal: California Governor's Office of Tribal Affairs
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2020
+  URL: https://tribalaffairs.ca.gov/wp-content/uploads/sites/10/2022/12/Newsom-Administration_2020-Annual-Report_Tribal-Affairs_FINAL.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://tribalaffairs.ca.gov/wp-content/uploads/sites/10/2022/12/Newsom-Administration_2020-Annual-Report_Tribal-Affairs_FINAL.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Governor''s Office of Tribal Affairs'' annual report on the administration''s work with California Native American tribes. Listed in the California Governor''s Office of Tribal Affairs reports page (tribalaffairs.ca.gov/reports/). The listing prints: Tribal Affairs 2020 Annual Report. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not
