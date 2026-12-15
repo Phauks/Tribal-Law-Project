@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261014094826/https://www.saulttribe.com/images/downloads/government/tribal%20code/CHAPTER%2015%20Tribal%20Freedom%20of%20Information%20Ordinance%2004-07-2026.pdf
+  captured: '2026-10-14'

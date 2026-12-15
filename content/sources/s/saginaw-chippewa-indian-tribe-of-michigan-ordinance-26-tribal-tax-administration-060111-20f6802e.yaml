@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260202101610/https://www.sagchip.org/tribalcourt/ordinance/Ordinance%2026%20Tribal%20Tax%20Administration%20060111.pdf
+  captured: '2026-02-02'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261124223659/https://cochiti.org/wp-content/uploads/2025/09/PUEBLO-DE-COCHITI-CRIMINAL-CODE-2010small.pdf
+  captured: '2026-11-24'

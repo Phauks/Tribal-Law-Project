@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716234136/https://www.sagchip.org/tribalcourt/ordinance/Ordinance%2019%20Governmental%20Conduct%20010610.pdf
+  captured: '2026-07-16'

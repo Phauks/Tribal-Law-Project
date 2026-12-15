@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260402032741/https://www.quinaultindiannation.com/DocumentCenter/View/1498/Title-30---Rules-of-the-Quinault-Tribal-Court-PDF
+  captured: '2026-04-02'

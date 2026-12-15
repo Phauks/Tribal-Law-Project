@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260109104335/https://www.sacandfoxnation-nsn.gov/wp-content/uploads/2021/01/13_Family_Ch_9_Domestic_Abuse_2014-12-11.pdf
+  captured: '2026-01-09'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261006000346/https://www.quapawtribe.com/DocumentCenter/View/14119/Quapaw-Nation---Resolution-No-051627-I
+  captured: '2026-10-06'

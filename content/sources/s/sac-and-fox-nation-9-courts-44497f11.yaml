@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260106151638/https://www.sacandfoxnation-nsn.gov/wp-content/uploads/2021/01/9_Courts_2014-12-11.pdf
+  captured: '2026-01-06'

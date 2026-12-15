@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716232635/https://www.sagchip.org/tribalcourt/ordinance/Ordinance%2009%20Minor%20in%20Possession%20of%20Alcohol.pdf
+  captured: '2026-07-16'

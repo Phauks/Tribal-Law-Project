@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260618114254/https://www.saulttribe.com/government/tribal-elections/tribal-elections/download-file?path=Approved%2BBYLAWS%2BElection%2BCommission%2B01-06-26.pdf
+  captured: '2026-06-18'

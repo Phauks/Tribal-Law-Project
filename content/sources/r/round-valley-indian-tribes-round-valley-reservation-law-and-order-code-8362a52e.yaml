@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260412134319/https://www.rvit.org/cms-static-assets/2024/02/Law-and-Order-Code.pdf
+  captured: '2026-04-12'

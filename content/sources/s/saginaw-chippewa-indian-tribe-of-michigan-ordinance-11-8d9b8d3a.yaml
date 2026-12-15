@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260612021812/https://www.sagchip.org/planning/pdf/2019/170906%20Ord%2011-Approved%20Version.pdf
+  captured: '2026-06-12'

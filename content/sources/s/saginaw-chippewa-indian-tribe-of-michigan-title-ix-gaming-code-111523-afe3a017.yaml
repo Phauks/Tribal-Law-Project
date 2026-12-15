@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716224145/https://www.sagchip.org/tribalcourt/ordinance/2024/Gaming%20Code%20111523%20%20approved%20by%20NIGC%20wpd.pdf
+  captured: '2026-07-16'

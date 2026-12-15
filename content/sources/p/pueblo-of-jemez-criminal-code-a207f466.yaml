@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513102840/https://www.jemezpueblo.org/wp-content/uploads/2026/04/3.-Title-III-Criminal-Code-1.pdf
+  captured: '2026-05-13'

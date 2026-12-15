@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260614073945/https://saulttribe.com/images/APP-2026-02_Motion_to_Schedule_Oral_Arguments_According_to_Code.pdf
+  captured: '2026-06-14'

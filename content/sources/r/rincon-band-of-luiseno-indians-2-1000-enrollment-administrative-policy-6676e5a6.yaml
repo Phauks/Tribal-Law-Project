@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260813034751/https://rincon-nsn.gov/wp-content/uploads/2026/07/RTC-2_1000-Enrollment-Admininstration-Policy-Ordinance-2026-07-23.pdf
+  captured: '2026-08-13'

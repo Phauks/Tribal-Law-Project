@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260618113041/https://www.saulttribe.com/images/Court_Rules.adopted.2.25.15_final.pdf
+  captured: '2026-06-18'

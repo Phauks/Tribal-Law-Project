@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260810194355/https://srpmic-nsn.gov/wp-content/uploads/2026/05/COO_Chapter-2-Community-Membership_April-2026.pdf
+  captured: '2026-08-10'

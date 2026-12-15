@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260106095914/https://www.sacandfoxnation-nsn.gov/wp-content/uploads/2021/01/6_Civil_Procedure_-_ch_8_Remedies.pdf
+  captured: '2026-01-06'
