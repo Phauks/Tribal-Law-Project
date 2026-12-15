@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-04-008'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711122010/https://oig.justice.gov/reports/blackfeet-fish-and-wildlife-department-montana
+  captured: '2026-07-11'

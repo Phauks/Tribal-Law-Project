@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-18-13-30330'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711135628/https://oig.hhs.gov/reports/all/2014/03-07-2014-penetration-test-of-the-indian-health-services-computer-network/
+  captured: '2026-07-11'

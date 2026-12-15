@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-investigation-theft-healy-lake-funds'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713184344/https://www.doioig.gov/reports/investigation/investigation-theft-healy-lake-funds
+  captured: '2026-07-13'

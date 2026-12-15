@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-05-93-00079'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711030617/https://oig.hhs.gov/reports/all/1994/summary-of-nonfederal-audit-reports-related-to-the-indian-health-service/
+  captured: '2026-07-11'

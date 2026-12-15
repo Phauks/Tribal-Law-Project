@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-allegations-contract-fraud-crow-reservation'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716105415/https://www.doioig.gov/reports/investigation/allegations-contract-fraud-crow-reservation
+  captured: '2026-07-16'

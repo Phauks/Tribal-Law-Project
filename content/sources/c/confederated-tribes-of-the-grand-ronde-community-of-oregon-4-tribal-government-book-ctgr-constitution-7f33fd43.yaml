@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260605224340/https://www.grandronde.org/media/jrclbplu/4sstribal-government-book-ctgr-constitution.pdf
+  captured: '2026-06-05'

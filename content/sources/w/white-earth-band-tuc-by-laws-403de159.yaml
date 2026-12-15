@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260519221813/https://www.whiteearth.com/media/pages/divisions/tribal-utility-commission-tuc/we-utility-code-and-tuc-foundational-documents/1136fb0f42-1771002563/white-earth-tribal-utility-commission-by-laws_final.docx
+  captured: '2026-05-19'

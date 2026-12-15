@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260618144429/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-10-cultural-resources/12cc5737bb-1622574046/title-10-cultural-resources_amendments-through-8.31.16.pdf
+  captured: '2026-06-18'

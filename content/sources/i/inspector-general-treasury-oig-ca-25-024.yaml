@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.treasury.gov only: OIG-CA-25-024'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260324195103/https://oig.treasury.gov/system/files/2025-01/OIG-CA-25-024-%28Locked%29.pdf
+  captured: '2026-03-24'

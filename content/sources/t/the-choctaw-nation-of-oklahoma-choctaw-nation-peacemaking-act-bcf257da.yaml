@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260726090543/https://www.choctawnation.com/wp-content/uploads/2022/04/peacemaking-act.pdf
+  captured: '2026-07-26'

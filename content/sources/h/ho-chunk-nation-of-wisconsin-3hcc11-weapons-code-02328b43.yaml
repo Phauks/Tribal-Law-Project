@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711112453/https://ho-chunknation.com/wp-content/uploads/2025/01/08.07.12-3HCC11-Weapons-Code.Technical-Correction.pdf
+  captured: '2026-07-11'

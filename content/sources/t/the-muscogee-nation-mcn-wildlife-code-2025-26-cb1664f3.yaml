@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713005327/https://www.muscogeenation.com/wp-content/uploads/2025/08/MCN-Wildlife-Code-2025-26.pdf
+  captured: '2026-07-13'

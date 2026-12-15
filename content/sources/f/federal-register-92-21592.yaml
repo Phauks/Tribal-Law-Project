@@ -49,3 +49,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1992-09-10 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250207041205/https://www.govinfo.gov/content/pkg/FR-1992-09-10/pdf/FR-1992-09-10.pdf
+  captured: '2025-02-07'

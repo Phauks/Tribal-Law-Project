@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-01-003'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260712212148/https://oig.justice.gov/reports/umatilla-tribal-police-department-oregon
+  captured: '2026-07-12'

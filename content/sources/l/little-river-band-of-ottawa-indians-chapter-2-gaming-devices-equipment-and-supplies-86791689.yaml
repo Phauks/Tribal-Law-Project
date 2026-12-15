@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260617220129/https://lrboi-nsn.gov/sites/default/files/pages/Chapter%202%20-%20Gaming%20Devices%2C%20Equipment%2C%20and%20Supplies%20-%20APPROVED%20-%2013MAY26_0.pdf
+  captured: '2026-06-17'

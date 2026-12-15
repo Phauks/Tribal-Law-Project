@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-09-93-00350'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260810104301/https://oig.hhs.gov/reports/all/1996/tribal-contracting-for-indian-health-services/
+  captured: '2026-08-10'

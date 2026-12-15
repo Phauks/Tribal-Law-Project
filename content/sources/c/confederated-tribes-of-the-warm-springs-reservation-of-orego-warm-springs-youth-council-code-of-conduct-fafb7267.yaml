@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260801194600/https://warmsprings-nsn.gov/wp-content/uploads/2016/04/WS-Youth-Council-Code-of-Conduct-2015.08.11.15-ADOPTED-1.pdf
+  captured: '2026-08-01'

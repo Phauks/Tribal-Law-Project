@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.treasury.gov only: OIG-CA-25-045'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261116232757/https://oig.treasury.gov/system/files/2025-05/OIG-CA-25-045-508-Compliant-SECURED.pdf
+  captured: '2026-11-16'

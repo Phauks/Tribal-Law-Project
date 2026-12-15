@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-05-22-00021'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260816141413/https://oig.hhs.gov/reports/all/2025/indian-health-services-controls-over-sanitation-facilities-construction-program-projects-funded-under-the-infrastructure-investment-and-jobs-act-could-be-improved/
+  captured: '2026-08-16'

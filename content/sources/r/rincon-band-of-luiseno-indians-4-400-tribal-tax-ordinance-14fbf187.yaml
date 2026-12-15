@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260813023533/https://rincon-nsn.gov/wp-content/uploads/2026/07/RTC%C2%A74.400RinconTribalTaxOrdinance-amended2026-07-30.pdf
+  captured: '2026-08-13'

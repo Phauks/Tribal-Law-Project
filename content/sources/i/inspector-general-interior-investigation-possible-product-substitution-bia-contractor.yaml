@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-investigation-possible-product-substitution-bia-contractor'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711094612/https://www.doioig.gov/reports/investigation/investigation-possible-product-substitution-bia-contractor
+  captured: '2026-07-11'

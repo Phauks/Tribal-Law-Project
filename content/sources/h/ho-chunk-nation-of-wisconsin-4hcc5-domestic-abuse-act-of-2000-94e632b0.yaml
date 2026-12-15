@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711112730/https://ho-chunknation.com/wp-content/uploads/2023/09/09.19.23-4HCC5_Domestic_Abuse_Act_of_2000_clean.pdf
+  captured: '2026-07-11'

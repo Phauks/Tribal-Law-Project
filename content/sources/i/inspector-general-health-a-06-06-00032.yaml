@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-06-00032'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713032300/https://oig.hhs.gov/reports/all/2007/safeguards-over-controlled-substances-at-santa-fe-indian-hospital/
+  captured: '2026-07-13'

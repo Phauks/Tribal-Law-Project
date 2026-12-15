@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: 22-036'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025843/https://oig.justice.gov/reports/audit-executive-office-united-states-attorneys-contracts-awarded-cherokee-nation-3s-llc
+  captured: '2026-06-28'

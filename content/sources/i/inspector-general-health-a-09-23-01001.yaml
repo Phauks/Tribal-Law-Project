@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-09-23-01001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261102145010/https://oig.hhs.gov/reports/all/2026/fourteen-of-thirty-selected-indian-health-service-and-rural-providers-did-not-comply-or-may-not-have-complied-with-terms-and-conditions-and-federal-requirements-for-expending-provider-relief-fund-payments/
+  captured: '2026-11-02'

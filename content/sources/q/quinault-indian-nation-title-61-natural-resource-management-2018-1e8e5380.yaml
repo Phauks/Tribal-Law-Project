@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260402033428/https://www.quinaultindiannation.com/DocumentCenter/View/2073/Title-61---Natural-Resource-Management-2018
+  captured: '2026-04-02'

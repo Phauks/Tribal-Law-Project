@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260420042430/https://lrboi-nsn.gov/sites/default/files/pages/Title-700-04%20Membership%20Assistance%20Program.pdf
+  captured: '2026-04-20'

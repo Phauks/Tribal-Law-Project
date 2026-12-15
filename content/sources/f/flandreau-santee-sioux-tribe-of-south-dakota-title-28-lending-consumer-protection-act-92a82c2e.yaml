@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260208231516/https://fsst-nsn.gov/hubfs/44.-Title-28-Tribal-Lending-and-Consumer-Protection-Act.pdf?hsLang=en
+  captured: '2026-02-08'

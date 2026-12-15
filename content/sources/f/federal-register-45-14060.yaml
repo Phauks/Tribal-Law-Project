@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1945-08-01 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250218140545/https://www.govinfo.gov/content/pkg/FR-1945-08-01/pdf/FR-1945-08-01.pdf
+  captured: '2025-02-18'

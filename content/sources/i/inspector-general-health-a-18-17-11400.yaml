@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-18-17-11400'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723034350/https://oig.hhs.gov/reports/all/2019/ihs-needs-to-improve-oversight-of-its-hospitals-opioid-prescribing-and-dispensing-practices-and-consider-centralizing-its-information-technology-functions/
+  captured: '2026-07-23'

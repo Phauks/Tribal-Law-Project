@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from GovInfo''s GAO Reports collection only: GAO/HEHS-94-180FS'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260805171040/https://www.govinfo.gov/app/details/GAOREPORTS-HEHS-94-180FS/
+  captured: '2026-08-05'

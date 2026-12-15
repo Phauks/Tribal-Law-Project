@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-40-17-002'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260818115500/https://oig.justice.gov/reports/audit-office-violence-against-women-and-office-justice-programs-awards-catawba-indian
+  captured: '2026-08-18'

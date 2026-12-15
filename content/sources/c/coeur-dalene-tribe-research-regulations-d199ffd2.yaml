@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260116064908/https://www.cdatribe-nsn.gov/education/wp-content/uploads/sites/2/2021/03/CH-61-Research-RegulationsFINAL.pdf
+  captured: '2026-01-16'

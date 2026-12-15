@@ -48,3 +48,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260802092636/https://www.ebci.gov/wp-content/uploads/2024/11/Chapter-25.pdf
+  captured: '2026-08-02'

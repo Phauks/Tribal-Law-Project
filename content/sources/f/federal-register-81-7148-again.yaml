@@ -55,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1981-03-06 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261125070652/https://www.govinfo.gov/content/pkg/FR-1981-03-06/pdf/FR-1981-03-06.pdf
+  captured: '2026-11-25'

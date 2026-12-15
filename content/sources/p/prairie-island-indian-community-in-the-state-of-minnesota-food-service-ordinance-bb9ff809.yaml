@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260520133759/https://prairieisland.org/uploads/03.18.26-Food-Service-Ordinance-Amendment.pdf
+  captured: '2026-05-20'

@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260412170729/https://delawaretribe.org/wp-content/uploads/2026/01/Resolution-2013-44.pdf
+  captured: '2026-04-12'

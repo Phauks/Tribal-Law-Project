@@ -54,3 +54,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1977-05-24 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261014104817/https://www.govinfo.gov/content/pkg/FR-1977-05-24/pdf/FR-1977-05-24.pdf
+  captured: '2026-10-14'

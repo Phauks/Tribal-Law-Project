@@ -72,3 +72,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's search and MODS record were read, not the debate
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260806214114/https://www.govinfo.gov/app/details/CREC-1996-09-05/CREC-1996-09-05-pt1-PgH10048-6
+  captured: '2026-08-06'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-19-09005'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260722175957/https://oig.hhs.gov/reports/all/2022/new-mexico-did-not-claim-124-million-of-2226-million-in-medicaid-payments-for-services-provided-by-indian-health-service-facilities-in-accordance-with-federal-and-state-requirements/
+  captured: '2026-07-22'

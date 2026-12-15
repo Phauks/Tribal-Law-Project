@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-02-001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025232/https://oig.justice.gov/reports/crow-creek-sioux-tribe-fort-thompson-south-dakota
+  captured: '2026-06-28'

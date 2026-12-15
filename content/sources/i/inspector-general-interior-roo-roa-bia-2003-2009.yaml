@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: ROO-ROA-BIA-2003-2009'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260710234857/https://www.doioig.gov/reports/advisory/observations-bia-road-maintenance-program
+  captured: '2026-07-10'

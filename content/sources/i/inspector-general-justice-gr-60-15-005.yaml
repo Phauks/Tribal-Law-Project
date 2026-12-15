@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-15-005'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024912/https://oig.justice.gov/reports/audit-office-violence-against-women-grants-awarded-osage-nation-oklahoma
+  captured: '2026-06-28'

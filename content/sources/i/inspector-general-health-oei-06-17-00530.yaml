@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-17-00530'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261206143546/https://e-mail:%20hhstips@oig.hhs.gov/reports/all/2020/incidence-of-adverse-events-in-indian-health-service-hospitals/
+  captured: '2026-12-06'

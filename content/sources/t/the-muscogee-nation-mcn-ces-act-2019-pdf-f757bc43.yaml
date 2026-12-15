@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713011504/https://www.muscogeenation.com/wp-content/uploads/2023/04/2019-Law-final.pdf
+  captured: '2026-07-13'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416085753/https://meherrinnation.org/wp-content/uploads/2023/04/NATIVE-AMERICAN-HOUSING-ASSISTANCE-AND-SELF-DETERMINATION-ACT-OF-1996.pdf
+  captured: '2026-04-16'

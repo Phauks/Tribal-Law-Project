@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 16-0626'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711113641/https://www.doioig.gov/reports/investigation/bia-employees-made-improper-purchases
+  captured: '2026-07-11'

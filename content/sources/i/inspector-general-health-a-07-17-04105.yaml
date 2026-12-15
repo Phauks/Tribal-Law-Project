@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-17-04105'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260811043446/https://oig.hhs.gov/reports/all/2019/the-administration-for-children-and-families-should-improve-the-oversight-of-tribal-grantees-low-income-home-energy-assistance-programs/
+  captured: '2026-08-11'

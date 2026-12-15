@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260715171355/https://www.hpultribe-nsn.gov/wp-content/uploads/2024/03/2023.12.15-Child-Care-Licensing-Ordinance-FINAL-CC-Executed.pdf
+  captured: '2026-07-15'

@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-16-04230'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723024216/https://oig.hhs.gov/reports/all/2017/the-three-affiliated-tribes-improperly-administered-low-income-home-energy-assistance-program-funds-for-fiscal-years-2010-through-2014/
+  captured: '2026-07-23'

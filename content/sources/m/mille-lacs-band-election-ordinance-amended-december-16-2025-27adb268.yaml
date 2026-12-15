@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260618150901/https://www.millelacsband.com/media/pages/government/election-information/2026-election-documents/40840b5c71-1766095697/2026-election-ordinance.pdf
+  captured: '2026-06-18'

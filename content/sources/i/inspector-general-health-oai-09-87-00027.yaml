@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OAI-09-87-00027'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817074711/https://oig.hhs.gov/reports/all/1988/urban-indian-health-care-program-a-bridge-to-mainstream-health-care-delivery/
+  captured: '2026-08-17'

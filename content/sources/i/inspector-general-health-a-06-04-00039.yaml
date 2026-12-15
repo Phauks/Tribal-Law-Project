@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-04-00039'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260411074127/https://oig.hhs.gov/reports/all/2004/credentialing-and-privileging-practices-at-muscogee-creek-nation/
+  captured: '2026-04-11'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-09-91-00134'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260417084542/https://oig.hhs.gov/reports/all/1992/report-on-compliance-with-health-and-safety-standards-at-native-american-head-start-facilities/
+  captured: '2026-04-17'

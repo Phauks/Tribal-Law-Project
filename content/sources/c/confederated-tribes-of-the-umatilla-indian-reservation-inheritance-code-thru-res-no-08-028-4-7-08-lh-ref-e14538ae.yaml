@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260714095747/https://ctuir.org/media/4noag0kq/inheritance-code-thru-res-no-08-028-4-7-08-lh-ref-cur-bia-app.pdf
+  captured: '2026-07-14'

@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-bia-employee-sent-unwanted-sexually-explicit-messages'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711082344/https://www.doioig.gov/reports/investigation/bia-employee-sent-unwanted-sexually-explicit-messages
+  captured: '2026-07-11'

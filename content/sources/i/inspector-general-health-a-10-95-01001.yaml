@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-10-95-01001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817081011/https://oig.hhs.gov/reports/all/1995/audit-of-costs-claimed-by-klamath-tribal-health-and-family-services-klamath-falls-oregon-for-the-period-january-1-1992-through-december-31-1994/
+  captured: '2026-08-17'

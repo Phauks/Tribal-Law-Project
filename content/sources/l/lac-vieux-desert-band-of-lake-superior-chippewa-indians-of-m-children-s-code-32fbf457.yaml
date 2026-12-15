@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260105235742/https://lvd-nsn.gov//media/banners/LVD%20Children's%20Code.pdf
+  captured: '2026-01-05'

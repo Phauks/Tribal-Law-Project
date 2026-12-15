@@ -48,3 +48,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260520010607/https://www.wmat.us/Legal/00%20-%20Health%20and%20Safety%20Code%20-%20IN%20EFFECT%20-%20September%2015,%202021.pdf
+  captured: '2026-05-20'

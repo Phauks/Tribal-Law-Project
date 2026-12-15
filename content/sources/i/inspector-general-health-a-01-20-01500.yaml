@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-20-01500'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720163526/https://oig.hhs.gov/reports/all/2020/tribal-health-programs-concerns-about-background-verifications-for-staff-working-with-indian-children/
+  captured: '2026-07-20'

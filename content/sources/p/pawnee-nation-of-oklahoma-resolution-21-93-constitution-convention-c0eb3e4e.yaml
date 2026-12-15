@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416082426/https://pawneenation.org/wp-content/uploads/2025/03/Resolution-21-93-Constitutional-Convention.pdf
+  captured: '2026-04-16'

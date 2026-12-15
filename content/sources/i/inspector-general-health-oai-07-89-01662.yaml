@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OAI-07-89-01662'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260515104056/https://oig.hhs.gov/reports/all/1990/intraocular-lenses-purchased-by-indian-health-servce-hospitals/
+  captured: '2026-05-15'

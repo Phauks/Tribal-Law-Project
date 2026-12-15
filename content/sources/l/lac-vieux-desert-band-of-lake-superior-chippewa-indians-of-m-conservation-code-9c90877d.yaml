@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260315134051/https://lvd-nsn.gov/media/banners/LVD%20Consolidated%20Conservation%20Off%20reservation%20Code%20and%20Resolution%20%202010.pdf
+  captured: '2026-03-15'

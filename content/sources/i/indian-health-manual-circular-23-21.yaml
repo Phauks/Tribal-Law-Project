@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260609234828/https://www.ihs.gov/ihm/circulars/2023/incentive-rates-for-indian-health-service-general-engineers-0801-civil-engineers-0810-and-environmental-engineers-0819/
+  captured: '2026-06-09'

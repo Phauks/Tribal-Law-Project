@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 13-0211'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713065607/https://www.doioig.gov/reports/investigation/ethics-violations-former-bia-employee
+  captured: '2026-07-13'

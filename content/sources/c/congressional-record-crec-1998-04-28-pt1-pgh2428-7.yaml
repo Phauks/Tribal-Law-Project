@@ -61,3 +61,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's search and MODS record were read, not the debate
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260807043809/https://www.govinfo.gov/app/details/CREC-1998-04-28/CREC-1998-04-28-pt1-PgH2428-7
+  captured: '2026-08-07'

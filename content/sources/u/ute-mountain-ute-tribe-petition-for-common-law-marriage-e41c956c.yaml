@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260518094439/https://www.utemountainutetribe.com/images/CFR%20COURTS%20DOC/All%20paperwork%20online/Petition%20for%20Common%20Law.pdf
+  captured: '2026-05-18'

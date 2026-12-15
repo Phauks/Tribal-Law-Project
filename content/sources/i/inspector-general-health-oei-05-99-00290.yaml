@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-05-99-00290'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713095358/https://oig.hhs.gov/reports/all/2000/the-indian-health-service-equal-employment-opportunity-complaints-process-a-management-review/
+  captured: '2026-07-13'

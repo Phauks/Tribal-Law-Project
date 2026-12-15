@@ -52,3 +52,7 @@ review:
   - check: listing
     result: missing
     detail: Only the catalog title was read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250207103038/https://www.loc.gov/item/40029059/
+  captured: '2025-02-07'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260228101902/https://rincon-nsn.gov/wp-content/uploads/2020/11/2020.11.05-Tribal-Consultation-Ordinance-RTC-2.800-Final6241.pdf
+  captured: '2026-02-28'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from GovInfo''s GAO Reports collection only: GAO/AIMD-00-285R'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260805165102/https://www.govinfo.gov/app/details/GAOREPORTS-AIMD-00-285R/
+  captured: '2026-08-05'

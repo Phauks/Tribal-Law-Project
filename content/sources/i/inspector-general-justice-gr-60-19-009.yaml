@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-19-009'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260712144329/https://oig.justice.gov/reports/audit-office-justice-programs-comprehensive-tribal-victim-assistance-program-cooperative
+  captured: '2026-07-12'

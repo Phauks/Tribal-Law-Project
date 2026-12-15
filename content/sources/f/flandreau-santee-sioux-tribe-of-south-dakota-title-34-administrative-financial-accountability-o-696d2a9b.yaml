@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260209002114/https://fsst-nsn.gov/hubfs/Title%2034%20-%20Administrative%20and%20Financial%20Accountability%20Ordinance%20-%2009182023%20(Final).pdf?hsLang=en
+  captured: '2026-02-09'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-02-23-02006'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723030000/https://oig.hhs.gov/reports/all/2024/gallup-indian-medical-centeran-ihs-operated-health-facilitydid-not-timely-conduct-required-background-checks-of-staff-and-supervise-certain-staff/
+  captured: '2026-07-23'

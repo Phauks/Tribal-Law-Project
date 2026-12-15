@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711110841/https://ho-chunknation.com/wp-content/uploads/2022/11/11.15.22-6-HCC-10-Drug-Alcohol-and-Controlled-Substances-Code-3.pdf
+  captured: '2026-07-11'

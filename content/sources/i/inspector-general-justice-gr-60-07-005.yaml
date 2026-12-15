@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-07-005'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716104125/https://oig.justice.gov/reports/bureau-justice-assistance-grant-no-2001-ip-bx-0002-salt-river-pima-maricopa-indian
+  captured: '2026-07-16'

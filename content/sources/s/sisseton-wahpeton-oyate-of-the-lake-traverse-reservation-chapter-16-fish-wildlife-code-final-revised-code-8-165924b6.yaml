@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513104727/https://swo-nsn.gov/media/nbff20vm/chapter-16-fish-wildlife-code-final-revised-code-8-22-11.pdf
+  captured: '2026-05-13'

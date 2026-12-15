@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260722161033/https://nhbp-nsn.gov/wp-content/uploads/2023/05/NHBP-Sports-Wagering-Regulations-41720.pdf
+  captured: '2026-07-22'

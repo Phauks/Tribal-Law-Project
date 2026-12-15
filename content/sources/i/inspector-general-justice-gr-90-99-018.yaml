@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-99-018'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024954/https://oig.justice.gov/reports/pyramid-lake-pauite-tribal-police-department-nixon-nevada
+  captured: '2026-06-28'

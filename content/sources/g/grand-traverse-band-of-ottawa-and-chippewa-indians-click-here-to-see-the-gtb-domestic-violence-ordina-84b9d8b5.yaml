@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260415073000/https://www.gtbindians.org/downloads/9_gtbc_ch_3_sdvcj_exceptions_per_doj_9_19.pdf
+  captured: '2026-04-15'

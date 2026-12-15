@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260113204145/https://www.whiteearth.com/media/pages/community/public-documents/ce5c272208-1724801078/housing.tribal.property.code.pdf
+  captured: '2026-01-13'

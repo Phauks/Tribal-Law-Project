@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260209003157/https://fsst-nsn.gov/hubfs/Title-8A_-Banishment_-2023.pdf?hsLang=en
+  captured: '2026-02-09'

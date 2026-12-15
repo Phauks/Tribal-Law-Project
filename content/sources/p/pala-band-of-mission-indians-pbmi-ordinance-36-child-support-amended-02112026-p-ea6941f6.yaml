@@ -48,3 +48,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260719064255/https://www.palatribe.com/wp-content/uploads/2026/02/PBMI-Ordinance-36-Child-Support-Amended-02112026.pdf
+  captured: '2026-07-19'

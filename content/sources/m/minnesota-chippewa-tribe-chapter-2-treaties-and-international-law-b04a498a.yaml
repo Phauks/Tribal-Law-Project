@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260312133611/https://mnchippewatribe.org/wp-content/uploads/2024/11/Tribal_Cumulative_Impact_Assessment_Chapter_2_Treaties_and_International_Law.pdf
+  captured: '2026-03-12'

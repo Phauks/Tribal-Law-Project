@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716233730/https://www.sagchip.org/tribalcourt/ordinance/Ordinance%208%20Fire%20Permits.pdf
+  captured: '2026-07-16'

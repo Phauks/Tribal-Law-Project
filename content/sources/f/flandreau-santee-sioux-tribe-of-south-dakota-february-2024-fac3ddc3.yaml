@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20251223141656/https://fsst-nsn.gov/hubfs/Feb%20CFS.pdf?hsLang=en
+  captured: '2025-12-23'

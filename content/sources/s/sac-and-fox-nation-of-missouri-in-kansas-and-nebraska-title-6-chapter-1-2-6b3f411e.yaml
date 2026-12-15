@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260613001238/https://www.sacandfoxks.com/sites/default/files/tribal_codes/Title%206%20-%20Chapters%201%20%26%202.pdf
+  captured: '2026-06-13'

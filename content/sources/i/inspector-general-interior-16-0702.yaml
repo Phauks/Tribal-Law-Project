@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 16-0702'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260718084240/https://www.doioig.gov/reports/investigation/former-navajo-nation-borrego-pass-grant-school-board-president-embezzled
+  captured: '2026-07-18'

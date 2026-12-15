@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260302015522/https://yakama.com/wp-content/uploads/2022/05/60-TITLE-LX-60-WATER-CODE-2016-Edition-V.3.2022.pdf
+  captured: '2026-03-02'

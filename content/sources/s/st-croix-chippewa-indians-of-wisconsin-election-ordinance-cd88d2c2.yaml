@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260420181056/https://stcroixojibwe-nsn.gov/wp-content/uploads/2025/02/Resolution-No.-10.21.2024.07-Adoption-of-Amendments-to-STCCIW-Title-2-Chapter-1-Election-Ordinance-002.pdf
+  captured: '2026-04-20'

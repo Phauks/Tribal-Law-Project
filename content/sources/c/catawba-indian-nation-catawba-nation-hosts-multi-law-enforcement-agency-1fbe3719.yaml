@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260418141739/https://www.catawba.com/storage/app/media/Catawba%20Nation%20Hosts%20Law%20Enforcement%20Agency%20Training%2002.pdf
+  captured: '2026-04-18'

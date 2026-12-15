@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260809194459/https://craft-srmt.files.svdcdn.com/production/_uploads/TCR-2024-37-TO-AMEND-THE-JUDICIAL-OVERSIGHT-COMMISSION-ORDINANCE.pdf?dm=1724858793
+  captured: '2026-08-09'

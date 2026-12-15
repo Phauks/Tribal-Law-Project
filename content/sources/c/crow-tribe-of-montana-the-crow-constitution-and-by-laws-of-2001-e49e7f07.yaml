@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260920161059/https://www.crow-nsn.gov/uploads/1/5/6/0/15609006/2001-constitution.pdf
+  captured: '2026-09-20'

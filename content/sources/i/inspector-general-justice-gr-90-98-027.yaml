@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-98-027'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024850/https://oig.justice.gov/reports/las-vegas-paiute-tribal-police-nevada-audit-report-gr-90-98-027
+  captured: '2026-06-28'

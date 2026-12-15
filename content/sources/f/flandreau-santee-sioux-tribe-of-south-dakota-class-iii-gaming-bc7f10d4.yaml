@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260208230053/https://fsst-nsn.gov/hubfs/Tribal%20Law%20and%20Order%20Code/Title%2017%20-%20Class%20III%20Ordinance.pdf?hsLang=en
+  captured: '2026-02-08'

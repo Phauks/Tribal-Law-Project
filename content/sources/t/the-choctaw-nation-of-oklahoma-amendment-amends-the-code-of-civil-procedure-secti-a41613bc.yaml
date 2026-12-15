@@ -50,3 +50,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260207054546/https://www.choctawnation.com/wp-content/uploads/2024/03/amendment-amends-the-code-of-civil-procedure-sections-4-1630-1631-1632-1633-1634-1635-1636-and-1637.pdf
+  captured: '2026-02-07'

@@ -45,3 +45,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.treasury.gov only: OIG-CA-23-041'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261119171708/https://oig.treasury.gov/system/files/2023-09/OIG-CA-23-041.pdf
+  captured: '2026-11-19'

@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-15-004'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716020547/https://oig.justice.gov/reports/audit-office-violence-against-women-grant-awarded-pyramid-lake-paiute-tribe-pyramid-lake
+  captured: '2026-07-16'

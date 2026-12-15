@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-14-00010'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260818140627/https://oig.hhs.gov/reports/all/2016/indian-health-service-hospitals-more-monitoring-needed-to-ensure-quality-care/
+  captured: '2026-08-18'

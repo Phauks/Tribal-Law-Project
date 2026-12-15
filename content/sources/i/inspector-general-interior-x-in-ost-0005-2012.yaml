@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: X-IN-OST-0005-2012'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713060944/https://www.doioig.gov/reports/audit/independent-auditors-report-office-special-trustee-american-indians-tribal-and-other
+  captured: '2026-07-13'

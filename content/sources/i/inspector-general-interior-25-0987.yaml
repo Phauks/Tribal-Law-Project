@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 25-0987'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261205064848/https://www.doioig.gov/reports/investigation/summary-iija-awards-white-mountain-apache-tribe
+  captured: '2026-12-05'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260113203854/https://www.whiteearth.com/media/pages/community/community-council-bylaws/e3bdae03de-1747072659/urban-bylaws.pdf.pdf
+  captured: '2026-01-13'

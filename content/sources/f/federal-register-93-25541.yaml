@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1993-10-19 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250203163836/https://www.govinfo.gov/content/pkg/FR-1993-10-19/pdf/FR-1993-10-19.pdf
+  captured: '2025-02-03'

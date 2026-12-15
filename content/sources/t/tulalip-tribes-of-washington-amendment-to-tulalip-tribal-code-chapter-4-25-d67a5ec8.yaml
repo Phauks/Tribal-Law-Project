@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260606191431/https://tulaliptribes-nsn.gov/documents/BOD-Resolution-2025-607-Amendment-to-Tulalip-Tribal-Code-Chapter-4-25-Tulalip-Tribal-Code-Order-Violation-02202026.pdf
+  captured: '2026-06-06'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260314191846/https://www.lowerbrulesiouxtribe.com/_files/ugd/5ecd07_e2d26f8addcf49378cc856964c10f174.pdf
+  captured: '2026-03-14'

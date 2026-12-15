@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from GovInfo''s GAO Reports collection only: GAO/T-RCED-99-271'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260805171351/https://www.govinfo.gov/app/details/GAOREPORTS-T-RCED-99-271/
+  captured: '2026-08-05'

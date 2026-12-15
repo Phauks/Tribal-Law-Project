@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416114544/https://www.palatribe.com/wp-content/uploads/2026/02/PBMI-Ordinance-10-Pala-Peace-and-Security-Fines-Amended-06112025.pdf
+  captured: '2026-04-16'

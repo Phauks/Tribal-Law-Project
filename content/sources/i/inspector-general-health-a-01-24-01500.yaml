@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-24-01500'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261117153001/https://oig.hhs.gov/reports/all/2025/the-indian-health-service-did-not-ensure-that-commissioned-corps-officers-background-investigations-complied-with-federal-requirements/
+  captured: '2026-11-17'

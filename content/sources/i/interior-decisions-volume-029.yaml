@@ -55,3 +55,7 @@ review:
   - check: listing
     result: missing
     detail: Only Interior's PDF was read; the volume was not compared with a library catalog
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711111932/https://www.doi.gov/sites/default/files/uploads/doi_decisions_029.pdf
+  captured: '2026-07-11'

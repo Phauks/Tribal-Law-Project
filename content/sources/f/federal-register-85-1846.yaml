@@ -52,3 +52,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1985-01-25 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716081050/https://www.govinfo.gov/content/pkg/FR-1985-01-25/pdf/FR-1985-01-25.pdf
+  captured: '2026-07-16'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513100123/https://swo-nsn.gov/media/poxpsizs/chapter-68-capital-improvements-authority-code-swst-97-071.pdf
+  captured: '2026-05-13'

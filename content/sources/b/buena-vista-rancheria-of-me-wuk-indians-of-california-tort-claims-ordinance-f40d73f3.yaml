@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260718030313/https://www.bvtribe.com/documents/Buena%20Vista%20Rancheria%20Tort%20Claims%20Ordinance.pdf
+  captured: '2026-07-18'

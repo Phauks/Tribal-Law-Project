@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260725021847/https://www.ihs.gov/ihm/pc/part-3/chapter-38-internet-eligible-controlled-substance-provider-designation/
+  captured: '2026-07-25'

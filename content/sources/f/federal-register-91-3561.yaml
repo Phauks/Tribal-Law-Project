@@ -54,3 +54,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1991-02-14 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716072119/https://www.govinfo.gov/content/pkg/FR-1991-02-14/pdf/FR-1991-02-14.pdf
+  captured: '2026-07-16'

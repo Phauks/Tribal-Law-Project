@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-22-00320'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260810103633/https://oig.hhs.gov/reports/all/2022/initial-observations-of-ihs-capacity-to-manage-supplemental-35-billion-appropriated-to-sanitation-facilities-construction-projects/
+  captured: '2026-08-10'

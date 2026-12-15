@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260617233026/https://www.saulttribe.com/government/board-of-directors/board-download-files/download-file?path=Tribal%2BCommittees%252FHealth%2BBoard%2BBylaws%2Bamended%2B2009.pdf
+  captured: '2026-06-17'

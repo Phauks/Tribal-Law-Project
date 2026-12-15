@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-05-001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025645/https://oig.justice.gov/reports/navajo-nation-division-public-safety
+  captured: '2026-06-28'

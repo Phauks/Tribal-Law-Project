@@ -62,3 +62,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1983-09-29 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261130015856/https://www.govinfo.gov/content/pkg/FR-1983-09-29/pdf/FR-1983-09-29.pdf
+  captured: '2026-11-30'

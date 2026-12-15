@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260721224437/https://static1.squarespace.com/static/56a24f7f841aba12ab7ecfa9/t/57bf0d483e00becb9ad1fa95/1472138569117/08-01PDF.pdf
+  captured: '2026-07-21'

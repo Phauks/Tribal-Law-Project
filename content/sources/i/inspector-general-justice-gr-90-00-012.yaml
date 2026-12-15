@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-00-012'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716163120/https://oig.justice.gov/reports/confederated-tribes-umatilla-indian-reservation
+  captured: '2026-07-16'

@@ -61,3 +61,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's search and MODS record were read, not the debate
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260806210148/https://www.govinfo.gov/app/details/CREC-2000-06-29/CREC-2000-06-29-pt2-PgH5552-2
+  captured: '2026-08-06'

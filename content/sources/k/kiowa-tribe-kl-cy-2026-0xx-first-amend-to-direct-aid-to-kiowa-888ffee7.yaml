@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260123143651/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20First%20Amend%20to%20Direct%20Aid%20to%20Kiowa%20Families%20for%20the%20People%20Fund%20Act%20of%202025%20%20post%201-09-2026%20%20sponsor-CDeLaune.pdf
+  captured: '2026-01-23'

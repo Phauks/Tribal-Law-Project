@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-17-01503'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723034914/https://oig.hhs.gov/reports/all/2019/the-passamaquoddy-tribes-pleasant-point-health-center-needs-to-improve-its-medical-referral-process/
+  captured: '2026-07-23'

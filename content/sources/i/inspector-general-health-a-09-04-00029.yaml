@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-09-04-00029'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260712094417/https://oig.hhs.gov/reports/all/2005/review-of-medicare-claims-for-air-ambulance-services-paid-to-native-american-air-ambulance/
+  captured: '2026-07-12'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 2021-FIN-022'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711184018/https://www.doioig.gov/reports/inspection-evaluation/fulfillment-purchase-card-orders
+  captured: '2026-07-11'

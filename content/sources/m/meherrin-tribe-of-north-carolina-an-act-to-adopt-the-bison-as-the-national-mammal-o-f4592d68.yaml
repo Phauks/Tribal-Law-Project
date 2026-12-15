@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416082649/https://meherrinnation.org/wp-content/uploads/2023/05/An-Act-To-adopt-the-bison-as-the-national-mammal-of-the-United-States.pdf
+  captured: '2026-04-16'

@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260421224923/https://www.hpultribe-nsn.gov/wp-content/uploads/2020/02/Native-American-BD-Act-Congressional-Findings.pdf
+  captured: '2026-04-21'

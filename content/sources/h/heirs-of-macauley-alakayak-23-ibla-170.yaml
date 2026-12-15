@@ -56,3 +56,7 @@ review:
   - check: decided
     result: missing
     detail: index 1975-12-29; digest not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261214132354/https://www.oha.doi.gov/IBLA/Ibladecisions/023IBLA/023IBLA170.pdf
+  captured: '2026-12-14'

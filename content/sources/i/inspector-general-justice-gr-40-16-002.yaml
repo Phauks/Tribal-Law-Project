@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-40-16-002'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024738/https://oig.justice.gov/reports/audit-office-violence-against-women-grants-awarded-lumbee-tribe-north-carolina-pembroke
+  captured: '2026-06-28'

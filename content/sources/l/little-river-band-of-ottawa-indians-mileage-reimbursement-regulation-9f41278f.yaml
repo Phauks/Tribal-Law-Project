@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20251231144029/https://lrboi-nsn.gov/sites/default/files/pages/Chapter%203%20Mileage%20Reimbursement%20Regulation%2C%20amended%205-07-25.pdf
+  captured: '2025-12-31'

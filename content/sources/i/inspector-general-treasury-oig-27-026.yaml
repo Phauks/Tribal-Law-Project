@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.treasury.gov only: OIG-27-026'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261124043016/https://oig.treasury.gov/sites/default/files/100/OIG-27-026%20508%20Redacted%20and%20Protected.pdf
+  captured: '2026-11-24'

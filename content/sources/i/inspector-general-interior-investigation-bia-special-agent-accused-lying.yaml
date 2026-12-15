@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-investigation-bia-special-agent-accused-lying'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260718120932/https://www.doioig.gov/reports/investigation/investigation-bia-special-agent-accused-lying
+  captured: '2026-07-18'

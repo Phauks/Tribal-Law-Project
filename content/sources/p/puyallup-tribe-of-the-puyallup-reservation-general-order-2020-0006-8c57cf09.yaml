@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260613161312/https://www.puyalluptribe-nsn.gov/wp-content/uploads/Puyallup_Tribal_Court_General_Order_2020_0006.pdf
+  captured: '2026-06-13'

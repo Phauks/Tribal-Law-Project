@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416083248/https://pawneenation.org/wp-content/uploads/2025/01/ARTICLE-XIV-Severability-FINAL.pdf
+  captured: '2026-04-16'

@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1951-10-19 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250205225919/https://www.govinfo.gov/content/pkg/FR-1951-10-19/pdf/FR-1951-10-19.pdf
+  captured: '2025-02-05'

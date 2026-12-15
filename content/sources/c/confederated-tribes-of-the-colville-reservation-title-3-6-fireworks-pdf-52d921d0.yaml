@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260721224758/https://static1.squarespace.com/static/56a24f7f841aba12ab7ecfa9/t/57b1dc2e59cc68174709d710/1471274031012/3-6-fireworks.pdf
+  captured: '2026-07-21'

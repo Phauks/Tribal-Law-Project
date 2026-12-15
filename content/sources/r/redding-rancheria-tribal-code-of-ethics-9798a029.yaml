@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260207133744/https://www.reddingrancheria-nsn.gov/documents/tcp/tp-1/TP%201-100%20Tribal%20Code%20of%20Ethics_2-6-24.pdf
+  captured: '2026-02-07'

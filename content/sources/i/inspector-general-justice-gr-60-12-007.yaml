@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-12-007'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260811104444/https://oig.justice.gov/reports/audit-office-community-oriented-policing-services-grants-awarded-crow-tribe-indians-crow
+  captured: '2026-08-11'

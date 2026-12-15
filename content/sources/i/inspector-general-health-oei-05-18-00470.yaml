@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-05-18-00470'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260722234804/https://oig.hhs.gov/reports/all/2020/few-patients-received-high-amounts-of-opioids-from-ihs-run-pharmacies/
+  captured: '2026-07-22'

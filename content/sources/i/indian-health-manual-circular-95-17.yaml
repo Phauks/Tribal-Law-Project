@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260615075234/https://www.ihs.gov/ihm/circulars/1995/tribal-resolutions-excluding-ihs-employees-from-reservation-where-assigned/
+  captured: '2026-06-15'

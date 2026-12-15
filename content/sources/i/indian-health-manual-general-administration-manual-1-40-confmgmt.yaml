@@ -43,3 +43,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260814182049/https://www.ihs.gov/IHM/gam/gam-chp-1-40-confmgmt/
+  captured: '2026-08-14'

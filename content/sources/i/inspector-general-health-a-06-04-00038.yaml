@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-04-00038'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260718054806/https://oig.hhs.gov/reports/all/2004/credentialing-and-privileging-practices-at-clinton-indian-hospital/
+  captured: '2026-07-18'

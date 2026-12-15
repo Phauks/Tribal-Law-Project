@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-19-00190'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261212010536/https://oig.hhs.gov/reports/all/2020/instances-of-ihs-labor-and-delivery-care-not-following-national-clinical-guidelines-or-best-practices/
+  captured: '2026-12-12'

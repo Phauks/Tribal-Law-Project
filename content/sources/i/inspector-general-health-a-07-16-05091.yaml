@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-16-05091'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260906192954/https://oig.hhs.gov/reports/all/2018/the-indian-health-services-controls-were-not-effective-in-ensuring-that-its-travel-card-program-complied-with-federal-requirements-and-its-own-policy/
+  captured: '2026-09-06'

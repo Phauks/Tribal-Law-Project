@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-05-004'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024950/https://oig.justice.gov/reports/oglala-sioux-tribe-pine-ridge-south-dakota
+  captured: '2026-06-28'

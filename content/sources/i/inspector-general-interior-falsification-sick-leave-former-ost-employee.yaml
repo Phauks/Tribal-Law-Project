@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-falsification-sick-leave-former-ost-employee'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260718100850/https://www.doioig.gov/reports/investigation/falsification-sick-leave-former-ost-employee
+  captured: '2026-07-18'

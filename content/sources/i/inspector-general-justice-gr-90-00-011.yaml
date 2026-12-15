@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-00-011'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260721105344/https://oig.justice.gov/reports/confederated-tribes-chugachmiut-indian-reservation
+  captured: '2026-07-21'

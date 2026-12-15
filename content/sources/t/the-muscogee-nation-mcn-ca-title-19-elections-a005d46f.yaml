@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713004636/https://www.muscogeenation.com/wp-content/uploads/2025/06/MCN-CA-TITLE-19-Elections.pdf
+  captured: '2026-07-13'

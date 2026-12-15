@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-05-15-00019'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723023159/https://oig.hhs.gov/reports/all/2015/vermont-obtained-cms-approval-to-report-certain-primary-care-service-expenditures-in-the-indian-health-service-facilities-column-on-the-cms-64/
+  captured: '2026-07-23'

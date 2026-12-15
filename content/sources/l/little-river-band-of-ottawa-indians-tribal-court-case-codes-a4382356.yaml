@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260813053114/https://lrboi-nsn.gov/sites/default/files/pages/TRIBAL%20COURT%20CASE%20CODES_0.pdf
+  captured: '2026-08-13'

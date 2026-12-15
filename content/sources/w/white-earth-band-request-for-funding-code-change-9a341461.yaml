@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260113205700/https://www.whiteearth.com/media/pages/divisions/human-resources/forms/597e4c8e5e-1727377958/fund.code.change.request.pdf
+  captured: '2026-01-13'

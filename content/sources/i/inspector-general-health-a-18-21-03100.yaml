@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-18-21-03100'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711142956/https://oig.hhs.gov/reports/all/2022/the-ihs-telehealth-system-was-deployed-without-some-required-cybersecurity-controls/
+  captured: '2026-07-11'

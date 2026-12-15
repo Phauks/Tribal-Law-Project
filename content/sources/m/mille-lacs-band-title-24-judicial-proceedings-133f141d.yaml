@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260509193833/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-24-judicial-proceedings/9ab4b218c2-1687897042/title-24_judicial-proceedings_amendents-through-4.30.22.pdf
+  captured: '2026-05-09'

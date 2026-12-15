@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260921020305/https://www.hpultribe-nsn.gov/wp-content/uploads/2022/10/HPUL-Trial-Court-Rules-of-Proceedure-Adopted-2022.08.17.pdf
+  captured: '2026-09-21'

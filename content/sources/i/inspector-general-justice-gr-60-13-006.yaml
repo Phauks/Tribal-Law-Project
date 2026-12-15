@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-13-006'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024924/https://oig.justice.gov/reports/audit-office-violence-against-women-grants-indian-tribal-governments-program-awarded
+  captured: '2026-06-28'

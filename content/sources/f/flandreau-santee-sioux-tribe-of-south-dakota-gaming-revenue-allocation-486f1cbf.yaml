@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260208222932/https://fsst-nsn.gov/hubfs/TITLE%2019%20Amended%20-%2002222024%20(final).pdf?hsLang=en
+  captured: '2026-02-08'

@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261009224844/https://www.chehalistribe.org/wp-content/uploads/2025/04/HC-Bylaws-11-6-2018.pdf
+  captured: '2026-10-09'

@@ -49,3 +49,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1978-11-28 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250415033017/https://www.govinfo.gov/content/pkg/FR-1978-11-28/pdf/FR-1978-11-28.pdf
+  captured: '2025-04-15'

@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-16-009'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024918/https://oig.justice.gov/reports/audit-office-violence-against-women-tribal-government-and-rural-domestic-violence-grants
+  captured: '2026-06-28'

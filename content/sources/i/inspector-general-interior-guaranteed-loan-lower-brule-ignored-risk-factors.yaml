@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-guaranteed-loan-lower-brule-ignored-risk-factors'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260717202225/https://www.doioig.gov/reports/investigation/guaranteed-loan-lower-brule-ignored-risk-factors
+  captured: '2026-07-17'

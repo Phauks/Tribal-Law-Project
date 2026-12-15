@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-18-07002'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260901113940/https://oig.hhs.gov/reports/all/2019/seminole-nation-of-oklahoma-did-not-adequately-operate-and-manage-its-head-start-program/
+  captured: '2026-09-01'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-18-16-30540'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723060931/https://oig.hhs.gov/reports/all/2017/two-indian-health-service-hospitals-had-system-security-and-physical-controls-for-prescription-drug-and-opioid-dispensing-but-could-still-improve-controls/
+  captured: '2026-07-23'
