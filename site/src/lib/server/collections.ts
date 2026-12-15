@@ -56,6 +56,8 @@ export interface CollectionItem {
 	year?: number;
 	/** One more fact for the list's third column, such as the court or nation. */
 	detail?: string;
+	/** A number the list gives in a column of its own, headed by the collection's countHeader, such as a Justice's cases on this site. */
+	count?: number;
 	/** The source record it is, when it is one, so search can send a reader to the record's own page. */
 	key?: string;
 	/** The copies this site keeps of it, counted as documents, their pages and saved web pages. Read on the server only: a list sends its holdingOf. */
@@ -207,6 +209,8 @@ export interface Collection {
 	items: () => CollectionItem[];
 	/** The header of the list's third column, when items have a detail. */
 	detailHeader?: string;
+	/** The header of the list's number column, when items have a count, such as "Cases on this site". */
+	countHeader?: string;
 	/** An existing page that lists exactly these items; the card links there instead of /stats/<identifier>. */
 	list?: string;
 	/** Another page about the same items, linked from the list, such as Coverage for the nations. */
@@ -757,7 +761,9 @@ export const collections: Collection[] = [
 		title: 'U.S. Supreme Court Justices',
 		group: 'People',
 		detailHeader: 'Years',
-		items: () => peopleIndex().justices.map((justice) => ({ title: justice.name, href: justice.link, year: Number(justice.start.slice(0, 4)), detail: justice.years.endsWith('–') ? `${justice.years}today` : justice.years })),
+		// How many of the site's Supreme Court cases each Justice took part in, as the Supreme Court page counts them (Trevor, Dec. 15, 2026).
+		countHeader: 'Cases on this site',
+		items: () => peopleIndex().justices.map((justice) => ({ title: justice.name, href: justice.link, year: Number(justice.start.slice(0, 4)), detail: justice.years.endsWith('–') ? `${justice.years}today` : justice.years, count: justice.cases })),
 		years: () => {
 			const years = peopleIndex().justices.map((justice) => Number(justice.start.slice(0, 4)));
 			return years.length ? `${Math.min(...years)}–today` : '';

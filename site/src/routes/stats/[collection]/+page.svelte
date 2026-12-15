@@ -46,6 +46,7 @@
 		{ key: 'title', header: hasCitations ? 'Name' : 'Title', isRowHeader: true, sortable: true, searchable: true },
 		...(yearColumn ? [{ key: 'year', header: 'Year', type: 'number' as const, sortable: true, filterable: true }] : []),
 		...(data.detailHeader ? [{ key: 'detail', header: data.detailHeader, sortable: true, searchable: true }] : []),
+		...(data.countHeader ? [{ key: 'count', header: data.countHeader, type: 'number' as const, sortable: true }] : []),
 		...(data.copyColumns === 'copy' ? [{ key: 'copy', header: 'Copy', sortable: true, filterable: true }] : []),
 		...(data.copyColumns === 'counts'
 			? [
@@ -64,6 +65,7 @@
 				title: { text: item.title, href: item.href },
 				year: { text: item.year ? String(item.year) : '', sortValue: item.year ?? 0 },
 				detail: { text: item.detail ?? '', sortValue: data.detailHeader === 'Years' ? (item.year ?? 0) : (item.detail ?? '') },
+				count: { text: item.count === undefined ? '' : number(item.count), sortValue: item.count ?? 0 },
 				documents: count(holdings[index]?.documents),
 				pages: count(holdings[index]?.pages),
 				webPages: count(holdings[index]?.webPages),

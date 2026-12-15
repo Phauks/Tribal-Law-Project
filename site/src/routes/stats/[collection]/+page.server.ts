@@ -19,6 +19,7 @@ export const load: PageServerLoad = ({ params }) => {
 		title: collection.title,
 		group: collection.group,
 		detailHeader: collection.detailHeader,
+		countHeader: collection.countHeader,
 		related: collection.related,
 		years: counted?.years,
 		heldBack: counted?.heldBack,
