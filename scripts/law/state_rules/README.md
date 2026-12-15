@@ -30,6 +30,7 @@ Before fetching, read the host's robots.txt and terms of use. Do not read a site
 
 | State | Adapter | Source |
 | --- | --- | --- |
+| Alabama | `rule_adapters/alabama.py` (Trevor approved the site's request header, Dec. 15, 2026) | The Alabama Administrative Code, read from the Legislative Services Agency's code site (admincode.alaleg.gov) through the service its pages load each rule from (api/graphql): the site's stored queries for the agencies, each agency's chapters and each chapter's rules, with text, authority and history; each record links to the rule's page (administrative-code/<rule>) |
 | Alaska | `rule_adapters/alaska.py` | The Alaska Administrative Code, read from the Legislature's print view of each title (akleg.gov/basis/aac.asp?media=print&secStart=<title>&secEnd=<title>.99.999), the same service the statutes adapter reads |
 | Connecticut | `rule_adapters/connecticut.py` | The Regulations of Connecticut State Agencies, read from the Secretary of the State's eRegulations System (eregulations.ct.gov/eRegsPortal) |
 | Delaware | `rule_adapters/delaware.py` | The Delaware Administrative Code, read from the Registrar of Regulations' site (regulations.delaware.gov/AdminCode) |
@@ -37,6 +38,7 @@ Before fetching, read the host's robots.txt and terms of use. Do not read a site
 | Florida | `rule_adapters/florida.py` | The Florida Administrative Code, read from the Department of State's Florida Administrative Rules site (flrules.org): its browse page lists the departments, each department's page its divisions, each division's page its chapters (chapters printed in grey, without a link, are no longer in force), and each chapter's page links the Word file of the whole chapter as in force (gateway/readFile.asp?...&type=4&file=<chapter>.doc) |
 | Georgia | `rule_adapters/georgia.py` | The Rules and Regulations of the State of Georgia, read from the Secretary of State's PDF of each department's rules (rules.sos.ga.gov/Download_pdf.aspx?st=GASOS&year=<year>&dept=Departments&pdf=<department>), listed on its Download page |
 | Hawaii | `rule_adapters/hawaii.py` | The Hawaii Administrative Rules |
+| Idaho | `rule_adapters/idaho.py` (Trevor approved reading the page token, Dec. 15, 2026) | The Idaho Administrative Code (IDAPA), read from the Office of the Administrative Rules Coordinator's chapter PDFs (adminrules.idaho.gov/rules/current/<title>/<chapter>.pdf), listed by the Current Rules page's own service (wp-json/dfm-document-display/fetch-documents) with the page token it hands every visitor |
 | Illinois | `rule_adapters/illinois.py` | The Illinois Administrative Code, read from the General Assembly's public file repository (ftp.ilga.gov/JCAR/AdminCode), which the Joint Committee on Administrative Rules keeps and updates weekly: one HTML file for each section (and for each appendix, table and illustration), in a folder for each title, named <title><part><subpart letter or 0><section x 10>R.html |
 | Iowa | `rule_adapters/iowa.py` | The Iowa Administrative Code, read from the Legislative Services Agency's files on legis.iowa.gov |
 | Kansas | `rule_adapters/kansas.py` | The Kansas Administrative Regulations, read from the Secretary of State's regulations site, rules.ks.gov (the Secretary of State's own pages, sos.ks.gov/publications, send readers there; its printed volumes stop at 2022) |
@@ -69,11 +71,10 @@ Before fetching, read the host's robots.txt and terms of use. Do not read a site
 | Arkansas | The official code site asks for a CAPTCHA |
 | California | The official code is published only on Westlaw, whose terms forbid scripts |
 | Colorado | The Secretary of State's terms of use forbid automated reading |
-| Idaho | The rules pages need a one-time token from a script page; waiting on a decision |
 | Illinois | ftp.ilga.gov asks for a 10-second crawl delay: about 154 hours; adapter written, not run |
 | Indiana | iar.iga.in.gov is a script page for every address; to try from a runner |
 | Maine, Massachusetts, Tennessee | 403 to the cloud and to GitHub's runners |
-| Michigan | Every page of the official app redirects scripts to an error page, and the publisher claims copyright in the code's arrangement; waiting on a decision |
+| Michigan | Every page of the official app redirects scripts to an error page, and the publisher claims copyright in the code's arrangement; not read |
 | New Hampshire, Wisconsin | Answer only GitHub's runners; adapters to write |
 | New Jersey | The official code is published only on LexisNexis, whose terms forbid scripts |
 | New York | The official code is published only on Westlaw, which also serves a bot challenge |
@@ -83,4 +84,3 @@ Before fetching, read the host's robots.txt and terms of use. Do not read a site
 | Texas | The Secretary of State's code viewer refuses scripts (HTTP 406) |
 | Utah | The rules service answers 500 to every request |
 | Vermont | The official code is published only on LexisNexis |
-| Alabama | The code's service needs a header that marks the request as a browser's; waiting on a decision |

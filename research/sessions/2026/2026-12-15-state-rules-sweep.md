@@ -54,7 +54,9 @@ The state rules sweep reads each state's administrative code with the state stat
 | Washington | 51,199 | 743 | 924 | 1,054 | 105 | 949 | 1 of 600 |
 | District of Columbia | 20,359 | 25 | 275 | 21 | 0 | 21 | 0 of 507 |
 | Virginia | 21,853 | 58 | 237 | 72 | 4 | 68 | 0 of 600 |
-| Total, 28 states and the District | 507,502 |  |  | 6,030 | 1,292 | 4,738 |  |
+| Idaho | 8,453 | 69 | 142 | 110 | 37 | 73 | 1 of 486 |
+| Alabama | 15,193 | 70 | 218 | 106 | 15 | 91 | 0 of 478 |
+| Total, 30 states and the District | 531,148 |  |  | 6,246 | 1,344 | 4,902 |  |
 
 "Rules in force" counts the sections each state's code prints as live (repealed, reserved and expired sections are left out). A recall-sample miss is a rule the keyword pass did not flag that a reader called core or incidental. Each state's results are in research/state-rules/<state>/indian-law-sections.csv and its records (kind state-regulation) in content/sources/.
 
@@ -90,7 +92,13 @@ The District of Columbia's rules were fetched on GitHub's runners. The runner co
 
 Virginia's rules were fetched on GitHub's runners at the Legislative Information System's 10-second Crawl-delay; 25,847 sections, 21,853 in force. Four rules are core: Medicaid participation by Indian Health Service facilities (12VAC30-10-290), reimbursement for Indian Health Service tribal 638 facilities (12VAC30-80-26), the State Medical Care Advisory Committee rule with its tribal consultation (12VAC30-10-40), and the sales tax rule on sales by Indians (23VAC10-210-750). The seven strong hits a reader called none mention Native people only as a race category on a data form, in a list of protected groups, in the title of a federal cost circular, or as history; they stay none.
 
+## Idaho and Alabama
+
+Trevor chose on Dec. 15, 2026 to read both. Idaho's rules were read from the Office of the Administrative Rules Coordinator's chapter PDFs (adminrules.idaho.gov/rules/current), listed by the Current Rules page's own service with the one-time page token the page hands every visitor; 370 chapters, 8,457 sections, 8,453 in force. The near sample's one miss is IDAPA 16.03.05.433, on Bureau of Indian Affairs adult custodial care and child welfare assistance payments, which names the Bureau only by its initials; the reader found it and it is a record.
+
+Alabama's rules were read from the Legislative Services Agency's code site (admincode.alaleg.gov) through the service its pages load each rule from, with the request header the site's own script sends, as Trevor approved; 145 agencies, 2,395 chapters, 19,064 rules, 15,193 in force. The core rules include the Alabama Indian Affairs Commission's rules on recognizing tribes, bands and groups (chapter 475-X-3) and the Department of Human Resources' Indian Child Welfare Act chapter (660-5-36). The four strong hits a reader called none name Native people only as a code on a crime report or arrest form, the Bureau of Indian Affairs as one setting for teaching experience, or "IHS" as the International Hearing Society; they stay none.
+
 ## States not read
 
-Each is listed with its reason in scripts/law/state_rules/README.md ("States not read"). In short: California, New York, New Jersey and Vermont publish their official codes only on Westlaw or LexisNexis, whose terms forbid scripts; Colorado's terms forbid automated reading; Arkansas, Oklahoma and Arizona serve a CAPTCHA or bot challenge; Maine, Massachusetts, Tennessee and Texas refuse scripts; Pennsylvania's and Ohio's robots.txt block every agent; Utah's rules service answers 500 to every request; Wisconsin and New Hampshire answer only GitHub's runners; Michigan, Idaho and Alabama wait on a decision; Illinois (about 154 hours at its crawl delay) and Indiana wait on a longer run.
+Each is listed with its reason in scripts/law/state_rules/README.md ("States not read"). In short: California, New York, New Jersey and Vermont publish their official codes only on Westlaw or LexisNexis, whose terms forbid scripts; Colorado's terms forbid automated reading; Arkansas, Oklahoma and Arizona serve a CAPTCHA or bot challenge; Maine, Massachusetts, Tennessee and Texas refuse scripts; Pennsylvania's and Ohio's robots.txt block every agent; Utah's rules service answers 500 to every request; Wisconsin and New Hampshire answer only GitHub's runners; Michigan's official app turns scripts away and its publisher claims copyright in the arrangement; Illinois (about 154 hours at its crawl delay) and Indiana wait on a longer run.
 

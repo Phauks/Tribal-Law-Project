@@ -1,0 +1,55 @@
+key: idaho-administrative-code-35-01-05-270
+kind: state-regulation
+citation:
+  type: legislation
+  title: Refund Claims – General And Bulk Documentation
+  title-short: Idaho Admin. Code r. 35.01.05.270
+  container-title: Idaho Administrative Code
+  container-title-short: Idaho Admin. Code r.
+  section: 35.01.05.270
+  author:
+  - literal: Idaho Division of Financial Management, Office of the Administrative Rules Coordinator
+  issued:
+    date-parts:
+    - - 2022
+      - 3
+      - 31
+  URL: https://adminrules.idaho.gov/rules/current/35/350105.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://adminrules.idaho.gov/rules/current/35/350105.pdf
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+shares_link_with:
+- idaho-administrative-code-35-01-05-010
+- idaho-administrative-code-35-01-05-185
+state_law:
+  relevance: core
+  citation: Idaho Admin. Code r. 35.01.05.270 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ID
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Idaho Admin. Code r. 35.01.05.270 (2026). History: (7-1-25) (3-31-22). Text read from the Idaho Office of the Administrative Rules Coordinator''s PDF of the rule''s chapter of the Idaho Administrative Code (adminrules.idaho.gov/rules/current) on Dec. 15, 2026. Found by the state rules sweep (terms: tribal; tribe); AI reader''s verdict core: Motor fuel from tribal-owned retail outlets not Idaho tax-paid. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'core; terms: tribal; tribe'
