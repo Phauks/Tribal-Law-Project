@@ -297,14 +297,14 @@ class Hawaii(Rules):
             match = SECTION.match(line)
             if match:
                 if current:
-                    yield self.finish(*current, pdf, names)
+                    yield self.make_section(*current, pdf, names)
                 if match.group(1) == '0-0-0':
                     break
                 current = [match.group(1), match.group(2), []]
             elif current:
                 current[2].append(line)
 
-    def finish(self, number: str, first: str, body: list[str], pdf: dict, names: list[str]) -> Section:
+    def make_section(self, number: str, first: str, body: list[str], pdf: dict, names: list[str]) -> Section:
         whole = clean(' '.join([first] + body).replace('BACK TO TOP', ' '))
         # The catchline runs to its first period that ends a sentence (not "C.F.R. part"), and may wrap onto the next line ("Specific requirements for / wastewater ...").
         heading_match = re.match(r'^(.{1,250}?)\.(?:\s+(?=[A-Z(\[§"“])(.*))?$', whole, re.S)
@@ -329,6 +329,10 @@ class Hawaii(Rules):
         # A PDF holding several chapters (or a cover page) names only one: keep its chapter name only where it is this section's.
         names = [name for name in names if not name.startswith('Chapter ') or name.split()[1] == chapter_part]
         names = names if any(name.startswith('Chapter ') for name in names) else names + [f'Chapter {title_part}-{chapter_part}']
+        # Title 10's PDFs print only "Chapter 10-n": name the title, so the sweep reads all of the Hawaiian Home Lands rules (the
+        # recall samples found unflagged ones).
+        if title_part == '10' and not any(name.startswith('Title ') for name in names):
+            names = ['Title 10 Department of Hawaiian Home Lands'] + names
         return Section(number=number, heading=heading, text=whole, url=pdf['url'], title=f'{title_part}-{chapter_part}',
                        title_name=' / '.join(names), history=history,
                        status=status, enacted=enacted, extra={'page': pdf['page'], 'label': pdf['label']})

@@ -1,0 +1,52 @@
+key: florida-administrative-code-1a-31-0045
+kind: state-regulation
+citation:
+  type: legislation
+  title: Non-permittable Areas and Sites
+  title-short: Fla. Admin. Code Ann. r. 1A-31.0045
+  container-title: Florida Administrative Code
+  container-title-short: Fla. Admin. Code Ann. r.
+  section: 1A-31.0045
+  author:
+  - literal: Florida Department of State
+  issued:
+    date-parts:
+    - - 2009
+      - 7
+      - 20
+  URL: https://www.flrules.org/gateway/ruleNo.asp?id=1A-31.0045
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.flrules.org/gateway/ruleNo.asp?id=1A-31.0045
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: Fla. Admin. Code Ann. r. 1A-31.0045 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: FL
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Fla. Admin. Code Ann. r. 1A-31.0045 (2026). History: Rulemaking Authority 267.031(1) FS. Law Implemented 267.031(2), 267.061(1), 267.11 FS. History–New 7-20-09. Text read from the Florida Department of State''s Word file of the rule''s chapter of the Florida Administrative Code (flrules.org) on Dec. 15, 2026. Found by the state rules sweep (terms: indian lands; indian; reservations); AI reader''s verdict incidental: Bars shipwreck permits on Indian lands, via federal Abandoned Shipwreck Act cross-reference. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: indian lands; indian; reservations'

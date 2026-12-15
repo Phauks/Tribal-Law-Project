@@ -9,5 +9,49 @@
     "strong": 68,
     "weak_only": 254,
     "repealed": 1153
+  },
+  "reading": {
+    "missing_answers": 0,
+    "rows": 277,
+    "core": 221,
+    "incidental": 56,
+    "by_pool": {
+      "A": {
+        "core": 36,
+        "incidental": 30,
+        "none": 2
+      },
+      "B": {
+        "none": 203,
+        "core": 26,
+        "incidental": 25
+      },
+      "C": {
+        "none": 102,
+        "core": 8,
+        "incidental": 1
+      },
+      "D": {
+        "none": 298,
+        "core": 2
+      },
+      "E": {
+        "core": 149,
+        "none": 8
+      }
+    },
+    "meta": {
+      "live": 11775,
+      "A": 68,
+      "B": 254,
+      "E": 171,
+      "C": 111,
+      "C_sample": 111,
+      "D": 11202,
+      "D_sample": 300,
+      "items": 890,
+      "batches": 45,
+      "extended": 1
+    }
   }
 }

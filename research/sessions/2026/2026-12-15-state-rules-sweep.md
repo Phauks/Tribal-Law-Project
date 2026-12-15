@@ -33,9 +33,57 @@ The state rules sweep reads each state's administrative code with the state stat
 | New Mexico | 42,784 | 637 | 551 | 933 | 230 | 703 | 1 of 600 |
 | Wyoming | 13,474 | 73 | 194 | 125 | 8 | 117 | 0 of 600 |
 | Nevada | 30,729 | 128 | 241 | 153 | 69 | 84 | 0 of 600 |
+| Connecticut | 14,287 | 40 | 157 | 85 | 47 | 38 | 0 of 508 |
+| Maryland | 29,516 | 62 | 279 | 76 | 22 | 54 | 2 of 600 |
+| Missouri | 5,741 | 38 | 131 | 42 | 2 | 40 | 0 of 424 |
+| Delaware | 1,113 | 22 | 74 | 27 | 0 | 27 | 1 of 130 |
+| Rhode Island | 1,158 | 36 | 112 | 41 | 2 | 39 | 0 of 159 |
+| West Virginia | 1,460 | 22 | 149 | 26 | 1 | 25 | 0 of 155 |
+| Mississippi | 25,096 | 157 | 419 | 177 | 37 | 140 | 1 of 500 |
+| Iowa | 16,691 | 75 | 172 | 99 | 9 | 90 | 1 of 600 |
+| Kansas | 9,328 | 34 | 86 | 43 | 2 | 41 | 0 of 600 |
+| Alaska | 14,729 | 135 | 203 | 212 | 38 | 174 | 4 of 600 |
+| North Carolina | 19,612 | 64 | 229 | 82 | 14 | 68 | 0 of 600 |
+| Kentucky | 4,178 | 27 | 134 | 31 | 0 | 31 | 0 of 356 |
+| Georgia | 12,926 | 23 | 220 | 38 | 15 | 23 | 0 of 396 |
+| Louisiana | 26,206 | 106 | 406 | 136 | 22 | 114 | 0 of 600 |
+| Hawaii | 11,775 | 68 | 254 | 277 | 221 | 56 | 2 of 411 (11 before the chapter fix below) |
+| Florida | 14,822 | 68 | 457 | 78 | 3 | 75 | 0 of 600 |
+| Oregon | 40,837 | 839 | 1,166 | 1,163 | 223 | 940 | 0 of 600 |
+| South Carolina | 4,853 | 32 | 76 | 40 | 13 | 27 | 0 of 477 |
+| Total, 26 states | 414,091 |  |  | 4,883 | 1,183 | 3,700 |  |
+
+"Rules in force" counts the sections each state's code prints as live (repealed, reserved and expired sections are left out). A recall-sample miss is a rule the keyword pass did not flag that a reader called core or incidental. Each state's results are in research/state-rules/<state>/indian-law-sections.csv and its records (kind state-regulation) in content/sources/.
 
 ## Settled verdicts
 
 New Mexico: 12.2.7.6 NMAC, the objective of the rule on comparative price advertising for Native American jewelry, which a reader called none, is core like the rest of its part.
 
 The other strong hits the readers called none were read again and the readers were right: race categories in workforce and statistics forms, reservation lines used only to draw hunting units, water segments and road closures, "IHS" meaning the International Hearing Society or intensive home services, and "BIA" in a bare list of abbreviations.
+
+Mississippi: 16-4 chapter 1, which a reader called core, is none, because the source prints only the word "Repealed" and no rule text remains; 16-3 rule 12.1.3, a list of the statutory authorities for archaeology work that names the Native American Graves Protection and Repatriation Act among others, is incidental.
+
+Oregon: OAR 257-055-0001, which bars staff of the State Police Tribal Gaming Section (the unit that oversees tribal casinos under the compacts) from gaming industry jobs, is incidental; OAR 410-200-0230, Medicaid verification that accepts an applicant's attestation of American Indian or Alaska Native status, is incidental, because that status carries the federal bar on premiums and cost sharing (42 U.S.C. § 1396o(j)).
+
+## Hawaii chapter names
+
+The first Hawaii recall samples found 11 Indian law rules the keyword pass missed (9 of 111 near non-hits, 2 of 300 other non-hits). Nine sat in two kinds of chapter: Title 10 (Department of Hawaiian Home Lands), whose files print no title name, and the community-based subsistence fishing area chapters (HAR chapters 13-60.8 to 13-60.11), which exist to protect Native Hawaiian fishing practices (Haw. Rev. Stat. § 188-22.6). The Hawaii adapter now names Title 10, the chapter-name pattern (`CHAPTER_LAW` in scripts/law/state_statutes/core.py) now matches "Community-Based Subsistence Fishing", and `batches HI --extend` sent the 17 newly flagged rules not yet read to a reader. Two misses remain outside any pool: HAR 13-60.4-2 (incidental, West Hawai‘i fishery area) and HAR 15-301-1 (core, the Kikala-Keokea housing loan fund).
+
+## Known issues
+
+Mississippi: the heading of 16-5 rule 19.1 reads "Event Rental", but its text is the archaeology collections policy; the parser took the heading from the wrong line. The record links to the right rule.
+
+Hawaii: the sweep reads only the chapters published as text PDFs; 201 chapters are scanned images and need OCR first. West Virginia: 148 rules are scans and are not read.
+
+Maryland: the official COMAR site publishes the text under a Creative Commons noncommercial share-alike license; records link only, as for every state.
+
+Kentucky: 58 emergency regulations were treated as not in force, because each lapses unless an ordinary regulation replaces it.
+
+## Still running
+
+Washington (60,454 sections, read from the Legislature's lawfilesext share because app.leg.wa.gov's robots.txt disallows all), Virginia and the District of Columbia (fetched on GitHub's runners) are added when their downloads finish.
+
+## States not read
+
+Each is listed with its reason in scripts/law/state_rules/README.md ("States not read"). In short: California, New York, New Jersey and Vermont publish their official codes only on Westlaw or LexisNexis, whose terms forbid scripts; Colorado's terms forbid automated reading; Arkansas, Oklahoma and Arizona serve a CAPTCHA or bot challenge; Maine, Massachusetts, Tennessee and Texas refuse scripts; Pennsylvania's and Ohio's robots.txt block every agent; Utah's rules service answers 500 to every request; Wisconsin and New Hampshire answer only GitHub's runners; Michigan, Idaho and Alabama wait on a decision; Illinois (about 154 hours at its crawl delay) and Indiana wait on a longer run.
+
