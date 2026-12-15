@@ -1,0 +1,47 @@
+key: washington-administrative-code-173-308-90001
+kind: state-regulation
+citation:
+  type: legislation
+  title: Appendix 1—Minimum content for a permit application
+  title-short: Wash. Admin. Code § 173-308-90001
+  container-title: Washington Administrative Code
+  container-title-short: Wash. Admin. Code
+  section: 173-308-90001
+  author:
+  - literal: Washington State Code Reviser
+  URL: https://app.leg.wa.gov/WAC/default.aspx?cite=173-308-90001
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://app.leg.wa.gov/WAC/default.aspx?cite=173-308-90001
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: Wash. Admin. Code § 173-308-90001 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WA
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Wash. Admin. Code § 173-308-90001 (2026). History: [Statutory Authority: Chapters 70.95J and 70.95 RCW. WSR 07-12-010 (Order 06-06), § 173-308-90001, filed 5/24/07, effective 6/24/07.]. Text read from the Washington State Code Reviser''s file of the section (lawfilesext.leg.wa.gov/law/WAC) on Dec. 15, 2026. Found by the state rules sweep (terms: tribal); AI reader''s verdict incidental: Permit application must disclose facilities located on tribal lands. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribal'
