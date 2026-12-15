@@ -23,13 +23,24 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
+      request: ${{ steps.list.outputs.request }}
       states: ${{ steps.list.outputs.states }}
     steps:
       - uses: actions/checkout@v5
       - id: list
-        run: echo "states=$(python3 -c "import json; print(json.dumps(json.load(open('research/state-rules/fetch-request.json')).get('fetch', [])))")" >> "$GITHUB_OUTPUT"
+        # A push that deletes the request file (as before a merge) also starts this workflow; then there is nothing to do.
+        run: |
+          if [ -f research/state-rules/fetch-request.json ]; then
+            echo "request=true" >> "$GITHUB_OUTPUT"
+            echo "states=$(python3 -c "import json; print(json.dumps(json.load(open('research/state-rules/fetch-request.json')).get('fetch', [])))")" >> "$GITHUB_OUTPUT"
+          else
+            echo "request=false" >> "$GITHUB_OUTPUT"
+            echo "states=[]" >> "$GITHUB_OUTPUT"
+          fi
 
   probe:
+    needs: plan
+    if: needs.plan.outputs.request == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
