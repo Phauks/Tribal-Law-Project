@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260112210342/https://yavapai-apache.org/wp-content/uploads/2021/01/Title-40-Fireworks-Code.pdf
+  captured: '2026-01-12'
