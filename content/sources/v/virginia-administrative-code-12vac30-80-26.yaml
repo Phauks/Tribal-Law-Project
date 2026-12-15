@@ -1,0 +1,52 @@
+key: virginia-administrative-code-12vac30-80-26
+kind: state-regulation
+citation:
+  type: legislation
+  title: Reimbursement for Indian Health Service tribal 638 facilities
+  title-short: 12 Va. Admin. Code 30-80-26
+  container-title: Virginia Administrative Code
+  container-title-short: Va. Admin. Code
+  section: 12VAC30-80-26
+  author:
+  - literal: Virginia Code Commission
+  issued:
+    date-parts:
+    - - 2022
+      - 3
+      - 3
+  URL: https://law.lis.virginia.gov/admincode/title12/agency30/chapter80/section26/
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://law.lis.virginia.gov/admincode/title12/agency30/chapter80/section26/
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: core
+  citation: 12 Va. Admin. Code 30-80-26 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: VA
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: 12 Va. Admin. Code 30-80-26 (2026). History: Derived from Virginia Register Volume 38, Issue 11, eff. March 3, 2022. Text read from the Virginia Division of Legislative Automated Systems'' full-text page of the section''s chapter of the Virginia Administrative Code (law.lis.virginia.gov/admincode) on Dec. 15, 2026. Found by the state rules sweep (terms: ihs; indian health; tribal health; indian; tribal; tribe); AI reader''s verdict core: Medicaid reimbursement for Indian Health Service tribal 638 facilities. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'core; terms: ihs; indian health; tribal health; indian; tribal; tribe'
