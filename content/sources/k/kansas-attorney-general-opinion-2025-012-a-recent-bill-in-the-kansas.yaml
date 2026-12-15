@@ -1,0 +1,48 @@
+key: kansas-attorney-general-opinion-2025-012-a-recent-bill-in-the-kansas
+kind: state-agency-document
+citation:
+  type: report
+  title: A recent bill in the Kansas House of Representatives—2025 House Bill 2384—would authorize the Kansas State Historical Society to transfer the Shawnee Indian Mission in Fairway to the Shawnee Tribe. Certain restrictions would be included in the deeds...
+  author:
+  - literal: Kansas Attorney General
+  genre: Attorney general opinion
+  number: 2025-012
+  issued:
+    date-parts:
+    - - 2025
+      - 6
+      - 10
+  URL: https://www.ag.ks.gov/home/showpublisheddocument/23874/638851706798730000
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.ag.ks.gov/home/showpublisheddocument/23874/638851706798730000
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: KS
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Kansas Attorney General''s list of opinions (ag.ks.gov/reports-resources/ag-opinions, 2023 on), which gives each opinion''s number, a one-sentence summary and the date. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian; tribe. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; tribe; the opinion''s text was not read'

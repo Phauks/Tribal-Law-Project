@@ -1,0 +1,48 @@
+key: california-attorney-general-opinion-96-609-1-would-a-violation-of-an
+kind: state-agency-document
+citation:
+  type: report
+  title: 1. Would a violation of an exclusion order issued by the tribal council of an Indian tribe, prohibiting an individual from entering or occupying real property or structures on the reservation, constitute a misdemeanor under the terms of Penal Code section 602, subdivision (l)? 2. What action, if any, would a county sheriff be required to take to enforce an exclusion order issued by the tribal council of an Indian tribe, prohibiting an individual from entering or occupying real property or structures on the reservation?
+  author:
+  - literal: California Attorney General
+  genre: Attorney general opinion
+  number: 96-609
+  issued:
+    date-parts:
+    - - 1997
+      - 2
+      - 28
+  URL: https://oag.ca.gov/system/files/opinions/pdfs/96-609.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://oag.ca.gov/system/files/opinions/pdfs/96-609.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the California Attorney General''s yearly index of opinions (oag.ca.gov/opinions/yearly-index), which gives each opinion''s number, the question asked, the conclusion and the date. The listing prints: Summary: Question: 1. Would a violation of an exclusion order issued by the tribal council of an Indian tribe, prohibiting an individual from entering or occupying real property or structures on the reservation, constitute a misdemeanor under the terms of Penal Code section 602, subdivision (l)? 2. What action, if any, would a county sheriff be required to take to enforce an exclusion order issued by the tribal council of an Indian tribe, prohibiting an individual from entering or occupying real property or structures on the reservation? Conclusion: 1. A violation of an exclusion order issued by the tribal council of an Indian tribe, prohibiting an individual from entering or occupying real property or structures on the reservation, would not constitute a misdemeanor under the terms of Penal Code section 602, subdivision (l). 2. A county sheriff would not be required to take any action to enforce an exclusion order issued by the tribal council of an Indian tribe, prohibiting an individual from entering or occupying real property or structures on the reservation.; Official citation: 80 Ops.Cal.Atty.Gen. 46. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribal; indian; tribe; reservation. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribal; indian; tribe; reservation; the opinion''s text was not read'

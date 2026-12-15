@@ -1,0 +1,52 @@
+key: washington-administrative-code-230-03-200
+kind: state-regulation
+citation:
+  type: legislation
+  title: Defining "gambling equipment."
+  title-short: Wash. Admin. Code § 230-03-200
+  container-title: Washington Administrative Code
+  container-title-short: Wash. Admin. Code
+  section: 230-03-200
+  author:
+  - literal: Washington State Code Reviser
+  issued:
+    date-parts:
+    - - 2021
+      - 10
+      - 18
+  URL: https://app.leg.wa.gov/WAC/default.aspx?cite=230-03-200
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://app.leg.wa.gov/WAC/default.aspx?cite=230-03-200
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: core
+  citation: Wash. Admin. Code § 230-03-200 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WA
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Wash. Admin. Code § 230-03-200 (2026). History: [Statutory Authority: RCW 9.46.070. WSR 23-20-017, § 230-03-200, filed 9/22/23, effective 10/23/23; WSR 23-11-108, § 230-03-200, filed 5/19/23, effective 6/19/23; WSR 21-21-079, § 230-03-200, filed 10/18/21, effective 11/18/21; WSR 06-07-157 (Order 457), § 230-03-200, filed 3/22/06, effective 1/1/08.]. Text read from the Washington State Code Reviser''s file of the section (lawfilesext.leg.wa.gov/law/WAC) on Dec. 15, 2026. Found by the state rules sweep (terms: indian gaming; tribal-state; indian; tribal); AI reader''s verdict core: Gambling equipment includes tribal lottery and Class III gaming devices. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'core; terms: indian gaming; tribal-state; indian; tribal'

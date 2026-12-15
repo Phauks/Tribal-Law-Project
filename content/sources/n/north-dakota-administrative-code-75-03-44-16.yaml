@@ -1,0 +1,58 @@
+key: north-dakota-administrative-code-75-03-44-16
+kind: state-regulation
+citation:
+  type: legislation
+  title: Availability and accessibility of services
+  title-short: N.D. Admin. Code § 75-03-44-16
+  container-title: North Dakota Administrative Code
+  container-title-short: N.D. Admin. Code
+  section: 75-03-44-16
+  author:
+  - literal: North Dakota Legislative Branch
+  issued:
+    date-parts:
+    - - 2026
+      - 4
+      - 1
+  URL: https://ndlegis.gov/information/acdata/pdf/75-03-44.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://ndlegis.gov/information/acdata/pdf/75-03-44.pdf
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+shares_link_with:
+- north-dakota-administrative-code-75-03-44-02
+- north-dakota-administrative-code-75-03-44-23
+- north-dakota-administrative-code-75-03-44-24
+- north-dakota-administrative-code-75-03-44-39
+- north-dakota-administrative-code-75-03-44-40
+state_law:
+  relevance: incidental
+  citation: N.D. Admin. Code § 75-03-44-16 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ND
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: N.D. Admin. Code § 75-03-44-16 (2026). History: Effective April 1, 2026. Text read from the North Dakota Legislative Branch''s PDF of the rule''s chapter of the Administrative Code (ndlegis.gov/information/acdata) on Dec. 15, 2026. Found by the state rules sweep (terms: reservations); AI reader''s verdict incidental: Behavioral clinic must serve reservations; a specific service-location duty. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: reservations'

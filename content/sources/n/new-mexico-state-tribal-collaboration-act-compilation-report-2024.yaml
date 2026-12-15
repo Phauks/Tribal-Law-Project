@@ -1,0 +1,46 @@
+key: new-mexico-state-tribal-collaboration-act-compilation-report-2024
+kind: state-agency-document
+citation:
+  type: report
+  title: 2024 State-Tribal Collaboration Act Compilation Report
+  author:
+  - literal: New Mexico Indian Affairs Department
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2024
+  URL: https://www.iad.nm.gov/wp-content/uploads/2026/07/2024-State-Tribal-Collaboration-Act-Compilation-Report.docx
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.iad.nm.gov/wp-content/uploads/2026/07/2024-State-Tribal-Collaboration-Act-Compilation-Report.docx
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NM
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+- tribal-consultation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Indian Affairs Department''s compilation of the agencies'' State-Tribal Collaboration Act reports. Listed in the New Mexico Indian Affairs Department''s State-Tribal Collaboration Act annual reports page (iad.nm.gov/programs-and-funding/tribal-collaboration/annual-reports/). The listing prints: 2024 State-Tribal Collaboration Act Compilation Report IAD. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

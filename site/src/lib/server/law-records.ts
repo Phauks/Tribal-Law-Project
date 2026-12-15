@@ -6,8 +6,8 @@
 import { lawNames } from '../law-names.ts';
 import { sources, type SourceRecord } from './content.ts';
 
-/** The record kinds that get a page at /laws/<key>: federal laws, treaties and orders, federal agencies' own documents (opinions, enforcement actions, bulletins), Congress's own documents (hearings, reports, prints and Congressional Research Service products), and state statute sections (Trevor, Nov. 26 and 27, 2026). */
-const lawKinds = new Set(['federal-statute', 'federal-regulation', 'federal-register-notice', 'federal-agency-document', 'congressional-document', 'executive-order', 'state-statute']);
+/** The record kinds that get a page at /laws/<key>: federal laws, treaties and orders, federal agencies' own documents (opinions, enforcement actions, bulletins), Congress's own documents (hearings, reports, prints and Congressional Research Service products), state statute sections, state rules and state agencies' own documents such as attorney general opinions (Trevor, Nov. 26 and 27, 2026). */
+const lawKinds = new Set(['federal-statute', 'federal-regulation', 'federal-register-notice', 'federal-agency-document', 'congressional-document', 'executive-order', 'state-statute', 'state-regulation', 'state-agency-document']);
 
 export function isLawRecord(record: SourceRecord): boolean {
 	const type = (record.citation as { type?: string }).type;
@@ -64,7 +64,7 @@ export function recordName(key: string): { name: string; italic?: boolean; kind?
 		return { name: year && !title.includes(String(year)) ? `${title} (${year})` : title, kind: record.kind, what: 'Treaty' };
 	}
 	// A state statute section is named by its citation ("Okla. Stat. tit. 10, § 40"), which a year after it would misread as the code's edition.
-	const year = record.kind === 'state-statute' ? undefined : yearOf(record);
+	const year = record.kind === 'state-statute' || record.kind === 'state-regulation' ? undefined : yearOf(record);
 	const short = lawNames[key] ?? citation['title-short'];
 	return { name: short ? (year && !short.includes(String(year)) ? `${short} (${year})` : short) : (citation.title ?? key), kind: record.kind, what: 'Law' };
 }

@@ -1,0 +1,48 @@
+key: minnesota-attorney-general-opinion-240q-1923-07-10-indians-taxation-lands
+kind: state-agency-document
+citation:
+  type: report
+  title: INDIANS - Taxation - Lands
+  author:
+  - literal: Minnesota Attorney General
+  genre: Attorney general opinion
+  number: 240Q
+  issued:
+    date-parts:
+    - - 1923
+      - 7
+      - 10
+  URL: https://www.lrl.mn.gov/archive/ag_opinions/240-Q_19230710.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.lrl.mn.gov/archive/ag_opinions/240-Q_19230710.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: MN
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Minnesota Legislative Reference Library''s database of attorney general opinions, 1861-2006 (lrl.mn.gov/mngov/agopinions), searched by the Attorney General''s own subject codes for Indians; it gives each opinion''s date, subject code and subject heading, and links the library''s scan. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indians. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indians; the opinion''s text was not read'

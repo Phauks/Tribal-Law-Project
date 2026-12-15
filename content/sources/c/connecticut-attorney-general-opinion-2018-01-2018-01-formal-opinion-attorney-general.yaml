@@ -1,0 +1,46 @@
+key: connecticut-attorney-general-opinion-2018-01-2018-01-formal-opinion-attorney-general
+kind: state-agency-document
+citation:
+  type: report
+  title: 2018-01 Formal Opinion, Attorney General, State of Connecticut
+  author:
+  - literal: Connecticut Attorney General
+  genre: Attorney general opinion
+  number: 2018-01
+  issued:
+    date-parts:
+    - - 2018
+  URL: https://portal.ct.gov/-/media/ag/opinions/2018/2018-01_casino_issues_speaker.pdf?rev=50b34d1d85714d4da5537b0f3474f9bd
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://portal.ct.gov/-/media/ag/opinions/2018/2018-01_casino_issues_speaker.pdf?rev=50b34d1d85714d4da5537b0f3474f9bd
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CT
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Connecticut Attorney General''s formal opinions by year (portal.ct.gov/ag/opinions/<year>-formal-opinions), which gives each opinion''s addressee and number and, for most, its opening lines. The listing prints: Summary: The Speaker of the House of Representatives has requested opinions on several gaming-related issues. First, you ask questions about the amendments to the existing gaming agreements with the Mashantucket Pequot Tribe and the Mohegan Tribe (Tribes), and the federal approval thereof, required by Public Act 17-89. Second, you inquire about the implications of a decision in a pending U.S. Supreme Court case that could result in the lifting of a federal prohibition on sports betting. And third, you ask about the legal consequences of legislation creating a request for proposal process for sports betting or casino gaming. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribe; tribes; mashantucket; pequot; mohegan. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribe; tribes; mashantucket; pequot; mohegan; the opinion''s text was not read'

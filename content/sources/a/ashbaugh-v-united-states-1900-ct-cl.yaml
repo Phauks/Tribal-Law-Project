@@ -1,0 +1,56 @@
+key: ashbaugh-v-united-states-1900-ct-cl
+kind: federal-case
+citation:
+  type: legal_case
+  title: Ashbaugh v. United States
+  authority: United States Court of Claims
+  container-title: Ct. Cl.
+  volume: '35'
+  page: '554'
+  issued:
+    date-parts:
+    - - 1900
+      - 5
+      - 21
+  URL: https://static.case.law/us-ct-cl/35/html/0554-01.html
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://static.case.law/us-ct-cl/35/html/0554-01.html
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
+  redistribution: true
+nations_in_case:
+  checked: '2026-12-15'
+  named: []
+  not_linked:
+  - named_as: Sioux Indians
+    reason: More than one of today's nations shares this name (assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation, cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation, crow-creek-sioux-tribe-of-the-crow-creek-reservation, flandreau-santee-sioux-tribe-of-south-dakota, lower-brule-sioux-tribe-of-the-lower-brule-reservation, lower-sioux-indian-community-in-the-state-of-minnesota and 7 more); which the case concerns has not been checked.
+jurisdictions:
+- level: federal
+topics:
+- federal-court-indian-law
+- indian-depredation-claims
+found_in:
+- 2026-12-15-indian-depredation-claims
+notes: Published at 35 Ct. Cl. 554. Decided by the United States Court of Claims on May 21, 1900. An Indian depredation case under the Act of March 3, 1891 (26 Stat. 851); the court's claim number 5473, which is also the number of its case file in the National Archives (Record Group 123, Indian Depredation Case Files). Found by scripts/law/indian_depredation_claims.py in the Caselaw Access Project's volumes of the Court of Claims Reports, by the court's docket label for an Indian depredation case.
+review:
+  status: unverified
+  by: scripts/law/indian_depredation_claims.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian depredation case: the court''s docket label, the caption or a reading of the opinion'
+    result: agree
+    detail: docket label
+  - check: Nations named in the caption, matched to nation records by name
+    result: missing
+    detail: 0 matched, 1 not linked

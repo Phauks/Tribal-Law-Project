@@ -1,0 +1,48 @@
+key: north-dakota-attorney-general-opinion-2006-l-15-motor-vehicle-excise-tax-applicability-reservation
+kind: state-agency-document
+citation:
+  type: report
+  title: Motor vehicle excise tax - applicability - reservations
+  author:
+  - literal: North Dakota Attorney General
+  genre: Attorney general opinion
+  number: 2006-L-15
+  issued:
+    date-parts:
+    - - 2006
+      - 4
+      - 24
+  URL: https://attorneygeneral.nd.gov/wp-content/uploads/2023/02/2006-L-15.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://attorneygeneral.nd.gov/wp-content/uploads/2023/02/2006-L-15.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ND
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the North Dakota Attorney General''s Cumulative Subject Index (attorneygeneral.nd.gov/wp-content/uploads/2023/01/CumulativeIndex.pdf, current to Sept. 16, 2026), under its INDIANS heading or in a line under another heading that names Indians or tribes, with the date, recipient and file from the Attorney General''s opinions table (attorneygeneral.nd.gov/opinions-search/). The listing prints: Subject: INDIANS: Motor vehicle excise tax - applicability - reservations | INDIANS: Tax - motor vehicle - applicability - reservations | MOTOR VEHICLES: Motor vehicle excise tax - applicability - reservations | MOTOR VEHICLES: Tax - motor vehicle - applicability - reservations; Issued to: Don Vigesaa, State Representative; Type: Legal. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indians; reservations. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indians; reservations; the opinion''s text was not read'

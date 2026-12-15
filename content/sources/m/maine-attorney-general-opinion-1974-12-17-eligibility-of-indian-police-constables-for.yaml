@@ -1,0 +1,47 @@
+key: maine-attorney-general-opinion-1974-12-17-eligibility-of-indian-police-constables-for
+kind: state-agency-document
+citation:
+  type: report
+  title: Eligibility of Indian police constables for participation in Maine State Retirement System
+  author:
+  - literal: Maine Attorney General
+  genre: Attorney general opinion
+  issued:
+    date-parts:
+    - - 1974
+      - 12
+      - 17
+  URL: https://lldc.mainelegislature.org/Open/AG/Opinions/1974/ag_19741217.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://lldc.mainelegislature.org/Open/AG/Opinions/1974/ag_19741217.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ME
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Maine State Law and Legislative Reference Library''s master list of attorney general opinions and memoranda (legislature.maine.gov/lawlib/lldl/agops/agmaster.html), which gives each opinion''s date, subject line, author and recipient, and links the library''s scan. The listing prints: From: Charles R. Larouche, AAG; To: W. G. Blodgett, Executive Director, Retirement System; Statutes: 5 MRSA 671; 5 MRSA 711; 5 MRSA 1001; 5 MRSA 1091; 5 MRSA 1092; 5 MRSA 1222; 22 MRSA 4716. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; the opinion''s text was not read'

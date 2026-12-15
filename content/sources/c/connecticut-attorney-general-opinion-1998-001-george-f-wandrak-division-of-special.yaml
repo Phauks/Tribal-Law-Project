@@ -1,0 +1,48 @@
+key: connecticut-attorney-general-opinion-1998-001-george-f-wandrak-division-of-special
+kind: state-agency-document
+citation:
+  type: report
+  title: George F. Wandrak, Division of Special Revenue, 1998-001 Formal Opinion, Attorney General of Connecticut
+  author:
+  - literal: Connecticut Attorney General
+  genre: Attorney general opinion
+  number: 1998-001
+  issued:
+    date-parts:
+    - - 1998
+      - 1
+      - 12
+  URL: https://portal.ct.gov/ag/opinions/1998-formal-opinions/george-f-wandrak-division-of-special-revenue-1998001-formal-opinion-attorney-general-of-connecticut
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://portal.ct.gov/ag/opinions/1998-formal-opinions/george-f-wandrak-division-of-special-revenue-1998001-formal-opinion-attorney-general-of-connecticut
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CT
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Connecticut Attorney General''s formal opinions by year (portal.ct.gov/ag/opinions/<year>-formal-opinions), which gives each opinion''s addressee and number and, for most, its opening lines. The listing prints: Summary: You have asked for an opinion regarding the interpretation of certain provisions of the Memorandum of Understanding (MOU), originally executed April 25, 1994, between the State of Connecticut and the Mohegan Tribe ("Tribe") which permits the Tribe to operate video facsimile games as long as the Tribe contributes to the State a percentage of the revenue generated from those games in accordance with the terms of the MOU. In particular, a dispute has arisen between the Division of Special Revenue ("Division") and the Tribe concerning how to calculate certain payments. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribe; mohegan. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribe; mohegan; the opinion''s text was not read'

@@ -1,0 +1,46 @@
+key: washington-centennial-accord-agency-highlights-2008
+kind: state-agency-document
+citation:
+  type: report
+  title: 2008 Centennial Accord Agency Highlights
+  author:
+  - literal: Washington Governor's Office of Indian Affairs
+  genre: Annual report
+  issued:
+    date-parts:
+    - - 2008
+  URL: https://goia.wa.gov/sites/default/files/2025-10/CentennialAccordHighlights_2008.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://goia.wa.gov/sites/default/files/2025-10/CentennialAccordHighlights_2008.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WA
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+- tribal-consultation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: the Governor''s Office of Indian Affairs'' yearly Centennial Accord Agency Highlights, which compile the state agencies'' reports of their work with tribes under the Centennial Accord and RCW 43.376. Listed in the Washington Governor''s Office of Indian Affairs Centennial Accord page (goia.wa.gov/state-tribal-relations-centennial-accord) or its home page. The listing prints: 2008 Agency Highlights. Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

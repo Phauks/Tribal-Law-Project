@@ -1,0 +1,48 @@
+key: california-attorney-general-opinion-23-902-under-californias-local-control-funding-formula
+kind: state-agency-document
+citation:
+  type: report
+  title: Under California’s Local Control Funding Formula, or “LCFF,” established by the Education Code, school districts and other local educational agencies receive supplemental funding based on the number of students they serve who qualify as “unduplicated pupils” under sections 42238.02 and 2574. May the Legislature expand the statutory definition of “unduplicated pupil” to provide supplemental funding for all members of the pupil subgroup that had the lowest performance on the most recently available statewide assessment exams? The pupil subgroups that would be eligible for this supplemental funding would be only those subgroups identified in Education Code section 52052(a)(2) that do not already receive supplemental funding through the LCFF or other state or federal resources.
+  author:
+  - literal: California Attorney General
+  genre: Attorney general opinion
+  number: 23-902
+  issued:
+    date-parts:
+    - - 2024
+      - 4
+      - 25
+  URL: https://oag.ca.gov/system/files/opinions/pdfs/23-902.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://oag.ca.gov/system/files/opinions/pdfs/23-902.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CA
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the California Attorney General''s yearly index of opinions (oag.ca.gov/opinions/yearly-index), which gives each opinion''s number, the question asked, the conclusion and the date. The listing prints: Summary: Question: Under California’s Local Control Funding Formula, or “LCFF,” established by the Education Code, school districts and other local educational agencies receive supplemental funding based on the number of students they serve who qualify as “unduplicated pupils” under sections 42238.02 and 2574. May the Legislature expand the statutory definition of “unduplicated pupil” to provide supplemental funding for all members of the pupil subgroup that had the lowest performance on the most recently available statewide assessment exams? The pupil subgroups that would be eligible for this supplemental funding would be only those subgroups identified in Education Code section 52052(a)(2) that do not already receive supplemental funding through the LCFF or other state or federal resources. Conclusion: No, the Legislature may not amend the LCFF statute in the specified manner. The only pupil subgroups listed in section 52052(a)(2) that do not already receive supplemental state or federal funding are what the statute calls the “ethnic subgroups”—which consist of students identifying as Black or African American, American Indian or Alaska Native, Asian, Filipino, Hispanic or Latino, Native Hawaiian or Pacific Islander, White, or two or more races. The purpose and effect of the legislative proposal is therefore to identify the ethnic subgroup of students with the lowest average performance on the most recent statewide exams, and then provide supplemental funding for all students in that ethnic subgroup, including students with high individual test scores. By conditioning state education funding on student ethnicity, regardless of individual performance, the proposal would violate the federal Constitution.; Official citation: 107 Ops.Cal.Atty.Gen. 62. Kept as an Indian law opinion because the attorney general''s own listing uses the words: american indian; alaska native; native hawaiian. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: american indian; alaska native; native hawaiian; the opinion''s text was not read'

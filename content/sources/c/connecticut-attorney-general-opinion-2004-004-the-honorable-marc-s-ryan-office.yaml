@@ -1,0 +1,48 @@
+key: connecticut-attorney-general-opinion-2004-004-the-honorable-marc-s-ryan-office
+kind: state-agency-document
+citation:
+  type: report
+  title: The Honorable Marc S. Ryan, Office of Policy and Management, 2004-004 Formal Opinion, Attorney General of Connecticut
+  author:
+  - literal: Connecticut Attorney General
+  genre: Attorney general opinion
+  number: 2004-004
+  issued:
+    date-parts:
+    - - 2004
+      - 4
+      - 12
+  URL: https://portal.ct.gov/ag/opinions/2004-formal-opinions/the-honorable-marc-s-ryan-office-of-policy-and-management-2004004-formal-opinion-attorney-general-of
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://portal.ct.gov/ag/opinions/2004-formal-opinions/the-honorable-marc-s-ryan-office-of-policy-and-management-2004004-formal-opinion-attorney-general-of
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CT
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Connecticut Attorney General''s formal opinions by year (portal.ct.gov/ag/opinions/<year>-formal-opinions), which gives each opinion''s addressee and number and, for most, its opening lines. The listing prints: Summary: In June 2000, the Office of Policy and Management retained Spaulding & Slye ("S&S") as a consultant to assist in the development and marketing of the Norwich State Hospital property. The 2000 contract also gave S&S the right to offer to purchase the property. The contract with Spaulding & Slye terminated in December 2003 and in March 2004 OPM issued a Request for Proposals ("RFP") for the purchase and development of the hospital property. In a letter dated March 3, 2004 you have asked whether Spaulding & Slye may submit a proposal in response to the RFP and what the state''s legal exposure would be from other bidders if S&S is allowed to submit a proposal or from S&S if a bid from them is precluded. Subsequently on March 5, 2004, you also asked whether the state may place a restriction on the property prohibiting it from being annexed by an Indian Tribe. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian; tribe. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; tribe; the opinion''s text was not read'

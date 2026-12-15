@@ -1,0 +1,53 @@
+key: nebraska-administrative-code-title-316-35-318
+kind: state-regulation
+citation:
+  type: legislation
+  title: Manufacturer Of Pickle Cards
+  title-short: 316 Neb. Admin. Code § 35-318
+  container-title: Nebraska Administrative Code
+  container-title-short: Neb. Admin. Code
+  volume: '316'
+  section: 35-318
+  author:
+  - literal: Nebraska Secretary of State
+  URL: https://rules.nebraska.gov/api/fileStorage/GetAsByteArray/chapter-pdfs/316%20NAC%2035%20%2805-24-2026%29.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://rules.nebraska.gov/api/fileStorage/GetAsByteArray/chapter-pdfs/316%20NAC%2035%20%2805-24-2026%29.pdf
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+shares_link_with:
+- nebraska-administrative-code-title-316-35-219
+- nebraska-administrative-code-title-316-35-220
+- nebraska-administrative-code-title-316-35-304
+- nebraska-administrative-code-title-316-35-311
+state_law:
+  relevance: incidental
+  citation: 316 Neb. Admin. Code § 35-318 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NE
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: 316 Neb. Admin. Code § 35-318 (2026). History: Section 77-2702.06, R.R.S., 2003. Sections 9-313, 9-332, 9-332.01, 9-334, 9-335, 9-336, 9-337, 9-340, and 9-341, R.R.S. 1997. Sections 9-1,104, 9-322, 9-331, 9-338, and 9-346, R.S.Supp., 2004. September 5, 2005. Text read from the Nebraska Secretary of State''s rules and regulations site (rules.nebraska.gov), the chapter in force, on Dec. 15, 2026. Found by the state rules sweep (terms: indian reservation; indian; reservation); AI reader''s verdict incidental: Pickle card drop-shipping exception names federally recognized Indian reservations. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: indian reservation; indian; reservation'

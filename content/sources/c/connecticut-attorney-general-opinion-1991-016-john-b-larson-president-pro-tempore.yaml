@@ -1,0 +1,48 @@
+key: connecticut-attorney-general-opinion-1991-016-john-b-larson-president-pro-tempore
+kind: state-agency-document
+citation:
+  type: report
+  title: John B. Larson, President Pro Tempore, Cornelius O'Leary, Senate Majority Leader, 1991-016 Formal Opinion, Attorney General of Connecticut
+  author:
+  - literal: Connecticut Attorney General
+  genre: Attorney general opinion
+  number: 1991-016
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 1
+  URL: https://portal.ct.gov/ag/opinions/1991-formal-opinions/john-b-larson-president-pro-tempore-cornelius-oleary-senate-majority-leader-1991016-formal-opinion-a
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://portal.ct.gov/ag/opinions/1991-formal-opinions/john-b-larson-president-pro-tempore-cornelius-oleary-senate-majority-leader-1991016-formal-opinion-a
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: CT
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Connecticut Attorney General''s formal opinions by year (portal.ct.gov/ag/opinions/<year>-formal-opinions), which gives each opinion''s addressee and number and, for most, its opening lines. The listing prints: Summary: The issue in this request for opinion is whether the Connecticut General Assembly can, by repealing the authorization for charitable Las Vegas Nights in Conn. Gen. Stat. § 7-186a et seq., eliminate the right of the Mashantucket Pequot Tribe (Tribe) to conduct a casino on its reservation in Ledyard. Kept as an Indian law opinion because the attorney general''s own listing uses the words: tribe; mashantucket; pequot; reservation. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: tribe; mashantucket; pequot; reservation; the opinion''s text was not read'

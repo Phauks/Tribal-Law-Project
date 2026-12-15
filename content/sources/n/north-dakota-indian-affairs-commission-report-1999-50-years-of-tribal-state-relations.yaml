@@ -1,0 +1,45 @@
+key: north-dakota-indian-affairs-commission-report-1999-50-years-of-tribal-state-relations
+kind: state-agency-document
+citation:
+  type: report
+  title: 50 Years of Tribal/State Relations Anniversary Report
+  author:
+  - literal: North Dakota Indian Affairs Commission
+  genre: Report
+  issued:
+    date-parts:
+    - - 1999
+  URL: https://www.indianaffairs.nd.gov/sites/www/files/documents/pdfs/50_yr_anniversary-NDIA.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.indianaffairs.nd.gov/sites/www/files/documents/pdfs/50_yr_anniversary-NDIA.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state agency''s official report, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ND
+topics:
+- state-indian-law
+- state-indian-affairs-reports
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-indian-affairs-reports
+notes: 'Part of a series: a report of the North Dakota Indian Affairs Commission, as its publications page lists it. Listed in the North Dakota Indian Affairs Commission''s media and publications page (indianaffairs.nd.gov/media-and-publications). The listing prints: 50 Years of Tribal/State Relations Anniversary Report (published 1999). Linked, not copied: the report is read on the state''s site. The report''s text was not read for this record. Written by scripts/law/state_indian_affairs_reports.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_indian_affairs_reports.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
+    result: missing
+    detail: the listing was read; the report's text was not

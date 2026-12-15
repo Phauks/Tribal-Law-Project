@@ -16,12 +16,12 @@
       "enum": [
         "tribal-code", "tribal-constitution", "tribal-court-rule", "tribal-case",
         "federal-statute", "federal-regulation", "federal-register-notice", "federal-agency-document", "congressional-document", "federal-case", "executive-order",
-        "state-statute", "state-regulation", "state-case",
+        "state-statute", "state-regulation", "state-agency-document", "state-case",
         "territorial-statute", "territorial-regulation", "territorial-case",
         "court-rule", "intergovernmental-agreement", "uniform-act", "model-law", "restatement",
         "book", "book-chapter", "journal-article", "journal", "report", "web-page", "dataset", "interview", "other"
       ],
-      "description": "court-rule: rules of any court, including local rules. congressional-document: a document of Congress other than a statute: a committee hearing, a House or Senate report, a committee print, or a Congressional Research Service product; citation.genre names which, and legislative holds its Congress, committees, bills and the laws it is the history of. federal-agency-document: a federal agency's own published document other than a regulation or Federal Register notice, such as a National Indian Gaming Commission opinion, enforcement action or bulletin; citation.genre names which. intergovernmental-agreement: a compact or agreement between governments, such as a tribal-state gaming compact. journal: a periodical as a whole, cited as a place to search."
+      "description": "court-rule: rules of any court, including local rules. congressional-document: a document of Congress other than a statute: a committee hearing, a House or Senate report, a committee print, or a Congressional Research Service product; citation.genre names which, and legislative holds its Congress, committees, bills and the laws it is the history of. federal-agency-document: a federal agency's own published document other than a regulation or Federal Register notice, such as a National Indian Gaming Commission opinion, enforcement action or bulletin; citation.genre names which. state-agency-document: a state agency's own published document other than a regulation, such as a state attorney general's opinion; citation.genre names which. intergovernmental-agreement: a compact or agreement between governments, such as a tribal-state gaming compact. journal: a periodical as a whole, cited as a place to search."
     },
     "citation": {
       "type": "object",

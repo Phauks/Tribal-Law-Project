@@ -1,0 +1,48 @@
+key: maine-attorney-general-opinion-2012-03-jurisdiction-of-the-penobscot-indian-nation
+kind: state-agency-document
+citation:
+  type: report
+  title: Jurisdiction of the Penobscot Indian Nation and the State of Maine for hunting and fishing on the main stem of the Penobscot River
+  author:
+  - literal: Maine Attorney General
+  genre: Attorney general opinion
+  number: 2012-03
+  issued:
+    date-parts:
+    - - 2012
+      - 8
+      - 8
+  URL: https://lldc.mainelegislature.org/Open/AG/Opinions/2012/ag_20120808.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://lldc.mainelegislature.org/Open/AG/Opinions/2012/ag_20120808.pdf
+retrieved: '2026-12-15'
+rights:
+  status: no-permission-needed
+  basis: link-only
+  basis_note: 'A state attorney general''s official opinion, cited and linked on the state''s own site. Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: ME
+topics:
+- state-indian-law
+- attorney-general-opinions
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-15-state-attorney-general-opinions
+notes: 'Listed in the Maine State Law and Legislative Reference Library''s master list of attorney general opinions and memoranda (legislature.maine.gov/lawlib/lldl/agops/agmaster.html), which gives each opinion''s date, subject line, author and recipient, and links the library''s scan. The listing prints: From: William J. Schneider, AG; To: Chandler Woodcock, Commissioner, Department of Inland Fisheries and Wildlife; Joel T. Wilkinson, Maine Warden Service; Statutes: 30 MRSA 6201 ff; 25 USCA 1721 ff. Kept as an Indian law opinion because the attorney general''s own listing uses the words: indian; penobscot. Linked, not copied: the opinion is read on the state''s site. The opinion''s text was not read for this record. Written by scripts/law/state_attorney_general_opinions.py; Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_attorney_general_opinions.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law opinion: the words of the attorney general''s own listing, subject index or summary'
+    result: missing
+    detail: 'terms: indian; penobscot; the opinion''s text was not read'

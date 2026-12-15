@@ -1,0 +1,52 @@
+key: oregon-administrative-rules-330-220-0070
+kind: state-regulation
+citation:
+  type: legislation
+  title: Technical Review
+  title-short: Or. Admin. R. 330-220-0070
+  container-title: Oregon Administrative Rules
+  container-title-short: Or. Admin. R.
+  section: 330-220-0070
+  author:
+  - literal: Oregon Secretary of State
+  issued:
+    date-parts:
+    - - 2012
+      - 2
+      - 7
+  URL: https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=49763
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://secure.sos.state.or.us/oard/viewSingleRule.action?ruleVrsnRsn=49763
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: Or. Admin. R. 330-220-0070 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: OR
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: Or. Admin. R. 330-220-0070 (2026). History: Statutory/Other Authority: ORS 469.040, 469B.326, 469B.332 & 469B.347; Statutes/Other Implemented: ORS 315.336 & 469B.320 - 469B.347; History: DOE 1-2017, f. & cert. ef. 1-25-17; DOE 7-2014, f. 10-10-14, cert. ef. 1-1-15; DOE 9-2012, f. 7-31-12, cert. ef. 8-1-12; DOE 2-2012(Temp), f. & cert. ef. 2-7-12 thru 8-3-12. Text read from the Oregon Secretary of State''s Oregon Administrative Rules Database (secure.sos.state.or.us/oard), the page of the rule''s division, on Dec. 15, 2026. Found by the state rules sweep (terms: federally recognized tribe; tribe); AI reader''s verdict incidental: Alternative fuel incentive makes federally recognized tribes eligible applicants. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: federally recognized tribe; tribe'
