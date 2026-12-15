@@ -1,0 +1,52 @@
+key: west-virginia-code-of-state-rules-82-3
+kind: state-regulation
+citation:
+  type: legislation
+  title: Standards And Procedures For Granting Permits To Excavate Archaeological Sites And Unmarked Graves
+  title-short: W. Va. Code R. § 82-3
+  container-title: West Virginia Code of State Rules
+  container-title-short: W. Va. Code R.
+  section: 82-3
+  author:
+  - literal: West Virginia Secretary of State
+  issued:
+    date-parts:
+    - - 1991
+      - 4
+      - 17
+  URL: https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=1465
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=1465
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: core
+  citation: W. Va. Code R. § 82-3 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WV
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: W. Va. Code R. § 82-3 (2026). History: Legislative rule, effective 4/5/1994; authority §29-1-8(d); earlier versions effective 4/17/1991. Text read from the final filed rule (Word file) on the West Virginia Secretary of State''s Code of State Rules pages (apps.sos.wv.gov/adlaw/csr) on Dec. 15, 2026. Found by the state rules sweep (terms: indian tribe; native american; indian; native; tribe; tribes); AI reader''s verdict core: Archaeology and burial permits with tribal descendant and Native committee rules. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'core; terms: indian tribe; native american; indian; native; tribe; tribes'

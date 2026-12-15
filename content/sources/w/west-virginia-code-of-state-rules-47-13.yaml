@@ -1,0 +1,52 @@
+key: west-virginia-code-of-state-rules-47-13
+kind: state-regulation
+citation:
+  type: legislation
+  title: Underground Injection Control
+  title-short: W. Va. Code R. § 47-13
+  container-title: West Virginia Code of State Rules
+  container-title-short: W. Va. Code R.
+  section: 47-13
+  author:
+  - literal: West Virginia Secretary of State
+  issued:
+    date-parts:
+    - - 1989
+      - 9
+      - 5
+  URL: https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=18192
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=18192
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: W. Va. Code R. § 47-13 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: WV
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: W. Va. Code R. § 47-13 (2026). History: Legislative rule, effective 7/1/2025; authority §22-11-8(B)(7); earlier versions effective 9/5/1989, 10/15/1991, 9/4/1992, 9/24/1993, 6/1/2002, 3/9/2022, 4/5/2024. Text read from the final filed rule (Word file) on the West Virginia Secretary of State''s Code of State Rules pages (apps.sos.wv.gov/adlaw/csr) on Dec. 15, 2026. Found by the state rules sweep (terms: native; tribal; tribe; tribes); AI reader''s verdict incidental: General UIC rule; gives Tribes notice, consultation and map roles. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: native; tribal; tribe; tribes'

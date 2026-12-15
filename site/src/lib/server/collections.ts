@@ -114,7 +114,7 @@ function tally(values: string[], describe: (value: string, count: number) => str
 		.map(([value, count]) => describe(value, count));
 }
 
-/** State statutes by state, the five with the most first, then the rest together. */
+/** State statutes or rules by state, the five with the most first, then the rest together. */
 function stateBreakdown(items: CollectionItem[]): string[] {
 	const counts = new Map<string, number>();
 	for (const item of items) {
@@ -306,11 +306,15 @@ function treaties(): CollectionItem[] {
 
 /**
  * State statute sections, each named by its citation and heading ("Okla. Stat. tit. 10, § 40: Short title"), with its state and,
- * for a section a state's Indian law sweep found, whether it is core or incidental Indian law (scripts/law/state_statutes/).
+ * for a section a state's Indian law sweep found, whether it is core or incidental Indian law (scripts/law/state_statutes/). The
+ * same for state administrative rules, kind state-regulation (scripts/law/state_rules/).
  */
-function stateStatutes(): CollectionItem[] {
+const stateStatutes = () => stateLaw('state-statute');
+const stateRegulations = () => stateLaw('state-regulation');
+
+function stateLaw(kind: string): CollectionItem[] {
 	return [...sources().values()]
-		.filter((record) => kindOf(record) === 'state-statute')
+		.filter((record) => kindOf(record) === kind)
 		.map((record) => {
 			const short = (record.citation as { 'title-short'?: string })['title-short'];
 			const states = ((record as SourceRecord & { jurisdictions?: { level?: string; state?: string }[] }).jurisdictions ?? []).flatMap((entry) => (entry.level === 'state' && entry.state ? [stateName(entry.state)] : []));
@@ -676,6 +680,7 @@ export const collections: Collection[] = [
 
 	// State law
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
+	{ identifier: 'state-regulations', search: { group: 'law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
 
 	// Courts and cases
 	{ identifier: 'supreme-court-cases', search: { group: 'case', label: 'Court case' }, title: 'U.S. Supreme Court Cases', group: 'Courts and cases', items: casesBy(supremeCourt) },

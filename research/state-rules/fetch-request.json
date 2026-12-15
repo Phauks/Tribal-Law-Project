@@ -1,24 +1,9 @@
 {
   "note": "Read by .github/workflows/state-rules-fetch.yml on a branch other than main: probe asks each address once; fetch runs the rules sweep's fetch step for each state on the runner. Removed from the branch before it merges.",
-  "probe": [
-    [
-      "NH",
-      "https://gc.nh.gov/rules/"
-    ],
-    [
-      "WI",
-      "https://docs.legis.wisconsin.gov/robots.txt"
-    ]
+  "probe": [],
+  "fetch": [
+    "VA",
+    "DC"
   ],
-  "fetch": [],
-  "grab": [
-    "https://apps.azsos.gov/public_services/CodeTOC.htm",
-    "https://www.azsos.gov/rules/arizona-administrative-code",
-    "https://docs.legis.wisconsin.gov/code/admin_code",
-    "https://docs.legis.wisconsin.gov/robots.txt",
-    "https://gc.nh.gov/rules/",
-    "https://gc.nh.gov/robots.txt",
-    "https://gc.nh.gov/rules/state_agencies/",
-    "https://www.sos.ms.gov/robots.txt"
-  ]
+  "grab": []
 }

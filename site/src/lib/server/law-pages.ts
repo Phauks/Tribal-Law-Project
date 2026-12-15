@@ -123,7 +123,8 @@ const kindLabels: Record<string, string> = {
 	'congressional-document': 'Congressional document',
 	'executive-order': 'Executive order',
 	'intergovernmental-agreement': 'Treaty',
-	'state-statute': 'State statute'
+	'state-statute': 'State statute',
+	'state-regulation': 'State regulation'
 };
 
 const dateLabels: Record<string, string> = {
@@ -134,11 +135,15 @@ const dateLabels: Record<string, string> = {
 	'congressional-document': 'Issued',
 	'executive-order': 'Signed',
 	'intergovernmental-agreement': 'Signed',
-	'state-statute': 'Enacted'
+	'state-statute': 'Enacted',
+	'state-regulation': 'Adopted'
 };
 
-/** How a state statute section bears on Native nations (schemas/source.schema.json, state_law.relevance). */
+/** How a state statute or rule section bears on Native nations (schemas/source.schema.json, state_law.relevance). */
 const relevanceLabels: Record<string, string> = { core: 'Core', incidental: 'Incidental' };
+
+/** A state statute or a state administrative rule (scripts/law/state_statutes/, scripts/law/state_rules/). */
+const isStateLaw = (record: SourceRecord) => record.kind === 'state-statute' || record.kind === 'state-regulation';
 
 /** Every federal law, treaty and order with a record, the laws that get a page. */
 export function lawKeys(): string[] {
@@ -250,7 +255,7 @@ function lawContent(key: string): LawPage {
 	const glance: FactGroup[] = [
 		// An agency's document says which kind it is, such as "Indian lands opinion" (scripts/law/nigc_documents.py).
 		{ field: 'kind', label: 'Type', items: [{ text: (record.citation as { genre?: string }).genre ?? kindLabels[record.kind] ?? record.kind }] },
-		{ field: 'state', label: 'State', items: record.kind === 'state-statute' ? stateNamesOf(record).map((text) => ({ text })) : [] },
+		{ field: 'state', label: 'State', items: isStateLaw(record) ? stateNamesOf(record).map((text) => ({ text })) : [] },
 		{ field: 'indian-law', label: 'Indian law', items: record.state_law ? [{ text: relevanceLabels[record.state_law.relevance] ?? record.state_law.relevance }] : [] },
 		{ field: 'act', label: 'Act', items: record.state_law?.act ? [{ text: record.state_law.act }] : [] },
 		{ field: 'agency', label: 'Agency', items: record.kind === 'federal-agency-document' ? (record.citation.author ?? []).flatMap((author) => (author.literal ? [{ text: author.literal }] : [])) : [] },
@@ -294,7 +299,7 @@ function lawContent(key: string): LawPage {
 	// A state statute's section text is stored and shows in the Text card (decision record 0068, Trevor, Nov. 28, 2026), found by
 	// the record's key since many sections share one chapter or title page. A section whose text is not stored yet (its state's
 	// site refuses scripts) links its official text instead, as the first place to read it.
-	const official = record.kind === 'state-statute' && record.original_link ? `<a href="${escapeHtml(record.original_link)}">${escapeHtml(record.citation.author?.[0]?.literal ?? 'Official text')}</a>` : '';
+	const official = isStateLaw(record) && record.original_link ? `<a href="${escapeHtml(record.original_link)}">${escapeHtml(record.citation.author?.[0]?.literal ?? 'Official text')}</a>` : '';
 	const copy = savedCopyFor(record);
 	const text = recordDocument(record, named.name, copy);
 	// Where to read it: the original publisher first; our copy is in the Text card, and a state statute's official text when the site stores none.

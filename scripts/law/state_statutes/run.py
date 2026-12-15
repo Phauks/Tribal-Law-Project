@@ -8,10 +8,15 @@
   python3 scripts/law/state_statutes/run.py merge WA      # join the verdicts: research/state-statutes/<state>/indian-law-sections.csv
   python3 scripts/law/state_statutes/run.py write WA [--check]   # one record per section, content/sources/
   python3 scripts/law/state_statutes/run.py seed OK      # Oklahoma only: the pilot's list becomes this pipeline's list
+
+With `--body rules` the same steps read a state's administrative code instead (scripts/law/state_rules/, whose run.py passes it):
+its adapters are in scripts/law/state_rules/rule_adapters, its lists in research/state-rules/<state>/, and the readers see every
+rule whole, never an excerpt (Trevor, Dec. 14, 2026: no document is cut for a model's reading).
 """
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import shutil
@@ -20,17 +25,30 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import adapters  # noqa: E402
 import core  # noqa: E402
 import records  # noqa: E402
+
+BODIES = {
+    # body: (adapter package, research folder, default work folder, excerpt length for the readers: None = the whole section)
+    'statutes': ('adapters', core.RESEARCH, '/tmp/state-statutes', 380),
+    'rules': ('rule_adapters', core.ROOT / 'research/state-rules', '/tmp/state-rules', None),
+}
+
+
+def body_parts(body: str):
+    """The adapter package, research folder, default work folder and excerpt length of one body of state law."""
+    package, research, work, cap = BODIES[body]
+    if body == 'rules':
+        sys.path.insert(0, str(core.ROOT / 'scripts/law/state_rules'))
+    return importlib.import_module(package), research, Path(os.environ.get(f'STATE_{body.upper()}_WORK', work)), cap
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('step', choices=['fetch', 'parse', 'batches', 'review', 'merge', 'write', 'seed'])
     parser.add_argument('state', help='two-letter code, such as WA')
-    parser.add_argument('--work', type=Path, default=Path(os.environ.get('STATE_STATUTES_WORK', '/tmp/state-statutes')),
-                        help='where downloads, sections and batches go (not in git)')
+    parser.add_argument('--body', choices=sorted(BODIES), default='statutes', help="statutes (the state's code) or rules (its administrative code)")
+    parser.add_argument('--work', type=Path, help='where downloads, sections and batches go (not in git); default /tmp/state-<body>')
     parser.add_argument('--near-sample', type=int, default=300, help='non-hits near a strong hit to read for recall')
     parser.add_argument('--other-sample', type=int, default=300, help='other non-hits to read for recall')
     parser.add_argument('--batch-size', type=int, default=150)
@@ -38,10 +56,11 @@ def main() -> int:
     parser.add_argument('--extend', action='store_true', help='batches: keep what was read and add only new A, B and E sections')
     parser.add_argument('--check', action='store_true', help='write: report what would change and write nothing')
     args = parser.parse_args()
+    adapters, research_root, default_work, cap = body_parts(args.body)
     adapter = adapters.load(args.state)
     code = adapter.STATE.lower()
-    work = args.work / code
-    research = core.RESEARCH / code
+    work = (args.work or default_work) / code
+    research = research_root / code
     sections_path = work / 'sections.jsonl'
     batch_dir = work / 'batches'
     if args.step == 'fetch':
@@ -57,7 +76,7 @@ def main() -> int:
         terms = core.Terms(adapter.NATION_NAMES, adapter.PLACE_NAMES)
         sections = list(core.read_sections(sections_path))
         seed = int(adapter.RETRIEVED.replace('-', '')) + sum(map(ord, adapter.STATE))
-        meta = core.batches(sections, terms, batch_dir, args.near_sample, args.other_sample, args.batch_size, seed, args.extend)
+        meta = core.batches(sections, terms, batch_dir, args.near_sample, args.other_sample, args.batch_size, seed, args.extend, cap)
         print(adapter.STATE, meta)
     elif args.step == 'review':
         # Small-model readers mark about one strong hit in twenty "none" when it is not (the sweep of Nov. 27, 2026): every one is

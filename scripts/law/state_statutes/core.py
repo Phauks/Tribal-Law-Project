@@ -100,10 +100,11 @@ def read_sections(path: Path) -> Iterator[Section]:
             yield Section(**json.loads(line))
 
 
-def excerpt(section: Section, terms: Terms, cap: int = 380) -> str:
-    """The section's text, or, for a long section, its opening and the words around its first few term hits."""
+def excerpt(section: Section, terms: Terms, cap: int | None = 380) -> str:
+    """The section's text, or, for a long section, its opening and the words around its first few term hits. With `cap` None,
+    always the whole text."""
     words = section.text.split()
-    if len(words) <= cap:
+    if cap is None or len(words) <= cap:
         return ' '.join(words)
     spans = [match.start() for match in list(STRONG.finditer(section.text)) + list(terms.weak.finditer(section.text))][:4]
     if not spans:
@@ -123,7 +124,8 @@ def excerpt(section: Section, terms: Terms, cap: int = 380) -> str:
     return ' '.join(out)
 
 
-def batches(sections: list[Section], terms: Terms, out: Path, near_sample: int, other_sample: int, size: int, seed: int, extend: bool = False) -> dict:
+def batches(sections: list[Section], terms: Terms, out: Path, near_sample: int, other_sample: int, size: int, seed: int, extend: bool = False,
+            cap: int | None = 380) -> dict:
     """Blind reading batches. Pools: A = strong-term hits (all), B = weak-term-only hits (all), E = non-hits in a chapter whose
     own name is Indian law, such as a definitions section of a state Indian child custody chapter (all), C = non-hits enacted by
     the same session law as a strong hit or within two sections of one (sample), D = every other live section (random sample).
@@ -170,7 +172,7 @@ def batches(sections: list[Section], terms: Terms, out: Path, near_sample: int, 
         section = live[index]
         siblings = [live[i].heading for i in by_act.get(section.act, []) if i != index][:3] if section.act else []
         items.append({'id': f'{prefix}{index}', 'cite': section.number, 'title_name': section.title_name, 'heading': section.heading,
-                      'same_law_headings': siblings, 'text': excerpt(section, terms)})
+                      'same_law_headings': siblings, 'text': excerpt(section, terms, cap)})
     rng.shuffle(items)
     out.mkdir(parents=True, exist_ok=True)
     if not old:
