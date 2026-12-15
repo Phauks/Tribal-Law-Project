@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1982-04-14 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260101051919/https://www.govinfo.gov/content/pkg/FR-1982-04-14/pdf/FR-1982-04-14.pdf
+  captured: '2026-01-01'

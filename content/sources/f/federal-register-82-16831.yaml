@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1982-06-22 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20241208012025/https://www.govinfo.gov/content/pkg/FR-1982-06-22/pdf/FR-1982-06-22.pdf
+  captured: '2024-12-08'

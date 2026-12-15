@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1983-07-05 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250202101407/https://www.govinfo.gov/content/pkg/FR-1983-07-05/pdf/FR-1983-07-05.pdf
+  captured: '2025-02-02'
