@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1992-11-16 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250806082156/https://www.govinfo.gov/content/pkg/FR-1992-11-16/pdf/FR-1992-11-16.pdf
+  captured: '2025-08-06'

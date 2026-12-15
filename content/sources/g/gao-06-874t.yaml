@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from GovInfo''s GAO Reports collection only: GAO-06-874T'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260805172752/https://www.govinfo.gov/app/details/GAOREPORTS-GAO-06-874T/
+  captured: '2026-08-05'

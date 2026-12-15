@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260208224544/https://fsst-nsn.gov/hubfs/Title%2033%20Tobacco%20Control%20Authority%20Ordinance%20-%2012122023%20(final).pdf?hsLang=en
+  captured: '2026-02-08'

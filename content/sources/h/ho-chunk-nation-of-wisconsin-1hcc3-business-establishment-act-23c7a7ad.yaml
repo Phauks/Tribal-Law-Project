@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711120758/https://ho-chunknation.com/wp-content/uploads/2025/02/02.07.17-Dept-of-Business-Est-Org-Act-1HCC3.Tech-correction.pdf
+  captured: '2026-07-11'

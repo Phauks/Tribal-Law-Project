@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260208234102/https://fsst-nsn.gov/hubfs/TITLE-32-Dakota-Coin-Authority-Final-10062020-2.pdf?hsLang=en
+  captured: '2026-02-08'

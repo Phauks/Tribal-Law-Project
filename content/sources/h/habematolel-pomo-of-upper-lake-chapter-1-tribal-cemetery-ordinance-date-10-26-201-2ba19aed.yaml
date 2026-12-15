@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260511055759/https://www.hpultribe-nsn.gov/wp-content/uploads/2022/07/9-1-Tribal-Cemetery-Ordinance-2018-10-26.pdf
+  captured: '2026-05-11'

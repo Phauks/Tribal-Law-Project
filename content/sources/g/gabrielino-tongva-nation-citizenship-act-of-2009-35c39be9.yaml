@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260421001713/https://gabrielinotongva.org/wp-content/uploads/2026/03/GTN-Citizenship-Act-Of-2009-Rev-2-Final.pdf
+  captured: '2026-04-21'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711114733/https://ho-chunknation.com/wp-content/uploads/2019/10/4HCC12-Children-Family-and-Adult-at-Risk-Welfare-Code-02.05.13.pdf
+  captured: '2026-07-11'

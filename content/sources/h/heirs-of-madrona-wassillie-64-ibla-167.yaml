@@ -57,3 +57,7 @@ review:
   - check: decided
     result: missing
     detail: index 1982-05-25; digest not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260325044552/https://www.oha.doi.gov/IBLA/Ibladecisions/064IBLA/064IBLA167.pdf
+  captured: '2026-03-25'

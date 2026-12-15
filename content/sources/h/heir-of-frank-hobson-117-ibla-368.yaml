@@ -55,3 +55,7 @@ review:
   - check: decided
     result: missing
     detail: index 1991-02-07; digest not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260325050202/https://www.oha.doi.gov/IBLA/Ibladecisions/117IBLA/117IBLA368.pdf
+  captured: '2026-03-25'

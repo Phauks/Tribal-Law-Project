@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711111023/https://ho-chunknation.com/wp-content/uploads/2025/02/04.30.24-1-HCC-5-Dept-of-Health-Est-Org-Act-amendment-for-3-yr-staggered-terms.Tech-Correction.pdf
+  captured: '2026-07-11'
