@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1990-08-21 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260325053007/https://www.govinfo.gov/content/pkg/FR-1990-08-21/pdf/FR-1990-08-21.pdf
+  captured: '2026-03-25'

@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1990-01-17 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250215143118/https://www.govinfo.gov/content/pkg/FR-1990-01-17/pdf/FR-1990-01-17.pdf
+  captured: '2025-02-15'
