@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260922115834/https://www.monacannation.gov/uploads/7/0/0/1/70010765/amending_the_bylaws_feb_2023.pdf
+  captured: '2026-09-22'

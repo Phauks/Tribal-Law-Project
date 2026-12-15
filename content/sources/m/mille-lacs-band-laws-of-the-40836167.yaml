@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260115133159/https://millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/1cee54cb0c-1759872300/vol-1-2024-laws-of-the-non-removable-mlbo.pdf
+  captured: '2026-01-15'

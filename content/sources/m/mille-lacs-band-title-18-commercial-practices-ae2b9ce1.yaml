@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260509192052/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-18-commercial-practices/cd3ee30812-1774983345/title-18-commercial-practices_amendments-through-3.4.26.pdf
+  captured: '2026-05-09'

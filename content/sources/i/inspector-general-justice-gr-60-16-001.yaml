@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-16-001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260712205131/https://oig.justice.gov/reports/audit-office-justice-programs-correctional-systems-and-correctional-alternatives-tribal-0
+  captured: '2026-07-12'

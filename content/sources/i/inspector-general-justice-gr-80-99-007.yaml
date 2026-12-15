@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-80-99-007'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025307/https://oig.justice.gov/reports/grants-encourage-arrest-policies-administered-osage-tribal-council
+  captured: '2026-06-28'

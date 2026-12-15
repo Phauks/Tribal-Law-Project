@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-80-99-006'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025028/https://oig.justice.gov/reports/stop-violence-against-indian-women-grants-administered-osage-tribal-council
+  captured: '2026-06-28'

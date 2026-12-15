@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260509203147/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-4-executive-branch/9d587145a5-1622900623/title-4-executive-branch_amendments-through-12.03.20.pdf
+  captured: '2026-05-09'

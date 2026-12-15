@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260509203216/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-2-band-governmental-power-and-sovereignty/3949bf1a9c-1622574066/title-2-band-governmental-power-and-sovereignty_amendments-through-5.14.04.pdf
+  captured: '2026-05-09'

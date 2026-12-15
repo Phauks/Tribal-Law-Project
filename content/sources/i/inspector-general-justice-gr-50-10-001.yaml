@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-50-10-001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024847/https://oig.justice.gov/reports/office-justice-programs-bureau-justice-assistance-grant-awarded-fond-du-lac-tribal-and
+  captured: '2026-06-28'

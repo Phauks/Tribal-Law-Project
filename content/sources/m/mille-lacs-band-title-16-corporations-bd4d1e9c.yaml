@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260419012447/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-16-corporations/eb941a08aa-1663777040/title-16-corporations_amendments-through-10.28.14.pdf
+  captured: '2026-04-19'

@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-80-00-004'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025056/https://oig.justice.gov/reports/southern-ute-indian-tribe-stop-violence-against-indian-women-grant
+  captured: '2026-06-28'

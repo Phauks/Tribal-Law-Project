@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260610220806/https://www.ktik-nsn.gov/_files/ugd/902730_7a0bb352971c4ee69ee20b554507e8b7.pdf
+  captured: '2026-06-10'

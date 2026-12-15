@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260510235823/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20THE%20THIRD%20AMENDMENT%20TO%20THE%20KIOWA%20TRIBE%20SPONSORSHIP%20ACT%20OF%202026%20%20%20sponsor-CDeLaune%20%204.11.2026.pdf
+  captured: '2026-05-10'

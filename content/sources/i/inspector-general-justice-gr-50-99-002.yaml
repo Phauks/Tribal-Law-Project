@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-50-99-002'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025125/https://oig.justice.gov/reports/la-courte-oreilles-tribal-government-hayward-wisconsin
+  captured: '2026-06-28'

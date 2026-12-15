@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-50-98-022'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716011818/https://oig.justice.gov/reports/iowa-tribe-kansas-and-nebraska-white-cloud-kansas
+  captured: '2026-07-16'

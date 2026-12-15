@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-12-016'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260719151238/https://oig.justice.gov/reports/audit-office-justice-programs-recovery-act-grant-awarded-chippewa-cree-tribe-rocky-boys
+  captured: '2026-07-19'

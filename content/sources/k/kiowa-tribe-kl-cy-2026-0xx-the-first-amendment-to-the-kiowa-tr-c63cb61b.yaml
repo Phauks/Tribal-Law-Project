@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260411073022/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20The%20First%20Amendment%20to%20the%20Kiowa%20Tribe%20Uniform%20Commercial%20Business%20Code%20of%202023%20Sponsor-CDeLaune%20%203.31.2026.pdf
+  captured: '2026-04-11'

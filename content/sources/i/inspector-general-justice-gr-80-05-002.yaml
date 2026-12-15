@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-80-05-002'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025444/https://oig.justice.gov/reports/planning-implementing-and-enhancing-tribal-courts-grant-awarded-chickasaw-nation-ada
+  captured: '2026-06-28'

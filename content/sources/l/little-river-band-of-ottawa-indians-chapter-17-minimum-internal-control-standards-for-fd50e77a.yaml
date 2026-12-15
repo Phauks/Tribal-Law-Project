@@ -50,3 +50,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260518221615/https://www.lrboi-nsn.gov/sites/default/files/pages/Chapter-17-%E2%80%93-Minimum-Internal-Control-Standards-for-Class-II-Gaming-at-Gaming-Enterprises-of-the-Little-River-Band-of-Ottawa-Indians.pdf
+  captured: '2026-05-18'

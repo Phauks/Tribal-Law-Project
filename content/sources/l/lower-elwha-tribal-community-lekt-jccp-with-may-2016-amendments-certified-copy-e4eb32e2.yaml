@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260809170140/https://www.elwha.org/wp-content/uploads/2026/07/LEKT-JCCP-with-May-2016-Amendments-CERTIFIED-COPY.pdf
+  captured: '2026-08-09'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.treasury.gov only: OIG-CA-26-036'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260518222839/https://oig.treasury.gov/system/files/2026-05/Final-Determination-Letter---Chippewa-Cree-Tribe-%28OIG-CA-26-036-SECURED-and-508-Compliant%29.pdf
+  captured: '2026-05-18'

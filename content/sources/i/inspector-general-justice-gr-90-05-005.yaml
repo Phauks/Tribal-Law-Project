@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-05-005'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260719161244/https://oig.justice.gov/reports/bureau-justice-assistance-construction-adult-and-juvenile-correctional-components-colville
+  captured: '2026-07-19'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260509194258/https://www.millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-15-independent-agencies/d56740b799-1771977949/title-15-independent-agencies_amendments-through-2.11.26.pdf
+  captured: '2026-05-09'

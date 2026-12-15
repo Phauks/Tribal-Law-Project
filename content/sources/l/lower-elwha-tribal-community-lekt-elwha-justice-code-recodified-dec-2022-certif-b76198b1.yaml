@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260809164849/https://www.elwha.org/wp-content/uploads/2026/07/LEKT-Elwha-Justice-Code-Recodified-Dec-2022.CERTIFIED-COPY.pdf
+  captured: '2026-08-09'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260123150920/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20The%20Shutdown%20Response%20and%20Direct%20Relief%20Act%20of%202026%20post%201-09-2026%20%20sponsor-CDeLaune.pdf
+  captured: '2026-01-23'

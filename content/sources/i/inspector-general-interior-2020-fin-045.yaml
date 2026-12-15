@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 2020-FIN-045'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720071051/https://www.doioig.gov/reports/pandemic-response/lessons-learned-indian-country
+  captured: '2026-07-20'

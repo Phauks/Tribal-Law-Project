@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.treasury.gov only: OIG-CA-26-039'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720225726/https://oig.treasury.gov/system/files/2026-06/Coronavirus-Relief-Fund-Notice-of-Recoupment---Native-Village-of-Selawik-%28Redacted%29--508-Compliant-locked.pdf
+  captured: '2026-07-20'

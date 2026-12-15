@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260305181422/https://www.kiowatribe.org/sites/default/files/inline-files/The%20Conflict%20of%20Interests%20on%20Boards%20and%20Commissions%20Act%20of%202026.pdf
+  captured: '2026-03-05'

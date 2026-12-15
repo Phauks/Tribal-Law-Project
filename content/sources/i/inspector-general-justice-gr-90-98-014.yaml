@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-90-98-014'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025017/https://oig.justice.gov/reports/inter-tribal-council-nevada-inc
+  captured: '2026-06-28'

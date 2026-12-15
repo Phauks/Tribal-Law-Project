@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: X-EV-BIA-0114-2003'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720202940/https://www.doioig.gov/reports/assessment/indian-country-detention-facilities
+  captured: '2026-07-20'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: 17-10'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260818114220/https://oig.justice.gov/reports/audit-office-justice-programs-tribal-justice-systems-infrastructure-program
+  captured: '2026-08-18'

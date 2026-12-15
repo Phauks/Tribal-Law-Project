@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-80-98-035'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024858/https://oig.justice.gov/reports/kickapoo-tribe-oklahoma-police-department
+  captured: '2026-06-28'

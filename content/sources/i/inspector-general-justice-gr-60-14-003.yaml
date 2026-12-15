@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-14-003'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628024852/https://oig.justice.gov/reports/audit-office-justice-programs-grants-awarded-cherokee-nation-tahlequah-oklahoma
+  captured: '2026-06-28'

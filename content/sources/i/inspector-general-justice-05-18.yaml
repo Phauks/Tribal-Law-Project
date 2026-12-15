@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: 05-18'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260814215841/https://oig.justice.gov/reports/administration-department-justice-grants-awarded-native-american-and-alaska-native-tribal
+  captured: '2026-08-14'

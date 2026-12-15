@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-02-003'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260714215945/https://oig.justice.gov/reports/picuris-pueblo-police-department-new-mexico
+  captured: '2026-07-14'

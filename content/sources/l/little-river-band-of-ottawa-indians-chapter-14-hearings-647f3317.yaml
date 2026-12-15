@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260518211017/https://www.lrboi-nsn.gov/sites/default/files/pages/GC-Regulation-R400-04-GC-14-Chapter-14-Hearings.pdf
+  captured: '2026-05-18'

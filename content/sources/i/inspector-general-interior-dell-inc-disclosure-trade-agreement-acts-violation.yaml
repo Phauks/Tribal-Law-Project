@@ -47,3 +47,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: inspector-general-interior-dell-inc-disclosure-trade-agreement-acts-violation'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260710225438/https://www.doioig.gov/reports/investigation/dell-inc-disclosure-trade-agreement-acts-violation
+  captured: '2026-07-10'

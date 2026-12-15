@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: C-EV-BIE-0023-2014'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260904201336/https://www.doioig.gov/reports/evaluation/condition-indian-school-facilities
+  captured: '2026-09-04'

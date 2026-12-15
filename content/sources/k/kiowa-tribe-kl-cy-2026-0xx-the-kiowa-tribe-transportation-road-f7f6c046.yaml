@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260816190934/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20The%20Kiowa%20Tribe%20Transportation%20Roads%20Inventory%20and%20Repair%20Authorization%20Act%20of%202026%20%20sponsor-MPrimus%20%20post%207-11-26.pdf
+  captured: '2026-08-16'

@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-60-06-010'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260712022258/https://oig.justice.gov/reports/assiniboine-and-sioux-tribes-department-public-safety-poplar-montana
+  captured: '2026-07-12'

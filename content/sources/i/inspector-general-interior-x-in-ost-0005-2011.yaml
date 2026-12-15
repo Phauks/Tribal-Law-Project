@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: X-IN-OST-0005-2011'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260716144212/https://www.doioig.gov/reports/audit/independent-auditors-report-tribal-and-other-trust-funds-and-individual-indian-monies
+  captured: '2026-07-16'
