@@ -11,6 +11,7 @@ import html
 import json
 import re
 import time
+import unicodedata
 import urllib.request
 from pathlib import Path
 from typing import Iterator
@@ -30,8 +31,9 @@ MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'augus
 
 
 def plain(fragment: str) -> str:
+    """The text of an HTML fragment, in Unicode Normalization Form C (a few rules decompose their accents)."""
     fragment = re.sub(r'</(?:p|div|li|tr|h\d)>|<br\s*/?>', ' ', fragment or '')
-    return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
+    return clean(unicodedata.normalize('NFC', html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' ')))
 
 
 def natural(number: str) -> list:
@@ -131,10 +133,10 @@ class Alabama(Rules):
                     if number in seen:
                         continue
                     seen.add(number)
-                    heading = clean(rule.get('title') or '')
+                    heading = plain(rule.get('title'))
                     text = plain(rule.get('description'))
-                    authority = clean(rule.get('authority') or '')
-                    history = clean(' '.join(part for part in (f'Authority: {authority}' if authority else '', clean(rule.get('history') or ''))
+                    authority = plain(rule.get('authority'))
+                    history = clean(' '.join(part for part in (f'Authority: {authority}' if authority else '', plain(rule.get('history')))
                                              if part))
                     repealed = re.search(r'\((?:Repealed|Transferred|Renumbered)\b[^)]*\)\s*$', heading, re.I)
                     status = 'repealed' if repealed or GONE.match(heading) or GONE.match(plain(rule.get('description')).strip('() ')) or not text else 'live'
