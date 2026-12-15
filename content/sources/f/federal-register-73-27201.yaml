@@ -49,3 +49,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1973-12-28 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261015030322/https://www.govinfo.gov/content/pkg/FR-1973-12-28/pdf/FR-1973-12-28.pdf
+  captured: '2026-10-15'

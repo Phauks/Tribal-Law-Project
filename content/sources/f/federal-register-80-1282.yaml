@@ -51,3 +51,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1980-01-15 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250405150344/https://www.govinfo.gov/content/pkg/FR-1980-01-15/pdf/FR-1980-01-15.pdf
+  captured: '2025-04-05'
