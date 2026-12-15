@@ -10,27 +10,28 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import adapters  # noqa: E402
 import core  # noqa: E402
+from run import BODIES, body_parts  # noqa: E402
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('state')
-    parser.add_argument('--work', type=Path, default=Path(os.environ.get('STATE_STATUTES_WORK', '/tmp/state-statutes')))
+    parser.add_argument('--body', choices=sorted(BODIES), default='statutes')
+    parser.add_argument('--work', type=Path)
     parser.add_argument('--sample', type=int, default=40)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--misses', action='store_true', help='list C and D sections a reader called core or incidental')
     args = parser.parse_args()
+    adapters, _, default_work, _ = body_parts(args.body)
     adapter = adapters.load(args.state)
-    batch_dir = args.work / adapter.STATE.lower() / 'batches'
+    batch_dir = (args.work or default_work) / adapter.STATE.lower() / 'batches'
     key = json.loads((batch_dir / 'pool-key.json').read_text())
     items, problems = {}, 0
     for batch in sorted(batch_dir.glob('batch-*.jsonl')):

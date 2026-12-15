@@ -21,6 +21,13 @@ from record_facts import normalized_link  # noqa: E402
 
 SOURCES = ROOT / 'content/sources'
 SCRIPT = 'scripts/law/state_statutes/run.py'
+STATUTE_RIGHTS = ('Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., '
+                  '590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.')
+
+
+def writer(adapter) -> str:
+    """The script named as each record's writer: the statutes sweep, or the rules sweep (scripts/law/state_rules/run.py)."""
+    return getattr(adapter, 'WRITER', SCRIPT)
 
 
 def slug(text: str) -> str:
@@ -38,7 +45,7 @@ def held_records(adapter) -> set[str]:
     held = set()
     for path in SOURCES.glob(f'*/{adapter.KEY_PREFIX}-*.yaml'):
         record = yaml.safe_load(path.read_text())
-        if (record.get('review') or {}).get('by') not in (SCRIPT, *getattr(adapter, 'EARLIER_WRITERS', ())):
+        if (record.get('review') or {}).get('by') not in (writer(adapter), *getattr(adapter, 'EARLIER_WRITERS', ())):
             held.add(record['key'])
     return held
 
@@ -83,7 +90,7 @@ def record(adapter, row: dict, session: str) -> dict:
         state_law.update(adapter.state_law_extra(row))
     return {
         'key': adapter.key(number),
-        'kind': 'state-statute',
+        'kind': getattr(adapter, 'KIND', 'state-statute'),
         'citation': citation,
         'original_link': row['url'],
         'retrieved': adapter.RETRIEVED,
@@ -93,7 +100,7 @@ def record(adapter, row: dict, session: str) -> dict:
         'rights': {
             'status': 'no-permission-needed',
             'basis': 'government-edict',
-            'basis_note': 'Official state statutes are not copyrightable under the government edicts doctrine (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state statutes stay link only.',
+            'basis_note': getattr(adapter, 'RIGHTS_NOTE', STATUTE_RIGHTS),
             'redistribution': False,
         },
         'jurisdictions': [{'level': 'state', 'state': adapter.STATE}],
@@ -102,7 +109,7 @@ def record(adapter, row: dict, session: str) -> dict:
         'notes': ' '.join(notes),
         'review': {
             'status': 'unverified',
-            'by': SCRIPT,
+            'by': writer(adapter),
             'date': adapter.RETRIEVED,
             'checks': [{
                 'check': f"{getattr(adapter, 'LAW_NAME', 'Indian law')[0].upper()}{getattr(adapter, 'LAW_NAME', 'Indian law')[1:]} section: {getattr(adapter, 'CHECK_BY', "the sweep's keyword pass")} and an AI reader's verdict (core, incidental or none)",
@@ -183,7 +190,7 @@ def write(adapter, list_path: Path, session: str, check: bool) -> int:
     # Records this script wrote before for sections no longer on the list are removed.
     wanted = {entry['key'] for entry in records}
     stale = [path for path in SOURCES.glob(f'*/{adapter.KEY_PREFIX}-*.yaml')
-             if path.stem not in wanted and any(f'by: {by}' in path.read_text() for by in (SCRIPT, *getattr(adapter, 'EARLIER_WRITERS', ())))]
+             if path.stem not in wanted and any(f'by: {by}' in path.read_text() for by in (writer(adapter), *getattr(adapter, 'EARLIER_WRITERS', ())))]
     written = 0
     for entry in records:
         path = path_for(entry['key'])

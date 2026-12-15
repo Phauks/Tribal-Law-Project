@@ -1,0 +1,96 @@
+# Runs the state rules sweep's network steps on a GitHub runner, for states whose administrative code sites refuse cloud
+# sessions or take longer than a cloud session's two hours (research/acquisition/playbook.md). Runs when a branch other than
+# main changes research/state-rules/fetch-request.json, or by hand. Uses no secrets.
+#
+# probe: ask each listed address once and record what came back (scripts/law/state_rules/probe.py).
+# fetch: run `scripts/law/state_rules/run.py fetch <state>` for each listed state, one runner job per state (LibreOffice
+# installed, since some adapters convert Word files).
+# Everything comes back as an artifact kept for three days; nothing is committed. State rules are public government texts.
+# The request file is removed from the branch before it merges.
+name: state rules fetch
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "research/state-rules/fetch-request.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      request: ${{ steps.list.outputs.request }}
+      states: ${{ steps.list.outputs.states }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: list
+        # A push that deletes the request file (as before a merge) also starts this workflow; then there is nothing to do.
+        run: |
+          if [ -f research/state-rules/fetch-request.json ]; then
+            echo "request=true" >> "$GITHUB_OUTPUT"
+            echo "states=$(python3 -c "import json; print(json.dumps(json.load(open('research/state-rules/fetch-request.json')).get('fetch', [])))")" >> "$GITHUB_OUTPUT"
+          else
+            echo "request=false" >> "$GITHUB_OUTPUT"
+            echo "states=[]" >> "$GITHUB_OUTPUT"
+          fi
+
+  probe:
+    needs: plan
+    if: needs.plan.outputs.request == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Probe
+        run: |
+          mkdir -p out
+          python3 scripts/law/state_rules/probe.py research/state-rules/fetch-request.json out/probe.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: state-rules-probe
+          path: out/
+          retention-days: 3
+
+  fetch:
+    needs: plan
+    if: needs.plan.outputs.states != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        state: ${{ fromJSON(needs.plan.outputs.states) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install LibreOffice and Python packages
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-writer poppler-utils
+          python3 -m pip install -q pyyaml lxml
+      - name: Fetch
+        timeout-minutes: 330
+        env:
+          STATE_RULES_WORK: ${{ github.workspace }}/work
+        run: python3 scripts/law/state_rules/run.py fetch "${{ matrix.state }}" || echo "${{ matrix.state }} fetch failed"
+      - name: Pack
+        if: always()
+        run: |
+          mkdir -p out work
+          for dir in work/*/; do [ -d "$dir" ] && tar -czf "out/$(basename "$dir").tar.gz" -C work "$(basename "$dir")"; done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: state-rules-${{ matrix.state }}
+          path: out/
+          retention-days: 3

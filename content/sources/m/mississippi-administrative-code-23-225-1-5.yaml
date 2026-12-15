@@ -1,0 +1,49 @@
+key: mississippi-administrative-code-23-225-1-5
+kind: state-regulation
+citation:
+  type: legislation
+  title: Reimbursement
+  title-short: 23 Miss. Admin. Code Pt. 225, R. 1.5
+  container-title: Mississippi Administrative Code
+  container-title-short: Miss. Admin. Code
+  section: 23-225:1.5
+  author:
+  - literal: Mississippi Secretary of State
+  URL: https://www.sos.ms.gov/adminsearch/ACCode/00000608c.pdf
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.sos.ms.gov/adminsearch/ACCode/00000608c.pdf
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+shares_link_with:
+- mississippi-administrative-code-23-225-1-3
+state_law:
+  relevance: incidental
+  citation: 23 Miss. Admin. Code Pt. 225, R. 1.5 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: MS
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: 23 Miss. Admin. Code Pt. 225, R. 1.5 (2026). History: Source: 42 C.F.R. § 410.78; Miss. Code Ann. §§ 43-13-117, 43-13-121; SPA 15-003. History: Revised eff. 07/01/2021; Revised eff. 08/01/2020; Revised eff. 07/01/2018; Added Miss. Admin. Code Part 225, Rule 1.5.B.2.f) eff. 05/01/2016; New to correspond with SPA 15-003 (eff. 01/01/2015) eff. 07/01/2015. Text read from the Mississippi Secretary of State''s PDF of the part in the Mississippi Administrative Code (sos.ms.gov/adminsearch) on Dec. 15, 2026. Found by the state rules sweep (terms: indian health; indian); AI reader''s verdict incidental: Lists Indian Health Service Clinic as eligible telehealth originating site. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: indian health; indian'

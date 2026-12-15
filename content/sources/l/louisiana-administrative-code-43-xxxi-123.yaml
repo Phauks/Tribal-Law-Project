@@ -1,0 +1,51 @@
+key: louisiana-administrative-code-43-xxxi-123
+kind: state-regulation
+citation:
+  type: legislation
+  title: Monitoring NRD Restoration Banks
+  title-short: La. Admin. Code tit. 43, pt. XXXI, § 123
+  container-title: Louisiana Administrative Code
+  container-title-short: La. Admin. Code
+  section: 43:XXXI.123
+  author:
+  - literal: Louisiana Office of the State Register
+  issued:
+    date-parts:
+    - - 2017
+      - 7
+  URL: https://www.doa.la.gov/media/axxhig5n/43v31.docx
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://www.doa.la.gov/media/axxhig5n/43v31.docx
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+state_law:
+  relevance: incidental
+  citation: La. Admin. Code tit. 43, pt. XXXI, § 123 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: LA
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: La. Admin. Code tit. 43, pt. XXXI, § 123 (2026). History: AUTHORITY NOTE: Promulgated in accordance with R.S. 49:214.5.2. HISTORICAL NOTE: Promulgated by the Office of the Governor, Coastal Protection and Restoration Authority, LR 43:1359 (July 2017). Text read from the Louisiana Office of the State Register''s Word file of the section''s title of the Louisiana Administrative Code (doa.la.gov/doa/osr/louisiana-administrative-code) on Dec. 15, 2026. Found by the state rules sweep (terms: tribal); AI reader''s verdict incidental: NRD bank monitoring reports must be provided to tribal agencies on request. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribal'

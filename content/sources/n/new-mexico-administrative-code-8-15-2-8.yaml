@@ -1,0 +1,55 @@
+key: new-mexico-administrative-code-8-15-2-8
+kind: state-regulation
+citation:
+  type: legislation
+  title: TYPES OF CHILD CARE
+  title-short: N.M. Code R. § 8.15.2.8
+  container-title: New Mexico Administrative Code
+  container-title-short: N.M. Code R.
+  section: 8.15.2.8
+  author:
+  - literal: New Mexico State Records Center and Archives
+  issued:
+    date-parts:
+    - - 2016
+      - 10
+      - 1
+  URL: https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/2f982008-4cd6-439a-b3eb-71543930b5e0/08.015.0002.html
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 15
+original_link: https://prod-rf-lambda.rtssaas.com/PublicFiles/d89c47bd0d70402dba89b03a22bda6d1/2f982008-4cd6-439a-b3eb-71543930b5e0/08.015.0002.html
+retrieved: '2026-12-15'
+archives: []
+history:
+  status: live
+  last_checked: '2026-12-15'
+shares_link_with:
+- new-mexico-administrative-code-8-15-2-10
+- new-mexico-administrative-code-8-15-2-15
+state_law:
+  relevance: incidental
+  citation: N.M. Code R. § 8.15.2.8 (2026)
+rights:
+  status: no-permission-needed
+  basis: government-edict
+  basis_note: 'Official state administrative rules are edicts of government and not copyrightable (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). Linked, not served: state agency law stays link only.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: NM
+topics:
+- state-indian-law
+found_in:
+- 2026-12-15-state-rules-sweep
+notes: 'Indigo Book citation: N.M. Code R. § 8.15.2.8 (2026). History: [8.15.2.8 NMAC - Rp, 8.15.2.8 NMAC, 10/1/2016; A, 3/1/2021]. Text read from the New Mexico State Records Center and Archives'' file of the part (srca.nm.gov, New Mexico Administrative Code) on Dec. 15, 2026. Found by the state rules sweep (terms: tribal); AI reader''s verdict incidental: Child care assistance covers tribally administered licensed programs. Unverified.'
+review:
+  status: unverified
+  by: scripts/law/state_rules/run.py
+  date: '2026-12-15'
+  checks:
+  - check: 'Indian law section: the rules sweep''s keyword pass and an AI reader''s verdict (core, incidental or none)'
+    result: agree
+    detail: 'incidental; terms: tribal'

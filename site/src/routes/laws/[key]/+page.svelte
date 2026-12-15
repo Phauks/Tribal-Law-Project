@@ -28,7 +28,7 @@
 	const trail = $derived(
 		browsed
 			? [{ label: browsed.section.label, href: browsed.section.href }, { label: browsed.collection.crumb, href: browsed.collection.path }, ...(browsed.place.focus ? [browsed.place.focus] : [])]
-			: (data.trail ?? [data.kind === 'state-statute' ? { label: 'Library', href: '/library' } : { label: 'Federal law', href: '/laws' }])
+			: (data.trail ?? [data.kind === 'state-statute' || data.kind === 'state-regulation' ? { label: 'Library', href: '/library' } : { label: 'Federal law', href: '/laws' }])
 	);
 	const crumb = $derived(browsed ? (/No\. [\w-]+/.exec(data.citation)?.[0] ?? data.name) : data.chapter ? data.name.split('.')[0] : undefined);
 
