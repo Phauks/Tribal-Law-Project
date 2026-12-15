@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-20-01504'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720014801/https://oig.hhs.gov/reports/all/2022/three-tribes-in-new-england-and-their-health-programs-did-not-conduct-required-background-investigations-on-all-individuals-in-contact-with-indian-children/
+  captured: '2026-07-20'

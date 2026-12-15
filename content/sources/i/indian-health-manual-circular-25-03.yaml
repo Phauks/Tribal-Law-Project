@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260515235433/https://www.ihs.gov/ihm/circulars/2025/notice-to-rescind-indian-health-service-indian-health-manual-delegation-of-authority-personnel-59/
+  captured: '2026-05-15'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-07-00049'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260818060437/https://oig.hhs.gov/reports/all/2007/safeguards-over-controlled-substances-at-santo-domingo-indian-health-center/
+  captured: '2026-08-18'

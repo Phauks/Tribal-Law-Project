@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-06-01023'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260810111812/https://oig.hhs.gov/reports/all/2006/review-of-accounts-receivable-at-the-ihs-billings-area-office/
+  captured: '2026-08-10'

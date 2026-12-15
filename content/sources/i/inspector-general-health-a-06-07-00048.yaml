@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-07-00048'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260416151619/https://oig.hhs.gov/reports/all/2007/safeguards-over-controlled-substances-at-ww-hastings-indian-hospital/
+  captured: '2026-04-16'

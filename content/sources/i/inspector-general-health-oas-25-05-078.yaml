@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OAS-25-05-078'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261209175351/https://oig.hhs.gov/reports/all/2026/oig-final-data-brief-snapshot-of-indian-health-service-sanitation-facilities-construction-projects-funded-under-the-infrastructure-investment-and-jobs-act/
+  captured: '2026-12-09'

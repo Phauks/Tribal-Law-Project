@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260511113246/https://www.ihs.gov/ihm/circulars/2024/community-health-aide-program/
+  captured: '2026-05-11'

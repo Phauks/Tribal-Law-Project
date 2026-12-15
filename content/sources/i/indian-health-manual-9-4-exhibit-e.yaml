@@ -44,3 +44,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260510010125/https://www.ihs.gov/ihm/pc/part-9/p9c4-ex-e/
+  captured: '2026-05-10'

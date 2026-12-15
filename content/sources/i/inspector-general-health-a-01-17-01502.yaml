@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-17-01502'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723034645/https://oig.hhs.gov/reports/all/2018/the-penobscot-indian-nation-did-not-meet-all-federal-and-tribal-health-and-safety-requirements/
+  captured: '2026-07-23'

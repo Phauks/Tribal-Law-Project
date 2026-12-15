@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-16-04233'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260722232128/https://oig.hhs.gov/reports/all/2017/the-turtle-mountain-band-of-chippewa-indians-improperly-administered-some-low-income-home-energy-assistance-program-funds-for-fiscal-years-2010-through-2013/
+  captured: '2026-07-22'

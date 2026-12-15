@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-09-10-01005'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260507025602/https://oig.hhs.gov/reports/all/2010/audit-of-the-indian-health-services-internal-controls-over-monitoring-of-recipients-compliance-with-requirements-of-the-loan-repayment-program/
+  captured: '2026-05-07'

@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260606080024/https://www.hoopa-nsn.gov/wp-content/uploads/2022/04/title-18-chairmans-ordinance-11-24-2020.pdf
+  captured: '2026-06-06'

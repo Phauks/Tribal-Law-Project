@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-07-00080'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260521015324/https://oig.hhs.gov/reports/all/2010/audit-of-the-indian-health-service-fiscal-year-2005-cost-statement-for-the-oklahoma-city-area-office/
+  captured: '2026-05-21'

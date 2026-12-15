@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-03-16-00351'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260723024257/https://oig.hhs.gov/reports/all/2016/independent-attestation-review-indian-health-service-fiscal-year-2015-detailed-accounting-submission-and-performance-summary-report-for-national-drug-control-activities-and-accompanying-required-assertions/
+  captured: '2026-07-23'

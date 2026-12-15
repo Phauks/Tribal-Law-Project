@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-20-00700'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720173724/https://oig.hhs.gov/reports/all/2021/indian-health-service-use-of-critical-care-response-teams-has-helped-to-meet-facility-needs-during-the-covid-19-pandemic/
+  captured: '2026-07-20'

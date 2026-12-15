@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-15-94-00006'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260417120525/https://oig.hhs.gov/reports/all/1996/review-of-the-policies-and-procedures-for-medical-personnel-credentialing-and-privileging-at-the-indian-health-service-national-institutes-of-health-and-health-resources-and-services-administration/
+  captured: '2026-04-17'

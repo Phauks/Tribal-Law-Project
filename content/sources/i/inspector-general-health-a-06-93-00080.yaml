@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-93-00080'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720134951/https://oig.hhs.gov/reports/all/1995/review-of-the-indian-health-services-billings-and-collections-from-private-health-insurance-companies/
+  captured: '2026-07-20'

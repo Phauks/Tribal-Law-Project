@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-19-00331'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260418004856/https://oig.hhs.gov/reports/all/2020/indian-health-service-facilities-made-progress-incorporating-patient-protection-policies-but-challenges-remain/
+  captured: '2026-04-18'

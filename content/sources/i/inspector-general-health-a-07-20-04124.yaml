@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-20-04124'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260816004729/https://oig.hhs.gov/reports/all/2022/ihss-national-supply-service-center-was-generally-effective-in-providing-supplies-to-facilities-during-the-covid-19-pandemic-but-its-internal-controls-could-be-improved/
+  captured: '2026-08-16'

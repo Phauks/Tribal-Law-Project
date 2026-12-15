@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513161314/https://www.ihs.gov/IHM/tn/1987/transmittal-notice-87-01/
+  captured: '2026-05-13'

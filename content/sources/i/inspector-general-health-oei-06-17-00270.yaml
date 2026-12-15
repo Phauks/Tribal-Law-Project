@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-17-00270'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720165303/https://oig.hhs.gov/reports/all/2019/case-study-indian-health-service-management-of-rosebud-hospital-emergency-department-closure-and-reopening/
+  captured: '2026-07-20'

@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260511113149/https://www.ihs.gov/ihm/circulars/2025/notice-to-rescind-indian-health-service-indian-health-manual-special-general-memorandum-no-25-02-modification-to-the-health-insurance-portability-and-accountability-act-privacy-rule-and-indian-health-manual-part-2-chapter-7/
+  captured: '2026-05-11'

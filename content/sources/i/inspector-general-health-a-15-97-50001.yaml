@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-15-97-50001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260711023655/https://oig.hhs.gov/reports/all/1999/review-of-the-indian-health-services-contract-health-services-program/
+  captured: '2026-07-11'

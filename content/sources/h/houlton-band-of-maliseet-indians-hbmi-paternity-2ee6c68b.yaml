@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260306082323/https://maliseets.net/files/2026/02/Title_4_HBMI-Paternity.pdf
+  captured: '2026-03-06'

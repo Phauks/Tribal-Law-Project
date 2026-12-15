@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-22-04131'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720010900/https://oig.hhs.gov/reports/all/2024/ihs-did-not-coordinate-supply-service-center-operations-before-and-during-the-covid-19-pandemic-and-should-consider-upgrading-supply-centers-inventory-management-systems-and-implementing-policies-and-procedures-to-enhance-coordination-and-alignment/
+  captured: '2026-07-20'

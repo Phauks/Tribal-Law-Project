@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-06-03077'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260713213345/https://oig.hhs.gov/reports/all/2007/indian-health-services-resolution-of-audit-recommendations/
+  captured: '2026-07-13'

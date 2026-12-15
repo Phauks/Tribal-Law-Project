@@ -50,3 +50,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-18-04106'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260813160446/https://oig.hhs.gov/reports/all/2018/the-fort-peck-assiniboine-and-sioux-tribes-improperly-administered-some-low-income-home-energy-assistance-program-funds-for-fiscal-years-2011-through-2015/
+  captured: '2026-08-13'

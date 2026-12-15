@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260613211657/https://www.ihs.gov/IHM/tn/1993/transmittal-notice-93-02/
+  captured: '2026-06-13'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-17-01500'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260722143418/https://oig.hhs.gov/reports/all/2018/the-passamaquoddy-tribes-pleasant-point-health-center-did-not-always-meet-federal-and-tribal-health-and-safety-requirements/
+  captured: '2026-07-22'

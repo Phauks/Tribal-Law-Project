@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817172259/https://www.ihs.gov/ihm/pc/part-11/p11c2/?CFID=29125366&CFTOKEN=53fffc78e337182c-56DC172F-D75B-6004-7E5DF57140304C12
+  captured: '2026-08-17'

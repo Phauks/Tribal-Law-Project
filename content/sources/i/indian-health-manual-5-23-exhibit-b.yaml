@@ -44,3 +44,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260520002408/https://www.ihs.gov/ihm/pc/part-5/p5c23-ex-b/
+  captured: '2026-05-20'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-07-89-00941'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260719001120/https://oig.hhs.gov/reports/all/1991/indian-health-service-medicare-and-medicaid-payments/
+  captured: '2026-07-19'

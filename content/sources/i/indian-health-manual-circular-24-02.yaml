@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260513001342/https://www.ihs.gov/ihm/circulars/2024/patient-centered-medical-home-certification-in-ambulatory-care/
+  captured: '2026-05-13'

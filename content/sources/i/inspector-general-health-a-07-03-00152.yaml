@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-07-03-00152'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817234713/https://oig.hhs.gov/reports/all/2005/credentialing-and-privileging-practices-at-ihs-blackfeet-community-hospital/
+  captured: '2026-08-17'

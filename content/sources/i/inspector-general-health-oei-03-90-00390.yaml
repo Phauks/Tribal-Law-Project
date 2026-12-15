@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-03-90-00390'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817203136/https://oig.hhs.gov/reports/all/1992/administration-for-native-americans-a-review-of-the-seds-program/
+  captured: '2026-08-17'

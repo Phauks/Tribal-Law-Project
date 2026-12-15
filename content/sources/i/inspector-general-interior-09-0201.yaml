@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from www.doioig.gov only: 09-0201'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720081048/https://www.doioig.gov/reports/investigation/tribal-official-and-contractor-embezzled-over-35-million
+  captured: '2026-07-20'

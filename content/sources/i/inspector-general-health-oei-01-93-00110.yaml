@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-01-93-00110'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720033342/https://oig.hhs.gov/reports/all/1994/opportunities-for-acf-to-improve-child-welfare-services-and-protections-for-native-american-children/
+  captured: '2026-07-20'

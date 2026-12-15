@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-09-08-00580'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260611141019/https://oig.hhs.gov/reports/all/2011/access-to-mental-health-services-at-indian-health-service-and-tribal-facilities/
+  captured: '2026-06-11'

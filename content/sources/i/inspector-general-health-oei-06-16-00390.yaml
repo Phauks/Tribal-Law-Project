@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-16-00390'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261012163932/https://oig.hhs.gov/reports/all/2019/organizational-challenges-to-improving-quality-of-care-in-indian-health-service-hospitals/
+  captured: '2026-10-12'

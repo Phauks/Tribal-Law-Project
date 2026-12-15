@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-17-07003'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260927125721/https://oig.hhs.gov/reports/all/2017/the-administration-for-children-and-families-did-not-always-resolve-american-indian-and-alaska-native-head-start-grantees-single-audit-findings-in-accordance-with-federal-requirements/
+  captured: '2026-09-27'

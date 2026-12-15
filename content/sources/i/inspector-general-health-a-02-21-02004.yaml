@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-02-21-02004'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260720220906/https://oig.hhs.gov/reports/all/2023/crownorthern-cheyenne-hospitalan-ihs-operated-health-facilitydid-not-timely-conduct-required-background-checks-of-staff-and-supervise-certain-staff/
+  captured: '2026-07-20'

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-17-95-00050'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260721064927/https://oig.hhs.gov/reports/all/1997/report-on-the-financial-statement-audit-of-the-indian-health-service-for-fiscal-year-1995/
+  captured: '2026-07-21'

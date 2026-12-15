@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-06-24-00010'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260715111221/https://oig.hhs.gov/reports/all/2024/staffing-shortages-limited-ihss-capacity-to-effectively-administer-much-needed-sanitation-projects-funded-by-the-infrastructure-investment-and-jobs-act/
+  captured: '2026-07-15'

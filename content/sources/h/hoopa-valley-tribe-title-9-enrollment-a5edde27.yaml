@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260202102128/https://www.hoopa-nsn.gov/wp-content/uploads/2015/06/Title09_Enrollment_03-04-2008.pdf
+  captured: '2026-02-02'

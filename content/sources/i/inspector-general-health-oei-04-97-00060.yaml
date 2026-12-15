@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: OEI-04-97-00060'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260817131912/https://oig.hhs.gov/reports/all/1998/indian-health-service-a-management-evaluation-of-program-integrity-and-ethics-functions/
+  captured: '2026-08-17'
