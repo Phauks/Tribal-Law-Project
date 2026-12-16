@@ -44,3 +44,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260519011532/https://dcf.wisconsin.gov/files/tribal/pdf/dcf-highlights-24.pdf
+  captured: '2026-05-19'
