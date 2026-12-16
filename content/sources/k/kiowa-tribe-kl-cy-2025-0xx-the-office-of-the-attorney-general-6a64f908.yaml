@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216023819/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2025-0XX%20THE%20OFFICE%20OF%20THE%20ATTORNEY%20GENERAL%20ACT%20OF%202025%207.10.2025.pdf
+  captured: '2026-12-16'

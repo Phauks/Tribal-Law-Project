@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215232422/https://ctuir.org/media/5crndxtr/taxation-code-thru-res-no-23-057-6-12-23.pdf
+  captured: '2026-12-15'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215234515/https://www.coquilletribe.org/wp-content/uploads/2017/04/225-Excise-Tax.pdf
+  captured: '2026-12-15'
