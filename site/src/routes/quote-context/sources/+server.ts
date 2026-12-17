@@ -8,6 +8,7 @@
  */
 import { error, json } from '@sveltejs/kit';
 import { workerEnvironment } from '#lib/server/environment.ts';
+import { sourceLibraryOf } from '#lib/server/source-library.ts';
 import { sourcesWithPublicText } from '#lib/server/quote-context.ts';
 import type { RequestHandler } from './$types';
 
@@ -16,9 +17,9 @@ export const prerender = false;
 export const GET: RequestHandler = async ({ url }) => {
 	const keys = (url.searchParams.get('keys') ?? '').split(',').map((key) => key.trim()).filter(Boolean);
 	if (keys.length > 300) error(400, 'Ask about at most 300 sources at once.');
-	const database = workerEnvironment().sourceLibrary;
-	if (!database) return json({ sources: [] });
-	const sources = await sourcesWithPublicText(database, keys).catch((problem) => {
+	const library = sourceLibraryOf(workerEnvironment());
+	if (library.length === 0) return json({ sources: [] });
+	const sources = await sourcesWithPublicText(library, keys).catch((problem) => {
 		console.error('Quoted sources could not be read', problem);
 		return [];
 	});

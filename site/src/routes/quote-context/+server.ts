@@ -10,6 +10,7 @@
 import { error, json } from '@sveltejs/kit';
 import { version as siteBuild } from '$app/env';
 import { workerEnvironment } from '#lib/server/environment.ts';
+import { sourceLibraryOf } from '#lib/server/source-library.ts';
 import { findQuotation, isSourceKey, longestQuotation } from '#lib/server/quote-context.ts';
 import type { RequestHandler } from './$types';
 
@@ -22,15 +23,15 @@ export const GET: RequestHandler = async ({ url }) => {
 	const quote = (url.searchParams.get('quote') ?? '').normalize('NFC').trim();
 	if (!isSourceKey(source)) error(400, 'Name the source by its key.');
 	if (!quote || quote.length > longestQuotation) error(400, 'Send the quoted words.');
-	const database = workerEnvironment().sourceLibrary;
-	if (!database) error(503, 'The source library is not connected.');
+	const library = sourceLibraryOf(workerEnvironment());
+	if (library.length === 0) error(503, 'The source library is not connected.');
 
 	const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
 	const cacheKey = `https://quote-context.invalid/${encodeURIComponent(siteBuild)}/${encodeURIComponent(source)}?${new URLSearchParams({ quote })}`;
 	const cached = cache ? await cache.match(cacheKey).catch(() => /* expected: the cache is optional; a miss looks the quotation up */ undefined) : undefined;
 	if (cached) return cached;
 
-	const { found, documents } = await findQuotation(database, source, quote, { publicOnly: true });
+	const { found, documents } = await findQuotation(library, source, quote, { publicOnly: true });
 	// When the words are not found, the copy looked in is still named, for the reader to read it whole.
 	const answer = found ?? { document: documents[0] ?? null, context: null };
 	const response = json(answer, { headers: { 'Cache-Control': `public, max-age=${day}` } });

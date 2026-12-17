@@ -58,7 +58,7 @@ A record is never rewritten after it is accepted. A later record supersedes it a
 | [0048](0048-events-and-registration.md) | List events on the website and take registrations, with continuing legal education later | Accepted |
 | [0049](0049-draft-model-court-forms-before-gate-2.md) | Draft model court forms for people using Tribal courts before Gate 2 | Accepted |
 | [0050](0050-sponsor-accounts-on-the-account-pages.md) | Give sponsors an account page, with billing on Stripe's own pages | Proposed |
-| [0051](0051-search-the-source-documents-through-a-private-full-text-library.md) | Search the source documents through a private full-text library | Accepted |
+| [0051](0051-search-the-source-documents-through-a-private-full-text-library.md) | Search the source documents through a private full-text library | Accepted; extended by 0070 |
 | [0054](0054-edit-the-site-text-from-the-website.md) | Edit the site text from the website, and rebuild the site to publish it | Accepted |
 | [0055](0055-limit-scripts-and-framing-with-security-headers.md) | Limit scripts and framing with a Content Security Policy and security headers | Accepted |
 | [0056](0056-let-nations-restrict-their-laws-and-opinions.md) | Let a nation choose how the site shows its own laws and court opinions | Accepted |
@@ -75,5 +75,6 @@ A record is never rewritten after it is accepted. A later record supersedes it a
 | [0067](0067-form-an-indigenous-advisory-council.md) | Form an Indigenous Advisory Council, starting with a small unpaid group | Accepted |
 | [0068](0068-store-the-text-of-state-statutes.md) | Store the text of the state statutes the site lists | Accepted |
 | [0069](0069-serve-the-gaming-compacts.md) | Serve the tribal-state gaming compacts | Accepted |
+| [0070](0070-split-the-website-library-across-databases.md) | Split the website's copy of the source library across seven databases | Accepted |
 
 Template: Status, Date, Context, Decision, Consequences, Sources.

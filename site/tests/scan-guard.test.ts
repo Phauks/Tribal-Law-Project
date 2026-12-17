@@ -281,7 +281,7 @@ const bucketCalls: Record<string, BucketUse> = {
     kind: "project-file",
     why: "Pictures of Justices, Presidents and Courts the project checked by hand, kept only if the fetched copy matches the SHA-256 recorded in content/supreme-court/pictures.yaml.",
   },
-  "src/lib/server/source-library.ts applyLibraryChanges get(`${changesPrefix}latest.json`)":
+  "src/lib/server/source-library.ts applyLibraryChanges get(`${changesPrefix(section)}latest.json`)":
     {
       kind: "project-file",
       why: "The source library's change files, written by scripts/library/build_library.py.",

@@ -6,7 +6,7 @@
  */
 import { error } from '@sveltejs/kit';
 import { workerEnvironment } from '#lib/server/environment.ts';
-import { libraryDocument } from '#lib/server/source-library.ts';
+import { libraryDocument, sourceLibraryOf } from '#lib/server/source-library.ts';
 import { requirePermission } from '#lib/server/workspace.ts';
 import { contentDisposition } from '#lib/downloads.ts';
 import type { RequestHandler } from './$types';
@@ -15,10 +15,12 @@ export const prerender = false;
 
 export const GET: RequestHandler = async (event) => {
 	requirePermission(event, 'search-source-library');
-	const { sourceLibrary, sourceDocuments } = workerEnvironment();
-	if (!sourceLibrary || !sourceDocuments) error(503, 'The source library is not connected.');
+	const environment = workerEnvironment();
+	const library = sourceLibraryOf(environment);
+	const { sourceDocuments } = environment;
+	if (library.length === 0 || !sourceDocuments) error(503, 'The source library is not connected.');
 	const documentIdentifier = Number.parseInt(event.params.document, 10);
-	const document = Number.isSafeInteger(documentIdentifier) ? await libraryDocument(sourceLibrary, documentIdentifier) : null;
+	const document = Number.isSafeInteger(documentIdentifier) ? await libraryDocument(library, documentIdentifier) : null;
 	if (!document) error(404, 'There is no such document in the library.');
 
 	const object = await sourceDocuments.get(document.key);
