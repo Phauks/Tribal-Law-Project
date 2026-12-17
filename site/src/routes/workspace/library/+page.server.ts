@@ -28,7 +28,7 @@ export const load: PageServerLoad = async (event) => {
 		query: text('q', 500),
 		nation: text('nation') || undefined,
 		topic: text('topic') || undefined,
-		format: ['pdf', 'html', 'plain', 'word'].includes(text('format')) ? text('format') : undefined,
+		format: ['pdf', 'html', 'plain', 'word', 'spreadsheet', 'slides'].includes(text('format')) ? text('format') : undefined,
 		served: parameters.get('served') === '1',
 		page: Math.min(Math.max(Number.parseInt(parameters.get('page') ?? '0', 10) || 0, 0), 50)
 	};
