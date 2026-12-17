@@ -9,7 +9,8 @@
  * Two Durable Objects live here:
  * - ScanEngine, a Cloudflare Container running the scan engine
  *   (engine/: ClamAV, YARA rules and structural checks). It has no internet
- *   access and sleeps after ten idle minutes.
+ *   access. The desk stops it once the waiting files are done, and it
+ *   sleeps after ten idle minutes in any case.
  * - ScanDesk, which works through the waiting files
  *   (src/lib/server/scanning/scan-desk.ts).
  *
@@ -47,6 +48,11 @@ export class ScanEngine extends Container<ScannerEnvironment> {
 	// It reads untrusted files, so it never reaches the internet.
 	override enableInternet = false;
 	override pingEndpoint = 'ready';
+
+	/** Stops the engine now. The scan desk calls it when the files are done (scan-desk.ts, engineMayRest). */
+	async rest(): Promise<void> {
+		await this.stop();
+	}
 }
 
 /** How long to wait for a sleeping engine to load its signatures and listen. */
@@ -68,7 +74,8 @@ function deskSetup(environment: ScannerEnvironment): DeskSetup {
 		provider: chooseProvider(environment, {
 			fetcher: engine,
 			wake: () => engine.startAndWaitForPorts({ ports: 8080, cancellationOptions: { portReadyTimeoutMS: engineStartTimeoutMs } })
-		})
+		}),
+		rest: () => engine.rest()
 	};
 }
 
