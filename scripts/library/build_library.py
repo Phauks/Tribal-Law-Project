@@ -29,8 +29,9 @@ The usual command, after files are added to the bucket:
 The steps it runs, which can also be run one at a time (for a full rebuild):
 
   sync      Download every text-bearing object in the bucket (PDFs, saved web
-            pages, plain text, Word files) to a work folder. Skips files
-            already there with the same size, so it can be re-run.
+            pages, plain text, Word, Excel and PowerPoint files) to a work
+            folder. Skips files already there with the same size, so it can
+            be re-run.
   extract   Read the text of each downloaded document, page by page, into a
             cache of one gzipped JSON file per SHA-256 (so a duplicate is read
             once). PDF pages without a text layer are read by optical
@@ -88,6 +89,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "captures"))
 import capture_index  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import office_files  # noqa: E402
 
 CAPTURE_INDEX = capture_index.INDEX
 OPINIONS_INDEX = REPO / "research" / "tribal-court-opinions" / "opinions.csv"
@@ -386,6 +390,17 @@ def repair_ligatures(document) -> None:
                 document.update_stream(stream, repaired.encode("latin-1"))
 
 
+def page_label(page) -> str | None:
+    """The page's printed label (iv, A-3), or None when the PDF's label tree
+    cannot be read: on Dec. 17, 2026, one in GAO-02-193 made PyMuPDF's
+    get_label fail with a TypeError while sorting it, which lost the whole
+    report, though every page's text reads."""
+    try:
+        return page.get_label() or None
+    except Exception:  # an unreadable label tree should not stop the document
+        return None
+
+
 def extract_pdf(path: Path, use_ocr: bool) -> dict:
     import pymupdf
 
@@ -408,7 +423,7 @@ def extract_pdf(path: Path, use_ocr: bool) -> dict:
                         print(f"  OCR failed on {path} page {number}: {error}", file=sys.stderr)
                 if len(text) < EMPTY_PAGE_CHARACTERS:
                     empty_pages += 1
-            pages.append({"page": number, "label": page.get_label() or None,
+            pages.append({"page": number, "label": page_label(page),
                           "method": method, "text": text})
     return {"pages": pages, "page_count": len(pages), "ocr_pages": ocr_pages,
             "empty_pages": empty_pages, "ocr_done": use_ocr, "pdf_title": pdf_title}
@@ -486,15 +501,30 @@ def extract_opinion(root) -> dict:
     return {"pages": [page for page in pages if page["text"]]}
 
 
+# The parts of a .docx body that are text: text runs, tabs, line breaks and
+# paragraph ends, and text a tracked change deletes (proposed amendments show
+# the old wording that way). Field codes such as FORMTEXT and the positions
+# of drawings are left out.
+WORD_TEXT = re.compile(r"<w:(?:t|delText)(?:\s[^>]*)?>([^<]*)</w:(?:t|delText)>|<w:(tab|br|cr)(?:\s[^>]*)?/>|</w:(p)>")
+# A drawing or text box saved twice for older Word versions: read once.
+WORD_FALLBACK = re.compile(r"<mc:Fallback>.*?</mc:Fallback>", re.DOTALL)
+
+
 def extract_word(path: Path) -> dict:
-    with zipfile.ZipFile(path) as archive:
-        xml = archive.read("word/document.xml").decode("utf-8", "replace")
-    xml = re.sub(r"</w:p>", "\n", xml)
-    xml = re.sub(r"<w:tab/>", "\t", xml)
-    text = re.sub(r"<[^>]+>", "", xml)
     import html
 
-    return {"pages": [{"page": None, "label": None, "method": "word", "text": clean(html.unescape(text))}]}
+    with zipfile.ZipFile(path) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8", "replace")
+    pieces = []
+    for match in WORD_TEXT.finditer(WORD_FALLBACK.sub("", xml)):
+        text, mark, paragraph_end = match.groups()
+        if text is not None:
+            pieces.append(html.unescape(text))
+        elif mark == "tab":
+            pieces.append("\t")
+        elif mark or paragraph_end:
+            pieces.append("\n")
+    return {"pages": [{"page": None, "label": None, "method": "word", "text": clean("".join(pieces))}]}
 
 
 def extract_plain(path: Path) -> dict:
@@ -513,16 +543,30 @@ def extract_plain(path: Path) -> dict:
 
 
 def sniff(path: Path) -> str:
+    """What the file is, from its bytes, not its name: a file named .docx can
+    be a spreadsheet, slides or a zip of website code, and one named .doc or
+    .xls is often the older binary format (office_files.py)."""
     with path.open("rb") as handle:
         head = handle.read(512)
     if head.startswith(b"%PDF") or b"%PDF-" in head[:64]:
         return "pdf"
-    if head.startswith(b"PK"):
-        return "word"
+    office = office_files.kind_of(path)
+    if office:
+        return office
     lowered = head.lower()
     if b"<html" in lowered or b"<!doctype html" in lowered or b"<head" in lowered or b"<body" in lowered:
         return "html"
     return "plain"
+
+
+OFFICE_READERS = {
+    "spreadsheet": office_files.read_spreadsheet,
+    "slides": office_files.read_slides,
+    "word-binary": office_files.read_word_binary,
+    "spreadsheet-binary": office_files.read_spreadsheet_binary,
+}
+# The library's format column names the family, old binary or not.
+FORMAT_OF_KIND = {"word-binary": "word", "spreadsheet-binary": "spreadsheet"}
 
 
 def extract_one(job: tuple[str, str, str, bool]) -> tuple[str, str, dict | None, str | None]:
@@ -536,9 +580,20 @@ def extract_one(job: tuple[str, str, str, bool]) -> tuple[str, str, dict | None,
             result = extract_html(path, key)
         elif kind == "word":
             result = extract_word(path)
+        elif kind in OFFICE_READERS:
+            result = OFFICE_READERS[kind](path)
+            for page in result["pages"]:
+                page["text"] = clean(page["text"])
+            result["pages"] = [page for page in result["pages"] if page["text"]]
+        elif kind == "archive":
+            # A zip or OLE file that is no Word, Excel or PowerPoint file
+            # (WordPress plugins saved from a nation's site under .docx
+            # names): no document, but recorded as read so it is not tried
+            # again every night.
+            result = {"pages": []}
         else:
             result = extract_plain(path)
-        result["format"] = kind
+        result["format"] = FORMAT_OF_KIND.get(kind, kind)
         result["characters"] = sum(len(page["text"]) for page in result["pages"])
         return key, sha256, result, None
     except Exception as error:
@@ -567,6 +622,30 @@ def known_files(work: Path) -> dict[tuple[str, int], str]:
     try:
         return {(key, size): sha256 for key, size, sha256 in connection.execute(
             "SELECT key, bytes, sha256 FROM bucket_files WHERE sha256 IS NOT NULL")}
+    except sqlite3.OperationalError:
+        return {}
+    finally:
+        connection.close()
+
+
+OFFICE_SUFFIXES = (".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx")
+
+
+def misread_files(work: Path) -> dict[tuple[str, int], str]:
+    """Files the library read as plain text though their names say Word,
+    Excel or PowerPoint: until Dec. 17, 2026, the reader took the older
+    binary .doc and .xls files for plain text and kept their raw bytes. The
+    update reads these again with office_files.py. Once read again they are
+    no longer plain text, so each is read again only once."""
+    database = library_path(work)
+    if not database.exists():
+        return {}
+    connection = sqlite3.connect(database)
+    try:
+        rows = connection.execute(
+            "SELECT bucket_files.key, bucket_files.bytes, documents.sha256 FROM bucket_files "
+            "JOIN documents ON documents.document_id = bucket_files.document_id WHERE documents.format = 'plain'")
+        return {(key, size): sha256 for key, size, sha256 in rows if key.lower().endswith(OFFICE_SUFFIXES)}
     except sqlite3.OperationalError:
         return {}
     finally:
@@ -815,7 +894,7 @@ CREATE TABLE bucket_files (
   bytes INTEGER,
   sha256 TEXT,
   document_id INTEGER,               -- the document holding this file's text
-  status TEXT                        -- document, same-file-as-document, text-extract-of-another-file, not-read
+  status TEXT                        -- document, same-file-as-document, text-extract-of-another-file, not-a-document, not-read
 );
 CREATE TABLE document_nations (nation TEXT NOT NULL, document_id INTEGER NOT NULL);
 CREATE INDEX document_nations_by_nation ON document_nations(nation);
@@ -969,6 +1048,9 @@ def command_index(arguments) -> None:
 
     sizes = {item["key"]: item["bytes"] for item in files}
     document_of_hash: dict[str, int] = {}
+    # Files read and found to be no document (a zip of website code under a
+    # .docx name): recorded in bucket_files so no update reads them again.
+    not_documents: set[str] = set()
     documents = pages_written = missing = kept = 0
     for sha256, keys in sorted(by_hash.items(), key=lambda item: item[1][0]):
         # Prefer the copy a record cites, then the shortest key.
@@ -980,6 +1062,9 @@ def command_index(arguments) -> None:
             continue
         with gzip.open(cache, "rt", encoding="utf-8") as handle:
             result = json.load(handle)
+        if result.get("format") == "archive":
+            not_documents.add(sha256)
+            continue
         row = {}
         for candidate in keys:  # merge metadata across copies
             for field, value in (captures.get(candidate) or {}).items():
@@ -1075,6 +1160,8 @@ def command_index(arguments) -> None:
         document_id = document_of_hash.get(item["sha256"])
         if item["derived"]:
             status = "text-extract-of-another-file"
+        elif item["sha256"] in not_documents:
+            status = "not-a-document"
         elif document_id is None:
             status = "not-read"
         else:
@@ -1503,6 +1590,9 @@ def command_update(arguments) -> None:
     listing = save_listing(work, client)
     fetch_published(work, client)
     known = known_files(work)
+    misread = misread_files(work)
+    for file in misread:
+        known.pop(file, None)
     captures = load_capture_index()
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
     new = [item for item in listing if wanted(item["key"]) and item["key"] not in derived
@@ -1512,6 +1602,12 @@ def command_update(arguments) -> None:
         return
     print(f"{len(new)} new or changed files ({sum(item['bytes'] for item in new) / 1e9:.2f} GB).", flush=True)
     print(f"Seeded {seed_from_library(work)} documents from the published library.", flush=True)
+    if misread:
+        # Their text in the cache is the raw bytes taken for plain text.
+        for sha256 in set(misread.values()):
+            extract_cache_path(work, sha256).unlink(missing_ok=True)
+        print(f"{len(misread)} of them are Word or Excel files read as plain text before, read again now.",
+              flush=True)
 
     # A new key holding the same bytes as a document already read (the
     # capture index gives its SHA-256) needs no download: the index finds
