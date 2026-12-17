@@ -36,6 +36,7 @@ import { dollars } from './watch/model-prices.ts';
 import { problemsSince, type ProblemRow } from './report.ts';
 import { expectedRuns, workerNames, workerRuns, type WorkerRunRow } from './reported.ts';
 import { isMissingTable } from '../problems.ts';
+import { librarySectionListings, type LibrarySectionListing } from './source-library.ts';
 import { readWatchProgress, watchState, watchStateWords, watchWorkerAddress, type WatchProgress } from './watch/progress.ts';
 
 export type CheckState = 'working' | 'warning' | 'problem' | 'off';
@@ -180,32 +181,35 @@ const database: Check = {
 	}
 };
 
-const sourceLibrary: Check = {
-	key: 'source-library',
-	group: 'Storage',
-	name: 'Source library database',
-	binding: 'sourceLibrary',
-	target: { name: 'tribal-law-project-library', kind: 'D1 database' },
-	use: 'The searchable text of the source library’s documents and pages',
-	test: 'Counts the documents and pages.',
-	async run({ environment }) {
-		const library = environment.sourceLibrary;
-		if (!library) return { state: 'problem', summary: 'The sourceLibrary binding is missing, so the library search finds nothing.', details: [], fix: 'Add the D1 binding "sourceLibrary" in site/wrangler.jsonc.' };
-		let counts: { documents: number; pages: number } | null;
-		try {
-			counts = await library
-				.prepare('SELECT (SELECT COUNT(*) FROM documents) AS documents, (SELECT COUNT(*) FROM pages) AS pages')
-				.first<{ documents: number; pages: number }>();
-		} catch (problem) {
-			// Only a missing table means this; anything else shows as the check failing, with its message.
-			if (!isMissingTable(problem)) throw problem;
-			return { state: 'warning', summary: 'The library database answers, but its tables are missing.', details: [], fix: 'Load it from scripts/library/ (src/lib/server/source-library.ts).' };
+/** One check for each section of the source library, each its own D1 database (src/lib/source-library-sections.json). */
+function sourceLibraryCheck(section: LibrarySectionListing): Check {
+	return {
+		key: `source-library-${section.name}`,
+		group: 'Storage',
+		name: `Source library: ${section.label}`,
+		binding: section.binding,
+		target: { name: section.database, kind: 'D1 database' },
+		use: `The searchable text of the source library’s ${section.label.toLowerCase()}`,
+		test: 'Counts the documents and pages.',
+		async run({ environment }) {
+			const library = (environment as unknown as Record<string, D1Database | undefined>)[section.binding];
+			if (!library) return { state: 'problem', summary: `The ${section.binding} binding is missing, so the library search leaves out ${section.label.toLowerCase()}.`, details: [], fix: `Add the D1 binding "${section.binding}" in site/wrangler.jsonc.` };
+			let counts: { documents: number; pages: number } | null;
+			try {
+				counts = await library
+					.prepare('SELECT (SELECT COUNT(*) FROM documents) AS documents, (SELECT COUNT(*) FROM pages) AS pages')
+					.first<{ documents: number; pages: number }>();
+			} catch (problem) {
+				// Only a missing table means this; anything else shows as the check failing, with its message.
+				if (!isMissingTable(problem)) throw problem;
+				return { state: 'warning', summary: 'The library database answers, but its tables are missing.', details: [], fix: `Load it with scripts/library/build_library.py d1-sql --section ${section.name} (scripts/README.md, "Source library").` };
+			}
+			const documents = counts?.documents ?? 0;
+			if (documents === 0) return { state: 'warning', summary: 'The library database answers, but holds no documents.', details: [], fix: `Load it with scripts/library/build_library.py d1-sql --section ${section.name} (scripts/README.md, "Source library").` };
+			return { state: 'working', summary: `The library database answers: ${documents.toLocaleString('en-US')} documents, ${(counts?.pages ?? 0).toLocaleString('en-US')} pages.`, details: [] };
 		}
-		const documents = counts?.documents ?? 0;
-		if (documents === 0) return { state: 'warning', summary: 'The library database answers, but holds no documents.', details: [], fix: 'Load it from scripts/library/ (src/lib/server/source-library.ts).' };
-		return { state: 'working', summary: `The library database answers: ${documents.toLocaleString('en-US')} documents, ${(counts?.pages ?? 0).toLocaleString('en-US')} pages.`, details: [] };
-	}
-};
+	};
+}
 
 type BucketBinding = 'sourceDocuments' | 'mailFiles';
 
@@ -1065,7 +1069,7 @@ const workerRunsCheck: Check = {
 export const serviceChecks: readonly Check[] = [
 	database,
 	recentProblems,
-	sourceLibrary,
+	...librarySectionListings.map(sourceLibraryCheck),
 	bucketCheck('source-documents-bucket', 'Files bucket', 'sourceDocuments', 'tribal-law-project-files', 'source documents and sent files', 'Source documents, sent files, map tiles, the library’s change files and the Workers’ progress files'),
 	bucketCheck('mail-bucket', 'Mail bucket', 'mailFiles', 'tribal-law-project-mail', 'the project inbox’s messages and attachments', 'The project inbox’s messages and attachments'),
 	mapTiles,

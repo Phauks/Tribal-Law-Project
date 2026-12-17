@@ -12,6 +12,7 @@ import { error, json } from '@sveltejs/kit';
 import { largestEssayBytes } from '#lib/server/essays.ts';
 import { essayAccess } from '#lib/server/essay-workspace.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
+import { sourceLibraryOf } from '#lib/server/source-library.ts';
 import { checkQuotation, type ParagraphCache, type QuotationCheck } from '#lib/server/quote-context.ts';
 import { can } from '#lib/permissions.ts';
 import { quotationsIn } from '#lib/quote-context.ts';
@@ -27,8 +28,8 @@ export const POST: RequestHandler = async (event) => {
 	const { person } = await essayAccess(event, 'comment', { forData: true });
 	const body = (await event.request.json().catch(() => /* expected: a body that is not JSON is refused just below with 400 */ null)) as { text?: unknown } | null;
 	if (!body || typeof body.text !== 'string' || body.text.length > largestEssayBytes) error(400, 'Send the text to check.');
-	const database = workerEnvironment().sourceLibrary;
-	if (!database) error(503, 'The source library is not connected.');
+	const library = sourceLibraryOf(workerEnvironment());
+	if (library.length === 0) error(503, 'The source library is not connected.');
 	const { body: markdown, frontMatter } = splitFrontMatter(body.text);
 	// Lines are counted in the whole file, front matter included.
 	const offset = frontMatter ? body.text.slice(0, body.text.length - markdown.length).split('\n').length - 1 : 0;
@@ -37,7 +38,7 @@ export const POST: RequestHandler = async (event) => {
 	const checks: QuotationCheck[] = [];
 	const cache: ParagraphCache = new Map();
 	for (const quotation of quotations) {
-		const check = await checkQuotation(database, { ...quotation, line: quotation.line + offset }, cache);
+		const check = await checkQuotation(library, { ...quotation, line: quotation.line + offset }, cache);
 		if (!seesPrivateText && !check.readersCanOpen) check.differences = [];
 		checks.push(check);
 	}

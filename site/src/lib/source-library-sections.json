@@ -1,0 +1,90 @@
+{
+	"about": "The website's copy of the source library is split across these D1 databases, because one D1 database holds at most 10 GB (decision record 0051; src/lib/server/source-library.ts). A document goes to the first section whose folders hold its bucket key's first folder and whose limits it meets: serialsBefore takes Serial Set keys with a lower serial number (a key with none counts as lower), and yearsBefore takes floor debate keys with an earlier year (a key with none does not). A document no section takes goes to the one marked default. scripts/library/build_library.py reads this file to send each document's changes to its section, and the website reads it to search every section at once. Each section's change files are in the bucket under _library/d1/<name>/.",
+	"sections": [
+		{
+			"name": "cases",
+			"label": "Cases and nation law",
+			"binding": "sourceLibraryCases",
+			"database": "tribal-law-project-library-cases",
+			"databaseId": "a3c9a999-3881-4e3c-adce-a9e249032905",
+			"default": true,
+			"folders": []
+		},
+		{
+			"name": "federal-law",
+			"label": "Federal law and agency decisions",
+			"binding": "sourceLibraryFederalLaw",
+			"database": "tribal-law-project-library-federal-law",
+			"databaseId": "df6a88fc-32f1-490f-95b1-884d09c2ce18",
+			"folders": [
+				"federal-register",
+				"code-of-federal-regulations",
+				"united-states-code",
+				"govinfo",
+				"treaties",
+				"kappler",
+				"executive-orders",
+				"presidential-documents",
+				"interior-decisions",
+				"ibia-decisions",
+				"interior-board-of-land-appeals",
+				"attorney-general-opinions",
+				"solicitor-opinions",
+				"office-of-legal-counsel",
+				"gaming",
+				"nigc",
+				"acknowledgment",
+				"indian-claims-commission",
+				"repatriation-notices",
+				"oversight-reports",
+				"indian-health-manual",
+				"indian-affairs-manual",
+				"recognition-lists",
+				"land-cessions",
+				"federal-reports"
+			]
+		},
+		{
+			"name": "congress",
+			"label": "Congressional documents",
+			"binding": "sourceLibraryCongress",
+			"database": "tribal-law-project-library-congress",
+			"databaseId": "a093a9f1-de1a-4dfa-9450-e24caef2d472",
+			"folders": ["congress", "crs"]
+		},
+		{
+			"name": "serial-set-early",
+			"label": "Serial Set to serial 2499, American State Papers",
+			"binding": "sourceLibrarySerialSetEarly",
+			"database": "tribal-law-project-library-serial-set-early",
+			"databaseId": "86b4494c-4e02-4598-9b9d-61f9d52b2924",
+			"folders": ["serial-set", "american-state-papers"],
+			"serialsBefore": 2500
+		},
+		{
+			"name": "serial-set-late",
+			"label": "Serial Set from serial 2500, Commissioner reports",
+			"binding": "sourceLibrarySerialSetLate",
+			"database": "tribal-law-project-library-serial-set-late",
+			"databaseId": "19b6d8a4-fcdf-4731-9a80-353112b56c8d",
+			"folders": ["serial-set", "commissioner-reports"]
+		},
+		{
+			"name": "floor-debate-early",
+			"label": "Floor debate to 1979",
+			"binding": "sourceLibraryFloorDebateEarly",
+			"database": "tribal-law-project-library-floor-debate-early",
+			"databaseId": "cb3992f1-73db-4623-8af9-9407a7b699b7",
+			"folders": ["floor-debate"],
+			"yearsBefore": 1980
+		},
+		{
+			"name": "floor-debate-late",
+			"label": "Floor debate from 1980",
+			"binding": "sourceLibraryFloorDebateLate",
+			"database": "tribal-law-project-library-floor-debate-late",
+			"databaseId": "a89d9777-327c-4cdf-8ed8-b35cc0555d4b",
+			"folders": ["floor-debate"]
+		}
+	]
+}

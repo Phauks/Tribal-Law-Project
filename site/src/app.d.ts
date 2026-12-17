@@ -57,8 +57,20 @@ declare global {
 		mailFiles?: R2Bucket;
 		/** The built site's own files, set by @sveltejs/adapter-cloudflare (the ZIP downloads read the copy lists from it). */
 		ASSETS?: { fetch(request: Request | string): Promise<Response> };
-		/** The source library's own database (src/lib/server/source-library.ts, decision record 0051). */
-		sourceLibrary?: D1Database;
+		/** The source library's cases and nation law (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibraryCases?: D1Database;
+		/** The source library's federal law and agency decisions (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibraryFederalLaw?: D1Database;
+		/** The source library's congressional documents (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibraryCongress?: D1Database;
+		/** The source library's serial set to serial 2499, american state papers (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibrarySerialSetEarly?: D1Database;
+		/** The source library's serial set from serial 2500, commissioner reports (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibrarySerialSetLate?: D1Database;
+		/** The source library's floor debate to 1979 (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibraryFloorDebateEarly?: D1Database;
+		/** The source library's floor debate from 1980 (src/lib/server/source-library.ts, decision record 0051). */
+		sourceLibraryFloorDebateLate?: D1Database;
 		requestFormLimit?: RateLimit;
 		workspaceChangeLimit?: RateLimit;
 		signInLimit?: RateLimit;

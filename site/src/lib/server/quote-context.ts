@@ -1,7 +1,7 @@
 /**
  * Quotations in their paragraphs, read from the website's copy of the
- * source library (binding sourceLibrary, decision record 0051; the matching
- * itself is src/lib/quote-context.ts).
+ * source library (its sections' databases, src/lib/server/source-library.ts,
+ * decision record 0051; the matching itself is src/lib/quote-context.ts).
  *
  * Readers see context only from documents the website already serves in
  * full at /copies/ (U.S. government works, nations' own laws and
@@ -24,6 +24,7 @@ import {
 } from '../quote-context.ts';
 import { copyPath } from '../public-copies.ts';
 import { inGroupsOf, placeholdersFor } from '#lib/server/database-groups.ts';
+import type { SourceLibrary } from './source-library.ts';
 
 /** The longest quotation looked for, in characters, and the largest document read whole. */
 export const longestQuotation = 3000;
@@ -32,6 +33,8 @@ const largestDocument = 3_000_000;
 const shortCopy = 12_000;
 
 interface DocumentRow {
+	/** The database of the library section that holds it. */
+	database: D1Database;
 	document_id: number;
 	key: string;
 	served: number;
@@ -65,35 +68,48 @@ export function isSourceKey(key: string): boolean {
 }
 
 /** Which of these source records have the text of at least one document the website serves. */
-export async function sourcesWithPublicText(database: D1Database, keys: string[]): Promise<string[]> {
+export async function sourcesWithPublicText(library: SourceLibrary, keys: string[]): Promise<string[]> {
 	const wanted = [...new Set(keys.filter(isSourceKey))].slice(0, 300);
 	if (wanted.length === 0) return [];
 	const found = new Set<string>();
-	// D1 allows 100 bound values in a statement.
+	// D1 allows 100 bound values in a statement. Every section is asked at once.
 	for (const group of inGroupsOf(wanted, 90)) {
-		const { results } = await database
-			.prepare(
-				`SELECT DISTINCT r.record FROM citing_records r JOIN documents d ON d.document_id = r.document_id
-				 WHERE d.served = 1 AND d.text_status != 'none' AND r.record IN (${placeholdersFor(group)})`
+		const answers = await Promise.all(
+			library.map((section) =>
+				section.database
+					.prepare(
+						`SELECT DISTINCT r.record FROM citing_records r JOIN documents d ON d.document_id = r.document_id
+						 WHERE d.served = 1 AND d.text_status != 'none' AND r.record IN (${placeholdersFor(group)})`
+					)
+					.bind(...group)
+					.all<{ record: string }>()
 			)
-			.bind(...group)
-			.all<{ record: string }>();
-		for (const row of results) found.add(row.record);
+		);
+		for (const answer of answers) for (const row of answer.results) found.add(row.record);
 	}
 	return wanted.filter((key) => found.has(key));
 }
 
-async function documentsFor(database: D1Database, source: string, publicOnly: boolean): Promise<DocumentRow[]> {
-	const { results } = await database
-		.prepare(
-			`SELECT d.document_id, d.key, d.served, d.format, d.captured, d.record_kinds, d.characters, d.title
-			 FROM citing_records r JOIN documents d ON d.document_id = r.document_id
-			 WHERE r.record = ?1 AND d.text_status != 'none' AND COALESCE(d.characters, 0) <= ?2 ${publicOnly ? 'AND d.served = 1' : ''}
-			 ORDER BY d.served DESC, d.characters DESC LIMIT 6`
-		)
-		.bind(source, largestDocument)
-		.all<DocumentRow>();
-	return results;
+/** The documents a source record cites, from every section, served copies first, then the longest. */
+async function documentsFor(library: SourceLibrary, source: string, publicOnly: boolean): Promise<DocumentRow[]> {
+	const answers = await Promise.all(
+		library.map(async (section) => {
+			const { results } = await section.database
+				.prepare(
+					`SELECT d.document_id, d.key, d.served, d.format, d.captured, d.record_kinds, d.characters, d.title
+					 FROM citing_records r JOIN documents d ON d.document_id = r.document_id
+					 WHERE r.record = ?1 AND d.text_status != 'none' AND COALESCE(d.characters, 0) <= ?2 ${publicOnly ? 'AND d.served = 1' : ''}
+					 ORDER BY d.served DESC, d.characters DESC LIMIT 6`
+				)
+				.bind(source, largestDocument)
+				.all<Omit<DocumentRow, 'database'>>();
+			return results.map((row) => ({ ...row, database: section.database }));
+		})
+	);
+	return answers
+		.flat()
+		.sort((one, other) => other.served - one.served || (other.characters ?? 0) - (one.characters ?? 0))
+		.slice(0, 6);
 }
 
 /** Paragraphs already read in this request, by document, for a check of many quotations. */
@@ -142,15 +158,15 @@ function better(candidate: { location: QuoteLocation; row: DocumentRow }, best: 
  * record cites. With publicOnly, only documents the website serves are read.
  */
 export async function findQuotation(
-	database: D1Database,
+	library: SourceLibrary,
 	source: string,
 	quotation: string,
 	{ publicOnly, cache }: { publicOnly: boolean; cache?: ParagraphCache }
 ): Promise<{ found: FoundQuote | null; documents: QuoteSourceDocument[] }> {
-	const rows = await documentsFor(database, source, publicOnly);
+	const rows = await documentsFor(library, source, publicOnly);
 	let best: { location: QuoteLocation; row: DocumentRow; paragraphs: SourceParagraph[] } | undefined;
 	for (const row of rows) {
-		const paragraphs = await paragraphsFor(database, row.document_id, cache);
+		const paragraphs = await paragraphsFor(row.database, row.document_id, cache);
 		const location = locateQuotation(paragraphs, quotation);
 		if (location && better({ location, row }, best)) best = { location, row, paragraphs };
 		if (best?.location.match === 'exact' && best.row.served === 1) break;
@@ -178,13 +194,13 @@ export interface QuotationCheck {
 }
 
 export async function checkQuotation(
-	database: D1Database,
+	library: SourceLibrary,
 	quotation: { text: string; source: string; pinpoint: string | null; line: number },
 	cache?: ParagraphCache
 ): Promise<QuotationCheck> {
 	const excerpt = quotation.text.length > 80 ? `${quotation.text.slice(0, 80)}…` : quotation.text;
 	const base = { line: quotation.line, source: quotation.source, pinpoint: quotation.pinpoint, excerpt };
-	const { found, documents } = await findQuotation(database, quotation.source, quotation.text, { publicOnly: false, cache });
+	const { found, documents } = await findQuotation(library, quotation.source, quotation.text, { publicOnly: false, cache });
 	if (documents.length === 0) {
 		return { ...base, result: 'no-copy', readersCanOpen: false, copy: null, differences: [], shortCopy: false };
 	}

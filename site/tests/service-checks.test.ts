@@ -280,8 +280,9 @@ describe('service checks', () => {
 		await library.prepare('CREATE TABLE pages (passage_id INTEGER)').run();
 		await library.prepare("INSERT INTO documents VALUES ('a')").run();
 		await library.prepare('INSERT INTO pages VALUES (1)').run();
-		expect(await check('source-library', environment({ sourceLibrary: library }))).toMatchObject({ state: 'working', summary: 'The library database answers: 1 documents, 1 pages.' });
-		expect((await check('source-library', environment())).state).toBe('problem');
+		expect(await check('source-library-cases', environment({ sourceLibraryCases: library }))).toMatchObject({ state: 'working', summary: 'The library database answers: 1 documents, 1 pages.' });
+		expect((await check('source-library-cases', environment())).state).toBe('problem');
+		expect((await check('source-library-floor-debate-late', environment({ sourceLibraryCases: library }))).state).toBe('problem');
 	});
 
 	it('reaches the live editing room and the scanner desk', async () => {
