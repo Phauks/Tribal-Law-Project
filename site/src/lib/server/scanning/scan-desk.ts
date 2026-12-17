@@ -44,6 +44,13 @@ export interface DeskSetup {
 	sizeLimitBytes: number;
 	policy?: ScanPolicy;
 	now?: () => Date;
+	/**
+	 * Puts the provider's engine to sleep. The desk calls it after a round that
+	 * scanned something, once nothing else is due soon, rather than leave the
+	 * engine to fall asleep on its own: on Dec. 14, 2026 the engine stayed up
+	 * about 17 idle hours after its last scan instead of ten minutes.
+	 */
+	rest?: () => Promise<void>;
 }
 
 export interface DeskRound {
@@ -195,6 +202,15 @@ export async function runScans(setup: DeskSetup, deadline: number): Promise<Desk
 	return { finished, moreWaiting, nextTryAt: next?.next ?? null };
 }
 
+/** A retry due sooner than this keeps the engine up; waking it again takes a minute or so. */
+export const restWhenIdleForMilliseconds = 10 * 60 * 1000;
+
+/** Whether the engine may be put to sleep after this round: it scanned something, and nothing is due soon. */
+export function engineMayRest(round: DeskRound, now: number): boolean {
+	if (round.finished === 0 || round.moreWaiting) return false;
+	return round.nextTryAt === null || Date.parse(round.nextTryAt) - now >= restWhenIdleForMilliseconds;
+}
+
 /** How long one alarm works before handing over to the next: well inside the 15-minute alarm limit. */
 const roundMilliseconds = 11 * 60 * 1000;
 
@@ -232,8 +248,9 @@ export class DeskObject {
 
 	async alarm(): Promise<void> {
 		let round: DeskRound;
+		let setup: DeskSetup;
 		try {
-			const setup = this.setup();
+			setup = this.setup();
 			const started = (setup.now ?? (() => new Date()))().getTime();
 			round = await runScans(setup, started + roundMilliseconds);
 		} catch (problem) {
@@ -242,6 +259,14 @@ export class DeskObject {
 			this.reportProblem(problem);
 			await this.state.storage.setAlarm(Date.now() + 60_000);
 			return;
+		}
+		if (setup.rest && engineMayRest(round, (setup.now ?? (() => new Date()))().getTime())) {
+			try {
+				await setup.rest();
+			} catch (problem) {
+				// The engine still sleeps on its own timer; the next round that scans tries again.
+				this.reportProblem(problem);
+			}
 		}
 		if (round.moreWaiting) await this.state.storage.setAlarm(Date.now() + 1000);
 		else if (round.nextTryAt) await this.state.storage.setAlarm(Math.max(Date.parse(round.nextTryAt), Date.now() + 1000));
