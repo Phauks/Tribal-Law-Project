@@ -41,6 +41,10 @@
 		glance?: any[];
 		/** Short panels under Key facts, such as contacts. */
 		panels?: Snippet;
+		/** More inside the Key facts panel, under the facts, such as a map, as on nation pages; on a phone it waits behind "Show all". */
+		glanceMore?: Snippet;
+		/** What glanceMore holds, for the phone's "Show all" button, such as "the map". */
+		glanceMoreLabel?: string;
 		/** A status badge beside the title, such as "Unverified". */
 		status?: Snippet;
 		/** A line under the lead, such as an executive order's place in its list with the orders before and after it. */
@@ -50,14 +54,14 @@
 		children?: Snippet;
 	}
 
-	let { title: titleText, lead, names = [], trail, crumb, picture, glance = [], panels, status, pager, sources = [], children }: Props = $props();
+	let { title: titleText, lead, names = [], trail, crumb, picture, glance = [], panels, glanceMore, glanceMoreLabel, status, pager, sources = [], children }: Props = $props();
 	// The panel's picture snippet shares the prop's name.
 	const pictureView = $derived(picture);
 	// Key facts only where it earns its place (src/lib/info-page.ts): without
 	// the facts the title and lead already say, and as a panel only with enough
 	// facts or a picture or panel; fewer facts are label rows under the lead.
 	const facts = $derived(withoutRepeats(glance, [titleText, lead, ...names.map((other) => other.name)]));
-	const hasGlance = $derived(picture !== undefined || panels !== undefined || facts.length >= glancePanelMinimum);
+	const hasGlance = $derived(picture !== undefined || panels !== undefined || glanceMore !== undefined || facts.length >= glancePanelMinimum);
 	// Too few for a panel, the facts are labeled rows under the lead, one for each, such as Type, Nation and Date (Trevor, Nov. 27, 2026, option C).
 	// Under a citation the rows keep what the citation only implies, such as its date; a fact that is the citation itself is left out.
 	const leadIsCitation = $derived(lead !== undefined && !/[.!?]$/.test(lead.trim()));
@@ -90,7 +94,7 @@
 </RecordPage>
 
 {#snippet glancePart()}
-	<GlancePanel facts={facts.length}>
+	<GlancePanel facts={facts.length} more={glanceMore ? glanceMoreLabel : undefined}>
 		{#snippet picture()}
 			{#if pictureView}
 				<figure class="info-picture">
@@ -104,6 +108,7 @@
 			{/if}
 		{/snippet}
 		{#if facts.length > 0}<div class="facts"><FactGroups groups={facts} /></div>{/if}
+		{#if glanceMore}<div class="glance-more" data-glance-more>{@render glanceMore()}</div>{/if}
 	</GlancePanel>
 	{@render panels?.()}
 {/snippet}
@@ -142,6 +147,10 @@
 		font-weight: var(--font-weight-semibold);
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
+	}
+
+	.glance-more {
+		margin-top: var(--space-4);
 	}
 
 	.info-status {
