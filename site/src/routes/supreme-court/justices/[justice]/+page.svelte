@@ -37,7 +37,8 @@
 				decided: { text: item.decidedText ?? '', sortValue: item.decided ?? '' },
 				court: { text: item.court, href: item.courtLink },
 				vote: { text: item.vote ?? '' },
-				part: { text: item.parts.map((part) => part.part).join('; ') }
+				// Measured as tags, which do not break, so the column is wide enough for each on one line.
+				part: { text: item.parts.map((part) => part.part).join('; '), values: item.parts.map((part) => part.part) }
 			}
 		}))
 	);
