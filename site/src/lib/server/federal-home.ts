@@ -87,3 +87,23 @@ export function federalHome(): FederalHome {
 	};
 	return worked;
 }
+
+/** The years a section's documents cover, in all and by menu group, for a section home other than Federal Law's, such as State Law's. */
+export function sectionYears(key: string): Pick<FederalHome, 'years' | 'groupYears'> {
+	const section = navigationSections.find((candidate) => candidate.key === key);
+	const groupYears: Record<string, string> = {};
+	let first = Infinity;
+	let last = -Infinity;
+	for (const group of section?.groups ?? []) {
+		const years = group.links
+			.flatMap((link) => (link.count && !undatedByMaking.has(link.count) ? (collections.find((candidate) => candidate.identifier === link.count)?.items() ?? []) : []))
+			.flatMap((item) => (item.year ? [item.year] : []));
+		if (years.length === 0) continue;
+		const groupFirst = Math.min(...years);
+		const groupLast = Math.max(...years);
+		groupYears[group.title] = `${groupFirst}–${groupLast}`;
+		first = Math.min(first, groupFirst);
+		last = Math.max(last, groupLast);
+	}
+	return { years: Number.isFinite(first) ? `${first}–${last}` : undefined, groupYears };
+}
