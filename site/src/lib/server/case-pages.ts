@@ -45,7 +45,11 @@ import { courtName, courtPagePath, isSupremeCourt } from '../court-pages.ts';
 import type { Stub } from '../stubs.ts';
 import type { CitedRecord } from '../citation-styles.ts';
 import { caseCourtName, citationLine } from './record-citations.ts';
-import { argumentDays, type ArgumentParts } from './case-arguments.ts';
+import { argumentDays, otherRecordings, recordingPath, type ArgumentParts, type ArgumentRecording } from './case-arguments.ts';
+import { escapeHtml } from '../escape-html.ts';
+import { verifyLink } from '../checksums.ts';
+import { copyHashHtml } from '../copy-hash.ts';
+import { readableDate } from '../readable-date.ts';
 import type { ArgumentDay } from '../case-arguments.ts';
 
 export { caseCourtName, citationLine };
@@ -134,6 +138,18 @@ export interface CasePage {
 	stub?: Stub;
 	/** The days argued the site can play, each with its player page (case-arguments.ts). */
 	arguments?: ArgumentDay[];
+	/** The argument recordings the player does not play, listed under Where to read it and served at /cases/<key>/recordings/<file>. */
+	recordings?: ArgumentRecording[];
+}
+
+/** A recording's line under Where to read it: the file's kind, the day argued, its length, and its SHA-256 to check. */
+function recordingLine(caseKey: string, recording: ArgumentRecording): string {
+	const kind = recording.mediaType === 'audio/mpeg' ? 'MP3' : 'WMA, plays in some media players only';
+	const minutes = recording.seconds ? `, ${Math.max(1, Math.round(recording.seconds / 60)).toLocaleString('en-US')} min.` : '';
+	const label = recording.wholeSession ? 'Recording of the Court’s sitting' : 'Argument recording';
+	const verify = escapeHtml(verifyLink(recording.sha256, recording.file));
+	const copyButton = copyHashHtml(recording.sha256, { label: 'the recording', iconOnly: true });
+	return `<span class="source-saved"><a href="${escapeHtml(recordingPath(caseKey, recording))}">${label}, ${escapeHtml(readableDate(recording.date))}</a> (${kind}${minutes}; <a class="source-verify" href="${verify}">SHA-256</a>${copyButton})</span>`;
 }
 
 interface CaseRecordParts {
@@ -403,13 +419,17 @@ export function casePage(key: string): CasePage {
 	const opinionAsText = Boolean(opinionFile && !text && opinionList.filter((opinion) => opinion.position !== undefined).length === 1);
 	// A saved copy no card shows, such as a whole volume of the reports, keeps its line under the publisher.
 	const savedKey = savedCopyFor(record)?.key;
-	const where = whereToRead(record, savedKey && savedKey !== text?.key && savedKey !== opinionCopy && savedKey !== reportScan?.key ? savedCopyLink(record) : '');
+	const argued = argumentDays(record);
+	const recordings = otherRecordings(record, argued);
+	const where = whereToRead(record, [
+		savedKey && savedKey !== text?.key && savedKey !== opinionCopy && savedKey !== reportScan?.key ? savedCopyLink(record) : '',
+		...recordings.map((recording) => recordingLine(key, recording))
+	]);
 	const bench = record.supreme_court;
 	const courtLink = bench ? courtPath(bench.court) : undefined;
 	const decider = caseCourtName(record);
 	const deciderLink = decider && !isSupremeCourt(decider) ? courtPagePath(decider) : undefined;
 	const accounts = accountsOf({ record: key });
-	const argued = argumentDays(record);
 	return {
 		key,
 		name,
@@ -440,6 +460,7 @@ export function casePage(key: string): CasePage {
 		unverified: record.review?.status === 'unverified' || undefined,
 		decidedBy: decider && deciderLink ? { name: courtName(decider), link: deciderLink } : undefined,
 		stub: box.sections.length === 0 && accounts.length === 0 ? { kind: 'case', record: `cases/${key}` } : undefined,
-		...(argued.length ? { arguments: argued } : {})
+		...(argued.length ? { arguments: argued } : {}),
+		...(recordings.length ? { recordings } : {})
 	};
 }

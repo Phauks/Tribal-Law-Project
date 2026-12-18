@@ -207,6 +207,8 @@ export const navigationSections: NavigationSection[] = [
 					{ label: 'Codes and Laws', link: '/stats/tribal-codes', icon: 'book-open', count: 'tribal-codes' },
 					{ label: 'Compacts and Agreements', link: '/stats/intergovernmental-agreements', icon: 'handshake', count: 'intergovernmental-agreements' },
 					{ label: 'Oklahoma State-Tribal Agreements', link: '/stats/oklahoma-state-tribal-agreements', icon: 'signature', count: 'oklahoma-state-tribal-agreements' },
+					{ label: 'Laws Approved by Federal Agencies', link: '/stats/approved-nation-laws', icon: 'file-check', count: 'approved-nation-laws' },
+					{ label: 'Historic Laws', link: '/stats/historic-nation-laws', icon: 'history', count: 'historic-nation-laws' },
 					{ label: 'Governing Document Histories', link: '/stats/governing-documents', icon: 'layers', count: 'governing-documents' }
 				]
 			}
@@ -240,7 +242,10 @@ export const navigationSections: NavigationSection[] = [
 					{ label: 'Committee Prints', link: '/stats/committee-prints', icon: 'scroll-text', count: 'committee-prints' },
 					{ label: 'Research Service Reports', link: '/stats/congressional-research-service-reports', icon: 'library', count: 'congressional-research-service-reports' },
 					{ label: 'Floor Debate', link: '/stats/floor-debate', icon: 'landmark', count: 'floor-debate' },
-					{ label: 'Serial Set', link: '/stats/serial-set', icon: 'archive', count: 'serial-set' }
+					{ label: 'Serial Set', link: '/stats/serial-set', icon: 'archive', count: 'serial-set' },
+					{ label: 'American State Papers', link: '/stats/american-state-papers', icon: 'book-marked', count: 'american-state-papers' },
+					{ label: 'Concurrent Resolutions', link: '/stats/concurrent-resolutions', icon: 'file-text', count: 'concurrent-resolutions' },
+					{ label: 'Water Rights Settlements', link: '/stats/water-rights-settlements', icon: 'handshake', count: 'water-rights-settlements' }
 				]
 			},
 			{
@@ -251,14 +256,20 @@ export const navigationSections: NavigationSection[] = [
 			},
 			{
 				title: 'Agencies',
-				line: 'Rules, notices, opinions and decisions',
+				line: 'Rules, notices, opinions, manuals and reports',
 				picture: { src: '/pictures/federal-law/agencies.jpg', alt: '', width: 720, height: 400, credit: 'Department of the Interior headquarters, Washington, D.C., photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011634641' },
 				links: [
 					{ label: 'Regulations', link: '/stats/federal-regulations', icon: 'clipboard-list', count: 'federal-regulations' },
 					{ label: '25 C.F.R. Sections', link: '/stats/regulation-sections', icon: 'list-ordered', count: 'regulation-sections' },
 					{ label: 'Federal Register Notices', link: '/stats/federal-register-notices', icon: 'newspaper', count: 'federal-register-notices' },
+					{ label: 'Repatriation Notices', link: '/stats/repatriation-notices', icon: 'newspaper', count: 'repatriation-notices' },
 					{ label: 'Solicitor’s Opinions', link: '/stats/solicitor-opinions', icon: 'scale', count: 'solicitor-opinions' },
+					{ label: 'Attorney General Opinions', link: '/stats/attorney-general-opinions', icon: 'scale', count: 'attorney-general-opinions' },
 					{ label: 'Indian Affairs Manual', link: '/stats/indian-affairs-manual', icon: 'book-open', count: 'indian-affairs-manual' },
+					{ label: 'Indian Health Manual', link: '/stats/indian-health-manual', icon: 'book-open', count: 'indian-health-manual' },
+					{ label: 'Commissioner’s Annual Reports', link: '/stats/commissioner-reports', icon: 'book-marked', count: 'commissioner-reports' },
+					{ label: 'Accountability Office Reports', link: '/stats/accountability-office-reports', icon: 'clipboard-list', count: 'accountability-office-reports' },
+					{ label: 'Inspector General Reports', link: '/stats/inspector-general-reports', icon: 'file-search', count: 'inspector-general-reports' },
 					{ label: 'Acknowledgment Petitions', link: '/stats/federal-acknowledgment', icon: 'file-check', count: 'federal-acknowledgment' },
 					{ label: 'Gaming Commission', link: '/stats/national-indian-gaming-commission', icon: 'dices', count: 'national-indian-gaming-commission' },
 					{ label: 'Films and Recordings', link: '/stats/indian-affairs-films', icon: 'archive', count: 'indian-affairs-films' }
@@ -308,6 +319,7 @@ export const navigationSections: NavigationSection[] = [
 				line: 'District courts, courts of appeals, the Court of Claims and others.',
 				picture: { src: '/pictures/courts-and-cases/federal-courts.jpg', alt: '', width: 720, height: 400, credit: 'Robert T. Matsui United States Courthouse, Sacramento, California, photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011634780' },
 				links: [
+					{ label: 'Opinions', link: '/stats/federal-court-opinions', icon: 'file-text', count: 'federal-court-opinions' },
 					{ label: 'Cases', link: '/stats/other-court-cases', icon: 'folder', count: 'other-court-cases' },
 					{ label: 'Courts', link: courtsOfKind('courts-federal'), icon: 'building', count: 'courts-federal' }
 				]
@@ -318,6 +330,9 @@ export const navigationSections: NavigationSection[] = [
 				picture: { src: '/pictures/federal-law/agencies.jpg', alt: '', width: 720, height: 400, credit: 'Department of the Interior headquarters, Washington, D.C., photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011634641' },
 				links: [
 					{ label: 'Interior Board of Indian Appeals', link: '/stats/interior-board-of-indian-appeals', icon: 'scale', count: 'interior-board-of-indian-appeals' },
+					{ label: 'Interior Board of Land Appeals', link: '/stats/interior-board-of-land-appeals', icon: 'land-plot', count: 'interior-board-of-land-appeals' },
+					{ label: 'Interior Department Decisions', link: '/stats/interior-decisions', icon: 'landmark', count: 'interior-decisions' },
+					{ label: 'Indian Claims Commission', link: '/stats/indian-claims-commission', icon: 'gavel', count: 'indian-claims-commission' },
 					{ label: 'Gaming Commission Decisions', link: '/stats/national-indian-gaming-commission?national-indian-gaming-commission.detail=Commission+final+decision', icon: 'dices', count: 'gaming-commission-final-decisions' }
 				]
 			},

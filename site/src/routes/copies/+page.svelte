@@ -5,7 +5,10 @@
 	let { data }: PageProps = $props();
 	const opinionGroups = $derived(data.groups.filter((group) => group.slug.startsWith('opinions-')));
 	const federal = $derived(data.groups.filter((group) => !group.title.startsWith('Nations’') && !group.slug.startsWith('opinions-')));
-	const nationGroups = $derived(data.groups.filter((group) => group.title.startsWith('Nations’')));
+	// Nations' documents by the first letter of the nation's name, and the named lists of nations' laws.
+	const byLetter = (slug: string) => /^[a-z]$/.test(slug) || slug === 'other-nations';
+	const nationGroups = $derived(data.groups.filter((group) => group.title.startsWith('Nations’') && byLetter(group.slug)));
+	const nationLists = $derived(data.groups.filter((group) => group.title.startsWith('Nations’') && !byLetter(group.slug)));
 </script>
 
 <svelte:head>
@@ -42,6 +45,13 @@
 			</ul>
 		{/if}
 		<h2>Nations’ constitutions and laws</h2>
+		{#if nationLists.length > 0}
+			<ul>
+				{#each nationLists as group (group.slug)}
+					<li><a href="/copies/list/{group.slug}">{group.title.replace('Nations’ ', '').replace(/^./, (first) => first.toUpperCase())}</a> ({group.count})</li>
+				{/each}
+			</ul>
+		{/if}
 		<ul class="letters">
 			{#each nationGroups as group (group.slug)}
 				<li>

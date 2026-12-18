@@ -390,6 +390,29 @@ const gamingCommissionFinalDecision = 'Commission final decision';
 /** The Indian Claims Commission's decisions (1948-1978), their own collection (scripts/law/indian_claims_commission.py). */
 const claimsCommission = (authority: string) => authority === 'Indian Claims Commission';
 
+/** The Department of the Interior's own decisions, printed in the Land Decisions and Interior Decisions, 1881-1994 (scripts/law/interior_decisions.py). */
+const interiorDepartment = 'U.S. Department of the Interior';
+/** The Alaska Native Claims Appeal Board was the Department's own board, its decisions printed in the Interior Decisions. */
+const interiorBoards = new Set([interiorDepartment, 'Alaska Native Claims Appeal Board']);
+const interiorDecision = (authority: string) => interiorBoards.has(authority);
+
+/** The Interior Board of Land Appeals' decisions on Indian allotments (scripts/law/land_appeals_allotments.py). */
+const landAppealsBoard = (authority: string) => authority === 'Interior Board of Land Appeals';
+
+/**
+ * The Department's decisions in the Land Decisions and Interior Decisions, with the instructions and circulars the same
+ * volumes print, which are not cases. The Solicitor's opinions printed there are listed with the Solicitor's opinions.
+ */
+function interiorDecisions(): CollectionItem[] {
+	const printed = (record: SourceRecord) => ((record.citation as { 'container-title'?: string })['container-title'] ?? '').startsWith('Decisions of the Department of the Interior');
+	return [
+		...casesBy(interiorDecision)().map((item) => ({ ...item, detail: item.detail === interiorDepartment ? 'Decision' : item.detail })),
+		...[...sources().values()]
+			.filter((record) => kindOf(record) === 'federal-agency-document' && printed(record) && record.citation.author?.some((author) => author.literal === interiorDepartment))
+			.map((record) => sourceItem(record, genreOf(record) || undefined))
+	];
+}
+
 /** The Gaming Commission's reading room: its opinions, letters, enforcement actions and bulletins, and its final decisions, which are cases (scripts/law/nigc_documents.py). */
 function gamingCommissionDocuments(): CollectionItem[] {
 	return [...sources().values()]
@@ -515,6 +538,39 @@ function serialSetDocuments(): CollectionItem[] {
 function floorDebate(): CollectionItem[] {
 	return [...sources().values()]
 		.filter((record) => kindOf(record) === 'congressional-document' && (record.topics ?? []).includes('floor-debate'))
+		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
+}
+
+/** The Attorneys General's opinions on Indian affairs, 1791 on, and the Office of Legal Counsel's (scripts/law/attorney_general_opinions.py). */
+const justiceOpinionAuthors = new Set(['Attorney General of the United States', 'U.S. Department of Justice, Office of Legal Counsel']);
+
+function attorneyGeneralOpinions(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && record.citation.author?.some((author) => justiceOpinionAuthors.has(author.literal ?? '')))
+		.map((record) => sourceItem(record, genreOf(record).replace(/ opinion$/, '').replace(/'s$/, '') || undefined));
+}
+
+/**
+ * The Commissioner of Indian Affairs' annual reports printed on their own, 1825-1845 and 1921-1932 (scripts/law/commissioner_reports.py).
+ * Those of 1899-1920 were printed in the Serial Set and are listed there.
+ */
+function commissionerReports(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'federal-agency-document' && genreOf(record) === 'Annual report' && record.citation.author?.some((author) => author.literal === 'United States Office of Indian Affairs'))
+		.map((record) => sourceItem(record));
+}
+
+/** The American State Papers' Class II, Indian Affairs, 1789-1827, in two volumes (scripts/law/american_state_papers.py). */
+function americanStatePapers(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'congressional-document' && (record.citation as { 'collection-title'?: string })['collection-title'] === 'Class II, Indian Affairs')
+		.map((record) => sourceItem(record, (record.citation as { volume?: string }).volume ? `Volume ${(record.citation as { volume?: string }).volume}` : undefined));
+}
+
+/** Concurrent resolutions of Congress on Native people, printed in the Statutes at Large; they are not laws, so the statutes leave them out. */
+function concurrentResolutions(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'congressional-document' && genreOf(record) === 'Concurrent resolution')
 		.map((record) => sourceItem(record, (record.citation as { number?: string }).number));
 }
 
@@ -687,6 +743,10 @@ export const collections: Collection[] = [
 	{ identifier: 'accountability-office-reports', search: { group: 'law', label: 'Government Accountability Office report' }, title: 'Government Accountability Office Reports', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['federal-agency-document'], items: accountabilityOfficeReports },
 	{ identifier: 'inspector-general-reports', search: { group: 'law', label: 'Inspector General report' }, title: 'Inspector General Reports', group: 'Federal law', detailHeader: 'Department', sourceKinds: ['federal-agency-document'], items: inspectorGeneralReports },
 	{ identifier: 'indian-health-manual', search: { group: 'law', label: 'Indian Health Manual document' }, title: 'Indian Health Manual', group: 'Federal law', detailHeader: 'Part or series', sourceKinds: ['federal-agency-document'], items: indianHealthManual },
+	{ identifier: 'attorney-general-opinions', search: { group: 'law', label: 'Attorney General’s opinion' }, title: 'Attorney General Opinions', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: attorneyGeneralOpinions },
+	{ identifier: 'commissioner-reports', search: { group: 'law', label: 'Commissioner of Indian Affairs report' }, title: 'Commissioner of Indian Affairs Reports', group: 'Federal law', sourceKinds: ['federal-agency-document'], items: commissionerReports },
+	{ identifier: 'american-state-papers', search: { group: 'law', label: 'American State Papers volume' }, title: 'American State Papers (Indian Affairs)', group: 'Federal law', detailHeader: 'Volume', sourceKinds: ['congressional-document'], items: americanStatePapers },
+	{ identifier: 'concurrent-resolutions', search: { group: 'law', label: 'Concurrent resolution' }, title: 'Concurrent Resolutions', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['congressional-document'], items: concurrentResolutions },
 
 	// State law
 	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
@@ -696,7 +756,9 @@ export const collections: Collection[] = [
 
 	// Courts and cases
 	{ identifier: 'supreme-court-cases', search: { group: 'case', label: 'Court case' }, title: 'U.S. Supreme Court Cases', group: 'Courts and cases', items: casesBy(supremeCourt) },
-	{ identifier: 'other-court-cases', search: { group: 'case', label: 'Court case' }, title: 'Other Court Cases', group: 'Courts and cases', detailHeader: 'Court', items: casesBy((authority) => !supremeCourt(authority) && !indianAppealsBoard(authority) && !claimsCommission(authority) && authority !== gamingCommission) },
+	{ identifier: 'other-court-cases', search: { group: 'case', label: 'Court case' }, title: 'Other Court Cases', group: 'Courts and cases', detailHeader: 'Court', items: casesBy((authority) => !supremeCourt(authority) && !indianAppealsBoard(authority) && !claimsCommission(authority) && !interiorDecision(authority) && !landAppealsBoard(authority) && authority !== gamingCommission) },
+	{ identifier: 'interior-decisions', search: { group: 'case', label: 'Interior Department decision' }, title: 'Interior Department Decisions', group: 'Courts and cases', detailHeader: 'Kind', sourceKinds: ['federal-agency-document'], items: interiorDecisions },
+	{ identifier: 'interior-board-of-land-appeals', search: { group: 'case', label: 'Interior Board of Land Appeals decision' }, title: 'Interior Board of Land Appeals Decisions', group: 'Courts and cases', items: casesBy(landAppealsBoard) },
 	{
 		identifier: 'interior-board-of-indian-appeals',
 		search: { group: 'case', label: 'Interior Board of Indian Appeals decision' },
