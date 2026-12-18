@@ -103,8 +103,10 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
     if getattr(adapter, 'SORT_LEVELS', False):
         order(root)
 
-    def prune(item: dict) -> dict:
-        """Levels above the unit keep their containers; a unit with no Indian law keeps only its name; one with Indian law keeps all."""
+    def prune(item: dict, counted: bool = False) -> dict:
+        """Levels above the unit keep their containers; a unit with no Indian law keeps only its name; one with Indian law keeps all.
+        Inside a title with Indian law every part keeps its chapters' names, for the side column's whole title; a title without
+        Indian law keeps only its name."""
         out = {key: value for key, value in item.items() if key != 'children'}
         if item['kind'] == 'Section':
             return out
@@ -114,9 +116,9 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
             if item['count']:
                 out['children'] = item['children']
             return out
-        if item['count'] or item is root:
+        if item['count'] or item is root or counted:
             # Keep every level down to the units, with or without Indian law; sections sitting directly here are kept too.
-            out['children'] = [prune(child) for child in item['children']]
+            out['children'] = [prune(child, counted or (bool(item['count']) and item is not root)) for child in item['children']]
         return out
 
     tree = prune(root)

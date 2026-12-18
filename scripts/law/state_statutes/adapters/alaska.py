@@ -76,7 +76,9 @@ class Alaska(State):
                 number, heading, names, body, path = current
                 text = text_of(body)
                 gone = r'^\[?(?:Repealed|Renumbered|Reserved|Expired|Omitted)\b'
-                status = 'repealed' if re.match(gone, heading, re.I) or re.match(r'^\[(?:Repealed|Renumbered)', text, re.I) else ('reserved' if not text else 'live')
+                # "Participation in Manpower Development and Training Act. [Repealed, § 1 ch 103 SLA 1968.]": the note ends the heading.
+                status = ('repealed' if re.match(gone, heading, re.I) or re.search(r'\[(?:Repealed|Renumbered)\b', heading, re.I)
+                          or re.match(r'^\[(?:Repealed|Renumbered)', text, re.I) else ('reserved' if not text else 'live'))
                 return Section(number=number, heading=heading, text=text, url=f'{BASE}#{number}', title='.'.join(number.split('.')[:2]),
                                title_name=names, status=status, lines=lines_of(body), path=path)
 

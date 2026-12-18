@@ -29,6 +29,8 @@ describe('A state statute’s place in its code', () => {
 		const part = up.items.find((item) => item.number === 'Part VI')!;
 		expect(part.open).toBe(true);
 		expect(up.items.filter((item) => item.open)).toHaveLength(1);
+		expect(up.items[0]).toMatchObject({ number: 'Part I', open: undefined });
+		expect(up.items[0].children?.length).toBeGreaterThan(0);
 		const chapters = part.children!;
 		expect(chapters.find((row) => row.number === 'Ch. 54')).toMatchObject({ current: true, count: 11 });
 		expect(chapters.find((row) => row.number === 'Ch. 55')).toMatchObject({ external: true, link: 'https://delcode.delaware.gov/title7/c055/index.html' });

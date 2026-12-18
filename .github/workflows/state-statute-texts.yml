@@ -1,0 +1,73 @@
+# Reads whole state codes again on a GitHub runner, for each state's section texts with their line breaks and the code's
+# outline (scripts/law/state_statutes/texts.py run <state> --full --no-upload). A whole code takes longer than a cloud
+# session's two hours for many states, and some states' sites refuse cloud sessions. Runs when a branch other than main
+# changes research/state-statutes/texts-request.json ({"states": ["AK", "DE"]}), or by hand. Uses no secrets.
+#
+# Each state comes back as an artifact kept for three days: its outline (content/law/state-codes/<state>.json), its texts
+# and rows.json. A cloud session with the bucket keys then runs `texts.py upload <state>` and `texts.py index`, and commits
+# the outlines and the capture index. Nothing is committed here. The request file is removed from the branch before it merges.
+name: state statute texts
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "research/state-statutes/texts-request.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      states: ${{ steps.list.outputs.states }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: list
+        # A push that deletes the request file (as before a merge) also starts this workflow; then there is nothing to do.
+        run: |
+          if [ -f research/state-statutes/texts-request.json ]; then
+            echo "states=$(python3 -c "import json; print(json.dumps(json.load(open('research/state-statutes/texts-request.json')).get('states', [])))")" >> "$GITHUB_OUTPUT"
+          else
+            echo "states=[]" >> "$GITHUB_OUTPUT"
+          fi
+
+  read:
+    needs: plan
+    if: needs.plan.outputs.states != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        state: ${{ fromJSON(needs.plan.outputs.states) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install poppler and Python packages
+        # Some codes are published as PDFs, read with pdftotext.
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends poppler-utils
+          python3 -m pip install -q pyyaml lxml
+      - name: Read the code
+        timeout-minutes: 330
+        run: python3 scripts/law/state_statutes/texts.py run "${{ matrix.state }}" --full --no-upload --work "${{ github.workspace }}/work" || echo "${{ matrix.state }} read failed"
+      - name: Pack
+        if: always()
+        run: |
+          mkdir -p out
+          state=$(echo "${{ matrix.state }}" | tr '[:upper:]' '[:lower:]')
+          cp "content/law/state-codes/${state}.json" out/ 2>/dev/null || true
+          if [ -d "work/${state}" ]; then tar -czf "out/${state}-texts.tar.gz" -C work --exclude="${state}/raw" "${state}"; fi
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: state-statute-texts-${{ matrix.state }}
+          path: out/
+          retention-days: 3
