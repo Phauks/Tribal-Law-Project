@@ -70,6 +70,7 @@ class Maryland(State):
 
     # The General Assembly's text names no titles or subtitles (the publishers add those), so the outline holds their numbers only.
     UNIT = ('Subtitle',)
+    NO_CATCHLINES = True
 
     def section_label(self, number: str) -> str:
         return f'§ {split_number(number)[1]}'

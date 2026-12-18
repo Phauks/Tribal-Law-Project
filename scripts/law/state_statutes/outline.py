@@ -67,7 +67,7 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
         if record and key in seen_keys:  # a number printed in two versions: the first keeps the page
             record = None
         # A code that prints no catchlines (Maryland's) names each record by its citation: the outline leaves the heading out.
-        heading = '' if section.heading == adapter.short_citation(section.number) else section.heading
+        heading = '' if getattr(adapter, 'NO_CATCHLINES', False) or section.heading == adapter.short_citation(section.number) else section.heading
         leaf = {'kind': 'Section', 'number': section.number, 'label': adapter.section_label(section.number), 'heading': heading,
                 'status': section.status, 'url': section.url}
         if record:
