@@ -138,7 +138,7 @@ function unitRows(entries: CodeEntry[], current: CodeSection | undefined, levels
 		if (isSection(entry)) {
 			const here = entry === current;
 			if (isLive(entry) || here || entry.key) {
-				rows.push({ number: entry.label, label: isLive(entry) ? entry.heading || entry.label : 'Repealed', link: sectionLink(entry), current: here || undefined, gone: !isLive(entry) || undefined, external: !entry.key || undefined });
+				rows.push({ number: entry.label, label: isLive(entry) ? entry.heading || '' : 'Repealed', link: sectionLink(entry), current: here || undefined, gone: !isLive(entry) || undefined, external: !entry.key || undefined });
 			} else {
 				const last = rows.at(-1);
 				if (last?.run) last.run.push(entry);

@@ -109,6 +109,9 @@ class Oklahoma(State):
     # The Oklahoma Statutes number sections within titles, with no chapters: the side column lists the title.
     UNIT = ('Title',)
 
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
     def printed_label(self, number: str) -> str:
         title, section = split_number(number)
         return f'§{title}-{section}'
