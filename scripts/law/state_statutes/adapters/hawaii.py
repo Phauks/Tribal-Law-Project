@@ -77,6 +77,11 @@ class Hawaii(State):
                 cache.write_text(page)
         return [SITE + href for href in re.findall(r'HREF="(/hrscurrent/[^"]+)"', page, re.I) if href.startswith(url[len(SITE):]) and href != url[len(SITE):]]
 
+    REFERENCE = (r'\bsections? (\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return f'§{number}'
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
         listing = raw / 'sections.json'
@@ -159,12 +164,24 @@ class Hawaii(State):
                 history = source.group(1)
                 text = text[:source.start()].strip()
             heading = heading.rstrip('.').strip()
+            # The paragraphs as printed, without the number, catchline and source note that the text leaves out too.
+            lines = [text_of(p) for p in own]
+            lines = [line for line in lines if line]
+            if lines and text:
+                at = lines[0].find(text[:40])
+                lines[0] = lines[0][at:] if at >= 0 else lines[0]
+            if lines and history:
+                lines[-1] = re.sub(r'\s*\[' + re.escape(history) + r'\]\s*$', '', lines[-1]).strip()
+                if not lines[-1]:
+                    lines.pop()
             gone = r'^\[?(?:REPEALED|Repealed|Reserved|Renumbered|Transferred|Expired|Obsolete)\b'
             status = 'repealed' if re.match(gone, heading) or re.search(r'\bREPEALED\b', heading) or (re.match(gone, text, re.I) and len(text) < 300) else ('reserved' if not text else 'live')
             law = LAW.search(history)
             chapter = number.split('-')[0]
-            yield Section(number=number, heading=heading, text=text, url=row['url'], title=chapter,
-                          title_name=(self.chapter_name(raw, row['chapter_page'], names) if row['chapter_page'] else '') or f'Chapter {chapter}',
+            chapter_name = (self.chapter_name(raw, row['chapter_page'], names) if row['chapter_page'] else '') or f'Chapter {chapter}'
+            yield Section(number=number, heading=heading, text=text, url=row['url'], title=chapter, lines=lines,
+                          path=[['Chapter', chapter, re.sub(r'^Chapter\s+\S+\s*', '', chapter_name).strip()]],
+                          title_name=chapter_name,
                           history=history, status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '',
                           enacted=[int(law.group(1))] if law else None)
 
