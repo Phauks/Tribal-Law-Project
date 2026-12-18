@@ -32,6 +32,7 @@ import { bureauRegions, healthAreas } from '../federal-offices.ts';
 import { dataTopicLink, dataTopicList } from '../data-chart-list.ts';
 import { eventLabels } from '../story-labels.ts';
 import { collectionPath, collections, listedCollections, type CollectionItem } from './collections.ts';
+import { browsePaths, type BrowseIdentifier, type BrowseSection } from '../browse-identifiers.ts';
 import { nations, repositoryRoot, sources } from './content.ts';
 import { savedCopyFor } from './markdown.ts';
 import { copyPagePath } from '../public-copies.ts';
@@ -41,6 +42,9 @@ import { nationIndexRows } from './nation-index.ts';
 import { publishedStories, storySummaries, storyTags } from './stories.ts';
 import { removalJourneys } from './removals.ts';
 import { journeyYears } from '../removal-journeys.ts';
+
+/** The section a browsed collection's page is in, as a search result names it. */
+const browseSectionTitles: Record<BrowseSection, string> = { laws: 'Federal law', nations: 'Native nations', 'state-law': 'State law', cases: 'Courts and cases' };
 
 /** The site's own pages a reader may look for by name. */
 export const sitePages: SearchEntry[] = [
@@ -202,7 +206,7 @@ export function collectionSearch(): { entries: SearchEntry[]; reached: Set<strin
 	return { entries, reached: seen };
 }
 
-/** Pages about one thing that no collection lists: federal offices, data topics, and each collection's list. */
+/** Pages about one thing that no collection lists: federal offices, data topics, each collection's list, and each collection's own page with filters. */
 function otherPages(): SearchEntry[] {
 	return [
 		...bureauRegions.map((office) => ({
@@ -224,7 +228,11 @@ function otherPages(): SearchEntry[] {
 		// Each removal's page, by the people moved and the years (src/lib/server/removals.ts).
 		...removalJourneys().map((journey) => ({ kind: 'reference' as const, title: `${journey.people} removal (${journeyYears(journey.years)})`, also: [journey.peopleFull], detail: 'Removals', link: `/nations/removals/${journey.id}` })),
 		...dataTopicList.map((topic) => ({ kind: 'reference' as const, title: topic.title, detail: 'Data and charts', link: dataTopicLink(topic.identifier) })),
-		...listedCollections().map((collection) => ({ kind: 'reference' as const, title: collection.title, detail: 'Statistics', link: collectionPath(collection.identifier) }))
+		...listedCollections().map((collection) => ({ kind: 'reference' as const, title: collection.title, detail: 'Statistics', link: collectionPath(collection.identifier) })),
+		...collections.flatMap((collection) => {
+			const link = browsePaths[collection.identifier as BrowseIdentifier];
+			return link ? [{ kind: 'reference' as const, title: collection.title, detail: browseSectionTitles[link.split('/')[1] as BrowseSection], link }] : [];
+		})
 	];
 }
 

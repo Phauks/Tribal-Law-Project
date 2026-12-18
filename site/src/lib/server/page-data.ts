@@ -48,11 +48,17 @@ async function read(path: string, origin: string): Promise<PageDataFile | undefi
 	return (await response.json()) as PageDataFile;
 }
 
-/** A page's data as built, for its load in the Worker; a 404 when the site has no such page. */
-export async function builtPageData<Data>(family: PageDataFamily, key: string, url: URL): Promise<Data> {
+/**
+ * A page's data as built, for its load in the Worker; a 404 when the site has
+ * no such page. `remember: false` reads the file without keeping it, for a
+ * caller that keeps what it parsed instead: a large collection's file holds
+ * some 4 MB (src/lib/server/browse-page.ts).
+ */
+export async function builtPageData<Data>(family: PageDataFamily, key: string, url: URL, { remember = true } = {}): Promise<Data> {
 	const path = pageDataPath(family, key);
 	let answer = remembered.get(path);
-	if (!answer) {
+	if (!answer && !remember) answer = read(path, url.origin);
+	else if (!answer) {
 		answer = read(path, url.origin).catch((problem: unknown) => {
 			remembered.delete(path);
 			throw problem;

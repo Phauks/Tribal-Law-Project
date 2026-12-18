@@ -1,11 +1,17 @@
 /**
- * The site's address matchers (SvelteKit's defineParams). `browse` matches a
- * Federal collection with a browsing page, such as /laws/executive-orders,
- * ahead of the law pages at /laws/<key> (src/lib/browse-identifiers.ts).
+ * The site's address matchers (SvelteKit's defineParams). Each matches the
+ * collections browsed under one section, such as /laws/executive-orders or
+ * /nations/codes, ahead of the item pages at the same depth
+ * (src/lib/browse-identifiers.ts).
  */
 import { defineParams } from '@sveltejs/kit/params';
-import { browseIdentifiers, type BrowseIdentifier } from '#lib/browse-identifiers.ts';
+import { browseIdentifierAt, type BrowseSection } from '#lib/browse-identifiers.ts';
+
+const browsedIn = (section: BrowseSection) => (parameter: string): string | undefined => (browseIdentifierAt(section, parameter) ? parameter : undefined);
 
 export const params = defineParams({
-	browse: (parameter: string): BrowseIdentifier | undefined => (browseIdentifiers as readonly string[]).includes(parameter) ? (parameter as BrowseIdentifier) : undefined
+	browse: browsedIn('laws'),
+	browseNations: browsedIn('nations'),
+	browseStateLaw: browsedIn('state-law'),
+	browseCases: browsedIn('cases')
 });

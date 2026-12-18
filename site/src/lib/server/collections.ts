@@ -40,6 +40,7 @@ import { isLawRecord, recordPageLink } from './law-records.ts';
 import { nationsInPrograms, programSummaries } from './federal-programs.ts';
 import { federalProgramPage } from '../federal-programs.ts';
 import { familyPath, languageFamilies, languages } from './languages.ts';
+import { browsePaths, type BrowseIdentifier } from '../browse-identifiers.ts';
 
 /** The headings the collections are grouped under, in page order. */
 export const collectionGroups = ['Native nations', 'Federal law', 'State law', 'Courts and cases', 'People', 'Reference'] as const;
@@ -929,6 +930,9 @@ export const collections: Collection[] = [
 	{ identifier: 'glossary-terms', list: '/glossary', search: { group: 'term' }, title: 'Glossary Terms', group: 'Reference', items: () => glossary().map((entry) => ({ title: entry.term, href: `/glossary/${entry.id}` })) },
 	{ identifier: 'forms', list: '/forms', search: { group: 'reference', label: 'Form' }, title: 'Forms', group: 'Reference', items: () => buildFormCatalog().map((form) => ({ title: form.title, href: `/forms/${form.slug}` })) }
 ];
+
+// Each collection browsed with filters opens on its own page (src/lib/browse-identifiers.ts): Trevor, Dec. 18, 2026, "if no page exists, we should create that page".
+for (const collection of collections) collection.list ??= browsePaths[collection.identifier as BrowseIdentifier];
 
 /**
  * Source record kinds that are counted only within Source documents, not as a
