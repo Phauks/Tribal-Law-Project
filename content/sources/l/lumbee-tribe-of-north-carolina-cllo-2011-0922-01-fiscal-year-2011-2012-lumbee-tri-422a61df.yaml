@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216035126/https://3aa0349e-a4c3-4857-8f0a-2e7e416fac87.filesusr.com/ugd/269399_3a560a8236cc4e0a9b3e939d2906e12a.pdf
+  captured: '2026-12-16'

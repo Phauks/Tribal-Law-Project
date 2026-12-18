@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216151327/https://www.qttribe.org/vertical/sites/%7B51B905CA-D094-40A9-A1E9-065DA60F5C5C%7D/uploads/ElectionOrdinance(1).pdf
+  captured: '2026-12-16'

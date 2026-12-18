@@ -45,3 +45,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260321061937/https://cdn.prod.website-files.com/62ad0eddf1d2a26a6dd9e04e/69b0592b735e1d0462632098_MITSC2025AnnualReport-optimized.pdf
+  captured: '2026-03-21'

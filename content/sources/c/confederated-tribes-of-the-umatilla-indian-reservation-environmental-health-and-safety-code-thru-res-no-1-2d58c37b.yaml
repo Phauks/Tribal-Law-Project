@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260404220137/https://ctuir.org/media/4avpfpo1/environmental-health-and-safety-code-thru-res-no-18-007-1-22-2018-lh-cur.pdf
+  captured: '2026-04-04'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216021516/https://jamestowntribe.org/wp-content/uploads/2024/05/JST-Title-7-TGA-Changes-2024-FINAL-003.pdf
+  captured: '2026-12-16'

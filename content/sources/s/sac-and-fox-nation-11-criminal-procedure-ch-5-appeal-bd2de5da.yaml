@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217171819/https://www.sacandfoxnation-nsn.gov/wp-content/uploads/2021/01/11_Criminal_Procedure_-_ch_5_Appeal.pdf
+  captured: '2026-12-17'

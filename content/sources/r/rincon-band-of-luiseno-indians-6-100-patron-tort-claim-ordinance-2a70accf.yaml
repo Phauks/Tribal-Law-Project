@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217170214/https://rincon-nsn.gov/wp-content/uploads/2021/10/6-100_Patron_Tort_Claims_Ordinance_10-7-21_amended.pdf
+  captured: '2026-12-17'

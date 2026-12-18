@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216011826/https://img1.wsimg.com/blobby/go/d94bfdb9-dd85-49bd-94c2-4822ef04bf3b/downloads/24993e1c-9d9a-4c91-9407-5f5c2d92dba6/FBIC%20Code%20of%20Ethics.pdf?ver=1797019706995
+  captured: '2026-12-16'

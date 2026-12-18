@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216001015/https://drycreekrancheria.com/wp-content/uploads/2025/06/3-DCR-Childrens-Code-Certification-Copy.pdf
+  captured: '2026-12-16'

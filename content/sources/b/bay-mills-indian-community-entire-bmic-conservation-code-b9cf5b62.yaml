@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215220513/https://www.baymills.org/_files/ugd/869f65_45ffb2c2bf0e4e42abe80da738b7baca.pdf
+  captured: '2026-12-15'

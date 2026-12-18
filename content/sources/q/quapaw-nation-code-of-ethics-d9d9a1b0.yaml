@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216151625/https://www.quapawtribe.com/DocumentCenter/View/12057/Quapaw-Nation-Gov-Code-of-Ethics-090324-01-corrected-to-omit-Band-and-Pokagon?bidId=
+  captured: '2026-12-16'

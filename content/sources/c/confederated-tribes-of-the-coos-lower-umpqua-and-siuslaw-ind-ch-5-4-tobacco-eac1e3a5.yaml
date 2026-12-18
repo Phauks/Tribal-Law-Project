@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260905000808/https://ctclusi.org/wp-content/uploads/2020/12/Ch-5-4-Tobacco-11-2014.pdf
+  captured: '2026-09-05'
