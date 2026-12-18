@@ -32,6 +32,28 @@ LAW = re.compile(r'(?:Added by|From) (?:Laws|L\.) ?(\d{4}),? (?:(?:\d+\w* )?(?:E
 MONTHS = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'june': 6, 'jun': 6, 'july': 7, 'jul': 7, 'aug': 8, 'sept': 9, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12}
 
 
+ENUMERATOR = re.compile(r'^(?:\d{1,3}\.|[A-Za-z]{1,4}\.|\(\d{1,3}\)|\([a-z]{1,4}\))\s')
+
+
+def paragraphs_of(lines: list[str]) -> list[str]:
+    """The title file's lines as paragraphs: a paragraph's first line is indented and its later lines sit at the margin, while a
+    numbered paragraph set in deeper ("a.  a member of ...") hangs its later lines under its words."""
+    out: list[list[str]] = []
+    hanging = None
+    for line in lines:
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(' '))
+        words = line.strip()
+        numbered = ENUMERATOR.match(words)
+        if not out or (indent > 0 and (hanging is None or indent <= hanging)):
+            out.append([words])
+            hanging = indent if numbered and indent > 4 else None
+        else:
+            out[-1].append(words)
+    return [clean(' '.join(each)) for each in out]
+
+
 def split_number(number: str) -> tuple[str, str]:
     """'10:40' -> ('10', '40'): the title, then the section within it."""
     title, section = number.split(':', 1)
@@ -84,6 +106,13 @@ class Oklahoma(State):
                    'Comanche County', 'Caddo County', 'Pawnee County', 'Ottawa County', 'Kay County', 'Pottawatomie County', 'Cimarron County',
                    'Muskogee County')
 
+    # The Oklahoma Statutes number sections within titles, with no chapters: the side column lists the title.
+    UNIT = ('Title',)
+
+    def printed_label(self, number: str) -> str:
+        title, section = split_number(number)
+        return f'§{title}-{section}'
+
     def fetch(self, raw: Path) -> None:
         index = self.get(INDEX).decode('utf-8', 'replace')
         titles = sorted(set(re.findall(r'CompleteTitles/os([0-9A-Z]+)\.pdf', index)), key=lambda t: (int(re.match(r'\d+', t).group(0)), t))
@@ -133,6 +162,7 @@ class Oklahoma(State):
                     printed['heading'] += ' ' + body.pop(0).strip()
                 printed['history'] = ' '.join(line.strip() for line in body if HIST.match(line.strip()))
                 printed['text'] = clean(' '.join(line for line in body if not HIST.match(line.strip())))
+                printed['paragraphs'] = paragraphs_of([line for line in body if not HIST.match(line.strip())])
                 printed['status'] = 'live'
                 if re.match(r'^(Repealed|Renumbered|Expired|Superseded)\b', printed['heading'], re.I):
                     printed['status'] = re.match(r'^(\w+)', printed['heading']).group(1).lower()
@@ -145,7 +175,9 @@ class Oklahoma(State):
                 yield Section(number=f'{title}:{section}', heading=heading_of([version['heading'] for version in live]).rstrip('.'),
                               text=' '.join(version['text'] for version in live), url=PDF.format(title) + f'#page={pages[0]}',
                               title=title, title_name=live[0]['title_name'], history=history, status=live[0]['status'],
-                              act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=enacted(live[0]['history']), extra={'pages': pages})
+                              act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=enacted(live[0]['history']), extra={'pages': pages},
+                              lines=[line for index, version in enumerate(live) for line in (['[Other version:]'] if index else []) + version['paragraphs']],
+                              path=[['Title', title, live[0]['title_name']]])
 
     def seed(self, sections: list[Section], out_csv: Path) -> dict:
         """Turn the pilot's list into this pipeline's list, with the pages the pilot found and the history this parse reads."""
