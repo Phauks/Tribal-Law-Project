@@ -109,7 +109,8 @@ export const stateCodeLink = (code: Pick<StateCode, 'name'>) => `/state-law/stat
 /** A level's anchor on its code's page: "title-7-chapter-54". */
 const anchorOf = (levels: CodeLevel[]) => levels.map((level) => slug(`${level.kind} ${level.number || level.name}`)).join('-');
 /** "Title 7", or for a level the code names without a number, its name as cited: Maryland's "Family Law Article". */
-const levelLabel = (level: CodeLevel) => (level.number ? `${level.kind} ${level.number}` : level.name ? `${level.name} ${level.kind}` : level.kind);
+const levelLabel = (level: CodeLevel) =>
+	level.number ? `${level.kind} ${level.number}` : level.name ? (level.name.endsWith(level.kind) ? level.name : `${level.name} ${level.kind}`) : level.kind;
 const shortKinds: Record<string, string> = { Article: 'Art.', Chapter: 'Ch.', Subchapter: 'Subch.', Part: 'Pt.', Subtitle: 'Subt.', Title: 'Tit.' };
 const shortLabel = (level: CodeLevel) => (level.number ? `${shortKinds[level.kind] ?? level.kind} ${level.number}` : levelLabel(level));
 /** A row's name beside its label, unless the label already is the name. */
