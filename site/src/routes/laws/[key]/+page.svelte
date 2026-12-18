@@ -19,6 +19,7 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import CodeContents from '#lib/components/code/CodeContents.svelte';
 	import CodePager from '#lib/components/code/CodePager.svelte';
+	import StatusTag from '#lib/components/code/StatusTag.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -30,7 +31,8 @@
 			? [{ label: browsed.section.label, href: browsed.section.href }, { label: browsed.collection.crumb, href: browsed.collection.path }, ...(browsed.place.focus ? [browsed.place.focus] : [])]
 			: (data.trail ?? [data.kind === 'state-statute' || data.kind === 'state-regulation' || data.kind === 'state-agency-document' ? { label: 'Library', href: '/library' } : { label: 'Federal law', href: '/laws' }])
 	);
-	const crumb = $derived(browsed ? (/No\. [\w-]+/.exec(data.citation)?.[0] ?? data.name) : data.chapter ? data.name.split('.')[0] : undefined);
+	const crumb = $derived(browsed ? (/No\. [\w-]+/.exec(data.citation)?.[0] ?? data.name) : data.statute ? data.statute.crumb : data.chapter ? data.name.split('.')[0] : undefined);
+	const relevanceLabels = { core: 'Core', incidental: 'Incidental' } as const;
 
 	/** Past this many, the nation pages wait behind a summary line. */
 	const longList = 12;
@@ -77,6 +79,57 @@
 	{/if}
 {/snippet}
 
+{#if data.statute}
+	<!-- A state statute placed in its code (src/lib/server/state-codes.ts; design/state-statute-outline, approved Dec. 18, 2026): the layout of a Title 25 section's page. -->
+	{@const statute = data.statute}
+	<InfoPage title={data.name} sources={data.sources} {trail} {crumb}>
+		<p class="section-lead">
+			<span>{data.citation}</span>
+			<StatusTag status={statute.status} />
+			{#if statute.relevance}<span class="relevance-tag relevance-{statute.relevance}">Indian law: {relevanceLabels[statute.relevance]}</span>{/if}
+		</p>
+		<p class="placed muted">In {#each statute.placed as level, index (level.link)}{#if index > 0}{' › '}{/if}<a href={level.link}>{level.label}</a>{/each}</p>
+
+		<CodePager previous={statute.previous} next={statute.next} look="line" />
+
+		<RecordBoxSections sections={data.boxSections} />
+		<ImpactAccounts accounts={data.accounts} />
+
+		<DocumentText file={data.text} identifier="law-text" name={data.name} citation={data.citation} subsections />
+
+		{#if data.readingHtml}
+			<Collapsible heading="Where to read it" identifier="where-to-read" count={data.readingCount}>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from the law's own record -->
+				<p class="law-reading">{@html data.readingHtml}</p>
+			</Collapsible>
+		{/if}
+
+		{#if data.essays.length + data.nations.length > 0}
+			<Collapsible heading="On this site" identifier="on-this-site" count={data.essays.length + data.nations.length}>
+				<dl class="summary-list">
+					{#if data.nations.length > 0}
+						<div>
+							<dt>Nation pages</dt>
+							<dd>{@render nationList()}</dd>
+						</div>
+					{/if}
+					{#if data.essays.length > 0}
+						<div>
+							<dt>Essays</dt>
+							<dd>
+								{#each data.essays as essay (essay.link)}
+									<p><a href={essay.link}>{essay.title}</a>{#if essay.where}<span class="muted">&nbsp;› {essay.where}</span>{/if}</p>
+								{/each}
+							</dd>
+						</div>
+					{/if}
+				</dl>
+			</Collapsible>
+		{/if}
+
+		<CodePager previous={statute.previous} next={statute.next} />
+	</InfoPage>
+{:else}
 <InfoPage title={data.name} lead={data.citation} glance={data.glance} panels={data.landCeded ? cededMap : undefined} sources={data.sources} {trail} {crumb} pager={browsed ? pager : undefined} status={data.stub ? stubStatus : undefined}>
 	{#if data.fullTitle}<p class="full-title muted">{data.fullTitle}</p>{/if}
 
@@ -196,6 +249,7 @@
 
 	{#if data.chapter}<CodePager previous={data.chapter.previous} next={data.chapter.next} />{/if}
 </InfoPage>
+{/if}
 
 <!-- The orders before and after this one in its list, and its place there (mockup C2-order). -->
 {#snippet pager()}
@@ -223,6 +277,41 @@
 
 	.full-title {
 		margin-top: 0;
+	}
+
+	/* A state statute's lead: its citation, status and how it bears on Native nations (as a Title 25 section's page leads). */
+	.section-lead {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.75rem;
+		margin: 0.25rem 0 0.35rem;
+		color: var(--color-ink-muted);
+		font-size: 1.1rem;
+	}
+
+	.relevance-tag {
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid var(--color-control-border);
+		border-radius: 999px;
+		padding: 0.05rem 0.45rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.relevance-core {
+		border-color: var(--color-action);
+		color: var(--color-action);
+	}
+
+	.placed {
+		margin: 0 0 0.75rem;
+	}
+
+	.placed a {
+		color: inherit;
 	}
 
 	.chapter-counts {

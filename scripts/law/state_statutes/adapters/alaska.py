@@ -21,6 +21,17 @@ def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
 
 
+def lines_of(fragment: str) -> list[str]:
+    """The section's paragraphs: the print view ends each with a line break."""
+    return [line for line in (text_of(piece) for piece in re.split(r'<br\s*/?>', fragment, flags=re.I)) if line]
+
+
+def level(kind: str, name: str) -> list[str]:
+    """["Chapter", "25", "Uniform Interstate Family Support Act"] from "Chapter 25. Uniform Interstate Family Support Act"."""
+    match = re.match(rf'{kind}\s+([0-9A-Z]+)\.\s*(.*)$', name)
+    return [kind, match.group(1), match.group(2).strip()] if match else [kind, '', name]
+
+
 class Alaska(State):
     STATE = 'AK'
     NAME = 'Alaska'
@@ -36,6 +47,9 @@ class Alaska(State):
                     'regional corporation', 'village corporation', 'Alaska Native Claims Settlement', 'ANCSA', 'Eskimo')
     PLACE_NAMES = ('Haida Gwaii', 'Aleutian Islands', 'Aleutians East', 'Aleutians West', 'Aleutian Chain', 'Aleutian', 'Annette Island Reserve airport')
     WORKERS = 3
+
+    def printed_label(self, number: str) -> str:
+        return f'Sec. {number}'
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -55,12 +69,12 @@ class Alaska(State):
             def finish():
                 if current is None:
                     return None
-                number, heading, names, body = current
+                number, heading, names, body, path = current
                 text = text_of(body)
                 gone = r'^\[?(?:Repealed|Renumbered|Reserved|Expired|Omitted)\b'
                 status = 'repealed' if re.match(gone, heading, re.I) or re.match(r'^\[(?:Repealed|Renumbered)', text, re.I) else ('reserved' if not text else 'live')
                 return Section(number=number, heading=heading, text=text, url=f'{BASE}#{number}', title='.'.join(number.split('.')[:2]),
-                               title_name=names, status=status)
+                               title_name=names, status=status, lines=lines_of(body), path=path)
 
             for index, piece in enumerate(pieces):
                 if index % 2 == 0:
@@ -84,7 +98,8 @@ class Alaska(State):
                 match = re.search(r'Sec\.\s*([0-9A-Z.]+?)\.\s+(.*?)</b>', piece, re.S)
                 heading = text_of(match.group(2)).rstrip('.') if match else ''
                 names = ' / '.join(name for name in (title_name, chapter_name, article_name) if name)
-                current = [match.group(1), heading, names, ''] if match else None
+                path = [level(kind, name) for kind, name in (('Title', title_name), ('Chapter', chapter_name), ('Article', article_name)) if name]
+                current = [match.group(1), heading, names, '', path] if match else None
             section = finish()
             if section and section.number not in seen:
                 yield section
