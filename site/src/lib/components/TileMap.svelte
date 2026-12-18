@@ -117,6 +117,7 @@
 		year,
 		cessions = $bindable(false),
 		cessionsShown,
+		cessionChosen,
 		cessionsAlways = false,
 		remembersCessions = true,
 		cessionsBounds,
@@ -151,6 +152,8 @@
 		cessions?: boolean;
 		/** Only these cessions, by Royce's number: a nation's page shows the cessions that name it. */
 		cessionsShown?: string[];
+		/** The cession the reader opened, by Royce's number: the map draws it alone, whatever the year, rather than every cession of its year (Trevor, Dec. 18, 2026). */
+		cessionChosen?: string;
 		/** A treaty's page: its cessions are always drawn, whatever the year, with no switch and no land areas (mockup 7). */
 		cessionsAlways?: boolean;
 		/** Whether the cessions switch is remembered on the device for the other maps; the Land Cessions page always draws them, so it leaves the reader's choice alone. */
@@ -345,7 +348,7 @@
 	// A new base map or switch redraws the map's layers on the same map, as changing the view does.
 	let styledWith = '';
 	$effect(() => {
-		const wanted = `${baseMap} ${outlines} ${drawsCessions} ${year} ${statesBy} ${cessionsShown?.join(',')} ${JSON.stringify(layerSwitches ?? {})} ${journeys ? `${journeys.chosen} ${journeys.year} ${journeys.scale} ${journeys.lines.map((line) => line.id).join(',')}` : ''}`;
+		const wanted = `${baseMap} ${outlines} ${drawsCessions} ${year} ${statesBy} ${cessionsShown?.join(',')} ${cessionChosen} ${JSON.stringify(layerSwitches ?? {})} ${journeys ? `${journeys.chosen} ${journeys.year} ${journeys.scale} ${journeys.lines.map((line) => line.id).join(',')}` : ''}`;
 		if (!ready || !map) return;
 		if (styledWith === '') styledWith = wanted;
 		if (wanted === styledWith) return;
@@ -859,10 +862,11 @@
 		// Royce's land cessions (historic maps mockup A), under the land areas: light for land ceded by the slider's year, dark for land ceded in it, with Royce's numbers once zoomed in. A treaty's page draws its own cessions dark.
 		if (drawsCessions) {
 			const cessionColor = token('timeline-treaty');
-			const byYear: FilterSpecification[] = cessionsAlways || year === undefined ? [] : [['<=', ['get', 'year'], year]];
-			const only: FilterSpecification[] = cessionsShown ? [['in', ['get', 'royce'], ['literal', cessionsShown]]] : [];
+			// A cession the reader opened is drawn alone and dark (Trevor, Dec. 18, 2026: choosing one showed every cession of its year).
+			const byYear: FilterSpecification[] = cessionsAlways || cessionChosen !== undefined || year === undefined ? [] : [['<=', ['get', 'year'], year]];
+			const only: FilterSpecification[] = cessionChosen !== undefined ? [['==', ['get', 'royce'], cessionChosen]] : cessionsShown ? [['in', ['get', 'royce'], ['literal', cessionsShown]]] : [];
 			const filter = ['all', ...byYear, ...only] as FilterSpecification;
-			const inThisYear: ExpressionSpecification | boolean = cessionsAlways ? true : year === undefined ? false : ['==', ['get', 'year'], year];
+			const inThisYear: ExpressionSpecification | boolean = cessionsAlways || cessionChosen !== undefined ? true : year === undefined ? false : ['==', ['get', 'year'], year];
 			// Above a view's shades of states or regions, so it shows on every view, and under the land areas.
 			const landFill = fills.findIndex((layer) => layer.id === 'land-areas');
 			fills.splice(landFill === -1 ? fills.length : landFill, 0, { id: 'cession-fills', type: 'fill', source: 'cessions', 'source-layer': 'cessions', filter, paint: { 'fill-color': hovered(cessionColor), 'fill-opacity': ['case', inThisYear, 0.7, 0.22] } } as LayerSpecification);

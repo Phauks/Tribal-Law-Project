@@ -25,7 +25,7 @@
 	import MapIcon from '@lucide/svelte/icons/map';
 	import MapPin from '@lucide/svelte/icons/map-pin';
 	import ViewSwitch from '#lib/components/ViewSwitch.svelte';
-	import { censusYearFor, cessionLines, readCessionsSwitch, type CessionDetail } from '#lib/historic-map.ts';
+	import { censusYearFor, cessionLines, cessionNeighbors, readCessionsSwitch, type CessionDetail } from '#lib/historic-map.ts';
 	import { reservation1909Panel } from '#lib/map-history.ts';
 	import type { PageProps } from './$types';
 	import { sendProblem } from '#lib/problem-reports.ts';
@@ -291,14 +291,12 @@
 		if (anchor.startsWith('cession-')) {
 			cessionsOn = true;
 			await loadCessions();
-			const cession = cessionList?.find((entry) => `cession-${entry.royce}` === anchor);
-			if (cession?.dates[0]) year = Number(cession.dates[0].slice(0, 4));
 			const shownView = new URLSearchParams(location.search).get('view');
 			if (shownView && views.some((entry) => entry.key === shownView)) {
 				await loadView(shownView as NationsMapView);
 				showView(shownView as NationsMapView);
 			}
-			if (cession) void select(anchor);
+			void openCession(anchor.slice('cession-'.length), { show: true });
 			return;
 		}
 		let target = anchor ? document.getElementById(anchor) : null;
@@ -528,9 +526,39 @@
 		if (key.startsWith('/nations/')) key = `nation:${key.slice('/nations/'.length)}`;
 		if (key.startsWith('cession-')) await loadCessions();
 		preview = key;
-		if (!key.startsWith('nation:') && location.hash !== `#${key}`) history.replaceState(history.state, '', `#${key}`);
+		// A cession named as ?cession= gives way to the one now open, so the address names the one shown.
+		const search = new URLSearchParams(location.search);
+		const named = search.has('cession');
+		search.delete('cession');
+		const query = search.size > 0 ? `?${search}` : '';
+		if (!key.startsWith('nation:') && (location.hash !== `#${key}` || named)) history.replaceState(history.state, '', `${location.pathname}${query}#${key}`);
 		await tick();
 		await detailsPanel?.focus();
+	}
+
+	/** The cession open in the details, which the map draws alone (Trevor, Dec. 18, 2026). */
+	const openRoyce = $derived(preview?.startsWith('cession-') ? preview.slice('cession-'.length) : undefined);
+	/** Where the open cession stands among all of them, earliest first, for the arrows in its details. */
+	const openNeighbors = $derived(openRoyce && cessionList ? cessionNeighbors(cessionList, openRoyce) : undefined);
+	/** The map goes to a cession once it can: an address that names one is read before the map is ready. */
+	let boundsWanted = $state<[number, number, number, number] | undefined>();
+	$effect(() => {
+		if (!tileMapReady || !boundsWanted || !tileMap) return;
+		const bounds = boundsWanted;
+		boundsWanted = undefined;
+		void tick().then(() => tileMap?.showBounds(bounds, roomOnMap()));
+	});
+
+	/** Opens a cession: the timeline goes to the year it was made, and the map draws it alone; with show, the map goes to it too. */
+	async function openCession(royce: string, options: { show?: boolean } = {}): Promise<void> {
+		cessionsOn = true;
+		await loadCessions();
+		const cession = cessionList?.find((entry) => entry.royce === royce);
+		if (!cession) return;
+		if (cession.dates[0]) year = Number(cession.dates[0].slice(0, 4));
+		chosenFeature = undefined;
+		await select(`cession-${royce}`);
+		if (options.show && cession.bounds) boundsWanted = cession.bounds;
 	}
 
 	/** A shape on a history layer opens its details; it has no row, so it is not kept in the address. */
@@ -739,7 +767,8 @@
 					}}
 					{year}
 					bind:cessions={cessionsOn}
-					oncession={(royce) => void select(`cession-${royce}`)}
+					oncession={(royce) => void openCession(royce)}
+					cessionChosen={openRoyce}
 					layerSwitches={layers}
 				statesBy={statesColor}
 					onfeature={(feature) => void chooseFeature(feature)}
@@ -1011,7 +1040,9 @@
 			{/if}
 		{/if}
 		{#if cessionsOn}
-			{#if pastShown}
+			{#if openRoyce}
+				<li><span class="swatch cession-in" aria-hidden="true"></span>Royce cession {openRoyce}</li>
+			{:else if pastShown}
 				<li><span class="swatch cession-by" aria-hidden="true"></span>Ceded by {shownYear}</li>
 				<li><span class="swatch cession-in" aria-hidden="true"></span>Ceded in {shownYear}</li>
 			{:else}
@@ -1041,6 +1072,13 @@
 			image={detail?.image ? { src: detail.image.src, alt: `${detail.image.kind} of ${shownPreview.title}` } : undefined}
 			contact={detail ? [detail.website, detail.address, detail.phone, detail.email].filter((entry) => entry !== undefined) : []}
 			back={{ label: 'Close', onclick: () => void closeDetails(current) }}
+			steps={openNeighbors
+				? {
+						position: `${openNeighbors.position.toLocaleString('en-US')} of ${openNeighbors.count.toLocaleString('en-US')}`,
+						previous: openNeighbors.previous ? { label: `Royce cession ${openNeighbors.previous.royce}`, onclick: () => void openCession(openNeighbors.previous!.royce, { show: true }) } : undefined,
+						next: openNeighbors.next ? { label: `Royce cession ${openNeighbors.next.royce}`, onclick: () => void openCession(openNeighbors.next!.royce, { show: true }) } : undefined
+					}
+				: undefined}
 		/>
 	{/if}
 {/snippet}
