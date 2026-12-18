@@ -135,14 +135,18 @@ const column = '.sidebar-wide .local-column';
 	await federal.locator('summary').hover();
 	await page.waitForTimeout(100);
 	check(!(await isOpen(nations)) && (await isOpen(federal)), 'Moving to another section does not switch menus');
-	await page.mouse.move(640, 760);
+	// Below the open menu, wherever its longest column ends.
+	const panel = await federal.locator('.menu-panel').boundingBox();
+	const outside = Math.ceil(panel.y + panel.height) + 15;
+	check(outside < 800, 'The Federal Law menu runs past the bottom of a 1280 by 800 window');
+	await page.mouse.move(640, Math.min(outside, 799));
 	await page.waitForTimeout(600);
 	check(!(await isOpen(federal)), 'The menu stays open after the mouse leaves it');
 	// From the keyboard: Enter opens, the mouse leaving does not close it, Escape does.
 	await federal.locator('summary').focus();
 	await page.keyboard.press('Enter');
 	check(await isOpen(federal), 'Enter does not open the menu');
-	await page.mouse.move(640, 700);
+	await page.mouse.move(640, Math.min(outside, 799));
 	await page.waitForTimeout(600);
 	check(await isOpen(federal), 'A menu opened from the keyboard closed when the mouse moved');
 	await page.keyboard.press('Escape');
