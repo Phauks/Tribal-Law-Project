@@ -606,6 +606,15 @@ export type { StoryRecord } from '../story-visibility.ts';
  */
 const neverServedTopics = new Set(['westlaw', 'articles']);
 
+/**
+ * The keys a copy may be served at. Besides letters, digits and . _ / -, a key may hold the spaces, apostrophes,
+ * parentheses, ampersands, commas and square brackets of the file names publishers gave, such as the Bureau of Indian
+ * Affairs' "508 Compliant 2016.08.22 Eastern Shoshone Tribal State Gaming Compact.pdf": 506 compacts and three
+ * opinions were kept but never served for their names (Dec. 18, 2026). A key never starts with anything but a letter or
+ * digit, and never holds a ".." folder.
+ */
+const servableKey = /^[a-z0-9][a-z0-9._/ '()&,[\]-]*$/i;
+
 let indexedCopyCache: PublicCopy[] | undefined;
 let publicCopyCache: PublicCopy[] | undefined;
 
@@ -658,10 +667,10 @@ function indexedCopies(): PublicCopy[] {
 					!neverServedTopics.has(row.key.split('/')[0]) &&
 					!neverServedTopics.has(row.topic) &&
 					// A text taken from a served scan is kept apart (scanTextCopies); the other extracts are private working copies.
-					(!row.derived_from || (row.media_type === 'text/plain' && /^[a-z0-9][a-z0-9._/-]*$/i.test(row.derived_from))) &&
+					(!row.derived_from || (row.media_type === 'text/plain' && servableKey.test(row.derived_from))) &&
 					servedMediaTypes.has(row.media_type) &&
 					/^[0-9a-f]{64}$/.test(row.sha256) &&
-					/^[a-z0-9][a-z0-9._/-]*$/i.test(row.key) &&
+					servableKey.test(row.key) &&
 					!row.key.split('/').includes('..')
 			)
 			.map((row) => ({
