@@ -124,9 +124,9 @@
 		<p class="side">
 			{@render voteIcon(group.vote)}
 			<span
-				><b>{voteLabels[group.vote]}</b>{#if group.vote === 'majority' || group.vote === 'dissent'}{' '}<span class="muted">{group.votes.length}</span>{/if}
-				·{#each group.votes as vote, index (vote.person)}{index > 0 ? ',' : ''}
-					{vote.name}{#if vote.opinion}{' '}<span class="muted">({vote.opinion})</span>{/if}{/each}</span
+				><b>{voteLabels[group.vote]}</b>{#if group.vote === 'majority' || group.vote === 'dissent'}{' '}<span class="muted">{group.votes.length}</span>{/if}<span class="visually-hidden">:</span><span class="names"
+					>{#each group.votes as vote, index (vote.person)}{index > 0 ? ', ' : ''}{vote.name}{#if vote.opinion}{' '}<span class="muted">({vote.opinion})</span>{/if}{/each}</span
+				></span
 			>
 		</p>
 	{/each}
@@ -150,13 +150,15 @@
 		inset: auto;
 		margin: 0;
 		max-width: calc(100vw - 16px);
-		padding: var(--space-2) var(--space-3);
+		/* Room to read (Trevor, Dec. 18, 2026: "need better spacing"; design/justice-vote-colors/new-card-*). */
+		padding: var(--space-3) var(--space-4) var(--space-2);
 		border: 1px solid var(--color-control-border);
 		border-radius: var(--radius-panel);
 		background: var(--color-surface-raised);
 		box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 18%, transparent);
 		color: var(--color-ink);
 		font-size: var(--font-size-small);
+		line-height: 1.5;
 		text-align: left;
 		overflow: visible;
 	}
@@ -201,22 +203,28 @@
 	}
 
 	.title {
-		margin: var(--space-1) 0 2px;
+		margin: var(--space-2) 0 var(--space-1);
 		font-size: var(--font-size-body);
-		line-height: 1.35;
+		line-height: 1.4;
 	}
 
 	.outcome {
-		margin-bottom: var(--space-2);
+		margin-bottom: var(--space-3);
 		color: var(--color-ink-muted);
 	}
 
+	/* Each side's mark and name, then its Justices on their own lines below. */
 	.side {
 		display: grid;
-		grid-template-columns: 18px 1fr;
-		gap: 0 4px;
-		margin-top: 4px;
-		line-height: 1.45;
+		grid-template-columns: 16px 1fr;
+		gap: 0 var(--space-2);
+		margin-top: var(--space-3);
+		line-height: 1.55;
+	}
+
+	.names {
+		display: block;
+		margin-top: 2px;
 	}
 
 	.side b {
@@ -230,7 +238,7 @@
 	}
 
 	.vote-icon {
-		margin-top: 3px;
+		margin-top: 4px;
 		overflow: visible;
 	}
 
@@ -262,8 +270,8 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-1);
-		margin-top: var(--space-2);
-		padding-top: var(--space-1);
+		margin-top: var(--space-3);
+		padding-top: var(--space-2);
 		border-top: 1px solid var(--color-line);
 	}
 

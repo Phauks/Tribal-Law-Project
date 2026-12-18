@@ -6,6 +6,7 @@
  * Runs at build time only.
  */
 import { readableDate } from '../readable-date.ts';
+import { voteSide, type VoteSide } from '../vote-side.ts';
 import type { CitationMark } from '../citation-marks.ts';
 import type { ChartCase } from '../bench-chart.ts';
 import { casePreviewList } from './case-previews.ts';
@@ -68,6 +69,8 @@ export interface CaseOpinion {
 	qualifier?: string;
 	/** A vote the report notes with no opinion written, such as "Mr. Justice Harlan dissented." Not counted as an opinion. */
 	unwritten?: true;
+	/** The side the Justice took, for the colored tag (vote-side.ts). */
+	side: VoteSide;
 }
 
 export interface CourtCase {
@@ -154,7 +157,7 @@ export function caseOpinions(key: string, bench: CaseBench, decided?: string): C
 	const justices = bench.justices ?? [];
 	const opinions: CaseOpinion[] = [];
 	if (bench.decision_type === 'per curiam' && !justices.some((justice) => opinionKinds[justice.opinion ?? '']?.column === 'court')) {
-		opinions.push({ justice: 'Per curiam', fullName: 'Per curiam', column: 'court' });
+		opinions.push({ justice: 'Per curiam', fullName: 'Per curiam', column: 'court', side: 'majority' });
 	}
 	for (const justice of justices) {
 		if (!justice.opinion) continue;
@@ -162,12 +165,12 @@ export function caseOpinions(key: string, bench: CaseBench, decided?: string): C
 			throw new Error(`content/sources ${key}: no column for the opinion type "${justice.opinion}"; add it to opinionKinds`);
 		}
 		const kind = opinionKinds[justice.opinion];
-		if (kind) opinions.push({ justice: surname(justice.name), fullName: justice.name, link: link(justice.name), ...kind });
+		if (kind) opinions.push({ justice: surname(justice.name), fullName: justice.name, link: link(justice.name), ...kind, side: voteSide(justice.vote, justice.opinion) });
 	}
 	const minority = justices.filter((justice) => justice.vote === 'minority');
 	if (bench.decision_type !== 'equally divided Court' && !minority.some((justice) => justice.opinion)) {
 		for (const justice of minority) {
-			opinions.push({ justice: surname(justice.name), fullName: justice.name, link: link(justice.name), column: 'dissenting', qualifier: 'without an opinion', unwritten: true });
+			opinions.push({ justice: surname(justice.name), fullName: justice.name, link: link(justice.name), column: 'dissenting', qualifier: 'without an opinion', unwritten: true, side: 'dissent' });
 		}
 	}
 	return opinions.sort((first, second) => columnOrder.indexOf(first.column) - columnOrder.indexOf(second.column));

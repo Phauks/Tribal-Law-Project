@@ -39,6 +39,7 @@ import type { OutlineItem, PageFamily, PageOutline } from '../site-sections.ts';
 import { eras, type Era } from '../timeline.ts';
 import { presidentDocuments, termsOf, treatyDates, type PresidentDocument, type TermCase } from './president-documents.ts';
 import { capitalized } from '#lib/word-forms.ts';
+import { voteSide, type VoteSide } from '../vote-side.ts';
 
 interface FactItem {
 	label?: string;
@@ -80,7 +81,7 @@ export interface PersonCase {
 	courtLink?: string;
 	vote?: string;
 	/** What each person on this page did: "Marshall: opinion of the Court". */
-	parts: { name: string; link: string; part: string; wrote: boolean }[];
+	parts: { name: string; link: string; part: string; wrote: boolean; side: VoteSide }[];
 }
 
 export interface JusticePage {
@@ -181,20 +182,21 @@ const opinionWords: Record<string, string> = {
 const written = new Set(Object.keys(opinionWords).filter((kind) => !['concurrence in the result without opinion', 'joining the dissent in part'].includes(kind)));
 
 /** A Justice's part in one case, from the record's vote and opinion. */
-function partIn(entry: BenchEntry, bench: CaseBench): { part: string; wrote: boolean } {
+function partIn(entry: BenchEntry, bench: CaseBench): { part: string; wrote: boolean; side: VoteSide } {
+	const side = voteSide(entry.vote, entry.opinion);
 	if (entry.opinion) {
 		if (!(entry.opinion in opinionWords)) throw new Error(`No words for the opinion type "${entry.opinion}"; add it to opinionWords`);
-		return { part: opinionWords[entry.opinion], wrote: written.has(entry.opinion) };
+		return { part: opinionWords[entry.opinion], wrote: written.has(entry.opinion), side };
 	}
 	if (entry.vote === 'majority') {
-		return { part: bench.decision_type === 'per curiam' ? 'Joined the per curiam opinion' : 'Joined the majority', wrote: false };
+		return { part: bench.decision_type === 'per curiam' ? 'Joined the per curiam opinion' : 'Joined the majority', wrote: false, side };
 	}
 	if (entry.vote === 'minority') {
 		const anyone = bench.justices?.some((other) => other.vote === 'minority' && other.opinion);
-		return { part: anyone ? 'Joined the dissent' : 'Dissented, without an opinion', wrote: false };
+		return { part: anyone ? 'Joined the dissent' : 'Dissented, without an opinion', wrote: false, side };
 	}
-	if (entry.vote === 'not recorded') return { part: 'Vote not recorded', wrote: false };
-	return { part: 'Took no part', wrote: false };
+	if (entry.vote === 'not recorded') return { part: 'Vote not recorded', wrote: false, side };
+	return { part: 'Took no part', wrote: false, side };
 }
 
 const endingWords: Record<string, string> = {
