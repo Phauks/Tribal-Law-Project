@@ -138,6 +138,8 @@
 		cell?: Snippet<[TableRow, TableColumn]>;
 		/** Shown in place of the default message when a search finds nothing; gets the search text. */
 		empty?: Snippet<[string]>;
+		/** Drawn under the title row, right above the table, such as the key to the vote tags in the Supreme Court tables (VoteKey.svelte). */
+		legend?: Snippet;
 		/** Puts a filter on the header of each column marked filterable or searchable. */
 		filters?: boolean;
 		/** Names the downloaded files: this, plus .csv or .xlsx. */
@@ -181,6 +183,7 @@
 		rowName = ['row', 'rows'],
 		cell,
 		empty,
+		legend,
 		filters = false,
 		download,
 		shareable = false,
@@ -509,6 +512,8 @@
 		</li>
 	</ul>
 {/if}
+
+{@render legend?.()}
 
 <div class="table-scroll" role="region" aria-label={label} data-print-part="tables" {@attach keyboardScroll}>
 	<table id={identifier} class:steady-columns={steady} style:--steady-least={steady ? `${steady.least}em` : undefined}>

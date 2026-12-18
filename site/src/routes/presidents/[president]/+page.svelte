@@ -18,6 +18,8 @@
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
+	import VoteKey from '#lib/components/VoteKey.svelte';
+	import VoteTag from '#lib/components/VoteTag.svelte';
 	import { readableDate } from '#lib/readable-date.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import type { PageProps } from './$types';
@@ -194,6 +196,7 @@
 	{#if data.cases.length > 0}
 		<Collapsible class="president-section" heading="Cases heard by Justices he appointed" identifier="cases-heading" count={data.cases.length}>
 			<DataTable identifier="cases-{data.key}" label="Table: cases on this site in which Justices appointed by {data.name} took part" columns={caseColumns} rows={caseRows} rowName={['case', 'cases']} download="{data.key}-cases">
+				{#snippet legend()}<VoteKey />{/snippet}
 				{#snippet cell(row, column)}
 					{@const item = caseByKey.get(row.key)}
 					{#if item && column.key === 'name'}
@@ -201,7 +204,7 @@
 					{:else if item}
 						<ul class="parts">
 							{#each item.parts as part (part.link)}
-								<li><a href={part.link}>{part.name}</a>{' '}<span class="muted">({part.part[0].toLowerCase() + part.part.slice(1)})</span></li>
+								<li><VoteTag side={part.side} wrote={part.wrote}><a href={part.link}>{part.name}</a>{' '}<span class="muted">({part.part[0].toLowerCase() + part.part.slice(1)})</span></VoteTag></li>
 							{/each}
 						</ul>
 					{/if}
