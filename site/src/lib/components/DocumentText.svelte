@@ -11,8 +11,9 @@
 	- Its header names the file: its format by extension, its pages and size,
 	  the date the copy was made and how far its words can be trusted, then
 	  icon buttons to find in the document, open the file in a new tab,
-	  download it (the original byte for byte, or the reading version as .md
-	  or .html) and ask for it to be removed or redacted.
+	  download it (the original byte for byte, the scan beside the text as a
+	  PDF, or the reading version as .md or .html) and ask for it to be
+	  removed or redacted.
 	- Its toolbar, where it applies: View (Text, Scan or Both, when a scan of
 	  the same document is kept), Lines (As printed or Flowing, when the copy
 	  keeps the printed lines; Flowing on phones) and Text size.
@@ -424,10 +425,25 @@
 						{#if menuOpen}
 							<span class="download-menu" role="group" aria-label="Download">
 								<span class="menu-group">The copy we keep</span>
-								<a class="menu-row menu-original" href={file.file} download={file.name}>
+								<!-- A text taken from the scan's words is ours, so the scan is the file as published. -->
+								<a class="menu-row" class:menu-original={!file.fromScan} href={file.file} download={file.name}>
 									<span class="format">{file.extension}</span>
-									<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									{#if file.fromScan}
+										<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									{:else}
+										<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									{/if}
 								</a>
+								{#if file.scan}
+									<a class="menu-row" class:menu-original={file.fromScan} href={file.scan.file} download={file.scan.name}>
+										<span class="format">.pdf</span>
+										{#if file.fromScan}
+											<span>Original file{#if file.scan.size}, {file.scan.size}{/if}<small>The scan, exactly as published, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+										{:else}
+											<span>Scan{#if file.scan.pages}, {file.scan.pages.toLocaleString('en-US')} {file.scan.pages === 1 ? 'page' : 'pages'}{/if}{#if file.scan.size}, {file.scan.size}{/if}<small>The printed pages shown beside the text, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+										{/if}
+									</a>
+								{/if}
 								{#if file.reading}
 									<span class="menu-group">Our reading version</span>
 									<a class="menu-row" href="{file.reading.path}.md" download="{file.reading.name}.md">
@@ -692,6 +708,12 @@
 	.menu-row:hover,
 	.menu-original {
 		background: var(--color-surface);
+	}
+
+	/* The format tag keeps its extension on one line, however long the words beside it. */
+	.menu-row .format {
+		flex: none;
+		white-space: nowrap;
 	}
 
 	.menu-row small {
