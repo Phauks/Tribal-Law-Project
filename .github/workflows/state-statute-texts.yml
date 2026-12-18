@@ -1,7 +1,8 @@
 # Reads whole state codes again on a GitHub runner, for each state's section texts with their line breaks and the code's
 # outline (scripts/law/state_statutes/texts.py run <state> --full --no-upload). A whole code takes longer than a cloud
 # session's two hours for many states, and some states' sites refuse cloud sessions. Runs when a branch other than main
-# changes research/state-statutes/texts-request.json ({"states": ["AK", "DE"]}), or by hand. Uses no secrets.
+# changes research/state-statutes/texts-request.json ({"states": ["AK", "DE"]}, with "raw": true to return the downloaded code too,
+# for working on an adapter in a session that the state's site refuses), or by hand. Uses no secrets.
 #
 # Each state comes back as an artifact kept for three days: its outline (content/law/state-codes/<state>.json), its texts
 # and rows.json. A cloud session with the bucket keys then runs `texts.py upload <state>` and `texts.py index`, and commits
@@ -23,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       states: ${{ steps.list.outputs.states }}
+      raw: ${{ steps.list.outputs.raw }}
     steps:
       - uses: actions/checkout@v5
       - id: list
@@ -30,7 +32,9 @@ jobs:
         run: |
           if [ -f research/state-statutes/texts-request.json ]; then
             echo "states=$(python3 -c "import json; print(json.dumps(json.load(open('research/state-statutes/texts-request.json')).get('states', [])))")" >> "$GITHUB_OUTPUT"
+            echo "raw=$(python3 -c "import json; print(str(json.load(open('research/state-statutes/texts-request.json')).get('raw', False)).lower())")" >> "$GITHUB_OUTPUT"
           else
+            echo "raw=false" >> "$GITHUB_OUTPUT"
             echo "states=[]" >> "$GITHUB_OUTPUT"
           fi
 
@@ -41,7 +45,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 20
       matrix:
         state: ${{ fromJSON(needs.plan.outputs.states) }}
     steps:
@@ -64,6 +68,7 @@ jobs:
           state=$(echo "${{ matrix.state }}" | tr '[:upper:]' '[:lower:]')
           cp "content/law/state-codes/${state}.json" out/ 2>/dev/null || true
           if [ -d "work/${state}" ]; then tar -czf "out/${state}-texts.tar.gz" -C work --exclude="${state}/raw" "${state}"; fi
+          if [ "${{ needs.plan.outputs.raw }}" = "true" ] && [ -d "work/${state}/raw" ]; then tar -czf "out/${state}-raw.tar.gz" -C work "${state}/raw"; fi
           ls -la out
       - uses: actions/upload-artifact@v4
         if: always()
