@@ -69,6 +69,22 @@ class Nebraska(State):
         failed = self.download_all(pairs)
         print(f'NE: {len(pairs)} section pages, {len(failed)} failed', *failed[:10])
 
+    REFERENCE = (r'\bsections? (\d+[A-Z]?-\d+(?:,\d+)?(?:\.\d+)*)\b', BASE + 'statutes.php?statute={number}')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
+    @staticmethod
+    def levels(chapter: str, name: str, number: str) -> list[list[str]]:
+        """The chapter, and the article its number holds: 43-1503 is in article 15, 43-2,101 in article 2, 43-101 in article 1. The
+        Legislature's pages print no article names."""
+        rest = number.split('-', 1)[1] if '-' in number else ''
+        whole = rest.split(',')[0] if ',' in rest else rest.split('.')[0][:-2]
+        levels = [['Chapter', chapter, capitals(name)]]
+        if whole.isdigit():
+            levels.append(['Article', str(int(whole)), ''])
+        return levels
+
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
         for row in json.loads((raw / 'chapters.json').read_text()):
@@ -81,7 +97,8 @@ class Nebraska(State):
                 url = f'{BASE}statutes.php?statute={number}'
                 heading = catchline.rstrip('.').strip()
                 if GONE.match(catchline):
-                    yield Section(number=number, heading=heading, text='', url=url, title=chapter, title_name=title_name, status='repealed')
+                    yield Section(number=number, heading=heading, text='', url=url, title=chapter, title_name=title_name, status='repealed',
+                                  path=self.levels(chapter, row['name'], number))
                     continue
                 path = raw / 'sections' / f'{number}.html'
                 if not path.exists():
@@ -93,8 +110,10 @@ class Nebraska(State):
                 main = body[:source.start()] if source else re.split(r'<div class="(?:cross|annotation)', body)[0]
                 main = re.sub(r'^\s*<strong>.*?</strong>', '', main, count=1, flags=re.S)
                 text = text_of(main)
+                lines = [line for line in (text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', main, re.S)) if line]
                 law = LAW.match(history)
                 yield Section(number=number, heading=heading, text=text, url=url, title=chapter, title_name=title_name, history=history,
+                              lines=lines or [text], path=self.levels(chapter, row['name'], number),
                               act=(f'{law.group(1)}-LB{law.group(2)}' if law.group(2) else f'{law.group(1)}-c{law.group(3)}') if law else '', enacted=[int(law.group(1))] if law else None)
 
 

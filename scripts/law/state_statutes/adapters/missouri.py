@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import name_case, Section, clean
 
 SITE = 'https://revisor.mo.gov'
 STOP_AFTER = 25  # failures in a row before a run stops asking (the site's block page answers every request)
@@ -95,8 +95,33 @@ class Missouri(State):
         if misses[0] >= STOP_AFTER:
             print(f'MO: stopped after {STOP_AFTER} failures in a row; the site may be blocking this machine')
 
+    def outline(self, raw: Path) -> dict[str, list[list[str]]]:
+        """Each chapter's title and name, from the home page's list of titles ("II SOVEREIGNTY, JURISDICTION AND EMBLEMS", then its
+        chapters "7 Boundaries ..."), kept in raw/home.html."""
+        path = raw / 'home.html'
+        if not path.exists():
+            path.write_bytes(self.get(SITE + '/main/Home.aspx'))
+        page = path.read_text(errors='replace')
+        out = {}
+        for block in re.findall(r'<details.*?</details>', page, re.S):
+            title = re.search(r'<summary>.*?</span>\s*<span[^>]*>\s*([IVXLC]+)\s+(.*?)</span>', block, re.S)
+            if not title:
+                continue
+            for chapter, name in re.findall(r'OneChapter\.aspx\?chapter=([0-9A-Za-z]+)"[^>]*>\s*[0-9A-Za-z]+\s+(.*?)</a>', block, re.S):
+                out[chapter] = [['Title', title.group(1), name_case(text_of(title.group(2)))], ['Chapter', chapter, text_of(name)]]
+        return out
+
+    def section_label(self, number: str) -> str:
+        return f'§ {number}'
+
+    def printed_label(self, number: str) -> str:
+        return number
+
+    REFERENCE = (r'\bsections? (\d+[A-Z]?\.\d+)\b', SITE + '/main/OneSection.aspx?section={number}')
+
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
+        outline = self.outline(raw)
         for row in json.loads((raw / 'sections.json').read_text()):
             number = row['number']
             if number in seen:
@@ -115,6 +140,8 @@ class Missouri(State):
             body = body[body.find('<div class="norm"'):] if '<div class="norm"' in body else body
             heading = row['heading'].rstrip('.').strip()
             text = text_of(body)
+            paragraphs = [text_of(p) for p in re.findall(r'<p class="norm">(.*?)</p>', body, re.S)]
+            paragraphs = [p for p in paragraphs if p]
             # Take the number and catchline off the front: "21.010. Meeting of the general assembly. — The general assembly ..."
             text = re.sub(r'^' + re.escape(number) + r'\.\s*', '', text)
             # A catchline may hold dashes of its own ("... by director, when — purposes of corporation. — 1. The director ..."), and the
@@ -130,7 +157,12 @@ class Missouri(State):
             act = ''
             if law and law.group(3):
                 act = f"{law.group(1)}-{(law.group(2) or '')}{re.sub(r'[^A-Za-z0-9]', '', law.group(3))}"
+            # The paragraphs as printed, the first without the number and catchline that the text leaves out too.
+            if paragraphs and text:
+                at = paragraphs[0].find(text[:40])
+                paragraphs[0] = paragraphs[0][at:] if at >= 0 else paragraphs[0]
             yield Section(number=number, heading=heading, text=text, url=url, title=row['chapter'], title_name=row['title_name'], history=history,
+                          lines=paragraphs if text else [], path=outline.get(row['chapter'], [['Chapter', row['chapter'], '']]),
                           status=status, act=act, enacted=[int(law.group(1))] if law else None)
 
 
