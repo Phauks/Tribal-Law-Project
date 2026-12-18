@@ -226,7 +226,7 @@ const fixedGroups: Record<string, string> = {
 	...Object.fromEntries(claimsVolumeRanges.map((range) => [claimsSlug(range), `Indian Claims Commission decisions, volumes ${range[0]} to ${range[1]}`])),
 	'united-states-code': 'United States Code sections',
 	'code-of-federal-regulations': 'Code of Federal Regulations',
-	'executive-orders': 'Executive orders and proclamations',
+	'executive-orders': 'Executive orders, proclamations, and memoranda',
 	treaties: 'Treaties',
 	'recognition-lists': 'Lists of federally recognized nations',
 	'indian-affairs-manual': 'Indian Affairs Manual',
