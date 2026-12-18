@@ -851,9 +851,10 @@ export const collections: Collection[] = [
 		identifier: 'historic-maps', search: { group: 'reference', label: 'Historic map' },
 		title: 'Historic Maps',
 		group: 'Reference',
+		// Each map opens its own page, with its citation, size and SHA-256 around the scan, not the bare JPEG (Trevor, Dec. 18, 2026: "all files should get there own page").
 		items: () => [
-			...[...royceSheets().values()].map((sheet) => ({ title: `Royce’s map: ${sheet.name}`, href: sheet.image, year: 1899 })),
-			...historicMapScans().map((map) => ({ title: map.title, href: map.images[0].image, year: map.year ?? undefined }))
+			...[...royceSheets().values()].map((sheet) => ({ title: `Royce’s map: ${sheet.name}`, href: sheet.page, year: 1899 })),
+			...historicMapScans().map((map) => ({ title: map.title, href: map.images[0].page, year: map.year ?? undefined }))
 		],
 		breakdown: () => [counted(royceSheets().size, 'sheet', 'sheets') + ' of Royce’s 1899 atlas', counted(historicMapScans().length, 'other map', 'other maps')],
 		years: () => {
