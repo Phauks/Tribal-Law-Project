@@ -12,6 +12,8 @@ document fills, and gives the record the copy. The printings:
   page-level full text;
 - the Hawaiian Kingdom's own printing of its treaties (Honolulu, 1887), for the Hawaiian Kingdom records, from the
   Internet Archive's scan;
+- Michigan Historical Collections, vol. 20 (1892), for the Feb. 11, 1795 preliminary articles at Greenville, which it
+  prints from the British Indian Department's copy, from the Internet Archive's scan;
 - other Serial Set documents on GovInfo that print a document, found by `search` through GovInfo's full-text search.
 
 Matching. The database's transcription is read only to find the document: its word sequences are looked up in every
@@ -123,6 +125,15 @@ VOLUMES = {
         "pdf": "https://www.govinfo.gov/content/pkg/STATUTE-8/pdf/STATUTE-8-Pg116.pdf", "scan": "GovInfo", "first_page": 116,
         "short": "8 Stat. 116", "name": "Statutes at Large, vol. 8 (Little, Brown, 1846), the treaty's granule on GovInfo",
         "rights": GOVERNMENT_WORK, "basis": GOVERNMENT_BASIS},
+    # The British Indian Department's copies of papers from the Canadian Archives' series C, which the Michigan Pioneer
+    # and Historical Society printed: the Feb. 11, 1795 preliminary articles with the Shawnee, Delaware and Miami are on
+    # pp. 393-394. The Internet Archive's page numbers for this scan run one behind the printed ones, so the running
+    # heads number its pages.
+    "michigan-historical-collections-20": {
+        "archive": "michiganhistoric20michuoft", "scan": "Internet Archive", "numbers": "running heads",
+        "short": "Michigan Historical Collections, vol. 20",
+        "name": "Michigan Historical Collections, vol. 20 (Michigan Pioneer and Historical Society, Lansing, 1892)",
+        **public_domain("Printed by the Michigan Pioneer and Historical Society in 1892, before 1931")},
 }
 # Records the database does not hold, with the printing that is the whole document.
 WHOLE = {"jay-treaty-1794": "statutes-at-large-8-116"}
@@ -253,6 +264,8 @@ def archive_pages(name: str, volume: dict, work: Path) -> list[dict]:
     text = gzip.open(search, "rt", encoding="utf-8").read()
     spans = json.loads(gzip.open(index, "rt", encoding="utf-8").read())
     printed = {entry["leafNum"]: entry["pageNumber"] for entry in json.loads(numbers.read_text())["pages"]}
+    if volume.get("numbers") == "running heads":
+        printed = {}
     pages = []
     for leaf, span in enumerate(spans):
         body = text[span[0]:span[1]].strip()
