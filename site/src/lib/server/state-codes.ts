@@ -120,8 +120,8 @@ const sectionLink = (section: CodeSection) => (section.key ? `/laws/${section.ke
 const plural = (kind: string) => (kind.endsWith('y') ? `${kind.slice(0, -1)}ies` : kind.endsWith('s') ? kind : `${kind}s`);
 const statusOf = (status: string): SectionStatus => (status === 'live' ? 'in force' : status === 'reserved' ? 'reserved' : 'repealed');
 const isLive = (section: CodeSection) => section.status === 'live';
-/** Levels the trail leaves to the "In …" line: a part between title and chapter, and a group of chapters. */
-const between = new Set(['Part', 'Subpart']);
+/** Levels the trail leaves to the "In …" line: a subtitle or part between title and chapter, and a group of chapters. */
+const between = new Set(['Subtitle', 'Part', 'Subpart']);
 const trailSkips = new Set(['Chapters']);
 
 /** The level the side column lists whole: the deepest level named as the code's unit, or the level just above the section. */
