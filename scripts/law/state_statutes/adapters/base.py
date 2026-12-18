@@ -31,6 +31,9 @@ class State:
     CITE_VOLUME = False  # put the title in citation.volume (codes cited by title, like Oklahoma's)
     WORKERS = 6          # parallel downloads: keep it polite
     UNIT: tuple[str, ...] = ('Chapter',)  # the level whose sections the site's side column lists together (outline.py)
+    # How the code's text cites its own sections, for links on the section's page: a pattern whose first group is the
+    # section's number as the outline keeps it, and the official page of a number ("{number}"). Empty: no links.
+    REFERENCE: tuple[str, str] = ('', '')
 
     def fetch(self, raw: Path) -> None:
         """Download the official code into `raw`. Re-running skips files already there."""

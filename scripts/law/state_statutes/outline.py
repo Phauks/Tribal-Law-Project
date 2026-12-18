@@ -82,12 +82,12 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
     count(root)
 
     def first_link(item: dict) -> str:
-        for child in item.get('children') or []:
-            link = child['url'].split('#')[0] if child['kind'] == 'Section' else first_link(child)
-            if link:
-                item.setdefault('url', link)
-                return link
-        return ''
+        """Each level's url: the official page of its first section (every level is visited, not only the first branch)."""
+        links = [child['url'].split('#')[0] if child['kind'] == 'Section' else first_link(child) for child in item.get('children') or []]
+        link = next((each for each in links if each), '')
+        if link:
+            item.setdefault('url', link)
+        return link
 
     first_link(root)
 
@@ -128,6 +128,7 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
         'edition': adapter.EDITION,
         'author': adapter.AUTHOR,
         'unit': list(getattr(adapter, 'UNIT', ('Chapter',))),
+        **({'reference': {'pattern': adapter.REFERENCE[0], 'official': adapter.REFERENCE[1]}} if getattr(adapter, 'REFERENCE', ('', ''))[0] else {}),
         'records': sum(1 for _ in records_by_key),
         'placed': len(seen_keys),
         'children': tree.get('children', []),

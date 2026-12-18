@@ -51,7 +51,7 @@
 	import CopyHash from './CopyHash.svelte';
 	import PdfViewer from './PdfViewer.svelte';
 	import { pinpointCitation, pageSpan, type DocumentFile, type ReadingAnswer } from '#lib/document-text.ts';
-	import { markSubsections, readingText } from '#lib/reading-text.ts';
+	import { linkReferences, markSubsections, readingText, type SectionReferences } from '#lib/reading-text.ts';
 	import { linkSigners } from '#lib/text-links.ts';
 
 	interface Props {
@@ -83,9 +83,11 @@
 		children?: Snippet;
 		/** A statute's text: its subsections step in as the code prints them (src/lib/reading-text.ts, markSubsections). */
 		subsections?: boolean;
+		/** A state statute's references to other sections of its code, linked (linkReferences). */
+		references?: SectionReferences;
 	}
 
-	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children, subsections = false }: Props = $props();
+	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children, subsections = false, references }: Props = $props();
 
 	/** A text longer than this many words shows its first part, with a button for the rest. */
 	const longText = 600;
@@ -112,7 +114,7 @@
 	let cite = $state<{ top: number; left: number; quote: string; first?: string; last?: string; link: string; open: boolean; copied: boolean }>();
 
 	const isText = $derived(file?.shown === 'text' || file?.shown === 'page');
-	const html = $derived(reading ? (subsections ? markSubsections(linkSigners(reading.html, signers)) : linkSigners(reading.html, signers)) : '');
+	const html = $derived(reading ? (subsections ? linkReferences(markSubsections(linkSigners(reading.html, signers)), references) : linkSigners(reading.html, signers)) : '');
 	const clipped = $derived(Boolean(reading && reading.words > longText && !wholeShown));
 	const pagesLabel = $derived(file?.pages ?? (pdfPages || undefined));
 	const toolbar = $derived(Boolean(file && !children && isText && (file.scan || reading?.printedLines)) || Boolean(file && (isText || children)));

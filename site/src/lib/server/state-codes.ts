@@ -13,6 +13,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { CodeTree, CodeTreeItem, Neighbor, SectionStatus } from '../code-outline.ts';
+import type { SectionReferences } from '../reading-text.ts';
 import type { PageFamily } from '../site-sections.ts';
 import { repositoryRoot } from './content.ts';
 
@@ -51,6 +52,8 @@ export interface StateCode {
 	author: string;
 	/** The level the side column lists whole: "Chapter", or "Chapter" and "Article". */
 	unit: string[];
+	/** How the code's text cites its sections (the adapter's REFERENCE), for links in a section's text. */
+	reference?: { pattern: string; official: string };
 	records: number;
 	placed: number;
 	children: CodeEntry[];
@@ -106,6 +109,8 @@ export const stateCodeLink = (code: Pick<StateCode, 'name'>) => `/state-law/stat
 /** A level's anchor on its code's page: "title-7-chapter-54". */
 const anchorOf = (levels: CodeLevel[]) => levels.map((level) => slug(`${level.kind} ${level.number}`)).join('-');
 const levelLabel = (level: CodeLevel) => (level.number ? `${level.kind} ${level.number}` : level.kind);
+const shortKinds: Record<string, string> = { Article: 'Art.', Chapter: 'Ch.', Subchapter: 'Subch.', Part: 'Pt.', Subtitle: 'Subt.', Title: 'Tit.' };
+const shortLabel = (level: CodeLevel) => (level.number ? `${shortKinds[level.kind] ?? level.kind} ${level.number}` : level.kind);
 const levelName = (level: CodeLevel) => (level.name ? `${levelLabel(level)}. ${level.name}` : levelLabel(level));
 const sectionLink = (section: CodeSection) => (section.key ? `/laws/${section.key}` : section.url);
 const plural = (kind: string) => (kind.endsWith('y') ? `${kind.slice(0, -1)}ies` : `${kind}s`);
@@ -148,8 +153,40 @@ function unitRows(entries: CodeEntry[], current: CodeSection | undefined, levels
 		if (!run) return row;
 		const first = run[0].label.replace(/^§+\s*/, '');
 		const last = run.at(-1)!.label.replace(/^§+\s*/, '');
-		return { ...row, number: first === last ? `§ ${first}` : `§§ ${first}–${last}`, label: 'Repealed', external: undefined };
+		// "§§ 25.25.010–100", as a code prints a run, when both ends share all but the last part.
+		const stem = first.slice(0, first.lastIndexOf('.') + 1);
+		const end = stem && last.startsWith(stem) ? last.slice(stem.length) : last;
+		return { ...row, number: first === last ? `§ ${first}` : `§§ ${first}–${end}`, label: 'Repealed', external: undefined };
 	});
+}
+
+/**
+ * The unit as its sections' numbers cite it, for the side column's heading: the Alaska Statutes number a chapter within its
+ * title (Chapter 15 of Title 23), but its sections are 23.15.xxx, so the column reads "Chapter 23.15. Employment Services".
+ */
+function citedUnit(unit: CodeLevel, title: CodeLevel | undefined, section: CodeSection): CodeLevel {
+	if (!title || title === unit) return unit;
+	const cited = `${title.number}.${unit.number}`;
+	return section.label.replace(/^§+\s*/, '').startsWith(`${cited}.`) ? { ...unit, number: cited } : unit;
+}
+
+/** The sections with a page here under a level, by number: a title's, for the links in one of its sections. */
+function oursIn(level: CodeLevel | undefined): Record<string, string> {
+	const ours: Record<string, string> = {};
+	const walk = (entries: CodeEntry[]) => {
+		for (const entry of entries) {
+			if (isSection(entry)) {
+				if (entry.key) ours[entry.number] = `/laws/${entry.key}`;
+			} else walk(entry.children ?? []);
+		}
+	};
+	walk(level?.children ?? []);
+	return ours;
+}
+
+/** Whether the level is the unit or holds it. */
+function holds(level: CodeLevel, unit: CodeLevel): boolean {
+	return level === unit || (level.children ?? []).some((child) => !isSection(child) && holds(child, unit));
 }
 
 function contains(level: CodeLevel, section: CodeSection): boolean {
@@ -179,7 +216,7 @@ function upRows(parent: CodeLevel, unit: CodeLevel, levels: CodeLevel[], code: S
 				label: entry.name,
 				link: `${stateCodeLink(code)}#${anchorOf(here)}`,
 				count: entry.count || undefined,
-				open: entry.count > 0 || undefined,
+				open: holds(entry, unit) || undefined,
 				children: upRows(entry, unit, here, code, units)
 			}
 		];
@@ -198,6 +235,8 @@ export interface StatutePlace {
 	family: PageFamily & { tree: CodeTree };
 	previous?: Neighbor;
 	next?: Neighbor;
+	/** The code's references to its own sections in this text: ours in the same title link here, the rest to the official site. */
+	references?: SectionReferences;
 }
 
 /** The previous or next Indian law section of the state, with the unit it is in when that is another. */
@@ -206,7 +245,8 @@ function neighbor(from: Placed, step: 1 | -1): Neighbor | undefined {
 	if (!other) return undefined;
 	const unit = other.levels[unitIndex(other.code, other.levels)];
 	const ownUnit = from.levels[unitIndex(from.code, from.levels)];
-	const elsewhere = unit && unit !== ownUnit ? levelLabel(unit) : undefined;
+	// The highest level that differs: "Title 22" for a section in another title, "Chapter 91" for one in another chapter of this title.
+	const elsewhere = other.levels[0] && other.levels[0] !== from.levels[0] ? levelLabel(other.levels[0]) : unit && unit !== ownUnit ? levelLabel(unit) : undefined;
 	return { number: other.section.label, heading: other.section.heading, link: `/laws/${other.section.key}`, ...(elsewhere ? { where: elsewhere } : {}) };
 }
 
@@ -219,11 +259,11 @@ export function statutePlace(key: string): StatutePlace | undefined {
 	const unit = levels[unitAt];
 	const codeLink = stateCodeLink(code);
 	const units = new Set(code.unit.map((kind) => kind.toLowerCase()));
-	// The level holding the unit's siblings: the title for a chapter, the subtitle for a Delaware Code article.
-	const parent = unitAt > 0 ? levels[unitAt - 1] : undefined;
-	const up = parent
-		? { label: `All ${plural(unit.kind.toLowerCase())}`, title: levelName(levels[0]), items: upRows(parent, unit, levels.slice(0, unitAt), code, units), drill: false }
-		: undefined;
+	// The up view lists the whole title: its parts or subtitles fold, the one holding this unit open (as the mockup has it).
+	const up =
+		unitAt > 0
+			? { label: `All ${plural(unit.kind.toLowerCase())}`, title: levelName(levels[0]), items: upRows(levels[0], unit, levels.slice(0, 1), code, units), drill: false }
+			: undefined;
 	const items = unit ? unitRows(unit.children ?? [], section, levels.slice(0, unitAt + 1), code) : [];
 	const longest = (rows: CodeTreeItem[]): number => Math.max(0, ...rows.map((row) => (row.children ? longest(row.children) : row.number.length)));
 	return {
@@ -239,8 +279,9 @@ export function statutePlace(key: string): StatutePlace | undefined {
 			...levels.flatMap((level, index) => (index === 0 || index >= unitAt ? [{ label: levelLabel(level), href: `${codeLink}#${anchorOf(levels.slice(0, index + 1))}` }] : []))
 		],
 		family: {
-			title: unit ? levelName(unit) : code.code,
-			short: unit ? `${section.label} · ${levelLabel(unit)}` : section.label,
+			title: unit ? levelName(citedUnit(unit, levels[0], section)) : code.code,
+			// The phone strip names the deepest level, shortened as the mockup has it: "§ 25.25.101 · Art. 1".
+			short: levels.length ? `${section.label} · ${shortLabel(levels.at(-1)!)}` : section.label,
 			link: unit ? `${codeLink}#${anchorOf(levels.slice(0, unitAt + 1))}` : codeLink,
 			pages: [],
 			tree: {
@@ -251,7 +292,8 @@ export function statutePlace(key: string): StatutePlace | undefined {
 			}
 		},
 		previous: neighbor(placed, -1),
-		next: neighbor(placed, 1)
+		next: neighbor(placed, 1),
+		...(code.reference ? { references: { ...code.reference, ours: oursIn(levels[0]) } } : {})
 	};
 }
 

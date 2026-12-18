@@ -23,8 +23,25 @@ describe('A state statute’s place in its code', () => {
 		expect(place.family.tree.up?.label).toBe('All chapters');
 	});
 
+	it('opens the whole title from "All chapters", the part holding this chapter open', () => {
+		const up = place.family.tree.up!;
+		expect(up.title).toBe('Title 7. Conservation');
+		const part = up.items.find((item) => item.number === 'Part VI')!;
+		expect(part.open).toBe(true);
+		expect(up.items.filter((item) => item.open)).toHaveLength(1);
+		const chapters = part.children!;
+		expect(chapters.find((row) => row.number === 'Ch. 54')).toMatchObject({ current: true, count: 11 });
+		expect(chapters.find((row) => row.number === 'Ch. 55')).toMatchObject({ external: true, link: 'https://delcode.delaware.gov/title7/c055/index.html' });
+	});
+
 	it('steps to the state’s next Indian law section, naming its chapter when it is another', () => {
 		expect(place.next?.where).toBe('Chapter 91');
+		expect(place.references).toBeUndefined();
+		const board = statutePlace('alaska-statutes-23-15-550')!;
+		expect(board.previous?.where).toBe('Title 22');
+		expect(board.family.title).toBe('Chapter 23.15. Employment Services');
+		expect(place.family.title).toBe('Chapter 54. Unmarked Human Burials and Human Skeletal Remains');
+		expect(statutePlace('alaska-statutes-25-25-101')!.references?.ours['25.25.101']).toBe('/laws/alaska-statutes-25-25-101');
 	});
 
 	it('links a section we have no page for to the official site', () => {
@@ -33,6 +50,7 @@ describe('A state statute’s place in its code', () => {
 		const outside = rows.find((row) => row.number === '§ 25.25.102');
 		expect(outside?.external).toBe(true);
 		expect(outside?.link).toMatch(/^https:\/\/www\.akleg\.gov\//);
+		expect(rows.map((row) => row.number)).toEqual(expect.arrayContaining(['§§ 25.25.010–100', '§§ 25.25.110–200']));
 	});
 });
 

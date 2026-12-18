@@ -18,6 +18,8 @@ TITLES = [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22
 
 def text_of(fragment: str) -> str:
     fragment = re.sub(r'<br\s*/?>', ' ', fragment, flags=re.I)
+    # A link or bold run sits inside the words ("AS 25.25.308</a>(b)"): it leaves no space; any other tag does.
+    fragment = re.sub(r'</?(?:a|b|i|u|em|strong|span|font)\b[^>]*>', '', fragment, flags=re.I)
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
 
 
@@ -41,6 +43,7 @@ class Alaska(State):
     EDITION = 2025
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'alaska-statutes'
+    REFERENCE = (r'\bAS (\d{2}\.\d{2}\.\d{3})\b', 'https://www.akleg.gov/basis/statutes.asp#{number}')
     SOURCE_NOTE = "Text read from the Alaska State Legislature's print view of the Alaska Statutes 2025 (akleg.gov/basis/statutes.asp) on Nov. 27, 2026."
     NATION_NAMES = ('Tlingit', 'Haida', 'Tsimshian', 'Metlakatla', 'Annette Island', 'Athabascan', 'Athabaskan', 'Yupik', "Yup'ik", 'Inupiat',
                     'Inupiaq', 'Aleut', 'Alutiiq', 'Eyak', 'Gwich', 'Native village', 'Native corporation', 'Native corporations',
@@ -63,7 +66,8 @@ class Alaska(State):
         for title in json.loads((raw / 'titles.json').read_text()):
             page = (raw / 'titles' / f'{title:02d}.html').read_bytes().decode('windows-1252', 'replace')
             title_name, chapter_name, article_name = '', '', ''
-            pieces = re.split(r'(<b>(?:<a name="[0-9.]+">\s*</a>)?(?:<h[5-7]>.*?</h[5-7]>|Sec\.\s*[0-9A-Z.]+\..*?</b>))', page, flags=re.S)
+            fresh_article = False
+            pieces = re.split(r'(<b>(?:<a name="[0-9.]+">\s*</a>)?(?:<h[5-7]>.*?</h[5-7]>|Secs?\.\s*[0-9A-Z.]+.*?</b>))', page, flags=re.S)
             current = None
 
             def finish():
@@ -87,18 +91,34 @@ class Alaska(State):
                     if head.group(1) == '5':
                         title_name, chapter_name, article_name = name, '', ''
                     elif head.group(1) == '6':
-                        chapter_name, article_name = name, ''
+                        # The print view sometimes heads a chapter's first article just before the chapter ("Article 1. …",
+                        # then "Chapter 15. …"): an article with no section under it yet belongs to the new chapter.
+                        chapter_name, article_name = name, (article_name if fresh_article else '')
                     else:
                         article_name = name
+                    fresh_article = head.group(1) == '7'
                     continue
+                fresh_article = False
                 section = finish()
                 if section and section.number not in seen:
                     seen.add(section.number)
                     yield section
-                match = re.search(r'Sec\.\s*([0-9A-Z.]+?)\.\s+(.*?)</b>', piece, re.S)
-                heading = text_of(match.group(2)).rstrip('.') if match else ''
                 names = ' / '.join(name for name in (title_name, chapter_name, article_name) if name)
                 path = [level(kind, name) for kind, name in (('Title', title_name), ('Chapter', chapter_name), ('Article', article_name)) if name]
+                # A run the code prints as one line, "Secs. 25.25.010 – 25.25.100. [Repealed, § 21 ch 57 SLA 1995.]": its first and
+                # last numbers, both repealed, so the outline shows the run; its words no longer run into the section before.
+                run = re.search(r'Secs\.\s*([0-9A-Z.]+?)\s*[^0-9A-Z\s]+\s*([0-9A-Z.]+?)\.\s+(.*?)</b>', piece, re.S)
+                if run:
+                    current = None
+                    for number in dict.fromkeys((run.group(1), run.group(2))):
+                        if number not in seen:
+                            seen.add(number)
+                            note = text_of(run.group(3))
+                            yield Section(number=number, heading=note, text=note, url=f'{BASE}#{run.group(1)}', title='.'.join(number.split('.')[:2]),
+                                          title_name=names, status='repealed', lines=[note], path=path)
+                    continue
+                match = re.search(r'Sec\.\s*([0-9A-Z.]+?)\.\s+(.*?)</b>', piece, re.S)
+                heading = text_of(match.group(2)).rstrip('.') if match else ''
                 current = [match.group(1), heading, names, '', path] if match else None
             section = finish()
             if section and section.number not in seen:

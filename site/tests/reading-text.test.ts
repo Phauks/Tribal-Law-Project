@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanPageHtml, markSubsections, readingFromPlainText, readingHtmlDocument, readingMarkdown, readingText } from '#lib/reading-text.ts';
+import { cleanPageHtml, linkReferences, markSubsections, readingFromPlainText, readingHtmlDocument, readingMarkdown, readingText } from '#lib/reading-text.ts';
 
 describe('readingFromPlainText', () => {
 	const text = 'Text as transcribed by Oklahoma State University\n\nBy the President of the United States\n\nSee the above diagram.\n\nIt is hereby ordered that the lands described in the order of the Department of the Interior be with-\ndrawn from sale and settlement.\n\nU. S. Grant\n\fPage two words.';
@@ -107,5 +107,20 @@ describe('markSubsections', () => {
 
 	it('reads the Delaware Code’s "a." and "1." and leaves a word such as "None." alone', () => {
 		expect(depths('§ 4.\n\na. First.\n\n1. One.\n\nb. Second.\n\nNone. Not a number.')).toEqual(['section-head:§ 4.', '0:a. Fir', '1:1. One', '0:b. Sec', '0:None.']);
+	});
+});
+
+describe('linkReferences', () => {
+	const references = { pattern: '\\bAS (\\d{2}\\.\\d{2}\\.\\d{3})\\b', official: 'https://www.akleg.gov/basis/statutes.asp#{number}', ours: { '25.25.101': '/laws/alaska-statutes-25-25-101' } };
+
+	it('links a section with a page here to it, and any other to the official site in a new tab', () => {
+		const html = linkReferences('<p>under AS 25.25.101 and AS 25.25.308(b);</p>', references);
+		expect(html).toBe(
+			'<p>under <a href="/laws/alaska-statutes-25-25-101">AS 25.25.101</a> and <a class="external" href="https://www.akleg.gov/basis/statutes.asp#25.25.308" target="_blank" rel="noopener noreferrer">AS 25.25.308</a>(b);</p>'
+		);
+	});
+
+	it('leaves the text alone when the code has no pattern', () => {
+		expect(linkReferences('<p>AS 25.25.101</p>', undefined)).toBe('<p>AS 25.25.101</p>');
 	});
 });

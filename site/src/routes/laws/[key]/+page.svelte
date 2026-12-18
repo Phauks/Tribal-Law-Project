@@ -95,7 +95,7 @@
 		<RecordBoxSections sections={data.boxSections} />
 		<ImpactAccounts accounts={data.accounts} />
 
-		<DocumentText file={data.text} identifier="law-text" name={data.name} citation={data.citation} subsections />
+		<DocumentText file={data.text} identifier="law-text" name={data.name} citation={data.citation} subsections references={data.statute.references} />
 
 		{#if data.readingHtml}
 			<Collapsible heading="Where to read it" identifier="where-to-read" count={data.readingCount}>

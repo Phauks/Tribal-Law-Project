@@ -776,3 +776,33 @@ export function markSubsections(html: string): string {
 		})
 		.join('');
 }
+
+/** How a state code's text cites its own sections (src/lib/server/state-codes.ts): the pattern, the official page of a number, and our pages by number. */
+export interface SectionReferences {
+	/** A regular expression whose first group is the section's number: "\\bAS (\\d{2}\\.\\d{2}\\.\\d{3})\\b". */
+	pattern: string;
+	/** The official page of a section, with "{number}" for its number. */
+	official: string;
+	ours: Record<string, string>;
+}
+
+/**
+ * Links a statute's references to other sections of its code, as the official site does: to the section's page here when
+ * there is one, otherwise to the official site in a new tab. Only the text between tags is read, so a link is never nested.
+ */
+export function linkReferences(html: string, references: SectionReferences | undefined): string {
+	if (!references?.pattern) return html;
+	const pattern = new RegExp(references.pattern, 'g');
+	return html
+		.split(/(<[^>]+>)/)
+		.map((piece, index) => {
+			if (index % 2 === 1) return piece;
+			return piece.replace(pattern, (whole: string, number: string) => {
+				const ours = references.ours[number];
+				if (ours) return `<a href="${escapeAttribute(ours)}">${whole}</a>`;
+				const official = references.official.replace('{number}', encodeURIComponent(number));
+				return `<a class="external" href="${escapeAttribute(official)}" target="_blank" rel="noopener noreferrer">${whole}</a>`;
+			});
+		})
+		.join('');
+}
