@@ -25,6 +25,9 @@
 	let list: HTMLUListElement | undefined = $state();
 	/** Showing the level above, such as the title's chapters, in place of the outline. */
 	let showingUp = $state(false);
+	/** Title 25's chapter rows end with an arrow into the chapter; a state code's, some of which leave the site, do not. */
+	const drill = $derived(tree.up?.drill !== false);
+	const countTitle = $derived(tree.up?.drill === false ? 'Indian law sections' : 'Sections in force');
 
 	// A new page opens on its own outline.
 	$effect(() => {
@@ -62,7 +65,7 @@
 			<summary>
 				<ChevronRight size={14} aria-hidden="true" class="caret" />
 				<span class="name"><span class="number">{item.number}.</span> {item.label}</span>
-				{#if item.count}<span class="count" title="Sections in force">{item.count}</span>{/if}
+				{#if item.count}<span class="count" title={countTitle}>{item.count}</span>{/if}
 			</summary>
 			<ul>
 				{#each item.children as child, index (index)}<li>{@render row(child)}</li>{/each}
@@ -73,14 +76,53 @@
 		{#if item.current}
 			<span class="entry" class:gone={item.gone} aria-current="page">
 				<span class="number">{item.number}</span>
-				<span class="name">{item.label}</span>
+				<span class="name">{item.label}{#if item.count}<span class="count inline" title={countTitle}>{item.count}</span>{/if}</span>
 			</span>
-		{:else}
-			<a class="entry" class:gone={item.gone} href={item.link}>
+		{:else if item.external}
+			<!-- A section with no page here (a state statute that is not Indian law) opens on the official site. -->
+			<a class="entry external" class:gone={item.gone} href={item.link} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
 				<span class="number">{item.number}</span>
 				<span class="name">{item.label}</span>
 			</a>
+		{:else}
+			<a class="entry" class:gone={item.gone} href={item.link}>
+				<span class="number">{item.number}</span>
+				<span class="name">{item.label}{#if item.count}<span class="count inline" title={countTitle}>{item.count}</span>{/if}</span>
+			</a>
 		{/if}
+	{/if}
+{/snippet}
+
+<!-- The level above: its groups fold, and the row holding the page being read opens the outline again. -->
+{#snippet upRow(item: CodeTreeItem)}
+	{#if item.children}
+		<details class="group" open={item.open}>
+			<summary>
+				<ChevronRight size={14} aria-hidden="true" class="caret" />
+				<span class="name"><span class="number">{item.number}.</span> {item.label}</span>
+				{#if item.count}<span class="count" title={countTitle}>{item.count}</span>{/if}
+			</summary>
+			<ul>
+				{#each item.children as child, index (index)}<li>{@render upRow(child)}</li>{/each}
+			</ul>
+		</details>
+	{:else if item.current}
+		<button type="button" class="entry here" class:gone={item.gone} onclick={() => switchLevel(false)}>
+			<span class="number">{item.number}</span>
+			<span class="name">{item.label}{#if item.count}<span class="count inline" title={countTitle}>{item.count}</span>{/if}</span>
+			{#if drill}<ChevronRight size={14} aria-hidden="true" class="drill" />{/if}
+		</button>
+	{:else if item.external}
+		<a class="entry external" class:gone={item.gone} href={item.link} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
+			<span class="number">{item.number}</span>
+			<span class="name">{item.label}</span>
+		</a>
+	{:else}
+		<a class="entry" class:gone={item.gone} href={item.link}>
+			<span class="number">{item.number}</span>
+			<span class="name">{item.label}{#if item.count}<span class="count inline" title={countTitle}>{item.count}</span>{/if}</span>
+			{#if drill}<ChevronRight size={14} aria-hidden="true" class="drill" />{/if}
+		</a>
 	{/if}
 {/snippet}
 
@@ -94,26 +136,10 @@
 </form>
 {#if showingUp && tree.up}
 	<ul class="code-outline level-up" bind:this={list}>
-		{#each tree.up.items as item, index (index)}
-			<li>
-				{#if item.current}
-					<button type="button" class="entry here" class:gone={item.gone} onclick={() => switchLevel(false)}>
-						<span class="number">{item.number}</span>
-						<span class="name">{item.label}</span>
-						<ChevronRight size={14} aria-hidden="true" class="drill" />
-					</button>
-				{:else}
-					<a class="entry" class:gone={item.gone} href={item.link}>
-						<span class="number">{item.number}</span>
-						<span class="name">{item.label}</span>
-						<ChevronRight size={14} aria-hidden="true" class="drill" />
-					</a>
-				{/if}
-			</li>
-		{/each}
+		{#each tree.up.items as item, index (index)}<li>{@render upRow(item)}</li>{/each}
 	</ul>
 {:else}
-	<ul class="code-outline" bind:this={list}>
+	<ul class="code-outline" class:flow={tree.flow} bind:this={list}>
 		{#if tree.up}
 			<li>
 				<button type="button" class="entry" onclick={() => switchLevel(true)}>
@@ -242,6 +268,35 @@
 		color: var(--color-ink-muted);
 		font-size: 0.75rem;
 		font-weight: 400;
+	}
+
+	/* A row's count sits after its name, as on a state code's chapter. */
+	.count.inline {
+		display: inline-block;
+		margin-left: 0.35rem;
+		vertical-align: 1px;
+	}
+
+	/* A long number ("§ 25.25.101") reads with its name as one line that wraps under the number. */
+	.code-outline.flow .entry:not(button) {
+		display: block;
+		padding-left: 2.1rem;
+		text-indent: -1.6rem;
+	}
+
+	.code-outline.flow .entry:not(button) .number {
+		margin-right: 0.45rem;
+	}
+
+	.code-outline.flow .entry:not(button) .number,
+	.code-outline.flow .entry:not(button) .name {
+		text-indent: 0;
+	}
+
+	/* A row that opens the official site reads quieter than a page here; its arrow is the site's mark for a link that leaves it (a.external). */
+	.entry.external .number,
+	.entry.external .name {
+		color: var(--color-ink-muted);
 	}
 
 	.entry.gone .name {
