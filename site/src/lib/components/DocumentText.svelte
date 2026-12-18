@@ -16,6 +16,11 @@
 	- Its toolbar, where it applies: View (Text, Scan or Both, when a scan of
 	  the same document is kept), Lines (As printed or Flowing, when the copy
 	  keeps the printed lines; Flowing on phones) and Text size.
+	- In Both, the card is a screen tall and the text scrolls in its own
+	  pane, so the page scrolls on past the card at once (Trevor, Dec. 18,
+	  2026). Text and scan keep in step: the scan follows the text, and the
+	  paragraph being read is marked on both (src/lib/text-scan-step.ts),
+	  unless the reader turns "Keep text and scan together" off.
 	- Its body is the text: a transcribed text or a saved web page as page
 	  text in the site's type (src/lib/reading-text.ts, read when the card
 	  comes near the screen), with its citations linked; a PDF in the site's
@@ -53,6 +58,7 @@
 	import { pinpointCitation, pageSpan, type DocumentFile, type ReadingAnswer } from '#lib/document-text.ts';
 	import { readingText } from '#lib/reading-text.ts';
 	import { linkSigners } from '#lib/text-links.ts';
+	import { keepInStep, type Step } from '#lib/text-scan-step.ts';
 
 	interface Props {
 		/** The copy the card shows; with none, the section says "None Identified" or shows `children`. */
@@ -89,6 +95,7 @@
 	const longText = 600;
 	const sizes = [0.85, 1, 1.15, 1.3, 1.5];
 	const sizeKey = 'document-text-size';
+	const togetherKey = 'document-text-together';
 
 	let reading = $state<ReadingAnswer>();
 	let failed = $state(false);
@@ -100,6 +107,10 @@
 	let sizeStep = $state(1);
 	let lines = $state<'printed' | 'flowing'>('printed');
 	let view = $state<'text' | 'scan' | 'both'>('text');
+	let together = $state(true);
+	let pane = $state<HTMLElement>();
+	let scanColumn = $state<HTMLElement>();
+	let inStep: Step | undefined;
 	let menuOpen = $state(false);
 	let findOpen = $state(false);
 	let query = $state('');
@@ -111,7 +122,9 @@
 
 	const isText = $derived(file?.shown === 'text' || file?.shown === 'page');
 	const html = $derived(reading ? linkSigners(reading.html, signers) : '');
-	const clipped = $derived(Boolean(reading && reading.words > longText && !wholeShown));
+	const sideBySide = $derived(view === 'both' && Boolean(file?.scan));
+	// Beside the scan the text scrolls in its pane, so it is never cut short.
+	const clipped = $derived(Boolean(reading && reading.words > longText && !wholeShown && !sideBySide));
 	const pagesLabel = $derived(file?.pages ?? (pdfPages || undefined));
 	const toolbar = $derived(Boolean(file && !children && isText && (file.scan || reading?.printedLines)) || Boolean(file && (isText || children)));
 
@@ -119,6 +132,7 @@
 		try {
 			const kept = Number(localStorage.getItem(sizeKey));
 			if (kept >= 0 && kept < sizes.length && localStorage.getItem(sizeKey) !== null) sizeStep = kept;
+			if (localStorage.getItem(togetherKey) === 'apart') together = false;
 		} catch {
 			// expected: without storage, as in a private window, the size starts at its default.
 		}
@@ -135,6 +149,43 @@
 			// expected: without storage the size still changes for this page.
 		}
 	}
+
+	function keepTogether() {
+		try {
+			localStorage.setItem(togetherKey, together ? 'together' : 'apart');
+		} catch {
+			// expected: without storage the choice still holds for this page.
+		}
+	}
+
+	// ---- Text and scan side by side
+
+	$effect(() => {
+		if (!sideBySide || !together || !pane || !scanColumn) return;
+		const current = keepInStep({ pane, scan: scanColumn, startPage: file?.scan?.page });
+		inStep = current;
+		return () => {
+			current.stop();
+			if (inStep === current) inStep = undefined;
+		};
+	});
+
+	// A new text, its lines or its size move its paragraphs: line the scan up again.
+	$effect(() => {
+		void [html, lines, sizeStep, wholeShown];
+		inStep?.update();
+	});
+
+	// A passage's Cite button moves with the passage as the pane scrolls.
+	$effect(() => {
+		if (!sideBySide || !pane) return;
+		const element = pane;
+		const moved = () => {
+			if (cite && !cite.open) noticeSelection();
+		};
+		element.addEventListener('scroll', moved, { passive: true });
+		return () => element.removeEventListener('scroll', moved);
+	});
 
 	async function load() {
 		if (asked || !file?.reading || children || citeOnly) return;
@@ -488,10 +539,13 @@
 						<button type="button" title="Smaller text" disabled={sizeStep === 0} onclick={() => setSize(sizeStep - 1)}>A−<span class="visually-hidden">, smaller text</span></button>
 						<button type="button" title="Larger text" disabled={sizeStep === sizes.length - 1} onclick={() => setSize(sizeStep + 1)}>A+<span class="visually-hidden">, larger text</span></button>
 					</span>
+					{#if sideBySide}
+						<label class="together wide-only"><input type="checkbox" bind:checked={together} onchange={keepTogether} />Keep text and scan together</label>
+					{/if}
 				</div>
 			{/if}
 
-			<div class="card-body" class:both={view === 'both' && file.scan} style:--document-text-scale={sizes[sizeStep]} bind:this={body}>
+			<div class="card-body" class:both={sideBySide} class:together={sideBySide && together} style:--document-text-scale={sizes[sizeStep]} bind:this={body}>
 				{#if file.namesReplaced}
 					<!-- Policy: research/analyses/2026-11-24-redaction-practices-for-opinions.md, section 1. Said once, here. -->
 					<p class="names-replaced">
@@ -500,10 +554,10 @@
 				{/if}
 				{#if children}
 					<!-- The page's own body, such as a case's opinions, in the text's place: beside the scan, as a text is. -->
-					{#if view !== 'scan' || !file.scan}<div class="own-body reading-column">{@render children()}</div>{/if}
+					{#if view !== 'scan' || !file.scan}<div class="own-body reading-column" bind:this={pane}>{@render children()}</div>{/if}
 					{#if file.scan && view !== 'text'}
-						<div class="scan-column">
-							<PdfViewer file={file.scan.file} title={file.title} name={file.scan.name} startPage={file.scan.page} />
+						<div class="scan-column" bind:this={scanColumn}>
+							<PdfViewer file={file.scan.file} title={file.title} name={file.scan.name} startPage={file.scan.page} onwords={() => inStep?.update()} />
 						</div>
 					{/if}
 				{:else if file.shown === 'pdf'}
@@ -513,7 +567,7 @@
 					<p class="image-holder image-backing"><img src={file.file} alt={file.title} /></p>
 				{:else}
 					{#if view !== 'scan'}
-						<div class="reading-column">
+						<div class="reading-column" bind:this={pane}>
 							{#if reading}
 								{#if reading.note}<p class="text-note">{#each noteParts(reading.note) as part, index (index)}{#if part.link}<a href={part.link} class="external" target="_blank" rel="noopener noreferrer">{part.text}</a>{:else}{part.text}{/if}{/each}</p>{/if}
 								<!-- eslint-disable-next-line svelte/no-at-html-tags -- the served copy's words, cleaned to a short list of elements (src/lib/reading-text.ts) -->
@@ -531,8 +585,8 @@
 						</div>
 					{/if}
 					{#if file.scan && view !== 'text'}
-						<div class="scan-column">
-							<PdfViewer file={file.scan.file} title={file.title} name={file.scan.name} startPage={file.scan.page} />
+						<div class="scan-column" bind:this={scanColumn}>
+							<PdfViewer file={file.scan.file} title={file.title} name={file.scan.name} startPage={file.scan.page} onwords={() => inStep?.update()} />
 						</div>
 					{/if}
 				{/if}
@@ -715,6 +769,23 @@
 		font-size: var(--font-size-small);
 	}
 
+	.together {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-height: 2.75rem;
+		margin-left: auto;
+		color: var(--color-ink-muted);
+		cursor: pointer;
+	}
+
+	.together input {
+		width: 1.1rem;
+		height: 1.1rem;
+		margin: 0;
+		accent-color: var(--color-action);
+	}
+
 	.find-bar input {
 		flex: 1 1 12rem;
 		min-height: 2.25rem;
@@ -811,6 +882,69 @@
 		border-radius: var(--radius-panel);
 		overflow: hidden;
 	}
+
+	/*
+	 * Side by side, the card is a screen tall: the text scrolls in its own
+	 * pane, with its own scrollbar, and the page scrolls on past the card as
+	 * soon as the pointer leaves it (Trevor, Dec. 18, 2026).
+	 */
+	@media screen and (min-width: 40.0625rem) {
+		.card-body.both {
+			height: min(44rem, calc(100vh - 9rem));
+			padding: 0;
+			grid-template-rows: 100%;
+			align-items: stretch;
+			gap: 0;
+		}
+
+		.card-body.both > .reading-column {
+			overflow-y: auto;
+			padding: var(--space-3) var(--space-4);
+			border-right: 1px solid var(--color-line);
+			scrollbar-gutter: stable;
+		}
+
+		.card-body.both > .scan-column {
+			position: static;
+			height: 100%;
+			border-radius: 0;
+		}
+
+		.card-body.both > .scan-column :global(.pdf-viewer) {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+
+		.card-body.both > .scan-column :global(.pdf-pages) {
+			flex: 1;
+			min-height: 0;
+			max-height: none;
+		}
+
+		/* Following the text, the scan has no scrollbar of its own: the wheel over it scrolls the text. */
+		.card-body.together > .scan-column :global(.pdf-pages) {
+			overflow: hidden;
+		}
+	}
+
+	/* The paragraph being read, marked on the text and on the scan in one color. */
+	.card-body.together :global(.in-step) {
+		border-radius: 3px;
+		background: var(--color-in-step);
+		box-shadow:
+			-0.5rem 0 0 var(--color-in-step),
+			0.5rem 0 0 var(--color-in-step);
+	}
+
+	.card-body.together :global(.scan-in-step) {
+		position: absolute;
+		border-radius: 2px;
+		background: var(--color-in-step-scan);
+		mix-blend-mode: multiply;
+		pointer-events: none;
+	}
+
 
 	.text-note {
 		margin: 0 0 var(--space-3);
@@ -1185,6 +1319,12 @@
 			max-height: none;
 			overflow: visible;
 			mask-image: none;
+		}
+
+		.card-body.together :global(.in-step),
+		.card-body.together :global(.scan-in-step) {
+			background: none;
+			box-shadow: none;
 		}
 
 		.print-only {

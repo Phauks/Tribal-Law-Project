@@ -34,9 +34,11 @@
 		startPage?: number;
 		/** Says how many pages the file has once it is read. */
 		onpages?: (count: number) => void;
+		/** Says that a page's words have been laid over it, as a text beside the scan follows them. */
+		onwords?: (page: number) => void;
 	}
 
-	let { file, title, name, startPage, onpages }: Props = $props();
+	let { file, title, name, startPage, onpages, onwords }: Props = $props();
 
 	let pageCount = $state(0);
 	let failed = $state(false);
@@ -191,6 +193,7 @@
 			const textLayer = new library.TextLayer({ textContentSource: page.streamTextContent(), container: layer, viewport });
 			await textLayer.render();
 			holder.classList.add('drawn');
+			onwords?.(number);
 		} catch (problem) {
 			// The picture stays; the words are tried again with it when the page next comes near the screen.
 			holder.querySelector('.textLayer')?.replaceChildren();
