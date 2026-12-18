@@ -496,7 +496,19 @@ def sniff(data: bytes, content_type: str) -> str | None:
     if data.startswith(b"\xd0\xcf\x11\xe0"):
         return "doc"
     if data.startswith(b"PK\x03\x04"):
-        return "odt" if b"opendocument" in data[:200] else "docx"
+        # A zip is a document only when it is a Word or OpenDocument text package. On Dec. 18, 2026 eleven "Download"
+        # links on one nation's WordPress.com site turned out to be WordPress plugin packages, kept here as .docx.
+        import io
+        import zipfile
+        try:
+            names = zipfile.ZipFile(io.BytesIO(data)).namelist()
+        except zipfile.BadZipFile:
+            return None
+        if "[Content_Types].xml" in names and "word/document.xml" in names:
+            return "docx"
+        if "mimetype" in names and "content.xml" in names and b"opendocument.text" in data[:200]:
+            return "odt"
+        return None
     if data.startswith(b"{\\rtf"):
         return "rtf"
     return None

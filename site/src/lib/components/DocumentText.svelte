@@ -424,10 +424,30 @@
 						{#if menuOpen}
 							<span class="download-menu" role="group" aria-label="Download">
 								<span class="menu-group">The copy we keep</span>
-								<a class="menu-row menu-original" href={file.file} download={file.name}>
-									<span class="format">{file.extension}</span>
-									<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
-								</a>
+								{#if file.madeFrom}
+									<!-- A PDF made from a Word or Excel file: the file itself, only when it passed every check (scripts/captures/office_copies.py). -->
+									{#if file.madeFrom.file}
+										<a class="menu-row menu-original" href={file.madeFrom.file} download={file.madeFrom.name}>
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file, {file.madeFrom.size}<small>Exactly as published, byte for byte. Checked for macros, embedded files and viruses. SHA&#8209;256 <span class="hash-start">{file.madeFrom.sha256.slice(0, 12)}…</span></small></span>
+										</a>
+									{:else}
+										<span class="menu-row menu-kept">
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file not offered<small>Kept private because {file.madeFrom.keptPrivate}. The PDF below shows its words.</small></span>
+										</span>
+									{/if}
+									<span class="menu-group">Our reading version</span>
+									<a class="menu-row" href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										<span>PDF made from the original, {file.size}<small>Made with no network, so nothing in the file could load. SHA&#8209;256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									</a>
+								{:else}
+									<a class="menu-row menu-original" href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									</a>
+								{/if}
 								{#if file.reading}
 									<span class="menu-group">Our reading version</span>
 									<a class="menu-row" href="{file.reading.path}.md" download="{file.reading.name}.md">
@@ -692,6 +712,18 @@
 	.menu-row:hover,
 	.menu-original {
 		background: var(--color-surface);
+	}
+
+	/* A Word or Excel original kept private: a note, not a link. */
+	.menu-kept,
+	.menu-kept:hover {
+		background: none;
+		color: var(--color-ink-muted);
+	}
+
+	/* The format badge keeps its width beside a long line, such as a SHA-256 that cannot wrap. */
+	.menu-row .format {
+		flex-shrink: 0;
 	}
 
 	.menu-row small {
