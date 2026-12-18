@@ -50,6 +50,15 @@ export interface CessionDetail {
 	nations: { id: string; name: string }[];
 	otherNations: string[];
 	sheets: RoyceSheetLink[];
+	/** The box around the shape, west, south, east, north, so the map can go to it. */
+	bounds: [number, number, number, number];
+}
+
+/** Where a cession stands among all of them, earliest first, and the ones before and after it, for stepping through them one at a time on the map (Trevor, Dec. 18, 2026). */
+export function cessionNeighbors<Cession extends { royce: string }>(cessions: Cession[], royce: string): { position: number; count: number; previous?: Cession; next?: Cession } | undefined {
+	const index = cessions.findIndex((cession) => cession.royce === royce);
+	if (index === -1) return undefined;
+	return { position: index + 1, count: cessions.length, previous: cessions[index - 1], next: cessions[index + 1] };
 }
 
 /** Royce's volume, the source of every cession, at the site's own copy. */

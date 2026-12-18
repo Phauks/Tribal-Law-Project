@@ -138,7 +138,8 @@ export function mapPageCessions() {
 		treaties: cession.treaties,
 		nations: cession.nations,
 		otherNations: cession.otherNations,
-		sheets: cession.sheets
+		sheets: cession.sheets,
+		bounds: cession.bounds
 	}));
 }
 

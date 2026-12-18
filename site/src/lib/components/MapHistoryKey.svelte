@@ -19,8 +19,8 @@
 		lands?: { year?: number };
 		/** The states and territories of a past year. */
 		borders?: boolean;
-		/** Royce's cessions, with the timeline's year when it is on one. */
-		cessions?: { year?: number };
+		/** Royce's cessions, with the timeline's year when it is on one, or the one cession the map draws alone. */
+		cessions?: { year?: number; chosen?: string };
 		homelands?: boolean;
 		reservations1909?: boolean;
 		/** The page's switch and note, under the entries. */
@@ -55,7 +55,9 @@
 		<li><span class="swatch border-other" aria-hidden="true"></span>Claimed or shared, not U.S.</li>
 	{/if}
 	{#if cessions}
-		{#if cessions.year !== undefined}
+		{#if cessions.chosen}
+			<li><span class="swatch cession-in" aria-hidden="true"></span>Royce cession {cessions.chosen}</li>
+		{:else if cessions.year !== undefined}
 			<li><span class="swatch cession-by" aria-hidden="true"></span>Ceded by {cessions.year}</li>
 			<li><span class="swatch cession-in" aria-hidden="true"></span>Ceded in {cessions.year}</li>
 		{:else}
