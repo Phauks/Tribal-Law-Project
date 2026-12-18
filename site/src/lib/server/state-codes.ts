@@ -158,12 +158,16 @@ function unitRows(entries: CodeEntry[], current: CodeSection | undefined, levels
 	}
 	return rows.map(({ run, ...row }) => {
 		if (!run) return row;
-		const first = run[0].label.replace(/^§+\s*/, '');
-		const last = run.at(-1)!.label.replace(/^§+\s*/, '');
+		// "§ 5411" or, in Louisiana's Children's Code, "Art. 1019".
+		const article = /^Art\.\s*/.test(run[0].label);
+		const bare = (label: string) => label.replace(/^(?:§+|Art\.)\s*/, '');
+		const first = bare(run[0].label);
+		const last = bare(run.at(-1)!.label);
 		// "§§ 25.25.010–100", as a code prints a run, when both ends share all but the last part.
 		const stem = first.slice(0, first.lastIndexOf('.') + 1);
 		const end = stem && last.startsWith(stem) ? last.slice(stem.length) : last;
-		return { ...row, number: first === last ? `§ ${first}` : `§§ ${first}–${end}`, label: 'Repealed', external: undefined };
+		const [one, many] = article ? ['Art.', 'Arts.'] : ['§', '§§'];
+		return { ...row, number: first === last ? `${one} ${first}` : `${many} ${first}–${end}`, label: 'Repealed', external: undefined };
 	});
 }
 
@@ -201,7 +205,7 @@ function contains(level: CodeLevel, section: CodeSection): boolean {
 }
 
 /** The level above the unit for the column's first row: the unit's siblings and their groups, with counts; the current unit is marked. */
-function upRows(parent: CodeLevel, unit: CodeLevel, levels: CodeLevel[], code: StateCode, units: Set<string>): CodeTreeItem[] {
+function upRows(parent: Pick<CodeLevel, 'children'>, unit: CodeLevel, levels: CodeLevel[], code: StateCode, units: Set<string>): CodeTreeItem[] {
 	return (parent.children ?? []).flatMap((entry): CodeTreeItem[] => {
 		if (isSection(entry)) return [];
 		const here = [...levels, entry];
@@ -266,11 +270,13 @@ export function statutePlace(key: string): StatutePlace | undefined {
 	const unit = levels[unitAt];
 	const codeLink = stateCodeLink(code);
 	const units = new Set(code.unit.map((kind) => kind.toLowerCase()));
-	// The up view lists the whole title: its parts or subtitles fold, the one holding this unit open (as the mockup has it).
-	const up =
-		unitAt > 0
+	// The up view lists the whole title: its parts or subtitles fold, the one holding this unit open (as the mockup has it). A code with
+	// no titles over its chapters (Hawaii, Wisconsin) lists the whole code.
+	const up = unit
+		? unitAt > 0
 			? { label: `All ${plural(unit.kind.toLowerCase())}`, title: levelName(levels[0]), items: upRows(levels[0], unit, levels.slice(0, 1), code, units), drill: false }
-			: undefined;
+			: { label: `All ${plural(unit.kind.toLowerCase())}`, title: code.code, items: upRows(code, unit, [], code, units), drill: false }
+		: undefined;
 	const items = unit ? unitRows(unit.children ?? [], section, levels.slice(0, unitAt + 1), code) : [];
 	const longest = (rows: CodeTreeItem[]): number => Math.max(0, ...rows.map((row) => (row.children ? longest(row.children) : row.number.length)));
 	return {

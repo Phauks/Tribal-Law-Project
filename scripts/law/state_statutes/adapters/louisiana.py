@@ -78,6 +78,9 @@ class Louisiana(State):
 
     REFERENCE = (r'\bR\.S\. (\d+[A-Z]?:\d+[0-9A-Za-z.]*?)(?=[.,;:)]?(?:\s|$)|\()', '')
 
+    def section_label(self, number: str) -> str:
+        return 'Art. ' + number[5:] if number.startswith('art. ') else f'§ {number}'
+
     def printed_label(self, number: str) -> str:
         return number[0].upper() + number[1:] if number.startswith('art. ') else f'§{number}'
 
