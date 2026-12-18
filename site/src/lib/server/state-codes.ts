@@ -107,15 +107,21 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 /** The code's own page, which lists its Indian law sections under their titles and chapters. */
 export const stateCodeLink = (code: Pick<StateCode, 'name'>) => `/state-law/statutes/${slug(code.name)}`;
 /** A level's anchor on its code's page: "title-7-chapter-54". */
-const anchorOf = (levels: CodeLevel[]) => levels.map((level) => slug(`${level.kind} ${level.number}`)).join('-');
-const levelLabel = (level: CodeLevel) => (level.number ? `${level.kind} ${level.number}` : level.kind);
+const anchorOf = (levels: CodeLevel[]) => levels.map((level) => slug(`${level.kind} ${level.number || level.name}`)).join('-');
+/** "Title 7", or for a level the code names without a number, its name as cited: Maryland's "Family Law Article". */
+const levelLabel = (level: CodeLevel) => (level.number ? `${level.kind} ${level.number}` : level.name ? `${level.name} ${level.kind}` : level.kind);
 const shortKinds: Record<string, string> = { Article: 'Art.', Chapter: 'Ch.', Subchapter: 'Subch.', Part: 'Pt.', Subtitle: 'Subt.', Title: 'Tit.' };
-const shortLabel = (level: CodeLevel) => (level.number ? `${shortKinds[level.kind] ?? level.kind} ${level.number}` : level.kind);
-const levelName = (level: CodeLevel) => (level.name ? `${levelLabel(level)}. ${level.name}` : levelLabel(level));
+const shortLabel = (level: CodeLevel) => (level.number ? `${shortKinds[level.kind] ?? level.kind} ${level.number}` : levelLabel(level));
+/** A row's name beside its label, unless the label already is the name. */
+const rowName = (level: CodeLevel) => (level.number ? level.name : '');
+const levelName = (level: CodeLevel) => (level.name && level.number ? `${levelLabel(level)}. ${level.name}` : levelLabel(level));
 const sectionLink = (section: CodeSection) => (section.key ? `/laws/${section.key}` : section.url);
-const plural = (kind: string) => (kind.endsWith('y') ? `${kind.slice(0, -1)}ies` : `${kind}s`);
+const plural = (kind: string) => (kind.endsWith('y') ? `${kind.slice(0, -1)}ies` : kind.endsWith('s') ? kind : `${kind}s`);
 const statusOf = (status: string): SectionStatus => (status === 'live' ? 'in force' : status === 'reserved' ? 'reserved' : 'repealed');
 const isLive = (section: CodeSection) => section.status === 'live';
+/** Levels the trail leaves to the "In …" line: a part between title and chapter, and a group of chapters. */
+const between = new Set(['Part', 'Subpart']);
+const trailSkips = new Set(['Chapters']);
 
 /** The level the side column lists whole: the deepest level named as the code's unit, or the level just above the section. */
 function unitIndex(code: StateCode, levels: CodeLevel[]): number {
@@ -141,7 +147,7 @@ function unitRows(entries: CodeEntry[], current: CodeSection | undefined, levels
 			const inside = current !== undefined && contains(entry, current);
 			rows.push({
 				number: levelLabel(entry),
-				label: entry.name,
+				label: rowName(entry),
 				link: `${stateCodeLink(code)}#${anchorOf([...levels, entry])}`,
 				count: entry.count || undefined,
 				open: inside || undefined,
@@ -202,7 +208,7 @@ function upRows(parent: CodeLevel, unit: CodeLevel, levels: CodeLevel[], code: S
 			return [
 				{
 					number: entry.kind === 'Chapter' ? `Ch. ${entry.number}` : levelLabel(entry),
-					label: entry.name,
+					label: rowName(entry),
 					link: entry.count ? `${stateCodeLink(code)}#${anchorOf(here)}` : entry.url,
 					count: entry.count || undefined,
 					current: entry === unit || undefined,
@@ -213,7 +219,7 @@ function upRows(parent: CodeLevel, unit: CodeLevel, levels: CodeLevel[], code: S
 		return [
 			{
 				number: levelLabel(entry),
-				label: entry.name,
+				label: rowName(entry),
 				link: `${stateCodeLink(code)}#${anchorOf(here)}`,
 				count: entry.count || undefined,
 				open: holds(entry, unit) || undefined,
@@ -275,8 +281,9 @@ export function statutePlace(key: string): StatutePlace | undefined {
 			{ label: 'State law', href: '/state-law' },
 			{ label: 'Statutes', href: '/stats/state-statutes' },
 			{ label: code.code, href: codeLink },
-			// The title, then the chapter and what is under it: a part or subtitle between them is in the "In …" line (as the mockup has it).
-			...levels.flatMap((level, index) => (index === 0 || index >= unitAt ? [{ label: levelLabel(level), href: `${codeLink}#${anchorOf(levels.slice(0, index + 1))}` }] : []))
+			// The title, then the chapter and what is under it: a part between them is in the "In …" line (as the mockup has it), and so is
+			// a group of chapters that is no level of the code's own (Minnesota's "Chapters 3–3E").
+			...levels.flatMap((level, index) => (!trailSkips.has(level.kind) && (index === 0 || index >= unitAt || !between.has(level.kind)) ? [{ label: levelLabel(level), href: `${codeLink}#${anchorOf(levels.slice(0, index + 1))}` }] : []))
 		],
 		family: {
 			title: unit ? levelName(citedUnit(unit, levels[0], section)) : code.code,
@@ -316,6 +323,8 @@ export interface CodePage {
 	author: string;
 	count: number;
 	titles: number;
+	/** What the code's top level is called, singular and plural: "title", "titles" (Maryland's "article", Minnesota's "chapter"). */
+	topKind: [string, string];
 	groups: CodePageGroup[];
 	/** The code's top levels with no Indian law, by name. */
 	others: string[];
@@ -363,6 +372,7 @@ export function stateCodePage(slugName: string): CodePage | undefined {
 		author: code.author,
 		count: load().byState.get(code.state)?.length ?? 0,
 		titles: top.filter((level) => level.count > 0).length,
+		topKind: [(top[0]?.kind ?? 'Title').toLowerCase(), plural(top[0]?.kind ?? 'Title').toLowerCase()],
 		groups,
 		others: top.filter((level) => !level.count).map(levelName),
 		family: {
@@ -372,7 +382,7 @@ export function stateCodePage(slugName: string): CodePage | undefined {
 			pages: [],
 			tree: {
 				find: { label: 'Find in this code', link: stateCodeLink(code) },
-				items: top.map((level) => ({ number: levelLabel(level), label: level.name, link: level.count ? `#${anchorOf([level])}` : level.url, count: level.count || undefined, external: (!level.count && Boolean(level.url)) || undefined }))
+				items: top.map((level) => ({ number: levelLabel(level), label: rowName(level), link: level.count ? `#${anchorOf([level])}` : level.url, count: level.count || undefined, external: (!level.count && Boolean(level.url)) || undefined }))
 			}
 		}
 	};

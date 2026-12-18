@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 YEAR = 2026
 FILE = 'https://mgaleg.maryland.gov/{year}RS/Statute_Web/{article}/{article}.html'
@@ -40,6 +40,15 @@ def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
 
 
+def subtitle_of(section: str) -> tuple[str, str]:
+    """("5", "3A") from "5-3A-01", ("9.5", "3") from "9.5-301": a subtitle is the section's middle part, or its digits but the last two."""
+    title, rest = section.split('-', 1)
+    if '-' in rest:
+        return title, rest.split('-')[0]
+    digits = re.match(r'^(\d+)', rest)
+    return title, (digits.group(1)[:-2] or '0') if digits and len(digits.group(1)) > 2 else ''
+
+
 def split_number(number: str) -> tuple[str, str]:
     article, section = number.split(':', 1)
     return article, section
@@ -59,6 +68,16 @@ class Maryland(State):
     PLACE_NAMES = ('Nanticoke River', 'Pocomoke River', 'Pocomoke City', 'Piscataway Creek', 'Piscataway Park', 'Youghiogheny River', 'Indian Head',
                    'Indian Creek', 'Indian Springs', 'Assateague Island', 'Susquehanna', 'Patuxent', 'Choptank', 'Wicomico', 'Potomac')
 
+    # The General Assembly's text names no titles or subtitles (the publishers add those), so the outline holds their numbers only.
+    UNIT = ('Subtitle',)
+    REFERENCE = (r'§§? ?(\d+(?:\.\d+)?[A-Z]?[–-][0-9A-Z.]+(?:[–-]\d+)?)\b(?! of (?:the|this) [A-Z])', '')
+
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return f'§{split_number(number)[1]}'
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
         failed = self.download_all((FILE.format(year=YEAR, article=article), raw / f'{article}.html') for article in ARTICLES)
@@ -75,11 +94,16 @@ class Maryland(State):
                 if number in seen:
                     continue
                 seen.add(number)
-                text = text_of(page[mark.end():marks[index + 1].start() if index + 1 < len(marks) else len(page)])
+                fragment = page[mark.end():marks[index + 1].start() if index + 1 < len(marks) else len(page)]
+                text = text_of(fragment)
+                lines = paragraphs(fragment)
                 status = ('repealed' if not text.lower().startswith('reserved') else 'reserved') if GONE.match(text) and len(text) < 300 else ('live' if text else 'reserved')
                 title = section.split('-')[0]
+                title_number, subtitle = subtitle_of(section)
+                path = [['Article', '', name], ['Title', title_number, '']] + ([['Subtitle', subtitle, '']] if subtitle else [])
                 yield Section(number=number, heading=self.short_citation(number), text=text, url=PAGE.format(article=article, section=section), title=f'{article}:{title}',
-                              title_name=f'Article - {name} / Title {title}', status=status)
+                              title_name=f'Article - {name} / Title {title}', status=status,
+                              lines=lines, path=path)
 
     def short_citation(self, number: str) -> str:
         article, section = split_number(number)

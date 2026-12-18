@@ -7,6 +7,7 @@ download the code, how to split it into sections, and how to cite and link a sec
 from __future__ import annotations
 
 import csv
+import html
 import json
 import random
 import re
@@ -86,6 +87,21 @@ class Terms:
 def clean(text: str) -> str:
     """One line, with the spaces that stripping links leaves before punctuation taken out ("NRS 41.420 , inclusive")."""
     return re.sub(r' ([,;:.)\]])', r'\1', re.sub(r'\s+', ' ', text)).replace('( ', '(').replace('[ ', '[').strip()
+
+
+BLOCK = re.compile(r'<(?:/?(?:p|div|li|tr|h[1-6]|blockquote|section|table|ul|ol)\b[^>]*|br\s*/?)>', re.I)
+
+
+def paragraphs(fragment: str) -> list[str]:
+    """A section's paragraphs from the official HTML, as it prints them: a block tag or a line break starts a new one; a link
+    leaves no space ("AS 25.25.308</a>(b)"), and any other tag leaves one."""
+    out = []
+    for piece in BLOCK.split(fragment or ''):
+        piece = re.sub(r'</?a\b[^>]*>', '', piece, flags=re.I)
+        text = clean(html.unescape(re.sub(r'<[^>]+>', ' ', piece)).replace('\xa0', ' '))
+        if text:
+            out.append(text)
+    return out
 
 
 def write_sections(sections: Iterable[Section], path: Path) -> dict:

@@ -188,6 +188,9 @@ EDITORS_NOTE = re.compile(r"\[(?:Editor['’]s note:|See Note\b)[^\]]*\]\s*", re
 
 def text_of_section(adapter, section: core.Section) -> str:
     heading = section.heading.strip().rstrip('.').strip()
+    # A code that prints no catchlines names each record by its citation; the text heads with the number alone, as printed.
+    if heading == adapter.short_citation(section.number).rstrip('.').strip():
+        heading = ''
     # The section's paragraphs apart, as the code prints them, when the adapter keeps them (a blank line between each).
     paragraphs = [EDITORS_NOTE.sub('', line).strip() for line in section.lines] if section.lines else []
     body = '\n\n'.join(line for line in paragraphs if line) or EDITORS_NOTE.sub('', section.text).strip()
