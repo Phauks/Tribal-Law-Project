@@ -100,7 +100,8 @@ def name_case(text: str) -> str:
     "Kaho`olawe Island Reserve". A heading already in mixed case is kept."""
     text = re.sub(r'\s+', ' ', text).strip().rstrip('.')
     if text != text.upper():
-        return text
+        # Capitals and then mixed case ("THE MASSACHUSETTS GAMING COMMISSION fee or tax"): each run of capitals is cased as a name.
+        return re.sub(r"[A-Z][A-Z'`.-]*(?:[ ,;]+[A-Z][A-Z'`.-]*){2,}", lambda run: name_case(run.group(0)), text)
     small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with', 'as', 'from', 'into', 'upon'}
     words = text.lower().split()
     named = ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))

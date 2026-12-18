@@ -168,7 +168,7 @@ class Louisiana(State):
             found = re.match(r'^(TITLE|CHAPTER|PART|SUBPART|SUBSUBPART|SUBTITLE)\s+([0-9A-Z][0-9A-Za-z.\-]*?)\.?(?:\s+(.*))?$', head.strip(), re.I)
             if found:
                 out.append([found.group(1).title(), found.group(2), found.group(3) or ''])
-            elif re.match(r'^(?:CODE |\d+\.\s|Section \d)', head.strip()):
+            elif re.match(r'^(?:CODE |\d+\.\s|Section \d|NOTE:|See,? )', head.strip(), re.I):
                 # The Civil Code ancillaries' "CODE BOOK I--OF PERSONS" and numbered divisions ("1. GAMBLING") name no outline level.
                 continue
             elif out:
