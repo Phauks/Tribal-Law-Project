@@ -106,7 +106,7 @@
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- the served copy's text, cleaned to a short list of elements (src/lib/opinion-text.ts) -->
 					<div class="opinion-text" class:opinion-clip={clipped}>{@html text}</div>
 					{#if clipped}
-						<p class="opinion-more"><button type="button" onclick={() => (shownWhole[index] = true)}>Show all {opinion.words?.toLocaleString('en-US')} words</button></p>
+						<p class="opinion-more"><button type="button" class="show-more-button" onclick={() => (shownWhole[index] = true)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" />Show all {opinion.words?.toLocaleString('en-US')} words</button></p>
 					{/if}
 				{:else if failed}
 					<p class="opinion-note">The text could not be read just now.{#if copyPage} <a href={copyPage}>Read it in the saved copy</a>.{/if}</p>
@@ -261,17 +261,6 @@
 
 	.opinion-more {
 		margin: var(--space-2) 0 var(--space-4);
-	}
-
-	.opinion-more button {
-		min-height: var(--layout-target-minimum);
-		padding: var(--space-1) var(--space-3);
-		border: 1px solid var(--color-control-border);
-		border-radius: var(--radius-control);
-		background: none;
-		color: var(--color-link);
-		font: inherit;
-		cursor: pointer;
 	}
 
 	@media print {

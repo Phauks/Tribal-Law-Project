@@ -628,6 +628,29 @@ th[scope='row'] {
 	}
 }
 
+/*
+ * The button under a long text cut short, such as "Show all 4,671 words" under
+ * a case's text or one of its opinions: one look for both (Trevor, Dec. 18,
+ * 2026). A bordered box in the link color, with a chevron before the words.
+ */
+.show-more-button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	min-height: var(--layout-target-minimum);
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--color-control-border);
+	border-radius: var(--radius-control);
+	background: none;
+	color: var(--color-link);
+	font: inherit;
+	cursor: pointer;
+}
+
+.show-more-button:hover {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
 select {
 	/* A long option, such as a nation's full name, cannot widen the page. */
 	max-width: 100%;
