@@ -858,13 +858,26 @@ export default defineConfig({
 	build: {
 		rolldownOptions: {
 			output: {
+				// Each module runs when it is first needed, as it would unbundled, even
+				// when the common file below holds it with modules needed sooner.
+				// Without it SvelteKit's $app/env ran before the page's start data was
+				// in place, found no version, and stopped every page (Dec. 17, 2026).
+				strictExecutionOrder: true,
 				codeSplitting: {
 					groups: [
 						// Every Lucide icon the site uses, in one file. Each was a file of its
 						// own, about 300 bytes, and a law page asked for some 150 of them
 						// before it could start (Dec. 15, 2026: 175 scripts in all); the
 						// 244 icons together are one small file, kept by the browser for every page.
-						{ name: 'icons', test: /[\\/]@lucide[\\/]svelte[\\/]dist[\\/]icons[\\/]/ }
+						{ name: 'icons', test: /[\\/]@lucide[\\/]svelte[\\/]dist[\\/]icons[\\/]/ },
+						// The site's own shared code and small libraries that six or more pages
+						// use, in one file. Split by which pages share each one, they made
+						// dozens of files of a few hundred bytes: a law page asked for 90
+						// scripts and 25 style sheets, now 37 and 14, for 8 KB more
+						// (compressed) on a first visit, kept for every page after (Dec. 17,
+						// 2026). A module over 40 KB stays apart, so no page carries a large
+						// library only a few pages use.
+						{ name: 'common', test: /[\\/](?:src[\\/]lib[\\/]|node_modules[\\/](?!@sveltejs[\\/]kit[\\/]))/, minShareCount: 6, maxModuleSize: 40_000 }
 					]
 				}
 			}
