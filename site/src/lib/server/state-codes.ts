@@ -322,6 +322,11 @@ export interface CodePage {
 	family: PageFamily & { tree: CodeTree };
 }
 
+/** Every code with an outline, for site search: its name, its state's and its page. */
+export function stateCodeList(): { code: string; state: string; link: string }[] {
+	return load().codes.map((code) => ({ code: code.code, state: code.name, link: stateCodeLink(code) }));
+}
+
 /** Every code with an outline, for the code pages' addresses. */
 export function stateCodeSlugs(): string[] {
 	return load().codes.map((code) => slug(code.name));
