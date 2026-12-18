@@ -227,7 +227,7 @@ export const navigationSections: NavigationSection[] = [
 				picture: { src: '/pictures/federal-law/treaties.jpg', alt: '', width: 720, height: 400, credit: 'Treaty with the Delawares, Fort Pitt, September 17, 1778, the marks and seals of White Eyes and The Pipe. National Archives (Ratified Indian Treaty 8). Public domain.', source: 'https://catalog.archives.gov/id/176316991' },
 				links: [
 					{ label: 'Treaties and Agreements', link: '/stats/treaties', icon: 'scroll', count: 'treaties' },
-					{ label: 'Land Cessions', link: '/stats/land-cessions', icon: 'map-pinned', count: 'land-cessions' }
+					{ label: 'Land Cessions', link: '/nations/land-cessions', icon: 'map-pinned', count: 'land-cessions' }
 				]
 			},
 			{
@@ -311,6 +311,7 @@ export const navigationSections: NavigationSection[] = [
 					{ label: 'Cases', link: '/stats/supreme-court-cases', icon: 'gavel', count: 'supreme-court-cases' },
 					{ label: 'Courts by Chief Justice', link: '/supreme-court', icon: 'landmark', count: 'supreme-courts' },
 					{ label: 'Justices', link: '/stats/justices', icon: 'users', count: 'justices' },
+					{ label: 'Argument Recordings', link: '/stats/supreme-court-recordings', icon: 'archive', count: 'supreme-court-recordings' },
 					{ label: 'Timeline', link: '/supreme-court/timeline', icon: 'history' }
 				]
 			},
@@ -321,6 +322,7 @@ export const navigationSections: NavigationSection[] = [
 				links: [
 					{ label: 'Opinions', link: '/stats/federal-court-opinions', icon: 'file-text', count: 'federal-court-opinions' },
 					{ label: 'Cases', link: '/stats/other-court-cases', icon: 'folder', count: 'other-court-cases' },
+					{ label: 'Argument Recordings', link: '/stats/appeals-court-recordings', icon: 'archive', count: 'appeals-court-recordings' },
 					{ label: 'Courts', link: courtsOfKind('courts-federal'), icon: 'building', count: 'courts-federal' }
 				]
 			},
