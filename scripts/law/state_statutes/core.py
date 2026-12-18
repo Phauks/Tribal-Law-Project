@@ -92,6 +92,31 @@ def clean(text: str) -> str:
 BLOCK = re.compile(r'<(?:/?(?:p|div|li|tr|h[1-6]|blockquote|section|table|ul|ol)\b[^>]*|br\s*/?)>', re.I)
 
 
+LAYOUT_ENUMERATOR = re.compile(r'^(?:\d{1,3}\.|[a-z]\.|\(\d{1,3}\)|\([a-z]{1,4}\))\s')
+
+
+def layout_paragraphs(lines: list[str]) -> list[str]:
+    """Paragraphs from a PDF's text read with its layout kept (pdftotext -layout): a paragraph's first line is indented, a plain
+    paragraph's later lines sit at the margin, and a numbered paragraph's later lines hang under its words. A line at the same
+    indent as a full line before it goes on that paragraph (a paragraph inside a numbered one)."""
+    out: list[list[str]] = []
+    hanging, previous = None, ''
+    for line in lines:
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(' '))
+        words = line.strip()
+        numbered = LAYOUT_ENUMERATOR.match(words)
+        runs_on = indent == len(previous) - len(previous.lstrip(' ')) and len(previous.rstrip()) >= 55 and not previous.rstrip().endswith(':')
+        if numbered or not out or (indent > 0 and (hanging is None or indent <= hanging) and not runs_on):
+            out.append([words])
+            hanging = indent if numbered else hanging if hanging is not None and indent > 0 else None
+        else:
+            out[-1].append(words)
+        previous = line
+    return [clean(' '.join(each)) for each in out]
+
+
 def paragraphs(fragment: str) -> list[str]:
     """A section's paragraphs from the official HTML, as it prints them: a block tag or a line break starts a new one; a link
     leaves no space ("AS 25.25.308</a>(b)"), and any other tag leaves one."""

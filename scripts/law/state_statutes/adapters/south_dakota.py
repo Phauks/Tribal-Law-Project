@@ -21,6 +21,14 @@ def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
 
 
+def title_case(text: str) -> str:
+    if text != text.upper():
+        return text.strip()
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.strip().rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+
+
 class SouthDakota(State):
     STATE = 'SD'
     NAME = 'South Dakota'
@@ -65,6 +73,11 @@ class SouthDakota(State):
         failed = self.download_all((API + chapter, raw / 'chapters' / f'{chapter}.json') for chapter in chapters)
         print(f'SD: {len(chapters)} chapters, {len(failed)} failed', *failed[:10])
 
+    REFERENCE = (r'\bS?\s?§\s?(\d+[A-Z]?-\d+[A-Z]?-\d+(?:\.\d+)?)\b', PAGE + '{number}')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
         for chapter, title_name in json.loads((raw / 'chapters.json').read_text()).items():
@@ -95,13 +108,15 @@ class SouthDakota(State):
                         break
                     text_parts.append(paragraph)
                 text = ' '.join(text_parts)
+                lines = list(text_parts)
                 gone = r'^\[?(?:Repealed|Superseded|Transferred|Renumbered|Expired|Omitted|Executed|Obsolete|Reserved)\b'
                 status = 'repealed' if re.match(gone, heading, re.I) or re.match(gone, text, re.I) else ('reserved' if not text else 'live')
                 # Only a session law at the head of the source note is the enactment ("SDC 1939, § 16.1903; SL 1951, ch 5" names an amendment).
                 law = LAW.match(history.split(';')[0].strip())
                 yield Section(number=number, heading=heading, text=text, url=PAGE + number, title=chapter,
                               title_name=f'Title {chapter.split("-")[0]}: {title_name} / Chapter {chapter}: {chapter_name}', history=history, status=status,
-                              act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                              act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                              lines=lines, path=[['Title', chapter.split('-')[0], title_case(title_name)], ['Chapter', chapter, chapter_name]])
 
 
 ADAPTER = SouthDakota()
