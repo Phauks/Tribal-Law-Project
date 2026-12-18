@@ -95,6 +95,18 @@ BLOCK = re.compile(r'<(?:/?(?:p|div|li|tr|h[1-6]|blockquote|section|table|ul|ol)
 LAYOUT_ENUMERATOR = re.compile(r'^(?:\d{1,3}\.|[a-z]\.|\(\d{1,3}\)|\([a-z]{1,4}\))\s')
 
 
+def name_case(text: str) -> str:
+    """A heading printed in capitals, as a name: "CEMETERY CARE FUND" -> "Cemetery Care Fund", "KAHO`OLAWE ISLAND RESERVE" ->
+    "Kaho`olawe Island Reserve". A heading already in mixed case is kept."""
+    text = re.sub(r'\s+', ' ', text).strip().rstrip('.')
+    if text != text.upper():
+        return text
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with', 'as', 'from', 'into', 'upon'}
+    words = text.lower().split()
+    named = ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+    return re.sub(r'(?<=[-/(])([a-z])', lambda letter: letter.group(1).upper(), named)
+
+
 def layout_paragraphs(lines: list[str]) -> list[str]:
     """Paragraphs from a PDF's text read with its layout kept (pdftotext -layout): a paragraph's first line is indented, a plain
     paragraph's later lines sit at the margin, and a numbered paragraph's later lines hang under its words. A line at the same

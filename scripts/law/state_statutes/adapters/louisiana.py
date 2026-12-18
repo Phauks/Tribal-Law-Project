@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import name_case, Section, clean
 
 SITE = 'https://legis.la.gov/Legis/'
 STATUTES = 75   # the Revised Statutes' folder
@@ -22,15 +22,6 @@ LAW = re.compile(r'Acts (\d{4}),(?: \d(?:st|nd|rd|th) Ex\. Sess\.,)? No\. (\d+)'
 
 def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
-
-
-def name_case(text: str) -> str:
-    if text != text.upper():
-        return text.strip().rstrip('.')
-    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
-    words = text.strip().rstrip('.').lower().split()
-    named = ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
-    return re.sub(r'(?<=-)([a-z])', lambda letter: letter.group(1).upper(), named)
 
 
 class Louisiana(State):
