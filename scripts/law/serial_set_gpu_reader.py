@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Reads Serial Set documents with an open model on a rented GPU (thread "Make the Serial Set documents findable",
-Dec. 18, 2026), for the Qwen3.8-27B pilot Trevor asked for ("run the qwen pilot test"; "we aren't running everything").
+Dec. 18, 2026), for the Qwen3.8-27B pilot Trevor asked for ("run the qwen pilot test"; "we aren't running everything"), and then for the
+9,179 shorter documents (under 400,000 characters) he paid for on Dec. 18 ("You will have $10, go ahead").
 
 Runs on the rented machine beside a vLLM server. It needs no keys: each text comes from the project's own site, which
 serves the stored texts publicly at https://triballawproject.org/copies/<text key>. Every page is read: a document too
 long for the model's 262,144-token window goes in consecutive pieces of whole pages, all of them read, the same way as
 scripts/law/serial_set_reading.py. Each answer is written to OUT/<key>.json in the shape the Cloudflare pilot wrote
-(_work/serial-set-reading/results/<model>/<key>.json in R2), and OUT/status.json says how far it has got.
+(_work/serial-set-reading/results/<model>/<key>.json in R2), and OUT/status.json says how far it has got. Each answer is
+also added as one line to OUT/part-NNNN.jsonl (--part-size answers a file), so a few files carry the whole run off the
+machine. With --stop-at, no document is started after that time (Unix seconds), so the run ends before the rented
+machine's prepaid credit does; the documents left are counted as skipped.
 
 Usage (on the machine):
   python3 serial_set_gpu_reader.py --jobs reading-pilot.csv --prompt reading-prompt.json --out results \\
@@ -72,6 +76,8 @@ def main() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--piece-characters", type=int, default=550_000)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--part-size", type=int, default=250)
+    parser.add_argument("--stop-at", type=float, default=0.0)
     args = parser.parse_args()
 
     prompt = json.loads(Path(args.prompt).read_text(encoding="utf-8"))
@@ -86,11 +92,16 @@ def main() -> None:
         except Exception:  # noqa: BLE001 - expected while the server loads the model
             time.sleep(15)
     status = {"model": args.model, "total": len(jobs), "done": 0, "failed": 0, "input_tokens": 0, "output_tokens": 0,
+              "skipped": 0,
               "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": 0, "failures": []}
     lock = threading.Lock()
     began = time.time()
 
     def one(job: dict) -> None:
+        if args.stop_at and time.time() > args.stop_at:
+            with lock:
+                status["skipped"] += 1
+            return
         text = fetch(SITE + job["text_key"]).decode("utf-8", errors="replace")  # the whole document, never cut
         parts = pieces(text, args.piece_characters)
         answers = []
@@ -118,8 +129,12 @@ def main() -> None:
                     error = str(problem)[:400]
             answers.append({"piece": number, "of": len(parts), "characters": len(piece), "seconds": round(time.time() - started, 1),
                             "usage": usage, "answer": answer, "error": None if answer else error})
-        (out / f"{job['key']}.json").write_text(json.dumps({"key": job["key"], "model": args.model, "characters": len(text), "answers": answers}), encoding="utf-8")
+        record = json.dumps({"key": job["key"], "model": args.model, "characters": len(text), "answers": answers})
+        (out / f"{job['key']}.json").write_text(record, encoding="utf-8")
         with lock:
+            written = status["done"] + status["failed"]
+            with open(out / f"part-{written // args.part_size:04d}.jsonl", "a", encoding="utf-8") as part:
+                part.write(record + "\n")
             failed = any(not each["answer"] for each in answers)
             status["failed" if failed else "done"] += 1
             if failed:
