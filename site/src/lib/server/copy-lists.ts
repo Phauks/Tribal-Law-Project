@@ -170,6 +170,30 @@ function congressGroup(copy: PublicCopy): string {
 	return list?.slug ?? 'committee-prints';
 }
 
+/**
+ * Collections that each get a list of their own, by the bucket folder their files are kept in: in the other federal
+ * documents' list together they made one list of 9,071 files, which hid them (Dec. 18, 2026).
+ */
+const folderLists: Record<string, string> = {
+	'executive-orders': 'executive-orders',
+	'presidential-documents': 'executive-orders',
+	treaties: 'treaties',
+	'code-of-federal-regulations': 'code-of-federal-regulations',
+	'recognition-lists': 'recognition-lists',
+	'indian-affairs-manual': 'indian-affairs-manual',
+	'indian-health-manual': 'indian-health-manual',
+	'attorney-general-opinions': 'attorney-general-opinions',
+	'commissioner-reports': 'commissioner-reports',
+	'american-state-papers': 'american-state-papers',
+	'interior-decisions': 'interior-decisions',
+	'interior-board-of-land-appeals': 'interior-board-of-land-appeals',
+	'supreme-court-transcripts': 'supreme-court-transcripts',
+	gaming: 'gaming-compacts',
+	'approved-nation-laws': 'approved-nation-laws',
+	'historic-nation-laws': 'historic-nation-laws',
+	'historic-maps': 'historic-maps'
+};
+
 /** The lists that are not one nation's, in page order: federal documents, then state material. */
 const fixedGroups: Record<string, string> = {
 	'supreme-court': 'Supreme Court opinions',
@@ -201,6 +225,22 @@ const fixedGroups: Record<string, string> = {
 	...Object.fromEntries(repatriationLists.map((list) => [list.slug, list.title])),
 	...Object.fromEntries(claimsVolumeRanges.map((range) => [claimsSlug(range), `Indian Claims Commission decisions, volumes ${range[0]} to ${range[1]}`])),
 	'united-states-code': 'United States Code sections',
+	'code-of-federal-regulations': 'Code of Federal Regulations',
+	'executive-orders': 'Executive orders and proclamations',
+	treaties: 'Treaties',
+	'recognition-lists': 'Lists of federally recognized nations',
+	'indian-affairs-manual': 'Indian Affairs Manual',
+	'indian-health-manual': 'Indian Health Manual',
+	'attorney-general-opinions': 'Attorney General opinions',
+	'commissioner-reports': 'Commissioner of Indian Affairs annual reports',
+	'american-state-papers': 'American State Papers, Indian Affairs',
+	'interior-decisions': 'Interior Department decisions',
+	'interior-board-of-land-appeals': 'Interior Board of Land Appeals decisions',
+	'supreme-court-transcripts': 'Supreme Court argument transcripts',
+	'gaming-compacts': 'Tribal-state gaming compacts',
+	'approved-nation-laws': 'Nations’ laws approved by federal agencies',
+	'historic-nation-laws': 'Nations’ historic laws',
+	'historic-maps': 'Historic maps',
 	'other-federal': 'Other federal documents',
 	// Published state and territorial court opinions (decision record 0060).
 	'state-court-opinions': 'State court opinions',
@@ -300,7 +340,12 @@ function groupOf(copy: PublicCopy, names: Map<string, string>): string {
 		return /^[a-z]$/.test(letter) ? letter : 'other-nations';
 	}
 	const file = copy.key.split('/').at(-1) ?? '';
-	if (copy.topic === 'govinfo' && /^(STATUTE|PLAW)-/.test(file)) return 'statutes';
+	// A topic can name a subfolder, such as govinfo/STATUTE-45, so the statutes are matched by the topic's first part.
+	const topicRoot = copy.topic.split('/')[0];
+	if (topicRoot === 'govinfo' && /^(STATUTE|PLAW)-/.test(file)) return 'statutes';
+	if (copy.topic === 'supremecourt.gov' || copy.topic === 'www.supremecourt.gov') return 'supreme-court';
+	const named = folderLists[topicRoot];
+	if (named) return named;
 	// The Library of Congress keeps both the Statutes at Large and the United States Reports.
 	if (copy.topic === 'tile.loc.gov') return copy.key.includes('/usrep/') ? 'supreme-court' : 'statutes';
 	// The tier 2 collections each have a list of their own; together they were too long for one page.

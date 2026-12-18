@@ -53,10 +53,42 @@
 		{
 			// The source library (src/lib/server/source-library.ts): the text of
 			// every document in the bucket, loaded from scripts/library/ and kept
-			// up to date by the hourly run at minute 29.
-			"binding": "sourceLibrary",
-			"database_name": "tribal-law-project-library",
-			"database_id": "90c5f0f5-6352-459e-a946-b3f18ea97d96"
+			// up to date by the hourly run at minute 29. One database per section
+			// of the library (src/lib/source-library-sections.json), since one D1
+			// database holds at most 10 GB.
+			"binding": "sourceLibraryCases",
+			"database_name": "tribal-law-project-library-cases",
+			"database_id": "a3c9a999-3881-4e3c-adce-a9e249032905"
+		},
+		{
+			"binding": "sourceLibraryFederalLaw",
+			"database_name": "tribal-law-project-library-federal-law",
+			"database_id": "df6a88fc-32f1-490f-95b1-884d09c2ce18"
+		},
+		{
+			"binding": "sourceLibraryCongress",
+			"database_name": "tribal-law-project-library-congress",
+			"database_id": "a093a9f1-de1a-4dfa-9450-e24caef2d472"
+		},
+		{
+			"binding": "sourceLibrarySerialSetEarly",
+			"database_name": "tribal-law-project-library-serial-set-early",
+			"database_id": "86b4494c-4e02-4598-9b9d-61f9d52b2924"
+		},
+		{
+			"binding": "sourceLibrarySerialSetLate",
+			"database_name": "tribal-law-project-library-serial-set-late",
+			"database_id": "19b6d8a4-fcdf-4731-9a80-353112b56c8d"
+		},
+		{
+			"binding": "sourceLibraryFloorDebateEarly",
+			"database_name": "tribal-law-project-library-floor-debate-early",
+			"database_id": "cb3992f1-73db-4623-8af9-9407a7b699b7"
+		},
+		{
+			"binding": "sourceLibraryFloorDebateLate",
+			"database_name": "tribal-law-project-library-floor-debate-late",
+			"database_id": "a89d9777-327c-4cdf-8ed8-b35cc0555d4b"
 		}
 	],
 	// Private bucket for copies of source documents. Not public: nothing in

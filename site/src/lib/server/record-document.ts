@@ -100,13 +100,13 @@ export function originalLink(record: SourceRecord): string | undefined {
  * without a second link to the same address. `extra` is a line the page adds
  * after the publisher, such as a whole-volume copy no card shows.
  */
-export function whereToRead(record: SourceRecord, extra = ''): { readingLinks: ReadingLinks | undefined; first: string[]; count: number } {
+export function whereToRead(record: SourceRecord, extra: string | string[] = ''): { readingLinks: ReadingLinks | undefined; first: string[]; count: number } {
 	const link = originalLink(record);
 	const name = link ? publisherName(link) : undefined;
 	const first = link && name ? `<a href="${escapeHtml(link)}" data-reading-site="original">${escapeHtml(name)}</a>` : '';
 	const matching = link ? linkForMatching(link) : undefined;
 	const links = (record.reading_links?.links ?? []).filter((entry) => !matching || linkForMatching(entry.link) !== matching);
 	const readingLinks = record.reading_links ? { ...record.reading_links, links } : undefined;
-	const lines = [first, extra].filter(Boolean);
+	const lines = [first, ...[extra].flat()].filter(Boolean);
 	return { readingLinks, first: lines, count: lines.length + links.length };
 }

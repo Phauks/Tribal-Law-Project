@@ -189,3 +189,59 @@ export function argumentDays(record: SourceRecord & ArgumentParts): ArgumentDay[
 			};
 		});
 }
+
+/** An argument recording the player does not play, offered as a file on the case page (case-pages.ts). */
+export interface ArgumentRecording {
+	/** The file's name, the last part of its address: /cases/<key>/recordings/<file>. */
+	file: string;
+	key: string;
+	date: string;
+	source: string;
+	link: string;
+	sha256: string;
+	bytes: number;
+	mediaType: string;
+	seconds?: number;
+	/** A National Archives reel of a whole day's sitting, which holds other cases too. */
+	wholeSession?: boolean;
+}
+
+/** The address a recording is served at on its case's page. */
+export function recordingPath(caseKey: string, recording: Pick<ArgumentRecording, 'file'>): string {
+	return `/cases/${caseKey}/recordings/${encodeURIComponent(recording.file)}`;
+}
+
+/**
+ * The case's argument recordings the player cannot play, because no timed transcript joins them to the
+ * argument: the courts of appeals' recordings (scripts/caselaw/appeals_argument_audio.py) and the Supreme
+ * Court's days without timing. They were stored but no page linked them (Dec. 18, 2026), so the case page
+ * lists each under Where to read it, to play or download.
+ */
+export function otherRecordings(record: ArgumentParts, played: ArgumentDay[]): ArgumentRecording[] {
+	const playable = new Set(played.flatMap((day) => day.parts.map((part) => part.key)));
+	const seen = new Set<string>();
+	return (record.argument_audio ?? [])
+		.flatMap((entry) => {
+			const stored = entry.file;
+			if (!stored || playable.has(stored.storage_key) || seen.has(stored.storage_key)) return [];
+			seen.add(stored.storage_key);
+			const file = stored.storage_key.split('/').at(-1) ?? '';
+			if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(file) || !/^[0-9a-f]{64}$/.test(stored.checksum)) return [];
+			const extra = entry as AudioEntry & { whole_session?: boolean };
+			return [
+				{
+					file,
+					key: stored.storage_key,
+					date: entry.date,
+					source: entry.source,
+					link: entry.link,
+					sha256: stored.checksum,
+					bytes: stored.bytes,
+					mediaType: stored.media_type ?? (file.endsWith('.wma') ? 'audio/x-ms-wma' : 'audio/mpeg'),
+					...(entry.duration_seconds ? { seconds: entry.duration_seconds } : {}),
+					...(extra.whole_session ? { wholeSession: true } : {})
+				}
+			];
+		})
+		.sort((one, other) => one.date.localeCompare(other.date) || one.file.localeCompare(other.file));
+}

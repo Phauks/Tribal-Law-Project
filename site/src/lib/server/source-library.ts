@@ -1,12 +1,15 @@
 /**
  * The source library in the workspace (decision record 0051): the text of
  * every document in the private bucket, page by page, searchable by the
- * project's writers. It lives in its own D1 database, tribal-law-project-
- * library (binding sourceLibrary), loaded from the library that
- * scripts/library/build_library.py builds. Each build writes the changes since
- * the last one as SQL files in the bucket under _library/d1/, and the hourly
- * run below applies them in order, so the website's copy follows the library
- * without anyone loading it by hand.
+ * project's writers. It is loaded from the library that
+ * scripts/library/build_library.py builds into D1 databases of its own, one
+ * per section of the library (src/lib/source-library-sections.json), since
+ * one D1 database holds at most 10 GB and the library's text needs about
+ * twice that. A search asks every section at once and merges the answers.
+ * Each build writes each section's changes since its last ones as SQL files
+ * in the bucket under _library/d1/<section>/, and the hourly run below
+ * applies them in order, so the website's copy follows the library without
+ * anyone loading it by hand.
  *
  * The library holds text from private copies (journal articles, Westlaw
  * prints, copies taken from the National Indian Law Library), so only the
@@ -16,6 +19,46 @@
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { matchEnd, matchStart } from '../source-library-text.ts';
 import { isMissingTable } from '../problems.ts';
+import sectionFile from '../source-library-sections.json';
+
+/** A section of the library as src/lib/source-library-sections.json lists it. */
+export interface LibrarySectionListing {
+	name: string;
+	label: string;
+	binding: string;
+	database: string;
+}
+
+export const librarySectionListings: readonly LibrarySectionListing[] = sectionFile.sections.map(({ name, label, binding, database }) => ({
+	name,
+	label,
+	binding,
+	database
+}));
+
+/** One section of the library and its database. */
+export interface LibrarySection {
+	name: string;
+	label: string;
+	database: D1Database;
+}
+
+/** The library: its sections whose databases the Worker is bound to, in the listed order. */
+export type SourceLibrary = readonly LibrarySection[];
+
+/** The sections bound in this Worker's environment (site/wrangler.jsonc). */
+export function sourceLibraryOf(environment: WorkerEnvironment | Record<string, unknown>): SourceLibrary {
+	const bindings = environment as unknown as Record<string, D1Database | undefined>;
+	return librarySectionListings.flatMap((listing) => {
+		const database = bindings[listing.binding];
+		return database ? [{ name: listing.name, label: listing.label, database }] : [];
+	});
+}
+
+/** The sections a search asks: those named, or all of them. */
+function askedSections(library: SourceLibrary, names?: readonly string[]): SourceLibrary {
+	return names ? library.filter((section) => names.includes(section.name)) : library;
+}
 
 /** How many documents a search lists, and passages shown for each. */
 const resultsPerPage = 20;
@@ -32,6 +75,8 @@ export interface LibraryFilters {
 	served?: boolean;
 	/** 0 for the first page of results. */
 	page?: number;
+	/** Only these sections of the library (by name), such as those that hold the topic; all when left out. */
+	sections?: readonly string[];
 }
 
 export interface LibraryPassage {
@@ -62,6 +107,8 @@ export interface LibraryResult extends LibraryDocumentSummary {
 }
 
 export interface LibraryDocument extends LibraryDocumentSummary {
+	/** The section of the library that holds it. */
+	section: string;
 	otherKeys: string[];
 	format: string | null;
 	mediaType: string | null;
@@ -85,13 +132,25 @@ export interface LibraryPage {
 	text: string;
 }
 
+export interface LibrarySectionStatus {
+	name: string;
+	label: string;
+	/** The build the section's database holds, or null before its first load. */
+	build: string | null;
+	/** The newest build in the bucket for this section, when known. */
+	newest: string | null;
+	documents: number;
+	applying: string | null;
+}
+
 export interface LibraryStatus {
-	/** The build the website's copy holds, or null before the first load. */
+	/** The oldest build any loaded section holds, or null before any section is loaded. */
 	build: string | null;
 	/** The newest build in the bucket, when known. */
 	newest: string | null;
 	documents: number;
-	applying: string | null;
+	/** Each section on its own. */
+	sections: LibrarySectionStatus[];
 }
 
 /**
@@ -177,140 +236,187 @@ export interface LibraryMatchCount {
 }
 
 /**
+ * One section's passages matching the search, best first, a few per
+ * document, for its best `documents` documents, with each document's best
+ * score (lower is better, as bm25 gives it).
+ */
+type SearchRow = DocumentRow & { passage_id: number; page: number | null; label: string | null; part: number; excerpt: string; best: number };
+type CountRow = { passages: number; documents: number };
+
+function sectionSearch(database: D1Database, filters: LibraryFilters, query: string, documents: number) {
+	const { sql: where, values } = filterClauses(filters);
+	const found = database
+		.prepare(
+			`WITH hits AS (
+			   SELECT p.passage_id, p.document_id, p.page, p.label, p.part,
+			          snippet(pages_search, 0, '${matchStart}', '${matchEnd}', ' … ', 40) AS excerpt,
+			          bm25(pages_search) AS score
+			   FROM pages_search JOIN pages p ON p.passage_id = pages_search.rowid
+			   JOIN documents d ON d.document_id = p.document_id
+			   WHERE pages_search MATCH ?${where}
+			   ORDER BY score LIMIT 2000
+			 ), ranked AS (
+			   SELECT hits.*, ROW_NUMBER() OVER (PARTITION BY document_id ORDER BY score) AS place,
+			          MIN(score) OVER (PARTITION BY document_id) AS best
+			   FROM hits
+			 ), chosen AS (
+			   SELECT document_id, best FROM ranked WHERE place = 1 ORDER BY best, document_id LIMIT ?
+			 )
+			 SELECT ranked.passage_id, ranked.page, ranked.label, ranked.part, ranked.excerpt, chosen.best,
+			        d.document_id, d.key, d.title, d.citation, d.court, d.decided, d.topic, d.nations, d.records,
+			        d.served, d.text_status, d.page_count
+			 FROM chosen JOIN ranked ON ranked.document_id = chosen.document_id AND ranked.place <= ?
+			 JOIN documents d ON d.document_id = chosen.document_id
+			 ORDER BY chosen.best, d.document_id, ranked.place`
+		)
+		.bind(query, ...values, documents, passagesPerDocument)
+		.all<SearchRow>();
+	const counted = database
+		.prepare(
+			`SELECT COUNT(*) AS passages, COUNT(DISTINCT document_id) AS documents FROM (
+			   SELECT p.document_id FROM pages_search JOIN pages p ON p.passage_id = pages_search.rowid
+			   JOIN documents d ON d.document_id = p.document_id
+			   WHERE pages_search MATCH ?${where} LIMIT ${countLimit + 1}
+			 )`
+		)
+		.bind(query, ...values)
+		.first<CountRow>();
+	return Promise.all([found, counted]);
+}
+
+/**
  * Passages matching the search, best first, a few per document, one page of
  * documents at a time. Returns the documents, whether there may be more, and
  * how many passages and documents match in all (counted up to countLimit).
+ *
+ * Every section is asked at once (or only filters.sections), each for its
+ * best documents up to the end of the page asked for, and the answers are
+ * merged by score. Each section scores relevance against its own documents,
+ * so the order across sections is close to, not exactly, the order one
+ * database holding everything would give.
  */
 export async function searchLibrary(
-	database: D1Database,
+	library: SourceLibrary,
 	filters: LibraryFilters
 ): Promise<{ results: LibraryResult[]; more: boolean; readAs: string | null; total: LibraryMatchCount }> {
 	const page = Math.max(0, filters.page ?? 0);
-	const { sql: where, values } = filterClauses(filters);
-	const statement = (query: string) =>
-		database
-			.prepare(
-				`WITH hits AS (
-				   SELECT p.passage_id, p.document_id, p.page, p.label, p.part,
-				          snippet(pages_search, 0, '${matchStart}', '${matchEnd}', ' … ', 40) AS excerpt,
-				          bm25(pages_search) AS score
-				   FROM pages_search JOIN pages p ON p.passage_id = pages_search.rowid
-				   JOIN documents d ON d.document_id = p.document_id
-				   WHERE pages_search MATCH ?${where}
-				   ORDER BY score LIMIT 2000
-				 ), ranked AS (
-				   SELECT hits.*, ROW_NUMBER() OVER (PARTITION BY document_id ORDER BY score) AS place,
-				          MIN(score) OVER (PARTITION BY document_id) AS best
-				   FROM hits
-				 ), chosen AS (
-				   SELECT document_id, best FROM ranked WHERE place = 1 ORDER BY best, document_id LIMIT ? OFFSET ?
-				 )
-				 SELECT ranked.passage_id, ranked.page, ranked.label, ranked.part, ranked.excerpt, chosen.best,
-				        d.document_id, d.key, d.title, d.citation, d.court, d.decided, d.topic, d.nations, d.records,
-				        d.served, d.text_status, d.page_count
-				 FROM chosen JOIN ranked ON ranked.document_id = chosen.document_id AND ranked.place <= ?
-				 JOIN documents d ON d.document_id = chosen.document_id
-				 ORDER BY chosen.best, d.document_id, ranked.place`
-			)
-			.bind(query, ...values, resultsPerPage + 1, page * resultsPerPage, passagesPerDocument);
-
-	const countStatement = (query: string) =>
-		database
-			.prepare(
-				`SELECT COUNT(*) AS passages, COUNT(DISTINCT document_id) AS documents FROM (
-				   SELECT p.document_id FROM pages_search JOIN pages p ON p.passage_id = pages_search.rowid
-				   JOIN documents d ON d.document_id = p.document_id
-				   WHERE pages_search MATCH ?${where} LIMIT ${countLimit + 1}
-				 )`
-			)
-			.bind(query, ...values);
-
-	type Row = DocumentRow & { passage_id: number; page: number | null; label: string | null; part: number; excerpt: string };
-	type Count = { passages: number; documents: number };
-	// The passages and the count run side by side.
-	const run = (query: string) => Promise.all([statement(query).all<Row>(), countStatement(query).first<Count>()]);
+	const sections = askedSections(library, filters.sections);
+	const wanted = (page + 1) * resultsPerPage + 1;
+	const run = (query: string) => Promise.all(sections.map((section) => sectionSearch(section.database, filters, query, wanted)));
 	let readAs: string | null = null;
-	let rows: Row[];
-	let count: Count | null;
+	let answers: [{ results: SearchRow[] }, CountRow | null][];
 	try {
-		const [found, counted] = await run(filters.query);
-		rows = found.results;
-		count = counted;
+		answers = await run(filters.query);
 	} catch {
 		// expected: not valid in the query language: search the words themselves.
 		readAs = plainQuery(filters.query);
 		if (readAs === '') return { results: [], more: false, readAs, total: { passages: 0, documents: 0, more: false } };
-		const [found, counted] = await run(readAs);
-		rows = found.results;
-		count = counted;
+		answers = await run(readAs);
 	}
-	const passages = Number(count?.passages ?? 0);
+
+	let passages = 0;
+	let documentCount = 0;
+	let anyMore = false;
+	const byDocument = new Map<number, LibraryResult & { best: number }>();
+	for (const [found, count] of answers) {
+		const sectionPassages = Number(count?.passages ?? 0);
+		passages += Math.min(sectionPassages, countLimit);
+		documentCount += Number(count?.documents ?? 0);
+		anyMore ||= sectionPassages > countLimit;
+		for (const row of found.results) {
+			let result = byDocument.get(row.document_id);
+			if (!result) {
+				result = { ...summary(row), passages: [], best: row.best };
+				byDocument.set(row.document_id, result);
+			}
+			result.passages.push({
+				passageId: row.passage_id,
+				page: row.page,
+				label: row.label,
+				part: row.part,
+				excerpt: row.excerpt.replace(/\s+/g, ' ').trim()
+			});
+		}
+	}
 	const total: LibraryMatchCount = {
 		passages: Math.min(passages, countLimit),
-		documents: Number(count?.documents ?? 0),
-		more: passages > countLimit
+		documents: documentCount,
+		more: anyMore || passages > countLimit
 	};
-
-	const byDocument = new Map<number, LibraryResult>();
-	for (const row of rows) {
-		let result = byDocument.get(row.document_id);
-		if (!result) {
-			result = { ...summary(row), passages: [] };
-			byDocument.set(row.document_id, result);
-		}
-		result.passages.push({
-			passageId: row.passage_id,
-			page: row.page,
-			label: row.label,
-			part: row.part,
-			excerpt: row.excerpt.replace(/\s+/g, ' ').trim()
-		});
-	}
-	const results = [...byDocument.values()];
-	return { results: results.slice(0, resultsPerPage), more: results.length > resultsPerPage, readAs, total };
+	const ordered = [...byDocument.values()].sort((one, other) => one.best - other.best || one.documentId - other.documentId);
+	const shown = ordered.slice(page * resultsPerPage, (page + 1) * resultsPerPage).map(({ best: _best, ...result }) => result);
+	return { results: shown, more: ordered.length > (page + 1) * resultsPerPage, readAs, total };
 }
 
-/** Documents whose title, citation, nations or key match, for "find a document". */
-export async function findLibraryDocuments(database: D1Database, query: string, limit = 20): Promise<LibraryDocumentSummary[]> {
-	const statement = (text: string) =>
+/** Documents whose title, citation, nations or key match, for "find a document", best first across every section. */
+export async function findLibraryDocuments(library: SourceLibrary, query: string, limit = 20): Promise<LibraryDocumentSummary[]> {
+	type Row = DocumentRow & { score: number };
+	const statement = (database: D1Database, text: string) =>
 		database
 			.prepare(
-				`SELECT d.* FROM documents_search JOIN documents d ON d.document_id = documents_search.rowid
-				 WHERE documents_search MATCH ? ORDER BY bm25(documents_search) LIMIT ?`
+				`SELECT d.*, bm25(documents_search) AS score FROM documents_search JOIN documents d ON d.document_id = documents_search.rowid
+				 WHERE documents_search MATCH ? ORDER BY score LIMIT ?`
 			)
-			.bind(text, limit);
+			.bind(text, limit)
+			.all<Row>();
+	const run = async (text: string) =>
+		(await Promise.all(library.map((section) => statement(section.database, text)))).flatMap((answer) => answer.results);
+	let rows: Row[];
 	try {
-		return (await statement(query).all<DocumentRow>()).results.map(summary);
+		rows = await run(query);
 	} catch {
 		// expected: not valid in the query language: search the words themselves. A plain search that fails too is thrown.
 		const plain = plainQuery(query);
-		return plain === '' ? [] : (await statement(plain).all<DocumentRow>()).results.map(summary);
+		if (plain === '') return [];
+		rows = await run(plain);
 	}
+	return rows
+		.sort((one, other) => one.score - other.score || one.document_id - other.document_id)
+		.slice(0, limit)
+		.map(summary);
 }
 
-export async function libraryDocument(database: D1Database, documentIdentifier: number): Promise<LibraryDocument | null> {
-	const row = await database
-		.prepare(
-			`SELECT d.*, (SELECT COUNT(*) FROM pages WHERE document_id = d.document_id) AS passage_count
-			 FROM documents d WHERE d.document_id = ?`
-		)
-		.bind(documentIdentifier)
-		.first<
-			DocumentRow & {
-				other_keys: string | null;
-				format: string | null;
-				media_type: string | null;
-				link: string | null;
-				captured: string | null;
-				obtained: string | null;
-				rights: string | null;
-				characters: number | null;
-				ocr_pages: number;
-				empty_pages: number;
-				passage_count: number;
-			}
-		>();
-	if (!row) return null;
+/** The first answer of the sections, asked all at once, that is not null, with its section. */
+async function firstFound<T>(library: SourceLibrary, ask: (database: D1Database) => Promise<T | null>): Promise<{ section: LibrarySection; found: T } | null> {
+	const answers = await Promise.all(library.map(async (section) => ({ section, found: await ask(section.database) })));
+	const answer = answers.find((item) => item.found !== null);
+	return answer ? { section: answer.section, found: answer.found as T } : null;
+}
+
+/** The section that holds a document, or null. */
+export async function sectionHolding(library: SourceLibrary, documentIdentifier: number): Promise<LibrarySection | null> {
+	const answer = await firstFound(library, (database) =>
+		database.prepare('SELECT 1 AS held FROM documents WHERE document_id = ?').bind(documentIdentifier).first<{ held: number }>()
+	);
+	return answer?.section ?? null;
+}
+
+export async function libraryDocument(library: SourceLibrary, documentIdentifier: number): Promise<LibraryDocument | null> {
+	const answer = await firstFound(library, (database) =>
+		database
+			.prepare(
+				`SELECT d.*, (SELECT COUNT(*) FROM pages WHERE document_id = d.document_id) AS passage_count
+				 FROM documents d WHERE d.document_id = ?`
+			)
+			.bind(documentIdentifier)
+			.first<
+				DocumentRow & {
+					other_keys: string | null;
+					format: string | null;
+					media_type: string | null;
+					link: string | null;
+					captured: string | null;
+					obtained: string | null;
+					rights: string | null;
+					characters: number | null;
+					ocr_pages: number;
+					empty_pages: number;
+					passage_count: number;
+				}
+			>()
+	);
+	if (!answer) return null;
+	const row = answer.found;
 	let otherKeys: string[] = [];
 	try {
 		otherKeys = row.other_keys ? (JSON.parse(row.other_keys) as string[]) : [];
@@ -320,6 +426,7 @@ export async function libraryDocument(database: D1Database, documentIdentifier: 
 	}
 	return {
 		...summary(row),
+		section: answer.section.name,
 		otherKeys,
 		format: row.format,
 		mediaType: row.media_type,
@@ -334,7 +441,12 @@ export async function libraryDocument(database: D1Database, documentIdentifier: 
 	};
 }
 
-/** A run of a document's passages, from the given place in the document (1 is the first). */
+/** A section's database by name, for reading a document libraryDocument found there. */
+export function sectionDatabase(library: SourceLibrary, name: string): D1Database | null {
+	return library.find((section) => section.name === name)?.database ?? null;
+}
+
+/** A run of a document's passages, from the given place in the document (1 is the first), from the section that holds it. */
 export async function libraryPages(
 	database: D1Database,
 	documentIdentifier: number,
@@ -360,15 +472,14 @@ export async function libraryPages(
 }
 
 /** Where a passage sits in its document, to open the reading page there. */
-export async function passagePlace(database: D1Database, passageIdentifier: number): Promise<{ documentId: number; sequence: number } | null> {
-	const row = await database
-		.prepare('SELECT document_id, sequence FROM pages WHERE passage_id = ?')
-		.bind(passageIdentifier)
-		.first<{ document_id: number; sequence: number }>();
-	return row ? { documentId: row.document_id, sequence: row.sequence } : null;
+export async function passagePlace(library: SourceLibrary, passageIdentifier: number): Promise<{ documentId: number; sequence: number } | null> {
+	const answer = await firstFound(library, (database) =>
+		database.prepare('SELECT document_id, sequence FROM pages WHERE passage_id = ?').bind(passageIdentifier).first<{ document_id: number; sequence: number }>()
+	);
+	return answer ? { documentId: answer.found.document_id, sequence: answer.found.sequence } : null;
 }
 
-/** The first passage on a PDF page or a printed or star page. */
+/** The first passage on a PDF page or a printed or star page, in the section that holds the document. */
 export async function pagePlace(
 	database: D1Database,
 	documentIdentifier: number,
@@ -387,12 +498,37 @@ export async function pagePlace(
 	return row?.sequence ?? null;
 }
 
-/** The topics (bucket folders) with their document counts, for the filter. */
-export async function libraryTopics(database: D1Database): Promise<{ topic: string; documents: number }[]> {
-	const rows = await database
-		.prepare('SELECT topic, COUNT(*) AS documents FROM documents GROUP BY topic ORDER BY documents DESC, topic')
-		.all<{ topic: string; documents: number }>();
-	return rows.results;
+export interface LibraryTopic {
+	topic: string;
+	documents: number;
+	/** The sections that hold documents of this topic, so a search filtered by it asks only those. */
+	sections: string[];
+}
+
+/** The topics (bucket folders) with their document counts across every section, for the filter. */
+export async function libraryTopics(library: SourceLibrary): Promise<LibraryTopic[]> {
+	const answers = await Promise.all(
+		library.map(async (section) => {
+			try {
+				const rows = await section.database
+					.prepare('SELECT topic, COUNT(*) AS documents FROM documents GROUP BY topic')
+					.all<{ topic: string; documents: number }>();
+				return rows.results.map((row) => ({ ...row, section: section.name }));
+			} catch (problem) {
+				// A section not loaded yet has no tables and holds no topics; any other failure is thrown.
+				if (isMissingTable(problem)) return [];
+				throw problem;
+			}
+		})
+	);
+	const topics = new Map<string, LibraryTopic>();
+	for (const row of answers.flat()) {
+		const topic = topics.get(row.topic) ?? { topic: row.topic, documents: 0, sections: [] };
+		topic.documents += row.documents;
+		topic.sections.push(row.section);
+		topics.set(row.topic, topic);
+	}
+	return [...topics.values()].sort((one, other) => other.documents - one.documents || one.topic.localeCompare(other.topic));
 }
 
 async function metaValue(database: D1Database, name: string): Promise<string | null> {
@@ -406,19 +542,38 @@ async function metaValue(database: D1Database, name: string): Promise<string | n
 	}
 }
 
-export async function libraryStatus(database: D1Database): Promise<LibraryStatus> {
-	const build = await metaValue(database, 'build');
+async function sectionStatus(section: LibrarySection): Promise<LibrarySectionStatus> {
+	const [build, newest, applying] = await Promise.all([
+		metaValue(section.database, 'build'),
+		metaValue(section.database, 'newest_build'),
+		metaValue(section.database, 'applying')
+	]);
 	let documents = 0;
 	if (build) {
-		const row = await database.prepare('SELECT COUNT(*) AS documents FROM documents').first<{ documents: number }>();
+		const row = await section.database.prepare('SELECT COUNT(*) AS documents FROM documents').first<{ documents: number }>();
 		documents = row?.documents ?? 0;
 	}
-	return { build, newest: await metaValue(database, 'newest_build'), documents, applying: await metaValue(database, 'applying') };
+	return { name: section.name, label: section.label, build, newest, documents, applying };
+}
+
+export async function libraryStatus(library: SourceLibrary): Promise<LibraryStatus> {
+	const sections = await Promise.all(library.map(sectionStatus));
+	const builds = sections.flatMap((section) => (section.build ? [section.build] : [])).sort();
+	const newest = sections.flatMap((section) => (section.newest ? [section.newest] : [])).sort();
+	return {
+		build: builds[0] ?? null,
+		newest: newest.at(-1) ?? null,
+		documents: sections.reduce((sum, section) => sum + section.documents, 0),
+		sections
+	};
 }
 
 // ------------------------------------------------------------- keeping up to date
 
-const changesPrefix = '_library/d1/';
+/** Where a section's change files are in the bucket. */
+export function changesPrefix(section: string): string {
+	return `_library/d1/${section}/`;
+}
 
 interface ChangeSet {
 	from: string;
@@ -475,10 +630,11 @@ export function changeStatements(sql: string): string[] {
 export async function applyLibraryChanges(
 	database: D1Database,
 	bucket: R2Bucket,
+	section: string,
 	budgetMilliseconds = 20_000
 ): Promise<LibraryRunSummary> {
 	const started = Date.now();
-	const latestObject = await bucket.get(`${changesPrefix}latest.json`);
+	const latestObject = await bucket.get(`${changesPrefix(section)}latest.json`);
 	if (!latestObject) return { build: null, newest: null, partsApplied: 0, note: 'No library has been published.' };
 	const latest = (await latestObject.json()) as LatestChanges;
 	let build = await metaValue(database, 'build');
@@ -495,8 +651,8 @@ export async function applyLibraryChanges(
 				newest: latest.build,
 				partsApplied,
 				note: build
-					? `No change files lead on from build ${build}: empty the library database and run build_library.py publish --d1-whole (scripts/README.md, "Source library").`
-					: 'The library has not been loaded yet: run build_library.py publish --d1-whole (scripts/README.md, "Source library").'
+					? `No change files lead on from build ${build}: empty the section's database and load it again with build_library.py d1-sql --section ${section} (scripts/README.md, "Source library").`
+					: `The section has not been loaded yet: load it with build_library.py d1-sql --section ${section} (scripts/README.md, "Source library").`
 			};
 		}
 		const applying = await metaValue(database, 'applying');
@@ -519,4 +675,32 @@ export async function applyLibraryChanges(
 		await database.prepare("INSERT OR REPLACE INTO meta VALUES ('newest_build', ?)").bind(latest.build).run();
 	}
 	return { build, newest: latest.build, partsApplied, note: partsApplied === 0 ? 'Up to date.' : 'Applied.' };
+}
+
+/**
+ * The hourly run over every section, one after another, sharing the time:
+ * each section gets what the ones before it left. A section that fails is
+ * named in the answer with its problem, and the run goes on to the next.
+ */
+export async function applyAllLibraryChanges(
+	library: SourceLibrary,
+	bucket: R2Bucket,
+	budgetMilliseconds = 20_000
+): Promise<{ section: string; summary?: LibraryRunSummary; problem?: string }[]> {
+	const started = Date.now();
+	const results: { section: string; summary?: LibraryRunSummary; problem?: string }[] = [];
+	for (const section of library) {
+		const left = budgetMilliseconds - (Date.now() - started);
+		if (left <= 0) {
+			results.push({ section: section.name, problem: 'No time was left for this section in this run.' });
+			continue;
+		}
+		try {
+			results.push({ section: section.name, summary: await applyLibraryChanges(section.database, bucket, section.name, left) });
+		} catch (problem) {
+			// Kept in the run's answer, which the hourly route reports, so one section's failure does not stop the others.
+			results.push({ section: section.name, problem: problem instanceof Error ? problem.message : String(problem) });
+		}
+	}
+	return results;
 }

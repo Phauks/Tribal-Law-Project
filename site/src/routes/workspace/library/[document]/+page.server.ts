@@ -5,7 +5,9 @@ import {
 	libraryPages,
 	pagePlace,
 	passagePlace,
-	passagesPerScreen
+	passagesPerScreen,
+	sectionDatabase,
+	sourceLibraryOf
 } from '#lib/server/source-library.ts';
 import { requirePermission } from '#lib/server/workspace.ts';
 import type { PageServerLoad } from './$types';
@@ -16,25 +18,28 @@ import type { PageServerLoad } from './$types';
 // Nth passage.
 export const load: PageServerLoad = async (event) => {
 	requirePermission(event, 'search-source-library');
-	const database = workerEnvironment().sourceLibrary;
-	if (!database) error(503, 'The source library is not connected.');
+	const library = sourceLibraryOf(workerEnvironment());
+	if (library.length === 0) error(503, 'The source library is not connected.');
 	const documentIdentifier = Number.parseInt(event.params.document, 10);
 	if (!Number.isSafeInteger(documentIdentifier) || documentIdentifier < 1) error(404, 'There is no such document in the library.');
 
 	const parameters = event.url.searchParams;
 	const passage = Number.parseInt(parameters.get('passage') ?? '', 10);
 	if (Number.isSafeInteger(passage)) {
-		const place = await passagePlace(database, passage);
+		const place = await passagePlace(library, passage);
 		if (place && place.documentId !== documentIdentifier) redirect(303, `/workspace/library/${place.documentId}?passage=${passage}`);
 	}
 
-	const document = await libraryDocument(database, documentIdentifier);
+	const document = await libraryDocument(library, documentIdentifier);
 	if (!document) error(404, 'There is no such document in the library.');
+	// The document's passages are in the section that holds it.
+	const database = sectionDatabase(library, document.section);
+	if (!database) error(503, 'The source library is not connected.');
 
 	let from = Math.max(1, Number.parseInt(parameters.get('from') ?? '1', 10) || 1);
 	let highlight: number | null = null;
 	if (Number.isSafeInteger(passage)) {
-		const place = await passagePlace(database, passage);
+		const place = await passagePlace(library, passage);
 		if (place) {
 			highlight = passage;
 			from = Math.max(1, place.sequence - 2);

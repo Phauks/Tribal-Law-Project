@@ -29,8 +29,9 @@ The usual command, after files are added to the bucket:
 The steps it runs, which can also be run one at a time (for a full rebuild):
 
   sync      Download every text-bearing object in the bucket (PDFs, saved web
-            pages, plain text, Word files) to a work folder. Skips files
-            already there with the same size, so it can be re-run.
+            pages, plain text, Word, Excel and PowerPoint files) to a work
+            folder. Skips files already there with the same size, so it can
+            be re-run.
   extract   Read the text of each downloaded document, page by page, into a
             cache of one gzipped JSON file per SHA-256 (so a duplicate is read
             once). PDF pages without a text layer are read by optical
@@ -88,6 +89,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts" / "captures"))
 import capture_index  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import office_files  # noqa: E402
 
 CAPTURE_INDEX = capture_index.INDEX
 OPINIONS_INDEX = REPO / "research" / "tribal-court-opinions" / "opinions.csv"
@@ -386,6 +390,17 @@ def repair_ligatures(document) -> None:
                 document.update_stream(stream, repaired.encode("latin-1"))
 
 
+def page_label(page) -> str | None:
+    """The page's printed label (iv, A-3), or None when the PDF's label tree
+    cannot be read: on Dec. 17, 2026, one in GAO-02-193 made PyMuPDF's
+    get_label fail with a TypeError while sorting it, which lost the whole
+    report, though every page's text reads."""
+    try:
+        return page.get_label() or None
+    except Exception:  # an unreadable label tree should not stop the document
+        return None
+
+
 def extract_pdf(path: Path, use_ocr: bool) -> dict:
     import pymupdf
 
@@ -408,7 +423,7 @@ def extract_pdf(path: Path, use_ocr: bool) -> dict:
                         print(f"  OCR failed on {path} page {number}: {error}", file=sys.stderr)
                 if len(text) < EMPTY_PAGE_CHARACTERS:
                     empty_pages += 1
-            pages.append({"page": number, "label": page.get_label() or None,
+            pages.append({"page": number, "label": page_label(page),
                           "method": method, "text": text})
     return {"pages": pages, "page_count": len(pages), "ocr_pages": ocr_pages,
             "empty_pages": empty_pages, "ocr_done": use_ocr, "pdf_title": pdf_title}
@@ -486,15 +501,30 @@ def extract_opinion(root) -> dict:
     return {"pages": [page for page in pages if page["text"]]}
 
 
+# The parts of a .docx body that are text: text runs, tabs, line breaks and
+# paragraph ends, and text a tracked change deletes (proposed amendments show
+# the old wording that way). Field codes such as FORMTEXT and the positions
+# of drawings are left out.
+WORD_TEXT = re.compile(r"<w:(?:t|delText)(?:\s[^>]*)?>([^<]*)</w:(?:t|delText)>|<w:(tab|br|cr)(?:\s[^>]*)?/>|</w:(p)>")
+# A drawing or text box saved twice for older Word versions: read once.
+WORD_FALLBACK = re.compile(r"<mc:Fallback>.*?</mc:Fallback>", re.DOTALL)
+
+
 def extract_word(path: Path) -> dict:
-    with zipfile.ZipFile(path) as archive:
-        xml = archive.read("word/document.xml").decode("utf-8", "replace")
-    xml = re.sub(r"</w:p>", "\n", xml)
-    xml = re.sub(r"<w:tab/>", "\t", xml)
-    text = re.sub(r"<[^>]+>", "", xml)
     import html
 
-    return {"pages": [{"page": None, "label": None, "method": "word", "text": clean(html.unescape(text))}]}
+    with zipfile.ZipFile(path) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8", "replace")
+    pieces = []
+    for match in WORD_TEXT.finditer(WORD_FALLBACK.sub("", xml)):
+        text, mark, paragraph_end = match.groups()
+        if text is not None:
+            pieces.append(html.unescape(text))
+        elif mark == "tab":
+            pieces.append("\t")
+        elif mark or paragraph_end:
+            pieces.append("\n")
+    return {"pages": [{"page": None, "label": None, "method": "word", "text": clean("".join(pieces))}]}
 
 
 def extract_plain(path: Path) -> dict:
@@ -513,16 +543,30 @@ def extract_plain(path: Path) -> dict:
 
 
 def sniff(path: Path) -> str:
+    """What the file is, from its bytes, not its name: a file named .docx can
+    be a spreadsheet, slides or a zip of website code, and one named .doc or
+    .xls is often the older binary format (office_files.py)."""
     with path.open("rb") as handle:
         head = handle.read(512)
     if head.startswith(b"%PDF") or b"%PDF-" in head[:64]:
         return "pdf"
-    if head.startswith(b"PK"):
-        return "word"
+    office = office_files.kind_of(path)
+    if office:
+        return office
     lowered = head.lower()
     if b"<html" in lowered or b"<!doctype html" in lowered or b"<head" in lowered or b"<body" in lowered:
         return "html"
     return "plain"
+
+
+OFFICE_READERS = {
+    "spreadsheet": office_files.read_spreadsheet,
+    "slides": office_files.read_slides,
+    "word-binary": office_files.read_word_binary,
+    "spreadsheet-binary": office_files.read_spreadsheet_binary,
+}
+# The library's format column names the family, old binary or not.
+FORMAT_OF_KIND = {"word-binary": "word", "spreadsheet-binary": "spreadsheet"}
 
 
 def extract_one(job: tuple[str, str, str, bool]) -> tuple[str, str, dict | None, str | None]:
@@ -536,9 +580,20 @@ def extract_one(job: tuple[str, str, str, bool]) -> tuple[str, str, dict | None,
             result = extract_html(path, key)
         elif kind == "word":
             result = extract_word(path)
+        elif kind in OFFICE_READERS:
+            result = OFFICE_READERS[kind](path)
+            for page in result["pages"]:
+                page["text"] = clean(page["text"])
+            result["pages"] = [page for page in result["pages"] if page["text"]]
+        elif kind == "archive":
+            # A zip or OLE file that is no Word, Excel or PowerPoint file
+            # (WordPress plugins saved from a nation's site under .docx
+            # names): no document, but recorded as read so it is not tried
+            # again every night.
+            result = {"pages": []}
         else:
             result = extract_plain(path)
-        result["format"] = kind
+        result["format"] = FORMAT_OF_KIND.get(kind, kind)
         result["characters"] = sum(len(page["text"]) for page in result["pages"])
         return key, sha256, result, None
     except Exception as error:
@@ -567,6 +622,30 @@ def known_files(work: Path) -> dict[tuple[str, int], str]:
     try:
         return {(key, size): sha256 for key, size, sha256 in connection.execute(
             "SELECT key, bytes, sha256 FROM bucket_files WHERE sha256 IS NOT NULL")}
+    except sqlite3.OperationalError:
+        return {}
+    finally:
+        connection.close()
+
+
+OFFICE_SUFFIXES = (".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx")
+
+
+def misread_files(work: Path) -> dict[tuple[str, int], str]:
+    """Files the library read as plain text though their names say Word,
+    Excel or PowerPoint: until Dec. 17, 2026, the reader took the older
+    binary .doc and .xls files for plain text and kept their raw bytes. The
+    update reads these again with office_files.py. Once read again they are
+    no longer plain text, so each is read again only once."""
+    database = library_path(work)
+    if not database.exists():
+        return {}
+    connection = sqlite3.connect(database)
+    try:
+        rows = connection.execute(
+            "SELECT bucket_files.key, bucket_files.bytes, documents.sha256 FROM bucket_files "
+            "JOIN documents ON documents.document_id = bucket_files.document_id WHERE documents.format = 'plain'")
+        return {(key, size): sha256 for key, size, sha256 in rows if key.lower().endswith(OFFICE_SUFFIXES)}
     except sqlite3.OperationalError:
         return {}
     finally:
@@ -815,7 +894,7 @@ CREATE TABLE bucket_files (
   bytes INTEGER,
   sha256 TEXT,
   document_id INTEGER,               -- the document holding this file's text
-  status TEXT                        -- document, same-file-as-document, text-extract-of-another-file, not-read
+  status TEXT                        -- document, same-file-as-document, text-extract-of-another-file, not-a-document, not-read
 );
 CREATE TABLE document_nations (nation TEXT NOT NULL, document_id INTEGER NOT NULL);
 CREATE INDEX document_nations_by_nation ON document_nations(nation);
@@ -944,6 +1023,22 @@ def command_index(arguments) -> None:
 
     database = library_path(work)
     identities, highest_document, highest_passage = previous_identities(database)
+    previous_build = None
+    if database.exists():
+        try:
+            previous_connection = sqlite3.connect(database)
+            previous_build = dict(previous_connection.execute("SELECT name, value FROM meta")).get("built")
+            previous_connection.close()
+        except sqlite3.OperationalError:
+            previous_build = None
+    # The last build's numbers and date are in memory now and every
+    # document's text is in the cache, so the old library file goes before
+    # the new one is written: the work folder holds one library at a time,
+    # not two (the nightly run's disk was 55 of 69 GB full on Dec. 17, 2026).
+    # A run that stops before the new file is written fetches the published
+    # one again next time.
+    database.unlink(missing_ok=True)
+    (work / "library.previous.sqlite").unlink(missing_ok=True)
     temporary = database.with_suffix(".building")
     temporary.unlink(missing_ok=True)
     connection = sqlite3.connect(temporary)
@@ -953,6 +1048,9 @@ def command_index(arguments) -> None:
 
     sizes = {item["key"]: item["bytes"] for item in files}
     document_of_hash: dict[str, int] = {}
+    # Files read and found to be no document (a zip of website code under a
+    # .docx name): recorded in bucket_files so no update reads them again.
+    not_documents: set[str] = set()
     documents = pages_written = missing = kept = 0
     for sha256, keys in sorted(by_hash.items(), key=lambda item: item[1][0]):
         # Prefer the copy a record cites, then the shortest key.
@@ -964,6 +1062,9 @@ def command_index(arguments) -> None:
             continue
         with gzip.open(cache, "rt", encoding="utf-8") as handle:
             result = json.load(handle)
+        if result.get("format") == "archive":
+            not_documents.add(sha256)
+            continue
         row = {}
         for candidate in keys:  # merge metadata across copies
             for field, value in (captures.get(candidate) or {}).items():
@@ -1059,6 +1160,8 @@ def command_index(arguments) -> None:
         document_id = document_of_hash.get(item["sha256"])
         if item["derived"]:
             status = "text-extract-of-another-file"
+        elif item["sha256"] in not_documents:
+            status = "not-a-document"
         elif document_id is None:
             status = "not-read"
         else:
@@ -1069,14 +1172,6 @@ def command_index(arguments) -> None:
     connection.execute("INSERT INTO pages_search(pages_search) VALUES ('rebuild')")
     connection.execute("INSERT INTO documents_search(documents_search) VALUES ('rebuild')")
     built = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-    previous_build = None
-    if database.exists():
-        try:
-            previous_connection = sqlite3.connect(database)
-            previous_build = dict(previous_connection.execute("SELECT name, value FROM meta")).get("built")
-            previous_connection.close()
-        except sqlite3.OperationalError:
-            previous_build = None
     for name, value in {"schema_version": SCHEMA_VERSION, "built": built, "previous_build": previous_build or "",
                         "documents": documents, "passages": pages_written, "files": len(files),
                         "not_yet_read": missing}.items():
@@ -1086,8 +1181,6 @@ def command_index(arguments) -> None:
     connection.commit()
     connection.execute("VACUUM")
     connection.close()
-    if database.exists():
-        database.replace(work / "library.previous.sqlite")
     temporary.replace(database)
     print(f"Wrote {database}: {documents} documents ({kept} unchanged from the last build), "
           f"{pages_written} passages, {missing} documents not yet read, {database.stat().st_size / 1e9:.2f} GB.")
@@ -1096,17 +1189,29 @@ def command_index(arguments) -> None:
 # ---------------------------------------------------------------- the website's copy (D1)
 #
 # The workspace's library search (site/src/routes/workspace/library) reads a
-# copy of the library in its own D1 database, tribal-law-project-library.
-# Each publish writes the changes since the last build as SQL files in the
-# bucket under _library/d1/; the website's hourly run applies them in order
-# (site/src/lib/server/source-library.ts). The first build, with nothing to
-# compare against, writes the whole library as change files from an empty
-# database, which the hourly runs load over a few hours. To reload the copy
-# from scratch (after emptying the D1 database), run `publish --d1-whole`.
-# `d1-sql` writes the whole library as one file for D1's own import instead,
-# which is faster when a Cloudflare API token is at hand.
+# copy of the library split across several D1 databases ("sections"), since
+# one D1 database holds at most 10 GB: site/src/lib/source-library-sections.json
+# lists them and says which bucket folders go to which. Each publish writes,
+# for each section, the changes since the build that section's change files
+# last led to, as SQL files in the bucket under _library/d1/<section>/; the
+# website's hourly run applies them in order (site/src/lib/server/source-library.ts).
+# What each section holds as of its last change files is kept next to them
+# (documents.json.gz), so the changes are worked out from the section itself,
+# not from the build before: a run that skipped publishing for a section, or
+# an older copy of this script that published without sections, leaves no gap.
+#
+# A section is loaded whole once, with D1's import: `d1-sql --section NAME`
+# writes the section as SQL files of at most a gigabyte or so, which are
+# imported into its empty database (scripts/README.md, "Source library"), and
+# `d1-loaded --section NAME` then records that the section holds this build.
+# Until then a publish leaves the section alone. `publish --d1-whole` instead
+# writes every section whole as change files from an empty database, which the
+# hourly runs load over many hours.
 
 D1_PREFIX = LIBRARY_PREFIX + "d1/"
+SECTIONS_FILE = REPO / "site" / "src" / "lib" / "source-library-sections.json"
+SERIAL_NUMBER = re.compile(r"SERIALSET-(\d{5})")
+KEY_YEAR = re.compile(r"CRECB?-(\d{4})")
 D1_PART_BYTES = 1_000_000
 D1_STATEMENT_BYTES = 90_000
 D1_TABLES = """
@@ -1138,12 +1243,19 @@ CREATE VIRTUAL TABLE IF NOT EXISTS documents_search USING fts5(
 D1_DOCUMENT_COLUMNS = tuple(column for column in DOCUMENT_COLUMNS if column != "extraction")
 
 
+# Control characters other than tab and line break, which OCR and old
+# files leave in some text. D1's import stops on a file with them (Dec. 17,
+# 2026: every 250 MB piece holding them failed, every other one loaded), so
+# the website's copy leaves them out; they carry no words.
+CONTROL_CHARACTERS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
 def sql_literal(value) -> str:
     if value is None:
         return "NULL"
     if isinstance(value, (int, float)):
         return str(value)
-    return "'" + str(value).replace("'", "''") + "'"
+    return "'" + CONTROL_CHARACTERS.sub("", str(value).replace("\r\n", "\n").replace("\r", "\n")).replace("'", "''") + "'"
 
 
 def d1_remove(document_id: int, keep_pages: bool = False) -> list[str]:
@@ -1196,38 +1308,84 @@ def d1_add(connection: sqlite3.Connection, document_id: int, with_pages: bool = 
     return statements
 
 
-def d1_change_statements(previous: Path | None, current: Path) -> list[tuple[list[str], int]]:
-    """Groups of statements (one group per document) that turn the D1 copy
-    of the previous library into the current one, each with the characters
-    of text it takes out of the D1 copy. Taking a document out costs the
-    full-text index as much work as putting its text in, though the
-    statements are short: on Dec. 3, 2026, a 1 MB part that took out
-    about 1,600 documents ran past D1's time limit every hour, and the copy
-    stopped loading."""
-    connection = sqlite3.connect(current)
+def load_sections() -> list[dict]:
+    return json.loads(SECTIONS_FILE.read_text(encoding="utf-8"))["sections"]
+
+
+def section_of(key: str, sections: list[dict]) -> str:
+    """The section a document goes to, by its bucket key: the first section
+    that names the key's first folder and whose limits the key meets. A key
+    with no serial number counts as before a serialsBefore limit; a key with
+    no year does not count as before a yearsBefore limit."""
+    folder = key.split("/", 1)[0]
+    for section in sections:
+        if folder not in section["folders"]:
+            continue
+        if "serialsBefore" in section:
+            match = SERIAL_NUMBER.search(key)
+            if match and int(match.group(1)) >= section["serialsBefore"]:
+                continue
+        if "yearsBefore" in section:
+            match = KEY_YEAR.search(key)
+            if not match or int(match.group(1)) >= section["yearsBefore"]:
+                continue
+        return section["name"]
+    return next(section["name"] for section in sections if section.get("default"))
+
+
+def section_prefix(name: str) -> str:
+    return f"{D1_PREFIX}{name}/"
+
+
+def read_section_state(client, name: str) -> dict | None:
+    """What a section holds as of its last change files: {"build": ...,
+    "documents": [[document_id, text_digest, metadata_digest, characters], ...]},
+    or None before the section is loaded."""
+    try:
+        body = client.get_object(Bucket=bucket_name(), Key=section_prefix(name) + "documents.json.gz")["Body"].read()
+    except client.exceptions.NoSuchKey:
+        return None
+    return json.loads(gzip.decompress(body))
+
+
+def write_section_state(client, name: str, build: str, documents: dict[int, tuple]) -> None:
+    rows = [[document_id, text_digest, metadata_digest, characters]
+            for document_id, (text_digest, metadata_digest, characters, _key) in sorted(documents.items())]
+    client.put_object(Bucket=bucket_name(), Key=section_prefix(name) + "documents.json.gz",
+                      Body=gzip.compress(json.dumps({"build": build, "documents": rows}).encode()),
+                      ContentType="application/gzip")
+
+
+def library_documents(connection: sqlite3.Connection, sections: list[dict]) -> dict[str, dict[int, tuple]]:
+    """Each section's documents in the library: document_id -> (text_digest,
+    metadata_digest, characters, key)."""
+    by_section: dict[str, dict[int, tuple]] = {section["name"]: {} for section in sections}
+    for document_id, text_digest, metadata_digest, characters, key in connection.execute(
+            "SELECT document_id, text_digest, metadata_digest, characters, key FROM documents"):
+        by_section[section_of(key, sections)][document_id] = (text_digest, metadata_digest, characters or 0, key)
+    return by_section
+
+
+def d1_change_statements(connection: sqlite3.Connection, before: dict[int, tuple],
+                         now: dict[int, tuple]) -> list[tuple[list[str], int]]:
+    """Groups of statements (one group per document) that turn a section
+    holding the documents in before into one holding those in now (both
+    document_id -> (text_digest, metadata_digest, characters, ...)), each with
+    the characters of text it takes out of the D1 copy. Taking a document out
+    costs the full-text index as much work as putting its text in, though the
+    statements are short: on Dec. 3, 2026, a 1 MB part that took out about
+    1,600 documents ran past D1's time limit every hour, and the copy stopped
+    loading."""
     groups: list[tuple[list[str], int]] = [([part.strip() + ";" for part in D1_TABLES.split(";") if part.strip()], 0)]
-    now_documents = {document_id: (text_digest, metadata_digest) for document_id, text_digest, metadata_digest in
-                     connection.execute("SELECT document_id, text_digest, metadata_digest FROM documents")}
-    before: dict[int, tuple[str, str, int]] = {}
-    if previous and previous.exists():
-        old = sqlite3.connect(previous)
-        try:
-            before = {document_id: (text_digest, metadata_digest, characters or 0)
-                      for document_id, text_digest, metadata_digest, characters in
-                      old.execute("SELECT document_id, text_digest, metadata_digest, characters FROM documents")}
-        except sqlite3.OperationalError:
-            before = {}
-        old.close()
-    for document_id in sorted(set(before) - set(now_documents)):
+    for document_id in sorted(set(before) - set(now)):
         groups.append((d1_remove(document_id), before[document_id][2]))
-    for document_id in sorted(now_documents):
+    for document_id in sorted(now):
         if document_id not in before:
             groups.append((d1_remove(document_id) + d1_add(connection, document_id), 0))
-        elif before[document_id][0] != now_documents[document_id][0]:
+        elif before[document_id][0] != now[document_id][0]:
             groups.append((d1_remove(document_id) + d1_add(connection, document_id), before[document_id][2]))
-        elif before[document_id][1] != now_documents[document_id][1]:
+        elif before[document_id][1] != now[document_id][1]:
             groups.append((d1_remove(document_id, keep_pages=True) + d1_add(connection, document_id, with_pages=False), 0))
-    connection.close()
     return groups
 
 
@@ -1249,59 +1407,107 @@ def d1_parts(groups: list[tuple[list[str], int]], build: str) -> list[str]:
     return parts
 
 
-def publish_d1_changes(work: Path, client, previous: Path | None, current: Path, full: bool = False,
-                       start: str | None = None) -> dict:
+def library_build(connection: sqlite3.Connection) -> str:
+    return dict(connection.execute("SELECT name, value FROM meta"))["built"]
+
+
+def publish_d1_changes(client, current: Path, whole: bool = False) -> dict:
+    """Write each loaded section's change files since its last ones, and its
+    new state. With whole, every section is written from an empty database."""
+    sections = load_sections()
     connection = sqlite3.connect(current)
-    meta = dict(connection.execute("SELECT name, value FROM meta"))
-    connection.close()
-    build = meta["built"]
-    if start is None:
-        start = "" if full or previous is None else (meta.get("previous_build") or "")
-    parts = d1_parts(d1_change_statements(None if full else previous, current), build)
+    build = library_build(connection)
     stamp = build.replace(":", "").replace("+", "Z")
-    keys = []
-    for number, text in enumerate(parts, 1):
-        key = f"{D1_PREFIX}changes/{stamp}/part-{number:05d}.sql"
-        client.put_object(Bucket=bucket_name(), Key=key, Body=text.encode("utf-8"), ContentType="application/sql")
-        keys.append(key)
-    change_set = {"from": start, "to": build, "parts": keys,
-                  "bytes": sum(len(text.encode()) for text in parts)}
-    try:
-        latest = json.loads(client.get_object(Bucket=bucket_name(), Key=D1_PREFIX + "latest.json")["Body"].read())
-    except Exception:
-        latest = {"chain": []}
-    chain = [link for link in latest.get("chain", []) if link["to"] != build] + [change_set]
-    latest = {"build": build, "chain": chain[-60:]}
-    client.put_object(Bucket=bucket_name(), Key=D1_PREFIX + "latest.json",
-                      Body=json.dumps(latest, indent=1).encode(), ContentType="application/json")
-    return {"from": start, "to": build, "parts": len(keys), "bytes": change_set["bytes"]}
-
-
-def command_d1_relink(arguments) -> None:
-    """Write the website's change files from the build its copy holds now to
-    the library in the work folder, when the chain of change files has no
-    path between them (overlapping runs on Dec. 3, 2026, left one). --previous
-    is a SQLite file with the copy's documents (document_id, text_digest,
-    metadata_digest, characters), read from the live database; --from is the
-    build its meta table names."""
-    work = Path(arguments.work).expanduser()
-    result = publish_d1_changes(work, bucket_client(), Path(arguments.previous), library_path(work),
-                                start=getattr(arguments, "from"))
-    print(json.dumps(result, indent=1))
+    by_section = library_documents(connection, sections)
+    results = {}
+    for section in sections:
+        name = section["name"]
+        state = None if whole else read_section_state(client, name)
+        if state is None and not whole:
+            results[name] = "not loaded yet: load it with d1-sql and D1's import, then d1-loaded"
+            continue
+        if state is not None and state["build"] == build:
+            results[name] = "up to date"
+            continue
+        before = {row[0]: tuple(row[1:]) for row in state["documents"]} if state else {}
+        parts = d1_parts(d1_change_statements(connection, before, by_section[name]), build)
+        keys = []
+        for number, text in enumerate(parts, 1):
+            key = f"{section_prefix(name)}changes/{stamp}/part-{number:05d}.sql"
+            client.put_object(Bucket=bucket_name(), Key=key, Body=text.encode("utf-8"), ContentType="application/sql")
+            keys.append(key)
+        change_set = {"from": state["build"] if state else "", "to": build, "parts": keys,
+                      "bytes": sum(len(text.encode()) for text in parts)}
+        try:
+            latest = json.loads(client.get_object(Bucket=bucket_name(), Key=section_prefix(name) + "latest.json")["Body"].read())
+        except client.exceptions.NoSuchKey:
+            latest = {"chain": []}
+        chain = [link for link in latest.get("chain", []) if link["to"] != build] + [change_set]
+        client.put_object(Bucket=bucket_name(), Key=section_prefix(name) + "latest.json",
+                          Body=json.dumps({"build": build, "chain": chain[-60:]}, indent=1).encode(),
+                          ContentType="application/json")
+        write_section_state(client, name, build, by_section[name])
+        results[name] = {"from": change_set["from"], "parts": len(keys), "bytes": change_set["bytes"],
+                         "documents": len(by_section[name])}
+    connection.close()
+    return {"build": build, "sections": results}
 
 
 def command_d1_sql(arguments) -> None:
-    """Write the whole library as one SQL file for D1's import (first load)."""
+    """Write one section of the library as SQL files for D1's import, each
+    at most --part-gigabytes, into --out. Import them in order into the
+    section's empty database, then run d1-loaded."""
     work = Path(arguments.work).expanduser()
-    current = library_path(work)
-    connection = sqlite3.connect(current)
-    build = dict(connection.execute("SELECT name, value FROM meta"))["built"]
+    sections = load_sections()
+    if arguments.section not in {section["name"] for section in sections}:
+        sys.exit(f"No section named {arguments.section} in {SECTIONS_FILE}.")
+    connection = sqlite3.connect(library_path(work))
+    build = library_build(connection)
+    documents = library_documents(connection, sections)[arguments.section]
+    out = Path(arguments.out).expanduser()
+    out.mkdir(parents=True, exist_ok=True)
+    limit = int(arguments.part_gigabytes * 1e9)
+    number, handle, size, written = 0, None, 0, []
+
+    def start_file():
+        nonlocal number, handle, size
+        if handle:
+            handle.close()
+        number += 1
+        path = out / f"{arguments.section}-{number:03d}.sql"
+        written.append(path)
+        handle, size = path.open("w", encoding="utf-8"), 0
+
+    start_file()
+    handle.write("\n".join(part.strip() + ";" for part in D1_TABLES.split(";") if part.strip()) + "\n")
+    for document_id in sorted(documents):
+        text = "\n".join(d1_add(connection, document_id)) + "\n"
+        if size and size + len(text.encode()) > limit:
+            start_file()
+        handle.write(text)
+        size += len(text.encode())
+    handle.write(f"INSERT OR REPLACE INTO meta VALUES ('build', {sql_literal(build)});\n")
+    handle.close()
     connection.close()
-    output = Path(arguments.out).expanduser()
-    with output.open("w", encoding="utf-8") as handle:
-        for part in d1_parts(d1_change_statements(None, current), build):
-            handle.write(part)
-    print(f"Wrote {output} ({output.stat().st_size / 1e9:.2f} GB) for build {build}.")
+    print(json.dumps({"section": arguments.section, "build": build, "documents": len(documents),
+                      "files": [{"file": str(path), "bytes": path.stat().st_size} for path in written]}, indent=1))
+
+
+def command_d1_loaded(arguments) -> None:
+    """Record that a section's database now holds the library in the work
+    folder (after importing what d1-sql wrote), so publishes from now on
+    write its changes."""
+    work = Path(arguments.work).expanduser()
+    sections = load_sections()
+    connection = sqlite3.connect(library_path(work))
+    build = library_build(connection)
+    documents = library_documents(connection, sections)[arguments.section]
+    connection.close()
+    client = bucket_client()
+    write_section_state(client, arguments.section, build, documents)
+    client.put_object(Bucket=bucket_name(), Key=section_prefix(arguments.section) + "latest.json",
+                      Body=json.dumps({"build": build, "chain": []}, indent=1).encode(), ContentType="application/json")
+    print(f"Section {arguments.section} holds build {build}: {len(documents)} documents.")
 
 
 def command_publish(arguments) -> None:
@@ -1319,12 +1525,12 @@ def command_publish(arguments) -> None:
     client.upload_file(str(compressed), bucket_name(), LIBRARY_OBJECT,
                        ExtraArgs={"ContentType": "application/gzip",
                                   "Metadata": {"sha256": manifest["sha256"]}})
+    # The compressed copy is in the bucket now; the work folder needs only the library.
+    compressed.unlink()
     client.put_object(Bucket=bucket_name(), Key=MANIFEST_OBJECT, Body=json.dumps(manifest, indent=1).encode(),
                       ContentType="application/json")
     (work / "library.manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    previous = work / "library.previous.sqlite"
-    manifest["d1_changes"] = publish_d1_changes(work, client, previous if previous.exists() else None, database,
-                                                full=getattr(arguments, "d1_whole", False))
+    manifest["d1_changes"] = publish_d1_changes(client, database, whole=getattr(arguments, "d1_whole", False))
     print(json.dumps(manifest, indent=1))
 
 
@@ -1384,6 +1590,9 @@ def command_update(arguments) -> None:
     listing = save_listing(work, client)
     fetch_published(work, client)
     known = known_files(work)
+    misread = misread_files(work)
+    for file in misread:
+        known.pop(file, None)
     captures = load_capture_index()
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
     new = [item for item in listing if wanted(item["key"]) and item["key"] not in derived
@@ -1393,6 +1602,12 @@ def command_update(arguments) -> None:
         return
     print(f"{len(new)} new or changed files ({sum(item['bytes'] for item in new) / 1e9:.2f} GB).", flush=True)
     print(f"Seeded {seed_from_library(work)} documents from the published library.", flush=True)
+    if misread:
+        # Their text in the cache is the raw bytes taken for plain text.
+        for sha256 in set(misread.values()):
+            extract_cache_path(work, sha256).unlink(missing_ok=True)
+        print(f"{len(misread)} of them are Word or Excel files read as plain text before, read again now.",
+              flush=True)
 
     # A new key holding the same bytes as a document already read (the
     # capture index gives its SHA-256) needs no download: the index finds
@@ -1591,13 +1806,14 @@ def command_import_extracts(arguments) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    relink_command = commands.add_parser("d1-relink")
-    relink_command.add_argument("--work", default="~/library-work")
-    relink_command.add_argument("--previous", required=True, help="SQLite file of the website copy's documents")
-    relink_command.add_argument("--from", required=True, help="the build the website copy holds")
     d1_command = commands.add_parser("d1-sql")
     d1_command.add_argument("--work", default="~/library-work")
-    d1_command.add_argument("--out", required=True, help="the SQL file to write")
+    d1_command.add_argument("--section", required=True, help="a section named in site/src/lib/source-library-sections.json")
+    d1_command.add_argument("--out", required=True, help="the folder to write the SQL files in")
+    d1_command.add_argument("--part-gigabytes", type=float, default=1, help="the largest SQL file to write (default 1)")
+    loaded_command = commands.add_parser("d1-loaded")
+    loaded_command.add_argument("--work", default="~/library-work")
+    loaded_command.add_argument("--section", required=True)
     plan_command = commands.add_parser("plan-links")
     plan_command.add_argument("--work", default="~/library-work")
     plan_command.add_argument("--out", required=True, help="the request file to write, under research/library-requests/")
@@ -1641,8 +1857,8 @@ def main() -> None:
     arguments = parser.parse_args()
     run = {"d1-sql": command_d1_sql, "update": command_update, "sync": command_sync, "extract": command_extract,
            "index": command_index, "publish": command_publish, "read-links": command_read_links,
-           "plan-links": command_plan_links, "import-extracts": command_import_extracts, "d1-relink": command_d1_relink}[arguments.command]
-    if arguments.command not in ("update", "publish", "d1-relink"):
+           "plan-links": command_plan_links, "import-extracts": command_import_extracts, "d1-loaded": command_d1_loaded}[arguments.command]
+    if arguments.command not in ("update", "publish", "d1-loaded"):
         run(arguments)
         return
     client = bucket_client()

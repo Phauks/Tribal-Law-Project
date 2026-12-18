@@ -23,7 +23,7 @@ import {
 	type FileScan
 } from '#lib/server/file-scans.ts';
 import { chooseProvider, containerProvider, httpProvider, noScanning, type Fetcher } from '#lib/server/scanning/providers.ts';
-import { DeskObject, maximumAttempts, retryDelayMinutes, runScans, type DeskSetup } from '#lib/server/scanning/scan-desk.ts';
+import { DeskObject, engineMayRest, maximumAttempts, retryDelayMinutes, runScans, type DeskSetup } from '#lib/server/scanning/scan-desk.ts';
 import { readRawScanResult, ScanFaultError, type RawScanResult, type ScanProvider } from '#lib/server/scanning/scan-port.ts';
 import { computeVerdict, matchCounts, projectScanPolicy } from '#lib/server/scanning/verdict.ts';
 import { testDatabase } from './database.ts';
@@ -494,6 +494,30 @@ describe('the scan desk', () => {
 		alarm = null;
 		await desk.alarm();
 		expect(alarm).toBe(Date.parse('2030-01-01T00:01:00.000Z'));
+	});
+
+	it('puts the engine to sleep once the files are done, not while a retry is close', () => {
+		const now = Date.parse('2030-01-01T00:00:00Z');
+		expect(engineMayRest({ finished: 2, moreWaiting: false, nextTryAt: null }, now)).toBe(true);
+		expect(engineMayRest({ finished: 0, moreWaiting: false, nextTryAt: null }, now)).toBe(false);
+		expect(engineMayRest({ finished: 2, moreWaiting: true, nextTryAt: null }, now)).toBe(false);
+		expect(engineMayRest({ finished: 1, moreWaiting: false, nextTryAt: '2030-01-01T00:05:00.000Z' }, now)).toBe(false);
+		expect(engineMayRest({ finished: 1, moreWaiting: false, nextTryAt: '2030-01-01T01:00:00.000Z' }, now)).toBe(true);
+	});
+
+	it('stops the engine after a round that scanned the last file, and not after an empty round', async () => {
+		const state = { storage: { getAlarm: async () => null, setAlarm: async () => undefined } };
+		let rests = 0;
+		const rest = async () => void (rests += 1);
+		clock = new Date('2030-01-01T00:00:00Z');
+		await bucket.put('k', 'bytes');
+		await requestScan(database, { objectKey: 'k', purpose: 'upload' });
+		const desk = new DeskObject(state, () => setup(fakeProvider(() => cleanFacts), { rest }));
+		await desk.alarm();
+		expect(await fileScan(database, 'k')).toMatchObject({ status: 'clean' });
+		expect(rests).toBe(1);
+		await desk.alarm();
+		expect(rests).toBe(1);
 	});
 });
 
