@@ -334,6 +334,14 @@
       "viewer-checker-dark": {
         "$value": "#D6D6D6",
         "$description": "Gray squares of that checkerboard, the same in both themes."
+      },
+      "in-step": {
+        "$value": "#FBE6B1",
+        "$description": "The paragraph being read when a text sits beside its scan, marked on the text; the same yellow marks its lines on the scan (in-step-scan). Ink on it 13.2:1; link 4.9:1."
+      },
+      "in-step-scan": {
+        "$value": "#F5C54273",
+        "$description": "The paragraph being read, marked over its lines on a scan, which stays a white page in either theme: yellow at 45%, laid on the page's ink by multiplying, so the printed words stay as dark as they were."
       }
     },
     "dark": {
@@ -668,6 +676,14 @@
       "viewer-checker-dark": {
         "$value": "#D6D6D6",
         "$description": "Gray squares of that checkerboard, the same in both themes."
+      },
+      "in-step": {
+        "$value": "#464629",
+        "$description": "The paragraph being read when a text sits beside its scan, marked on the text; the same yellow marks its lines on the scan (in-step-scan). Ink on it 8.5:1; link 5.1:1."
+      },
+      "in-step-scan": {
+        "$value": "#F5C54273",
+        "$description": "The paragraph being read, marked over its lines on a scan, which stays a white page in either theme: yellow at 45%, laid on the page's ink by multiplying, so the printed words stay as dark as they were."
       }
     }
   },
