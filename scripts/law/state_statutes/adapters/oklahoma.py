@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import FIELDS, ROOT, Section, clean
+from core import FIELDS, ROOT, Section, clean, name_case
 
 INDEX = 'https://www.oklegislature.gov/osStatuesTitle.html'
 PDF = 'https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os{}.pdf'
@@ -138,12 +138,19 @@ class Oklahoma(State):
             if not name:
                 found = re.match(r'^\s*TITLE (\w+)\. (.+?)\s*$', line)
                 if found:
-                    name = found.group(2).title()
+                    name = name_case(found.group(2))
             if FOOT.match(line):
                 page += pages_before
                 continue
             # Table of contents lines end in dot leaders and a page number; the body starts at the first heading with no leader.
             head = HEAD.match(line)
+            # Title 2's file reprints § 21-1111 among its own sections: a section belongs to its own title's file.
+            if head and head.group(1) != title and not re.search(r'\.{5,}\s*\d+\s*$', line):
+                if current:
+                    yield current
+                current = None
+                page += pages_before
+                continue
             if head and not re.search(r'\.{5,}\s*\d+\s*$', line):
                 if current:
                     yield current

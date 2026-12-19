@@ -29,6 +29,11 @@ def title_case(text: str) -> str:
     return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
+def chapter_order(number: str) -> tuple:
+    """Code order of a title or chapter number: "1-2" before "1-10", "1-16" before "1-16A" before "1-17"."""
+    return tuple((int(part.group(1)), part.group(2)) for part in re.finditer(r'(\d+)([A-Z]*)', number))
+
+
 class SouthDakota(State):
     STATE = 'SD'
     NAME = 'South Dakota'
@@ -65,10 +70,18 @@ class SouthDakota(State):
                     found = re.findall(r'Statute=([0-9A-Z.-]+)"', answer.get('Html') or '')
                     for statute in found:
                         parts = statute.split('-')
-                        if len(parts) >= 2:
+                        # A title's page also links chapters of other titles in its notes: each chapter is listed under its own title.
+                        if len(parts) >= 2 and parts[0] == answer.get('Statute'):
                             chapters.setdefault('-'.join(parts[:2]), (answer.get('CatchLine') or '').strip().title().replace("'S ", "'s "))
             listing.write_text(json.dumps(chapters))
             print(f'SD: {len(chapters)} chapters')
+        names = raw / 'titles.json'
+        if not names.exists():
+            titles = {}
+            for number in sorted({chapter.split('-')[0] for chapter in json.loads(listing.read_text())}, key=chapter_order):
+                answer = json.loads(self.get(API + number))
+                titles[number] = (answer.get('CatchLine') or '').strip()
+            names.write_text(json.dumps(titles))
         chapters = json.loads(listing.read_text())
         failed = self.download_all((API + chapter, raw / 'chapters' / f'{chapter}.json') for chapter in chapters)
         print(f'SD: {len(chapters)} chapters, {len(failed)} failed', *failed[:10])
@@ -80,14 +93,16 @@ class SouthDakota(State):
 
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
-        for chapter, title_name in json.loads((raw / 'chapters.json').read_text()).items():
+        titles = json.loads((raw / 'titles.json').read_text())
+        for chapter in sorted(json.loads((raw / 'chapters.json').read_text()), key=chapter_order):
+            title_name = title_case(titles[chapter.split('-')[0]])
             path = raw / 'chapters' / f'{chapter}.json'
             if not path.exists():  # the service answers 500 for a few chapters repealed whole (47-31)
                 print(f'SD: chapter {chapter} not downloaded; skipped')
                 continue
             answer = json.loads(path.read_text())
             docs = re.split(r'<html', answer.get('Html') or '')
-            chapter_name = (answer.get('CatchLine') or '').strip().title().replace("'S ", "'s ")
+            chapter_name = title_case(answer.get('CatchLine') or '')
             for doc in docs[1:]:
                 body = re.sub(r'<style.*?</style>', '', doc.split('<body', 1)[-1], flags=re.S)
                 paragraphs = [text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S)]
@@ -116,7 +131,7 @@ class SouthDakota(State):
                 yield Section(number=number, heading=heading, text=text, url=PAGE + number, title=chapter,
                               title_name=f'Title {chapter.split("-")[0]}: {title_name} / Chapter {chapter}: {chapter_name}', history=history, status=status,
                               act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
-                              lines=lines, path=[['Title', chapter.split('-')[0], title_case(title_name)], ['Chapter', chapter, chapter_name]])
+                              lines=lines, path=[['Title', chapter.split('-')[0], title_name], ['Chapter', chapter, chapter_name]])
 
 
 ADAPTER = SouthDakota()
