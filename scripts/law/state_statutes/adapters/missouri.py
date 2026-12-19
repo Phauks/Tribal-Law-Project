@@ -127,7 +127,16 @@ class Missouri(State):
             if number in seen:
                 continue
             seen.add(number)
-            page = (raw / 'sections' / f"{number}-{row['bid']}.html").read_text(errors='replace')
+            saved = raw / 'sections' / f"{number}-{row['bid']}.html"
+            if not saved.exists():
+                # The site lets a script read a section every second or two, so one reading does not get through the whole code: a
+                # section not downloaded keeps its place and catchline from its chapter's page, with no text.
+                gone = re.match(r'^\(?(?:Repealed|Transferred)\b', row['heading'], re.I)
+                yield Section(number=number, heading=row['heading'].rstrip('.').strip(), text='', url=f'{SITE}/main/OneSection.aspx?section={number}',
+                              title=row['chapter'], title_name=row['title_name'], status='repealed' if gone else 'live',
+                              path=outline.get(row['chapter'], [['Chapter', row['chapter'], '']]))
+                continue
+            page = saved.read_text(errors='replace')
             if not page:
                 raise SystemExit(f'MO section {number} was not downloaded: run fetch again')
             url = f'{SITE}/main/OneSection.aspx?section={number}'
