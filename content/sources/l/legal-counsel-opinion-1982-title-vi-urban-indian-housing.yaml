@@ -55,3 +55,7 @@ review:
   - check: listing
     result: missing
     detail: Found by reading the volume's text by script; the volume's own index was not checked
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219072026/https://www.justice.gov/olc/file/626821/dl
+  captured: '2026-12-19'

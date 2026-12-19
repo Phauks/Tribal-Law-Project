@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219060538/https://www.ihs.gov/ihm/doa1/program-delegations/9-stevenson-wydler-technology-innovation-act-of-1980-as-amended-by-the-federal-technology-transfer-act-of-1986-public-law-99-502/prog-09/
+  captured: '2026-12-19'
