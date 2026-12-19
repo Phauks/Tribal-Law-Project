@@ -38,6 +38,10 @@ export interface BrowseGrouping {
 	facet?: string;
 	/** The filter whose values a group lists after its count, such as a decade's Presidents; without it, a group named by a filter gives its years. */
 	detail?: string;
+	/** Groups in the order of their names, each whole, rather than as runs in date order: a state's statutes, a nation's laws (Dec. 18, 2026). */
+	byName?: boolean;
+	/** The group of items with no value, such as "Without a state"; "None" without it. */
+	none?: string;
 }
 
 /** A column of the table besides the title, such as the number, the date or a filter's value. */
@@ -58,6 +62,8 @@ export interface BrowseItem {
 	date?: string;
 	/** Its value of each filter, by the filter's key, in address form. */
 	values: Record<string, string[]>;
+	/** Its own page, in a collection whose items each give theirs (ownLinks), when that is not itemPath and its key; empty when it has none. */
+	href?: string;
 }
 
 export interface BrowseCollection {
@@ -82,6 +88,12 @@ export interface BrowseCollection {
 	items: BrowseItem[];
 	/** Rows drawn before "Show more", so a collection of thousands stays light. */
 	pageSize: number;
+	/**
+	 * Each item links to the page its own href names, as the Statistics page's
+	 * list of it does, rather than to itemPath and its key with the list it was
+	 * found in: the collections browsed from that page's registry (Dec. 18, 2026).
+	 */
+	ownLinks?: boolean;
 }
 
 export type Choices = {
@@ -163,19 +175,44 @@ function matchesFilters(item: BrowseItem, filters: Record<string, string[]>, exc
 /** Items in date order, newest or oldest first; undated ones last. */
 function sorted(items: BrowseItem[], sort: Choices['sort']): BrowseItem[] {
 	return [...items].sort((first, second) => {
-		if (!first.date || !second.date) return first.date ? -1 : second.date ? 1 : first.title.localeCompare(second.title);
+		// Undated items, such as a code's sections, in the order of their numbers, then their titles.
+		if (!first.date || !second.date) return first.date ? -1 : second.date ? 1 : (first.number ?? '').localeCompare(second.number ?? '', 'en-US', { numeric: true }) || first.title.localeCompare(second.title);
 		const order = first.date.localeCompare(second.date) || (first.number ?? '').localeCompare(second.number ?? '', 'en-US', { numeric: true });
 		return sort === 'newest' ? -order : order;
 	});
 }
 
+/** The name of the group an item is listed under. */
+function groupName(collection: BrowseCollection, grouping: BrowseGrouping | undefined, item: BrowseItem): string {
+	if (!grouping) return '';
+	if (!grouping.facet) return item.date?.slice(0, 4) ?? 'Undated';
+	const facet = collection.facets.find((candidate) => candidate.key === grouping.facet);
+	return (item.values[grouping.facet] ?? []).map((value) => facet?.values[value] ?? value).join('; ') || (grouping.none ?? 'None');
+}
+
 /** The items a set of choices lists, in order. */
 export function listed(collection: BrowseCollection, choices: Choices): BrowseItem[] {
 	const words = findWords(choices.find);
-	return sorted(
+	const items = sorted(
 		collection.items.filter((item) => matchesFilters(item, choices.filters) && matchesFind(item, words)),
 		choices.sort
 	);
+	const grouping = collection.groupings.find((candidate) => candidate.key === choices.group);
+	if (!grouping?.byName) return items;
+	// Each group whole, in the order of its name, or of its filter's values when it gives them (a Congress, newest first), the items without a value last; date order within it (the sort is stable).
+	const none = grouping.none ?? 'None';
+	const facet = collection.facets.find((candidate) => candidate.key === grouping.facet);
+	const given = facet?.order === 'given' ? new Map(Object.values(facet.values).map((name, index) => [name, choices.sort === 'oldest' ? -index : index])) : undefined;
+	const name = new Map(items.map((item) => [item, groupName(collection, grouping, item)]));
+	return items.sort((first, second) => {
+		const one = name.get(first)!;
+		const other = name.get(second)!;
+		if (one === other) return 0;
+		if (one === none || other === none) return one === none ? 1 : -1;
+		const [place, otherPlace] = [given?.get(one), given?.get(other)];
+		if (place !== undefined && otherPlace !== undefined) return place - otherPlace;
+		return one.localeCompare(other, 'en-US', { numeric: true });
+	});
 }
 
 export interface FacetOption {
@@ -199,7 +236,8 @@ export interface FacetView {
 
 export interface BrowseRow {
 	key: string;
-	href: string;
+	/** None for an item with no page of its own. */
+	href?: string;
 	title: string;
 	number?: string;
 	date?: string;
@@ -277,9 +315,10 @@ function cellOf(collection: BrowseCollection, item: BrowseItem, column: BrowseCo
 	return (item.values[column.key] ?? []).map((value) => facet?.single?.[value] ?? facet?.values[value] ?? value).join('; ');
 }
 
-/** An item's address on its own page, carrying the list it was found in. */
-function itemHref(collection: BrowseCollection, key: string, choices?: Choices): string {
-	const path = `${collection.itemPath}/${encodeURIComponent(key)}`;
+/** An item's address on its own page, carrying the list it was found in, or the page its collection gives it (ownLinks). */
+function itemHref(collection: BrowseCollection, item: BrowseItem, choices?: Choices): string | undefined {
+	if (collection.ownLinks) return item.href === undefined ? `${collection.itemPath}/${encodeURIComponent(item.key)}` : item.href || undefined;
+	const path = `${collection.itemPath}/${encodeURIComponent(item.key)}`;
 	return choices ? addressOf(collection, listChoices(collection, choices), path) : path;
 }
 
@@ -335,12 +374,7 @@ export function browseView(collection: BrowseCollection, parameters: URLSearchPa
 
 	const drawn = list.slice(0, choices.show);
 	const groups: BrowseGroup[] = [];
-	const nameOf = (item: BrowseItem): string => {
-		if (!grouping) return '';
-		if (!grouping.facet) return item.date?.slice(0, 4) ?? 'Undated';
-		const facet = collection.facets.find((candidate) => candidate.key === grouping.facet);
-		return (item.values[grouping.facet] ?? []).map((value) => facet?.values[value] ?? value).join('; ') || 'None';
-	};
+	const nameOf = (item: BrowseItem): string => groupName(collection, grouping, item);
 	// Groups are runs of rows in date order, so a President who served twice has a group for each term.
 	for (let start = 0; start < list.length; ) {
 		const name = nameOf(list[start]);
@@ -351,7 +385,7 @@ export function browseView(collection: BrowseCollection, parameters: URLSearchPa
 			.filter((item) => drawn.includes(item))
 			.map((item) => ({
 				key: item.key,
-				href: itemHref(collection, item.key, choices),
+				href: itemHref(collection, item, choices),
 				title: item.title,
 				number: item.number,
 				date: item.date,
@@ -418,7 +452,17 @@ export function filterColumn(view: BrowseView): FilterColumn {
 export const itemFilterColumn = (collection: BrowseCollection): FilterColumn => ({ action: collection.path, findLabel: findLabelOf(collection.itemName), find: '', kept: [], facets: [] });
 
 /** The collection's name as a trail writes it, in sentence case: "Executive orders". */
-export const crumbOf = (title: string) => title.charAt(0) + title.slice(1).toLocaleLowerCase('en-US');
+export const crumbOf = (title: string) =>
+	title.charAt(0) +
+	title
+		.slice(1)
+		.split(/(\s+)/)
+		.map((word) => (keptInCrumbs.test(word) ? word : word.toLocaleLowerCase('en-US')))
+		.join('')
+		.replace(/\bsupreme court\b/g, 'Supreme Court');
+
+/** Words a breadcrumb keeps as the title writes them: initials ("U.S."), and the names of peoples and places. */
+const keptInCrumbs = /^(?:[^a-z]*\.[^a-z]*|[A-Z]{2,}\W*|\(?(?:Indian|Native|American|Alaska|Hawaiian|Oklahoma|Congress)\W*)$/;
 
 export interface ItemPlace {
 	/** What the list is: a chosen value, such as "Franklin D. Roosevelt", or the collection's name. */
@@ -460,7 +504,7 @@ export function itemPlace(collection: BrowseCollection, key: string, parameters:
 	}
 	const index = list.indexOf(item);
 	const focus = focusOf(collection, choices);
-	const link = (other: BrowseItem) => itemHref(collection, other.key, choices);
+	const link = (other: BrowseItem) => itemHref(collection, other, choices) ?? '';
 	const name = (other: BrowseItem) => (other.number ? `No. ${other.number}` : other.date ? other.date : other.title);
 	// A few before this one and the rest after, so the column shows it near its top without scrolling (mockup C2-order).
 	const before = 3;

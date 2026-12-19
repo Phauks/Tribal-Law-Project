@@ -1,6 +1,6 @@
 <!--
 	@component
-	A Federal collection's own page, such as the executive orders: the shared
+	A collection's own page, such as the executive orders: the shared
 	collection browser (src/lib/components/CollectionBrowser.svelte), with its
 	filters in the side column.
 -->

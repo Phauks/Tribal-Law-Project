@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { browseCollectionOfKind } from '#lib/browse-identifiers.ts';
-import { crumbOf, itemFilterColumn, itemPlace, type BrowseCollection, type ItemPlace } from '#lib/collection-browser.ts';
+import { crumbOf, itemFilterColumn, itemPlace, type ItemPlace } from '#lib/collection-browser.ts';
+import { browseCollectionData } from '#lib/server/browse-page.ts';
 import type { LawMoved, LawPage } from '#lib/server/law-pages.ts';
 import { builtPageData } from '#lib/server/page-data.ts';
 import type { PageFamily } from '#lib/site-sections.ts';
@@ -25,7 +26,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	const identifier = browseCollectionOfKind(law.kind);
 	if (!identifier) return { ...law, browsed: undefined };
 	// An executive order's page follows the list the reader came from, or its President's orders (Trevor, Nov. 27, 2026, mockup C2-order).
-	const collection = await builtPageData<BrowseCollection>('collections', identifier, url);
+	const collection = await browseCollectionData(identifier, url);
 	const place = itemPlace(collection, params.key, url.searchParams);
 	if (!place) return { ...law, browsed: undefined };
 	const family: PageFamily = {

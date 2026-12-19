@@ -49,7 +49,7 @@ describe('page data for the pages the Worker draws', () => {
 		const routes: Record<string, string> = {
 			cases: 'src/routes/cases/[id]/+page.server.ts',
 			laws: 'src/routes/laws/[key]/+page.server.ts',
-			collections: 'src/routes/laws/[collection=browse]/+page.server.ts',
+			collections: 'src/lib/server/browse-page.ts',
 			sections: 'src/routes/laws/usc-25/[section]/+page.server.ts',
 			biographies: 'src/routes/biographies/[person]/+page.server.ts',
 			justices: 'src/routes/supreme-court/justices/[justice]/+page.server.ts',
@@ -59,7 +59,14 @@ describe('page data for the pages the Worker draws', () => {
 		expect(Object.keys(routes).sort()).toEqual([...pageDataFamilies].sort());
 		for (const [family, file] of Object.entries(routes)) {
 			const route = readFileSync(file, 'utf8');
-			expect(route).toContain('export const prerender = false;');
+			// A browsed collection's routes, one under each section, share its load (src/lib/server/browse-page.ts).
+			if (family === 'collections') {
+				for (const section of ['laws/[collection=browse]', 'nations/[collection=browseNations]', 'state-law/[collection=browseStateLaw]', 'cases/[collection=browseCases]']) {
+					const page = readFileSync(`src/routes/${section}/+page.server.ts`, 'utf8');
+					expect(page).toContain('export const prerender = false;');
+					expect(page).toContain('browsePage(');
+				}
+			} else expect(route).toContain('export const prerender = false;');
 			expect(route).toContain(`builtPageData<`);
 			expect(route).toContain(`('${family}',`);
 		}
