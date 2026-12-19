@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean, layout_paragraphs
+from core import Section, clean, layout_paragraphs, name_case
 
 BASE = 'https://apps.legislature.ky.gov/law/statutes/'
 # The origin of a section: "Created 1974 Ky. Acts ch. 315, sec. 1" or "Enacted 1942 Ky. Acts ch. 208, sec. 1", the last piece of the history.
@@ -94,13 +94,33 @@ class Kentucky(State):
     def printed_label(self, number: str) -> str:
         return number
 
+    @staticmethod
+    def listed(row: dict) -> Section | None:
+        """A section from its chapter page's line alone: ".010 Legislative intent ..." in "CHAPTER 1 BOUNDARIES"."""
+        chapter_match = re.match(r'^(?:CHAPTER|Chapter)\s+([0-9A-Z]+)\s*[-—–.:]*\s*(.*)$', row['chapter'].strip())
+        found = re.match(r'^(\.[0-9][0-9A-Za-z.-]*)\s+(.*)$', row['label'].strip())
+        if not chapter_match or not found:
+            return None
+        number = f"{chapter_match.group(1)}{found.group(1)}".rstrip('.')
+        heading = found.group(2).rstrip('.').strip()
+        gone = r'^\[?(?:Repealed|Renumbered|Recodified|Expired|Reserved|Transferred|Obsolete)\b'
+        return Section(number=number, heading=heading, text='', url=row['url'], title=chapter_match.group(1), title_name=row['chapter'],
+                       status='repealed' if re.match(gone, heading, re.I) else 'live',
+                       path=[['Chapter', chapter_match.group(1), name_case(chapter_match.group(2))]])
+
     def parse(self, raw: Path) -> Iterator[Section]:
         rows = json.loads((raw / 'sections.json').read_text())
         seen = set()
         for row in rows:
             path = raw / 'pdfs' / (row['url'].rsplit('=', 1)[1] + '.pdf')
             if not path.exists():
-                raise SystemExit(f"KY section {row['url']} was not downloaded: run fetch again")
+                # The whole code is 40,000 PDFs, more than one reading gets through. A section not downloaded still has its place and
+                # catchline in the outline, from its chapter's page, but no text.
+                listed = self.listed(row)
+                if listed and listed.number not in seen:
+                    seen.add(listed.number)
+                    yield listed
+                continue
             text = self.pdf_text(path)
             head = re.match(r'\s*([0-9]+[A-Z]?\.[0-9]+[0-9A-Za-z.-]*)\s+(.*)', text)
             if not head:
@@ -140,7 +160,7 @@ class Kentucky(State):
             chapter_match = re.match(r'^(?:CHAPTER|Chapter)\s+([0-9A-Z]+)\s*[-—–.:]*\s*(.*)$', chapter_name.strip())
             yield Section(number=number, heading=heading, text=flat, url=row['url'], title=chapter_number, title_name=chapter_name,
                           history=history, status=status, act=act, enacted=enacted, lines=lines,
-                          path=[['Chapter', chapter_number, (chapter_match.group(2) if chapter_match else chapter_name).strip()]])
+                          path=[['Chapter', chapter_number, name_case(chapter_match.group(2) if chapter_match else chapter_name)]])
 
 
 ADAPTER = Kentucky()
