@@ -65,7 +65,10 @@ class Arizona(State):
         """["Chapter", "1", "Name"] from "Chapter 1" and its name (or from "Title 1 - Name" alone)."""
         match = re.match(r'^' + kind + r'\s+([0-9A-Z.]+)\s*(?:[-–—:]\s*(.*))?$', label.strip(), re.I)
         number = match.group(1) if match else ''
-        return [kind, number, (name or (match.group(2) if match and match.group(2) else '')).strip()]
+        name = (name or (match.group(2) if match and match.group(2) else '')).strip()
+        # The site capitalizes every word ("Marketing And Produce Safety"): small words go to lower case, as the code prints them.
+        name = re.sub(r'(?<=\s)(And|Or|Of|The|For|To|In|On|By|With|At|An?|From|Into|Upon)\b', lambda word: word.group(1).lower(), name)
+        return [kind, number, name]
 
     def names(self, raw: Path) -> dict[str, str]:
         """Each section page's title, chapter and article names, from the title pages."""
