@@ -132,7 +132,9 @@ class Oklahoma(State):
         title = path.stem[2:]
         name = ''
         current, page = None, 1
-        for raw_line in path.read_text(errors='replace').split('\n'):
+        raw_lines = path.read_text(errors='replace').split('\n')
+        leader = re.compile(r'\.{5,}\s*\d+\s*$')
+        for at, raw_line in enumerate(raw_lines):
             pages_before = raw_line.count('\f')
             line = raw_line.replace('\f', '')
             if not name:
@@ -144,6 +146,10 @@ class Oklahoma(State):
                 continue
             # Table of contents lines end in dot leaders and a page number; the body starts at the first heading with no leader.
             head = HEAD.match(line)
+            # A contents entry whose catchline wraps puts its dot leader on the next line.
+            if head and at + 1 < len(raw_lines) and leader.search(raw_lines[at + 1]):
+                page += pages_before
+                continue
             # Title 2's file reprints § 21-1111 among its own sections: a section belongs to its own title's file.
             if head and head.group(1) != title and not re.search(r'\.{5,}\s*\d+\s*$', line):
                 if current:
