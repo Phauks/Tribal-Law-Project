@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import USER_AGENT, State
-from core import Section, clean
+from core import Section, clean, name_case
 
 REPOSITORY = 'https://ftp.ilga.gov/ILCS'
 PAGE = 'https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName='
@@ -92,8 +92,35 @@ class Illinois(State):
         print(f'IL: {len(docs)} documents listed, {len(failed)} failed', *failed[:10], flush=True)
         (raw / 'failed.txt').write_text('\n'.join(failed))
 
+    # The Compiled Statutes number sections within Acts (750 ILCS 5/103): the side column lists the Act.
+    UNIT = ('Act',)
+    KINDS = {'Art': 'Article', 'Div': 'Division', 'Pt': 'Part', 'Ch': 'Chapter', 'Title': 'Title', 'Subdiv': 'Subdivision', 'Subpt': 'Subpart',
+             'Subch': 'Subchapter', 'Sub': 'Subpart'}
+
+    def section_label(self, number: str) -> str:
+        return f"Sec. {number.split('/', 1)[1]}"
+
+    def printed_label(self, number: str) -> str:
+        return self.section_label(number)
+
+    @classmethod
+    def divisions(cls, suffix: str, printed: str, names: dict) -> list[list[str]]:
+        """The levels a heading document names ("Art. 11 Div. 2" is Division 2 of Article 11), the last named by its printed heading
+        ("ARTICLE 11. CORPORATE POWERS" -> "Corporate Powers"), the others by their own headings, read before. A heading that only
+        comes before a division ("Art 11 prec Div 1") names no level."""
+        if ' prec ' in f' {suffix} ':
+            return []
+        tokens = re.findall(r'\b(Subdiv|Subpt|Subch|Sub|Art|Div|Pt|Ch|Title)\.?\s*([0-9A-Za-z.-]+?)(?=,|\s|$)', suffix.strip())
+        if not tokens:
+            return []
+        name = re.sub(r'^(?:ARTICLE|PART|DIVISION|CHAPTER|TITLE|SUBDIVISION|SUBPART|SUBCHAPTER|SUBARTICLE)\s+[0-9A-Z.-]+\.?\s*', '', printed.strip(), flags=re.I)
+        names[tuple(tokens)] = name_case(re.sub(r'\s*\(Source:.*$', '', name))
+        return [[cls.KINDS[kind], number, names.get(tuple(tokens[:index + 1]), '')] for index, (kind, number) in enumerate(tokens)]
+
     def parse(self, raw: Path) -> Iterator[Section]:
         chapter_name, act_name, article = '', '', ''
+        heading_names: dict[tuple, str] = {}
+        divisions: list[list[str]] = []
         seen = set()
         lines = (raw / 'sequence.txt').read_text(encoding='utf-8', errors='replace').splitlines()
         for doc in (line.strip() for line in lines):
@@ -107,16 +134,19 @@ class Illinois(State):
             source = path.read_text(encoding='utf-8', errors='replace')
             body = plain(source)
             if kind == 'A':
-                chapter_name = re.sub(r'^CHAPTER \d+\s*', '', body).strip().title()
+                chapter_name = name_case(re.sub(r'^CHAPTER \d+\s*', '', body).strip())
                 act_name = article = ''
+                divisions = []
                 continue
             if kind == 'F':
                 found = re.match(r'^\(\d+ ILCS [\d.]+/\)\s*\((.*?)\)', body)
                 act_name = found.group(1).rstrip('.').strip() if found else ''
                 article = ''
+                divisions, heading_names = [], {}
                 continue
             if kind == 'H':
                 article = re.sub(r'^\(\d+ ILCS [^)]*heading\)\s*', '', body)[:200]
+                divisions = self.divisions(match.group(4), article, heading_names) or divisions
                 continue
             cite = CITE.match(body)
             if not cite:
@@ -151,7 +181,24 @@ class Illinois(State):
             names = [f'Chapter {chapter} {chapter_name}'.strip(), act_name]
             if article:
                 names.append(article)
+            # The paragraphs as printed, each after a line break: from the one that opens "Sec. 103.", without the notes around them.
+            # A paragraph starts after a line break or in a new row of the page's table; a row that holds a table of its own hangs a
+            # paragraph's later lines under its words, and goes on the paragraph.
+            flowing = re.sub(r'<br\s*/?>|<tr[^>]*>\s*<td[^>]*>\s*(?=<div)', '\x00', source, flags=re.I)
+            printed = [plain(piece) for piece in flowing.split('\x00')]
+            printed = [line for line in printed if line]
+            start = next((i for i, line in enumerate(printed) if line.startswith('Sec. ')), None)
+            lines = [line for line in (printed[start:] if start is not None else [])
+                     if not re.match(r'^\((?:Source|Text of Section)\b', line)]
+            lines = [clean(re.sub(r'\(Source: [^)]*(?:\([^)]*\)[^)]*)*\)', ' ', line)) for line in lines]
+            if lines and text:
+                at = lines[0].find(text[:40])
+                # The number and catchline come off the front; a line that holds only them goes.
+                lines[0] = lines[0][at:] if at >= 0 else '' if len(lines) > 1 and lines[1].startswith(text[:40]) else lines[0]
+            lines = [line for line in lines if line] if text else []
+            outline = [['Chapter', str(chapter), chapter_name], ['Act', act, act_name]] + divisions
             yield Section(number=number, heading=heading, text=text, url=PAGE + urllib.parse.quote(doc), title=f'{chapter} ILCS {act}',
+                          lines=lines, path=outline,
                           title_name=' / '.join(name for name in names if name), history=history, status=status,
                           act=f'{chapter}-{act}', enacted=None)
 

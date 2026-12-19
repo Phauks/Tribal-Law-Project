@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import USER_AGENT, State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SERVICE = 'https://alaleg.gov/graphql'
 PAGE = 'https://alaleg.gov/code-of-alabama?section='
@@ -50,6 +50,10 @@ class Alabama(State):
     PLACE_NAMES = ('Choctaw County', 'Cherokee County', 'Chickasaw State Park', 'City of Chickasaw', 'Chickasaw, Alabama',
                    'Choctawhatchee', 'Cherokee Rock Village', 'Choctaw Point', 'Chickasaw Creek', 'Choctaw National Wildlife Refuge')
     HELD = {'41-9-708': 'alabama-code-41-9-708'}  # made by hand for the state-recognized tribes' pages (Nov. 21, 2026)
+    REFERENCE = (r'\bSections? (\d+[A-Z]?-\d+[A-Z]?-\d+[A-Z]?(?:\.\d+)?)\b', PAGE + '{number}')
+
+    def printed_label(self, number: str) -> str:
+        return f'Section {number}'
 
     @staticmethod
     def ask(query: str) -> dict:
@@ -119,6 +123,9 @@ class Alabama(State):
                 status = 'reserved'
             parents = trail(item['parentId'])
             names = [re.sub(r'\.$', '', (node['title'] or '').strip()) for node in parents]
+            # Each level as [kind, number, name]: "Chapter 1 General Provisions." is ["Chapter", "1", "General Provisions"].
+            path = [[node['type'], node['displayId'], re.sub(rf'^{node["type"]}\s+{re.escape(node["displayId"])}\.?\s*', '', name)]
+                    for node, name in zip(parents, names)]
             chapter = next((node for node in reversed(parents) if node['type'] == 'Chapter'), parents[-1] if parents else None)
             title_number = number.split('-')[0]
             law = ACT.match(history.split(';')[0].strip())
@@ -128,7 +135,7 @@ class Alabama(State):
                 act = f'{year}-{law.group(2) or law.group(4)}'
             yield Section(number=number, heading=heading, text=text, url=PAGE + number,
                           title=f"{title_number}-{chapter['displayId']}" if chapter else title_number, title_name=' / '.join(names),
-                          history=history, status=status, act=act, enacted=[year] if year else None)
+                          history=history, status=status, act=act, enacted=[year] if year else None, lines=paragraphs(item['content']), path=path)
 
 
 ADAPTER = Alabama()

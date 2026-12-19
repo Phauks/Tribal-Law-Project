@@ -38,14 +38,14 @@
 
 <svelte:head>
 	<title>{data.code} · State law · Tribal Law Project</title>
-	<meta name="description" content="{data.code}: its {sections(data.count)}, by title and chapter." />
+	<meta name="description" content="{data.code}: its {sections(data.count)}, in the order of the code." />
 </svelte:head>
 
 <InfoPage title={data.code} trail={[{ label: 'State law', href: '/state-law' }, { label: 'Statutes', href: '/stats/state-statutes' }]} crumb={data.code}>
 	<p class="lead-line">
 		<span>{data.author}, {data.edition}</span>
 		<span>{sections(data.count)}</span>
-		<span>{data.titles} {data.titles === 1 ? 'title' : 'titles'}</span>
+		<span>{data.titles} {data.titles === 1 ? data.topKind[0] : data.topKind[1]}</span>
 	</p>
 
 	<form class="find" role="search" onsubmit={(event) => event.preventDefault()}>
@@ -73,7 +73,7 @@
 	{/each}
 
 	{#if words.length === 0 && data.others.length > 0}
-		<h2 class="level top">Titles with no Indian law sections</h2>
+		<h2 class="level top">{data.topKind[1][0].toUpperCase()}{data.topKind[1].slice(1)} with no Indian law sections</h2>
 		<ul class="others muted">
 			{#each data.others as other (other)}<li>{other}</li>{/each}
 		</ul>

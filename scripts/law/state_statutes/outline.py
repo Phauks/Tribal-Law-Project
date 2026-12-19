@@ -54,7 +54,7 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
             continue
         parent, trail = root, ()
         for kind, number, name in section.path:
-            trail += ((kind, number),)
+            trail += ((kind, number or name),)  # a level the code names without a number (Maryland's articles) by its name
             child = index.get(trail)
             if child is None:
                 child = index[trail] = node(kind, number, name)
@@ -66,7 +66,9 @@ def build(adapter, sections: list, records_by_key: dict[str, dict]) -> dict:
         record = records_by_key.get(key)
         if record and key in seen_keys:  # a number printed in two versions: the first keeps the page
             record = None
-        leaf = {'kind': 'Section', 'number': section.number, 'label': adapter.section_label(section.number), 'heading': section.heading,
+        # A code that prints no catchlines (Maryland's) names each record by its citation: the outline leaves the heading out.
+        heading = '' if getattr(adapter, 'NO_CATCHLINES', False) or section.heading == adapter.short_citation(section.number) else section.heading
+        leaf = {'kind': 'Section', 'number': section.number, 'label': adapter.section_label(section.number), 'heading': heading,
                 'status': section.status, 'url': section.url}
         if record:
             leaf['key'] = key

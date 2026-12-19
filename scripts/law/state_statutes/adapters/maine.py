@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 BASE = 'https://legislature.maine.gov/statutes/'
 LAW = re.compile(r'(?:PL|P&SL|RR) (\d{4}), c\. (\d+)')
@@ -79,6 +79,12 @@ class Maine(State):
         failed = self.download_all(pairs)
         print(f'ME: {len(pairs)} section pages, {len(failed)} failed', *failed[:10])
 
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return f'§{split_number(number)[1]}'
+
     def parse(self, raw: Path) -> Iterator[Section]:
         # A section with more than one version (text effective until or from a date or a contingency, or two conflicting amendments)
         # has one page per version, named <section>-1, <section>-2 and so on; the heading prints the section's own number. Keep the
@@ -124,6 +130,12 @@ class Maine(State):
         flags = [text_of(flag) for flag in re.findall(flag_pattern, main)]
         whole = text_of(main)
         text = text_of(re.sub(flag_pattern, ' ', main))
+        lines = [line for line in paragraphs(re.sub(flag_pattern, ' ', main)) if line]
+        levels = []
+        for name in names:
+            found = re.match(r'^(Title|Chapter|Subchapter|Part|Article)\s+([^:]+):\s*(.*)$', name)
+            if found:
+                levels.append([found.group(1), found.group(2).strip(), capitals(found.group(3)).strip()])
         # Repealed and reallocated sections keep their pages, with only "(REPEALED)" or "(REALLOCATED FROM ...)" as text.
         gone = re.match(r'^\((?:REPEALED|REALLOCATED|RESERVED|TRANSFERRED)\b', whole) and len(whole) < 300
         status = 'repealed' if gone or state != 'status_current' else 'live'
@@ -133,7 +145,8 @@ class Maine(State):
         enacted = re.match(r'\s*(?:PL|P&SL) (\d{4}), c\. \d+[^()]*\(NEW\)', history)
         return Section(number=number, heading=heading, text=text, url=f'{BASE}{title}/title{title}sec{page_number}.html', title=f'{title}-{chapter}',
                        title_name=title_name, history=history, status=status,
-                       act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(enacted.group(1))] if enacted else None), in_force
+                       act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(enacted.group(1))] if enacted else None,
+                       lines=lines, path=levels), in_force
 
     def in_force(self, flag: str) -> bool:
         """Whether a version's note ("WHOLE SECTION TEXT EFFECTIVE UNTIL 7/1/27", "... EFFECTIVE ON CONTINGENCY") puts it in force on the
