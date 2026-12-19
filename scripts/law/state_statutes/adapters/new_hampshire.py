@@ -71,6 +71,12 @@ class NewHampshire(State):
             listing.write_text(json.dumps(rows, indent=1))
             print(f'NH: {len(titles)} titles, {len(rows)} chapters')
         chapters = json.loads(listing.read_text())
+        # The site slows and then refuses a long run (half the chapters failed on GitHub, Dec. 19, 2026): the chapters that hold the
+        # project's records come first, since their pages need the whole chapter, and the rest only fill in the side column.
+        from texts import records_by_state
+        keys = [record['key'] for record in records_by_state().get('NH', [])]
+        ours = lambda row: any(key.startswith(f"{self.KEY_PREFIX}-{row['chapter'].lower()}-") for key in keys)
+        chapters = sorted(chapters, key=lambda row: not ours(row))
         failed = self.download_all((f"{SITE}/{row['title']}/{row['chapter']}/{row['chapter']}-mrg.htm", raw / 'chapters' / f"{row['chapter']}.htm")
                                    for row in chapters)
         print(f'NH: {len(chapters)} chapters, {len(failed)} failed', *failed[:20])
