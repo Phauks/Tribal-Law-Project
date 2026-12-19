@@ -101,6 +101,10 @@ describe('markSubsections', () => {
 		expect(depths('Sec. 2. Definitions.\n\nIn this chapter,\n\n(1) “child” means;\n\n(2) “court” means.')).toEqual(['section-head:Sec. 2', '0:In thi', '1:(1) “c', '1:(2) “c']);
 	});
 
+	it('opens the next level from a paragraph that starts with two numbers, as "(e) (1)"', () => {
+		expect(depths('Sec. 5.\n\n(e) (1) For purposes:\n\n(A) one;\n\n(2) Two.\n\n(f) Six.')).toEqual(['section-head:Sec. 5', '0:(e) (1', '2:(A) on', '1:(2) Tw', '0:(f) Si']);
+	});
+
 	it('reads (h) then (i) as letters, and (i) under (A) as a numeral', () => {
 		expect(depths('§ 3.\n\n(g) G.\n\n(h) H.\n\n(i) I.')).toEqual(['section-head:§ 3.', '0:(g) G.', '0:(h) H.', '0:(i) I.']);
 	});
