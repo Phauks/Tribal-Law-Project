@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216014337/https://f95e61b6-8fdd-43fb-8b52-c3f28a9331d4.filesusr.com/ugd/fcf9e7_57e0f611f85f484b990906692ba73eb0.pdf
+  captured: '2026-12-16'

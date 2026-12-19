@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216011518/https://cms3.revize.com/revize/fonddulac/Documents/Government/Ordinance/12-98WaterQualityStandard2020.07.pdf?t=202403011133260
+  captured: '2026-12-16'

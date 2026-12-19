@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215232117/https://ctuir.org/media/cprdpz5z/limited-liability-company-code-thru-res-23-052-5-22-2023.pdf
+  captured: '2026-12-15'

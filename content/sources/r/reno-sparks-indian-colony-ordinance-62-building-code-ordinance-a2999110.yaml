@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217161755/https://www.rsic.org/DocumentCenter/View/591/Ordinance-62---Building-Code-Ordinance
+  captured: '2026-12-17'

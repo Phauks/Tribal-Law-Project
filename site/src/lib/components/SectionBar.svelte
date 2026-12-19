@@ -51,7 +51,9 @@
 	const search = $derived(building ? '' : page.url.search);
 	const access = new WorkspaceAccess();
 	const workspace = $derived(workspaceSection(access.pages));
-	const currentSection = $derived(navigationSectionOf(path) ?? (workspace && isWorkspacePath(path) ? workspace : undefined));
+	// A page whose address sits in one section but whose subject is another's names that section itself, as a state statute at /laws/… names State Law.
+	const namedSection = $derived(navigationSections.find((section) => section.key === (page.data.navigationSection as string | undefined)));
+	const currentSection = $derived(namedSection ?? navigationSectionOf(path) ?? (workspace && isWorkspacePath(path) ? workspace : undefined));
 	const currentLink = $derived(
 		currentSection === workspace && workspace ? holdingNavigationLink(workspace, path, search) : currentNavigationLink(currentSection, path, search)
 	);

@@ -41,6 +41,7 @@ import { recordName, recordPageLink } from './law-records.ts';
 import { nationIndexRows } from './nation-index.ts';
 import { publishedStories, storySummaries, storyTags } from './stories.ts';
 import { removalJourneys } from './removals.ts';
+import { stateCodeList } from './state-codes.ts';
 import { journeyYears } from '../removal-journeys.ts';
 
 /** The section a browsed collection's page is in, as a search result names it. */
@@ -232,7 +233,9 @@ function otherPages(): SearchEntry[] {
 		...collections.flatMap((collection) => {
 			const link = browsePaths[collection.identifier as BrowseIdentifier];
 			return link ? [{ kind: 'reference' as const, title: collection.title, detail: browseSectionTitles[link.split('/')[1] as BrowseSection], link }] : [];
-		})
+		}),
+		// Each state code with an outline: its Indian law sections by title and chapter (src/lib/server/state-codes.ts).
+		...stateCodeList().map((code) => ({ kind: 'reference' as const, title: code.code, also: [`${code.state} statutes`], detail: 'State statutes', link: code.link }))
 	];
 }
 

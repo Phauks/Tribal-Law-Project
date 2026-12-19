@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216144924/https://www.puebloofacoma.org/wp-content/uploads/2021/07/Title-04-Children-and-Family.2019-Edition.pdf
+  captured: '2026-12-16'

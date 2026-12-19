@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216005015/https://cms3.revize.com/revize/fonddulac/Documents/Government/Ordinance/02-08JuvenileTobaccoUseOrdinance2025-1-29.pdf?t=202502031513290
+  captured: '2026-12-16'

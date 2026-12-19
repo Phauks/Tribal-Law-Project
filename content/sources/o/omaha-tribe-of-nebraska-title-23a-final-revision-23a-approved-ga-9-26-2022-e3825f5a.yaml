@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216061420/https://www.omahatribe.com/wp-content/uploads/2024/05/Title-23a-Final.revision.23a.approved.GA_.9.26.2022.pdf
+  captured: '2026-12-16'

@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215231121/https://static1.squarespace.com/static/56a24f7f841aba12ab7ecfa9/t/5ab14f6e0e2e72cabe5e65c8/1521569646713/Donation%2BPolicy%2Band%2BBylaws%2B10.18.16%2B%282%29.pdf
+  captured: '2026-12-15'

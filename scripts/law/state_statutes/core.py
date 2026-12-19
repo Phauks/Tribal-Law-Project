@@ -54,6 +54,12 @@ class Section:
     act: str = ''          # a key for the session law that enacted it ("1957-240"), so readers see its siblings
     enacted: list[int] | None = None  # [year] or [year, month, day] of first enactment, when the history line says
     extra: dict = field(default_factory=dict)  # anything else an adapter's record needs (a PDF page number)
+    # The section's paragraphs as the code prints them, one string each, without history or notes: the stored text keeps them
+    # apart so the site can indent subsections ((a), (1), (A)) the way the code does. Empty when the adapter keeps no breaks.
+    lines: list[str] = field(default_factory=list)
+    # Where the section sits, from the top of the code down: [kind, number, name] for each level ("Title", "7", "Conservation"),
+    # ("Chapter", "54", "Unmarked Human Burials and Human Skeletal Remains"). The site's outline of each code is built from these.
+    path: list[list[str]] = field(default_factory=list)
     strong: list[str] = field(default_factory=list)
     weak: list[str] = field(default_factory=list)
     words: int = 0

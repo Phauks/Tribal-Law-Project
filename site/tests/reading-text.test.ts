@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanPageHtml, readingFromPlainText, readingHtmlDocument, readingMarkdown, readingText } from '#lib/reading-text.ts';
+import { cleanPageHtml, linkReferences, markSubsections, readingFromPlainText, readingHtmlDocument, readingMarkdown, readingText } from '#lib/reading-text.ts';
 
 describe('readingFromPlainText', () => {
 	const text = 'Text as transcribed by Oklahoma State University\n\nBy the President of the United States\n\nSee the above diagram.\n\nIt is hereby ordered that the lands described in the order of the Department of the Interior be with-\ndrawn from sale and settlement.\n\nU. S. Grant\n\fPage two words.';
@@ -83,5 +83,44 @@ describe('downloads', () => {
 		expect(page).toMatch(/^<!doctype html>/i);
 		expect(page).not.toMatch(/<script/i);
 		expect(page).toContain('First paragraph.');
+	});
+});
+
+describe('markSubsections', () => {
+	const depths = (text: string) =>
+		[...markSubsections(readingFromPlainText(text).html).matchAll(/<p(?: class="([^"]+)")?(?: data-depth="(\d)")?>([^<]{0,6})/g)].map(
+			([, kind, depth, start]) => `${kind === 'subsection' ? depth : (kind ?? '0')}:${start.trim()}`
+		);
+
+	it('steps each kind of number in by the order it first appears', () => {
+		const text = 'Sec. 1.10. Board.\n\n(a) The board.\n\n(1) one member;\n\n(A) who lives here;\n\n(i) for a term;\n\n(B) who\n\n(2) two members.\n\n(b) More.\n\nHistory: 2001';
+		expect(depths(text)).toEqual(['section-head:Sec. 1', '0:(a) Th', '1:(1) on', '2:(A) wh', '3:(i) fo', '2:(B) wh', '1:(2) tw', '0:(b) Mo', 'section-history:Histor']);
+	});
+
+	it('puts numbered items under a lead-in one step in', () => {
+		expect(depths('Sec. 2. Definitions.\n\nIn this chapter,\n\n(1) “child” means;\n\n(2) “court” means.')).toEqual(['section-head:Sec. 2', '0:In thi', '1:(1) “c', '1:(2) “c']);
+	});
+
+	it('reads (h) then (i) as letters, and (i) under (A) as a numeral', () => {
+		expect(depths('§ 3.\n\n(g) G.\n\n(h) H.\n\n(i) I.')).toEqual(['section-head:§ 3.', '0:(g) G.', '0:(h) H.', '0:(i) I.']);
+	});
+
+	it('reads the Delaware Code’s "a." and "1." and leaves a word such as "None." alone', () => {
+		expect(depths('§ 4.\n\na. First.\n\n1. One.\n\nb. Second.\n\nNone. Not a number.')).toEqual(['section-head:§ 4.', '0:a. Fir', '1:1. One', '0:b. Sec', '0:None.']);
+	});
+});
+
+describe('linkReferences', () => {
+	const references = { pattern: '\\bAS (\\d{2}\\.\\d{2}\\.\\d{3})\\b', official: 'https://www.akleg.gov/basis/statutes.asp#{number}', ours: { '25.25.101': '/laws/alaska-statutes-25-25-101' } };
+
+	it('links a section with a page here to it, and any other to the official site in a new tab', () => {
+		const html = linkReferences('<p>under AS 25.25.101 and AS 25.25.308(b);</p>', references);
+		expect(html).toBe(
+			'<p>under <a href="/laws/alaska-statutes-25-25-101">AS 25.25.101</a> and <a class="external" href="https://www.akleg.gov/basis/statutes.asp#25.25.308" target="_blank" rel="noopener noreferrer">AS 25.25.308</a>(b);</p>'
+		);
+	});
+
+	it('leaves the text alone when the code has no pattern', () => {
+		expect(linkReferences('<p>AS 25.25.101</p>', undefined)).toBe('<p>AS 25.25.101</p>');
 	});
 });

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217181713/https://www.spokanetribe.com/wp-content/uploads/2021/09/2021-Constitution-of-the-Spokane-Tribe-of-Indians-Last-Updated-June-2021-210920.pdf
+  captured: '2026-12-17'
