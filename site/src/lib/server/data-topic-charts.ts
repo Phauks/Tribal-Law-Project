@@ -55,6 +55,9 @@ const slugOf = (label: string) =>
 /** A web address, or nothing when a record's link column holds something else. */
 export const webLink = (link: unknown): string | undefined => (typeof link === 'string' && /^https?:\/\/\S+$/.test(link) ? link : undefined);
 
+/** A title with at least one letter or digit, trimmed; a scraped title that is only a symbol font's glyph (such as U+F07E) or blank reads as none, so its link never shrinks to an unreadable sliver. */
+const readableTitle = (title: unknown): string | undefined => (typeof title === 'string' && /[\p{L}\p{N}]/u.test(title) ? title.trim() : undefined);
+
 /** One fact that puts a nation under a bar, as its bar's page shows it. */
 interface CountedFact {
 	fact: CitedFact;
@@ -164,7 +167,7 @@ const nationCharts: NationChart[] = [
 			(record) => record.governing_documents ?? [],
 			(fact) => fact.kind,
 			{ constitution: 'Constitution', 'law-code': 'Law code', 'corporate-charter': 'Corporate charter', 'articles-of-association': 'Articles of association', 'court-rules': 'Court rules', other: 'Other' },
-			(fact) => [fact.title ?? 'Untitled', fact.year ? `(${fact.year})` : ''].filter(Boolean).join(' '),
+			(fact) => [readableTitle(fact.title) ?? 'Untitled', fact.year ? `(${fact.year})` : ''].filter(Boolean).join(' '),
 			(fact) => {
 				const copy = publicCopyFor(fact.link);
 				return copy ? copyPagePath(copy) : webLink(fact.link);
