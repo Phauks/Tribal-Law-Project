@@ -7,6 +7,7 @@ download the code, how to split it into sections, and how to cite and link a sec
 from __future__ import annotations
 
 import csv
+import html
 import json
 import random
 import re
@@ -86,6 +87,59 @@ class Terms:
 def clean(text: str) -> str:
     """One line, with the spaces that stripping links leaves before punctuation taken out ("NRS 41.420 , inclusive")."""
     return re.sub(r' ([,;:.)\]])', r'\1', re.sub(r'\s+', ' ', text)).replace('( ', '(').replace('[ ', '[').strip()
+
+
+BLOCK = re.compile(r'<(?:/?(?:p|div|li|tr|h[1-6]|blockquote|section|table|ul|ol)\b[^>]*|br\s*/?)>', re.I)
+
+
+LAYOUT_ENUMERATOR = re.compile(r'^(?:\d{1,3}\.|[a-z]\.|\(\d{1,3}\)|\([a-z]{1,4}\))\s')
+
+
+def name_case(text: str) -> str:
+    """A heading printed in capitals, as a name: "CEMETERY CARE FUND" -> "Cemetery Care Fund", "KAHO`OLAWE ISLAND RESERVE" ->
+    "Kaho`olawe Island Reserve". A heading already in mixed case is kept."""
+    text = re.sub(r'\s+', ' ', text).strip().rstrip('.')
+    if text != text.upper():
+        # Capitals and then mixed case ("THE MASSACHUSETTS GAMING COMMISSION fee or tax"): each run of capitals is cased as a name.
+        return re.sub(r"[A-Z][A-Z'`.-]*(?:[ ,;]+[A-Z][A-Z'`.-]*){2,}", lambda run: name_case(run.group(0)), text)
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with', 'as', 'from', 'into', 'upon'}
+    words = text.lower().split()
+    named = ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+    return re.sub(r'(?<=[-/(])([a-z])', lambda letter: letter.group(1).upper(), named)
+
+
+def layout_paragraphs(lines: list[str]) -> list[str]:
+    """Paragraphs from a PDF's text read with its layout kept (pdftotext -layout): a paragraph's first line is indented, a plain
+    paragraph's later lines sit at the margin, and a numbered paragraph's later lines hang under its words. A line at the same
+    indent as a full line before it goes on that paragraph (a paragraph inside a numbered one)."""
+    out: list[list[str]] = []
+    hanging, previous = None, ''
+    for line in lines:
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(' '))
+        words = line.strip()
+        numbered = LAYOUT_ENUMERATOR.match(words)
+        runs_on = indent == len(previous) - len(previous.lstrip(' ')) and len(previous.rstrip()) >= 55 and not previous.rstrip().endswith(':')
+        if numbered or not out or (indent > 0 and (hanging is None or indent <= hanging) and not runs_on):
+            out.append([words])
+            hanging = indent if numbered else hanging if hanging is not None and indent > 0 else None
+        else:
+            out[-1].append(words)
+        previous = line
+    return [clean(' '.join(each)) for each in out]
+
+
+def paragraphs(fragment: str) -> list[str]:
+    """A section's paragraphs from the official HTML, as it prints them: a block tag or a line break starts a new one; a link
+    leaves no space ("AS 25.25.308</a>(b)"), and any other tag leaves one."""
+    out = []
+    for piece in BLOCK.split(fragment or ''):
+        piece = re.sub(r'</?a\b[^>]*>', '', piece, flags=re.I)
+        text = clean(html.unescape(re.sub(r'<[^>]+>', ' ', piece)).replace('\xa0', ' '))
+        if text:
+            out.append(text)
+    return out
 
 
 def write_sections(sections: Iterable[Section], path: Path) -> dict:

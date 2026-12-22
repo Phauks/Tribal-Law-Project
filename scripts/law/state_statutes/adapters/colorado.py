@@ -50,6 +50,11 @@ class Colorado(State):
                    'Ute Pass', 'Ute Creek', 'Ute Water', 'Navajo Reservoir', 'Navajo River', 'Comanche National Grassland', 'Comanche Peak',
                    'Apache Creek', 'Shoshone power plant', 'Indian Peaks', 'Indian Hills', 'Indian Creek')
 
+    UNIT = ('Article',)
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
         archive = raw / 'crs2026-htm.zip'
@@ -70,6 +75,7 @@ class Colorado(State):
         for title in self.titles(raw):
             lines = lines_of((raw / 'htm' / f'crs2026-title-{title}.htm').read_text(encoding='cp1252', errors='replace'))
             title_name, article_name, part_name = '', '', ''
+            levels: dict[str, list[str]] = {}  # the section's levels as [kind, number, name]: Title, Article, Part
             starts = []
             for index, line in enumerate(lines):
                 if HEADING.match(line) and not (index + 1 < len(lines) and HEADING.match(lines[index + 1])):
@@ -81,7 +87,7 @@ class Colorado(State):
             def finish(item):
                 if item is None:
                     return
-                number, heading, body, history, label = item
+                number, heading, body, history, label, path = item
                 text = clean(' '.join(body))
                 status = 'repealed' if GONE.search(heading) or (GONE.match(text) and len(text) < 300) else ('live' if text else 'reserved')
                 heading = re.sub(r'\s*\((?:Repealed|Transferred|Renumbered|Expired|Reserved)\)\s*$', '', heading).rstrip('.').strip()
@@ -97,22 +103,26 @@ class Colorado(State):
                     page = PAGE.match(history)
                     act = f'{year}-p{page.group(1)}' if page else ''
                 sections.append(Section(number=number, heading=heading, text=text, history=history, status=status, url=PDF.format(title=title),
-                                        title=title, title_name=label, act=act, enacted=[year] if year else None))
+                                        title=title, title_name=label, act=act, enacted=[year] if year else None, lines=list(body), path=path))
 
             for index, line in enumerate(lines):
                 if index < 3 and line.upper().startswith('TITLE') and not title_name:
                     title_name = f"Title {title}. {lines[index + 1].title() if index + 1 < len(lines) else ''}".strip()
+                    levels = {'Title': ['Title', title.lstrip('0') or '0', lines[index + 1].title() if index + 1 < len(lines) else '']}
                 if re.fullmatch(r'ARTICLE \d+(?:\.\d+)?', line) and index + 1 < len(lines):
                     article_name, part_name = f'{line.title()}. {lines[index + 1]}', ''
+                    levels = {key: value for key, value in levels.items() if key == 'Title'}
+                    levels['Article'] = ['Article', line.split()[1], lines[index + 1]]
                     continue
                 if re.fullmatch(r'PART \d+(?:\.\d+)?', line) and index + 1 < len(lines):
                     part_name = f'{line.title()}. {lines[index + 1]}'
+                    levels['Part'] = ['Part', line.split()[1], lines[index + 1]]
                     continue
                 if index in start_set:
                     finish(current)
                     match = HEADING.match(line)
                     label = ' / '.join(part for part in (title_name, article_name, part_name) if part)
-                    current = [match.group(1), match.group(2), [], '', label]
+                    current = [match.group(1), match.group(2), [], '', label, [list(level) for level in levels.values()]]
                     continue
                 if current is None:
                     continue

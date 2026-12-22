@@ -64,7 +64,7 @@
 		<details class="group" open={item.open}>
 			<summary>
 				<ChevronRight size={14} aria-hidden="true" class="caret" />
-				<span class="name"><span class="number">{item.number}.</span> {item.label}</span>
+				<span class="name"><span class="number">{item.number}{item.label ? '.' : ''}</span> {item.label}</span>
 				{#if item.count}<span class="count" title={countTitle}>{item.count}</span>{/if}
 			</summary>
 			<ul>
@@ -99,7 +99,7 @@
 		<details class="group" open={item.open}>
 			<summary>
 				<ChevronRight size={14} aria-hidden="true" class="caret" />
-				<span class="name"><span class="number">{item.number}.</span> {item.label}</span>
+				<span class="name"><span class="number">{item.number}{item.label ? '.' : ''}</span> {item.label}</span>
 				{#if item.count}<span class="count" title={countTitle}>{item.count}</span>{/if}
 			</summary>
 			<ul>

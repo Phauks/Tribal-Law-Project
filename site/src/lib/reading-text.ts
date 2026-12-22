@@ -772,6 +772,15 @@ export function markSubsections(html: string): string {
 			else open.push({ kind, last: token });
 			open[open.length - 1].last = token;
 			const depth = open.length - 1 + (leadIn ? 1 : 0);
+			// "(e) (1) For purposes of this subsection:": the paragraph opens the next level too, so "(2)" after it is one step in.
+			const inner = /^\s*\(([0-9]+|[a-zA-Z]{1,5})\)(?=\s)/.exec(paragraph.slice(match[0].length));
+			if (inner) {
+				const innerKind = kindOf(inner[1], 'paren');
+				const innerAt = open.findIndex((entry) => entry.kind === innerKind);
+				if (innerAt >= 0) open.splice(innerAt + 1);
+				else open.push({ kind: innerKind, last: inner[1] });
+				open[open.length - 1].last = inner[1];
+			}
 			return depth > 0 ? paragraph.replace(/^<p>/, `<p class="subsection" data-depth="${Math.min(depth, 6)}">`) : paragraph;
 		})
 		.join('');
@@ -781,7 +790,7 @@ export function markSubsections(html: string): string {
 export interface SectionReferences {
 	/** A regular expression whose first group is the section's number: "\\bAS (\\d{2}\\.\\d{2}\\.\\d{3})\\b". */
 	pattern: string;
-	/** The official page of a section, with "{number}" for its number. */
+	/** The official page of a section, with "{number}" for its number; empty when the official site has none. */
 	official: string;
 	ours: Record<string, string>;
 }
@@ -800,6 +809,8 @@ export function linkReferences(html: string, references: SectionReferences | und
 			return piece.replace(pattern, (whole: string, number: string) => {
 				const ours = references.ours[number];
 				if (ours) return `<a href="${escapeAttribute(ours)}">${whole}</a>`;
+				// A code whose official site has no address for one section (its sections sit on chapter pages) links ours only.
+				if (!references.official) return whole;
 				const official = references.official.replace('{number}', encodeURIComponent(number));
 				return `<a class="external" href="${escapeAttribute(official)}" target="_blank" rel="noopener noreferrer">${whole}</a>`;
 			});

@@ -45,3 +45,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219080812/https://cdn.prod.website-files.com/62ad0eddf1d2a26a6dd9e04e/632a91552a84027b269cc48d_Maine%2BIndian%2BTribal-State%2BCommission%2BAnnual%2BReport%2B2013-2014.pdf
+  captured: '2026-12-19'

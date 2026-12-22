@@ -45,3 +45,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219080730/https://cdn.prod.website-files.com/62ad0eddf1d2a26a6dd9e04e/632a926fdd20f51c2c03cf00_A%2BSummary%2Bof%2Bthe%2BActivities%2Bof%2Bthe%2BMITSC-July%2B1%2B2012%2B%E2%80%93June%2B30%2B2013.pdf
+  captured: '2026-12-19'

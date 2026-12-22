@@ -55,21 +55,43 @@ class Arizona(State):
         failed = self.download_all((f'{SITE}/{path}', raw / 'sections' / path.replace('/', '_')) for path in sections)
         print(f'AZ: {len(sections)} sections, {len(failed)} failed', *failed[:10])
 
+    REFERENCE = (r'\bsections? (\d+(?:\.\d+)?-\d+(?:\.\d+)?)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
+    @staticmethod
+    def level(kind: str, label: str, name: str) -> list[str]:
+        """["Chapter", "1", "Name"] from "Chapter 1" and its name (or from "Title 1 - Name" alone)."""
+        match = re.match(r'^' + kind + r'\s+([0-9A-Z.]+)\s*(?:[-–—:]\s*(.*))?$', label.strip(), re.I)
+        number = match.group(1) if match else ''
+        name = (name or (match.group(2) if match and match.group(2) else '')).strip()
+        # The site capitalizes every word ("Marketing And Produce Safety"): small words go to lower case, as the code prints them.
+        name = re.sub(r'(?<=\s)(And|Or|Of|The|For|To|In|On|By|With|At|An?|From|Into|Upon)\b', lambda word: word.group(1).lower(), name)
+        return [kind, number, name]
+
     def names(self, raw: Path) -> dict[str, str]:
         """Each section page's title, chapter and article names, from the title pages."""
         out = {}
+        self.paths: dict[str, list[list[str]]] = {}
         for path in sorted((raw / 'titles').glob('*.html')):
             page = path.read_text()
             top = re.search(r'<h1 class="topTitle">(.*?)</h1>', page, re.S)
             title_name = text_of(top.group(1)) if top else ''
             chapter, article = '', ''
+            title_level = self.level('Title', title_name, '')
+            chapter_level: list[str] = []
+            article_level: list[str] = []
             for match in re.finditer(r'<h5[^>]*><a[^>]*>(Chapter [^<]+)</a><div[^>]*>(.*?)</div>|<a class="one-sixth first"[^>]*>(Article [^<]+)</a><span[^>]*>(.*?)</span>|docName=https://www\.azleg\.gov/(ars/[^"]+\.htm)', page, re.S):
                 if match.group(1):
                     chapter, article = f'{text_of(match.group(1))} {text_of(match.group(2)).title()}', ''
+                    chapter_level, article_level = self.level('Chapter', text_of(match.group(1)), text_of(match.group(2)).title()), []
                 elif match.group(3):
                     article = f'{text_of(match.group(3))} {text_of(match.group(4))}'
+                    article_level = self.level('Article', text_of(match.group(3)), text_of(match.group(4)))
                 else:
                     out[match.group(5)] = ' / '.join(name for name in (title_name, chapter, article) if name)
+                    self.paths[match.group(5)] = [list(each) for each in (title_level, chapter_level, article_level) if each]
         return out
 
     def parse(self, raw: Path) -> Iterator[Section]:
@@ -85,7 +107,9 @@ class Arizona(State):
                 continue
             number, heading = text_of(head.group(1)).rstrip('.'), text_of(head.group(2)).rstrip('.')
             body = page[head.end():].split('</BODY>', 1)[0]
-            text = ' '.join(text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S | re.I))
+            lines = [text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S | re.I)]
+            lines = [line for line in lines if line]
+            text = ' '.join(lines)
             if number in seen:
                 continue
             seen.add(number)
@@ -93,7 +117,7 @@ class Arizona(State):
             status = 'repealed' if re.match(gone, heading, re.I) or re.match(gone, text, re.I) else ('reserved' if not text else 'live')
             title = number.split('-')[0]
             yield Section(number=number, heading=heading, text=text, url=f'{SITE}/{path}', title=title, title_name=names.get(path, f'Title {title}'),
-                          status=status)
+                          status=status, lines=lines, path=self.paths.get(path, [['Title', title, '']]))
 
 
 ADAPTER = Arizona()
