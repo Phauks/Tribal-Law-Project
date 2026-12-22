@@ -431,24 +431,44 @@
 						{#if menuOpen}
 							<span class="download-menu" role="group" aria-label="Download">
 								<span class="menu-group">The copy we keep</span>
-								<!-- A text taken from the scan's words is ours, so the scan is the file as published. -->
-								<a class="menu-row" class:menu-original={!file.fromScan} href={file.file} download={file.name}>
-									<span class="format">{file.extension}</span>
-									{#if file.fromScan}
-										<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+								{#if file.madeFrom}
+									<!-- A PDF made from a Word or Excel file: the file itself, only when it passed every check (scripts/captures/office_copies.py). -->
+									{#if file.madeFrom.file}
+										<a class="menu-row menu-original" href={file.madeFrom.file} download={file.madeFrom.name}>
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file, {file.madeFrom.size}<small>Exactly as published, byte for byte. Checked for macros, embedded files and viruses. SHA&#8209;256 <span class="hash-start">{file.madeFrom.sha256.slice(0, 12)}…</span></small></span>
+										</a>
 									{:else}
-										<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										<span class="menu-row menu-kept">
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file not offered<small>Kept private because {file.madeFrom.keptPrivate}. The PDF below shows its words.</small></span>
+										</span>
 									{/if}
-								</a>
-								{#if file.scan}
-									<a class="menu-row" class:menu-original={file.fromScan} href={file.scan.file} download={file.scan.name}>
-										<span class="format">.pdf</span>
+									<span class="menu-group">Our reading version</span>
+									<a class="menu-row" href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										<span>PDF made from the original, {file.size}<small>Made with no network, so nothing in the file could load. SHA&#8209;256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									</a>
+								{:else}
+									<!-- A text taken from the scan's words is ours, so the scan is the file as published. -->
+									<a class="menu-row" class:menu-original={!file.fromScan} href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
 										{#if file.fromScan}
-											<span>Original file{#if file.scan.size}, {file.scan.size}{/if}<small>The scan, exactly as published, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 										{:else}
-											<span>Scan{#if file.scan.pages}, {file.scan.pages.toLocaleString('en-US')} {file.scan.pages === 1 ? 'page' : 'pages'}{/if}{#if file.scan.size}, {file.scan.size}{/if}<small>The printed pages shown beside the text, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 										{/if}
 									</a>
+									{#if file.scan}
+										<a class="menu-row" class:menu-original={file.fromScan} href={file.scan.file} download={file.scan.name}>
+											<span class="format">.pdf</span>
+											{#if file.fromScan}
+												<span>Original file{#if file.scan.size}, {file.scan.size}{/if}<small>The scan, exactly as published, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{:else}
+												<span>Scan{#if file.scan.pages}, {file.scan.pages.toLocaleString('en-US')} {file.scan.pages === 1 ? 'page' : 'pages'}{/if}{#if file.scan.size}, {file.scan.size}{/if}<small>The printed pages shown beside the text, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{/if}
+										</a>
+									{/if}
 								{/if}
 								{#if file.reading}
 									<span class="menu-group">Our reading version</span>
@@ -714,6 +734,13 @@
 	.menu-row:hover,
 	.menu-original {
 		background: var(--color-surface);
+	}
+
+	/* A Word or Excel original kept private: a note, not a link. */
+	.menu-kept,
+	.menu-kept:hover {
+		background: none;
+		color: var(--color-ink-muted);
 	}
 
 	/* The format tag keeps its extension on one line, however long the words beside it. */

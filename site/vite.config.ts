@@ -28,6 +28,7 @@ import {
 	nations,
 	nationsForReview,
 	copyMoves,
+	officeOriginals,
 	publicCopies,
 	scanTextCopies,
 	servableImages,
@@ -38,6 +39,7 @@ import { isoDate, storyIsShown, storySourceKeys } from './src/lib/story-visibili
 import { directoryNameOf, sourceKindOf } from './src/lib/address-book-sync.ts';
 import { markSiteText, type SiteTextEntry } from './src/lib/site-text-markers.ts';
 import { copyRestriction } from './src/lib/nation-restrictions.ts';
+import { officeFileName } from './src/lib/public-copies.ts';
 import { copyFileNames } from './src/lib/server/copy-lists.ts';
 import { installCandidates, readerToolFiles, type ManifestChunk } from './src/lib/offline-shell.ts';
 import { builtPdfDecoderFolder, isPdfDecoderFile } from './src/lib/pdf-decoders.ts';
@@ -315,6 +317,8 @@ function portraitList(): Plugin {
 	};
 }
 
+/** A Word or Excel format's extension, such as ".docx". */
+
 /** Every copy the Worker may serve, worked out once for the whole build. */
 let servedCopies: Record<string, StoredCopy> | undefined;
 const servedCopiesOnce = () => {
@@ -328,9 +332,26 @@ const servedCopiesOnce = () => {
 			// A nation's law or opinion carries its kind and nations, so the Worker can follow the nation's choices (src/lib/nation-restrictions.ts).
 			const restrict = copyRestriction(copy);
 			const name = names.get(key);
-			return [key, { mediaType, sha256, bytes, links, ...(charset ? { charset } : {}), ...(derivedFrom ? { derivedFrom } : {}), ...(name ? { name } : {}), ...(restrict ? { restrict } : {}) }];
+			const madeFrom = copy.madeFrom;
+			return [
+				key,
+				{ mediaType, sha256, bytes, links, ...(charset ? { charset } : {}), ...(derivedFrom ? { derivedFrom } : {}), ...(madeFrom ? { madeFrom } : {}), ...(name ? { name } : {}), ...(restrict ? { restrict } : {}) }
+			];
 		})
 	);
+	// The Word and Excel files that passed every check, downloaded as attachments under their PDF's name and the nation's choices (officeOriginals).
+	for (const original of officeOriginals()) {
+		const made = servedCopies[original.madeInto];
+		const name = made?.name;
+		servedCopies[original.key] = {
+			mediaType: original.mediaType,
+			sha256: original.sha256,
+			bytes: original.bytes,
+			links: original.links,
+			...(name ? { name: officeFileName(name, original.mediaType) } : {}),
+			...(made?.restrict ? { restrict: made.restrict } : {})
+		};
+	}
 	return servedCopies;
 };
 let movedCopies: Record<string, string> | undefined;

@@ -14,11 +14,11 @@
 import { fileSize } from './file-size.ts';
 import { requestLink } from './report-request.ts';
 import { fileName, verifyLink } from './checksums.ts';
-import { copyPagePath, copyPath, nameRequestPath, removalRequestPath, type PublicCopy } from './public-copies.ts';
+import { copyPagePath, copyPath, nameRequestPath, officeFileName, officeMediaTypes, removalRequestPath, type PublicCopy } from './public-copies.ts';
 import { readableDate } from './readable-date.ts';
 
 /** How far the words of a copy can be trusted (the trust label). */
-export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract';
+export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'made';
 
 export interface TrustLabel {
 	kind: TrustKind;
@@ -66,6 +66,11 @@ export interface DocumentFile {
 	fromScan?: boolean;
 	/** The Code title the text belongs to, such as "25", so "section 5321 of this title" links. */
 	codeTitle?: string;
+	/**
+	 * For a PDF made from a Word or Excel file: that file, offered as a download
+	 * only when it passed every check, else the reason it is kept private.
+	 */
+	madeFrom?: { extension: string; file?: string; name?: string; size: string; sha256: string; verify?: string; keptPrivate?: string };
 }
 
 const extensions: Record<string, string> = { 'application/pdf': '.pdf', 'text/plain': '.txt', 'text/html': '.html', 'image/jpeg': '.jpg' };
@@ -131,9 +136,18 @@ function isGovernmentHost(host: string | undefined): boolean {
 }
 
 /** How far a copy's words can be trusted, from where it was published and what kind of file it is. */
-export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'derivedFrom' | 'topic'>>): TrustLabel {
+export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'derivedFrom' | 'madeFrom' | 'topic'>>): TrustLabel {
 	const host = hostOf(copy.links.at(-1) ?? copy.links[0] ?? '');
 	const publisher = host ? (publisherName(`https://${host}/`) ?? host) : 'its publisher';
+	if (copy.madeFrom) {
+		const format = officeMediaTypes[copy.madeFrom.mediaType] ?? '';
+		return {
+			kind: 'made',
+			label: 'PDF made from the original',
+			detail: `Made by this site from the ${format} file ${publisher} published, so it reads in any browser. The words are the file’s own; the layout can differ a little from what Word or Excel shows.`,
+			verified: false
+		};
+	}
 	// A state statute's text is the section's words taken from the legislature's page (scripts/law/state_statutes/texts.py), not
 	// that page's own file: the card shows no badge for it (design/state-statute-outline, approved Dec. 18, 2026).
 	if (copy.topic === 'state-statutes') {
@@ -180,7 +194,7 @@ export interface DocumentFileOptions {
 
 /** The Text card's details for one served copy. */
 export function documentFile(
-	copy: Pick<PublicCopy, 'key' | 'mediaType' | 'sha256' | 'bytes' | 'links'> & Partial<Pick<PublicCopy, 'captured' | 'namesReplaced' | 'pages' | 'derivedFrom'>> & { name?: string },
+	copy: Pick<PublicCopy, 'key' | 'mediaType' | 'sha256' | 'bytes' | 'links'> & Partial<Pick<PublicCopy, 'captured' | 'namesReplaced' | 'pages' | 'derivedFrom' | 'madeFrom'>> & { name?: string },
 	options: DocumentFileOptions
 ): DocumentFile {
 	const file = copyPath(copy);
@@ -224,8 +238,18 @@ export function documentFile(
 				}
 			: {}),
 		...(options.scan && copy.derivedFrom === options.scan.key ? { fromScan: true } : {}),
-		...(options.codeTitle ? { codeTitle: options.codeTitle } : {})
+		...(options.codeTitle ? { codeTitle: options.codeTitle } : {}),
+		...(copy.madeFrom ? { madeFrom: madeFromFile(copy.madeFrom, base) } : {})
 	};
+}
+
+/** The Text card's details of the Word or Excel file a PDF was made from, saved under the PDF's name with its own extension. */
+function madeFromFile(original: NonNullable<PublicCopy['madeFrom']>, base: string): NonNullable<DocumentFile['madeFrom']> {
+	const extension = officeMediaTypes[original.mediaType] ?? '';
+	const facts = { extension, size: fileSize(original.bytes), sha256: original.sha256 };
+	if (original.keptPrivate) return { ...facts, keptPrivate: original.keptPrivate };
+	const name = officeFileName(base, original.mediaType);
+	return { ...facts, file: copyPath(original), name, verify: verifyLink(original.sha256, name) };
 }
 
 /** Request a Change, filled in to offer something a copy lacks, such as a drawing its text refers to (docs/requests.md, "contribute"). */
