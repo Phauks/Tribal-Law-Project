@@ -43,6 +43,11 @@ function textOfScan(key: string): PublicCopy | undefined {
 	return scanTexts.get(key);
 }
 
+/** What the card needs of a scan beside the text: for the Scan view, and to offer the PDF in the download menu under its readable name. */
+function scanDetails(scan: PublicCopy): Pick<PublicCopy, 'key' | 'pages' | 'bytes' | 'sha256'> & { name?: string } {
+	return { key: scan.key, pages: scan.pages, bytes: scan.bytes, sha256: scan.sha256, name: copyFileNames().get(scan.key) };
+}
+
 /**
  * The card's copy: the first of the record's copies, except that a text of
  * the document comes before its PDF, which the card shows beside the text
@@ -65,7 +70,7 @@ export function recordDocument(record: SourceRecord, title: string, copy: Public
 	const page = scan ? /#page=(\d{1,5})$/.exec([record.original_link, record.citation.URL].find((link) => link && publicCopyFor(link)?.key === scan?.key) ?? '')?.[1] : undefined;
 	return documentFile({ ...shown, name: copyFileNames().get(shown.key) }, {
 		title,
-		...(scan ? { scan: { key: scan.key, pages: scan.pages, ...(page ? { page: Number(page) } : {}) } } : {}),
+		...(scan ? { scan: { ...scanDetails(scan), ...(page ? { page: Number(page) } : {}) } } : {}),
 		...(/^usc-25-/.test(record.key) ? { codeTitle: '25' } : {})
 	});
 }
@@ -84,7 +89,7 @@ export function codeSectionDocument(slug: string, edition: number, title: string
 	if (!shown) return undefined;
 	return documentFile({ ...shown, name: copyFileNames().get(shown.key) }, {
 		title,
-		...(text && scan ? { scan: { key: scan.key, pages: scan.pages } } : {}),
+		...(text && scan ? { scan: scanDetails(scan) } : {}),
 		codeTitle: '25'
 	});
 }

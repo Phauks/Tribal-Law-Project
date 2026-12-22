@@ -51,7 +51,7 @@ const allowed = new Map(
 		// The shared download control, and tools drawn as approved that name their files through src/lib/downloads.ts: a table's .csv and .xlsx list, a document's Text card menu (which, for a PDF made from a Word or Excel file, lists the checked original and the PDF in place of the one original), the image viewer's button, a nation's documents .zip, the masthead's Download menu, and the inbox's export and attachment chips.
 		'src/lib/components/FileDownload.svelte': { download: 2 },
 		'src/lib/components/TableDownload.svelte': { download: 2 },
-		'src/lib/components/DocumentText.svelte': { download: 5 },
+		'src/lib/components/DocumentText.svelte': { download: 6 },
 		'src/lib/components/ImageViewer.svelte': { download: 1 },
 		'src/lib/components/NationDocumentsOffline.svelte': { download: 1 },
 		'src/lib/components/DownloadMenu.svelte': { download: 1 },

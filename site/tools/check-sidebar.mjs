@@ -306,6 +306,45 @@ const column = '.sidebar-wide .local-column';
 	await context.close();
 }
 
+// 11. The column holds still as the footer comes into view: where the
+//     browser puts it as the page scrolls is where it stays once the page's
+//     scripts have run, and at the end of the page it stops at the footer
+//     (Trevor, Dec. 18, 2026). At the top of the page it ends at the bottom
+//     of the window.
+{
+	const { context, page } = await newPage();
+	await page.goto(`${base}/nations/navajo-nation`, { waitUntil: 'networkidle' });
+	const result = await page.evaluate(async () => {
+		const sidebar = document.getElementById('site-sidebar');
+		const footer = document.querySelector('.site-body').nextElementSibling;
+		const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+		await frames();
+		const atTop = Math.round(sidebar.getBoundingClientRect().bottom - window.innerHeight);
+		// Parts of the page drawn late change its length, so the end is measured once it stops moving.
+		let end = -1;
+		for (let tries = 0; tries < 20 && end !== window.scrollY; tries += 1) {
+			end = window.scrollY;
+			window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+			await new Promise((resolve) => setTimeout(resolve, 500));
+		}
+		end = window.scrollY;
+		const jumps = [];
+		for (let y = end - 600; y <= end; y += 50) {
+			window.scrollTo({ top: y, behavior: 'instant' });
+			const before = Math.round(sidebar.getBoundingClientRect().top);
+			await frames();
+			const after = Math.round(sidebar.getBoundingClientRect().top);
+			if (before !== after) jumps.push(`${y}: ${before} then ${after}`);
+		}
+		const gap = Math.round(footer.getBoundingClientRect().top - sidebar.getBoundingClientRect().bottom);
+		return { atTop, jumps, gap };
+	});
+	check(Math.abs(result.atTop) <= 1, `At the top of the page the column ends ${result.atTop} px from the bottom of the window`);
+	check(result.jumps.length === 0, `The column jumps as the footer comes into view: ${result.jumps.join('; ')}`);
+	check(Math.abs(result.gap) <= 1, `At the end of the page the column ends ${result.gap} px from the footer`);
+	await context.close();
+}
+
 await browser.close();
 server.close();
 if (problems.length > 0) {

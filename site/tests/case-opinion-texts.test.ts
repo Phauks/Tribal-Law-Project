@@ -27,6 +27,14 @@ describe('the opinions shown in full on case pages', () => {
 		]);
 	});
 
+	it('shows the lower federal courts’ opinions, as Carruthers v. Flaum’s (built from the Caselaw Access Project’s pages)', () => {
+		expect(opinionTextsOf('carruthers-v-flaum-2005').map((entry) => [entry.copy, entry.kind, entry.author, entry.firstPage])).toEqual([
+			['federal-court-opinions/f-supp-2d/365/0448-01.html', 'majority', 'McMahon', 448]
+		]);
+		const federal = cases.filter((record) => (record as { kind?: string }).kind === 'federal-case' && opinionTextsOf(record.key).length > 0);
+		expect(federal.length).toBeGreaterThan(12000);
+	});
+
 	it('links every Supreme Court writer it names to the Justice’s page', () => {
 		const unlinked: string[] = [];
 		for (const record of cases) {

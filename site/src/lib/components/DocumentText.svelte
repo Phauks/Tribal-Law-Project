@@ -11,8 +11,9 @@
 	- Its header names the file: its format by extension, its pages and size,
 	  the date the copy was made and how far its words can be trusted, then
 	  icon buttons to find in the document, open the file in a new tab,
-	  download it (the original byte for byte, or the reading version as .md
-	  or .html) and ask for it to be removed or redacted.
+	  download it (the original byte for byte, the scan beside the text as a
+	  PDF, or the reading version as .md or .html) and ask for it to be
+	  removed or redacted.
 	- Its toolbar, where it applies: View (Text, Scan or Both, when a scan of
 	  the same document is kept), Lines (As printed or Flowing, when the copy
 	  keeps the printed lines; Flowing on phones) and Text size.
@@ -449,10 +450,25 @@
 										<span>PDF made from the original, {file.size}<small>Made with no network, so nothing in the file could load. SHA&#8209;256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 									</a>
 								{:else}
-									<a class="menu-row menu-original" href={file.file} download={file.name}>
+									<!-- A text taken from the scan's words is ours, so the scan is the file as published. -->
+									<a class="menu-row" class:menu-original={!file.fromScan} href={file.file} download={file.name}>
 										<span class="format">{file.extension}</span>
-										<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{#if file.fromScan}
+											<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{:else}
+											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{/if}
 									</a>
+									{#if file.scan}
+										<a class="menu-row" class:menu-original={file.fromScan} href={file.scan.file} download={file.scan.name}>
+											<span class="format">.pdf</span>
+											{#if file.fromScan}
+												<span>Original file{#if file.scan.size}, {file.scan.size}{/if}<small>The scan, exactly as published, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{:else}
+												<span>Scan{#if file.scan.pages}, {file.scan.pages.toLocaleString('en-US')} {file.scan.pages === 1 ? 'page' : 'pages'}{/if}{#if file.scan.size}, {file.scan.size}{/if}<small>The printed pages shown beside the text, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{/if}
+										</a>
+									{/if}
 								{/if}
 								{#if file.reading}
 									<span class="menu-group">Our reading version</span>
@@ -546,7 +562,7 @@
 								<div class="reading-text" class:flowing={lines === 'flowing'} class:clipped>{@html html}</div>
 								{#if clipped}
 									<p class="show-whole no-print">
-										<button type="button" class="button-quiet" onclick={() => (wholeShown = true)}><ChevronDown size={16} strokeWidth={2} aria-hidden="true" />Show the whole text</button>
+										<button type="button" class="show-more-button" onclick={() => (wholeShown = true)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" />Show all {reading.words.toLocaleString('en-US')} words</button>
 									</p>
 								{/if}
 							{:else if failed}
@@ -727,9 +743,10 @@
 		color: var(--color-ink-muted);
 	}
 
-	/* The format badge keeps its width beside a long line, such as a SHA-256 that cannot wrap. */
+	/* The format tag keeps its extension on one line, however long the words beside it. */
 	.menu-row .format {
-		flex-shrink: 0;
+		flex: none;
+		white-space: nowrap;
 	}
 
 	.menu-row small {
@@ -882,7 +899,7 @@
 	.reading-text.clipped {
 		max-height: 58rem;
 		overflow: hidden;
-		mask-image: linear-gradient(to bottom, currentColor 85%, transparent);
+		mask-image: linear-gradient(to bottom, currentColor 70%, transparent);
 	}
 
 	.reading-text :global(p) {
@@ -1086,13 +1103,6 @@
 
 	.show-whole {
 		margin: var(--space-2) 0 0;
-	}
-
-	.show-whole button {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-		border-radius: 999px;
 	}
 
 	.image-holder {

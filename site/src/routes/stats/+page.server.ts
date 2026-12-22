@@ -26,7 +26,7 @@ function recognitionTiles(): RecognitionTile[] {
 	const withStatus = (status: string) => native.filter((record) => recognitionStatus(record) === status);
 	const statusHref = (status: string) => chartRecordsPath('nations-by-recognition-status', slugOf(status));
 	const alsoState = federal.filter((record) => (record.recognition ?? []).some((fact) => fact.type === 'state')).length;
-	const notRecognized = withStatus('Not recognized');
+	const notRecognized = withStatus('Not federally or state recognized');
 	const petitioning = notRecognized.filter((record) => withoutFederalRecord(record)?.slug === 'petition-in-process').length;
 	const entities = federal.filter((record) => !isComponentBand(record)).length;
 	const others = (entityType: string) => records.filter((record) => record.entity_type === entityType).length;
@@ -41,8 +41,8 @@ function recognitionTiles(): RecognitionTile[] {
 		{ identifier: 'state-recognized-only', title: 'State Recognized Only', href: statusHref('State recognized only'), count: withStatus('State recognized only').length },
 		{
 			identifier: 'not-recognized',
-			title: 'Not Recognized',
-			href: statusHref('Not recognized'),
+			title: 'Not Federally or State Recognized',
+			href: statusHref('Not federally or state recognized'),
 			count: notRecognized.length,
 			note: petitioning ? `${petitioning} with a petition in process` : undefined
 		},

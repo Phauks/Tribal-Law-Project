@@ -44,6 +44,24 @@ describe('documentFile', () => {
 		expect(file.reading).toEqual({ path: readingPath('okstate/b.txt'), name: 'b' });
 	});
 
+	it('offers the scan beside a text for download, with its size and SHA-256', () => {
+		const file = documentFile(
+			{ key: 'okstate/b.txt', mediaType: 'text/plain', sha256: 'ab', bytes: 10, links: ['https://treaties.okstate.edu/b'] },
+			{ title: 'T', scan: { key: 'govinfo/b.pdf', pages: 3, bytes: 4096, sha256: 'cd', name: 'Treaty B.pdf' } }
+		);
+		expect(file.scan).toMatchObject({ name: 'Treaty B.pdf', pages: 3, size: '4 KB', sha256: 'cd' });
+		expect(file.fromScan).toBeUndefined();
+	});
+
+	it('marks a text taken from the words of the scan beside it', () => {
+		const file = documentFile(
+			{ key: 'scan-texts/b.txt', mediaType: 'text/plain', sha256: 'ab', bytes: 10, links: ['https://www.govinfo.gov/b.pdf'], derivedFrom: 'govinfo/b.pdf' },
+			{ title: 'T', scan: { key: 'govinfo/b.pdf', pages: 3 } }
+		);
+		expect(file.fromScan).toBe(true);
+		expect(file.scan?.name).toBe('b.pdf');
+	});
+
 	it('names a publisher, not its address', () => {
 		expect(publisherName('https://www.govinfo.gov/x')).toBe('GovInfo');
 	});

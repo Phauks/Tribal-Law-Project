@@ -60,8 +60,10 @@ export interface DocumentFile {
 	/** For a text or a saved web page: the reading version's address without its extension (.json, .md, .html) and the name a download of it takes. */
 	reading?: { path: string; name: string };
 	trust: TrustLabel;
-	/** Another copy of the same document as a PDF, shown beside the text ("Scan"), with the page it opens at. */
-	scan?: { file: string; name: string; pages?: number; page?: number };
+	/** Another copy of the same document as a PDF, shown beside the text ("Scan"), with the page it opens at, and its size and SHA-256 for the download menu. */
+	scan?: { file: string; name: string; pages?: number; page?: number; size?: string; sha256?: string };
+	/** The text was taken from the words in its scan, so the scan, not the text, is the file as published. */
+	fromScan?: boolean;
 	/** The Code title the text belongs to, such as "25", so "section 5321 of this title" links. */
 	codeTitle?: string;
 	/**
@@ -185,8 +187,8 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 export interface DocumentFileOptions {
 	/** The record's title, for the PDF viewer's bar and the downloads. */
 	title: string;
-	/** Another copy of the same document as a PDF, for the Scan view. */
-	scan?: Pick<PublicCopy, 'key' | 'pages'> & { page?: number };
+	/** Another copy of the same document as a PDF, for the Scan view and the download menu. */
+	scan?: Pick<PublicCopy, 'key' | 'pages'> & Partial<Pick<PublicCopy, 'bytes' | 'sha256'>> & { page?: number; name?: string };
 	codeTitle?: string;
 }
 
@@ -224,8 +226,18 @@ export function documentFile(
 		...(shown === 'text' || shown === 'page' ? { reading: { path: readingPath(copy.key), name: base } } : {}),
 		trust: trustOf(copy),
 		...(options.scan && scanFile
-			? { scan: { file: scanFile, name: fileName(scanFile), ...(options.scan.pages ? { pages: options.scan.pages } : {}), ...(options.scan.page ? { page: options.scan.page } : {}) } }
+			? {
+					scan: {
+						file: scanFile,
+						name: options.scan.name || fileName(scanFile),
+						...(options.scan.pages ? { pages: options.scan.pages } : {}),
+						...(options.scan.page ? { page: options.scan.page } : {}),
+						...(options.scan.bytes ? { size: fileSize(options.scan.bytes) } : {}),
+						...(options.scan.sha256 ? { sha256: options.scan.sha256 } : {})
+					}
+				}
 			: {}),
+		...(options.scan && copy.derivedFrom === options.scan.key ? { fromScan: true } : {}),
 		...(options.codeTitle ? { codeTitle: options.codeTitle } : {}),
 		...(copy.madeFrom ? { madeFrom: madeFromFile(copy.madeFrom, base) } : {})
 	};
