@@ -17,7 +17,7 @@ from typing import Iterator
 
 import adapters.base as base
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://www.cga.ct.gov'
 BASE, SUPPLEMENT = '/current/pub/', '/2026/sup/'
@@ -26,6 +26,12 @@ SECTION = re.compile(r'<span class="catchln" id="(secs?_[^"]+)">(.*?)</span>(.*?
 # "(P.A. 73-660, S. 1, 2; ...)" or "(1949 Rev., S. 7168; ...)": the session law at the head of the source note is the enactment.
 LAW = re.compile(r'^\(?\s*(?:(\d{4}), )?P\.A\. (?:(\d{2})-)?(\d+)')
 GONE = re.compile(r'^\s*(?:Sections? .*? (?:is|are) repealed|Transferred|Repealed|Reserved|Expired)\b', re.I)
+
+
+def level_of(name: str) -> list[str]:
+    """["Chapter", "1", "Construction of Statutes"] from "Chapter 1 - Construction of Statutes" (and a title's name the same way)."""
+    match = re.match(r'^(Title|Chapter)\s+([0-9A-Za-z.]+)\s*-\s*(.*)$', name.strip())
+    return [match.group(1), match.group(2).lstrip('0') or '0', match.group(3).strip()] if match else ['Chapter', '', name.strip()]
 
 
 def text_of(fragment: str) -> str:
@@ -92,6 +98,11 @@ class Connecticut(State):
                                    for row in rows)
         print(f'CT: {len(rows)} chapter pages, {len(failed)} failed', *failed[:10])
 
+    REFERENCE = (r'\b(?:[Ss]ections?|[Ss]ec\.) (\d+[a-z]*-\d+[a-z]*)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return f'Sec. {number}'
+
     def sections_of(self, path: Path, url: str, row: dict) -> list[Section]:
         page = path.read_text(errors='replace')
         name = re.search(r'<title>(.*?)</title>', page, re.S)
@@ -124,7 +135,8 @@ class Connecticut(State):
                 if year:
                     act, enacted = f'{year}-{law.group(3)}', [year]
             out.append(Section(number=number, heading=heading.rstrip('.').strip(), text=text, history=history, status=status, url=f'{url}#{anchor}',
-                               title=row['chapter'], title_name=f"{row['title_name']} / {chapter_name}", act=act, enacted=enacted))
+                               title=row['chapter'], title_name=f"{row['title_name']} / {chapter_name}", act=act, enacted=enacted,
+                               lines=paragraphs(body), path=[level_of(row['title_name']), level_of(chapter_name)]))
         return out
 
     def parse(self, raw: Path) -> Iterator[Section]:

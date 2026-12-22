@@ -18,7 +18,7 @@ import { copyPagePath, copyPath, nameRequestPath, officeFileName, officeMediaTyp
 import { readableDate } from './readable-date.ts';
 
 /** How far the words of a copy can be trusted (the trust label). */
-export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'made';
+export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'made';
 
 export interface TrustLabel {
 	kind: TrustKind;
@@ -134,7 +134,7 @@ function isGovernmentHost(host: string | undefined): boolean {
 }
 
 /** How far a copy's words can be trusted, from where it was published and what kind of file it is. */
-export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'derivedFrom' | 'madeFrom'>>): TrustLabel {
+export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'derivedFrom' | 'madeFrom' | 'topic'>>): TrustLabel {
 	const host = hostOf(copy.links.at(-1) ?? copy.links[0] ?? '');
 	const publisher = host ? (publisherName(`https://${host}/`) ?? host) : 'its publisher';
 	if (copy.madeFrom) {
@@ -145,6 +145,11 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 			detail: `Made by this site from the ${format} file ${publisher} published, so it reads in any browser. The words are the file’s own; the layout can differ a little from what Word or Excel shows.`,
 			verified: false
 		};
+	}
+	// A state statute's text is the section's words taken from the legislature's page (scripts/law/state_statutes/texts.py), not
+	// that page's own file: the card shows no badge for it (design/state-statute-outline, approved Dec. 18, 2026).
+	if (copy.topic === 'state-statutes') {
+		return { kind: 'extract', label: 'Text from the official site', detail: `The section’s words, paragraphs and history line as ${publisher} prints them, taken from its page without the page itself or its notes.`, verified: false };
 	}
 	if (copy.derivedFrom) {
 		return {

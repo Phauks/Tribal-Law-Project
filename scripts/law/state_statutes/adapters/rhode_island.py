@@ -36,6 +36,10 @@ class RhodeIsland(State):
                    'Woonsocket', 'Wakefield', 'Misquamicut', 'Quonset', 'Weekapaug', 'Mohegan Bluffs', 'Niantic Avenue', 'Narragansett, Rhode Island',
                    'Narragansett Indian Reservation Road')
     WORKERS = 16
+    REFERENCE = (r'§§? ?(\d+[A-Z]?(?:\.\d+)?-\d+(?:\.\d+)*-\d+(?:\.\d+)*)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return f'§ {number}'
 
     def links(self, url: str) -> tuple[list[str], list[str]]:
         page = self.get(url).decode('utf-8', 'replace')
@@ -86,7 +90,15 @@ class RhodeIsland(State):
             if not head:
                 continue
             number, heading = head.group(1).rstrip('.'), text_of(head.group(2)).rstrip('.')
-            text = ' '.join(text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', body[head.end():], re.S))
+            lines = [text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', body[head.end():], re.S)]
+            lines = [line for line in lines if line]
+            text = ' '.join(lines)
+            # The page heads the section with its title, chapter and any article, part or subpart: "Chapter 18<br>Narragansett Indian ...".
+            levels = []
+            for name in re.findall(r'<h[1-4]>\s*<center>(.*?)</center>\s*</h[1-4]>', page.split('<body', 1)[-1], re.S):
+                found = re.match(r'\s*(Title|Chapter|Article|Part|Subpart)\s+([0-9A-Z.]+)\s*<br>(.*)$', name, re.S | re.I)
+                if found:
+                    levels.append([found.group(1).title(), found.group(2), text_of(found.group(3))])
             if number in seen:
                 continue
             seen.add(number)
@@ -95,6 +107,7 @@ class RhodeIsland(State):
             law = LAW.search(history)
             chapter = '-'.join(number.split('-')[:2])
             yield Section(number=number, heading=heading, text=text, url=url, title=chapter, title_name=' / '.join(names), history=history,
+                          lines=lines, path=levels,
                           status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
 
 

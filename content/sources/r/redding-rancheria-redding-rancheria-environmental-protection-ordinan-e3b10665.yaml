@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216155117/https://www.reddingrancheria-nsn.gov/documents/tcp/ord/Environmental%20Protection%20Ordinance%20April%205th%202022.pdf
+  captured: '2026-12-16'

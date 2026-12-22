@@ -133,7 +133,7 @@ class NewYork(State):
 
             count(answer['result']['documents'])
 
-            def walk(node: dict, trail: list[str]) -> Iterator[Section]:
+            def walk(node: dict, trail: list[str], levels: list[list[str]] = []) -> Iterator[Section]:
                 kind = node.get('docType')
                 if kind == 'SECTION':
                     # New York marks a second section with one number "*2" ("§ 6-o*2"); the service keeps a number printed in two
@@ -147,23 +147,47 @@ class NewYork(State):
                     if head and head.group(1).lower() == base.lower():
                         number = head.group(1) + star + mark  # as printed: "6-o", not the service's "6-O"
                     body = clean(text[head.end():] if head else text)
+                    # The service's text keeps the printed lines: a paragraph's first line is indented, its later lines are not.
+                    printed_lines: list[str] = []
+                    for line in (node.get('text') or '').split('\\n'):
+                        if re.match(r'^\s*\*+\s*NB\s', line) or not line.strip():
+                            continue
+                        if line.startswith(' ') or not printed_lines:
+                            printed_lines.append(line.strip())
+                        else:
+                            printed_lines[-1] += ' ' + line.strip()
+                    lines = [clean(line) for line in printed_lines]
                     heading = clean(node.get('title') or '').rstrip('.')
                     if body.startswith(heading):
                         body = body[len(heading):].lstrip(' .')
+                    if lines and body:
+                        at = lines[0].find(body[:40])
+                        lines[0] = lines[0][at:] if at >= 0 else lines[0]
                     gone = r'^\*?\[?(?:Repealed|Expired|Transferred|Renumbered|Omitted|Superseded)\b'
                     status = 'repealed' if node.get('repealed') or re.match(gone, body, re.I) or re.match(gone, heading, re.I) else 'live'
                     yield Section(number=f'{law_id}:{number}', heading=heading, text=body, url=f"{PAGE}{law_id}/{node['locationId']}",
                                   title=f'{law_id}:{trail[-1] if trail else ""}', title_name=' / '.join([name, *trail]),
-                                  status=status, extra={'law': law_id, 'law_name': name})
+                                  status=status, extra={'law': law_id, 'law_name': name}, lines=[line for line in lines if line],
+                                  path=[[name.rsplit(' ', 1)[-1], '', name]] + levels)
                     return
-                here = trail
+                here, below = trail, levels
                 if kind not in ('CHAPTER', None):
                     label = f"{kind.title()} {node.get('docLevelId', '')}: {clean(node.get('title') or '')}".strip()
                     here = [*trail, label]
+                    below = [*levels, [kind.title(), node.get('docLevelId', '').lower() if re.fullmatch(r'\d+[A-Z]+', node.get('docLevelId', '')) else node.get('docLevelId', ''),
+                                       clean(node.get('title') or '').rstrip('.')]]
                 for child in (node.get('documents') or {}).get('items') or []:
-                    yield from walk(child, here)
+                    yield from walk(child, here, below)
 
             yield from walk(answer['result']['documents'], [])
+
+    UNIT = ('Article',)
+
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
 
     def short_citation(self, number: str) -> str:
         law, section = split_number(number)

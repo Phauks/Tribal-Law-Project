@@ -58,3 +58,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's package summary and a word count of the text layer were read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260705115153/https://www.govinfo.gov/app/details/SERIALSET-04908_0a_00-492-0543-0000
+  captured: '2026-07-05'

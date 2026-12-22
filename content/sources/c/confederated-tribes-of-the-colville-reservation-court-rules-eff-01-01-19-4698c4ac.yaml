@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215231114/https://static1.squarespace.com/static/56a24f7f841aba12ab7ecfa9/t/5bf2ffa66d2a7321c60b600f/1542651814790/COACR+TOC+Rules+packet++Eff+01+01+19%5B1%5D.pdf
+  captured: '2026-12-15'

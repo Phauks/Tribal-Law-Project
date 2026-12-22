@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216023221/https://www.kiowatribe.org/sites/default/files/2023-03/ARP%20ACT%20Grant.pdf
+  captured: '2026-12-16'

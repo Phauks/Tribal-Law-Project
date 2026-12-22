@@ -16,6 +16,23 @@ SITE = 'https://www.scstatehouse.gov'
 LAW = re.compile(r'(\d{4}) Act No\. (\d+)')
 
 
+def name_case(text: str) -> str:
+    """"ADMINISTRATION OF THE GOVERNMENT" -> "Administration of the Government"; a name already in mixed case is kept."""
+    if text != text.upper():
+        return text
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+
+
+def level_of(label: str, name: str) -> list[str]:
+    """["Chapter", "31", "State Commission for Minority Affairs"] from "CHAPTER 31" and its name."""
+    match = re.match(r'^(TITLE|CHAPTER|ARTICLE|SUBARTICLE|PART|SUBPART)\s+([0-9A-Z.\-]+)\s*(?:-\s*(.*))?$', label.strip(), re.I)
+    if not match:
+        return []
+    return [match.group(1).title(), match.group(2), name_case((match.group(3) or name or '').strip()).rstrip('.')]
+
+
 def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
 
@@ -54,6 +71,11 @@ class SouthCarolina(State):
         failed = self.download_all((f'{SITE}/code/{chapter}.php', raw / 'chapters' / f'{chapter}.html') for chapter in chapters)
         print(f'SC: {len(chapters)} chapters, {len(failed)} failed', *failed[:10])
 
+    REFERENCE = (r'\bSections? (\d+[A-Z]?-\d+[A-Z]?-\d+[0-9A-Z.]*?)(?=[.,;:)]?(?:\s|$)|\()', '')
+
+    def printed_label(self, number: str) -> str:
+        return f'SECTION {number}'
+
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
         for chapter in json.loads((raw / 'chapters.json').read_text()):
@@ -70,6 +92,8 @@ class SouthCarolina(State):
             chapter_name = ' '.join(centers[:2]) if centers else ''
             pieces = re.split(r'<span style="font-weight: bold;">\s*(SECTIONS?\s+[0-9A-Z.\-]+(?:\s+(?:to|through|and)\s+[0-9A-Z.\-]+)?\.?)\s*</span>', body)
             article = ' '.join(centers[2:4])
+            top = [level for level in (level_of(title_name, ''), level_of(centers[0] if centers else '', centers[1] if len(centers) > 1 else '')) if level]
+            below = [level_of(centers[2], centers[3] if len(centers) > 3 else '')] if len(centers) > 2 and level_of(centers[2], '') else []
             for index in range(1, len(pieces) - 1, 2):
                 label, block = pieces[index], pieces[index + 1]
                 number = re.search(r'([0-9A-Z]+-[0-9A-Z.]+-[0-9A-Z.]+)', label).group(1).rstrip('.')
@@ -80,7 +104,8 @@ class SouthCarolina(State):
                 heading = text_of(parts[0]).rstrip('.')
                 history_at = next((i for i, part in enumerate(parts) if text_of(part).startswith('HISTORY:')), None)
                 text_parts = parts[1:history_at] if history_at is not None else parts[1:]
-                text = ' '.join(text_of(part) for part in text_parts if text_of(part))
+                lines = [text_of(part) for part in text_parts if text_of(part)]
+                text = ' '.join(lines)
                 history = text_of(parts[history_at]).removeprefix('HISTORY:').strip() if history_at is not None else ''
                 if number in seen:
                     continue
@@ -90,9 +115,12 @@ class SouthCarolina(State):
                 law = LAW.search(history)
                 yield Section(number=number, heading=heading, text=text, url=f'{SITE}/code/{chapter}.php', title=chapter,
                               title_name=' / '.join(name for name in (title_name, chapter_name, article) if name), history=history, status=status,
-                              act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                              act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                              lines=lines, path=[list(level) for level in top + below])
                 if headers:
                     article = ' '.join(text_of(h) for h in headers[-2:])
+                    found = level_of(text_of(headers[-2]), text_of(headers[-1])) if len(headers) >= 2 else []
+                    below = [found] if found else below
 
 
 ADAPTER = SouthCarolina()

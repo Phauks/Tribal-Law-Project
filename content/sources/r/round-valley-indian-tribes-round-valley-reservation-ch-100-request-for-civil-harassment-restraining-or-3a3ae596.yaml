@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217170726/https://rvit.org/cms-static-assets/2026/10/CH-100-Request-for-Civil-Harassment-Restraining-Orders.pdf
+  captured: '2026-12-17'

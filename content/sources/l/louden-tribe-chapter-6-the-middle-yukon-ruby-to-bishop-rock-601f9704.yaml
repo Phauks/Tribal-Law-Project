@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216032155/https://static1.squarespace.com/static/620443bda3105336cd62da0f/t/687685c95d98aa10048952c1/1752597961799/Travels_Among_the_Dena_Exploring_Alaska%27s_Yukon_Va..._----_%286._The_Middle_Yukon_Ruby_to_Bishop_Rock%29.pdf
+  captured: '2026-12-16'

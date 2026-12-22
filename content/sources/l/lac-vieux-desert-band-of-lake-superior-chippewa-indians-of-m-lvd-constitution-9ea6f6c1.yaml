@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216030231/https://lvd-nsn.gov//media/banners/LVD%20Constitution1.pdf
+  captured: '2026-12-16'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216052621/https://millelacsband.com/media/pages/government/indian-gaming-regulation/gaming-regulations-resolutions/99c026b6e8-1708640751/title-15-chapter-1-gaming-regulatory-authority-version-6.0-clean-version-after-band-and-nigc-approval.pdf
+  captured: '2026-12-16'

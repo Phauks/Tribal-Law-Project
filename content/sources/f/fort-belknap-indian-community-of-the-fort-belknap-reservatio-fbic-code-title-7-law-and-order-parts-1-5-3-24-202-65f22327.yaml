@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216011916/https://img1.wsimg.com/blobby/go/d94bfdb9-dd85-49bd-94c2-4822ef04bf3b/downloads/67b981ae-c20f-4fa7-a283-ebf14c15d57a/FBIC%20-%20Code%20-%20Title%207%20-%20Law%20and%20Order%20-%20Parts%20.pdf?ver=1797019707233
+  captured: '2026-12-16'

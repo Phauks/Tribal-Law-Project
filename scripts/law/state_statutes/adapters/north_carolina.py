@@ -48,6 +48,11 @@ class NorthCarolina(State):
                    'Perquimans County', 'Watauga County', 'Yadkin County', 'Yadkin River', 'Cheoah', 'Nantahala', 'Swannanoa', 'Tuckasegee',
                    'Hiwassee', 'Oconaluftee')
 
+    REFERENCE = (r'\bG\.S\. (\d+[A-Z]*-\d+[0-9A-Za-z.]*?)(?=[.,;:)]?(?:\s|$)|\()', '')
+
+    def printed_label(self, number: str) -> str:
+        return f'§ {number}'
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
         listing = raw / 'chapters.json'
@@ -67,6 +72,8 @@ class NorthCarolina(State):
                 raise SystemExit(f'NC chapter {chapter} was not downloaded: run fetch again')
             lines = paragraphs(path.read_text(errors='replace'))
             chapter_name, article_name, part_name = '', '', ''
+            article_level: list[str] = []
+            part_level: list[str] = []
             if len(lines) > 1 and lines[0].startswith('Chapter'):
                 chapter_name = lines[1].rstrip('.')
             current, body = None, []
@@ -75,28 +82,38 @@ class NorthCarolina(State):
             def finish():
                 if current is None:
                     return None
-                number, heading, division = current
+                number, heading, division, path = current
                 text = ' '.join(body)
+                lines = list(body)
                 history_match = re.search(r'\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$', text)
                 if history_match and not re.search(r'\b(?:c|s|ss)\.\s*\d|C\.S\.|Rev\.|Code|C\.C\.P\.', history_match.group(1)):
                     history_match = None
                 history = history_match.group(1) if history_match else ''
                 if history_match:
                     text = text[:history_match.start()].strip()
+                    tail = f'({history_match.group(1)})'
+                    if lines and lines[-1].rstrip().endswith(tail):
+                        lines[-1] = lines[-1].rstrip()[:-len(tail)].strip()
+                        if not lines[-1]:
+                            lines.pop()
                 law = LAW.search(history)
                 gone = r'^(?:Repealed|Recodified|Reserved|Expired|Transferred|Renumbered|Recodifed)\b'
                 status = 'repealed' if re.match(gone, heading, re.I) else ('reserved' if not text and not history else 'live')
                 return Section(number=number, heading=heading.rstrip('.'), text=text, url=SECTION.format(chapter, number), title=chapter,
                                title_name=f'Chapter {chapter}: {chapter_name}' + (f' / {division}' if division else ''), history=history,
-                               status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                               status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                               lines=lines, path=path)
 
             for line in lines[2 if chapter_name else 0:]:
                 if expect_article_name:
                     expect_article_name = False
                     article_name, part_name = line.rstrip('.'), ''
+                    article_level[2], part_level = article_name, []
                     continue
-                if re.match(r'^Article\s+[0-9A-Za-z.\-]+\.?$', line, re.I):
+                article_head = re.match(r'^Article\s+([0-9A-Za-z.\-]+?)\.?$', line, re.I)
+                if article_head:
                     expect_article_name = True
+                    article_level, part_level = ['Article', article_head.group(1), ''], []
                     continue
                 start = START.match(line)
                 if start:
@@ -104,11 +121,15 @@ class NorthCarolina(State):
                     if section and section.number not in seen:
                         seen.add(section.number)
                         yield section
-                    current, body = (start.group(1), start.group(2), ' / '.join(name for name in (article_name, part_name) if name)), []
+                    path = [['Chapter', chapter, chapter_name]] + ([list(article_level)] if article_level else []) + ([list(part_level)] if part_level else [])
+                    current, body = (start.group(1), start.group(2), ' / '.join(name for name in (article_name, part_name) if name), path), []
                     continue
                 if DIVISION.match(line) and len(line) < 160 and not line.endswith(')'):
                     if re.match(r'^(?:Part|Subpart)\b', line, re.I):
                         part_name = re.sub(r'^\w+\s+[0-9A-Za-z.\-]+\.\s*', '', line).rstrip('.')
+                        part_head = re.match(r'^Part\s+([0-9A-Za-z.\-]+?)\.\s*(.*)$', line, re.I)
+                        if part_head:
+                            part_level = ['Part', part_head.group(1), part_head.group(2).rstrip('.').strip()]
                     continue
                 body.append(line)
             section = finish()

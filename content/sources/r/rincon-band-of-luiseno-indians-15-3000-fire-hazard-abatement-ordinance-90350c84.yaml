@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217165213/https://rincon-nsn.gov/wp-content/uploads/2019/10/2019.10.16-Fire-Hazard-Abatement-Ord.-15.300-Amended-by-Res.-2019-58-FINAL.pdf
+  captured: '2026-12-17'
