@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216145750/https://www.jemezpueblo.org/wp-content/uploads/2026/11/11.-Title-XI-Pueblo-of-Jemez-Childrens-Code.pdf
+  captured: '2026-12-16'

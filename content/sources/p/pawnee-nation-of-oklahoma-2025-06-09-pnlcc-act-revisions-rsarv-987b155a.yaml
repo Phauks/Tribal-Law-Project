@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216064020/https://mypnbh.s3.us-east-2.amazonaws.com/2025-06-09+PNLCC+Act+Revisions+-+RSARV.pdf
+  captured: '2026-12-16'

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215232317/https://ctuir.org/media/lcchvxax/public-health-code-through-res-22-011-1-31-2022.pdf
+  captured: '2026-12-15'

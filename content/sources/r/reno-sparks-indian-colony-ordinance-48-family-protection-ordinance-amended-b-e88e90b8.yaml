@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217161140/https://www.rsic.org/DocumentCenter/View/803/Ordinance-48-Family-Protection-Ordinance-Amended-by-Resolution-2013-RS-09-Feb-2013
+  captured: '2026-12-17'

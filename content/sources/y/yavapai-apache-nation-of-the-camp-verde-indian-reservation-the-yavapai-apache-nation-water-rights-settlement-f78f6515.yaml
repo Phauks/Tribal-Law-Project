@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217205618/https://yavapai-apache.org/wp-content/uploads/2024/09/Business-for-Water_-Yavapai-Apache-Nation-Water-Rights-Settlement-Act.docx-2.pdf
+  captured: '2026-12-17'

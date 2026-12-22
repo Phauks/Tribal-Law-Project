@@ -533,7 +533,7 @@ export function presidentPage(key: string): PresidentPage | null {
 
 	// The side column: the page's own sections, in the page's order, as on a nation's page.
 	const items: OutlineItem[] = [
-		{ label: 'Executive orders and proclamations', link: '#orders-heading' },
+		{ label: 'Executive orders, proclamations, and memoranda', link: '#orders-heading' },
 		{ label: 'Treaties proclaimed', link: '#treaties-heading' },
 		{ label: 'Acts of Congress', link: '#acts-heading' },
 		{ label: 'Justices appointed', link: '#justices-heading' },
@@ -629,7 +629,7 @@ export interface PresidentPortrait {
 export interface PresidentEra {
 	/** The heading's id, such as "treaty-era". */
 	id: string;
-	/** The era's name in Title Case, such as "Reservations and Allotment". */
+	/** The era's name in Title Case, ending "Era", such as "Reservations and Allotment Era". */
 	title: string;
 	/** The years as the legal history timeline gives them, such as "1871 to 1934". */
 	years: string;
@@ -637,14 +637,17 @@ export interface PresidentEra {
 }
 
 const minorWords = new Set(['and', 'of', 'the', 'to']);
-const eraTitle = (era: Era) =>
-	era.name.replace(/[A-Za-z]+/g, (word, offset) => (offset > 0 && minorWords.has(word) ? word : capitalized(word)));
+// Every heading names an era as one, so "Termination" reads "Termination Era" (Trevor, Dec. 18, 2026).
+const eraTitle = (era: Era) => {
+	const title = era.name.replace(/[A-Za-z]+/g, (word, offset) => (offset > 0 && minorWords.has(word) ? word : capitalized(word)));
+	return /\bEra$/.test(title) ? title : `${title} Era`;
+};
 
 /**
  * Each President under the era of federal Indian policy in which most of their
  * time in office fell (src/lib/timeline.ts, the legal history timeline's eras),
- * so Grant (1869–1877) stands with Reservations and Allotment and Franklin
- * D. Roosevelt (1933–1945) with Reorganization. Eras with no President are left out.
+ * so Grant (1869–1877) stands with the Reservations and Allotment Era and Franklin
+ * D. Roosevelt (1933–1945) with the Reorganization Era. Eras with no President are left out.
  */
 export function presidentsByEra(): PresidentEra[] {
 	const thisYear = Number(today().slice(0, 4));

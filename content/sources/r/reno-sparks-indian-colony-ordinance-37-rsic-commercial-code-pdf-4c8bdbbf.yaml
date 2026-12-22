@@ -49,3 +49,7 @@ review:
     result: missing
     detail: Kind and title read by script (link text or file name; no text layer (scan or unreadable)); the document
       was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261218160841/https://www.rsic.org/DocumentCenter/View/265/Ordinance-37-RSIC-Commercial-Code-PDF
+  captured: '2026-12-18'

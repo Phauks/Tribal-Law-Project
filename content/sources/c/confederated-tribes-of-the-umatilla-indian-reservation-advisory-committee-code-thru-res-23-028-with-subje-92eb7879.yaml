@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215231621/https://ctuir.org/media/w2vjzrd4/advisory-committee-code-thru-res-23-028-with-subject-matter-statements.pdf
+  captured: '2026-12-15'

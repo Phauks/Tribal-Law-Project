@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216013521/https://hohtribe-nsn.org/wp-content/uploads/2025/03/Hoh-Tribal-Code-Title-1-Tribal-Government-Chapter-1.02-Tribal-Council-Ethics-Ordinance.pdf
+  captured: '2026-12-16'

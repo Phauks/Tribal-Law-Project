@@ -279,6 +279,32 @@ export const navigationSections: NavigationSection[] = [
 		holds: ['/laws']
 	},
 	{
+		// The states' own law on Native nations and people, a section of its own (Trevor chose it on Dec. 18, 2026, over a group inside Federal Law).
+		key: 'state-law',
+		label: 'State Law',
+		title: 'State law',
+		home: '/state-law',
+		groups: [
+			{
+				title: 'Legislatures',
+				line: 'Statutes on Native nations and people',
+				picture: { src: '/pictures/state-law/legislatures.jpg', alt: '', width: 720, height: 400, credit: 'Senate chamber of the South Dakota Capitol, Pierre, photograph by Carol M. Highsmith, 2021. Carol M. Highsmith’s America, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2021757541' },
+				links: [{ label: 'Statutes', link: '/stats/state-statutes', icon: 'book-marked', count: 'state-statutes' }]
+			},
+			{
+				title: 'Agencies',
+				line: 'Rules, Attorney General opinions and Indian affairs reports',
+				picture: { src: '/pictures/state-law/agencies.jpg', alt: '', width: 720, height: 400, credit: 'Oklahoma State Capitol, Oklahoma City, photograph by Carol M. Highsmith, 2020. Carol M. Highsmith’s America, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2020743777' },
+				links: [
+					{ label: 'Regulations', link: '/stats/state-regulations', icon: 'clipboard-list', count: 'state-regulations' },
+					{ label: 'Attorney General Opinions', link: '/stats/state-attorney-general-opinions', icon: 'scale', count: 'state-attorney-general-opinions' },
+					{ label: 'Indian Affairs Reports', link: '/stats/state-indian-affairs-reports', icon: 'file-text', count: 'state-indian-affairs-reports' }
+				]
+			}
+		],
+		holds: ['/state-law']
+	},
+	{
 		key: 'courts-and-cases',
 		label: 'Courts and Cases',
 		title: 'Courts and cases',

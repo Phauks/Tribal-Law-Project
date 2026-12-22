@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216052727/https://millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/title-5-judicial-branch/8b57b92ad9-1650483843/title-5-judicial-branch_amendments-through-4.20.22.pdf
+  captured: '2026-12-16'

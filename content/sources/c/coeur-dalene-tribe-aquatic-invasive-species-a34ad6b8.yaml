@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215225619/https://www.cdatribe-nsn.gov/lake/wp-content/uploads/sites/7/2020/01/Lake-A-Syst-Chapter-9-Worksheets-Aquatic-Invasive-Species.pdf
+  captured: '2026-12-15'

@@ -135,14 +135,17 @@ describe('A state statute section’s page', () => {
 		expect(recordName(tribalCourts).name).toBe('Okla. Stat. tit. 12, § 728');
 	});
 
-	it('gives its state, its label and its Indigo Book citation, and links the official text', async () => {
+	it('gives its citation, its place in the code and its label, and links the official text', async () => {
 		const { lawPage } = await import('#lib/server/law-pages.ts');
 		const page = lawPage(tribalCourts);
 		if ('movedTo' in page) throw new Error('A state statute is not a Title 25 section.');
 		expect(page.citation).toBe('Okla. Stat. tit. 12, § 728 (2026)');
-		expect(page.fullTitle).toBe('Standards for recognizing records and proceedings of tribal courts - Reciprocity');
-		const glance = Object.fromEntries(page.glance.map((group) => [group.label, group.items.map((item) => item.text).join('; ')]));
-		expect(glance).toMatchObject({ Type: 'State statute', State: 'Oklahoma', 'Indian law': 'Core', Enacted: 'Sept. 1, 1992' });
+		// Oklahoma's code is outlined (content/law/state-codes/ok.json): the page reads like a Title 25 section, its trail and "In …"
+		// line saying where Key facts said it.
+		expect(page.name).toBe('§ 728. Standards for recognizing records and proceedings of tribal courts - Reciprocity');
+		expect(page.trail?.map((crumb) => crumb.label)).toEqual(['State law', 'Statutes', 'Oklahoma Statutes', 'Title 12']);
+		expect(page.statute?.placed.map((level) => level.label)).toEqual(['Title 12. Civil Procedure']);
+		expect(page.statute?.relevance).toBe('core');
 		expect(page.readingHtml).toContain('href="https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os12.pdf#page=160"');
 	});
 });
