@@ -354,7 +354,10 @@ def index(args: argparse.Namespace) -> int:
                 missing.append(row["key"])
                 continue
             first = str((record.get("citation") or {}).get("page", ""))
-            opinions = opinions_of(page, int(first) if first.isdigit() else None)
+            # CourtListener's text has no page numbers, and its case's citation can be a neutral one ("2024 OK CR 25"),
+            # whose number is not a page: its opinions' pages are left blank.
+            paged = "/courtlistener/" not in row["key"]
+            opinions = opinions_of(page, int(first) if first.isdigit() and paged else None)
             if is_supreme_court(record):
                 justices = (record.get("supreme_court") or {}).get("justices") or []
                 opinions = with_record_writers(opinions, (record.get("opinions") or {}).get("list") or [], [justice["name"] for justice in justices])
