@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216055922/https://www.omahatribe.com/wp-content/uploads/2026/09/Omaha_Tribal_Code_Title_05_Crimes_2026_Compilation_RE_26_142_FINAL_FOR_PUBLICATION.pdf
+  captured: '2026-12-16'

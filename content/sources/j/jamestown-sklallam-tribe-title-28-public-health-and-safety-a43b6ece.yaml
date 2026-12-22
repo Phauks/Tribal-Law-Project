@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216021023/https://jamestowntribe.org/wp-content/uploads/2020/12/Title_28_-Public-Health-and-Safety-Code-11-4-2020-1.pdf
+  captured: '2026-12-16'

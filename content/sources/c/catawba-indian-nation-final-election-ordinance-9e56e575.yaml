@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215224011/https://www.catawba.com/storage/app/media/election_committee/Final%20Election%20Ordinance%20as%20Approved%20July%202022.pdf
+  captured: '2026-12-15'

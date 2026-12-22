@@ -9,12 +9,18 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, layout_paragraphs
 
 SITE = 'https://wyoleg.gov'
 TITLES = [f'{number:02d}' for number in range(1, 43)]
 START = re.compile(r'^ {3,}(\d+-\d+(?:\.\d+)?-\d+(?:\.\d+)?)\.\s+(.*)$')
 GONE = re.compile(r'^\[?(?:Repealed|Renumbered|Transferred|Expired|Reserved|Omitted|Obsolete|Superseded)\b', re.I)
+
+
+def name_case(text: str) -> str:
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.strip().rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
 class Wyoming(State):
@@ -47,6 +53,11 @@ class Wyoming(State):
             cache.write_text(subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(path), '-'], capture_output=True, text=True).stdout)
         return cache.read_text().split('\f')
 
+    REFERENCE = (r'\bW\.S\. (\d+-\d+(?:\.\d+)?-\d+(?:\.\d+)?)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
         for number in TITLES:
@@ -54,6 +65,7 @@ class Wyoming(State):
             if not path.exists():
                 raise SystemExit(f'WY title {number} was not downloaded: run fetch again')
             title_name, chapter_name, article_name = '', '', ''
+            levels: list[list[str]] = []
             current = None  # [number, heading lines, text lines, page, heading done, chapter label]
             url = f'{SITE}/statutes/compress/title{number}.pdf'
 
@@ -65,19 +77,25 @@ class Wyoming(State):
                 text = clean(' '.join(item[2]))
                 status = 'repealed' if GONE.match(heading) or (GONE.match(text) and len(text) < 300) else ('live' if text else 'reserved')
                 return Section(number=item[0], heading=heading, text=text, url=f'{url}#page={item[3]}', title=number,
-                               title_name=item[5], status=status, extra={'page': item[3]})
+                               title_name=item[5], status=status, extra={'page': item[3]}, lines=layout_paragraphs(item[6]),
+                               path=[list(level) for level in item[7]])
 
             for page_number, page in enumerate(self.pages(path), 1):
                 for line in page.split('\n'):
                     stripped = line.strip()
                     heading = re.match(r'^(TITLE|CHAPTER|ARTICLE) [0-9A-Z.]+ - (.*)$', stripped)
                     if heading and stripped == stripped.upper():
+                        level = re.match(r'^(TITLE|CHAPTER|ARTICLE) ([0-9A-Z.]+) - (.*)$', stripped)
+                        named = [level.group(1).title(), level.group(2), name_case(level.group(3))]
                         if heading.group(1) == 'TITLE':
                             title_name = stripped.title()
+                            levels = [named]
                         elif heading.group(1) == 'CHAPTER':
                             chapter_name, article_name = stripped.title(), ''
+                            levels = levels[:1] + [named]
                         else:
                             article_name = stripped.title()
+                            levels = levels[:2] + [named]
                         continue
                     start = START.match(line)
                     if start:
@@ -85,7 +103,7 @@ class Wyoming(State):
                         if section:
                             yield section
                         label = ' / '.join(part for part in (title_name, chapter_name, article_name) if part)
-                        current = [start.group(1), [start.group(2)], [], page_number, False, label]
+                        current = [start.group(1), [start.group(2)], [], page_number, False, label, [], [list(level) for level in levels]]
                         if start.group(2).rstrip().endswith('.'):
                             current[4] = True
                         continue
@@ -101,6 +119,7 @@ class Wyoming(State):
                         continue
                     if stripped:
                         current[2].append(stripped)
+                        current[6].append(line.rstrip())
             section = finish(current)
             if section:
                 yield section
