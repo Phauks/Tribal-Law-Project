@@ -33,8 +33,8 @@ const shownCaseCount = 25;
 
 /** The lists of every case of a court with thousands (the Statistics page's collections, collections.ts). */
 const caseLists: Record<string, string> = {
-  "interior-board-of-indian-appeals": "/stats/interior-board-of-indian-appeals",
-  "indian-claims-commission": "/stats/indian-claims-commission",
+  "interior-board-of-indian-appeals": "/cases/indian-appeals",
+  "indian-claims-commission": "/cases/indian-claims-commission",
 };
 
 const caseKinds: Record<string, string> = {

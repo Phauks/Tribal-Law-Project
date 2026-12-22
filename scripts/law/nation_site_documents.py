@@ -666,7 +666,7 @@ def classify_one(path: Path, link_text: str, url: str) -> tuple[str, str, str]:
         why += "; no text layer (scan or unreadable)"
     lines = [" ".join(line.split()) for line in text.splitlines() if len(line.strip()) > 3][:12]
     heading = next((line for line in lines if re.search(r"(?i)constitution|by-?laws|code|ordinance|title|chapter|act|law|charter|rules", line)), "")
-    title = heading[:200] or link_text[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
+    title = heading[:200] or visible_text(link_text)[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
     return kind, title, why
 
 
@@ -834,8 +834,14 @@ def official_name(nation: str) -> str:
     return yaml.safe_load(profile_path(nation).read_text(encoding="utf-8"))["names"]["official"]
 
 
+def visible_text(text: str) -> str:
+    """Link text without icon-font glyphs (private-use characters) or zero-width spaces, which show as nothing; empty when no letter or digit is left."""
+    text = " ".join(re.sub(r"[\ue000-\uf8ff\u200b-\u200f\u2060\ufeff]", " ", text or "").split())
+    return text if re.search(r"\w", text) else ""
+
+
 def document_title(row: dict) -> str:
-    text = " ".join((row.get("link_text") or "").split())
+    text = visible_text(row.get("link_text") or "")
     if len(text.split()) >= 2 and not GENERIC_LINK_TEXT.match(text):
         return text[:200]
     return (row.get("title") or text or "Untitled document")[:200]

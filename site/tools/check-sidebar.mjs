@@ -167,7 +167,7 @@ const column = '.sidebar-wide .local-column';
 	await page.locator(`${bar} .section-name[href='/laws']`).click();
 	await page.waitForURL(`${base}/laws`);
 	check((await page.locator('main h1').textContent()).trim() === 'Federal law', 'A click on Federal Law does not open its page');
-	check(await page.locator("main .card a[href='/stats/treaties']").isVisible(), 'The Federal law page does not list its pages');
+	check(await page.locator("main .card a[href='/laws/treaties']").isVisible(), 'The Federal law page does not list its pages');
 	// From the keyboard the name and the chevron are each one stop for Tab.
 	await page.locator(`${bar} .section-name[href='/nations']`).focus();
 	await page.keyboard.press('Tab');
@@ -182,7 +182,7 @@ const column = '.sidebar-wide .local-column';
 //    with nothing beneath it, has no column at all.
 {
 	const { context, page } = await newPage();
-	for (const address of ['/nations/map', '/nations/navajo-nation', '/stats/treaties', '/supreme-court', '/cases', '/glossary', '/library', '/writing', '/charter']) {
+	for (const address of ['/nations/map', '/nations/navajo-nation', '/stats/language-families', '/supreme-court', '/cases', '/glossary', '/library', '/writing', '/charter']) {
 		await page.goto(`${base}${address}`, { waitUntil: 'networkidle' });
 		const top = new Set(await page.locator(`${bar} a[href]`).evaluateAll((list) => list.map((a) => a.getAttribute('href'))));
 		const repeats = (await page.locator(`${column} a[href]`).evaluateAll((list) => list.map((a) => a.getAttribute('href')))).filter((link) => top.has(link));
@@ -265,7 +265,7 @@ const column = '.sidebar-wide .local-column';
 	const { context, page } = await newPage({ javaScriptEnabled: false });
 	await page.goto(`${base}/nations/navajo-nation`, { waitUntil: 'load' });
 	await page.locator(`${bar} summary`).nth(1).click();
-	check(await page.locator(`${bar} details[open] .menu-panel a[href='/stats/treaties']`).isVisible(), 'The Federal law menu does not open without JavaScript');
+	check(await page.locator(`${bar} details[open] .menu-panel a[href='/laws/treaties']`).isVisible(), 'The Federal law menu does not open without JavaScript');
 	check(await page.locator(`${column} a[href='/nations/navajo-nation/opinions']`).isVisible(), 'The column does not list the nation\'s pages without JavaScript');
 	await context.close();
 }

@@ -149,7 +149,7 @@
 									{#each leading as column (column.key)}
 										<td class={column.key}>{#if column.key === 'date'}{row.date ? readableDate(row.date) : ''}{:else}{row.number ?? '—'}{/if}</td>
 									{/each}
-									<th scope="row" class="title"><a href={row.href}>{row.title}</a></th>
+									<th scope="row" class="title">{#if row.href}<a href={row.href}>{row.title}</a>{:else}{row.title}{/if}</th>
 									{#each trailing as column (column.key)}<td class:wide={column.wide}>{row.cells[column.key]}</td>{/each}
 								</tr>
 							{/each}
