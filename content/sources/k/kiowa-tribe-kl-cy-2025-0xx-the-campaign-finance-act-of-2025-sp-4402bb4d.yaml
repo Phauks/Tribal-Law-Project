@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216023722/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2025-0XX%20%20The%20Campaign%20Finance%20Act%20of%202025%20%20sponsor-CDeLaune%20%2010.09.2025.pdf
+  captured: '2026-12-16'

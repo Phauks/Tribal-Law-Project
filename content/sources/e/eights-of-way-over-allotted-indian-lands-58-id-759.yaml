@@ -68,3 +68,7 @@ review:
   - check: listing
     result: missing
     detail: Found by reading the volume's text, not checked against its table of decisions
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219032521/https://www.doi.gov/sites/default/files/uploads/doi_decisions_058.pdf#page=844
+  captured: '2026-12-19'

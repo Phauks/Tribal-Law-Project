@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216050613/https://www.lummi-nsn.gov/userfiles/393_Title_15__Land_Use__Zoning_and_Development_Code__Resolution__2015-090.pdf
+  captured: '2026-12-16'

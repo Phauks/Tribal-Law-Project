@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216024222/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20Kiowa%20Tribe%20General%20Welfare%20Act%20of%202026%20Sponsor-MPrimus%20II%20%202026-10-6-26%20%20Reg%20Session%20CXIV-114%20%2010-10-26.pdf
+  captured: '2026-12-16'

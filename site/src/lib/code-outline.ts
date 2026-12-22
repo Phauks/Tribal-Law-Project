@@ -38,6 +38,8 @@ export interface CodeTreeItem {
 	count?: number;
 	/** For a subchapter or part: open when the page is in it. */
 	open?: boolean;
+	/** A section with no page here, such as a state statute that is not Indian law: the link opens the official site. */
+	external?: boolean;
 	children?: CodeTreeItem[];
 }
 
@@ -52,8 +54,10 @@ export interface CodeLevelUp {
 	label: string;
 	/** The level's name, which heads the column while it is open: "Title 25. Indians". */
 	title: string;
-	/** Its rows; the one holding the page being read is `current`, and opens the outline again. */
+	/** Its rows; the one holding the page being read is `current`, and opens the outline again. Groups fold, as in the outline. */
 	items: CodeTreeItem[];
+	/** Rows end with an arrow into the level (Title 25's chapters); a state code's rows, which may leave the site, have none. */
+	drill?: boolean;
 }
 
 /** The outline the side column shows in place of a family's flat pages. */
@@ -62,6 +66,8 @@ export interface CodeTree {
 	find: { label: string; link: string };
 	items: CodeTreeItem[];
 	up?: CodeLevelUp;
+	/** Numbers too long for a column of their own ("§ 25.25.101"): each row reads as one line, its name wrapping under the number. */
+	flow?: boolean;
 }
 
 /** The page before or after, for the previous and next links. */
@@ -70,6 +76,8 @@ export interface Neighbor {
 	number: string;
 	heading: string;
 	link: string;
+	/** The level it is in, when that is not the page's own: "Chapter 91". */
+	where?: string;
 }
 
 /** One row of a chapter's contents on its page, under its subchapter or part. */

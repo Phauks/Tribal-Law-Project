@@ -28,6 +28,12 @@ def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
 
 
+def name_case(text: str) -> str:
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+
+
 def split_number(number: str) -> tuple[str, str]:
     title, _, section = number.partition(':')
     return title, section
@@ -76,7 +82,8 @@ class Pennsylvania(State):
                 links.setdefault(number, SITE + html.unescape(href))
             title_name = f'Title {label}'
             marks = list(MARK.finditer(page))
-            state = {'chapter_name': '', 'chapter_law': None, 'title_name': title_name}
+            state = {'chapter_name': '', 'chapter_law': None, 'title_name': title_name, 'levels': {'TITLE': ['Title', label, '']}}
+            order = ('TITLE', 'PART', 'CHAPTER', 'SUBCHAPTER')
             pending = None  # (number, heading, text) of the section whose notes may follow
 
             def split(chunk):
@@ -95,6 +102,12 @@ class Pennsylvania(State):
                 centered = [text for style, text in rest if 'text-align:center' in style]
                 for index, text in enumerate(centered):
                     following = centered[index + 1] if index + 1 < len(centered) else ''
+                    level = re.match(r'^(TITLE|PART|CHAPTER|SUBCHAPTER) (\S+?)\.?$', text)
+                    if level:
+                        name = name_case(following) if following and not re.match(r'^(?:TITLE|PART|CHAPTER|SUBCHAPTER|ARTICLE)\b|^Sec\.', following) else ''
+                        for lower in order[order.index(level.group(1)):]:
+                            state['levels'].pop(lower, None)
+                        state['levels'][level.group(1)] = [level.group(1).title(), label if level.group(1) == 'TITLE' else level.group(2), name]
                     if re.match(r'^TITLE \S+$', text) and following and not re.match(r'^(?:PART|CHAPTER|SUBCHAPTER|ARTICLE)\b', following):
                         state['title_name'] = f'Title {label}: {following.title()}'
                     if re.match(r'^CHAPTER \S+$', text):
@@ -103,7 +116,7 @@ class Pennsylvania(State):
                         state['chapter_law'] = LAW.search(enactment) if enactment else None
 
             def emit(entry, notes):
-                number, heading, text = entry
+                number, heading, text, lines, path = entry
                 history = notes
                 law = None
                 head = re.match(r'\(([^()]*)\)', history)
@@ -118,7 +131,8 @@ class Pennsylvania(State):
                 name = state['title_name'] + (f" / {state['chapter_name']}" if state['chapter_name'] else '')
                 return Section(number=f'{label}:{number}', heading=heading.rstrip('.').strip(), text=text, history=history, status=status,
                                url=links.get(number, f'{SITE}/statutes/consolidated/view-statute?txtType=HTM&ttl={title}'), title=label,
-                               title_name=name, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                               title_name=name, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                               lines=lines, path=path)
 
             def flush(notes=''):
                 nonlocal pending
@@ -141,7 +155,8 @@ class Pennsylvania(State):
                         yield section
                     match = HEAD.match(own[0]) if own else None
                     if match:
-                        pending = (match.group(1), clean(match.group(2)), ' '.join(own[1:]))
+                        pending = (match.group(1), clean(match.group(2)), ' '.join(own[1:]), list(own[1:]),
+                                   [list(state['levels'][kind]) for kind in order if kind in state['levels']])
                 elif kind == 'v':
                     section = flush(' '.join(own))
                     if section:
@@ -160,6 +175,12 @@ class Pennsylvania(State):
             section = flush()
             if section:
                 yield section
+
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
 
     def short_citation(self, number: str) -> str:
         title, section = split_number(number)

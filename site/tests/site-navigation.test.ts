@@ -15,7 +15,7 @@ const section = (key: string) => navigationSections.find((candidate) => candidat
 
 describe('the sections in the bar under the masthead', () => {
 	it('lists the sections Trevor chose, in order (design/navigation-models, model C; Support and Store apart from About, Nov. 28, 2026)', () => {
-		expect(navigationSections.map((candidate) => candidate.label)).toEqual(['Nations', 'Federal Law', 'Courts and Cases', 'Library', 'Writing', 'About', 'Support', 'Store']);
+		expect(navigationSections.map((candidate) => candidate.label)).toEqual(['Nations', 'Federal Law', 'State Law', 'Courts and Cases', 'Library', 'Writing', 'About', 'Support', 'Store']);
 	});
 
 	it('links only to pages that exist, apart from those marked soon', () => {
@@ -38,7 +38,7 @@ describe('the sections in the bar under the masthead', () => {
 	});
 
 	it('gives every section a home page of its own, which its name links to (Trevor, Nov. 27, 2026)', () => {
-		expect(navigationSections.map((candidate) => candidate.home)).toEqual(['/nations', '/laws', '/cases', '/library', '/writing', '/about', '/sponsor', '/store']);
+		expect(navigationSections.map((candidate) => candidate.home)).toEqual(['/nations', '/laws', '/state-law', '/cases', '/library', '/writing', '/about', '/sponsor', '/store']);
 		for (const candidate of navigationSections) {
 			expect(existsSync(`src/routes${candidate.home}/+page.svelte`), `${candidate.label}: ${candidate.home}`).toBe(true);
 		}
@@ -53,6 +53,8 @@ describe('the sections in the bar under the masthead', () => {
 		expect(sectionOf('/nations/navajo-nation/opinions')).toBe('Nations');
 		expect(sectionOf('/stats/treaties')).toBe('Federal Law');
 		expect(sectionOf('/laws/some-law')).toBe('Federal Law');
+		expect(sectionOf('/state-law')).toBe('State Law');
+		expect(sectionOf('/stats/state-statutes')).toBe('State Law');
 		expect(sectionOf('/cases/worcester-v-georgia')).toBe('Courts and Cases');
 		expect(sectionOf('/supreme-court/marshall-court')).toBe('Courts and Cases');
 		expect(sectionOf('/stats')).toBe('Library');

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217210014/https://www.yuroktribe.org/_files/ugd/23c897_b2637b0ca07b48228f621eba72610b55.pdf
+  captured: '2026-12-17'

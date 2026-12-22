@@ -50,3 +50,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217193818/https://www.mhanation.com/wp-content/uploads/records/2018/Resolutions/18-212-FWF.pdf
+  captured: '2026-12-17'

@@ -713,3 +713,107 @@ ${absolute}
 </html>
 `;
 }
+
+// ---------------------------------------------------------------------------
+// A statute's subsections, stepped in as the code prints them
+
+const romanNumeral = /^(?:i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)$/;
+// "(a)", "(12)", "(iv)", "(aa)"; or, as the Delaware Code prints them, "a." and "1.": a word such as "None." is not one.
+const enumerator = /^<p>(\(([0-9]+|[a-zA-Z]{1,5})\)|([0-9]{1,3}|[a-zA-Z]|[ivxIVX]{2,5})\.)(?=\s)/;
+
+/**
+ * Marks each paragraph of a statute's reading text with the depth of its
+ * subsection, from the enumerator that opens it: "(a)", then "(1)", then
+ * "(A)", then "(i)" in most codes, "a." and "1." in some (Delaware). The
+ * depth comes from the order the kinds appear in, not from a fixed scheme, so
+ * a section that opens with "(1)" puts "(1)" at the first step. A paragraph of
+ * lead-in words before the first subsection ("In this chapter,") stays at the
+ * margin, and the subsections step in under it. Only the text's own line
+ * breaks are read: a section stored as one paragraph stays as it was printed
+ * here (Trevor, Dec. 18, 2026: indent "unless it actually was written this
+ * way"). The first paragraph, the section's heading, and its history line are
+ * marked for their own look.
+ */
+export function markSubsections(html: string): string {
+	const paragraphs = html.split(/(?=<p>)/);
+	/** The kinds open above this paragraph, outermost first, with the last value seen of each. */
+	const open: { kind: string; last: string }[] = [];
+	let leadIn = false;
+	let seenNumbered = false;
+	let first = true;
+	const kindOf = (token: string, style: string): string => {
+		const type = /^[0-9]+$/.test(token) ? 'digit' : token === token.toLowerCase() ? 'lower' : 'upper';
+		if (type === 'digit') return `${style}-digit`;
+		const lowered = token.toLowerCase();
+		if (!romanNumeral.test(lowered)) return `${style}-${type}`;
+		// "i" after "h" is a letter; "i" under "(A)" is a numeral.
+		const letters = open.find((entry) => entry.kind === `${style}-${type}`);
+		const follows = letters && letters.last.length === 1 && lowered.length === 1 && lowered.charCodeAt(0) === letters.last.toLowerCase().charCodeAt(0) + 1;
+		return follows ? `${style}-${type}` : `${style}-roman-${type}`;
+	};
+	return paragraphs
+		.map((paragraph) => {
+			if (!paragraph.startsWith('<p>')) return paragraph;
+			if (first) {
+				first = false;
+				return paragraph.replace(/^<p>/, '<p class="section-head">');
+			}
+			if (/^<p>History:/.test(paragraph)) return paragraph.replace(/^<p>/, '<p class="section-history">');
+			const match = enumerator.exec(paragraph);
+			if (!match) {
+				if (!seenNumbered) leadIn = true;
+				return paragraph;
+			}
+			seenNumbered = true;
+			const token = match[2] ?? match[3];
+			const kind = kindOf(token, match[2] ? 'paren' : 'dot');
+			const at = open.findIndex((entry) => entry.kind === kind);
+			if (at >= 0) open.splice(at + 1);
+			else open.push({ kind, last: token });
+			open[open.length - 1].last = token;
+			const depth = open.length - 1 + (leadIn ? 1 : 0);
+			// "(e) (1) For purposes of this subsection:": the paragraph opens the next level too, so "(2)" after it is one step in.
+			const inner = /^\s*\(([0-9]+|[a-zA-Z]{1,5})\)(?=\s)/.exec(paragraph.slice(match[0].length));
+			if (inner) {
+				const innerKind = kindOf(inner[1], 'paren');
+				const innerAt = open.findIndex((entry) => entry.kind === innerKind);
+				if (innerAt >= 0) open.splice(innerAt + 1);
+				else open.push({ kind: innerKind, last: inner[1] });
+				open[open.length - 1].last = inner[1];
+			}
+			return depth > 0 ? paragraph.replace(/^<p>/, `<p class="subsection" data-depth="${Math.min(depth, 6)}">`) : paragraph;
+		})
+		.join('');
+}
+
+/** How a state code's text cites its own sections (src/lib/server/state-codes.ts): the pattern, the official page of a number, and our pages by number. */
+export interface SectionReferences {
+	/** A regular expression whose first group is the section's number: "\\bAS (\\d{2}\\.\\d{2}\\.\\d{3})\\b". */
+	pattern: string;
+	/** The official page of a section, with "{number}" for its number; empty when the official site has none. */
+	official: string;
+	ours: Record<string, string>;
+}
+
+/**
+ * Links a statute's references to other sections of its code, as the official site does: to the section's page here when
+ * there is one, otherwise to the official site in a new tab. Only the text between tags is read, so a link is never nested.
+ */
+export function linkReferences(html: string, references: SectionReferences | undefined): string {
+	if (!references?.pattern) return html;
+	const pattern = new RegExp(references.pattern, 'g');
+	return html
+		.split(/(<[^>]+>)/)
+		.map((piece, index) => {
+			if (index % 2 === 1) return piece;
+			return piece.replace(pattern, (whole: string, number: string) => {
+				const ours = references.ours[number];
+				if (ours) return `<a href="${escapeAttribute(ours)}">${whole}</a>`;
+				// A code whose official site has no address for one section (its sections sit on chapter pages) links ours only.
+				if (!references.official) return whole;
+				const official = references.official.replace('{number}', encodeURIComponent(number));
+				return `<a class="external" href="${escapeAttribute(official)}" target="_blank" rel="noopener noreferrer">${whole}</a>`;
+			});
+		})
+		.join('');
+}

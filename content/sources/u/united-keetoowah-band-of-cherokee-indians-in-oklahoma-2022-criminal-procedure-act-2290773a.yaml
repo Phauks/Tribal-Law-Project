@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217194125/https://www.ukb-nsn.gov/_files/ugd/b063c3_7fec022338c74d5888c958beb8c0233c.pdf
+  captured: '2026-12-17'
