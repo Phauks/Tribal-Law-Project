@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217173514/https://craft-srmt.files.svdcdn.com/production/_uploads/TCR-2024-31-TO-ADOPT-THE-AMENDED-ELECTION-AND-REFERENDUM-ORDINANCE.pdf?dm=1724858228
+  captured: '2026-12-17'

@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219051023/https://www.ihs.gov/ihm/doa1/administrative-delegations/58-operation-and-lease-signature-authority-for-the-village-built-clinic-program-to-the-director-alaska-area-native-health-service/admin-58/
+  captured: '2026-12-19'

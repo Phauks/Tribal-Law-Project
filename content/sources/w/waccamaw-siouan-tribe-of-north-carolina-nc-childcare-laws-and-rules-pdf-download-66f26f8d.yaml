@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217195924/https://img1.wsimg.com/blobby/go/999beb7d-8979-443d-853f-486ff41c21d5/downloads/c39c6d52-11f0-4f30-8693-66f72cbcab29/NC%20Childcare%20Laws%20and%20Rules.pdf?ver=1789158762493
+  captured: '2026-12-17'

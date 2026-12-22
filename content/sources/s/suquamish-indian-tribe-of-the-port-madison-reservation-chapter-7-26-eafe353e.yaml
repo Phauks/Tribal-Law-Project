@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217192126/https://suquamish.nsn.us/wp-content/uploads/2025/09/Chapter-7.26.pdf
+  captured: '2026-12-17'

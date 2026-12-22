@@ -42,6 +42,7 @@ import type { SourceEntry } from './source-uses.ts';
 import type { Stub } from '../stubs.ts';
 import { sectionsEnactedBy, sectionsOf, type SectionList } from './title-25-sections.ts';
 import { chapterNavigation, sectionPage, sectionPageOfRecord, type ChapterNavigation, type SectionPage } from './code-outline.ts';
+import { statutePlace, type StatutePlace } from './state-codes.ts';
 
 export interface LawPage {
 	key: string;
@@ -85,6 +86,13 @@ export interface LawPage {
 	family?: ChapterNavigation['family'];
 	/** The pages above this one, where the law sits in an outline. */
 	trail?: ChapterNavigation['trail'];
+	/**
+	 * A state statute whose code has an outline (state-codes.ts): its place in the code, its status and how it bears on Native
+	 * nations, for the same layout as a Title 25 section's page (design/state-statute-outline, approved Dec. 18, 2026).
+	 */
+	statute?: Omit<StatutePlace, 'family' | 'trail' | 'name'> & { relevance?: 'core' | 'incidental' };
+	/** The section of the site's menus a state's law belongs to, though its page is at /laws: "state-law" (SectionBar.svelte). */
+	navigationSection?: string;
 }
 
 /** A record of a single Title 25 section: its page is the section's own (code-outline.ts). */
@@ -311,6 +319,35 @@ function lawContent(key: string): LawPage {
 	const navigation = chapterNavigation(key);
 	// A chapter of the Code lists its contents under its subchapters instead (code-outline.ts).
 	const sections = navigation ? undefined : sectionsOf(key);
+	// A state statute placed in its code's outline reads like a Title 25 section: its trail, chapter and neighbors say what Key facts said.
+	const place = record.kind === 'state-statute' ? statutePlace(key) : undefined;
+	if (place) {
+		const { family, trail, name, ...rest } = place;
+		return {
+			key,
+			name,
+			citation,
+			kind: record.kind,
+			glance: [],
+			boxSections: box.sections,
+			topics: box.topics,
+			accounts,
+			readingHtml: whereToReadHtml(where.readingLinks, where.first),
+			readingCount: where.count,
+			essays: essaysCiting(key, named.name),
+			nations: nationsCited,
+			text,
+			signers: [],
+			treatySigners: [],
+			enacted: [],
+			legislativeHistory: [],
+			sources: box.sources,
+			family,
+			trail,
+			statute: { ...rest, relevance: record.state_law?.relevance },
+			navigationSection: 'state-law'
+		};
+	}
 	return {
 		key,
 		// A chapter of the Code is named with its number, as the Code heads it: "Chapter 46. Indian Self-Determination and Education Assistance".
@@ -336,6 +373,7 @@ function lawContent(key: string): LawPage {
 		landCeded: cededBounds ? { royce: ceded.map((cession) => cession.royce), bounds: cededBounds, map: treatyMapData() } : undefined,
 		sources: box.sources,
 		stub: box.sections.length === 0 && accounts.length === 0 && !sections && !navigation ? { kind: 'law', record: `laws/${key}` } : undefined,
+		navigationSection: isStateLaw(record) ? 'state-law' : undefined,
 		...(navigation ? { chapter: { contents: navigation.contents, previous: navigation.previous, next: navigation.next, inForce: navigation.inForce, notInForce: navigation.notInForce }, family: navigation.family, trail: navigation.trail } : {})
 	};
 }

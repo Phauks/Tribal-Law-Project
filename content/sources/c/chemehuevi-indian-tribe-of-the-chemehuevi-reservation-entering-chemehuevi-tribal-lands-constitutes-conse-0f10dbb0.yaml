@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215224913/https://img1.wsimg.com/blobby/go/327612af-8bfc-4a41-a304-0834c42872fa/Conservation%20Code%20%20for%20website%202021.pdf
+  captured: '2026-12-15'

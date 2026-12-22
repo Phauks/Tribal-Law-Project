@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217190514/https://suquamish.nsn.us/wp-content/uploads/2017/08/Chapter-5.13-Sexual-Assault-Protection-Orders.pdf
+  captured: '2026-12-17'

@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260611110102/https://jamestowntribe.org/wp-content/uploads/2026/04/Title-6-Fishing-Code-As-Amended-By-Resolution-16-2026.pdf
+  captured: '2026-06-11'

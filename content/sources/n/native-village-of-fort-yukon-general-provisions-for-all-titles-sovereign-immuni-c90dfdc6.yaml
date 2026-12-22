@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216053320/https://static1.squarespace.com/static/649e4481c4e00064d2a44923/t/64a081555a3cab1f51db89e5/1688240469821/Section1.pdf
+  captured: '2026-12-16'
