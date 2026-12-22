@@ -137,8 +137,8 @@ const distinct = (values: (string | undefined)[]) => new Set(values.filter(Boole
 function nationBreakdown(): string[] {
 	const statuses = nations()
 		.filter(isNativeNation)
-		.map((record) => recognitionStatus(record) ?? 'Not recognized');
-	return ['Federally recognized', 'State recognized only', 'Not recognized'].flatMap((status) => {
+		.map((record) => recognitionStatus(record) ?? 'Not federally or state recognized');
+	return ['Federally recognized', 'State recognized only', 'Not federally or state recognized'].flatMap((status) => {
 		const count = statuses.filter((candidate) => candidate === status).length;
 		return count ? [`${count.toLocaleString('en-US')} ${status.toLowerCase()}`] : [];
 	});
