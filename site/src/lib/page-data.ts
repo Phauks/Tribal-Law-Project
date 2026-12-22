@@ -15,7 +15,7 @@ import { fileNumber } from './file-number.ts';
 export const pageDataPrefix = '/page-data';
 
 /**
- * `collections`: a Federal collection browsed with filters, such as the executive orders, at /laws/<identifier> (src/lib/server/browse-collections.ts).
+ * `collections`: a collection browsed with filters, such as the executive orders at /laws/executive-orders (src/lib/server/browse-collections.ts).
  * `sections`: each section of Title 25 of the Code, at /laws/usc-25/<section> (src/lib/server/code-outline.ts).
  */
 export const pageDataFamilies = ['cases', 'laws', 'collections', 'sections', 'biographies', 'justices', 'presidents', 'courts'] as const;
@@ -31,7 +31,8 @@ export type PageDataFamily = (typeof pageDataFamilies)[number];
 export const pageDataFileCounts: Record<PageDataFamily, number> = {
 	cases: 512,
 	laws: 512,
-	collections: 4,
+	// One collection to a file as far as the hash allows: the largest are some 4 MB, and a page reads its whole file.
+	collections: 128,
 	sections: 256,
 	biographies: 128,
 	justices: 32,

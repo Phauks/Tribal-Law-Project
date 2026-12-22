@@ -146,7 +146,7 @@ export type NavigationSection = {
 	/**
 	 * The addresses that belong to the section besides its links: a path and
 	 * everything under it. The longest match across the sections wins, so
-	 * /stats belongs to the Library while /stats/treaties belongs to Federal law.
+	 * /stats belongs to the Library while /stats/supreme-courts belongs to Courts and cases.
 	 */
 	holds: string[];
 };
@@ -203,13 +203,13 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Constitutions, codes and agreements the nations made.',
 				picture: { src: '/pictures/nations/own-law.jpg', alt: '', width: 720, height: 400, credit: 'Cherokee Phoenix, first issue, New Echota, February 21, 1828, Elias Boudinot, editor, its front page printing the Constitution of the Cherokee Nation (cropped). Public domain.', source: 'https://commons.wikimedia.org/wiki/File:Cherokee_Phoenix_first_issue.jpg' },
 				links: [
-					{ label: 'Constitutions', link: '/stats/tribal-constitutions', icon: 'scroll-text', count: 'tribal-constitutions' },
-					{ label: 'Codes and Laws', link: '/stats/tribal-codes', icon: 'book-open', count: 'tribal-codes' },
-					{ label: 'Compacts and Agreements', link: '/stats/intergovernmental-agreements', icon: 'handshake', count: 'intergovernmental-agreements' },
-					{ label: 'Oklahoma State-Tribal Agreements', link: '/stats/oklahoma-state-tribal-agreements', icon: 'signature', count: 'oklahoma-state-tribal-agreements' },
-					{ label: 'Laws Approved by Federal Agencies', link: '/stats/approved-nation-laws', icon: 'file-check', count: 'approved-nation-laws' },
-					{ label: 'Historic Laws', link: '/stats/historic-nation-laws', icon: 'history', count: 'historic-nation-laws' },
-					{ label: 'Governing Document Histories', link: '/stats/governing-documents', icon: 'layers', count: 'governing-documents' }
+					{ label: 'Constitutions', link: '/nations/constitutions', icon: 'scroll-text', count: 'tribal-constitutions' },
+					{ label: 'Codes and Laws', link: '/nations/codes', icon: 'book-open', count: 'tribal-codes' },
+					{ label: 'Compacts and Agreements', link: '/nations/compacts', icon: 'handshake', count: 'intergovernmental-agreements' },
+					{ label: 'Oklahoma State-Tribal Agreements', link: '/nations/oklahoma-agreements', icon: 'signature', count: 'oklahoma-state-tribal-agreements' },
+					{ label: 'Laws Approved by Federal Agencies', link: '/nations/approved-laws', icon: 'file-check', count: 'approved-nation-laws' },
+					{ label: 'Historic Laws', link: '/nations/historic-laws', icon: 'history', count: 'historic-nation-laws' },
+					{ label: 'Governing Document Histories', link: '/nations/document-histories', icon: 'layers', count: 'governing-documents' }
 				]
 			}
 		],
@@ -226,8 +226,8 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Made with Native nations',
 				picture: { src: '/pictures/federal-law/treaties.jpg', alt: '', width: 720, height: 400, credit: 'Treaty with the Delawares, Fort Pitt, September 17, 1778, the marks and seals of White Eyes and The Pipe. National Archives (Ratified Indian Treaty 8). Public domain.', source: 'https://catalog.archives.gov/id/176316991' },
 				links: [
-					{ label: 'Treaties and Agreements', link: '/stats/treaties', icon: 'scroll', count: 'treaties' },
-					{ label: 'Land Cessions', link: '/stats/land-cessions', icon: 'map-pinned', count: 'land-cessions' }
+					{ label: 'Treaties and Agreements', link: '/laws/treaties', icon: 'scroll', count: 'treaties' },
+					{ label: 'Land Cessions', link: '/nations/land-cessions', icon: 'map-pinned', count: 'land-cessions' }
 				]
 			},
 			{
@@ -235,17 +235,17 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Acts of Congress and the record behind them',
 				picture: { src: '/pictures/federal-law/congress.jpg', alt: '', width: 720, height: 400, credit: 'United States Capitol, photograph by Carol M. Highsmith, December 7, 2008. Carol M. Highsmith’s America, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2010630189' },
 				links: [
-					{ label: 'Statutes', link: '/stats/federal-statutes', icon: 'book-marked', count: 'federal-statutes' },
+					{ label: 'Statutes', link: '/laws/statutes', icon: 'book-marked', count: 'federal-statutes' },
 					{ label: 'U.S. Code, Title 25', link: '/laws/usc-25', icon: 'library', count: 'united-states-code-sections' },
-					{ label: 'Hearings', link: '/stats/congressional-hearings', icon: 'message-square', count: 'congressional-hearings' },
-					{ label: 'Committee Reports', link: '/stats/committee-reports', icon: 'file-text', count: 'committee-reports' },
-					{ label: 'Committee Prints', link: '/stats/committee-prints', icon: 'scroll-text', count: 'committee-prints' },
-					{ label: 'Research Service Reports', link: '/stats/congressional-research-service-reports', icon: 'library', count: 'congressional-research-service-reports' },
-					{ label: 'Floor Debate', link: '/stats/floor-debate', icon: 'landmark', count: 'floor-debate' },
-					{ label: 'Serial Set', link: '/stats/serial-set', icon: 'archive', count: 'serial-set' },
-					{ label: 'American State Papers', link: '/stats/american-state-papers', icon: 'book-marked', count: 'american-state-papers' },
-					{ label: 'Concurrent Resolutions', link: '/stats/concurrent-resolutions', icon: 'file-text', count: 'concurrent-resolutions' },
-					{ label: 'Water Rights Settlements', link: '/stats/water-rights-settlements', icon: 'handshake', count: 'water-rights-settlements' }
+					{ label: 'Hearings', link: '/laws/hearings', icon: 'message-square', count: 'congressional-hearings' },
+					{ label: 'Committee Reports', link: '/laws/committee-reports', icon: 'file-text', count: 'committee-reports' },
+					{ label: 'Committee Prints', link: '/laws/committee-prints', icon: 'scroll-text', count: 'committee-prints' },
+					{ label: 'Research Service Reports', link: '/laws/research-service-reports', icon: 'library', count: 'congressional-research-service-reports' },
+					{ label: 'Floor Debate', link: '/laws/floor-debate', icon: 'landmark', count: 'floor-debate' },
+					{ label: 'Serial Set', link: '/laws/serial-set', icon: 'archive', count: 'serial-set' },
+					{ label: 'American State Papers', link: '/laws/american-state-papers', icon: 'book-marked', count: 'american-state-papers' },
+					{ label: 'Concurrent Resolutions', link: '/laws/concurrent-resolutions', icon: 'file-text', count: 'concurrent-resolutions' },
+					{ label: 'Water Rights Settlements', link: '/laws/water-rights-settlements', icon: 'handshake', count: 'water-rights-settlements' }
 				]
 			},
 			{
@@ -259,20 +259,20 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Rules, notices, opinions, manuals and reports',
 				picture: { src: '/pictures/federal-law/agencies.jpg', alt: '', width: 720, height: 400, credit: 'Department of the Interior headquarters, Washington, D.C., photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011634641' },
 				links: [
-					{ label: 'Regulations', link: '/stats/federal-regulations', icon: 'clipboard-list', count: 'federal-regulations' },
-					{ label: '25 C.F.R. Sections', link: '/stats/regulation-sections', icon: 'list-ordered', count: 'regulation-sections' },
-					{ label: 'Federal Register Notices', link: '/stats/federal-register-notices', icon: 'newspaper', count: 'federal-register-notices' },
-					{ label: 'Repatriation Notices', link: '/stats/repatriation-notices', icon: 'newspaper', count: 'repatriation-notices' },
-					{ label: 'Solicitor’s Opinions', link: '/stats/solicitor-opinions', icon: 'scale', count: 'solicitor-opinions' },
-					{ label: 'Attorney General Opinions', link: '/stats/attorney-general-opinions', icon: 'scale', count: 'attorney-general-opinions' },
-					{ label: 'Indian Affairs Manual', link: '/stats/indian-affairs-manual', icon: 'book-open', count: 'indian-affairs-manual' },
-					{ label: 'Indian Health Manual', link: '/stats/indian-health-manual', icon: 'book-open', count: 'indian-health-manual' },
-					{ label: 'Commissioner’s Annual Reports', link: '/stats/commissioner-reports', icon: 'book-marked', count: 'commissioner-reports' },
-					{ label: 'Accountability Office Reports', link: '/stats/accountability-office-reports', icon: 'clipboard-list', count: 'accountability-office-reports' },
-					{ label: 'Inspector General Reports', link: '/stats/inspector-general-reports', icon: 'file-search', count: 'inspector-general-reports' },
-					{ label: 'Acknowledgment Petitions', link: '/stats/federal-acknowledgment', icon: 'file-check', count: 'federal-acknowledgment' },
-					{ label: 'Gaming Commission', link: '/stats/national-indian-gaming-commission', icon: 'dices', count: 'national-indian-gaming-commission' },
-					{ label: 'Films and Recordings', link: '/stats/indian-affairs-films', icon: 'archive', count: 'indian-affairs-films' }
+					{ label: 'Regulations', link: '/laws/regulations', icon: 'clipboard-list', count: 'federal-regulations' },
+					{ label: '25 C.F.R. Sections', link: '/laws/regulation-sections', icon: 'list-ordered', count: 'regulation-sections' },
+					{ label: 'Federal Register Notices', link: '/laws/federal-register', icon: 'newspaper', count: 'federal-register-notices' },
+					{ label: 'Repatriation Notices', link: '/laws/repatriation-notices', icon: 'newspaper', count: 'repatriation-notices' },
+					{ label: 'Solicitor’s Opinions', link: '/laws/solicitor-opinions', icon: 'scale', count: 'solicitor-opinions' },
+					{ label: 'Attorney General Opinions', link: '/laws/attorney-general-opinions', icon: 'scale', count: 'attorney-general-opinions' },
+					{ label: 'Indian Affairs Manual', link: '/laws/indian-affairs-manual', icon: 'book-open', count: 'indian-affairs-manual' },
+					{ label: 'Indian Health Manual', link: '/laws/indian-health-manual', icon: 'book-open', count: 'indian-health-manual' },
+					{ label: 'Commissioner’s Annual Reports', link: '/laws/commissioner-reports', icon: 'book-marked', count: 'commissioner-reports' },
+					{ label: 'Accountability Office Reports', link: '/laws/accountability-office-reports', icon: 'clipboard-list', count: 'accountability-office-reports' },
+					{ label: 'Inspector General Reports', link: '/laws/inspector-general-reports', icon: 'file-search', count: 'inspector-general-reports' },
+					{ label: 'Acknowledgment Petitions', link: '/laws/acknowledgment', icon: 'file-check', count: 'federal-acknowledgment' },
+					{ label: 'Gaming Commission', link: '/laws/gaming-commission', icon: 'dices', count: 'national-indian-gaming-commission' },
+					{ label: 'Films and Recordings', link: '/laws/films', icon: 'archive', count: 'indian-affairs-films' }
 				]
 			}
 		],
@@ -289,16 +289,16 @@ export const navigationSections: NavigationSection[] = [
 				title: 'Legislatures',
 				line: 'Statutes on Native nations and people',
 				picture: { src: '/pictures/state-law/legislatures.jpg', alt: '', width: 720, height: 400, credit: 'Senate chamber of the South Dakota Capitol, Pierre, photograph by Carol M. Highsmith, 2021. Carol M. Highsmith’s America, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2021757541' },
-				links: [{ label: 'Statutes', link: '/stats/state-statutes', icon: 'book-marked', count: 'state-statutes' }]
+				links: [{ label: 'Statutes', link: '/state-law/statutes', icon: 'book-marked', count: 'state-statutes' }]
 			},
 			{
 				title: 'Agencies',
 				line: 'Rules, Attorney General opinions and Indian affairs reports',
 				picture: { src: '/pictures/state-law/agencies.jpg', alt: '', width: 720, height: 400, credit: 'Oklahoma State Capitol, Oklahoma City, photograph by Carol M. Highsmith, 2020. Carol M. Highsmith’s America, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2020743777' },
 				links: [
-					{ label: 'Regulations', link: '/stats/state-regulations', icon: 'clipboard-list', count: 'state-regulations' },
-					{ label: 'Attorney General Opinions', link: '/stats/state-attorney-general-opinions', icon: 'scale', count: 'state-attorney-general-opinions' },
-					{ label: 'Indian Affairs Reports', link: '/stats/state-indian-affairs-reports', icon: 'file-text', count: 'state-indian-affairs-reports' }
+					{ label: 'Regulations', link: '/state-law/regulations', icon: 'clipboard-list', count: 'state-regulations' },
+					{ label: 'Attorney General Opinions', link: '/state-law/attorney-general-opinions', icon: 'scale', count: 'state-attorney-general-opinions' },
+					{ label: 'Indian Affairs Reports', link: '/state-law/indian-affairs-reports', icon: 'file-text', count: 'state-indian-affairs-reports' }
 				]
 			}
 		],
@@ -316,7 +316,7 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Courts of Native nations, deciding under each nation’s own law.',
 				picture: { src: '/pictures/courts-and-cases/tribal-courts-leech-lake.jpg', alt: '', width: 720, height: 400, credit: 'Entrance of the Leech Lake Band of Ojibwe Tribal Justice Center, Cass Lake, Minnesota, photograph by Myotus, August 27, 2023. Wikimedia Commons, CC BY-SA 4.0 (cropped).', source: 'https://commons.wikimedia.org/wiki/File:Leech_Lake_Band_of_Ojibwe-05-Tribal_Justice_Center_entrance.jpg' },
 				links: [
-					{ label: 'Opinions', link: '/stats/tribal-court-opinions', icon: 'file-text', count: 'tribal-court-opinions' },
+					{ label: 'Opinions', link: '/cases/tribal-courts', icon: 'file-text', count: 'tribal-court-opinions' },
 					{ label: 'Courts', link: courtsOfKind('courts-tribal'), icon: 'building', count: 'courts-tribal' }
 				]
 			},
@@ -325,7 +325,7 @@ export const navigationSections: NavigationSection[] = [
 				line: 'State and territorial courts, in cases that reach Native nations, people and lands.',
 				picture: { src: '/pictures/courts-and-cases/state-courts.jpg', alt: '', width: 720, height: 400, credit: 'New Mexico Supreme Court Building, Santa Fe, photograph by WhisperToMe, released by the photographer to the public domain.', source: 'https://commons.wikimedia.org/wiki/File:NMSupremeCourtSantaFe.JPG' },
 				links: [
-					{ label: 'Opinions', link: '/stats/state-court-opinions', icon: 'building-2', count: 'state-court-opinions' },
+					{ label: 'Opinions', link: '/cases/state-courts', icon: 'building-2', count: 'state-court-opinions' },
 					{ label: 'Courts', link: courtsOfKind('courts-state-and-territorial'), icon: 'building', count: 'courts-state-and-territorial' }
 				]
 			},
@@ -334,9 +334,10 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Its cases on Native law, its Justices and each Court by Chief Justice.',
 				picture: { src: '/pictures/courts-and-cases/supreme-court.jpg', alt: '', width: 720, height: 400, credit: 'Supreme Court Building, west front, Washington, D.C., photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011631106' },
 				links: [
-					{ label: 'Cases', link: '/stats/supreme-court-cases', icon: 'gavel', count: 'supreme-court-cases' },
+					{ label: 'Cases', link: '/cases/supreme-court', icon: 'gavel', count: 'supreme-court-cases' },
 					{ label: 'Courts by Chief Justice', link: '/supreme-court', icon: 'landmark', count: 'supreme-courts' },
 					{ label: 'Justices', link: '/stats/justices', icon: 'users', count: 'justices' },
+					{ label: 'Argument Recordings', link: '/cases/supreme-court-recordings', icon: 'archive', count: 'supreme-court-recordings' },
 					{ label: 'Timeline', link: '/supreme-court/timeline', icon: 'history' }
 				]
 			},
@@ -345,8 +346,9 @@ export const navigationSections: NavigationSection[] = [
 				line: 'District courts, courts of appeals, the Court of Claims and others.',
 				picture: { src: '/pictures/courts-and-cases/federal-courts.jpg', alt: '', width: 720, height: 400, credit: 'Robert T. Matsui United States Courthouse, Sacramento, California, photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011634780' },
 				links: [
-					{ label: 'Opinions', link: '/stats/federal-court-opinions', icon: 'file-text', count: 'federal-court-opinions' },
-					{ label: 'Cases', link: '/stats/other-court-cases', icon: 'folder', count: 'other-court-cases' },
+					{ label: 'Opinions', link: '/cases/federal-courts', icon: 'file-text', count: 'federal-court-opinions' },
+					{ label: 'Cases', link: '/cases/other-courts', icon: 'folder', count: 'other-court-cases' },
+					{ label: 'Argument Recordings', link: '/cases/appeals-court-recordings', icon: 'archive', count: 'appeals-court-recordings' },
 					{ label: 'Courts', link: courtsOfKind('courts-federal'), icon: 'building', count: 'courts-federal' }
 				]
 			},
@@ -355,11 +357,11 @@ export const navigationSections: NavigationSection[] = [
 				line: 'Appeals and final decisions made inside federal agencies.',
 				picture: { src: '/pictures/federal-law/agencies.jpg', alt: '', width: 720, height: 400, credit: 'Department of the Interior headquarters, Washington, D.C., photograph by Carol M. Highsmith, between 1980 and 2006. Carol M. Highsmith Archive, Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2011634641' },
 				links: [
-					{ label: 'Interior Board of Indian Appeals', link: '/stats/interior-board-of-indian-appeals', icon: 'scale', count: 'interior-board-of-indian-appeals' },
-					{ label: 'Interior Board of Land Appeals', link: '/stats/interior-board-of-land-appeals', icon: 'land-plot', count: 'interior-board-of-land-appeals' },
-					{ label: 'Interior Department Decisions', link: '/stats/interior-decisions', icon: 'landmark', count: 'interior-decisions' },
-					{ label: 'Indian Claims Commission', link: '/stats/indian-claims-commission', icon: 'gavel', count: 'indian-claims-commission' },
-					{ label: 'Gaming Commission Decisions', link: '/stats/national-indian-gaming-commission?national-indian-gaming-commission.detail=Commission+final+decision', icon: 'dices', count: 'gaming-commission-final-decisions' }
+					{ label: 'Interior Board of Indian Appeals', link: '/cases/indian-appeals', icon: 'scale', count: 'interior-board-of-indian-appeals' },
+					{ label: 'Interior Board of Land Appeals', link: '/cases/land-appeals', icon: 'land-plot', count: 'interior-board-of-land-appeals' },
+					{ label: 'Interior Department Decisions', link: '/cases/interior-decisions', icon: 'landmark', count: 'interior-decisions' },
+					{ label: 'Indian Claims Commission', link: '/cases/indian-claims-commission', icon: 'gavel', count: 'indian-claims-commission' },
+					{ label: 'Gaming Commission Decisions', link: '/laws/gaming-commission?kind=commission-final-decision', icon: 'dices', count: 'gaming-commission-final-decisions' }
 				]
 			},
 			{
