@@ -79,7 +79,8 @@
 
 	// ---- Where the reader is ----
 	const family = $derived(page.data.family as PageFamily | undefined);
-	const currentSection = $derived(navigationSectionOf(path));
+	// A page can name its section where its address would place it in another (see SectionBar).
+	const currentSection = $derived(navigationSections.find((section) => section.key === (page.data.navigationSection as string | undefined)) ?? navigationSectionOf(path));
 	// The Workspace, for people with access to it, and the Account pages, as places of their own, for the phone Menu sheet.
 	const access = new WorkspaceAccess();
 	const workspace = $derived(workspaceSection(access.pages));

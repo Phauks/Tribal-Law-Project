@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216050402/https://www.lummi-nsn.gov/userfiles/994_Title6ACriminalTrafficCodeLIBCResolution2022-031.pdf
+  captured: '2026-12-16'

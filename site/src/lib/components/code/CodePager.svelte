@@ -22,10 +22,10 @@
 	{:else}
 		<nav class="pager-cards no-print" aria-label="Previous and next">
 			{#if previous}
-				<a class="previous" href={previous.link} rel="prev"><small><ChevronLeft size={14} aria-hidden="true" />Previous</small><span><strong>{previous.number}</strong> {previous.heading}</span></a>
+				<a class="previous" href={previous.link} rel="prev"><small><ChevronLeft size={14} aria-hidden="true" />Previous</small><span><strong>{previous.number}</strong> {previous.heading}{#if previous.where}{' '}<em>({previous.where})</em>{/if}</span></a>
 			{:else}<span></span>{/if}
 			{#if next}
-				<a class="next" href={next.link} rel="next"><small>Next<ChevronRight size={14} aria-hidden="true" /></small><span><strong>{next.number}</strong> {next.heading}</span></a>
+				<a class="next" href={next.link} rel="next"><small>Next<ChevronRight size={14} aria-hidden="true" /></small><span><strong>{next.number}</strong> {next.heading}{#if next.where}{' '}<em>({next.where})</em>{/if}</span></a>
 			{/if}
 		</nav>
 	{/if}
@@ -86,6 +86,12 @@
 
 	.pager-cards strong {
 		color: var(--color-link);
+	}
+
+	.pager-cards em {
+		color: var(--color-ink-muted);
+		font-size: 0.85em;
+		font-style: normal;
 	}
 
 	.pager-cards .next {

@@ -9,13 +9,21 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 BASE = 'https://mca.legmt.gov/bills/mca/'
 LAW = re.compile(r'Ch\. (\d+), (?:Sp\. )?L\. (\d{4})')
 # Court rules printed in the code have no section number; their pages are numbered by title, chapter, part and rule (rule 65.1 is 0651).
 RULES = {'0250-0190': 'Mont. Unif. Dist. Ct. R.', '0250-0200': 'Mont. R. Civ. P.', '0250-0210': 'Mont. R. App. P.', '0260-0100': 'Mont. R. Evid.'}
 RULE_NUMBER = re.compile(r'^(\d{4}-\d{4})-\d{4}-(\d{4})$')
+
+
+def name_case(text: str) -> str:
+    if text != text.upper():
+        return text.strip()
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.strip().rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
 def text_of(fragment: str) -> str:
@@ -83,12 +91,26 @@ class Montana(State):
             # Numbers held open ("through 1-1-213 reserved"), and pages that say a number or rule has no text.
             if re.match(r'^(?:(?:(?:through|and) \S+ )?reserved$|Not codified|\*+\s*No Montana Rules?\b)', heading, re.I) or not body.strip():
                 status = 'reserved'
+            lines = [line for content in contents for line in paragraphs(content) if line]
+            if lines and body:
+                at = lines[0].find(body[:30])
+                lines = ([lines[0][at:]] if at >= 0 else []) + lines[1:]
+            levels = []
+            for key in ('title', 'chapter', 'part'):
+                found = re.match(r'^(TITLE|CHAPTER|PART)\s+([0-9A-Z.]+?)\.\s*(.*)$', titles.get(key, ''), re.I)
+                if found:
+                    levels.append([found.group(1).title(), found.group(2), name_case(found.group(3))])
             laws = LAW.findall(history_text)
             enacted = laws[0] if laws else None
             yield Section(number=number, heading=heading, text=body, url=url, title='-'.join(number.split('-')[:2]),
                           title_name=' / '.join(titles[key].title() for key in ('title', 'chapter', 'part') if key in titles),
                           history=history_text, status=status, act=f'{enacted[1]}-{enacted[0]}' if enacted else '',
-                          enacted=[int(enacted[1])] if enacted else None)
+                          enacted=[int(enacted[1])] if enacted else None, lines=lines, path=levels)
+
+    REFERENCE = (r'\b(\d+-\d+-\d+)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def short_citation(self, number: str) -> str:
         match = RULE_NUMBER.match(number)

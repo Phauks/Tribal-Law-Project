@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://codes.ohio.gov/ohio-revised-code'
 
@@ -55,6 +55,11 @@ class Ohio(State):
         failed = self.download_all((f'{SITE}/chapter-{chapter}', raw / 'chapters' / f'{chapter}.html') for _title, chapter, _name in chapters)
         print(f'OH: {len(chapters)} chapters, {len(failed)} failed', *failed[:10])
 
+    REFERENCE = (r'\bsections? (\d+\.\d+[0-9A-Za-z]*)\b', SITE + '/section-{number}')
+
+    def printed_label(self, number: str) -> str:
+        return f'Section {number}'
+
     def parse(self, raw: Path) -> Iterator[Section]:
         for title, chapter, chapter_name in (line.split('\t') for line in (raw / 'chapters.txt').read_text().splitlines()):
             path = raw / 'chapters' / f'{chapter}.html'
@@ -67,13 +72,17 @@ class Ohio(State):
                 chunk = page[head.end():heads[index + 1].start() if index + 1 < len(heads) else len(page)]
                 body = re.search(r'<section class="laws-body">(.*?)(?:<div class="laws-notice">|</section>)', chunk, re.S)
                 text = text_of(body.group(1)) if body else ''
+                lines = [line for line in paragraphs(body.group(1)) if line] if body else []
+                title_match = re.match(r'^Title (\d+)\s*\|\s*(.*)$', title)
+                path = ([['Title', title_match.group(1), title_match.group(2)]] if title_match else [[title, '', title]]) + [['Chapter', chapter, chapter_name]]
                 info = {text_of(label).rstrip(':'): text_of(value) for label, value in
                         re.findall(r'<div class="label">(.*?)</div>\s*<div class="value">(.*?)</div>', chunk, re.S)}
                 history = '; '.join(f'{label}: {value}' for label, value in info.items() if label in ('Effective', 'Latest Legislation'))
                 heading = text_of(head.group(2)).rstrip('.').strip()
                 status = 'repealed' if re.match(r'^(?:Repealed|Expired|Renumbered|Transferred)\b', heading or text, re.I) and len(text) < 300 else ('live' if text else 'reserved')
                 yield Section(number=number, heading=heading, text=text, url=f'{SITE}/section-{number}', title=chapter,
-                              title_name=f'{title} / Chapter {chapter}: {chapter_name}', history=history, status=status)
+                              title_name=f'{title} / Chapter {chapter}: {chapter_name}', history=history, status=status,
+                              lines=lines, path=path)
 
 
 ADAPTER = Ohio()

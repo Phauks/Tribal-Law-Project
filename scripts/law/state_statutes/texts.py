@@ -42,6 +42,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adapters
 import core
+import outline
 
 sys.path.insert(0, str(core.ROOT / 'scripts' / 'captures'))
 import capture_index
@@ -187,8 +188,14 @@ EDITORS_NOTE = re.compile(r"\[(?:Editor['’]s note:|See Note\b)[^\]]*\]\s*", re
 
 def text_of_section(adapter, section: core.Section) -> str:
     heading = section.heading.strip().rstrip('.').strip()
-    body = EDITORS_NOTE.sub('', section.text).strip()
-    lines = [f'{adapter.short_citation(section.number)}. {heading}.' if heading else f'{adapter.short_citation(section.number)}.', '', body]
+    # A code that prints no catchlines names each record by its citation; the text heads with the number alone, as printed.
+    if getattr(adapter, 'NO_CATCHLINES', False) or heading == adapter.short_citation(section.number).rstrip('.').strip():
+        heading = ''
+    # The section's paragraphs apart, as the code prints them, when the adapter keeps them (a blank line between each).
+    paragraphs = [EDITORS_NOTE.sub('', line).strip() for line in section.lines] if section.lines else []
+    body = '\n\n'.join(line for line in paragraphs if line) or EDITORS_NOTE.sub('', section.text).strip()
+    label = adapter.printed_label(section.number)
+    lines = [f'{label}. {heading}.' if heading else f'{label}.', '', body]
     if section.history.strip():
         lines += ['', f'History: {section.history.strip()}']
     return '\n'.join(lines) + '\n'
@@ -276,7 +283,7 @@ def index_row(adapter, record: dict, key: str, body: bytes, link: str) -> dict:
     return row
 
 
-def run(state: str, work_root: Path, full: bool, skip_fetch: bool) -> int:
+def run(state: str, work_root: Path, full: bool, skip_fetch: bool, upload: bool = True) -> int:
     adapter = adapters.load(state)
     code = adapter.STATE.lower()
     work = work_root / code
@@ -317,7 +324,10 @@ def run(state: str, work_root: Path, full: bool, skip_fetch: bool) -> int:
         key = f'{FOLDER}/{code}/{record_key}.txt'
         texts[key] = body
         rows.append(index_row(adapter, by_key[record_key], key, body, section.url or by_key[record_key]['link']))
-    problems = upload_all(adapter.STATE, texts, log) if texts else {}
+    if full:
+        written = outline.write(adapter.STATE, outline.build(adapter, sections, by_key))
+        log(f'{adapter.STATE}: outline written to {written.relative_to(core.ROOT)}')
+    problems = upload_all(adapter.STATE, texts, log) if texts and upload else {}
     checked = [row for row in rows if row['key'] not in problems]
     (work / 'rows.json').write_text(json.dumps(checked, ensure_ascii=False, indent=0))
     missing = sorted(set(by_key) - set(found))
@@ -325,6 +335,20 @@ def run(state: str, work_root: Path, full: bool, skip_fetch: bool) -> int:
     log(f"{adapter.STATE}: {len(sections)} sections parsed; {len(records)} records, {len(found)} matched "
         f"({', '.join(f'{name} {count}' for name, count in sorted(counts.items())) or 'all by key'}); "
         f"{len(checked)} stored and checked, {len(problems)} upload problems{' (' + '; '.join(list(problems.values())[:3]) + ')' if problems else ''}")
+    return 0 if not problems else 1
+
+
+def upload_written(state: str, work_root: Path) -> int:
+    """Send the texts a `run --no-upload` wrote (on GitHub, say) to the bucket, and keep only the checked rows for `index`."""
+    adapter = adapters.load(state)
+    code = adapter.STATE.lower()
+    work = work_root / code
+    rows = json.loads((work / 'rows.json').read_text())
+    texts = {row['key']: (work / 'texts' / row['key'].rsplit('/', 1)[1]).read_bytes() for row in rows}
+    problems = upload_all(adapter.STATE, texts, print)
+    checked = [row for row in rows if row['key'] not in problems]
+    (work / 'rows.json').write_text(json.dumps(checked, ensure_ascii=False, indent=0))
+    print(f'{adapter.STATE}: {len(checked)} stored and checked, {len(problems)} upload problems', *list(problems.values())[:3])
     return 0 if not problems else 1
 
 
@@ -354,16 +378,19 @@ def status() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('step', choices=['run', 'index', 'status'])
+    parser.add_argument('step', choices=['run', 'upload', 'index', 'status'])
     parser.add_argument('state', nargs='?', help='two-letter code, such as WA (run only)')
     parser.add_argument('--work', type=Path, default=WORK, help='where downloads and texts go (not in git)')
     parser.add_argument('--full', action='store_true', help='read the whole code, not only the entries the records need')
     parser.add_argument('--skip-fetch', action='store_true', help='parse what is already downloaded')
+    parser.add_argument('--no-upload', action='store_true', help='write the texts and outline only (a GitHub run, which has no bucket keys)')
     args = parser.parse_args()
+    if args.step in ('run', 'upload') and not args.state:
+        parser.error(f'{args.step} needs a state')
     if args.step == 'run':
-        if not args.state:
-            parser.error('run needs a state')
-        return run(args.state, args.work, args.full, args.skip_fetch)
+        return run(args.state, args.work, args.full, args.skip_fetch, upload=not args.no_upload)
+    if args.step == 'upload':
+        return upload_written(args.state, args.work)
     if args.step == 'index':
         return index(args.work)
     return status()

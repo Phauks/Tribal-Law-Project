@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217021514/https://jamestowntribe.org/wp-content/uploads/2025/01/Title_09_Hunting-Code-As-Amended-by-TC-on-1-22-25.pdf
+  captured: '2026-12-17'

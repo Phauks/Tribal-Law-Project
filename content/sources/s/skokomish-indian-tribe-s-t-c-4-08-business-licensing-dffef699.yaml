@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217180012/http://www.skokomish.org/wp-content/uploads/2021/02/S-T-C-4-08-Skokomish-Business-Licensing-Ordinance.pdf
+  captured: '2026-12-17'
