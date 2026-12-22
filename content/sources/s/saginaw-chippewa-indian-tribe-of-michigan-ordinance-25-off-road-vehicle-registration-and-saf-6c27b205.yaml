@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217173220/https://www.sagchip.org/BusinessRegulations/pdf/2020/Ordinance%2025%20Off%20Road%20Vehicle%20Registration%20and%20Safety%20Act.pdf
+  captured: '2026-12-17'

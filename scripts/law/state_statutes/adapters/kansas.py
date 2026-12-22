@@ -11,11 +11,23 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://ksrevisor.gov'
 LAW = re.compile(r'L\. (\d{4}), ch\. (\d+)')
 GONE = re.compile(r'^\[?\s*(?:Repealed|Transferred|Expired|Reserved|Renumbered|Obsolete|Omitted|Superseded)\b', re.I)
+
+
+def level_of(label: str) -> list[str]:
+    """["Article", "5", "Name"] from the chapter page's "Article 5.—NAME" (or "Chapter 74.—NAME")."""
+    match = re.match(r'^(Chapter|Article)\s+([0-9a-zA-Z]+)\.?\s*[-—–.:]*\s*(.*)$', label.strip())
+    if not match:
+        return []
+    name = match.group(3).strip().rstrip('.')
+    if name == name.upper():
+        small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+        name = ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(name.lower().split()))
+    return [match.group(1), match.group(2), name]
 
 
 def text_of(fragment: str) -> str:
@@ -39,6 +51,12 @@ class Kansas(State):
                    'Kickapoo township', 'Kickapoo Township', 'Kansas City', 'Osage City', 'city of Ottawa', 'City of Ottawa', 'Ottawa University',
                    'Arkansas City', 'Cheyenne Bottoms', 'Indian Hills', 'Indian Creek')
     WORKERS = 10
+
+    REFERENCE = (r'\bK\.S\.A\. (?:\d{4} Supp\. )?(\d+[a-z]?-\d+[a-z0-9]*)\b', '')
+    UNIT = ('Article',)
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -93,7 +111,8 @@ class Kansas(State):
             if number in seen:
                 continue
             seen.add(number)
-            common = dict(number=number, url=row['url'], title=row['chapter'], title_name=row['title_name'])
+            path = [level for level in (level_of(part) for part in row['title_name'].split(' / ')) if level]
+            common = dict(number=number, url=row['url'], title=row['chapter'], title_name=row['title_name'], path=path)
             heading = row['heading'].rstrip('.').strip()
             if GONE.match(heading):
                 yield Section(heading=heading, text='', status='repealed', **common)
@@ -110,11 +129,12 @@ class Kansas(State):
                 heading = text_of(caption.group(1)).rstrip('.').strip() or heading
             body = re.sub(r'<span class="(?:stat_number|stat_caption)">.*?</span>', ' ', body, flags=re.S)
             text = text_of(body)
+            lines = [line for line in paragraphs(body) if line]
             status = 'repealed' if GONE.match(text) and len(text) < 300 else ('reserved' if not text else 'live')
             # Only a session law at the head of the history line is the enactment ("G.S. 1868, ch. 25, § 1; L. 1911 ..." names amendments).
             law = LAW.match(history.split(';')[0].strip())
             yield Section(heading=heading, text=text, history=history, status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '',
-                          enacted=[int(law.group(1))] if law else None, **common)
+                          enacted=[int(law.group(1))] if law else None, lines=lines, **common)
 
 
 ADAPTER = Kansas()

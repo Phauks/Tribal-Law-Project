@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 DUMP = 'https://downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip'
 DISPLAY = 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml'
@@ -70,6 +70,15 @@ def text_of(fragment: str) -> str:
 def split_number(number: str) -> tuple[str, str]:
     code, section = number.split(':', 1)
     return code, section
+
+
+def name_case(text: str) -> str:
+    """"GENERAL PROVISIONS" -> "General Provisions"; a name already in mixed case is kept."""
+    if text != text.upper():
+        return text.strip()
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.strip().rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
 class California(State):
@@ -150,11 +159,20 @@ class California(State):
             seen.add((code, number))
             item = chosen[(code, number)]
             content_path = law / item['content']
-            text = text_of(content_path.read_text(errors='replace')) if item['content'] and content_path.exists() else ''
+            content = content_path.read_text(errors='replace') if item['content'] and content_path.exists() else ''
+            text = text_of(content)
+            lines = [line for line in paragraphs(content) if line]
             parts = treepath.split('.') if treepath else []
             names = [headings.get((code, '.'.join(parts[:depth])), '') for depth in range(1, len(parts) + 1)]
             names = [name for name in names if name]
             code_name = CODES[code][0]
+            levels = [['Code', '', code_name]]
+            for name in names:
+                found = re.match(r'^(DIVISION|PART|TITLE|CHAPTER|ARTICLE|SUBDIVISION|SUBPART|SUBTITLE|SUBCHAPTER|SUBARTICLE)\s+([0-9A-Za-z.]+?)\.?\s+(.*)$', name, re.I)
+                if found:
+                    levels.append([found.group(1).title(), found.group(2), name_case(found.group(3))])
+                else:
+                    levels.append(['Part', '', name_case(name)])
             title_name = ' / '.join([code_name] + names[-2:])
             history = re.sub(r'\s+', ' ', item['history']).strip().strip('()').strip()
             added = re.match(r'(?:Added|Enacted) by Stats\. (\d{4}), Ch\. (\d+)', history)
@@ -165,7 +183,16 @@ class California(State):
                           url=f'{DISPLAY}?lawCode={code}&sectionNum={number}.', title=f'{code}:{".".join(parts[:3])}',
                           title_name=title_name, history=history, status=status,
                           act=f"{item['year']}-{item['chapter']}" if item['year'] and item['chapter'] else '',
-                          enacted=[int(added.group(1))] if added else None)
+                          enacted=[int(added.group(1))] if added else None, lines=lines, path=levels)
+
+    # The codes print no catchlines: each record is named by its citation, and the text heads with the number alone.
+    NO_CATCHLINES = True
+
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return split_number(number)[1]
 
     def short_citation(self, number: str) -> str:
         code, section = split_number(number)

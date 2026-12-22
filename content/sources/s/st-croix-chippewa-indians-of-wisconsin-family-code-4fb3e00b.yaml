@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217183118/https://stcroixojibwe-nsn.gov/wp-content/uploads/2026/07/Resolution-No.-05.24.2022.05-Adoption-of-Amendments-to-the-_St.-Croix-Chippewa-Indians-of-Wisconsin-Title-8-Chapter-3-Indinawemaaganidog-Inaakonigewin-Family-Code.pdf
+  captured: '2026-12-17'

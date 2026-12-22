@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217201312/https://static1.squarespace.com/static/5a8452f8a803bb49cba6e193/t/623c947bfb00016cebb62b79/1648137339503/2022+Listening+Session+Amendment+Comparison+Chart+-+Election+Ordinance.pdf
+  captured: '2026-12-17'

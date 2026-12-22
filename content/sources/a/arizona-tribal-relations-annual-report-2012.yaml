@@ -43,3 +43,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260122151402/https://gotr.azgovernor.gov/file/7185/download?token=40k_xFKz
+  captured: '2026-01-22'

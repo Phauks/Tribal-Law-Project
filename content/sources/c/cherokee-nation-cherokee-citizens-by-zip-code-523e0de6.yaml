@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215225020/https://www.cherokee.gov/media/yadncrxs/cherokee-citizens-by-zip-code-for-reservation-and-contiguous-counties-2026.pdf
+  captured: '2026-12-15'

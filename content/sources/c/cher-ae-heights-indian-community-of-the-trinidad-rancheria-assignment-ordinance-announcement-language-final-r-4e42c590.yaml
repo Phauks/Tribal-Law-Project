@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261215224914/https://trinidad-rancheria.org/wp-content/uploads/2023/12/Announcement-Language-Final-Review-and-Approval.docx
+  captured: '2026-12-15'

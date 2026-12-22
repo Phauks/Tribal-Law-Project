@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260114134546/https://millelacsband.com/media/pages/government/tribal-register/constitution-and-band-statutes/736f43de62-1641999881/2021-laws-and-rules-supplement.pdf
+  captured: '2026-01-14'

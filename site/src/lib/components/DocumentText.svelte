@@ -52,7 +52,7 @@
 	import CopyHash from './CopyHash.svelte';
 	import PdfViewer from './PdfViewer.svelte';
 	import { pinpointCitation, pageSpan, type DocumentFile, type ReadingAnswer } from '#lib/document-text.ts';
-	import { readingText } from '#lib/reading-text.ts';
+	import { linkReferences, markSubsections, readingText, type SectionReferences } from '#lib/reading-text.ts';
 	import { linkSigners } from '#lib/text-links.ts';
 
 	interface Props {
@@ -82,9 +82,13 @@
 		fallback?: Snippet;
 		/** A body of the page's own inside the card, such as a case's opinions. */
 		children?: Snippet;
+		/** A statute's text: its subsections step in as the code prints them (src/lib/reading-text.ts, markSubsections). */
+		subsections?: boolean;
+		/** A state statute's references to other sections of its code, linked (linkReferences). */
+		references?: SectionReferences;
 	}
 
-	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children }: Props = $props();
+	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children, subsections = false, references }: Props = $props();
 
 	/** A text longer than this many words shows its first part, with a button for the rest. */
 	const longText = 600;
@@ -111,7 +115,7 @@
 	let cite = $state<{ top: number; left: number; quote: string; first?: string; last?: string; link: string; open: boolean; copied: boolean }>();
 
 	const isText = $derived(file?.shown === 'text' || file?.shown === 'page');
-	const html = $derived(reading ? linkSigners(reading.html, signers) : '');
+	const html = $derived(reading ? (subsections ? linkReferences(markSubsections(linkSigners(reading.html, signers)), references) : linkSigners(reading.html, signers)) : '');
 	const clipped = $derived(Boolean(reading && reading.words > longText && !wholeShown));
 	const pagesLabel = $derived(file?.pages ?? (pdfPages || undefined));
 	const toolbar = $derived(Boolean(file && !children && isText && (file.scan || reading?.printedLines)) || Boolean(file && (isText || children)));
@@ -413,9 +417,11 @@
 					<span class="format" title="The file’s format">{file.extension}</span>
 					<span>{#if pagesLabel}{pagesLabel.toLocaleString('en-US')} {pagesLabel === 1 ? 'page' : 'pages'}{' · '}{/if}{file.size}</span>
 					{#if file.captured}<span class="captured">Copy made {file.captured}</span>{/if}
+					{#if file.trust.kind !== 'extract'}
 					<span class="review-badge trust" class:review-badge-verified={file.trust.verified} title={file.trust.detail}
 						>{#if file.trust.verified}<BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />{:else}<Clock size={14} strokeWidth={2} aria-hidden="true" />{/if}{file.trust.label}<span class="visually-hidden">: {file.trust.detail}</span></span
 					>
+					{/if}
 				</span>
 				<span class="card-tools no-print">
 					<button type="button" class="card-tool" class:on={findOpen} aria-pressed={findOpen} aria-label="Find in this document" title="Find in this document" onclick={toggleFind}><Search size={18} strokeWidth={2} aria-hidden="true" /></button>
@@ -431,7 +437,7 @@
 									{#if file.fromScan}
 										<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 									{:else}
-										<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 									{/if}
 								</a>
 								{#if file.scan}
@@ -871,6 +877,42 @@
 
 	.reading-text :global(p) {
 		margin: 0 0 var(--space-3);
+	}
+
+	/* A statute's subsections step in by depth (markSubsections); its heading and history line read as in the code. */
+	.reading-text :global(p.subsection) {
+		margin-left: calc(var(--subsection-step, 1.75em) * var(--depth, 1));
+	}
+
+	.reading-text :global(p.subsection[data-depth='1']) {
+		--depth: 1;
+	}
+
+	.reading-text :global(p.subsection[data-depth='2']) {
+		--depth: 2;
+	}
+
+	.reading-text :global(p.subsection[data-depth='3']) {
+		--depth: 3;
+	}
+
+	.reading-text :global(p.subsection[data-depth='4']) {
+		--depth: 4;
+	}
+
+	.reading-text :global(p.subsection[data-depth='5']),
+	.reading-text :global(p.subsection[data-depth='6']) {
+		--depth: 5;
+	}
+
+	.reading-text :global(p.section-head) {
+		font-weight: var(--font-weight-bold, 700);
+	}
+
+	.reading-text :global(p.section-history) {
+		margin-top: 1em;
+		color: var(--color-ink-muted);
+		font-size: 0.92em;
 	}
 
 	.reading-text :global(h3),

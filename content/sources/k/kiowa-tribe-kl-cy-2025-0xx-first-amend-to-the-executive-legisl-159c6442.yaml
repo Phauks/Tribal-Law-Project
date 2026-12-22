@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216023522/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2025-0XX%20First%20Amend%20to%20The%20Executive%2C%20Legislative%2C%20and%20Judicial%20Contracting%20Authority%20Act%20of%202018%20%209.12.2025%20CDeLaune.pdf
+  captured: '2026-12-16'

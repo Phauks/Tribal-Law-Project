@@ -19,6 +19,7 @@ class State:
     NAME = ''           # "Washington"
     CODE_NAME = ''      # the code's name as the citation's container: "Revised Code of Washington"
     CODE_SHORT = ''     # the Indigo Book abbreviation: "Wash. Rev. Code"
+    CODE_TITLE = ''     # the code's name as its own pages give it, where that differs from CODE_NAME: "Delaware Code"
     AUTHOR = ''         # "Washington State Legislature"
     EDITION = 0         # the year of the edition read, for the Indigo Book citation
     RETRIEVED = ''      # the date the code was read, YYYY-MM-DD
@@ -29,6 +30,10 @@ class State:
     HELD: dict[str, str] = {}           # section number -> key of a record kept as it is, when its key differs from key()
     CITE_VOLUME = False  # put the title in citation.volume (codes cited by title, like Oklahoma's)
     WORKERS = 6          # parallel downloads: keep it polite
+    UNIT: tuple[str, ...] = ('Chapter',)  # the level whose sections the site's side column lists together (outline.py)
+    # How the code's text cites its own sections, for links on the section's page: a pattern whose first group is the
+    # section's number as the outline keeps it, and the official page of a number ("{number}"). Empty: no links.
+    REFERENCE: tuple[str, str] = ('', '')
 
     def fetch(self, raw: Path) -> None:
         """Download the official code into `raw`. Re-running skips files already there."""
@@ -40,6 +45,15 @@ class State:
 
     def short_citation(self, number: str) -> str:
         return f'{self.CODE_SHORT} § {number}'
+
+    def section_label(self, number: str) -> str:
+        """The section as its code's outline shows it: "§ 25.25.101". A code cited by title shows the section alone ("§ 5411")."""
+        return f'§ {number}'
+
+    def printed_label(self, number: str) -> str:
+        """The section's number as the official site prints it over the section's text, which heads our copy: "Sec. 25.25.101", "§ 5411".
+        An adapter that does not keep the code's line breaks yet keeps the citation, as its stored copies have it."""
+        return self.short_citation(number)
 
     def key(self, number: str) -> str:
         return f"{self.KEY_PREFIX}-{re.sub(r'[^a-z0-9]+', '-', number.lower()).strip('-')}"

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261220011549/https://www.temoaktribe.com/forms_and_documents/government/Corporate%20Charter%20of%20the%20Te-Moak%20Bands%20of%20Western%20Shoshone%20Indians%20of%20the%20State%20of%20Nevada.pdf
+  captured: '2026-12-20'
