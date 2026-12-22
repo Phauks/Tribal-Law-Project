@@ -6,7 +6,7 @@
 import cessionFile from '../../../geography/land-cessions.json';
 import sheetFile from '../../../geography/royce-sheets.json';
 import tileManifest from '../../../geography/map-tiles.json';
-import { copyPath } from '../public-copies.ts';
+import { copyPagePath, copyPath } from '../public-copies.ts';
 import { nationNamesAndKinds, sources } from './content.ts';
 import { recordName } from './law-records.ts';
 import { cessionYears, tileSetNames } from './map-tile-names.ts';
@@ -17,6 +17,8 @@ export interface RoyceSheet {
 	/** The site's copy of the sheet, a JPEG the image viewer shows. */
 	image: string;
 	thumbnail: string;
+	/** The sheet's own page on the site, which shows the file with its citation, size and SHA-256 (copyPagePath). */
+	page: string;
 	/** The Library of Congress's page for the sheet. */
 	link: string;
 }
@@ -65,7 +67,7 @@ export function royceSheets(): Map<number, RoyceSheet> {
 	sheetCache ??= new Map(
 		(sheetFile.sheets as SheetEntry[])
 			.filter((sheet) => sheet.name)
-			.map((sheet) => [sheet.plate, { plate: sheet.plate, name: sheet.name ?? '', image: copyPath(sheet.image), thumbnail: copyPath(sheet.thumbnail), link: sheet.link }])
+			.map((sheet) => [sheet.plate, { plate: sheet.plate, name: sheet.name ?? '', image: copyPath(sheet.image), thumbnail: copyPath(sheet.thumbnail), page: copyPagePath(sheet.image), link: sheet.link }])
 	);
 	return sheetCache;
 }
