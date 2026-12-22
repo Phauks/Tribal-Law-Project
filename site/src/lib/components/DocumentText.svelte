@@ -526,7 +526,7 @@
 								<div class="reading-text" class:flowing={lines === 'flowing'} class:clipped>{@html html}</div>
 								{#if clipped}
 									<p class="show-whole no-print">
-										<button type="button" class="button-quiet" onclick={() => (wholeShown = true)}><ChevronDown size={16} strokeWidth={2} aria-hidden="true" />Show the whole text</button>
+										<button type="button" class="show-more-button" onclick={() => (wholeShown = true)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" />Show all {reading.words.toLocaleString('en-US')} words</button>
 									</p>
 								{/if}
 							{:else if failed}
@@ -850,7 +850,7 @@
 	.reading-text.clipped {
 		max-height: 58rem;
 		overflow: hidden;
-		mask-image: linear-gradient(to bottom, currentColor 85%, transparent);
+		mask-image: linear-gradient(to bottom, currentColor 70%, transparent);
 	}
 
 	.reading-text :global(p) {
@@ -1054,13 +1054,6 @@
 
 	.show-whole {
 		margin: var(--space-2) 0 0;
-	}
-
-	.show-whole button {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-		border-radius: 999px;
 	}
 
 	.image-holder {
