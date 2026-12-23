@@ -17,7 +17,7 @@
 	import { siteName } from '#lib';
 	import { readStored, writeStored } from '#lib/browser-storage.ts';
 	import { bibtexFile, risFile, type CitationItem } from '#lib/citation-formats.ts';
-	import { citationStyles, citePage, citeRecord, defaultCitationStyle, isCitationStyle, type CitationStyle, type CitedRecord } from '#lib/citation-styles.ts';
+	import { citationStyles, caseItemOf, citePage, citeRecord, defaultCitationStyle, isCitationStyle, type CitationStyle, type CitedRecord } from '#lib/citation-styles.ts';
 	import { copyRichText } from '#lib/clipboard.ts';
 	import { madeName, saveMade } from '#lib/downloads.ts';
 	import { pageDownloads } from '#lib/page-downloads.ts';
@@ -143,8 +143,9 @@
 		}
 	}
 
-	/** This page as one Citation Style Language item, for the citation-manager files. */
+	/** This page as one Citation Style Language item, for the citation-manager files: on a case's page the case itself, which is what a brief cites. */
 	function pageItem(): CitationItem {
+		if (record?.kind === 'case') return { id: page.url.pathname.split('/').at(-1) || 'case', ...caseItemOf(record), URL: address() };
 		const versions = page.data.versions as { content?: string } | undefined;
 		const day = (date: Date) => [[date.getFullYear(), date.getMonth() + 1, date.getDate()]];
 		return {
@@ -209,7 +210,7 @@
 			</div>
 			<div class="citations" id="cite-citations" role="tabpanel" aria-label={showFiles ? 'Files for a citation manager' : 'Citations'}>
 				{#if showFiles}
-					<p class="files-hint">This page’s citation as a file to import.</p>
+					<p class="files-hint">{record?.kind === 'case' ? 'The case’s' : 'This page’s'} citation as a file to import.</p>
 					<ul class="files">
 						{#each files as file (file.extension)}
 							<li>

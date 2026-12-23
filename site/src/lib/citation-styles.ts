@@ -78,6 +78,7 @@ export interface CitedReference {
 	'container-title'?: string;
 	volume?: string;
 	page?: string;
+	number?: string;
 	issued?: CitationItem['issued'];
 }
 
@@ -127,6 +128,22 @@ function titlePieces(page: CitedPage, italicTitle: boolean): Piece[] {
 /** The title inside quotation marks, with the period or comma inside them, as Chicago and MLA place it. */
 function quotedTitle(page: CitedPage, closing: '.' | ','): Piece[] {
 	return ['“', ...titlePieces(page, false), `${closing}”`];
+}
+
+/** A case as a Citation Style Language item, for the files citation managers import; a case with no reporter keeps its docket number. */
+export function caseItemOf(record: CitedRecord): Omit<CitationItem, 'id'> {
+	const { authority, volume, page, issued, number, 'container-title': reporter } = record.reference ?? {};
+	return {
+		type: 'legal_case',
+		title: record.name,
+		...(authority ? { authority } : {}),
+		...(reporter ? { 'container-title': reporter } : {}),
+		...(volume ? { volume } : {}),
+		...(page ? { page } : {}),
+		...(number ? { number } : {}),
+		...(issued ? { issued } : {}),
+		...(record.reference ? {} : { note: record.citation })
+	};
 }
 
 /** A citation to a page of the site in one style. */

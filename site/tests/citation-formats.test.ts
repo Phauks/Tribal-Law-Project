@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bibtexEntry, bibtexValue, risEntry, type CitationItem } from '#lib/citation-formats.ts';
+import { caseItemOf } from '#lib/citation-styles.ts';
 import { addressParts, foldLine, nationVcards, vcardText } from '#lib/vcard.ts';
 
 const register: CitationItem = {
@@ -17,6 +18,13 @@ const register: CitationItem = {
 };
 
 describe('sources as RIS and BibTeX', () => {
+	it('writes a case as a case, with its reporter and court', () => {
+		const item = { id: 'treat-v-stitt-2020', ...caseItemOf({ kind: 'case', name: 'Treat v. Stitt', citation: '473 P.3d 43 (Okla. 2020)', reference: { authority: 'Oklahoma Supreme Court', 'container-title': 'P.3d', volume: '473', page: '43', issued: { 'date-parts': [[2020, 7, 21]] } } }) };
+		const ris = risEntry(item);
+		for (const line of ['TY  - CASE', 'TI  - Treat v. Stitt', 'T2  - P.3d', 'PB  - Oklahoma Supreme Court', 'VL  - 473', 'SP  - 43', 'PY  - 2020']) expect(ris).toContain(`${line}\r\n`);
+		expect(bibtexEntry(item)).toContain('institution = {Oklahoma Supreme Court}');
+	});
+
 	it('writes a RIS record with its type, pages, dates and end tag', () => {
 		const ris = risEntry(register);
 		expect(ris.startsWith('TY  - STAT\r\n')).toBe(true);

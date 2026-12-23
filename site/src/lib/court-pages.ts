@@ -9,6 +9,8 @@
  * the pages that link a court's name to its page.
  */
 
+import { stateAbbreviations } from './court-abbreviations.ts';
+
 const ordinalWords: Record<string, string> = {
 	'1st': 'First',
 	'2d': 'Second',
@@ -29,65 +31,19 @@ const ordinalWords: Record<string, string> = {
 
 const districtParts: Record<string, string> = { N: 'Northern', S: 'Southern', E: 'Eastern', W: 'Western', C: 'Central', M: 'Middle' };
 
-const stateNames = new Set([
-	'Alabama',
-	'Alaska',
-	'Arizona',
-	'Arkansas',
-	'California',
-	'Colorado',
-	'Connecticut',
-	'Florida',
-	'Idaho',
-	'Kansas',
-	'Michigan',
-	'Minnesota',
-	'Montana',
-	'Nebraska',
-	'Nevada',
-	'New Mexico',
-	'New York',
-	'North Dakota',
-	'Oklahoma',
-	'Oregon',
-	'South Dakota',
-	'Utah',
-	'Washington',
-	'Wisconsin',
-	'Wyoming'
-]);
-
-/** "Okla." to "Oklahoma", as the Indigo Book abbreviates the states in a court's name (src/lib/server/case-citations.ts). */
-const stateAbbreviations: Record<string, string> = {
-	'Ala.': 'Alabama',
-	'Ariz.': 'Arizona',
-	'Ark.': 'Arkansas',
-	'Cal.': 'California',
-	'Colo.': 'Colorado',
-	'Conn.': 'Connecticut',
-	'Fla.': 'Florida',
-	'Kan.': 'Kansas',
-	'Mich.': 'Michigan',
-	'Minn.': 'Minnesota',
-	'Mont.': 'Montana',
-	'Neb.': 'Nebraska',
-	'Nev.': 'Nevada',
-	'N.M.': 'New Mexico',
-	'N.Y.': 'New York',
-	'N.D.': 'North Dakota',
-	'Okla.': 'Oklahoma',
-	'Or.': 'Oregon',
-	'S.D.': 'South Dakota',
-	'Wash.': 'Washington',
-	'Wis.': 'Wisconsin',
-	'Wyo.': 'Wyoming'
-};
+/** "Okla." to "Oklahoma", as the Indigo Book abbreviates the states in a court's name (src/lib/court-abbreviations.ts). */
+const stateNamed: Record<string, string> = Object.fromEntries(Object.entries(stateAbbreviations).map(([name, short]) => [short, name]));
 
 const supremeCourt = /^(?:Supreme Court of the United States|U\.S\. Supreme Court)$/;
 
 /** A court's name in one form: "9th Cir." and "U.S. Court of Appeals for the Ninth Circuit" are both "United States Court of Appeals for the Ninth Circuit". */
 export function courtName(name: string): string {
-	const text = name.trim().replace(/\s+/g, ' ');
+	// Two courts' names were recorded with a part cut off.
+	const text = name
+		.trim()
+		.replace(/\s+/g, ' ')
+		.replace(/^nited States /, 'United States ')
+		.replace(/^(United States Court of Appeals for the (?:First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Federal|District of Columbia))$/, '$1 Circuit');
 	const circuit = /^(\d{1,2}(?:st|d|nd|rd|th)|D\.C\.|Fed\.) Cir\.$/i.exec(text);
 	if (circuit) {
 		const word = ordinalWords[circuit[1].toLowerCase()];
@@ -100,18 +56,27 @@ export function courtName(name: string): string {
 	}
 	if (text === 'Fed. Cl.') return 'United States Court of Federal Claims';
 	const shortDistrict = /^([NSEWCM])\.D\. ([A-Z][A-Za-z. ]+)$/.exec(text);
-	const shortState = shortDistrict ? stateAbbreviations[shortDistrict[2]] : undefined;
+	const shortState = shortDistrict ? stateNamed[shortDistrict[2]] : undefined;
 	if (shortDistrict && shortState) return `United States District Court for the ${districtParts[shortDistrict[1]]} District of ${shortState}`;
 	const district = /^U\.S\. District Court, ([NSEWCM])\.D\. (.+)$/.exec(text);
 	if (district) return `United States District Court for the ${districtParts[district[1]]} District of ${district[2]}`;
-	const stateCourt = /^(.+) Supreme Court$/.exec(text);
-	if (stateCourt && stateNames.has(stateCourt[1])) return `Supreme Court of ${stateCourt[1]}`;
+	// A state's courts are named two ways round; the site calls them "Supreme Court of Alaska" and "Alaska Court of Appeals".
+	const stateCourt = /^(.+) Supreme Court$/.exec(text) ?? /^Supreme Court of the State of (.+)$/.exec(text);
+	if (stateCourt && Object.hasOwn(stateAbbreviations, stateCourt[1])) return `Supreme Court of ${stateCourt[1]}`;
+	const appealsCourt = /^Court of Appeals of ([A-Z][A-Za-z ]+)$/.exec(text);
+	if (appealsCourt && Object.hasOwn(stateAbbreviations, appealsCourt[1])) return `${appealsCourt[1]} Court of Appeals`;
+	if (text === 'New York State Court of Claims') return 'New York Court of Claims';
 	return text;
 }
 
 /** The part of a court's address after /courts/. */
 export function courtKey(name: string): string {
-	return courtName(name)
+	return plainCourtKey(courtName(name));
+}
+
+/** The same made from a name as it is written, for addresses used before the name was put in one form. */
+export function plainCourtKey(name: string): string {
+	return name
 		.normalize('NFD')
 		.replace(/[̀-ͯ]/g, '')
 		.toLowerCase()

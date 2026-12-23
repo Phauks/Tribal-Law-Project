@@ -456,7 +456,7 @@
 										{#if file.fromScan}
 											<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 										{:else}
-											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : file.trust.kind === 'ocr' && file.extension === '.txt' ? 'Taken by computer from the scan’s words, not checked word for word.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 										{/if}
 									</a>
 									{#if file.scan}

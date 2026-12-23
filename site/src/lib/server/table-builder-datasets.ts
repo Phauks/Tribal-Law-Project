@@ -113,7 +113,7 @@ function nationDataset(): BuilderDataset {
 			{ key: 'other-jurisdiction-laws', header: 'Other jurisdiction laws', type: 'list', value: (record) => viewWords('other-jurisdiction-laws', record) },
 			{ key: 'agreements', header: 'Agreements with states', type: 'list', value: (record) => viewWords('agreements-with-states', record) },
 			{ key: 'gaming', header: 'Gaming', type: 'list', value: (record) => viewWords('gaming', record) },
-			{ key: 'treaty-count', header: 'Treaties', type: 'number', value: (record) => count(new Set((record.treaties ?? []).map((treaty) => `${treaty.title}|${treaty.signed}`)).size) },
+			{ key: 'treaty-count', header: 'Treaties', type: 'number', value: (record) => count(new Set((record.treaties ?? []).map((treaty) => `${treaty.title}|${treaty.signed}|${treaty.statutes_at_large ?? ''}`)).size) },
 			{ key: 'land-set-aside', header: 'Land set aside by', type: 'list', value: (record) => viewWords('land-set-aside', record) },
 			{ key: 'languages', header: 'Heritage languages', type: 'list', value: (record) => viewWords('heritage-languages', record) },
 			{ key: 'memberships', header: 'Memberships', type: 'list', value: (record) => unique((record.memberships ?? []).map((fact) => fact.organization)) }
@@ -247,7 +247,7 @@ function treatyDataset(): BuilderDataset {
 	const treaties = new Map<string, { title: string; signed: string; statutes?: string; nations: string[]; nationIdentifiers: string[] }>();
 	for (const record of nations()) {
 		for (const treaty of record.treaties ?? []) {
-			const key = `${treaty.title}|${treaty.signed}`;
+			const key = `${treaty.title}|${treaty.signed}|${treaty.statutes_at_large ?? ''}`;
 			const entry = treaties.get(key) ?? { title: treaty.title, signed: treaty.signed, statutes: treaty.statutes_at_large, nations: [], nationIdentifiers: [] };
 			entry.nations.push(displayName(record.names.official));
 			entry.nationIdentifiers.push(record.id);

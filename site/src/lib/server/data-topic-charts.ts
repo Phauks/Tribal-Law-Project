@@ -150,8 +150,7 @@ const nationCharts: NationChart[] = [
 			{
 				'indian-reorganization-act': 'Indian Reorganization Act (1934)',
 				'alaska-indian-reorganization-act': 'Alaska Indian Reorganization Act (1936)',
-				'oklahoma-indian-welfare-act': 'Oklahoma Indian Welfare Act (1936)',
-				other: 'Another act'
+				'oklahoma-indian-welfare-act': 'Oklahoma Indian Welfare Act (1936)'
 			},
 			(fact) => fact.detail ?? 'Constitution adopted under the act'
 		)
@@ -453,7 +452,8 @@ const nationChartCache = new Map<string, { chart: NationChart; nations: number; 
 function nationChartData(chart: NationChart) {
 	let found = nationChartCache.get(chart.identifier);
 	if (!found) {
-		const records = nations();
+		// The Native Hawaiian community has a page beside the nations' and is not counted among them.
+		const records = nations().filter(isNativeNation);
 		const bars = chart.bars(records).map((bar) => ({ bar, members: records.filter((record) => bar.facts(record).length > 0) }));
 		const counted = new Set(bars.flatMap(({ members }) => members.map((record) => record.id)));
 		if (!chart.inOrder) bars.sort((first, second) => second.members.length - first.members.length || first.bar.label.localeCompare(second.bar.label));
@@ -466,6 +466,8 @@ function nationChartData(chart: NationChart) {
 /* Treaties, cases and opinions -------------------------------------------- */
 
 interface TreatyRow {
+	/** Its title, the day it was signed and its page in the Statutes at Large, which together name one treaty. */
+	key: string;
 	title: string;
 	signed: string;
 	statutes?: string;
@@ -479,16 +481,18 @@ let treatyCache: TreatyRow[] | undefined;
 /** Each treaty named on a nation's page, once, with every nation that names it. */
 function treaties(): TreatyRow[] {
 	if (!treatyCache) {
-		const byTitle = new Map<string, TreatyRow>();
+		const byTreaty = new Map<string, TreatyRow>();
 		for (const record of nations()) {
 			for (const fact of record.treaties ?? []) {
-				const row = byTitle.get(fact.title) ?? { title: fact.title, signed: fact.signed, statutes: fact.statutes_at_large, link: webLink(fact.kappler?.link), nations: [], facts: [] };
+				// Ten treaties of 1836 are each "Treaty with the Potawatomi", so the day signed and the page of the Statutes at Large tell them apart.
+				const treaty = [fact.title, fact.signed, fact.statutes_at_large ?? ''].join('|');
+				const row = byTreaty.get(treaty) ?? { key: treaty, title: fact.title, signed: fact.signed, statutes: fact.statutes_at_large, link: webLink(fact.kappler?.link), nations: [], facts: [] };
 				if (!row.nations.includes(record)) row.nations.push(record);
 				row.facts.push(fact);
-				byTitle.set(fact.title, row);
+				byTreaty.set(treaty, row);
 			}
 		}
-		treatyCache = [...byTitle.values()].filter((row) => /^\d{4}/.test(row.signed));
+		treatyCache = [...byTreaty.values()].filter((row) => /^\d{4}/.test(row.signed));
 	}
 	return treatyCache;
 }
@@ -695,12 +699,12 @@ export function topicChartRecords(
 		const rows = members.map((row) => {
 			const citations: CitationMark[] = [];
 			uses.citeFact(row.facts[0], 'Treaties', row.title, citations);
-			items[row.title] = {
+			items[row.key] = {
 				treaty: [{ text: row.title, href: row.link, citations }],
 				nations: row.nations.map((record) => ({ text: nationName(record), href: nationLink(record, 'treaties-heading'), citations: [] }))
 			};
 			return {
-				key: row.title,
+				key: row.key,
 				cells: {
 					treaty: { text: row.title, href: row.link },
 					signed: { text: row.signed, sortValue: row.signed },

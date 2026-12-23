@@ -379,12 +379,13 @@ function textOf(record: SourceRecord, name: string): CasePage['text'] {
 
 /** The court, reporter, volume, first page and date of a case's citation, for the Cite panel. */
 function citedParts(record: SourceRecord): CitedRecord['reference'] {
-	const { volume, page, issued } = record.citation;
+	const { volume, page, number, issued } = record.citation;
 	return {
 		authority: caseCourtName(record),
 		'container-title': record.citation['container-title'],
 		volume: volume === undefined ? undefined : String(volume),
 		page: page === undefined ? undefined : String(page),
+		number: number === undefined ? undefined : String(number),
 		issued: issued?.['date-parts'] ? { 'date-parts': issued['date-parts'] } : undefined
 	};
 }

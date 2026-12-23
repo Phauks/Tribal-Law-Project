@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { caseItem, courtAbbreviation } from '#lib/server/case-citations.ts';
+import { citationLine } from '#lib/server/record-citations.ts';
 import { caseFacts, courtDays, lawFacts } from '#lib/server/case-facts.ts';
 import { everyBoxFact, everyFullCitation } from '#lib/server/essay-library.ts';
 import { nationNamesAndKinds, sources } from '#lib/server/content.ts';
@@ -17,6 +18,25 @@ describe('case citations', () => {
 			number: 'No. 2017-1620',
 			authority: 'Fed. Cir.'
 		});
+	});
+
+	it('names the court of a state or lower federal case, less what its reporter already says', () => {
+		const line = (authority: string, reporter: string) => citationLine({ key: 'a', kind: 'state-case', citation: { type: 'legal_case', title: 'A v. B', authority, volume: '1', page: '2', 'container-title': reporter, issued: { 'date-parts': [[2020]] } } } as never);
+		expect(line('Oklahoma Supreme Court', 'P.3d')).toBe('1 P.3d 2 (Okla. 2020)');
+		expect(line('Oklahoma Supreme Court', 'Okla.')).toBe('1 Okla. 2 (2020)');
+		expect(line('Court of Appeals of New Mexico', 'N.M.')).toBe('1 N.M. 2 (Ct. App. 2020)');
+		expect(line('Court of Appeals of New Mexico', 'P.2d')).toBe('1 P.2d 2 (N.M. Ct. App. 2020)');
+		expect(line('Washington Court of Appeals', 'Wash. App. 2d')).toBe('1 Wash. App. 2d 2 (2020)');
+		expect(line('Supreme Court of Wisconsin', 'Wis. 2d')).toBe('1 Wis. 2d 2 (2020)');
+		expect(line('United States Court of Claims', 'Ct. Cl.')).toBe('1 Ct. Cl. 2 (2020)');
+		expect(line('United States Court of Claims', 'F.2d')).toBe('1 F.2d 2 (Ct. Cl. 2020)');
+		expect(line('United States Court of Appeals for the Ninth Circuit', 'F.3d')).toBe('1 F.3d 2 (9th Cir. 2020)');
+		expect(line('United States District Court for the District of Hawaii', 'F. Supp.')).toBe('1 F. Supp. 2 (D. Haw. 2020)');
+		expect(line('United States Circuit Court for the Northern District of California', 'F.')).toBe('1 F. 2 (C.C.N.D. Cal. 2020)');
+		expect(line('New York Court of Appeals', 'N.E.2d')).toBe('1 N.E.2d 2 (N.Y. 2020)');
+		expect(line('New York Supreme Court, Appellate Division', 'N.Y.S.2d')).toBe('1 N.Y.S.2d 2 (N.Y. App. Div. 2020)');
+		expect(line('Interior Board of Indian Appeals', 'IBIA')).toBe('1 IBIA 2 (2020)');
+		expect(line('Supreme Court of the United States', 'U.S.')).toBe('1 U.S. 2 (2020)');
 	});
 
 	it('prints a case heading with the court abbreviated', () => {

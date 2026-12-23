@@ -13,6 +13,7 @@
  */
 import { browsePaths, type BrowseIdentifier } from '../browse-identifiers.ts';
 import type { BrowseCollection, BrowseColumn, BrowseFacet, BrowseGrouping, BrowseItem } from '../collection-browser.ts';
+import { courtName } from '../court-pages.ts';
 import { documentTypeLabel } from '../document-types.ts';
 import { stateName } from '../nation-labels.ts';
 import { presidentTerms } from '../president-terms.ts';
@@ -305,9 +306,9 @@ const presidentRank = (name: string) => presidentTerms.findIndex((term) => term.
 
 /** A federal court's name as a list reads it: "Ninth Circuit", "District of South Dakota". */
 const shortCourt = (name: string | undefined) =>
-	name
-		?.replace(/^United States Court of Appeals for the /, '')
-		.replace(/^U\.S\. Court of Appeals for the /, '')
+	name &&
+	courtName(name)
+		.replace(/^United States Court of Appeals for the /, '')
 		.replace(/^United States District Court for the /, '')
 		.replace(/^United States /, 'U.S. ');
 const courtFacet: RecordFacet = { key: 'court', label: 'Court', of: (record, item) => [shortCourt(record?.citation.authority ?? item.detail)] };

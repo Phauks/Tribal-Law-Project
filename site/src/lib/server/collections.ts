@@ -28,6 +28,7 @@ import { courts as namedCourts } from './courts.ts';
 import { heldBackOpinionCount, tribalCourtOpinions } from './tribal-court-opinions.ts';
 import { storySummaries } from './stories.ts';
 import { buildFormCatalog } from './form-catalog.ts';
+import { courtName, isSupremeCourt } from '../court-pages.ts';
 import { copyPagePath, copyPreference, isSavedWebPage, mediaLabel, type PublicCopy } from '../public-copies.ts';
 import { isNativeNation, recognitionStatus } from './recognition-status.ts';
 import type { Holding } from '../holding.ts';
@@ -397,7 +398,8 @@ const recordingBreakdown = (items: CollectionItem[]) => [
 const territoryBreakdown = (items: CollectionItem[]) => tally(items.map((item) => item.detail ?? 'without a territory'), (territory, count) => `${count.toLocaleString('en-US')} ${territory}`);
 
 const stateOpinionTopic = 'state-court-indian-law';
-const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(stateOpinionTopic);
+/** A state court's opinion: one the scripts found, or one added by hand that names its court. */
+const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(stateOpinionTopic) || (record.kind === 'state-case' && Boolean(record.citation.authority));
 
 /** State court opinions found by scripts/caselaw/state_court_opinions.py, less those held for a privacy review. */
 const stateCourtOpinions = () =>
@@ -413,7 +415,10 @@ function heldBackStateOpinions(): number {
 }
 
 const federalOpinionTopic = 'federal-court-indian-law';
-const isFederalOpinion = (record: SourceRecord) => (record.topics ?? []).includes(federalOpinionTopic);
+/** A lower federal court's opinion: one the scripts found, or one added by hand that names a federal court ("9th Cir.", "U.S. District Court, W.D. Oklahoma"). */
+const isFederalOpinion = (record: SourceRecord) =>
+	(record.topics ?? []).includes(federalOpinionTopic) ||
+	(record.kind === 'federal-case' && !isSupremeCourt(record.citation.authority ?? '') && courtName(record.citation.authority ?? '').startsWith('United States '));
 
 /** Lower federal court opinions found by scripts/caselaw/state_court_opinions.py --courts federal, less those held for a privacy review. */
 const federalCourtOpinions = () =>

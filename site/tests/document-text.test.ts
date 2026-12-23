@@ -27,6 +27,18 @@ describe('trustOf', () => {
 		expect(trustOf({ mediaType: 'text/html', links: ['https://treaties.okstate.edu/x'] }).kind).toBe('transcription');
 	});
 
+	it('calls a nation’s own website the nation’s own, whatever its address ends in', () => {
+		const label = trustOf({ key: 'tribal-law/nation-sites/ho-chunk-nation-of-wisconsin/fb.pdf', mediaType: 'application/pdf', links: ['https://ho-chunknation.com/code.pdf'] });
+		expect(label).toMatchObject({ kind: 'official', verified: true });
+		expect(label.detail).toContain('The nation’s own published file');
+		expect(trustOf({ key: 'constitutions/x/1.pdf', mediaType: 'application/pdf', links: ['https://www.saulttribe.com/c.pdf'] }).detail).not.toContain('not the government');
+	});
+
+	it('never calls a text this site took from an official page or scan the official file', () => {
+		expect(trustOf({ key: 'state-statutes/va/a.txt', mediaType: 'text/plain', links: ['https://law.lis.virginia.gov/vacode/1/'] })).toMatchObject({ kind: 'extract', verified: false });
+		expect(trustOf({ key: 'treaties/a.txt', mediaType: 'text/plain', links: ['https://www.govinfo.gov/content/pkg/S/pdf/S.pdf#page=94'] })).toMatchObject({ kind: 'ocr', verified: false });
+	});
+
 	it('never calls a text taken from a government scan official', () => {
 		expect(trustOf({ mediaType: 'text/plain', links: ['https://www.govinfo.gov/link/statute/9/842'], derivedFrom: 'treaties/a.pdf' })).toMatchObject({ kind: 'ocr', verified: false, label: 'Text from the scan, unchecked' });
 	});

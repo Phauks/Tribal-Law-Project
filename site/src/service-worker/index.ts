@@ -583,7 +583,8 @@ async function respond(request: Request): Promise<Response> {
 	const saved = await cache.match(request, { ignoreSearch: true });
 	const refreshed = fetch(request)
 		.then(async (response) => {
-			if (await isFromThisBuild(response)) await cache.put(request, response.clone());
+			// A built page is one file whatever its address asks, so it is saved once, under its plain address.
+			if (await isFromThisBuild(response)) await cache.put(url.search && (await isBuiltFile(url.pathname)) ? url.pathname : request, response.clone());
 			return response;
 		})
 		.catch(() => /* expected: offline; the saved copy, or the offline page, answers below. */ undefined);
@@ -891,7 +892,7 @@ function saveChosen(keys: string[], port: MessagePort | undefined): Promise<void
 						await cache.put(file, response);
 					}
 					// Removed while its files were on the way.
-					if (!stillChosen.has(page.path)) for (const file of filesOf(page)) if (!precachedSet.has(file)) await cache.delete(file);
+					if (!stillChosen.has(page.path)) for (const file of filesOf(page)) if (!precachedSet.has(file)) await cache.delete(file, { ignoreSearch: true });
 				}
 				if (saving) saving.done += 1;
 				if ((saving?.done ?? 0) % 10 === 0 || queue.length === 0) reportSaving();
@@ -925,7 +926,8 @@ async function removePages(cache: Cache, pages: Iterable<CatalogPage>): Promise<
 		stillChosen.delete(page.path);
 		for (const file of filesOf(page)) {
 			changed.delete(file);
-			if (!precachedSet.has(file)) await cache.delete(file);
+			// Page data can be saved under an address with words after "?" (src/lib/address-questions.ts).
+			if (!precachedSet.has(file)) await cache.delete(file, { ignoreSearch: true });
 		}
 	}
 	await setChangedPages(cache, [...changed]);

@@ -283,12 +283,19 @@ export function chosenColumns(dataset: BuilderDataset, keys: string[] | undefine
 		.map((column) => column.key);
 }
 
+/** A column's header inside a sentence: "State" is "state", but a name such as "Public Law 280" or "IHS area" keeps its capitals. */
+export function insideSentence(header: string): string {
+	const [first, ...rest] = header.split(' ');
+	const isName = /[A-Z]/.test(first.slice(1)) || rest.some((word) => /^[A-Z]/.test(word));
+	return isName ? header : header.slice(0, 1).toLocaleLowerCase('en-US') + header.slice(1);
+}
+
 /** What the value column is called, such as "Native nations" or "Average of Words". */
 export function measureHeader(dataset: BuilderDataset, measure: BuilderMeasure): string {
 	if (measure.kind === 'rows') return capitalized(dataset.rowName[1]);
 	if (measure.kind === 'nations') return 'Nations';
 	const header = dataset.columns.find((column) => column.key === measure.column)?.header ?? measure.column;
-	return `${measure.kind === 'sum' ? 'Sum' : 'Average'} of ${header.toLocaleLowerCase('en-US')}`;
+	return `${measure.kind === 'sum' ? 'Sum' : 'Average'} of ${insideSentence(header)}`;
 }
 
 /** Measures one group of rows. */
@@ -343,7 +350,7 @@ function headerOf(dataset: BuilderDataset, key: string): string {
 /** A sentence-case title for a grouped result, such as "Native nations by state". */
 export function resultTitle(dataset: BuilderDataset, settings: BuilderSettings): string {
 	const what = settings.measure.kind === 'rows' ? capitalized(dataset.rowName[1]) : measureHeader(dataset, settings.measure);
-	const by = [settings.groupBy, settings.across].filter((key): key is string => Boolean(key)).map((key) => headerOf(dataset, key).toLocaleLowerCase('en-US'));
+	const by = [settings.groupBy, settings.across].filter((key): key is string => Boolean(key)).map((key) => insideSentence(headerOf(dataset, key)));
 	const where = Object.values(settings.filters).flatMap((filter) => [...(filter.values ?? []), ...(filter.contains ? [`“${filter.contains}”`] : [])]);
 	return `${what}${by.length > 0 ? ` by ${by.join(' and ')}` : ''}${where.length > 0 ? `: ${where.join(', ')}` : ''}`;
 }

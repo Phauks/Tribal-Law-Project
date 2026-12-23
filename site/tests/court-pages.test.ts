@@ -14,6 +14,12 @@ describe('court pages', () => {
 		expect(courtName('U.S. District Court, W.D. Oklahoma')).toBe('United States District Court for the Western District of Oklahoma');
 		expect(courtName('W.D. Okla.')).toBe('United States District Court for the Western District of Oklahoma');
 		expect(courtName('Oklahoma Supreme Court')).toBe('Supreme Court of Oklahoma');
+		expect(courtName('Illinois Supreme Court')).toBe('Supreme Court of Illinois');
+		expect(courtName('Supreme Court of the State of Hawaii')).toBe('Supreme Court of Hawaii');
+		expect(courtName('Court of Appeals of New Mexico')).toBe('New Mexico Court of Appeals');
+		// Two names recorded with a part cut off.
+		expect(courtName('nited States District Court for the District of New Mexico')).toBe('United States District Court for the District of New Mexico');
+		expect(courtName('United States Court of Appeals for the Ninth')).toBe(ninth);
 		// A Tribal court's name is left as it is.
 		expect(courtName('Navajo Nation Supreme Court')).toBe('Navajo Nation Supreme Court');
 	});
