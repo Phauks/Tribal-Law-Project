@@ -352,6 +352,10 @@ def court_title(name: str, reporter: str = "", year: int = 0) -> str:
     if found := re.match(r"^United States District Court, D\. ([A-Z][A-Za-z. ]+?)(?:, [A-Z][a-z]+ Division)?$", name):
         name = f"United States District Court for the District of {found.group(1)}"
     name = COURT_SPELLINGS.get(name, name)
+    if name.startswith("nited States "):  # volumes of 2017 to 2019 lose the first letter
+        name = f"U{name}"
+    if name == "Supreme Court of the Republic of Hawaii" and year >= 1959:  # the Republic's court sat from 1894 to 1898
+        name = "Supreme Court of Hawaii"
     if name == "United States Court of Appeals for the District of Columbia" and (year >= 1948 or reporter.startswith("F. Supp")):
         name = "United States Court of Appeals for the District of Columbia Circuit"  # its name from 1948
     if reporter.startswith("F. Supp") and name == "United States Court of Appeals for the District of Columbia Circuit":
