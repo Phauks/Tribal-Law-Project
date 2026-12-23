@@ -175,11 +175,19 @@ notes: >-
 tribes:
 - paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
     named_as: Fallon Paiute-Shoshone Tribes
-    role: subject
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 355). The Tribal Court in and for the Fallon Paiute-Shoshone Tribes and its Judge are respondents (p. 355 n. 1); Hicks is a citizen of the Tribes and the events were on their reservation.
+  not_linked:
+  - named_as: Crow Tribe
+    reason: Named only in describing the earlier case Montana v. United States.
+  - named_as: Cherokee Nation
+    reason: Named only in a footnote on Worcester v. Georgia (p. 361 n. 4).
+  - named_as: Navajo Tribal Court
+    reason: Named only in a footnote about another case (p. 364 n. 6).
 case_box:
   background: |-
     Hicks, a member of the Fallon Paiute-Shoshone Tribes, lived on the Tribes' reservation in western Nevada. Nevada game wardens suspected him of killing a California bighorn sheep off the reservation, a state crime. With warrants from both the state court and the Tribal court, they searched his home twice, a year apart. Hicks then sued the wardens in Tribal court, claiming among other things that they had violated his civil rights [@nevada-v-hicks, pp. 355-357].

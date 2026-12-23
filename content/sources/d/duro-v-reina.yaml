@@ -205,7 +205,7 @@ tribes:
 - salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
 - torres-martinez-desert-cahuilla-indians
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
     named_as: Salt River Pima-Maricopa Indian Community
@@ -215,6 +215,9 @@ nations_in_case:
     named_as: Torres-Martinez Band of Cahuilla Mission Indians
     role: subject
     note: Duro was a member.
+  not_linked:
+  - named_as: Gila River Indian Tribe of Arizona
+    reason: It is mentioned only once, in passing, in the facts (p. 679); neither the charge under review nor the decision involves it.
 case_box:
   background: |-
     Albert Duro, an enrolled member of the Torres-Martinez Band of Cahuilla Mission Indians, lived for a time on the Salt River Reservation near Scottsdale, Arizona, home of the Salt River Pima-Maricopa Indian Community, and worked for a Tribal company. In 1984 he allegedly shot and killed a 14-year-old member of the Gila River Indian Community there. After a federal murder charge was dismissed, the Community charged him in its court with illegally firing a weapon, and he challenged its jurisdiction over a nonmember [@duro-v-reina, pp. 679-681].

@@ -286,17 +286,19 @@ notes: >-
   Quote verified against the supremecourt.gov reporter-paginated PDF text only (LII text not retrieved).
   Citator check (KeyCite) pending; see research/pull-lists/2026-11-21-legal-history-westlaw.md.
 tribes:
-- navajo-nation
 - ute-mountain-ute-tribe
+- navajo-nation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
+  - nation: ute-mountain-ute-tribe
+    named_as: Ute Mountain Ute Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 596). The crime was on its reservation, the first conviction was under its code, and the court involved serves only this Tribe (p. 595 n. 1). It filed a friend-of-the-court brief (p. 594).
   - nation: navajo-nation
     named_as: Navajo Nation
     role: subject
-  - nation: ute-mountain-ute-tribe
-    named_as: Ute Mountain Ute Reservation
-    role: subject
+    note: Matched by an AI reader who read the whole case (p. 596). The petitioner and the other person involved are Navajo citizens; the Nation's own law and courts were not at issue.
 case_box:
   background: |-
     Offenses on the Ute Mountain Ute Reservation are tried in a Court of Indian Offenses. That court runs under federal regulations and applies both those regulations and Tribal law [@denezpi-v-united-states, pp. 594-596]. Merle Denezpi, a Navajo citizen, was accused of sexually assaulting another Navajo woman in Towaoc, Colorado, on the reservation. He pleaded guilty in that court to assault and battery and was sentenced to the 140 days he had served. Six months later a federal grand jury indicted him for aggravated sexual abuse under the Major Crimes Act [@denezpi-v-united-states, p. 596].

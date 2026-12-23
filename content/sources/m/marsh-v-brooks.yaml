@@ -116,10 +116,32 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 49 U.S. (8 How. 223) 223 (1850). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep049/usrep049223/usrep049223.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1850-023), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- sac-and-fox-nation
+- sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+- sac-and-fox-tribe-of-the-mississippi-in-iowa
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sac-and-fox-nation
+    named_as: the Sac and Fox Indians (the "half-breeds" of the Sac and Fox tribes)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 231-32). The Sac and Fox of the Mississippi and Missouri at the 1824 treaty; their people are today in three Sac and Fox nations.
+  - nation: sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+    named_as: the Sac and Fox Indians (the "half-breeds" of the Sac and Fox tribes)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 231-32). The Sac and Fox of the Mississippi and Missouri at the 1824 treaty; their people are today in three Sac and Fox nations.
+  - nation: sac-and-fox-tribe-of-the-mississippi-in-iowa
+    named_as: the Sac and Fox Indians (the "half-breeds" of the Sac and Fox tribes)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 231-32). The Sac and Fox of the Mississippi and Missouri at the 1824 treaty; their people are today in three Sac and Fox nations.
+  not_linked:
+  - named_as: the Cherokees
+    reason: Mentioned only for a Tennessee case on the Cherokee treaties of 1817 and 1819 (p. 232).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

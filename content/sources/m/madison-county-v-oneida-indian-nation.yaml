@@ -110,18 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 562 U.S. 42 (2011). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/562bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2010-005), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [sovereign-immunity, taxation, land]
 tribes:
 - oneida-indian-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: oneida-indian-nation
-    named_as: Oneida Indian Nation
+    named_as: Oneida Indian Nation of New York
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
-  not_linked:
-  - named_as: Oneida Indian Nation of New York
-    reason: More than one of today's nations shares this name (oneida-indian-nation, oneida-nation); which the case concerns has not been checked.
+    note: Matched by an AI reader who read the whole case (p. 42). Respondent. The caption adds "of New York"; the opinion quotes Oneida Indian Nation, Ordinance No. 0-10-1 (2010), so this is the Nation in New York, not the Oneida Nation in Wisconsin.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

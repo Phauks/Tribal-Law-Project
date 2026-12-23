@@ -110,10 +110,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 334 U.S. 717 (1948). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep334/usrep334717/usrep334717.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1947-105), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, trust]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 718). The estate was mostly Osage mineral headrights and trust funds. The Nation was not a party.
+  not_linked:
+  - named_as: Cherokee Nation
+    reason: Named only in the history of how the Osage lands were bought.
+  - named_as: Kansas Indians (Kaw)
+    reason: Named only in the wording of the 1883 deed.
+  - named_as: Sioux Indians
+    reason: Named only in discussing United States v. Rickert.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

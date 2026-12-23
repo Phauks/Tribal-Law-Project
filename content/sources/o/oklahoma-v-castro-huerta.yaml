@@ -444,11 +444,19 @@ notes: >-
 tribes:
 - cherokee-nation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
-    named_as: Cherokee Nation
+    named_as: Cherokee Nation; Cherokee Reservation
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 666). The victim is Cherokee (p. 633) and the crime was on the Cherokee Reservation (p. 666, dissent). The Nation was not a party; it filed a friend-of-the-court brief (pp. 632, 635 n. 1). The quotation is the dissent's account of the ruling below, which the Court reversed.
+  not_linked:
+  - named_as: Muscogee (Creek) Nation
+    reason: Discussed only as the nation whose reservation McGirt upheld.
+  - named_as: Choctaw, Chickasaw and Seminole Nations
+    reason: Named once, in the list of state decisions that applied McGirt to their reservations (p. 634).
+  - named_as: United Keetoowah Band of Cherokee Indians in Oklahoma; Navajo Nation
+    reason: Named as filers of friend-of-the-court briefs (p. 632); the dissent also cites the 1868 Navajo treaty as an example (p. 694).
 case_box:
   background: |-
     After *McGirt*, much of eastern Oklahoma, including most of Tulsa, was recognized as Indian country. Castro-Huerta, a non-Indian, lived in Tulsa with his family, including his 5-year-old Cherokee stepdaughter, who has cerebral palsy and is legally blind. Oklahoma convicted him of child neglect after she was found severely malnourished, and he argued that only the federal government could prosecute a non-Indian for a crime against an Indian in Indian country [@oklahoma-v-castro-huerta, pp. 633-634].

@@ -109,16 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 234 U.S. 245 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep234/usrep234245/usrep234245.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-096), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, trust]
 tribes:
-- mashpee-wampanoag-tribe
+- white-earth-band
+- minnesota-chippewa-tribe
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
-  - nation: mashpee-wampanoag-tribe
-    named_as: First Nation
-    role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+  - nation: white-earth-band
+    named_as: Chippewas of the Mississippi
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 246). The three allottees were Chippewa Indians living on the White Earth Reservation (p. 249). The Minnesota Chippewa Tribe is today's shared government that includes the White Earth Band.
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewas of the Mississippi
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 246). The three allottees were Chippewa Indians living on the White Earth Reservation (p. 249). The Minnesota Chippewa Tribe is today's shared government that includes the White Earth Band.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

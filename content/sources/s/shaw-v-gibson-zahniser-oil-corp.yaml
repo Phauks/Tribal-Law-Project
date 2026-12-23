@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 276 U.S. 575 (1928). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep276/usrep276575/usrep276575.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1927-059), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land, trust]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 577). The land was bought for a Creek citizen with his oil royalties; the Nation was not a party.
+  not_linked:
+  - named_as: Osage
+    reason: Named only in describing McCurdy v. United States, an earlier case.
+  - named_as: Five Civilized Tribes
+    reason: Named only in the title and terms of the 1908 Act, which covered all five nations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

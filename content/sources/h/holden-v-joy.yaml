@@ -111,10 +111,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 84 U.S. (17 Wall. 211) 211 (1872). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep084/usrep084211/usrep084211.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1872-015), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, trust]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Cherokee nation of Indians; the Cherokees
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 243). The land in dispute was the Cherokee Neutral Lands in Kansas, held by the Cherokee Nation after removal and given up in trust by its 1866 treaty. The opinion also goes back to the Nation before removal and its 1835 treaty.
+  not_linked:
+  - named_as: the Osage Indians
+    reason: Named only as the people who gave up the Neutral Lands in the treaty of 1825 before the Cherokee Nation bought them (pp. 213, 245).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

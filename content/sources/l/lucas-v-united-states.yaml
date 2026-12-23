@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 163 U.S. 612 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep163/usrep163612/usrep163612.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-265), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, citizenship]
+tribes:
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 614). The case turns on the Nation's adoption of its freedmen and on the jurisdiction of its courts over them. The Nation is not a party.
+  not_linked:
+  - named_as: Chickasaw Nation
+    reason: The other party to the 1866 treaty; the report notes that it declined to adopt its freedmen, but only the Choctaw Nation's citizens and courts are at issue.
+  - named_as: Cherokee
+    reason: Named only in discussing United States v. Rogers.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

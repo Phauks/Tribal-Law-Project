@@ -216,15 +216,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 564 U.S. 162 (2011). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/564bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2010-062), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [trust]
 tribes:
 - jicarilla-apache-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: jicarilla-apache-nation
     named_as: Jicarilla Apache Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 166). Respondent; it brought the trust-fund suit in 2002.
+  not_linked:
+  - named_as: Northern Cheyenne Tribe; Crow Tribe; Hoopa Valley Tribe
+    reason: Named only in describing earlier cases about conflicting federal duties (pp. 182-183).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

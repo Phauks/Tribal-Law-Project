@@ -308,10 +308,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 424 U.S. 800 (1976). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep424/usrep424800/usrep424800.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1975-059), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction, trust]
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Southern Ute Indian Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case. The opinion says only "certain Indian tribes" (p. 805) and names the Southern Ute Indian Tribe as an amicus (p. 802 n.); counsel named the two reservations at oral argument. The United States sued as trustee for the Tribe's reserved water rights; the Tribe was not itself a party in this Court.
+  - nation: ute-mountain-ute-tribe
+    named_as: Ute Mountain Ute Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case. Not named in the opinion, which says only "certain Indian tribes" (p. 805); named by counsel at oral argument as one of the two reservations whose water the United States claimed.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 162 U.S. 499 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep162/usrep162499/usrep162499.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-203), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, citizenship]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 502). The case decides how far the Cherokee courts' jurisdiction under the treaty of 1866 and the act of May 2, 1890 reached, and the status of a citizen who was a Cherokee freedman. The Nation is not a party.
+  not_linked:
+  - named_as: Choctaw
+    reason: The father of the man killed was Choctaw; nothing about the Choctaw Nation is decided.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

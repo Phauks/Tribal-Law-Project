@@ -200,11 +200,15 @@ notes: >-
 tribes:
 - native-hawaiian-community
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: native-hawaiian-community
-    named_as: Native Hawaiians
+    named_as: native Hawaiians
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 499). The case is about voting for the trustees of a state agency that serves Native Hawaiians. The Court did not decide whether Congress may treat Native Hawaiians as it does Tribes (pp. 518-519).
+  not_linked:
+  - named_as: Choctaw Nation of Oklahoma; Sac and Fox Tribe of Indians of Oklahoma; Jicarilla Apache Tribe; Mescalero Apache Tribe
+    reason: Justice Breyer cites their constitutions only as examples of how Tribes define membership (pp. 526-527).
 case_box:
   background: |-
     Hawaiʻi's constitution created the Office of Hawaiian Affairs to run programs for "native Hawaiians" and "Hawaiians", both defined by descent from the people living in the islands in 1778. Only Hawaiians could vote for its nine trustees [@rice-v-cayetano, pp. 498-499]. Harold Rice, a citizen of Hawaiʻi whose ancestors lived there before annexation but who is not descended from the 1778 population, applied in 1996 to vote in a trustee election. The State denied his application, and he sued the governor [@rice-v-cayetano, p. 510].

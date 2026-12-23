@@ -104,10 +104,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 73 U.S. (6 Wall. 83) 83 (1867). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep073/usrep073083/usrep073083.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1867-002), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, family]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- mississippi-band-of-choctaw-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: the Choctaws; the Choctaw Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 83). The Choctaw Nation in Mississippi and Alabama at the 1830 Treaty of Dancing Rabbit Creek. William Hall was a Choctaw head of a family who stayed under Article 14. Those who stayed are ancestors of the Mississippi Band of Choctaw Indians and the Jena Band; those who moved are in the Choctaw Nation of Oklahoma.
+  - nation: mississippi-band-of-choctaw-indians
+    named_as: the Choctaws; the Choctaw Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 83). The Choctaw Nation in Mississippi and Alabama at the 1830 Treaty of Dancing Rabbit Creek. William Hall was a Choctaw head of a family who stayed under Article 14. Those who stayed are ancestors of the Mississippi Band of Choctaw Indians and the Jena Band; those who moved are in the Choctaw Nation of Oklahoma.
+  not_linked:
+  - named_as: the Cherokees
+    reason: Named only to compare one article of a Cherokee treaty (p. 89).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

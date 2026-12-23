@@ -185,11 +185,17 @@ notes: >-
 tribes:
 - cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
     named_as: Cheyenne River Sioux Tribe
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 340). Not a party; it filed a friend-of-the-court brief (p. 346). The case is about the jurisdiction of its Tribal Court and the Longs are its enrolled citizens. The record's link and role are right.
+  not_linked:
+  - named_as: Creek Nation
+    reason: Named only in describing an older tax case, Buster v. Wright (p. 333).
+  - named_as: Yakima Nation
+    reason: Named only in describing Brendale (p. 333).
 case_box:
   background: |-
     Ronnie and Lila Long, members of the Cheyenne River Sioux Tribe, ran the Long Family Land and Cattle Company on the reservation. For years they borrowed from Plains Commerce Bank, a non-Indian bank located off the reservation. After loan troubles, the estate of a family member deeded fee land on the reservation to the Bank in place of foreclosure, and the Longs leased it back with an option to buy [@plains-commerce-bank-v-long-family-land-and-cattle-company, pp. 321-322]. In 1999 the Bank sold the land to non-Indians, and the Longs sued in the Cheyenne River Sioux Tribal Court. That court took jurisdiction and awarded them damages and the right to buy part of the land [@plains-commerce-bank-v-long-family-land-and-cattle-company, pp. 320, 322].

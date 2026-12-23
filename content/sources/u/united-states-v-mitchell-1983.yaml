@@ -164,10 +164,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 463 U.S. 206 (1983). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep463/usrep463206/usrep463206.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1982-140), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, sovereign-immunity, land]
+tribes:
+- quinault-indian-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: quinault-indian-nation
+    named_as: Quinault Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 210). Respondent, with 1,465 individual owners of allotments and an allottees' association. The nation is now the Quinault Indian Nation.
+  not_linked:
+  - named_as: Quileute
+    reason: Named only as a signer of the Treaty of Olympia and in the 1873 Executive Order that set the reservation aside (pp. 208, n. 4); it was not a party and the opinion does not decide anything about it.
+  - named_as: Hoh and Queets
+    reason: Named only in a footnote quoting the 1873 Executive Order (p. 208, n. 4).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

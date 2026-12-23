@@ -235,15 +235,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 391 U.S. 392 (1968). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep391/usrep391392/usrep391392.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1967-136), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [treaties, environment, jurisdiction]
 tribes:
 - puyallup-tribe-of-the-puyallup-reservation
+- nisqually-indian-tribe
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: puyallup-tribe-of-the-puyallup-reservation
     named_as: Puyallup Tribe
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 393). Petitioner in No. 247.
+  - nation: nisqually-indian-tribe
+    named_as: Nisqually Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 396). No. 319, Kautz v. Department of Game, concerned individual Nisqually fishers. The Tribe itself is not named as a party.
+  not_linked:
+  - named_as: Yakima Indians
+    reason: Named only in the discussion of the earlier Winans and Tulee cases (pp. 397-399).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

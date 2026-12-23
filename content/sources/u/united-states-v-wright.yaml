@@ -109,10 +109,15 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 229 U.S. 226 (1913). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep229/usrep229226/usrep229226.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1912-230), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Indian country in Muskogee County
+    reason: The opinion does not say which nation's land the liquor was taken to; it says only that the county had been part of the Indian Territory.
+  - named_as: Osage Indian Reservation
+    reason: Named only in the description of the Oklahoma Enabling Act.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

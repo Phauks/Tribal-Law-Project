@@ -110,10 +110,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 148 U.S. 427 (1893). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep148/usrep148427/usrep148427.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1892-161), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, trust]
+tribes:
+- cherokee-nation
+- united-keetoowah-band-of-cherokee-indians-in-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Old Settlers, or Western Cherokees
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 479), though which nation of today is meant is likely rather than certain. The Cherokees who moved west before the treaty of 1835, and their descendants. The Court says that they were not a governmental body and were paid "simply as citizens of the Cherokee Nation" (p. 479), so they are a subject here and not a government party. The Cherokee Nation is certain on the opinion; the United Keetoowah Band is added because it also descends from the western Cherokees, which is general knowledge and needs a check.
+  - nation: united-keetoowah-band-of-cherokee-indians-in-oklahoma
+    named_as: Old Settlers, or Western Cherokees
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 479), though which nation of today is meant is likely rather than certain. The Cherokees who moved west before the treaty of 1835, and their descendants. The Court says that they were not a governmental body and were paid "simply as citizens of the Cherokee Nation" (p. 479), so they are a subject here and not a government party. The Cherokee Nation is certain on the opinion; the United Keetoowah Band is added because it also descends from the western Cherokees, which is general knowledge and needs a check.
+  not_linked:
+  - named_as: Eastern Band of Cherokee Indians
+    reason: Named only in quoting the 1882 act that asked for a report on all Cherokee claims. The "Eastern Cherokees" in this case are those removed west in 1838.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

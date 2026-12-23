@@ -111,13 +111,29 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 251 U.S. 382 (1920). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep251/usrep251382/usrep251382.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1919-160), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Ute Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Ute tribe of Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 383), though which nation of today is meant is likely rather than certain. The caption names 'Ute Indians' as a defendant, but the opinion does not say where the band lived or which present Ute nation descends from it; all three Ute nations are listed.
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Ute tribe of Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 383), though which nation of today is meant is likely rather than certain. The caption names 'Ute Indians' as a defendant, but the opinion does not say where the band lived or which present Ute nation descends from it; all three Ute nations are listed.
+  - nation: ute-mountain-ute-tribe
+    named_as: Ute tribe of Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 383), though which nation of today is meant is likely rather than certain. The caption names 'Ute Indians' as a defendant, but the opinion does not say where the band lived or which present Ute nation descends from it; all three Ute nations are listed.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -890,7 +890,7 @@ class Nations:
         named, not_linked = [], []
         text = plain(caption)
         # A phrase naming a nation: "Cherokee Nation", "Menominee Tribe of Indians", "Sioux Nation of Indians", "Santa Clara Pueblo".
-        phrases = re.findall(r"((?:[A-Z][\w'’.-]*\s+){0,5}(?:Nation|Tribes|Tribe|Bands|Band|Indians|Pueblo|Community|Rancheria|Village|Reservation)(?:\s+of\s+(?:the\s+)?(?:[A-Z][\w'’.-]*\s*){1,5})?)", caption)
+        phrases = re.findall(r"((?:[A-Z][\w'’.-]*\s+){0,5}(?:Nation|Tribes|Tribe|Bands|Band|Indians|Pueblo|Community|Rancheria|Village|Reservation)\b(?:\s+of\s+(?:the\s+)?(?:[A-Z][\w'’.-]*\s*){1,5})?)", caption)
         seen = set()
         for phrase in phrases:
             phrase = re.sub(r"^(?:The|And|Of|In|Et|Al|Inc)\s+", "", phrase.strip(" ,.;"))
