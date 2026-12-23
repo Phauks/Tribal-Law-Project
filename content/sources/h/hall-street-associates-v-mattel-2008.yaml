@@ -13,6 +13,23 @@ citation:
   page: '576'
   accessed:
     date-parts: [[2026, 11, 21]]
+caption:
+  printed: "HALL STREET ASSOCIATES, L. L. C. v. MATTEL, INC."
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep552/usrep552576/usrep552576.pdf
+  checked: '2026-12-23'
+opinions:
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep552/usrep552576/usrep552576.pdf
+  checked: '2026-12-23'
+  list:
+  - kind: majority
+    justice: "David H. Souter"
+    page: 578
+  - kind: dissent
+    justice: "John Paul Stevens"
+    page: 592
+  - kind: dissent
+    justice: "Stephen G. Breyer"
+    page: 596
 original_link: https://www.law.cornell.edu/supremecourt/text/06-989
 retrieved: 2026-11-21
 archives:
@@ -28,6 +45,24 @@ court_dates:
   printed: "Argued November 7, 2007—Decided March 25, 2008"
   source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep552/usrep552576/usrep552576.pdf
   checked: '2026-11-23'
+supreme_court:
+  court: Roberts Court
+  natural_court: Roberts Court (2006-2009)
+  decision_type: majority opinion
+  vote: {majority: 6, minority: 3}
+  justices:
+  - {name: "John Paul Stevens", vote: minority, opinion: dissent}
+  - {name: "Antonin Scalia", vote: majority}
+  - {name: "Anthony M. Kennedy", vote: minority}
+  - {name: "David H. Souter", vote: majority, opinion: majority}
+  - {name: "Clarence Thomas", vote: majority}
+  - {name: "Ruth Bader Ginsburg", vote: majority}
+  - {name: "Stephen G. Breyer", vote: minority, opinion: dissent}
+  - {name: "John G. Roberts, Jr.", vote: majority}
+  - {name: "Samuel A. Alito, Jr.", vote: majority}
+  source: https://api.oyez.org/cases/2007/06-989
+  note: "Justice Scalia joined the opinion of the Court except for note 7."
+  checked: '2026-12-23'
 courtlistener:
   cluster: 145821
   citation: "552 U.S. 576"
@@ -137,28 +172,16 @@ jurisdictions:
 methods: [arbitration]
 topics: [federal-arbitration-act, judicial-review, vacatur, landmark-case]
 annotation: >-
-  Hall Street (No. 06-989, argued Nov. 7, 2007, decided Mar. 25, 2008) held that
-  the FAA's §§ 10–11 grounds are exclusive for parties seeking expedited review under
-  the FAA, so parties cannot contractually expand judicial review for legal error
-  under the Act; the syllabus adds that the Court "decides nothing about other possible
-  avenues for judicial enforcement of awards" (Held 2). The opinion holds "that §§
-  10 and 11 respectively provide the FAA's exclusive grounds for expedited vacatur
-  and modification" (552 U.S. at 584, 128 S. Ct. at 1403) but does "not purport to
-  say that they exclude more searching review based on authority outside the statute
-  as well," such as "state statutory or common law" (id. at 590, 128 S. Ct. at 1406). (project analysis) Relevant to whether a Tribal code should let parties
-  opt into broader Tribal-court review of awards, a choice that federal law forecloses
-  under the FAA but that a separate Tribal statute could permit for Tribal-court
-  enforcement.
+  A landlord and tenant, already in federal court, agreed to arbitrate and told the court to correct any legal error in the award (at 579-80). The Court held that sections 10 and 11 of the Federal Arbitration Act (FAA) list the only grounds for vacating or modifying an award under the Act's expedited procedure, and parties cannot add to them by contract (at 578, 584-89). Those grounds concern serious misconduct, not mistakes of law (at 586). The limit matters as much as the holding: the Act "is not the only way into court," and review under other law, such as state statutes or common law, is left open (at 590). The Court vacated and remanded, leaving open whether a trial court may set review terms through its own case management power (at 590-92). Justices Stevens and Kennedy, and Justice Breyer separately, would have enforced the agreement (at 592-96). The opinion speaks of federal and state courts and does not mention Tribal courts. It is the starting point for deciding who reviews an award, on what grounds, and whether a Native nation's own statute can offer more. (project analysis)
 access:
   open: true
   pull_from: [free-web]
   note: >-
-    Citation (552 U.S. 576, 128 S. Ct. 1396, 170 L. Ed. 2d 254) and pinpoints checked
-    against a Supreme Court Reporter copy that the lead author pulled on 2026-11-20.
-    The copy is kept privately for the project and is not redistributed.
+    Read in full, Dec. 23, 2026, in a Supreme Court Reporter copy (552 U.S. 576, 128 S. Ct. 1396, 170 L. Ed. 2d 254); page cites checked against the official report. The copy is kept privately for the project and is not redistributed.
 found_in:
 - 2026-11-21-united-states-dispute-resolution
-notes: Read on the original page. Citator check not yet run.
+notes: >-
+  Read in full, Dec. 23, 2026. Page cites are to U.S. Reports. The stored print has stray words at 552 U.S. 586, so quote that page from the official report. No citator result is recorded.
 nations_in_case:
   checked: '2026-11-23'
   named: []

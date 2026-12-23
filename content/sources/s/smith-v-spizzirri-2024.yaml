@@ -13,6 +13,17 @@ citation:
   page: '472'
   accessed:
     date-parts: [[2026, 11, 21]]
+caption:
+  printed: "SMITH et al. v. SPIZZIRRI et al."
+  source: https://www.supremecourt.gov/opinions/23pdf/601us2r22_o7jq.pdf
+  checked: '2026-12-23'
+opinions:
+  source: https://www.supremecourt.gov/opinions/23pdf/601us2r22_o7jq.pdf
+  checked: '2026-12-23'
+  list:
+  - kind: majority
+    justice: "Sonia Sotomayor"
+    page: 473
 original_link: https://www.law.cornell.edu/supremecourt/text/22-1218
 retrieved: 2026-11-21
 archives:
@@ -28,6 +39,23 @@ court_dates:
   printed: "Docket No. 22-1218: \"Apr 22 2024 Argued.\" \"May 16 2024 Judgment\""
   source: https://www.supremecourt.gov/docket/docketfiles/html/public/22-1218.html
   checked: '2026-11-23'
+supreme_court:
+  court: Roberts Court
+  natural_court: Roberts Court (2022-)
+  decision_type: majority opinion
+  vote: {majority: 9, minority: 0}
+  justices:
+  - {name: "Sonia Sotomayor", vote: majority, opinion: majority}
+  - {name: "John G. Roberts, Jr.", vote: majority}
+  - {name: "Clarence Thomas", vote: majority}
+  - {name: "Samuel A. Alito, Jr.", vote: majority}
+  - {name: "Elena Kagan", vote: majority}
+  - {name: "Neil Gorsuch", vote: majority}
+  - {name: "Brett M. Kavanaugh", vote: majority}
+  - {name: "Amy Coney Barrett", vote: majority}
+  - {name: "Ketanji Brown Jackson", vote: majority}
+  source: https://api.oyez.org/cases/2023/22-1218
+  checked: '2026-12-23'
 courtlistener:
   cluster: 9502724
   citation: "601 U.S. 472"
@@ -145,28 +173,18 @@ rights:
 jurisdictions:
 - level: federal
 methods: [arbitration]
-topics: [federal-arbitration-act, stay, recent-case]
+topics: [federal-arbitration-act, stay, recent-case, employment, referral]
 annotation: >-
-  Smith v. Spizzirri (No. 22-1218, argued Apr. 22, 2024, decided May 16, 2024) holds
-  that when a court finds a suit subject to arbitration and a party requests a stay,
-  FAA § 3 requires a stay and the court may not dismiss. The opinion explains that
-  "text, structure, and purpose all point to the same conclusion" (144 S. Ct. at
-  1176). The 601 U.S. 472
-  citation was seen in search results (Wikipedia, a Proskauer blog, openjurist),
-  not on an official page; LII shows the slip opinion as "601 U.S. ___". (project
-  analysis) Supports a Tribal code rule that the Tribal court retains the case on
-  a stayed docket during arbitration, preserving its supervisory role for confirming
-  or vacating the award.
+  Delivery drivers sued over wages and agreed that their claims belonged in arbitration, but asked the court to stay the case and not dismiss it (at 474). A unanimous Court held that section 3 of the Federal Arbitration Act (FAA) requires a stay when a federal court finds a dispute arbitrable and a party asks for one. It wrote that "text, structure, and purpose all point to the same conclusion" (601 U.S. 472, 475, 144 S. Ct. at 1176). A stay lets the parties return to court if arbitration breaks down (at 477), avoids an early appeal that section 16 withholds, and lets the court help by appointing an arbitrator, enforcing subpoenas or enforcing an award (at 477-79). The rule has limits. A party must ask, and a court may still dismiss for an unrelated reason such as lack of jurisdiction (at 475-76 & n.2). The opinion describes the FAA as setting procedures for federal court (at 473) and does not discuss state or Tribal courts. For a Native nation writing its own arbitration law, it is a short, clear account of why a court might keep a referred case open. (project analysis)
 access:
   open: true
   pull_from: [free-web, westlaw]
   note: >-
-    The Supreme Court Reporter cite, 144 S. Ct. 1173, and the pinpoint are checked
-    against a copy that the lead author pulled on 2026-11-20. The copy is kept privately for the project and is not redistributed. That copy does
-    not show the U.S. Reports page, so 601 U.S. 472 still needs confirming.
+    Read in full, Dec. 23, 2026, in a Supreme Court Reporter copy (144 S. Ct. 1173). The citation 601 U.S. 472 and the page cites are confirmed in the Court's preliminary print, volume 601, part 2, at 472-79: https://www.supremecourt.gov/opinions/23pdf/601us2r22_o7jq.pdf. The copy is kept privately for the project and is not redistributed.
 found_in:
 - 2026-11-21-united-states-dispute-resolution
-notes: Read on the original page. Citator check not yet run.
+notes: >-
+  Read in full, Dec. 23, 2026. Page cites are to the preliminary print of U.S. Reports, which may change before the bound volume. No citator result is recorded.
 nations_in_case:
   checked: '2026-11-23'
   named: []
