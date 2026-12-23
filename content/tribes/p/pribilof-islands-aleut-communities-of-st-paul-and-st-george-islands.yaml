@@ -36,6 +36,13 @@ states:
   note: 'Census area with land in this state: St. George ANVSA (code 7340); St. Paul ANVSA (code 7390).
     Statistical area only (not a land holding), so presence is recorded as other. Area matched to the
     nation by name.'
+- state: AK
+  presence: government-office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Aleut Community of St. Paul Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
 census_areas:
 - geographic_identifier: '7340'
   name: St. George ANVSA
@@ -149,6 +156,62 @@ contacts:
   verification: read-in-full
   as_of: '2026-11-22'
   note: Main office contact as shown on the nation's website.
+- kind: physical-address
+  value: 2050 Venia Minor Road, St. Paul Island, AK 99660
+  label: St. Paul Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Aleut Community of St. Paul Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
+- kind: mailing-address
+  value: P.O. Box 86, St. Paul Island, AK 99660
+  label: St. Paul Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Aleut Community of St. Paul Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
+- kind: phone
+  value: 907-615-5300
+  label: St. Paul Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Aleut Community of St. Paul Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
+- kind: fax
+  value: 907-546-3254
+  label: St. Paul Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Aleut Community of St. Paul Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
+- kind: mailing-address
+  value: P.O. Box 940, St. George Island, AK 99591
+  label: St. George Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: St. George Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
+- kind: phone
+  value: (907) 859-2205/2206
+  label: St. George Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: St. George Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
+- kind: fax
+  value: (907) 859-2242
+  label: St. George Island tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: St. George Island (See Pribilof Islands Aleut Communities of St. Paul & St. George Islands)
 tribal_insignia_database_entries:
 - serial_number: '89002169'
   wordmark: ALEUT COMMUNITY OF ST. PAUL TRIBAL GOVERNMENT

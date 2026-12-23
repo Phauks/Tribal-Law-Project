@@ -41,6 +41,13 @@ states:
   locator: tab20_aiannh20_county20_natl.txt rows for GEOID_AIANNH_20 2270
   note: 'Census area with land in this state: Mille Lacs Reservation and Off-Reservation Trust Land (code
     2270). Area matched to the band by name.'
+- state: MN
+  presence: government-office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Mille Lacs Band)
 census_areas:
 - geographic_identifier: '2270'
   name: Mille Lacs Reservation and Off-Reservation Trust Land
@@ -67,6 +74,14 @@ population:
     the nation''s citizens. Component reservation of the Minnesota Chippewa Tribe (the 2026 list names
     six component reservations: Bois Forte (Nett Lake), Fond du Lac, Grand Portage, Leech Lake, Mille
     Lacs, White Earth).'
+- count: 3800
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Mille Lacs Band, Minnesota Chippewa Tribe', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: website
   value: https://millelacsband.com/
@@ -84,6 +99,38 @@ contacts:
   verification: title-only
   as_of: '2026-11-22'
   note: The nation's own website links this page as "Contacts". Its title is "Contacts | Mille Lacs Band of Ojibwe". Found by scripts/tribes/find_contacts.py.
+- kind: physical-address
+  value: 43408 Oodena Drive, Onamia, MN 56359
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Mille Lacs Band)
+- kind: mailing-address
+  value: 43408 Oodena Drive, Onamia, MN 56359
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Mille Lacs Band)
+- kind: phone
+  value: (320) 532-4181
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Mille Lacs Band)
+- kind: fax
+  value: (320) 532-5800
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Mille Lacs Band)
 official_images:
 - kind: logo
   image_link: https://millelacsband.com/assets/svg/mlbo-flag.svg
@@ -122,12 +169,9 @@ federal_administration:
   bureau_of_indian_affairs_agency: Minnesota Agency
   source: bia-tribal-leaders-directory-2026
   confidence: high
-  verification: inferred
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake);
-    Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The Tribal Leaders Directory lists only the Minnesota Chippewa Tribe; the region and agency are
-    taken from its entry.
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Mille Lacs Band)
 indian_health_service:
 - area: Bemidji
   source: indian-health-service-bemidji-healthcare-facilities

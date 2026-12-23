@@ -3,7 +3,7 @@ entity_type: native-nation
 names:
   official: Eklutna Native Village
   alternate:
-  - name: Idlughet/Eydlughet
+  - name: Idlughet
     source: alaska-dcra-native-place-names
     confidence: medium
     verification: bulk-import
@@ -12,6 +12,13 @@ names:
     note: Native place name for the community of Eklutna in Dena'ina (State of Alaska, from the Alaska
       Native Language Center); it names the place, and the source does not state it is the tribal government's
       self-designation.
+  - name: Eydlughet
+    source: alaska-dcra-native-place-names
+    confidence: medium
+    verification: bulk-import
+    as_of: '2018-10-15'
+    locator: community row "Eklutna"
+    note: Native place name for the community of Eklutna in Dena'ina (State of Alaska, from the Alaska Native Language Center); it names the place, and the source does not state it is the tribal government's self-designation.
   self_designation:
   - name: Idlughet Qayeht’ana
     language_tag: tfn
