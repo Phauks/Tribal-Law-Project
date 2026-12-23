@@ -52,7 +52,7 @@ OVERRIDES = ROOT / "research" / "capture-index-overrides.json"
 OPINIONS = ROOT / "research" / "tribal-court-opinions" / "opinions.csv"
 REDACTED = ROOT / "research" / "tribal-court-opinions" / "redacted.csv"
 REDACTED_FIELDS = ["key", "case_id", "status", "replaced", "checked"]
-HOLD_RIGHTS = "Held back for a privacy review"
+HOLD_RIGHTS = opinions_script.HOLD_RIGHTS
 ORIGINALS_PREFIX = "private/redaction/originals/"
 
 
@@ -221,9 +221,12 @@ def file(args) -> None:
         overrides.pop(key, None)
         filer.overrides.pop(key, None)
         filer.file(key, data, {"topic": opinions_script.CAPTURE_TOPIC, "title": title[:300], "nations": row["nations"].replace("; ", ";"),
-                               "link": link, "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
+                               "link": "" if redactor.replacements else link,
+                               "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
                                "rights": opinions_script.OPINION_RIGHTS, "redistribution": "yes"})
         row["name"] = caption
+        if redactor.replacements:
+            row["link"] = ""  # a page with names replaced has no link to the original (decision record 0057)
         done[key] = {"key": key, "case_id": str(case["id"]), "status": "redacted" if redactor.replacements else "nothing to replace",
                      "replaced": str(redactor.count), "checked": today}
         filed += 1
