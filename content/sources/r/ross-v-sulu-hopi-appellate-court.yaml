@@ -22,13 +22,18 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20261124000806/https://www.tribal-institute.org/cases/hopi/format_editing/ross.htm
   captured: '2026-11-24'
+file:
+  storage_key: tribal-court-decisions/ross-v-sulu-hopi-app-ct-1991.pdf
+  checksum: 30974737757d91cdb206082ae122608176a7c81073043fc61fd1487a3486937e
+  media_type: application/pdf
+  bytes: 95554
 history:
   status: live
   last_checked: '2026-11-21'
 rights:
   status: no-permission-needed
   basis: fact-only
-  basis_note: Only facts are recorded from this source; it is cited and linked, not quoted or reproduced.
+  basis_note: This record cites and links the opinion. The opinion's text is reproduced in full in the story record hopi-clan-land-dispute-ross-v-sulu, as the Hopi Tribe's own law (decision records 0031 and 0036); the stored copy of the page is not served.
   redistribution: false
 methods:
 - customary-dispute-resolution
@@ -36,10 +41,14 @@ topics:
 - court-opinion
 - clan-land
 - village-authority
+- customary-law
+annotation: >-
+  The Appellate Court of the Hopi Tribe held that a land dispute between two clans of one village belongs to the village, not to the Tribal Court. The Hopi Constitution reserves the assignment of farming land to the villages, each acting under its established custom (at PDF p. 2). When a trespass suit turned on which clan could assign a home site, the trial court should have dismissed it. The opinion is especially useful on referral. The trial court had sent the matter to the village for negotiation, but it chose who would take part, kept the case and set a deadline. That did not count as the village deciding by its own procedures (at PDF p. 2). The court kept its holding narrow. Ordinary trespass cases remain in Tribal Court, and parties may return there to enforce what the village decides (at PDF pp. 2-3). It is a clear example of custom deciding who has authority as well as what the rule is. It rests on Hopi constitutional text and should not be carried to other nations without theirs. (project analysis)
 access:
   open: true
   pull_from:
   - free-web
+  note: Read in full, Dec. 23, 2026. The copy has no printed page numbers; cite PDF pages of the browser print.
 sensitivity:
   tribal_review_required: true
 found_in:
@@ -48,9 +57,11 @@ notes: >-
   Patsy Ross & Burke Adams v. Tom Sulu, No. AP-010-88 (Hopi App. Ct.), on appeal from No. CIV-023-88, before
   Chief Judge Sekaquaptewa and Judges Abbey and Bender. Copy hosted by the Tribal Law and Policy Institute's Tribal
   Court Clearinghouse, not by the Hopi courts. Decision date: the order ends "Vacated and Remanded July 5,
-  1991," signed by Emory Sekaquaptewa as Chief Justice (the caption says Chief Judge); read in full from the lead
-  author's browser print of the same page, 2026-11-22. The court vacated and remanded with directions to dismiss
+  1991," signed by Emory Sekaquaptewa as Chief Justice (the caption says Chief Judge); the lead
+  author's browser print of the same page is kept privately. The court vacated and remanded with directions to dismiss
   for lack of jurisdiction. No reporter citation appears on the copy; a Westlaw search for one is still open.
+  The hosted copy has typing errors (for example "First Mega Village," "conflicting clauses" and "gives use to"), so mark
+  quotations from those passages [sic] or avoid them.
 tribes:
 - hopi-tribe-of-arizona
 nations_in_case:
