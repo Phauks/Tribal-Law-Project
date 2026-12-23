@@ -408,6 +408,18 @@ government_structure:
   note: Historical constitution; a later constitution may have replaced it.
 governance:
 - aspect: form
+  value: Constitution and bylaws in effect October 28, 1935, amended through October 8, 1981
+  quote: effective October 28, 1935; Amendment I, effective December 22, 1948; Amendments II, III, and IV, effective May 5, 1960; Amendments V and VI, effective May 16, 1974; Amendment VII, effective October 8, 1981.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Note after the Bylaws
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: form
   value: Constitution adopted under the Indian Reorganization Act of 1934
   quote: It was originally adopted under the Indian Reorganization Act of 1934 and has been amended over time.
   source: cskt-our-story
@@ -417,12 +429,36 @@ governance:
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No constitution saved; facts come from web pages that describe the constitution and the courts.'
 - aspect: governing-body
   value: Tribal Council
+  quote: The governing body of the Confederated Salish and Kootenai Tribes of the Flathead Reservation shall be the Tribal Council.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article III, Section 1
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Tribal Council
   quote: The Confederated Salish and Kootenai Tribes are governed by a Tribal Council consisting of ten elected members representing different districts.
   source: cskt-our-story
   confidence: high
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No constitution saved; facts come from web pages that describe the constitution and the courts.'
+- aspect: governing-body-size
+  value: 10 elected councilmen (the 1935 text also seated two named chiefs)
+  quote: The Council shall consist of ten councilmen to be elected from the districts as set forth hereafter
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article III, Section 2
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-size
   value: 10 members, elected from districts
   quote: The Confederated Salish and Kootenai Tribes are governed by a Tribal Council consisting of ten elected members representing different districts.
@@ -432,6 +468,18 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No constitution saved; facts come from web pages that describe the constitution and the courts.'
 - aspect: governing-body-selection
+  value: Elected from eight districts
+  quote: Jocko Valley and Mission Districts, two councilmen each; Ronan, Pablo, Polson, Elmo-Dayton, Hot Springs-Camas Prairie, and Dixon, one councilman each.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article III, Section 3
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-selection
   value: Elected by enrolled members residing in districts
   quote: Tribal Council members are elected by enrolled tribal members residing within the Reservation’s districts.
   source: cskt-our-story
@@ -439,6 +487,18 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No constitution saved; facts come from web pages that describe the constitution and the courts.'
+- aspect: governing-body-term
+  value: 4 years, staggered
+  quote: The term of office of a councilman shall be for a period of four years unless otherwise provided herein.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-term
   value: Staggered terms
   quote: Elections are held periodically, and members serve staggered terms to ensure continuity in governance.
@@ -448,6 +508,18 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No constitution saved; facts come from web pages that describe the constitution and the courts.'
 - aspect: head-of-government
+  value: Chairman
+  quote: The Chairman of the Council shall preside over all meetings of the Council, perform all duties of chairman
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Bylaws, Article I, Section 1
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
   value: Chairperson
   source: bia-tribal-leaders-directory-2026
   confidence: high
@@ -455,6 +527,78 @@ governance:
   as_of: '2026-11-20'
   locator: Confederated Salish and Kootenai Tribes of the Flathead Reservation
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
+- aspect: head-of-government-selection
+  value: Elected by the council from its own members
+  quote: The Tribal Council so organized shall elect from within its own number a chairman, and a vice chairman
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article III, Section 5
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice chairman (from the council); secretary, treasurer and sergeant-at-arms (from within or outside it)
+  quote: from within or without its own membership, a secretary, treasurer, sergeant-at-arms, and such other officers and committees as may be deemed necessary.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article III, Section 5
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: elections
+  value: Every two years, on the third Saturday before council terms expire
+  quote: thereafter elections shall be held every two years on the third Saturday prior to the expiration of the terms of office of the members of the Tribal Council.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: 18, with a year's legal residence on the reservation
+  quote: who is 18 years of age or over and who has maintained a legal residence for at least one year on the Flathead Reservation shall be entitled to vote.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article IV, Section 5
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: election-authority
+  value: The Tribal Council or an election board it appoints
+  quote: The Tribal Council or an election board appointed by the Council shall determine rules and regulations governing all elections.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article IV, Section 2
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judiciary
+  value: Tribal court established by council ordinance
+  quote: providing for the maintenance of law and order and the administration of justice by the establishment of an Indian Court, and defining its powers and duties.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article VI, Section 1(l)
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: judiciary
   value: Tribal Court and Tribal Appellate Court
   quote: Tribal law places the judicial power of CSKT in the Tribal Court and Tribal Appellate Court.
@@ -479,6 +623,54 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No constitution saved; facts come from web pages that describe the constitution and the courts.'
+- aspect: amendment
+  value: Majority vote in an election called by the Secretary of the Interior in which at least 30 percent of those entitled to vote take part
+  quote: provided that at least thirty percent (30%) of those entitled to vote shall vote in such election; but no amendment shall become effective until
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article X, Section 1
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: secretarial-approval
+  value: Required for amendments; some ordinances are subject to the Secretary's review
+  quote: no amendment shall become effective until it shall have been approved by the Secretary of the Interior.
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article X, Section 1; Article VI, Section 2
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: recall-and-removal
+  value: Expulsion by a two-thirds vote of the council's membership for improper conduct or gross neglect of duty
+  quote: may be expelled from the Council by a two-thirds vote of the membership of the Council voting in favor of such expulsion
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article V, Section 2
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: Referendum on a petition of one-third of eligible voters or at the request of a council majority
+  quote: any enacted or proposed ordinance or resolution of the Council shall be submitted to a popular referendum
+  source: constitution-confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-1981-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1981-10-08'
+  locator: Article IX, Section 1
+  document_version:
+    document: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation-constitution
+    version: 1981-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: law-code
   title: Confederated Salish and Kootenai Tribes of the Flathead Reservation

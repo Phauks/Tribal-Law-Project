@@ -214,6 +214,90 @@ federal_programs:
   locator: Assistance Listing 93.210, recipient 'CONFEDERATED TRIBES SILETZ INDIANS' (UEI WQ4YPGKMFVM4), Oct. 1, 2024 to Sept. 30, 2025
   note: The list's name was matched to this nation by a person or AI review; the list names 'CONFEDERATED TRIBES SILETZ INDIANS'.
 governance:
+- aspect: form
+  value: Constitution under the Siletz Restoration Act of 1977 and the Indian Reorganization Act of 1934, in effect June 13, 1979, amended 1994 and 2008
+  quote: organized pursuant to the Act of November 18, 1977, 91 Stat. 1415, and the Act of June 18, 1934, 48 Stat. 984, hereby adopt this Constitution
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Purposes
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Tribal Council
+  quote: The Tribal Council is empowered to exercise all legislative authority, except that vested in the General Council, and executive authority of the government
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-size
+  value: 9 members
+  quote: The Tribal Council shall consist of nine members elected by the General Council to terms of three years each
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-selection
+  value: Elected by the General Council, by secret ballot
+  quote: nine members elected by the General Council
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-term
+  value: 3 years, staggered
+  quote: elected by the General Council to terms of three years each
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: general-council
+  value: All enrolled citizens 18 or older; elects and recalls council members, amends the constitution; meets in February, May, August and November
+  quote: All duly enrolled members of the Confederated Tribes of Siletz Indians of Oregon who are eighteen (18) years of age or older shall constitute the General Council.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article II, Section 2
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
+  value: Tribal Chairman
+  quote: The Tribal Council Chairman shall chair General Council meetings.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article V, Section 1(D)
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Chairperson
   source: bia-tribal-leaders-directory-2026
@@ -222,6 +306,150 @@ governance:
   as_of: '2026-11-20'
   locator: Confederated Tribes of Siletz Indians of Oregon
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairwoman”; recorded without the holder's own form of the title.
+- aspect: head-of-government-selection
+  value: Elected by the Tribal Council from its membership
+  quote: The Tribal Council shall elect from its membership a Tribal Chairman, Vice Chairman, Secretary and Treasurer.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice Chairman; Secretary; Treasurer
+  quote: a Tribal Chairman, Vice Chairman, Secretary and Treasurer.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: elections
+  value: Every year on the first Saturday of February
+  quote: Elections for Tribal Council shall be held annually on the first Saturday of February
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article VI, Section 3
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: '18'
+  quote: who are eighteen (18) years of age or older shall have the right to vote in all tribal elections.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article VI, Section 1
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: election-authority
+  value: Three-member Election Board appointed by the Tribal Council; disputes may be appealed to the Tribal Court
+  quote: The ordinance shall include provision for appointment by the Tribal Council of a three-member Election Board.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article VI, Section 4
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judiciary
+  value: Tribal Court of a Chief Judge and Associate Judges, with power to overturn legislative and executive actions
+  quote: The Tribal Court shall consist of one Chief Judge and such Associate Judges and staff as are deemed necessary by the Tribal Council.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 2
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judicial-selection
+  value: Appointed by the Tribal Council
+  quote: shall appoint persons to fill said positions for a term of not less than four years for Chief Judge
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 2
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judicial-term
+  value: At least 4 years for the Chief Judge and at least 2 years for Associate Judges
+  quote: for a term of not less than four years for Chief Judge, not less than two years for Associate Judges.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 2
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judicial-independence
+  value: Judges may be suspended or dismissed only for cause, after notice and a hearing open to citizens
+  quote: be suspended or dismissed only for cause by the Tribal Council upon due notice and an opportunity for a hearing open to tribal members.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article IV, Section 2
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: amendment
+  value: Majority vote in an election called by the Secretary of the Interior at the request of a council majority or on a petition of one-third of the General Council
+  quote: This Constitution may be amended by a majority vote of the qualified voters of the Confederated Tribes of Siletz Indians of Oregon voting at an election called for that purpose by the Secretary of the Interior.
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article VIII
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: recall-and-removal
+  value: Recall election on a petition of one-third of the General Council; expulsion by a two-thirds vote of the Tribal Council, with appeal to the Tribal Court
+  quote: expell any Tribal Council member for neglect of duty or gross misconduct. Any member so expelled shall have the right to appeal the expulsion to the Tribal Court
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article VII, Sections 3 and 4
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: Initiative and referendum on a petition of one-third of the General Council
+  quote: a proposed ordinance or resolution made by the people shall be submitted to a vote of the General Council
+  source: constitution-confederated-tribes-of-siletz-indians-of-oregon-2008-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2008'
+  locator: Article VII, Sections 1 and 2
+  document_version:
+    document: confederated-tribes-of-siletz-indians-of-oregon-constitution
+    version: 2008-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: law-code
   title: Confederated Tribes of Siletz Indians of Oregon
