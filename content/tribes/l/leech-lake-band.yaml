@@ -470,13 +470,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. Cited jointly with us-code-title-28-section-1360. Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
+  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280). Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -486,15 +486,6 @@ jurisdiction:
   as_of: '2026-05-26'
   locator: 91 FR 30694 (Tribe column of the designated agent table)
   note: 'Listed as: Minnesota Chippewa Tribe - Leech Lake Band. Carried over on 2026-11-23 from the Minnesota Chippewa Tribe record, where the six bands'' rows were first recorded; row read from the page image (the govinfo PDF has no text layer for the table).'
-- topic: indian-child-welfare-act
-  value: designated-agent-listed
-  detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
-  source: federal-register-2026-indian-child-welfare-act-designated-tribal-agents
-  confidence: medium
-  verification: inferred
-  as_of: '2026-05-26'
-  locator: 91 FR 30694 (Tribe column of the designated agent table)
-  note: 'Listed as: Minnesota Chippewa Tribe - Leech Lake Band. Added on 2026-11-23: the second data gap review found this band''s own row in the notice (page image p-027; the govinfo PDF has no text layer for the table), and the Minnesota Chippewa Tribe profile already lists the six band rows (research/reviews/2026-11-22-second-gap-review.md). Verification is inferred because the name was read from a page image, not matched in machine-read text.'
 - topic: environmental-treatment-as-a-state
   value: clean-water-act-water-quality-standards
   detail: EPA found the nation eligible on Nov. 2, 2021 to set water quality standards (treatment in a similar manner as a state under Clean Water Act § 518), and first approved its standards on Dec. 20, 2024.

@@ -41,6 +41,13 @@ EXCEPTED = {"red-lake-band-of-chippewa-indians": "MN", "confederated-tribes-of-t
 # 2026-11-21 session gave them only the retroceded fact, and that stays so.
 FULLY_RETROCEDED = {"menominee-indian-tribe-of-wisconsin": "WI", "burns-paiute-tribe": "OR", "santee-sioux-nation": "NE"}
 
+# The table in 18 U.S.C. § 1162(a) gives three states with an exception.
+INDIAN_COUNTRY = {
+    "AK": "all Indian country within Alaska; the criminal section adds that on the Annette Islands the Metlakatla Indian Community may exercise jurisdiction over offenses committed by Indians as Tribes do where state jurisdiction has not been extended",
+    "MN": "all Indian country within Minnesota except the Red Lake Reservation",
+    "OR": "all Indian country within Oregon except the Warm Springs Reservation",
+}
+
 
 def state_names() -> dict[str, str]:
     """State names by code, from the website's own table (site/src/lib/nation-labels.ts)."""
@@ -73,13 +80,13 @@ def main() -> None:
                 fact = {
                     "topic": "public-law-280",
                     "value": "mandatory-state",
-                    "detail": f"{name} is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within {name}. Applies to the nation's Indian country within {name}; the statute itself does not identify which lands are Indian country.",
+                    "detail": f"{name} is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to {INDIAN_COUNTRY.get(state, f'all Indian country within {name}')}. Applies to the nation's Indian country within {name}; the statute itself does not identify which lands are Indian country.",
                     "source": "us-code-title-18-section-1162",
                     "confidence": "medium",
                     "verification": "inferred",
                     "as_of": "2010-07-29",
                     "locator": f"18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry \"{name}\"",
-                    "note": ("Statute is primary; nation placed in " + name + (" by the Census Bureau's land areas" if by_land else " by its office state in the BIA Tribal Leaders Directory") + ", so confidence is medium. Cited jointly with us-code-title-28-section-1360. Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record)."),
+                    "note": ("Statute is primary; nation placed in " + name + (" by the Census Bureau's land areas" if by_land else " by its office state in the BIA Tribal Leaders Directory") + ", so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280). Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record)."),
                 }
             elif state in OPTIONAL:
                 continue

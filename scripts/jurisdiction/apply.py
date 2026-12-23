@@ -17,7 +17,9 @@ research/search-logs/<topic>/<letter>/<id>.yaml. A batch file is JSON:
 profile has none); a fact already in the list is skipped, so a batch can be
 applied twice. `objects` set a top-level mapping. Every other line of the
 profile keeps its layout, and each written file is read back and compared
-with the intended record.
+with the intended record. A fact that research/jurisdiction/corrections.json
+(see correct_facts.py) has since corrected or taken out is added as corrected,
+or not at all, so an older batch never brings back a wrong fact.
 
 Usage: python3 scripts/jurisdiction/apply.py research/jurisdiction/<batch>.json ...
 """
@@ -27,6 +29,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from correct_facts import read_corrections
 
 ROOT = Path(__file__).resolve().parents[2]
 TRIBES = ROOT / "content" / "tribes"
@@ -108,9 +112,22 @@ def set_object(text: str, key: str, value: dict) -> str:
     return "".join(lines[:start]) + block + "".join(lines[end:])
 
 
+def corrected_facts(entries: list[dict]) -> list[dict]:
+    """The batch's facts, with those corrected since the batch was made replaced or left out."""
+    corrections = read_corrections()
+    result = []
+    for entry in entries:
+        for correction in corrections:
+            if entry["key"] == correction["key"] and entry["profile"] in correction["profiles"] and entry["fact"] == correction["before"]:
+                entry = {**entry, "fact": correction["after"]}
+        if entry["fact"] is not None:
+            result.append(entry)
+    return result
+
+
 def apply_profiles(batch: dict) -> int:
     by_profile: dict[str, list] = {}
-    for entry in batch.get("facts", []):
+    for entry in corrected_facts(batch.get("facts", [])):
         by_profile.setdefault(entry["profile"], []).append(("fact", entry))
     for entry in batch.get("objects", []):
         by_profile.setdefault(entry["profile"], []).append(("object", entry))

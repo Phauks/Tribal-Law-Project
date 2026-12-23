@@ -859,16 +859,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Oregon. Applies to the nation''s Indian country
-    within Oregon; the statute itself does not identify which lands are Indian country.'
+  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Oregon except the Warm Springs Reservation. Applies to the nation''s Indian country within Oregon; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Oregon"
-  note: Statute is primary; nation matched to Oregon by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Oregon by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -889,6 +886,15 @@ jurisdiction:
   verification: inferred
   as_of: '2019-11-09'
   locator: Bureau of Indian Affairs, Approved HEARTH Act Regulations, Approved in 2019
+- topic: state-jurisdiction-statute
+  value: state-criminal-and-civil-jurisdiction
+  detail: The Coquille Restoration Act says in its own terms that Oregon exercises criminal and civil jurisdiction over the reservation, in accordance with 18 U.S.C. § 1162 and 28 U.S.C. § 1360. The act adds that the jurisdiction may be returned under 25 U.S.C. § 1323. (Pub. L. No. 101-42, § 6, 103 Stat. 91, 92.)
+  source: public-law-101-42
+  confidence: high
+  verification: read-in-full
+  as_of: '1989-06-28'
+  locator: § 6, 103 Stat. at 92
+  note: The same jurisdiction Oregon holds as a mandatory Public Law 280 state (see that fact).
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Oregon Department of Human Services
