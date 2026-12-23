@@ -204,11 +204,19 @@ notes: >-
 tribes:
 - seminole-tribe-of-florida
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: seminole-tribe-of-florida
     named_as: Seminole Tribe of Florida
     role: party
+    note: Matched by an AI reader who read the whole case (p. 51).
+  not_linked:
+  - named_as: Poarch Band of Creek Indians
+    reason: Its separate suit against Alabama was joined with this one in the court of appeals (p. 52, n. 3), but it was not a party in the Supreme Court; it also filed a friend-of-the-court brief (p. 46, footnote).
+  - named_as: Miccosukee Tribe of Indians of Florida; Spokane Tribe; Tohono O'odham Nation; San Manuel Band of Mission Indians; Stockbridge-Munsee Indian Community
+    reason: They filed or joined friend-of-the-court briefs only (pp. 46-47, footnote).
+  - named_as: Ponca Tribe of Oklahoma; Cheyenne River Sioux Tribe; Kickapoo Tribe; Sault Ste. Marie Tribe; Lower Sioux Indian Community
+    reason: Named only in citations to lower-court gaming cases (p. 56, n. 8).
 case_box:
   background: |-
     The Indian Gaming Regulatory Act of 1988 allows casino-style (class III) gaming only under a Tribal-State compact. It requires States to negotiate compacts in good faith and lets a Tribe sue a State in federal court to enforce that duty [@seminole-tribe-v-florida-1996, p. 47; @indian-gaming-regulatory-act-1988]. In 1991 the Seminole Tribe of Florida sued Florida and its governor, Lawton Chiles, alleging that the State had refused to negotiate, and the State moved to dismiss on the ground of its sovereign immunity [@seminole-tribe-v-florida-1996, pp. 51-52].

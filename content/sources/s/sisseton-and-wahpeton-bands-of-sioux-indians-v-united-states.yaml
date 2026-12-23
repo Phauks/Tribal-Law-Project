@@ -109,13 +109,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 277 U.S. 424 (1928). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep277/usrep277424/usrep277424.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1927-122), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, trust]
+tribes:
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+    named_as: Sisseton and Wahpeton bands of Sioux Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 431). The two bands sued together. The opinion says that their people were settled on the Lake Traverse Reservation (today's Sisseton-Wahpeton Oyate) and the Devil's Lake Reservation (today's Spirit Lake Tribe). Some descendants are also in other Dakota communities the opinion does not name.
+  - nation: spirit-lake-tribe
+    named_as: Sisseton and Wahpeton bands of Sioux Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 431). The two bands sued together. The opinion says that their people were settled on the Lake Traverse Reservation (today's Sisseton-Wahpeton Oyate) and the Devil's Lake Reservation (today's Spirit Lake Tribe). Some descendants are also in other Dakota communities the opinion does not name.
   not_linked:
-  - named_as: Wahpeton Bands of Sioux Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Wahpakoota and Medawakanton Indians
+    reason: Two other bands named only because they shared the 1851 and 1858 treaties; they were not parties to these claims.
+  - named_as: Crow Creek reservation
+    reason: Named as the place to which some captured members of the bands were taken in 1863; the claims belonged to the Sisseton and Wahpeton bands.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

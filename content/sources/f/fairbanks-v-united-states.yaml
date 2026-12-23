@@ -108,10 +108,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 223 U.S. 215 (1912). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep223/usrep223215/usrep223215.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-142), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: white-earth-band
+    named_as: Chippewa Indian legally residing on the White Earth Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 219). Chippewa people living on the White Earth Reservation in Minnesota, today the White Earth Band.
+  not_linked:
+  - named_as: Red Lake Indians
+    reason: Named only because the 1889 Nelson Act treated the Red Lake Reservation separately.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

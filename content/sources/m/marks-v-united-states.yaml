@@ -111,10 +111,21 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 161 U.S. 297 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep161/usrep161297/usrep161297.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-138), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction]
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+    named_as: Bannock tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 305), though which nation of today is meant is likely rather than certain. The Court decided whether the Bannock tribe was at peace with the United States in 1878. The opinion speaks of "their reservation" without naming it; Ward v. Race Horse (163 U.S. at 505) says that Fort Hall was set apart for the Bannock under the same treaty. The tribe is not named as a party.
+  not_linked:
+  - named_as: Piute Indians
+    reason: The report does not say which of the many Paiute bands took part, so no nation of today can be named without guessing.
+  - named_as: Shoshone (Eastern Band)
+    reason: Named only as the other party to the treaty of July 3, 1868.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

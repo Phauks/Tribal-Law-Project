@@ -109,15 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 135 U.S. 641 (1890). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep135/usrep135641/usrep135641.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1889-250), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, government, jurisdiction]
 tribes:
 - cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 648). Plaintiff and appellant; the Nation in the Indian Territory. Link confirmed.
+  not_linked:
+  - named_as: Choctaw Nation
+    reason: Named only in quoting an earlier case.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

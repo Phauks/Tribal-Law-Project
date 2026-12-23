@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 168 U.S. 218 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep168/usrep168218/usrep168218.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-014), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, government, jurisdiction]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 222). Not a party. The case turns on the power of the Chickasaw legislature to grant and withdraw citizenship.
+  not_linked:
+  - named_as: Choctaw Nation
+    reason: Named only because the 1855 and 1866 treaties the Court quotes were made with the Choctaws and Chickasaws together (page 220).
+  - named_as: Cherokee
+    reason: Named only in quotations and citations of earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

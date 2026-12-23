@@ -110,10 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 246 U.S. 283 (1918). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep246/usrep246283/usrep246283.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1917-083), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- spokane-tribe-of-the-spokane-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: spokane-tribe-of-the-spokane-reservation
+    named_as: Spokane tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 285).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

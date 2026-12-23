@@ -109,10 +109,56 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 202 U.S. 473 (1906). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep202/usrep202473/usrep202473.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1905-129), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [sovereign-immunity, trust, land]
+tribes:
+- minnesota-chippewa-tribe
+- bois-forte-band
+- fond-du-lac-band
+- grand-portage-band
+- leech-lake-band
+- mille-lacs-band
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  - nation: bois-forte-band
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  - nation: fond-du-lac-band
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  - nation: grand-portage-band
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  - nation: leech-lake-band
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  - nation: mille-lacs-band
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  - nation: white-earth-band
+    named_as: Chippewa Indians of the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 473), though which nation of today is meant is likely rather than certain. The suit was for all the Chippewa Indians of Minnesota who ceded lands under the 1889 act. They are represented today by the Minnesota Chippewa Tribe and its six bands. The opinion names only the Mississippi, Leech Lake, Cass Lake and Winnibigoshish reservations (p. 474), and does not say which band the plaintiff belonged to.
+  not_linked:
+  - named_as: Red Lake band
+    reason: The 1889 act also covered Red Lake lands, but the opinion never names Red Lake, so whether its people were among those the plaintiff sued for is not settled by the text.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

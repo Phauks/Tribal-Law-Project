@@ -108,10 +108,40 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 93 U.S. 188 (1876). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep093/usrep093188/usrep093188.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1876-030), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction]
+tribes:
+- red-lake-band-of-chippewa-indians
+- turtle-mountain-band-of-chippewa-indians-of-north-dakota
+- little-shell-tribe-of-chippewa-indians-of-montana
+- chippewa-cree-indians-of-the-rocky-boys-reservation
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Red Lake and Pembina band of Chippewa Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 193). The 1863 treaty is construed. The reporter's statement (p. 189) says the liquor was meant for Chippewas living on a reservation near Crookston, Minnesota.
+  - nation: turtle-mountain-band-of-chippewa-indians-of-north-dakota
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 198), though which nation of today is meant is likely rather than certain. The Pembina band has no single government today. These four successors are the ones among whom Congress divided the Pembina judgment fund (Pub. L. 97-403, 1982); that comes from general knowledge, not from the opinion, and needs a check before it is relied on.
+  - nation: little-shell-tribe-of-chippewa-indians-of-montana
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 198), though which nation of today is meant is likely rather than certain. The Pembina band has no single government today. These four successors are the ones among whom Congress divided the Pembina judgment fund (Pub. L. 97-403, 1982); that comes from general knowledge, not from the opinion, and needs a check before it is relied on.
+  - nation: chippewa-cree-indians-of-the-rocky-boys-reservation
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 198), though which nation of today is meant is likely rather than certain. The Pembina band has no single government today. These four successors are the ones among whom Congress divided the Pembina judgment fund (Pub. L. 97-403, 1982); that comes from general knowledge, not from the opinion, and needs a check before it is relied on.
+  - nation: white-earth-band
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 198), though which nation of today is meant is likely rather than certain. The Pembina band has no single government today. These four successors are the ones among whom Congress divided the Pembina judgment fund (Pub. L. 97-403, 1982); that comes from general knowledge, not from the opinion, and needs a check before it is relied on.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

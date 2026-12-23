@@ -392,11 +392,15 @@ notes: >-
 tribes:
 - crow-tribe-of-montana
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: crow-tribe-of-montana
-    named_as: Crow Tribe
+    named_as: Crow Tribe; Crow Police Department; Crow Reservation
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 348). The Crow Tribe was not a party; the case is about the authority of its police officer on its reservation. The quotation states the District Court's view, which the Supreme Court rejected.
+  not_linked:
+  - named_as: Cayuga Nation; Lower Brule Sioux Tribe; Ute Indian Tribe of the Uintah and Ouray Reservation
+    reason: Named only as filers of friend-of-the-court briefs (p. 347).
 case_box:
   background: |-
     Late one night in February 2016, Officer James Saylor of the Crow Police Department stopped to check on a truck parked on U.S. Highway 212, a public right-of-way within the Crow Reservation in Montana. The driver, Joshua James Cooley, appeared to be non-Native. Saylor detained him, saw methamphetamine in the truck and held him for other officers, and a federal grand jury indicted Cooley on drug and gun charges. He moved to suppress the evidence, arguing that a Tribal officer had no authority over a non-Indian on the highway [@united-states-v-cooley, pp. 348-349].

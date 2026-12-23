@@ -105,13 +105,50 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 316 U.S. 317 (1942). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep316/usrep316317/usrep316317.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1941-068), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Sioux Tribe (Great Sioux Reservation)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318). The petitioner was the whole Sioux Tribe of the 1868 treaty, not one of today's Tribes. The ids are the Tribes on the lands of the Great Sioux Reservation. The opinion names only the Standing Rock, Cheyenne and Grand River agencies.
+  - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+    named_as: Sioux Tribe (Great Sioux Reservation)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318). The petitioner was the whole Sioux Tribe of the 1868 treaty, not one of today's Tribes. The ids are the Tribes on the lands of the Great Sioux Reservation. The opinion names only the Standing Rock, Cheyenne and Grand River agencies.
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Sioux Tribe (Great Sioux Reservation)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318). The petitioner was the whole Sioux Tribe of the 1868 treaty, not one of today's Tribes. The ids are the Tribes on the lands of the Great Sioux Reservation. The opinion names only the Standing Rock, Cheyenne and Grand River agencies.
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Sioux Tribe (Great Sioux Reservation)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318). The petitioner was the whole Sioux Tribe of the 1868 treaty, not one of today's Tribes. The ids are the Tribes on the lands of the Great Sioux Reservation. The opinion names only the Standing Rock, Cheyenne and Grand River agencies.
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Sioux Tribe (Great Sioux Reservation)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318). The petitioner was the whole Sioux Tribe of the 1868 treaty, not one of today's Tribes. The ids are the Tribes on the lands of the Great Sioux Reservation. The opinion names only the Standing Rock, Cheyenne and Grand River agencies.
+  - nation: oglala-sioux-tribe
+    named_as: Sioux Tribe (Great Sioux Reservation)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318). The petitioner was the whole Sioux Tribe of the 1868 treaty, not one of today's Tribes. The ids are the Tribes on the lands of the Great Sioux Reservation. The opinion names only the Standing Rock, Cheyenne and Grand River agencies.
   not_linked:
-  - named_as: Sioux Tribe of Indians
-    reason: More than one of today's nations shares this name (assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation, cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation, crow-creek-sioux-tribe-of-the-crow-creek-reservation, flandreau-santee-sioux-tribe-of-south-dakota, lower-brule-sioux-tribe-of-the-lower-brule-reservation, lower-sioux-indian-community-in-the-state-of-minnesota and 7 more); which the case concerns has not been checked.
+  - named_as: Colville reservation; White Mountain Apache Indian Reservation
+    reason: Used only as examples of how Congress treated other reservations made by executive order.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 204 U.S. 302 (1907). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep204/usrep204302/usrep204302.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1906-179), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government, land]
+tribes:
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 303). The case turned on a sale made by a Choctaw sheriff under a Choctaw law; the Nation was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

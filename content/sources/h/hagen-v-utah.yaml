@@ -167,10 +167,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 510 U.S. 399 (1994). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep510/usrep510399/usrep510399.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1993-022), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction, criminal]
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Ute Indian Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 402). The case decides the boundaries of its Uintah Reservation; the 1902-1905 laws name the Uintah and White River bands. The opinion does not say what nation Hagen belongs to.
+  not_linked:
+  - named_as: Navajo Nation
+    reason: It filed a friend-of-the-court brief only (p. 401, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

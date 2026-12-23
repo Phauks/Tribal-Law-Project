@@ -330,11 +330,19 @@ notes: >-
 tribes:
 - lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
     named_as: Lac du Flambeau Band of Lake Superior Chippewa Indians
     role: party
+    note: Matched by an AI reader who read the whole case (p. 385). Petitioner, with its lending business Lendgreen and the parent corporations, which the parties agreed are arms of the Band (p. 386 n.1).
+  not_linked:
+  - named_as: Navajo Nation
+    reason: It filed a friend-of-the-court brief and is named in the title of an earlier case the Court cites (pp. 384-386); it is not a party.
+  - named_as: Duckwater Shoshone Tribe
+    reason: Its self-governance compact is quoted in a footnote only as an example of a federal document that calls a Tribe a government (p. 392 n.3).
+  - named_as: Cherokee Nation
+    reason: The dissent discusses the 1831 case Cherokee Nation v. Georgia as precedent; this case is not about the Cherokee Nation (pp. 407-411).
 case_box:
   background: |-
     The Lac du Flambeau Band of Lake Superior Chippewa Indians owns several businesses, including Lendgreen, which in 2019 lent Brian Coughlin $1,100 at high interest. Coughlin filed for Chapter 13 bankruptcy before repaying, which barred further collection, but Lendgreen allegedly kept trying to collect. Coughlin asked the bankruptcy court to enforce the stay against the Band and its businesses and award damages, and the Band asserted sovereign immunity [@lac-du-flambeau-band-v-coughlin, pp. 385-386].

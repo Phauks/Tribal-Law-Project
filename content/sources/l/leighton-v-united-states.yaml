@@ -112,10 +112,19 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 161 U.S. 291 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep161/usrep161291/usrep161291.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-137), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties]
+tribes:
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: oglala-sioux-tribe
+    named_as: Ogallalla band of the Sioux tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 292), though which nation of today is meant is likely rather than certain. The case decides what the band's treaty of October 28, 1865 promised and whether the band was then at peace. The report does not name a party tribe. The Oglala Sioux Tribe carries the name; that link is not made in the report itself.
+  not_linked:
+  - named_as: Other Sioux tribes of the 1868 treaty
+    reason: Named only through the treaty's opening words, quoted to show that there had been war.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

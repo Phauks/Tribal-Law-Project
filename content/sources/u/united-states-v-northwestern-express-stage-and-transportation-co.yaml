@@ -111,13 +111,47 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 164 U.S. 686 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep164/usrep164686/usrep164686.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1896-069), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government]
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Sioux Nation
-    reason: More than one of today's nations shares this name (assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation, cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation, crow-creek-sioux-tribe-of-the-crow-creek-reservation, flandreau-santee-sioux-tribe-of-south-dakota, lower-brule-sioux-tribe-of-the-lower-brule-reservation, lower-sioux-indian-community-in-the-state-of-minnesota and 7 more); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 687), though which nation of today is meant is likely rather than certain. The caption names the Sioux Nation as an appellant with the United States. The taking was on a road that ran partly through the Great Sioux reservation (p. 687). Linked under the project's rule for the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 687), though which nation of today is meant is likely rather than certain. The caption names the Sioux Nation as an appellant with the United States. The taking was on a road that ran partly through the Great Sioux reservation (p. 687). Linked under the project's rule for the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 687), though which nation of today is meant is likely rather than certain. The caption names the Sioux Nation as an appellant with the United States. The taking was on a road that ran partly through the Great Sioux reservation (p. 687). Linked under the project's rule for the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 687), though which nation of today is meant is likely rather than certain. The caption names the Sioux Nation as an appellant with the United States. The taking was on a road that ran partly through the Great Sioux reservation (p. 687). Linked under the project's rule for the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 687), though which nation of today is meant is likely rather than certain. The caption names the Sioux Nation as an appellant with the United States. The taking was on a road that ran partly through the Great Sioux reservation (p. 687). Linked under the project's rule for the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: oglala-sioux-tribe
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 687), though which nation of today is meant is likely rather than certain. The caption names the Sioux Nation as an appellant with the United States. The taking was on a road that ran partly through the Great Sioux reservation (p. 687). Linked under the project's rule for the whole Great Sioux Nation; the opinion names no single Tribe.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

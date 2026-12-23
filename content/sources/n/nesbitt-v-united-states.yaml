@@ -111,10 +111,13 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 186 U.S. 153 (1902). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep186/usrep186153/usrep186153.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1901-028), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Sioux Indians
+    reason: The claim said Sioux Indians took the animals in 1864. The opinion does not say which Sioux Tribe, and today there are many.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

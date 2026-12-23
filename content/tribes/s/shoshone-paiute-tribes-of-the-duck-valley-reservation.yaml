@@ -689,12 +689,13 @@ jurisdiction:
     word in machine-read text.'
 - topic: public-law-280
   value: not-assumed
-  detail: The 1975 retrocession notice lists only the areas over which Nevada had acquired jurisdiction; Fallon, Walker River, Duck Valley, Fort McDermitt, Moapa, Las Vegas, Summit Lake, Yerington, Fort Mojave and Timbisha lands are not on it, and the notice does not say why. (40 Fed. Reg. 27,501.)
-  source: federal-register-1975-nevada-retrocession
-  confidence: low
-  verification: inferred
-  locator: 40 Fed. Reg. at 27,501
-  note: 'INFERENCE, not stated in any source the research read: because the notice covers only jurisdiction "acquired by the State," a nation absent from it was not under state jurisdiction in 1975. The 1976 AIPRC report (fn. 21) lists the previously covered areas and omits these nations. The 1955 act let counties exclude Indian country by Governor''s proclamation (Pyramid Lake did); the research did not locate the proclamations or minutes for the other counties, so the reason for each nation is unconfirmed. Fort Mojave also has AZ/CA lands; Duck Valley ID; Fort McDermitt OR. Also cites: american-indian-policy-review-commission-task-force-four-1976, goldberg-2010-tribal-jurisdictional-status-analysis.'
+  detail: 'Nevada''s 1955 act did not reach this nation''s Indian country: the counties that asked the Governor to leave their Indian country out of the act included in Elko County, the Duck Valley Reservation at Owyhee only, so the federal government kept jurisdiction. Since 1974 the act applies only where a Tribe has consented (Nev. Rev. Stat. § 41.430(3)-(4)).'
+  source: congressional-hearing-94shrg63950op1
+  confidence: high
+  verification: read-in-full
+  as_of: '1972-09-27'
+  locator: p. 265 (PDF p. 271) and n.127, reporting a letter of the Nevada Attorney General's office, September 27, 1972
+  note: 'A 1961 hearing lists the areas the Governor excluded by name: Fallon, Walker River, Moapa, Las Vegas Colony, Duck Valley, Fort McDermitt, Summit Lake, Yerington, Campbell Ranch, Lovelock and Pyramid Lake (congressional-hearing-87shrg76907p1, p. 258). The 1975 retrocession notice (40 FR 27501) does not list this nation. Also cites: nevada-revised-statutes-41-430.'
 - topic: environmental-treatment-as-a-state
   value: clean-water-act-water-quality-standards
   detail: EPA found the nation eligible on June 17, 2020 to set water quality standards (treatment in a similar manner as a state under Clean Water Act § 518); EPA's list gives no date of approved standards of the nation's own.
@@ -711,6 +712,15 @@ jurisdiction:
   verification: inferred
   as_of: '2009'
   locator: Congressional Research Service, R44148, Table 1, 2009
+- topic: public-law-280
+  value: optional-state
+  detail: 'Idaho assumed civil and criminal enforcement jurisdiction in Indian country only for seven subjects: compulsory school attendance; juvenile delinquency and youth rehabilitation; dependent, neglected and abused children; insanities and mental illness; public assistance; domestic relations; operation of motor vehicles on county or state roads (Idaho Code § 67-5101, 1963). Applies to the part of the Duck Valley Reservation in Idaho.'
+  source: idaho-code-67-5101
+  confidence: medium
+  verification: inferred
+  as_of: '1963'
+  locator: § 67-5101 A-G
+  note: Nation placed in Idaho by the Census Bureau's land areas; the statute applies to all Indian country in Idaho for these subjects.
 nearby_state_courts:
 - state: ID
   county: Owyhee County

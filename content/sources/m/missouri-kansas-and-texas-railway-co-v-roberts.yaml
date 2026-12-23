@@ -107,10 +107,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 152 U.S. 114 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep152/usrep152114/usrep152114.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1893-151), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 116). The strip in dispute ran through the Osage reservation in Kansas under the treaty of 1825. The Nation is not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

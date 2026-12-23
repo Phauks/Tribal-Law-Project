@@ -337,15 +337,19 @@ tribes:
 - the-muscogee-nation
 - the-seminole-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: the-muscogee-nation
-    named_as: Creek Nation
+    named_as: Creek Nation; Muscogee (Creek) Nation
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 902). The case decides whether the Creek Reservation still exists. The Nation was not a party; it joined McGirt as a friend of the court (p. 899).
   - nation: the-seminole-nation-of-oklahoma
     named_as: Seminole Nation
     role: subject
     note: McGirt was a member.
+  not_linked:
+  - named_as: Cherokee, Chickasaw and Choctaw Nations
+    reason: Discussed as others of the Five Tribes, mostly in the dissent and as amici. The Court says that each Tribe's treaties must be considered on their own terms and that the only question before it is the Creek Reservation (p. 932).
 case_box:
   background: |-
     In treaties of 1832 and 1833, the United States promised the Creek Nation, forced from Georgia and Alabama, a permanent home in what became Oklahoma and that no state would pass laws to govern it [@mcgirt-v-oklahoma, p. 897]. Jimcy McGirt, an enrolled member of the Seminole Nation of Oklahoma, was convicted in Oklahoma state court of serious sexual offenses committed within the Creek Reservation's historic boundaries. He argued that the Major Crimes Act left his prosecution to the federal government [@mcgirt-v-oklahoma, p. 898].

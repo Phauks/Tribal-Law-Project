@@ -263,17 +263,29 @@ government_structure:
   note: Historical constitution; a later constitution may have replaced it.
 governance:
 - aspect: form
-  value: Constitution and by-laws under Section 16 of the Indian Reorganization Act
-  quote: in accordance with section 16 of the Indian Reorganization
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Constitution and bylaws under the Indian Reorganization Act of June 18, 1934, approved December 27, 1935, amended 1966, 1986 and 1992
+  quote: section 16 of the Indian Reorganization Act of June 18, 1934 (48 Stat. 984) as amended by the act of June 15, 1935
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Certification of Adoption
+  as_of: '1992'
+  locator: Certificate of adoption
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Cheyenne River Sioux Tribal Council
+  quote: consist of a council, known as the Cheyenne River Sioux Tribal Council.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1992'
+  locator: Article III, Section 1
+  document_version:
+    document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Tribal Council
   quote: Tribal Council Representatives
@@ -283,41 +295,53 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The pages list officers and council representatives by name and do not state the constitutional structure, so only title-level facts are given.'
 - aspect: governing-body-size
-  value: 15 councilmen plus 3 officers
-  quote: also fifteen (15) councilmen and
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Chairman, secretary, treasurer and 15 councilmen
+  quote: one (1) tribal chairman, one (1) tribal secretary, and one (1) tribal treasurer; also fifteen (15) councilmen
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article III, Section 2
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
-  value: Chairman, secretary, treasurer elected at large; councilmen by district
-  quote: and the tribal treasurer shall be elected at large by popular vote
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Chairman, secretary and treasurer elected at large; councilmen elected by district
+  quote: councilmen shall be elected from each district or political subdivision of the reservation by the legal voters residing within the district or precinct from which such councilman is to be elected.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article III, Section 3
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-term
-  value: 4 years
-  quote: thereafter the term of office for these officials shall be four years.
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: 4 years, staggered
+  quote: thereafter councilmen shall hold office for a term of four (4) years.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article III, Section 4
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
+  value: Tribal chairman
+  quote: It shall be the duty of the chairman to preside at all meetings of the council.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1992'
+  locator: Bylaws, Article I, Section 1
+  document_version:
+    document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Tribal Chairman
   quote: Tribal Chairman
@@ -336,28 +360,40 @@ governance:
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
 - aspect: head-of-government-selection
   value: Elected at large by popular vote
-  quote: The tribal chairman, the tribal secretary,
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  quote: The tribal chairman, the tribal secretary, and the tribal treasurer shall be elected at large by popular vote;
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article III, Section 3
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government-term
   value: 4 years
-  quote: thereafter the term of office for these officials shall be four years.
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  quote: for these officials shall be four years.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Article III, Section 4
+  as_of: '1992'
+  locator: Article III, Section 4(a)
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Tribal secretary and treasurer (elected); assistant chairman (chosen by the council from its members); sergeant-at-arms (appointed)
+  quote: organize for business and elect one assistant chairman from their own membership.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1992'
+  locator: Article III, Section 6; Bylaws, Article I
+  document_version:
+    document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: other-officers
   value: Tribal Vice-Chairman, Tribal Secretary, Tribal Treasurer
   quote: Tribal Vice-Chairman
@@ -367,113 +403,113 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The pages list officers and council representatives by name and do not state the constitutional structure, so only title-level facts are given.'
 - aspect: elections
-  value: Every 2 years on the first Tuesday after the first Monday in September
-  quote: general elections will be held every two years on the first Tuesday
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: On the same day as general elections for Congress
+  quote: general tribal elections shall be held on the same day as general elections for the Congress of the United States.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article III, Section 4
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: voting-age
-  value: '21'
-  quote: 21 years of age or over, who have maintained legal residence on
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: 18, with 90 days' residence on the reservation before the election
+  quote: All enrolled members of the Cheyenne River Tribe, 18 years of age or over, who have maintained legal residence on the reservation
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article V, Section 1
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: election-authority
-  value: Tribal council
-  quote: The tribal council shall have supervision
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: 'District election boards: a superintendent appointed by the chairman, with judges and clerks; the council or a board it appoints certifies results'
+  quote: the superintendent so appointed shall have power to appoint two (2) judges and two (2) ballot clerks, which will constitute the election board.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Article III, Section 7
+  as_of: '1992'
+  locator: Article V, Section 4; Bylaws, Article III, Section 3
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: judiciary
-  value: Council to establish a tribal court by ordinance
-  quote: for the establishment of a tribal court upon the reservation.
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Tribal courts established by the Tribal Council, with Tribal appellate courts; the council may not review their decisions
+  quote: Decisions of tribal courts may be appealed to tribal appellate courts, but shall not be subject to review by the Tribal Council.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Article V, Section 1(a)
+  as_of: '1992'
+  locator: Article IV, Section 1(k)
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judicial-independence
+  value: Court decisions are not subject to review by the Tribal Council
+  quote: shall not be subject to review by the Tribal Council.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1992'
+  locator: Article IV, Section 1(k)
+  document_version:
+    document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: amendment
-  value: Majority of qualified voters voting in a Secretary-called election
-  quote: may be amended by a majority of the qualified voters of the tribe voting
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Majority of qualified voters voting in an election called by the Secretary of the Interior in which at least 30 percent of those entitled to vote take part
+  quote: provided that at least 30 per cent of those entitled to vote shall vote in such election;
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article IX, Section 1
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: secretarial-approval
-  value: Required for amendments
-  quote: have been approved by the Secretary of the Interior.
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Required for amendments; some ordinances are subject to the Secretary's review
+  quote: no amendment shall become effective until it shall have been approved by the Secretary of the Interior.
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Article IX, Section 1
+  as_of: '1992'
+  locator: Article IX, Section 1; Article IV, Section 2
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: recall-and-removal
-  value: Removal by two-thirds vote of the council
-  quote: by two-thirds (2/3) vote of the council.
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Removal by a two-thirds vote of the council for three absences or a conviction; recall on a petition of 40 percent of the electors, with the council's approval
+  quote: is subject to recall from such office upon petition of 40% of the electors of the reservation
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Article VI, Section 2
+  as_of: '1992'
+  locator: Article VI
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
-- aspect: recall-and-removal
-  value: Recall by petition of 40% of electors
-  quote: upon petition of 40% of the electors
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
-  verification: read-in-full
-  as_of: '1935-10-29'
-  locator: Article VI, Section 4
-  document_version:
-    document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: other
-  value: Referendum by petition of 300 qualified voters
-  quote: Upon a petition of at least three hundred
-  source: university-of-oklahoma-indian-reorganization-act-sdsiouxcons
-  confidence: medium
+  value: Referendum on an ordinance or resolution on a petition of 300 qualified voters
+  quote: Upon a petition of at least three hundred (300) qualified
+  source: constitution-cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-1992-text
+  confidence: high
   verification: read-in-full
-  as_of: '1935-10-29'
+  as_of: '1992'
   locator: Article VII, Section 1
   document_version:
     document: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation-constitution
-    version: 1935-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
+    version: 1992-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: constitution
   title: Constitution
@@ -738,7 +774,7 @@ jurisdiction:
   confidence: medium
   verification: read-in-full
   locator: 900 F.2d at 1166-67; S.D. Codified Laws §§ 1-1-12, 1-1-18
-  note: 'Quote is the 1957 assumption text, § 1-1-12, shown because it is still printed in the code. Conclusion that nothing is in force is mine, drawn from Rosebud (1990) plus the statutes; the research did not find any later tribal consent election or any post-1990 South Dakota assumption. Goldberg (2010) fn. 4 reaches the same view. Also cites: south-dakota-codified-laws-1-1-12, south-dakota-codified-laws-1-1-18.'
+  note: 'The 1957 act, § 1-1-12, is still printed in the code. That nothing is in force is an inference from Rosebud (1990) plus the statutes; the research did not find any later tribal consent election or any post-1990 South Dakota assumption. Goldberg (2010) fn. 4 reaches the same view. Also cites: south-dakota-codified-laws-1-1-12, south-dakota-codified-laws-1-1-18.'
 jurisdiction_agreements:
 - kind: tax-agreement
   other_party: South Dakota Department of Revenue

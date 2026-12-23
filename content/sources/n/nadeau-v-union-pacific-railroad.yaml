@@ -110,10 +110,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 253 U.S. 442 (1920). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep253/usrep253442/usrep253442.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1919-045), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- prairie-band-potawatomi-nation
+- citizen-potawatomi-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: prairie-band-potawatomi-nation
+    named_as: Pottawatomie Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 444), though which nation of today is meant is likely rather than certain. The Kansas reservation Potawatomi divided after the 1861 treaty between those who held in common (Prairie Band) and those who took separate land (Citizen Potawatomi). The opinion does not name either.
+  - nation: citizen-potawatomi-nation
+    named_as: Pottawatomie Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 444), though which nation of today is meant is likely rather than certain. The Kansas reservation Potawatomi divided after the 1861 treaty between those who held in common (Prairie Band) and those who took separate land (Citizen Potawatomi). The opinion does not name either.
+  not_linked:
+  - named_as: Delaware Tribe
+    reason: Its reservation appears only in the discussion of Kindred v. Union Pacific.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

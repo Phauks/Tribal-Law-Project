@@ -113,10 +113,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 281 U.S. 206 (1930). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep281/usrep281206/usrep281206.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1929-037), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, trust, government]
+tribes:
+- minnesota-chippewa-tribe
+- red-lake-band-of-chippewa-indians
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 208). The fund belonged to all the Chippewa bands in Minnesota under the 1889 Act. Their people are today in the Minnesota Chippewa Tribe (Bois Forte, Fond du Lac, Grand Portage, Leech Lake, Mille Lacs and White Earth) and the Red Lake Band.
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 208). The fund belonged to all the Chippewa bands in Minnesota under the 1889 Act. Their people are today in the Minnesota Chippewa Tribe (Bois Forte, Fond du Lac, Grand Portage, Leech Lake, Mille Lacs and White Earth) and the Red Lake Band.
+  - nation: white-earth-band
+    named_as: White Earth band in Minnesota
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 212). The family's grandmother and mother were enrolled at White Earth.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

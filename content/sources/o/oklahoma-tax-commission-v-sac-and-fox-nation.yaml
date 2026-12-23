@@ -163,13 +163,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 508 U.S. 114 (1993). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep508/usrep508114/usrep508114.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1992-071), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, jurisdiction]
+tribes:
+- sac-and-fox-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sac-and-fox-nation
+    named_as: Sac and Fox Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 116). The Oklahoma nation, not the Sac and Fox nations of Iowa or of Kansas and Nebraska.
   not_linked:
-  - named_as: Fox Nation
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Assiniboine and Sioux Tribes of Fort Peck; Cheyenne-Arapaho Tribes of Oklahoma; Choctaw Nation of Oklahoma; Navajo Nation
+    reason: They filed friend-of-the-court briefs only (p. 116, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

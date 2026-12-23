@@ -42,6 +42,9 @@ def normal(text: str) -> str:
 class NationNames:
     def __init__(self) -> None:
         self.by_name: dict[str, set[str]] = {}
+        # Names a profile records in full. A name made by shortening another nation's
+        # ("Cherokee Nation" from "Cherokee Nation of Alabama") does not compete with them.
+        self.recorded: dict[str, set[str]] = {}
         self.names: dict[str, str] = {}
         for path in sorted((ROOT / "content/tribes").rglob("*.yaml")):
             record = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -54,6 +57,10 @@ class NationNames:
             for field in ("alternate", "former", "self_designation"):
                 found += [entry.get("name", "") if isinstance(entry, dict) else str(entry) for entry in names.get(field) or []]
             for name in found:
+                self._add(name, nation)
+                self.recorded.setdefault(normal(name), set()).add(nation)
+                # "The Muscogee (Creek) Nation": also "The Muscogee Nation".
+                name = re.sub(r"\s*\([^)]*\)", "", name)
                 self._add(name, nation)
                 # "..., Oklahoma" and "... of the X Reservation, Montana": the name without the state or reservation too.
                 bare = re.sub(r",\s*[A-Z][A-Za-z ]+$", "", name)
@@ -69,6 +76,9 @@ class NationNames:
             for row in csv.DictReader(ordinances.open(encoding="utf-8")):
                 if row.get("nations") and ";" not in row["nations"]:
                     self._add(row["list_nation_column"], row["nations"])
+        for name, nations in self.recorded.items():
+            if name in self.by_name:
+                self.by_name[name] = nations
         self.ordered = sorted(self.by_name, key=len, reverse=True)
 
     def _add(self, name: str, nation: str) -> None:

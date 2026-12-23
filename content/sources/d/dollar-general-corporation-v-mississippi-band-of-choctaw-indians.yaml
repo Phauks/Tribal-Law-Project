@@ -222,11 +222,15 @@ notes: >-
 tribes:
 - mississippi-band-of-choctaw-indians
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: mississippi-band-of-choctaw-indians
     named_as: Mississippi Band of Choctaw Indians
     role: party
+    note: Matched by an AI reader who read the whole case (p. 545). Respondent, named in the caption; the quotation is the caption.
+  not_linked:
+  - named_as: Cherokee Nation; Puyallup Tribe of Indians; other Tribes
+    reason: They filed friend-of-the-court briefs (p. 546); the case is not about them.
 case_box:
   background: |-
     Dollar General ran a store on the Mississippi Band of Choctaw Indians' reservation, on trust land leased from the Tribe and under a Tribal business license. Through the Tribe's Youth Opportunity Program, the store's manager agreed to take on John Doe, a minor and a Tribal member, in an unpaid position, and Doe alleged that the manager sexually molested him there. Doe sued the company and the manager in Choctaw Tribal Court, and the Fifth Circuit upheld that court's jurisdiction over the company [@dolgencorp-v-mississippi-band-of-choctaw-indians, pp. 169-170].

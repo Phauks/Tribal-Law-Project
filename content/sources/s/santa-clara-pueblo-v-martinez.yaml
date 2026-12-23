@@ -218,11 +218,15 @@ notes: >-
 tribes:
 - pueblo-of-santa-clara
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: pueblo-of-santa-clara
     named_as: Santa Clara Pueblo
     role: party
+    note: Matched by an AI reader who read the whole case (p. 51). Petitioner, with its Governor, Lucario Padilla.
+  not_linked:
+  - named_as: Navajo
+    reason: Mentioned only because Julia Martinez's husband was Navajo and in citations to other cases.
 case_box:
   background: |-
     A Santa Clara Pueblo ordinance of 1939 denied membership to the children of women members who married outside the Pueblo, while admitting the children of men members who did. Julia Martinez, a member who in 1941 married a Navajo man, and her daughter Audrey sued the Pueblo and its governor in federal court [@santa-clara-pueblo-v-martinez, pp. 51-52]. They relied on Title I of the Indian Civil Rights Act of 1968. It forbids a Tribe to deny any person "the equal protection of its laws" but does not expressly authorize a civil suit to enforce it [@santa-clara-pueblo-v-martinez, p. 51; @indian-civil-rights-act-1968].
