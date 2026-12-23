@@ -60,7 +60,7 @@ export interface LawItem {
 	/** YYYY, YYYY-MM or YYYY-MM-DD. */
 	date?: string;
 	subjects: LawSubject[];
-	/** True for the federal laws that apply to every nation, so the table can say so. */
+	/** True for the laws that apply to federally recognized nations in general, so the table can say so. */
 	everyNation?: boolean;
 }
 

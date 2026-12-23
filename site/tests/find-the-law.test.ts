@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isLawSubject, itemsFor, lawAddress, lawParts, lawSubjects, unsortedCount, type NationLaw } from '../src/lib/find-the-law.ts';
 import { nations } from '../src/lib/server/content.ts';
 import { isFamilyOpinionName, lawNations, nationLaw } from '../src/lib/server/find-the-law.ts';
+import { isFederallyRecognized, isNativeNation } from '../src/lib/server/recognition-status.ts';
 import { GET } from '../src/routes/nations/law/[id].json/+server.ts';
 
 function lawOf(id: string): NationLaw {
@@ -61,7 +62,7 @@ describe('Find the law subjects', () => {
 		expect(keys('federal', 'gaming')).toContain('law-indian-gaming-regulatory-act-1988');
 	});
 
-	it('marks the federal laws that apply to every nation', () => {
+	it('marks the laws that apply to federally recognized nations in general', () => {
 		const icwa = navajo.items.find((item) => item.key === 'law-indian-child-welfare-act-1978');
 		expect(icwa?.everyNation).toBe(true);
 		expect(icwa?.link).toBeTruthy();
@@ -96,8 +97,15 @@ describe('Find the law with little on record', () => {
 		expect(sparse.opinions).toBeUndefined();
 	});
 
-	it('still shows the federal law that applies to every nation', () => {
+	it('still shows the laws that apply to federally recognized nations in general', () => {
 		expect(itemsFor(sparse, 'federal', 'family').map((item) => item.key)).toContain('law-indian-child-welfare-act-1978');
+	});
+});
+
+describe('Find the law for a community the United States does not recognize', () => {
+	it('does not say that laws for federally recognized nations apply to it', () => {
+		const unrecognized = nations().find((record) => isNativeNation(record) && !isFederallyRecognized(record))!;
+		expect(lawOf(unrecognized.id).items.some((item) => item.everyNation)).toBe(false);
 	});
 });
 

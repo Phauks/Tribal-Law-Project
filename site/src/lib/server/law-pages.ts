@@ -233,9 +233,10 @@ function legislativeFacts(record: SourceRecord): FactGroup[] {
 	if (record.kind !== 'congressional-document' || !legislative) return [];
 	const lawLinks = (legislative.laws ?? []).flatMap((law) => (sources().has(law) ? [{ text: recordName(law).name, link: `/laws/${law}` }] : []));
 	const genre = (record.citation as { genre?: string }).genre ?? '';
+	const type = documentTypeLabel(legislative.document_type);
 	const authors = genre.startsWith('CRS') ? (record.citation.author ?? []).flatMap((author) => (author.literal ? [{ text: author.literal }] : [])) : [];
 	return [
-		{ field: 'type', label: 'Type', items: documentTypeLabel(legislative.document_type) ? [{ text: documentTypeLabel(legislative.document_type)! }] : [] },
+		{ field: 'type', label: 'Type', items: type && type !== genre ? [{ text: type }] : [] },
 		{ field: 'authors', label: authors.length === 1 ? 'Author' : 'Authors', items: authors },
 		{ field: 'committee', label: (legislative.committees?.length ?? 0) === 1 ? 'Committee' : 'Committees', items: (legislative.committees ?? []).map((text) => ({ text })) },
 		{ field: 'congress', label: 'Congress', items: legislative.congress ? [{ text: `${ordinalOf(legislative.congress)} Congress${legislative.session ? `, ${ordinalOf(legislative.session)} session` : ''}` }] : [] },
@@ -260,6 +261,9 @@ function lawContent(key: string): LawPage {
 	if (!record || !isLawRecord(record)) error(404, 'No law has this address.');
 	const named = recordName(key);
 	const citation = lawCitation(record);
+	const genre = (record.citation as { genre?: string }).genre;
+	// A congressional document's genre is the series it was printed in, and its type says what it is; a report's series says both.
+	const congressionalType = record.kind === 'congressional-document' ? documentTypeLabel(record.legislative?.document_type) : undefined;
 	const box = boxSections(key, named.name, record.law_box, [
 		['summary', 'Summary'],
 		['quotes', 'Quotes'],
@@ -277,7 +281,7 @@ function lawContent(key: string): LawPage {
 	const cededBounds = boundsOfCessions(ceded);
 	const glance: FactGroup[] = [
 		// An agency's document says which kind it is, such as "Indian lands opinion" (scripts/law/nigc_documents.py).
-		{ field: 'kind', label: 'Type', items: [{ text: (record.citation as { genre?: string }).genre ?? kindLabels[record.kind] ?? record.kind }] },
+		{ field: 'kind', label: congressionalType && congressionalType !== genre ? 'Series' : 'Type', items: [{ text: genre ?? kindLabels[record.kind] ?? record.kind }] },
 		{ field: 'state', label: 'State', items: isStateLaw(record) ? stateNamesOf(record).map((text) => ({ text })) : [] },
 		{ field: 'indian-law', label: 'Indian law', items: record.state_law ? [{ text: relevanceLabels[record.state_law.relevance] ?? record.state_law.relevance }] : [] },
 		{ field: 'act', label: 'Act', items: record.state_law?.act ? [{ text: record.state_law.act }] : [] },

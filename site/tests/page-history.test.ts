@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -19,6 +23,7 @@ import {
 import { essayPath, publishVersion, saveVersion, setPublicationListed } from '#lib/server/essays.ts';
 import {
 	attachCommits,
+	cutOffCommits,
 	htmlText,
 	keyLabel,
 	parseNamedLog,
@@ -383,5 +388,24 @@ describe('pages about the site in Recent changes', () => {
 		const list = await listChanges(database, all, directoryOf(build('2026-11-23T00:00:00Z', [])));
 		expect(list.changes.map((change) => [change.address, change.kind, change.change])).toEqual([[essayPath('about', 'about'), 'about', 'new']]);
 		expect(list.changes[0].address).toBe('/about/project');
+	});
+});
+
+describe('a clone that holds only part of the history', () => {
+	it('names its oldest commits, whose files git cannot tell apart from what they changed', () => {
+		const folder = mkdtempSync(path.join(tmpdir(), 'page-history-'));
+		const git = (where: string, ...args: string[]) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.org', ...args], { cwd: where, encoding: 'utf8' }).trim();
+		try {
+			const whole = path.join(folder, 'whole');
+			execFileSync('git', ['init', '--quiet', whole]);
+			git(whole, 'commit', '--quiet', '--allow-empty', '-m', 'First (#1)');
+			git(whole, 'commit', '--quiet', '--allow-empty', '-m', 'Second (#2)');
+			const cut = path.join(folder, 'cut');
+			execFileSync('git', ['clone', '--quiet', '--depth', '1', `file://${whole}`, cut]);
+			expect(cutOffCommits(whole)).toEqual([]);
+			expect(cutOffCommits(cut)).toEqual([git(whole, 'rev-parse', 'HEAD')]);
+		} finally {
+			rmSync(folder, { recursive: true, force: true });
+		}
 	});
 });

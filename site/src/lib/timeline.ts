@@ -48,7 +48,7 @@ export interface TimelineEntry {
 	link?: string;
 	/** The nations the record is about, by id (the full timeline names them). */
 	nations?: string[];
-	/** A federal law that applies to every nation, shown for context on a nation's timeline. */
+	/** A federal law that applies to federally recognized nations in general, shown for context on a nation's timeline. */
 	context?: boolean;
 	/** The markers of the entry's sources on a page with a References list. */
 	citations?: CitationMark[];
@@ -266,7 +266,7 @@ export function timelineRows(
 		kind: kindLabels[entry.kind],
 		title: entry.title,
 		citation: entry.citation ?? '',
-		detail: entry.detail ?? (entry.context ? 'Applies to every nation' : ''),
+		detail: entry.detail ?? (entry.context ? 'Applies to federally recognized nations' : ''),
 		nations: names(entry.nations),
 		link: address(entry.link)
 	}));

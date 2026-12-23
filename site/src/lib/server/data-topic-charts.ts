@@ -145,7 +145,8 @@ const nationCharts: NationChart[] = [
 		section: 'government-heading',
 		part: 'Government',
 		bars: barsByValue(
-			(record) => record.government_structure ?? [],
+			// "other" holds a note on how a people is governed without a constitution, not a constitution adopted under another act.
+			(record) => (record.government_structure ?? []).filter((fact) => fact.kind !== 'other'),
 			(fact) => fact.kind,
 			{
 				'indian-reorganization-act': 'Indian Reorganization Act (1934)',

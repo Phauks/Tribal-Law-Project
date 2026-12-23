@@ -12,9 +12,10 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { displayName } from '#lib/nation-labels.ts';
-import { pageAddressOfFile, type HistoryBuild, type HistoryCommit, type HistoryPage } from '#lib/page-history.ts';
+import { bulkPageCount, pageAddressOfFile, type HistoryBuild, type HistoryCommit, type HistoryPage } from '#lib/page-history.ts';
 import { marked } from 'marked';
 import { isoDate, shownExcerpts, shownFullText, shownTellings, storyIsShown } from '#lib/story-visibility.ts';
 import { documentHistories, glossary, nations, readFrontMatterPage, repositoryRoot, storyRecords } from './content.ts';
@@ -25,8 +26,6 @@ import { capitalized } from '#lib/word-forms.ts';
 /** Raise this when the fingerprints or texts below are worked out differently, so the change is not recorded as an edit to every page. */
 const historyFingerprintVersion = 1;
 
-/** A merged change that touched more pages than this is a bulk update. */
-const bulkPageCount = 25;
 
 function hash(value: unknown): string {
 	return createHash('sha256')
@@ -287,11 +286,23 @@ export function attachCommits(pages: HistoryPage[], commits: LoggedCommit[], fil
 	return listed;
 }
 
+/**
+ * The oldest commits of a clone that holds only part of the history. Git has nothing to compare them
+ * with, so its log lists every file in the repository as touched by them. Cloudflare's build clones the
+ * latest commit alone, so each release's title was given as the reason every changed page had changed
+ * ("Keep the Timeline pages' filters in view" for a nation's Languages, found Dec. 23, 2026).
+ */
+export function cutOffCommits(folder: string): string[] {
+	const git = (...args: string[]) => execFileSync('git', args, { cwd: folder, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+	if (git('rev-parse', '--is-shallow-repository') !== 'true') return [];
+	return readFileSync(path.resolve(folder, git('rev-parse', '--git-path', 'shallow')), 'utf8').split('\n').filter(Boolean);
+}
+
 function loggedCommits(): LoggedCommit[] {
 	try {
 		const log = execFileSync(
 			'git',
-			['log', '--first-parent', '-n', '400', '--format=%x1e%cI%x09%s', '--name-only', 'HEAD', '--', 'content', 'docs/charter.md', 'LICENSE.md', 'LICENSES'],
+			['log', '--first-parent', '-n', '400', '--format=%x1e%cI%x09%s', '--name-only', 'HEAD', ...cutOffCommits(path.resolve(repositoryRoot)).map((commit) => `^${commit}`), '--', 'content', 'docs/charter.md', 'LICENSE.md', 'LICENSES'],
 			{ cwd: path.resolve(repositoryRoot), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }
 		);
 		return parseNamedLog(log);

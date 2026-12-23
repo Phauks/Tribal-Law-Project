@@ -704,7 +704,7 @@
 			{/each}
 			<span><span class="key-ring partial"></span>Year or month only</span>
 			{#if entries.some((entry) => entry.context)}
-				<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to every nation</span>
+				<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to federally recognized nations</span>
 			{/if}
 		</p>
 	{:else}
@@ -712,7 +712,7 @@
 		<span><svg width="12" height="12"><circle class="key-mark" cx="6" cy="6" r="5" /></svg> Exact date</span>
 		<span><svg width="12" height="12"><circle class="key-mark partial" cx="6" cy="6" r="4.5" /></svg> Year or month only</span>
 		{#if entries.some((entry) => entry.context)}
-			<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to every nation</span>
+			<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to federally recognized nations</span>
 		{/if}
 	</p>
 	{/if}
@@ -828,7 +828,7 @@
 		<span class="icon"><svg width="16" height="16" aria-hidden="true"><use href={iconHref(entry.kind)} /></svg><span class="visually-hidden">{kindLabels[entry.kind]}:</span></span>
 		<span class="what">
 			{#if entry.link}<a href={entry.link} rel={external(entry.link) ? 'noopener' : undefined}>{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}</a>{:else if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}, {entry.citation}{/if}<CitationMarks marks={entry.citations} />
-			{#if entry.detail}<span class="detail">{entry.detail}</span>{:else if entry.context && down}<span class="detail">Applies to every nation</span>{/if}
+			{#if entry.detail}<span class="detail">{entry.detail}</span>{:else if entry.context && down}<span class="detail">Applies to federally recognized nations</span>{/if}
 			{#if entry.nations?.length}
 				<span class="detail">{entry.nations.map((nation) => nations[nation]?.name ?? nation).join(' · ')}</span>
 			{/if}

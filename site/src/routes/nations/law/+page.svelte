@@ -40,6 +40,8 @@
 	let law = $state<NationLaw | undefined>(undefined);
 	let loading = $state(false);
 	let loadFailed = $state(false);
+	/** The address names a nation this site has no page for, as an old or mistyped link does. */
+	let unknownNation = $state(false);
 
 	const subjectLabel = $derived(subject === 'all' ? 'All subjects' : lawSubjectLabels[subject]);
 	const parts = $derived(law ? lawParts.map((part) => ({ ...part, items: itemsFor(law!, part.key, subject) })) : []);
@@ -65,7 +67,7 @@
 			key: item.key,
 			cells: {
 				title: { text: [item.title, item.detail].filter(Boolean).join(' '), sortValue: item.title, href: item.link },
-				kind: { text: item.everyNation ? `${item.kind}, every nation` : item.kind, values: [item.kind] },
+				kind: { text: item.everyNation ? `${item.kind}, federally recognized nations` : item.kind, values: [item.kind] },
 				date: { text: item.date ? readableDate(item.date) : '', sortValue: item.date },
 				subjects: {
 					text: item.subjects.map((key) => lawSubjectLabels[key]).join(', '),
@@ -116,7 +118,7 @@
 		if (nationChoices.some((choice) => choice.value === id)) {
 			nation = id;
 			void load(id);
-		}
+		} else if (id) unknownNation = true;
 	});
 </script>
 
@@ -139,7 +141,9 @@
 		</div>
 	</div>
 
-	{#if loading}
+	{#if unknownNation && !nation}
+		<p role="status">The nation in this link was not found. Pick one from the list.</p>
+	{:else if loading}
 		<p class="muted" role="status">Loading…</p>
 	{:else if loadFailed}
 		<p role="status">This nation’s law could not be loaded. Try again, or open <a href="/nations/{nation}">the nation’s page</a>.</p>

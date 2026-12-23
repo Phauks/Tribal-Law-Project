@@ -39,6 +39,7 @@ import {
 	type NationRecord,
 	type SourceRecord
 } from './content.ts';
+import { isFederallyRecognized } from './recognition-status.ts';
 import { documentHeading, documentHistoryView, nationDocumentHistories } from './document-history.ts';
 import { SourceUses } from './source-uses.ts';
 import { caseCitation, issuedDate, lawCitation } from './timeline.ts';
@@ -166,7 +167,7 @@ const agreementKinds: Record<string, string> = {
 };
 
 /**
- * The federal laws drawn on every nation's timeline, with their subjects (a
+ * The federal laws drawn on every federally recognized nation's timeline, with their subjects (a
  * project choice, approved with the mockup on Nov. 24, 2026).
  */
 const everyNationLaws: Record<string, LawSubject[]> = {
@@ -477,7 +478,8 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects: source.kind === 'executive-order' ? ['land'] : ['government']
 		});
 	}
-	for (const [key, subjects] of Object.entries(everyNationLaws)) {
+	// These acts reach federally recognized nations, so no other community's page says they apply to it.
+	for (const [key, subjects] of isFederallyRecognized(record) ? Object.entries(everyNationLaws) : []) {
 		const source = records.get(key);
 		if (!source || source.tribes?.includes(record.id)) continue;
 		const title = lawNames[key];

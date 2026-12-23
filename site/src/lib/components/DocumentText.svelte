@@ -417,7 +417,7 @@
 					<span class="format" title="The file’s format">{file.extension}</span>
 					<span>{#if pagesLabel}{pagesLabel.toLocaleString('en-US')} {pagesLabel === 1 ? 'page' : 'pages'}{' · '}{/if}{file.size}</span>
 					{#if file.captured}<span class="captured">Copy made {file.captured}</span>{/if}
-					{#if file.trust.kind !== 'extract'}
+					{#if file.trust.kind !== 'extract' && file.trust.kind !== 'pdf-text'}
 					<span class="review-badge trust" class:review-badge-verified={file.trust.verified} title={file.trust.detail}
 						>{#if file.trust.verified}<BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />{:else}<Clock size={14} strokeWidth={2} aria-hidden="true" />{/if}{file.trust.label}<span class="visually-hidden">: {file.trust.detail}</span></span
 					>
@@ -456,7 +456,7 @@
 										{#if file.fromScan}
 											<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 										{:else}
-											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : file.trust.kind === 'ocr' && file.extension === '.txt' ? 'Taken by computer from the scan’s words, not checked word for word.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : file.trust.kind === 'pdf-text' ? 'Taken by computer from the words in the PDF.' : file.trust.kind === 'ocr' && file.extension === '.txt' ? 'Taken by computer from the scan’s words, not checked word for word.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
 										{/if}
 									</a>
 									{#if file.scan}

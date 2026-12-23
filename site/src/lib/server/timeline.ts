@@ -39,6 +39,7 @@ import {
 	type NationRecord,
 	type SourceRecord
 } from './content.ts';
+import { isFederallyRecognized } from './recognition-status.ts';
 import { documentHeading, documentHistoryView, nationDocumentHistories, type DocumentHistoryView } from './document-history.ts';
 import { SourceUses, whereInSource, type CitationMark } from './source-uses.ts';
 import { opinionsSourceKey, tribalCourtOpinions } from './tribal-court-opinions.ts';
@@ -51,7 +52,7 @@ import { capitalized } from '#lib/word-forms.ts';
 export const timelineHeading = 'Timeline';
 
 /**
- * Federal laws that apply to every nation, drawn faintly on each nation's
+ * Federal laws that apply to federally recognized nations in general, drawn faintly on each such nation's
  * timeline for context, with the names they are known by. A project choice:
  * the statutes on criminal and civil jurisdiction, self-government, children,
  * gaming and Tribal courts that the legal history essay treats as the
@@ -386,7 +387,7 @@ export function nationTimeline(
 	const entries: TimelineEntry[] = nationRecordEntries(record, documentsOf(), mark, '').map((entry) => ({ ...entry, link: entry.link === '' ? pageLink : entry.link, nations: undefined }));
 
 	const records = sourceRecords();
-	const contextSources = Object.keys(contextLaws)
+	const contextSources = (isFederallyRecognized(record) ? Object.keys(contextLaws) : [])
 		.map((key) => records.get(key))
 		.filter((source): source is SourceRecord => !!source && !ownSources.includes(source));
 	for (const source of [...ownSources, ...contextSources]) {
@@ -410,6 +411,8 @@ export function nationTimeline(
 export interface TimelineNation {
 	name: string;
 	states: { code: string; name: string }[];
+	/** Whether the United States recognizes the nation, so the laws for recognized nations in general reach it. */
+	federallyRecognized: boolean;
 }
 
 /** What the full timeline (/nations/timeline) shows. */
@@ -417,6 +420,8 @@ export interface SiteTimeline {
 	entries: TimelineEntry[];
 	opinions: OpinionYear[];
 	nations: Record<string, TimelineNation>;
+	/** The ids of the entries for the laws that apply to federally recognized nations in general. */
+	generalLaws: string[];
 	/** The keys of the source records the entries come from, for the "Sources of the entries" files. */
 	sources: string[];
 }
@@ -493,13 +498,14 @@ export function siteTimeline(): SiteTimeline {
 		const record = byIdentifier.get(id);
 		if (!record) continue;
 		const codes = [...new Set((record.states ?? []).map((fact) => fact.state))].sort();
-		nationsNamed[id] = { name: displayName(record.names.official), states: codes.map((code) => ({ code, name: stateName(code) })) };
+		nationsNamed[id] = { name: displayName(record.names.official), states: codes.map((code) => ({ code, name: stateName(code) })), federallyRecognized: isFederallyRecognized(record) };
 	}
 	if (opinions.length > 0) used.add(opinionsSourceKey);
 	siteCache = {
 		entries: entries.map((entry) => (entry.nations?.length ? entry : { ...entry, nations: undefined })),
 		opinions,
 		nations: nationsNamed,
+		generalLaws: Object.keys(contextLaws).map((key) => `law-${key}`),
 		sources: [...used].filter((key) => sourceRecords().has(key)).sort()
 	};
 	return siteCache;

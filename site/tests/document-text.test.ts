@@ -41,6 +41,10 @@ describe('trustOf', () => {
 
 	it('never calls a text taken from a government scan official', () => {
 		expect(trustOf({ mediaType: 'text/plain', links: ['https://www.govinfo.gov/link/statute/9/842'], derivedFrom: 'treaties/a.pdf' })).toMatchObject({ kind: 'ocr', verified: false, label: 'Text from the scan, unchecked' });
+		// A Federal Register PDF from 1994 on is a digital file, so its text is not called a scan's.
+		const notice = (year: number) => trustOf({ mediaType: 'text/plain', links: [`https://www.govinfo.gov/content/pkg/FR-${year}-04-29/pdf/a.pdf`], derivedFrom: 'federal-register/a.pdf' });
+		expect(notice(2010)).toMatchObject({ kind: 'pdf-text', verified: false, label: 'Text from the PDF' });
+		expect(notice(1985)).toMatchObject({ kind: 'ocr', label: 'Text from the scan, unchecked' });
 	});
 });
 

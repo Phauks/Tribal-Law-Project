@@ -53,6 +53,8 @@
 			([year, count, place, mentions]): OpinionYear => ({ year, count, mentions, nation: place >= 0 ? data.nations[place].id : undefined })
 		)
 	);
+	/** The laws that apply to federally recognized nations in general, by entry id. */
+	const generalLaws = $derived(new Set(data.entries.flatMap((row, index) => (row[8] === 1 ? [String(index + 1)] : []))));
 	const nationsByIdentifier = $derived(Object.fromEntries(data.nations.map((nation) => [nation.id, nation])));
 	const extent = $derived(extentOf(allEntries, allOpinions));
 
@@ -73,10 +75,13 @@
 	const belongs = (ids: string[] | undefined) =>
 		!!ids?.some((id) => (nation === '' || id === nation) && (stateCode === '' || nationsByIdentifier[id]?.states.includes(stateCode)));
 
-	// Under a nation or state filter, federal laws about no nation in particular stay, drawn faintly for context.
+	// Under a nation or state filter, the laws for federally recognized nations in general stay, drawn faintly for context.
+	const recognizedShown = $derived(
+		data.nations.some((place) => place.federallyRecognized && (nation === '' || place.id === nation) && (stateCode === '' || place.states.includes(stateCode)))
+	);
 	const entries = $derived(
 		filtered
-			? allEntries.flatMap((entry) => (belongs(entry.nations) ? [entry] : entry.kind === 'federal' && !entry.nations ? [{ ...entry, context: true }] : []))
+			? allEntries.flatMap((entry) => (belongs(entry.nations) ? [entry] : recognizedShown && generalLaws.has(entry.id) ? [{ ...entry, context: true }] : []))
 			: allEntries
 	);
 	// Only the opinions have their words tagged, so the Mentions filter narrows them and leaves the other kinds as they are.

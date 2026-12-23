@@ -18,7 +18,7 @@ import { copyPagePath, copyPath, nameRequestPath, officeFileName, officeMediaTyp
 import { readableDate } from './readable-date.ts';
 
 /** How far the words of a copy can be trusted (the trust label). */
-export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'made';
+export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'pdf-text' | 'made';
 
 export interface TrustLabel {
 	kind: TrustKind;
@@ -158,6 +158,15 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 	// A treaty's text is taken from the words in the printing's scan (scripts/law/treaty_texts.py), so its address is the scan's.
 	const textOfScan = copy.mediaType === 'text/plain' && /\.pdf(?:#|$)/i.test(copy.links.at(-1) ?? '');
 	if (copy.derivedFrom || textOfScan) {
+		// From 1994 on a Federal Register PDF is a digital file, not a scan, so its words are its own (none of 20 opened from 1995 to 2023 was a scan, Dec. 23, 2026).
+		if (copy.links.some((link) => Number(/\/FR-(\d{4})-\d\d-\d\d\//.exec(link)?.[1]) >= 1994)) {
+			return {
+				kind: 'pdf-text',
+				label: 'Text from the PDF',
+				detail: `Taken by computer from the words in the PDF ${publisher} published. Tables and columns can fall out of order, so check a quotation against the PDF.`,
+				verified: false
+			};
+		}
 		return {
 			kind: 'ocr',
 			label: 'Text from the scan, unchecked',
