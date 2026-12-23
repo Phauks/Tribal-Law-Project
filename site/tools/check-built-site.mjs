@@ -102,8 +102,11 @@ for (const file of pages) {
 	const refresh = /^<script>location\.href=[^<]*<\/script><meta http-equiv="refresh" content="0;url=([^"]+)">$/.exec(html.trim());
 	if (refresh) {
 		const target = refresh[1].replace(/^\//, '');
-		// A collection's section page is drawn by the Worker from the reader's filters, so it is never built (src/lib/browse-identifiers.ts).
-		if (servedByWorker.has(refresh[1])) continue;
+		// A collection's section page is drawn by the Worker from the reader's filters, and a redirect built as a file cannot reach it (movedStatisticsList, src/lib/browse-identifiers.ts).
+		if (servedByWorker.has(refresh[1])) {
+			problem(`${name}: redirects to ${refresh[1]}, which the Worker draws, so a reader gets "Page not found"`);
+			continue;
+		}
 		if (!existsSync(path.join(output, `${target}.html`)) && !existsSync(path.join(output, target, 'index.html'))) {
 			problem(`${name}: redirects to ${refresh[1]}, which was not built`);
 		}

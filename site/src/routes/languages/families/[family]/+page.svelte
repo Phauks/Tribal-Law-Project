@@ -24,7 +24,7 @@
 <svelte:head><title>{data.title} · Languages · Tribal Law Project</title></svelte:head>
 
 <InfoPage title={data.title} glance={data.glance} sources={data.sources} trail={[{ label: 'Nations', href: '/nations' }, { label: 'Languages', href: '/languages' }]}>
-	<Collapsible heading="Languages" identifier="family-languages" count={data.rows.length} class="past-glance">
+	<Collapsible heading="Languages" identifier="languages" count={data.rows.length} class="past-glance">
 		<DataTable identifier="family-languages" label="Table: languages in this family" {columns} {rows} defaultSort={{ key: 'language', direction: 'ascending' }} rowName={['language', 'languages']} searchLabel="Search languages">
 			{#snippet cell(row: TableRow, column: TableColumn)}
 				{#if column.key === 'language'}<span class="marked"><a href={row.cells.language.href}>{row.cells.language.text}</a><CitationMarks marks={marks.get(row.key)} /></span>{/if}

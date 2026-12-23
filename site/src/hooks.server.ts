@@ -18,6 +18,7 @@ import { report } from '#lib/server/report.ts';
 import { reportHere } from '#lib/server/report-here.ts';
 import { clearSessionCookie } from '#lib/server/sign-in.ts';
 import { clearSignedIn, markSignedIn } from '#lib/server/signed-in-hint.ts';
+import { movedStatisticsList } from '#lib/browse-identifiers.ts';
 import { needsTwoStep, permissionsOf } from '#lib/permissions.ts';
 import { workspacePagesFor } from '#lib/workspace-menu.ts';
 import { isUnder, privatePrefixes, signedInPrefixes } from '#lib/private-pages.ts';
@@ -47,6 +48,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 		const answer = await restrictedPageAnswer(event);
 		if (answer) return answer;
 	}
+	const movedList = building ? undefined : movedStatisticsList(event.url.pathname);
+	if (movedList) return new Response(null, { status: 308, headers: { location: movedList + event.url.search } });
 	event.locals.person = undefined;
 	event.locals.account = undefined;
 	event.locals.refused = undefined;

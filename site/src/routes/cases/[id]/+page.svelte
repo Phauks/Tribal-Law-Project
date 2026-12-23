@@ -22,6 +22,7 @@
 	import TopicBadges from '#lib/components/TopicBadges.svelte';
 	import { glancePanelMinimum } from '#lib/info-page.ts';
 	import { copyPagePath } from '#lib/public-copies.ts';
+	import { nameWithCitation } from '#lib/name-with-citation.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -41,8 +42,8 @@
 </script>
 
 <svelte:head>
-	<title>{data.name} · Cases · Tribal Law Project</title>
-	<meta name="description" content="{data.name}, {data.citation}: what the court decided, its opinions, the nations it names and where to read it." />
+	<title>{nameWithCitation(data.name, data.citation)} · Cases · Tribal Law Project</title>
+	<meta name="description" content="{nameWithCitation(data.name, data.citation)}: what the court decided, its opinions, the nations it names and where to read it." />
 </svelte:head>
 
 <Breadcrumbs {trail} current={data.name} />

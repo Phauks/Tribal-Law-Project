@@ -20,6 +20,7 @@
 	import CodeContents from '#lib/components/code/CodeContents.svelte';
 	import CodePager from '#lib/components/code/CodePager.svelte';
 	import StatusTag from '#lib/components/code/StatusTag.svelte';
+	import { nameWithCitation } from '#lib/name-with-citation.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -58,8 +59,8 @@
 {/snippet}
 
 <svelte:head>
-	<title>{data.name} · Laws · Tribal Law Project</title>
-	<meta name="description" content="{data.name}, {data.citation}: what it did, the accounts of its impact and where to read it." />
+	<title>{nameWithCitation(data.name, data.citation)} · Laws · Tribal Law Project</title>
+	<meta name="description" content="{nameWithCitation(data.name, data.citation)}: what it did, the accounts of its impact and where to read it." />
 </svelte:head>
 
 <!-- The land a treaty ceded, drawn under Key facts (Trevor, 2026-11-26, historic maps mockup 7). Key facts' Land ceded row says the same in words. -->

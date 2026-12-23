@@ -14,6 +14,8 @@
 	import RecordPage from '#lib/components/RecordPage.svelte';
 	import { escapeHtml } from '#lib/escape-html.ts';
 	import { markOffsiteLinks } from '#lib/reading-links.ts';
+	import { plainCitation } from '#lib/essay-citation-files.ts';
+	import { nameWithCitation } from '#lib/name-with-citation.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -22,10 +24,12 @@
 	const italic = $derived(Boolean(opinion || details?.isCase));
 	const nations = $derived(details?.nations ?? []);
 	const originalName = $derived((data.original?.name ?? '').replace(/^the /, '').replace(/^./, (first) => first.toUpperCase()));
+	const named = $derived(nameWithCitation(data.title, opinion?.citation ?? (details?.citation ? plainCitation(details.citation) : undefined)));
 </script>
 
 <svelte:head>
-	<title>{data.title} · Source documents · Tribal Law Project</title>
+	<title>{named} · Source documents · Tribal Law Project</title>
+	<meta name="description" content="{named}: the copy this site keeps, to read or download, and where it was published." />
 </svelte:head>
 
 <Breadcrumbs
