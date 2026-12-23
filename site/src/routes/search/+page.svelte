@@ -508,8 +508,16 @@
 			/>
 		{/if}
 
-		{#if chips.length > 0}
+		{#if chips.length > 0 || shownKinds.length > 0}
 			<ul class="chips no-print" aria-label="Filters in use">
+				{#each shownKinds as kind (kind)}
+					<li>
+						<button class="filter-chip" type="button" aria-label="Remove filter {resultGroupLabels[kind]}" onclick={() => writeAddress({ show: shownKinds.filter((other) => other !== kind) })}>
+							{resultGroupLabels[kind]}
+							<X size={16} aria-hidden="true" />
+						</button>
+					</li>
+				{/each}
 				{#each chips as chip (`${chip.key}=${chip.value}`)}
 					<li>
 						<button class="filter-chip" type="button" aria-label="Remove filter {chip.label}" onclick={() => removeChip(chip)}>
@@ -519,7 +527,7 @@
 					</li>
 				{/each}
 				<li>
-					<button class="button button-quiet clear" type="button" onclick={() => writeAddress({ choices: {}, documentChoices: {} })}>
+					<button class="button button-quiet clear" type="button" onclick={() => writeAddress({ show: [], choices: {}, documentChoices: {} })}>
 						Clear all filters
 					</button>
 				</li>
@@ -617,8 +625,8 @@
 
 		{#if counting && shownTotal === 0}
 			<p>
-				Nothing matches{trimmed ? ` “${trimmed}”` : ''}{filterCount > 0 || filesOnly ? ' with these filters' : ''}.
-				{#if filterCount > 0 || filesOnly}Try removing a filter, or{:else}Check the spelling, try fewer words, or{/if}
+				Nothing matches{trimmed ? ` “${trimmed}”` : ''}{filterCount > 0 || filesOnly || shownKinds.length > 0 ? ' with these filters' : ''}.
+				{#if filterCount > 0 || filesOnly || shownKinds.length > 0}Try removing a filter, or{:else}Check the spelling, try fewer words, or{/if}
 				browse the <a href="/nations/directory">nations</a> and the <a href="/glossary">glossary</a>.
 			</p>
 		{/if}
