@@ -15,7 +15,7 @@
 	the file at that page, as the browser's viewer did.
 -->
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { pdfDecoderFolder } from '#lib/pdf-decoders.ts';
@@ -61,7 +61,8 @@
 				library = pdfjs;
 				pdfjs.GlobalWorkerOptions.workerSrc = workerAddress;
 				// The image decoders: without them, scanned pages stored as JPEG 2000 or JBIG2 draw blank.
-				pdf = await pdfjs.getDocument({ url: file, wasmUrl: pdfDecoderFolder(pdfjs.version, import.meta.env.DEV) }).promise;
+				// Only the parts of the file the pages on the screen need are fetched: pdf.js otherwise goes on to download all of it, over a gigabyte for the longest hearings (Dec. 23, 2026).
+				pdf = await pdfjs.getDocument({ url: file, wasmUrl: pdfDecoderFolder(pdfjs.version, import.meta.env.DEV), disableAutoFetch: true, disableStream: true, rangeChunkSize: 262_144 }).promise;
 				if (stopped) return;
 				pageCount = pdf.numPages;
 				onpages?.(pageCount);
@@ -166,6 +167,12 @@
 		try {
 			const page = await pdf.getPage(number);
 			const base = page.getViewport({ scale: 1 });
+			// Every sheet starts with the first page's shape; a map or a table laid sideways takes its own, rather than being stretched to it.
+			const size = sizes[number - 1];
+			if (size && (size.width !== base.width || size.height !== base.height)) {
+				sizes[number - 1] = { width: base.width, height: base.height };
+				await tick();
+			}
 			const scale = fitScale(base.width, holder);
 			const viewport = page.getViewport({ scale });
 			const ratio = window.devicePixelRatio || 1;

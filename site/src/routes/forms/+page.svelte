@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sentence } from '#lib/sentence.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -15,8 +16,7 @@
 <div class="reading">
 	<h1>Forms</h1>
 	<p class="lead">
-		Fill in a form on this site, or print it and fill it in by hand. You can say no to any part of a
-		form, and you get a copy of what you send.
+		Fill in a form on this site, or print it and fill it in by hand.
 	</p>
 
 	{#each data.groups as group (group.group)}
@@ -27,7 +27,7 @@
 				{#each group.forms as form (form.slug)}
 					<li>
 						<h3><a href="/forms/{form.slug}">{form.title}</a></h3>
-						<p class="small muted">When to use it: {form.summary}.</p>
+						<p class="small muted">When to use it: {sentence(form.summary)}</p>
 						<p class="small">
 							<a href="/forms/{form.slug}">Fill in online</a>
 							<span aria-hidden="true"> · </span>

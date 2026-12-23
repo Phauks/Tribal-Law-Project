@@ -6,6 +6,7 @@
 	import FormDocument from '#lib/components/FormDocument.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
 	import { formHtml } from '#lib/forms.ts';
+	import { sentence } from '#lib/sentence.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -63,7 +64,7 @@
 
 <svelte:head>
 	<title>{template.title} · Forms · Tribal Law Project</title>
-	<meta name="description" content="{template.title}. When to use it: {template.summary}." />
+	<meta name="description" content="{template.title}. When to use it: {sentence(template.summary)}" />
 </svelte:head>
 
 {#snippet fieldError(errors: Record<string, string>, prefix: string, name: string)}
@@ -147,7 +148,9 @@
 				to us.
 			{/if}
 		</p>
-		<p class="small muted no-print">You can say no to any part of the form. Leave out anything you would rather not answer.</p>
+		{#if data.sendable}
+			<p class="small muted no-print">You can say no to any part of the form. Leave out anything you would rather not answer.</p>
+		{/if}
 		{#if template.downloads}
 			<section class="form-downloads no-print" aria-labelledby="form-downloads-heading">
 				<h2 id="form-downloads-heading">Download</h2>
@@ -183,7 +186,7 @@
 		{/if}
 
 		<form method="post" action="?/send" novalidate>
-			<FormDocument html={formHtml(template, 'online', onlineValues)} mode="online" />
+			<FormDocument html={formHtml(template, 'online', onlineValues)} mode="online" courtPaper={!data.sendable} />
 
 			{#if data.sendable}
 				<fieldset id="send" class="panel no-print">

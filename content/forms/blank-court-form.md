@@ -89,7 +89,7 @@ Notary or clerk, if the court requires it:
 
 These notes are not part of the form. They explain how to use it.
 
-- **What it is.** The parts that all nine of the project's model court forms share: the court and nation at the top, the version line, "Before you start," case information, an oath and signature with a notary or clerk block, and notes like these (comparison of the forms in this folder, Nov. 23, 2026). Each model form starts from this one, and a site test checks that each keeps those parts.
+- **What it is.** The parts that all nine of the project's model court forms share: the court and nation at the top, the version line, "Before you start," case information, an oath and signature with a notary or clerk block, and notes like these (comparison of the model forms, Nov. 23, 2026). Each model form starts from this one.
 - **For a court.** Replace the blanks in "Before you start" and section 1 with what this kind of request needs, add numbered sections for the facts the judge must have, and delete what does not apply. Keep "Court staff can explain the steps but cannot give legal advice," which tells people what the clerk can do.
 - **For a person filing.** Where a court has no form for a request, many courts accept a written request with this information. Ask the clerk first.
-- **Writing style.** Plain words and short sentences; one question per line; ☐ for a choice and ______ for a blank; a placeholder such as `court.answer_days` for anything that differs from court to court, defined in `content/variables/`. Legal information only: say what to file, when and where, never whether someone should.
+- **Writing style.** Plain words and short sentences; one question per line; a box to tick for a choice and a line for a blank; words in brackets, such as [number], for anything that differs from court to court. Legal information only: say what to file, when and where, never whether someone should.

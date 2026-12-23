@@ -357,8 +357,17 @@
 
 	td.number,
 	td.date {
-		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
+	}
+
+	/* One number stays on its line; a list of them, such as fifty docket numbers, wraps and leaves the title its room. */
+	td.number {
+		min-width: 7rem;
+		max-width: 12rem;
+	}
+
+	td.date {
+		white-space: nowrap;
 	}
 
 	td.date {

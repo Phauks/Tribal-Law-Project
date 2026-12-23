@@ -175,7 +175,7 @@ Notary or clerk, if the court requires it:
 
 These notes are not part of the form. They explain where each part came from.
 
-- **What the ten forms share.** All ten ask for both parties' names, a narrative of what happened, physical harm or threats as a ground, an emergency or ex parte request, and a signature. Nine offer a stay-away order and an order to leave a shared home; eight ask about the relationship, children, tribal membership and incident dates, and offer a no-contact order (comparison of the forms listed in `based_on`, read Nov. 23, 2026).
+- **What the ten forms share.** All ten ask for both parties' names, a narrative of what happened, physical harm or threats as a ground, an emergency or ex parte request, and a signature. Nine offer a stay-away order and an order to leave a shared home; eight ask about the relationship, children, tribal membership and incident dates, and offer a no-contact order (comparison of the forms listed under Court forms compared, read Nov. 23, 2026).
 - **Safety.** Five forms let the petitioner keep an address off the form (Little River Band, Puyallup, Pyramid Lake, Southern Ute, Tulalip). Southern Ute warns, "STOP: IF YOU CHECK BOX NUMBER 7, DO NOT FILL IN YOUR ADDRESS." The model puts that choice first.
 - **Service.** The Southern Plains Court of Indian Offenses packet says, "Do not try and serve the defendant in person with the papers yourself." The model repeats it.
 - **No fee.** Pyramid Lake ("NO FILING FEES REQUIRED") and Miami charge nothing; the Southern Plains packet states both an $85 fee and no fee. Federal grant conditions for courts often bar such fees; the model states there is no fee. This is the project's choice; check the court's funding terms.
@@ -183,5 +183,5 @@ These notes are not part of the form. They explain where each part came from.
 - **Firearms.** Five forms offer firearm surrender, and Tulalip cites 18 U.S.C. § 922(g)(8).
 - **Full faith and credit.** Puyallup and Tulalip cite 18 U.S.C. § 2265. The model tells the petitioner the order travels.
 - **Cultural remedies.** Tanana Chiefs Conference's template lists exclusion from the village, elder counseling, circle sentencing and restitution through subsistence. Those belong in the court's code and order forms; a court can add them to section 6.
-- **Durations** vary (Kaw: until the next court day; Tulalip: up to 14 days; Tanana: 20 days for an emergency order). The model uses `court.emergency_hearing_days`.
+- **Durations** vary (Kaw: until the next court day; Tulalip: up to 14 days; Tanana: 20 days for an emergency order). The model leaves the number of days for the court to set.
 - **Mutual orders.** Pyramid Lake will not grant mutual orders. The model does not offer one.

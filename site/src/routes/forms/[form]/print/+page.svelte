@@ -18,7 +18,7 @@
 			Then send us a photo or scan on the <a href="/forms/{data.slug}#upload">form’s page</a>.
 		{/if}
 	</p>
-	<FormDocument html={data.html} mode="blank" />
+	<FormDocument html={data.html} mode="blank" courtPaper={!data.sendable} />
 	{#if data.sendable}
 		<p class="small print-only">
 			Send the signed form as a photo or scan through the Forms page of the Tribal Law Project website.

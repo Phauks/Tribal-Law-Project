@@ -87,6 +87,7 @@ import {
 	type Fingerprints
 } from '#lib/offline-fingerprints.ts';
 import { corePages, offlinePage, scriptsIn } from '#lib/offline-shell.ts';
+import { asksSomething } from '#lib/address-questions.ts';
 import { sendProblem } from '#lib/problem-reports.ts';
 
 const cacheName = cacheNameOf(version);
@@ -536,6 +537,14 @@ async function tidyOldCaches(): Promise<void> {
 	}
 }
 
+/** Whether this build made this address as a file. When the list of files cannot be read, no: the network then answers. */
+async function isBuiltFile(path: string): Promise<boolean> {
+	return builtPaths().then(
+		(built) => built.has(path),
+		() => /* expected: offline before the list was read; the saved copy still answers. */ false
+	);
+}
+
 async function respond(request: Request): Promise<Response> {
 	const url = new URL(request.url);
 	const cache = await caches.open(cacheName);
@@ -554,6 +563,17 @@ async function respond(request: Request): Promise<Response> {
 			const response = await fetch(request);
 			if (await isFromThisBuild(response)) await cache.put(request, response.clone());
 			return response;
+		} catch {
+			// expected: offline: the saved copy below, as for any page.
+		}
+	}
+
+	// A page the Worker draws answers what its address asks: a list's filters, search, sorting and how much to show. The saved copy matches whatever is
+	// asked (ignoreSearch), so it would answer every question with the first one's answer. These come from the network and are not saved; offline,
+	// the page as last saved answers. A built page is the same file whatever its address asks, and its own script reads the question.
+	if (asksSomething(url.search) && !(await isBuiltFile(url.pathname))) {
+		try {
+			return await fetch(request);
 		} catch {
 			// expected: offline: the saved copy below, as for any page.
 		}

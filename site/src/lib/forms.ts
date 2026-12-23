@@ -23,7 +23,7 @@ export const formGroups: {
 		group: 'contributor',
 		title: 'Forms for sharing material',
 		description:
-			'For a story, an interview or a document you give the project. Fill one in here and sign by typing your name, or print it, sign it and send us a photo or scan.',
+			'For a story, an interview or a document you give the project. Fill one in here and sign by typing your name, or print it, sign it and send us a photo or scan. You can say no to any part of a form, and you get a copy of what you send.',
 		sendable: true
 	},
 	{

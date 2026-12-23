@@ -2040,6 +2040,14 @@ a.external::after {
 	}
 
 	/*
+	 * A form filed with a court prints as the form alone: the site's name,
+	 * the page's address and Key facts are not part of a court paper.
+	 */
+	html:has(.court-paper) :is(.masthead, .print-details, .record-glance) {
+		display: none !important;
+	}
+
+	/*
 	 * Each section added at the end of a page, such as Document history and
 	 * Sources, starts on a new page (Trevor, Nov. 22, 2026). A section the
 	 * reader left out is not drawn, so it leaves no blank page.
