@@ -24,6 +24,7 @@
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import { clock, initials, partAt, turnAt, type TimedTurn } from '#lib/case-arguments.ts';
 	import { ownTranscriptNote, transcriptFileName, transcriptFormats, transcriptSavedName } from '#lib/argument-document.ts';
+	import { closeDetailsWhenLeft } from '#lib/close-when-left.ts';
 	import { pageFilesOnScreen } from '#lib/page-files-on-screen.svelte.ts';
 	import type { PageProps } from './$types';
 
@@ -250,7 +251,7 @@
 			<span>Oral argument · {day.when} · {clock(day.total)}</span>
 			<span class="ap-seg" role="group" aria-label="Recording"><button type="button" aria-pressed="true">{day.source}</button></span>
 			<span class="ap-files">
-				<details class="ap-verify">
+				<details class="ap-verify" {@attach closeDetailsWhenLeft}>
 					<summary title="Verify file (SHA-256)" aria-label="Verify file"><ShieldCheck size={18} aria-hidden="true" /></summary>
 					<div class="ap-verify-menu">
 						{#each day.parts as part (part.key)}<a href={part.verify}>Verify the recording{day.parts.length > 1 ? `, part ${part.number}` : ''}</a>{/each}

@@ -221,6 +221,14 @@
 		min-height: 1px;
 	}
 
+	/* Windows high contrast removes background colors, and a column is one; the edge shows a color close to the reader's own background. */
+	@media (forced-colors: active) {
+		.part {
+			forced-color-adjust: none;
+			outline: 1px solid CanvasText;
+		}
+	}
+
 	a.part:hover,
 	a.part:focus-visible {
 		outline: 2px solid var(--color-focus-ring);

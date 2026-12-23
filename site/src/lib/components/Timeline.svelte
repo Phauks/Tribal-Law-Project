@@ -496,7 +496,7 @@
 	{#if interactive}
 		<div class="toolbar no-print" class:beside={besideHeading && !down}>
 			{#if summary || down}
-				<p class="summary"><strong>{plural(inViewCount, 'entry', 'entries')}, {shownYears}</strong></p>
+				<p class="summary"><strong><span role="status">{plural(inViewCount, 'entry', 'entries')}</span>, {shownYears}</strong></p>
 			{/if}
 			{@render toolbarStart?.()}
 			{#if chips && !down}
@@ -1337,6 +1337,11 @@
 		z-index: 2;
 		background: var(--color-paper);
 		padding-top: var(--space-2);
+	}
+
+	/* A link reached backward from the keyboard stops below the held toolbar and era heading, not under them. */
+	.down .entries :is(a, button, summary) {
+		scroll-margin-top: calc(var(--held-under-toolbar) + 3.5rem);
 	}
 
 	.down .entries {

@@ -602,7 +602,7 @@
 				{#if file.publishedAt}<span>Published at <a href={file.publishedAt.link} rel="noopener noreferrer">{file.publishedAt.host}</a></span>{/if}
 				{#if file.captured}<span class="foot-captured">Copy made {file.captured}</span>{/if}
 				<span class="foot-hash">SHA-256 <CopyHash sha256={file.sha256} label="this document" /></span>
-				<span><a href={file.verify}>Verify File</a></span>
+				<span class="foot-verify"><a href={file.verify}>Verify File</a></span>
 			</p>
 		</div>
 	{/if}
@@ -1132,6 +1132,13 @@
 
 	.foot-hash {
 		overflow-wrap: anywhere;
+	}
+
+	/* At least 24 px tall, the smallest target WCAG 2.5.8 allows. */
+	.foot-verify a {
+		display: inline-block;
+		min-height: 1.5rem;
+		line-height: 1.5rem;
 	}
 
 	.cite-pop {

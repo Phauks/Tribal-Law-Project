@@ -238,7 +238,7 @@
 			<span class="filter-button"><Search size={16} aria-hidden="true" />Filters{#if narrowing.length > 0}{` · ${narrowing.length}`}{/if}</span>
 			{#each narrowing.slice(0, 2) as choice (choice)}<span class="summary-chip">{choice}</span>{/each}
 		</summary>
-	<form method="get" class="filters" aria-label="Filter changes" data-sveltekit-keepfocus data-sveltekit-noscroll onchange={apply}>
+	<form method="get" class="filters" aria-label="Filter changes" data-sveltekit-reset="false" onchange={apply}>
 		<div class="fields">
 			<div class="field page-field">
 				<label for="changes-title">Page</label>
