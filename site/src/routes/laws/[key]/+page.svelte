@@ -30,7 +30,7 @@
 	const trail = $derived(
 		browsed
 			? [{ label: browsed.section.label, href: browsed.section.href }, { label: browsed.collection.crumb, href: browsed.collection.path }, ...(browsed.place.focus ? [browsed.place.focus] : [])]
-			: (data.trail ?? [data.kind === 'state-statute' || data.kind === 'state-regulation' || data.kind === 'state-agency-document' ? { label: 'Library', href: '/library' } : { label: 'Federal law', href: '/laws' }])
+			: (data.trail ?? [data.kind === 'state-statute' || data.kind === 'state-regulation' || data.kind === 'state-agency-document' ? { label: 'State law', href: '/state-law' } : { label: 'Federal law', href: '/laws' }])
 	);
 	const crumb = $derived(browsed ? (/No\. [\w-]+/.exec(data.citation)?.[0] ?? data.name) : data.statute ? data.statute.crumb : data.chapter ? data.name.split('.')[0] : undefined);
 	const relevanceLabels = { core: 'Core', incidental: 'Incidental' } as const;

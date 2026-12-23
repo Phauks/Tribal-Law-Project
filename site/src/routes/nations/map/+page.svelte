@@ -107,7 +107,8 @@
 			layers = { ...layers, lands: true, states: false };
 		} else if (key === 'regions') {
 			colorBy = '';
-			layers = { ...layers, regions: true, states: false };
+			// The table under the map is the first layer's that is on, so the land areas go off.
+			layers = { ...layers, regions: true, lands: false, states: false };
 		} else {
 			colorBy = '';
 			statesColor = 'count';

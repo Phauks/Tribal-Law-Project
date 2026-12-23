@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isLawSubject, itemsFor, lawAddress, lawParts, lawSubjects, type NationLaw } from '../src/lib/find-the-law.ts';
+import { isLawSubject, itemsFor, lawAddress, lawParts, lawSubjects, unsortedCount, type NationLaw } from '../src/lib/find-the-law.ts';
 import { nations } from '../src/lib/server/content.ts';
 import { isFamilyOpinionName, lawNations, nationLaw } from '../src/lib/server/find-the-law.ts';
 import { GET } from '../src/routes/nations/law/[id].json/+server.ts';
@@ -125,5 +125,22 @@ describe('Each nation’s file', () => {
 			status = (problem as { status?: number }).status;
 		}
 		expect(status).toBe(404);
+	});
+});
+
+describe('Find the law items', () => {
+	it('gives every item of every nation its own key, so the page can draw them', () => {
+		for (const record of lawNations()) {
+			const keys = nationLaw(record).items.map((item) => item.key);
+			expect(new Set(keys).size, record.id).toBe(keys.length);
+		}
+	});
+
+	it('lists cases no subject was found for under All subjects, and counts them for the others', () => {
+		const karuk = lawOf('karuk-tribe');
+		const cases = karuk.items.filter((item) => item.key.startsWith('case-'));
+		expect(cases.length).toBeGreaterThan(0);
+		expect(itemsFor(karuk, 'decisions', 'all').length).toBeGreaterThanOrEqual(cases.length);
+		expect(unsortedCount(karuk, 'decisions')).toBe(karuk.items.filter((item) => item.part === 'decisions' && item.subjects.length === 0).length);
 	});
 });

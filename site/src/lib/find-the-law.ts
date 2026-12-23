@@ -84,7 +84,12 @@ export function lawAddress(nation: string, subject: LawSubjectChoice): string {
 	return `/nations/law${query ? `?${query}` : ''}`;
 }
 
-/** The items of one part for the subject chosen. */
+/** The items of one part for the subject chosen; All subjects lists every item, sorted by subject or not. */
 export function itemsFor(law: NationLaw, part: LawPart, subject: LawSubjectChoice): LawItem[] {
-	return law.items.filter((item) => item.part === part && (subject === 'all' ? item.subjects.length > 0 : item.subjects.includes(subject)));
+	return law.items.filter((item) => item.part === part && (subject === 'all' || item.subjects.includes(subject)));
+}
+
+/** How many of a part's items no subject was found for, which a page showing one subject leaves out. */
+export function unsortedCount(law: NationLaw, part: LawPart): number {
+	return law.items.filter((item) => item.part === part && item.subjects.length === 0).length;
 }

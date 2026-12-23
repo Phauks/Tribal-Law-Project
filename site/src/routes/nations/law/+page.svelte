@@ -20,6 +20,7 @@
 		lawParts,
 		lawSubjectLabels,
 		lawSubjects,
+		unsortedCount,
 		type LawItem,
 		type LawSubjectChoice,
 		type NationLaw
@@ -46,6 +47,9 @@
 	const opinionsUnsorted = $derived(
 		law?.opinions && subject !== 'all' && subject !== 'courts' && !law.items.some((item) => item.key.startsWith('opinion-') && item.subjects.includes(subject as never))
 	);
+
+	// The cases not sorted by any subject: said the same way, linked to All subjects.
+	const casesUnsorted = $derived(law && subject !== 'all' ? unsortedCount(law, 'decisions') : 0);
 
 	function columnsFor(showSubjects: boolean): TableColumn[] {
 		return [
@@ -154,6 +158,11 @@
 					{#if part.key === 'decisions' && opinionsUnsorted && law.opinions}
 						<p class="small muted unsorted">
 							<a href={law.opinions.link}>{law.opinions.count.toLocaleString('en-US')} Tribal court opinions</a> are not sorted by this subject.
+						</p>
+					{/if}
+					{#if part.key === 'decisions' && law && casesUnsorted > 0}
+						<p class="small muted unsorted">
+							<a href={lawAddress(law.id, 'all')} onclick={(event) => { event.preventDefault(); pickSubject('all'); }}>{casesUnsorted.toLocaleString('en-US')} court {casesUnsorted === 1 ? 'case' : 'cases'}</a> {casesUnsorted === 1 ? 'is' : 'are'} not sorted by subject.
 						</p>
 					{/if}
 					{#if part.items.length === 0}

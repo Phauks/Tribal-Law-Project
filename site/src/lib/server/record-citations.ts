@@ -19,6 +19,8 @@ export function citationLine(record: SourceRecord): string {
 		return `${reporter}${dated ? ` (${dated})` : ''}`;
 	}
 	if (number && short && year) return `${number} (${short} ${year})`;
+	// A number that already carries its year in parentheses is the whole citation: "S. Misc. Doc. No. 119, 48th Cong., 1st Sess. (1884)".
+	if (number && year && number.endsWith(`(${year})`)) return number;
 	return [number, [authority, year].filter(Boolean).join(', ')].filter(Boolean).join(' ').trim() || (year ? String(year) : '');
 }
 

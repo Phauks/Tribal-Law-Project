@@ -305,10 +305,10 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects
 		});
 	});
-	for (const ordinance of record.gaming?.ordinances ?? []) {
+	for (const [index, ordinance] of (record.gaming?.ordinances ?? []).entries()) {
 		const approved = typeof ordinance.approved === 'string' ? ordinance.approved : undefined;
 		items.push({
-			key: `ordinance-${approved ?? items.length}`,
+			key: `ordinance-${index}`,
 			part: 'tribal',
 			kind: 'Gaming ordinance',
 			title: 'Gaming ordinance',
@@ -439,9 +439,9 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects: ['land']
 		});
 	});
-	for (const opinion of record.gaming?.indian_lands_opinions ?? []) {
+	for (const [index, opinion] of (record.gaming?.indian_lands_opinions ?? []).entries()) {
 		items.push({
-			key: `lands-opinion-${opinion.date}-${opinion.parcel}`,
+			key: `lands-opinion-${index}`,
 			part: 'federal',
 			kind: 'Indian lands opinion',
 			title: opinion.parcel,
@@ -451,9 +451,9 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects: ['gaming', 'land']
 		});
 	}
-	for (const action of record.gaming?.enforcement_actions ?? []) {
+	for (const [index, action] of (record.gaming?.enforcement_actions ?? []).entries()) {
 		items.push({
-			key: `enforcement-${action.tracking_number}`,
+			key: `enforcement-${index}`,
 			part: 'federal',
 			kind: 'Gaming enforcement action',
 			title: capitalized(action.kinds.map(humanize).join(' and ').toLocaleLowerCase('en-US')),

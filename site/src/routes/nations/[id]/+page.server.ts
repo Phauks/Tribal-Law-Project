@@ -214,9 +214,19 @@ function contactCard(record: NationRecord, sources: SourceUses): ContactCards {
 /** How the page words each kind of presence a source records in a state. */
 const presenceWords: Record<string, string> = {
 	land: 'land',
-	'government-office': 'government office',
-	other: 'census area'
+	'government-office': 'government office'
 };
+
+/**
+ * How the page words one state fact. A presence of "other" covers census areas,
+ * but also a petitioner's address or where an award was performed, so it is
+ * called a census area only where the fact's own note says so, else left unsaid.
+ */
+function presenceOf(fact: { presence?: string; note?: string }): string | undefined {
+	if (!fact.presence) return undefined;
+	if (fact.presence === 'other') return /^census area|statistical area/i.test(fact.note ?? '') ? 'census area' : undefined;
+	return presenceWords[fact.presence] ?? humanize(fact.presence).toLocaleLowerCase('en-US');
+}
 
 /**
  * The states with a presence as one line, "Arizona, New Mexico, Utah", and
@@ -231,7 +241,7 @@ function statesItem(record: NationRecord, sources: SourceUses, label: string): F
 	const byKind = new Map<string, string[]>();
 	for (const fact of facts) {
 		if (!codes.includes(fact.state)) codes.push(fact.state);
-		const kind = fact.presence ? (presenceWords[fact.presence] ?? humanize(fact.presence).toLocaleLowerCase('en-US')) : undefined;
+		const kind = presenceOf(fact);
 		if (kind) {
 			const list = byKind.get(kind) ?? [];
 			if (!list.includes(fact.state)) list.push(fact.state);

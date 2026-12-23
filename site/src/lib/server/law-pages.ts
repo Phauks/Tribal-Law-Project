@@ -160,16 +160,29 @@ export function lawKeys(): string[] {
 	return [...sources().values()].filter(isLawRecord).map((record) => record.key);
 }
 
-/** The citation the record's notes give ("Indigo Book citation: …" or "Citations: …"), else one built from its parts. */
-function lawCitation(record: SourceRecord): string {
+/**
+ * The citation at the start of a record's notes ("Indigo Book citation: …",
+ * "Citations: …" or "Citation: …"). It ends at the first period after a digit
+ * or a closing mark that a new sentence follows, never at an abbreviation
+ * inside it ("Op. Att'y Gen. 132 (1867)"). Indian Health Service exhibits have
+ * no date, so theirs ends where the notes begin to describe the paper, and an
+ * agreement's may end with its file's address.
+ */
+export function writtenCitation(notes: string): string | undefined {
+	return /(?:Indigo Book citation|Citations?):\s*(.+?(?:(?=\.\s+Indian Health (?:Manual|Service) [a-z])|\.pdf(?=\.)|[\d)\]”"](?=\.(?:\s+[A-Z§“"]|\s*$))))/s.exec(notes)?.[1]?.replace(/\s+/g, ' ').trim();
+}
+
+/** The citation the record's notes give, else one built from its parts. */
+export function lawCitation(record: SourceRecord): string {
 	if (record.state_law?.citation) return record.state_law.citation;
-	const notes = (record as SourceRecord & { notes?: string }).notes ?? '';
-	// The citation ends at the end of its sentence, not at an abbreviation inside it ("Exec. Order", "Pub. L.", "tit. II", "Charles J. Kappler").
-	const written = /(?:Indigo Book citation|Citations):\s*(.+?)(?:(?<!\b(?:Exec|Pub|Fed|Cong|Sess|Doc|Rep|Proc|Res|Sec|No|Jr|tits?|div|Con|Stat|Reg|Rec|Ord|Admin|Dept|Comm|[A-Z]))\.\s+[A-Z]|\.?$)/.exec(notes)?.[1];
-	if (written) return written.trim();
+	const written = writtenCitation((record as SourceRecord & { notes?: string }).notes ?? '');
+	if (written) return written;
 	const { volume, page } = record.citation;
 	const year = record.citation.issued?.['date-parts']?.[0]?.[0];
-	if (volume && page) return `${volume} ${record.citation['container-title'] === 'United States Statutes at Large' ? 'Stat.' : (record.citation['container-title'] ?? '')} ${page}${year ? ` (${year})` : ''}`.replace(/\s+/g, ' ');
+	const reporter = record.citation['container-title'] === 'United States Statutes at Large' ? 'Stat.' : (record.citation['container-title-short'] ?? record.citation['container-title'] ?? '');
+	// "119 Cong. Rec. 16652 (1973)" is already a whole citation.
+	if (record.citation.number?.includes('Cong. Rec.')) return record.citation.number;
+	if (volume && page) return `${volume} ${reporter} ${page}${year ? ` (${year})` : ''}`.replace(/\s+/g, ' ');
 	return citationLine(record);
 }
 
