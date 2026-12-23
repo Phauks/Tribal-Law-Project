@@ -553,8 +553,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -569,12 +568,12 @@ jurisdiction:
     level unchanged because the name was not matched word for word in machine-read text.'
 - topic: public-law-280
   value: not-assumed
-  detail: The 1975 retrocession notice lists only the areas over which Nevada had acquired jurisdiction; Fallon, Walker River, Duck Valley, Fort McDermitt, Moapa, Las Vegas, Summit Lake, Yerington, Fort Mojave and Timbisha lands are not on it, and the notice does not say why. (40 Fed. Reg. 27,501.)
-  source: federal-register-1975-nevada-retrocession
-  confidence: low
+  detail: Nevada claims Public Law 280 jurisdiction only where the Tribe consented to keep it after 1973 or consented to it under the 1968 act (Nev. Rev. Stat. § 41.430(3)-(4)). No consent by the Timbisha Shoshone Tribe for its land in Nevada was found.
+  source: nevada-revised-statutes-41-430
+  confidence: medium
   verification: inferred
-  locator: 40 Fed. Reg. at 27,501
-  note: 'INFERENCE, not stated in any source the research read: because the notice covers only jurisdiction "acquired by the State," a nation absent from it was not under state jurisdiction in 1975. The 1976 AIPRC report (fn. 21) lists the previously covered areas and omits these nations. The 1955 act let counties exclude Indian country by Governor''s proclamation (Pyramid Lake did); the research did not locate the proclamations or minutes for the other counties, so the reason for each nation is unconfirmed. Fort Mojave also has AZ/CA lands; Duck Valley ID; Fort McDermitt OR. Also cites: american-indian-policy-review-commission-task-force-four-1976, goldberg-2010-tribal-jurisdictional-status-analysis.'
+  locator: Nev. Rev. Stat. § 41.430(3)-(4)
+  note: Inferred from the statute and from finding no record of consent; the Tribe's land in California is under the mandatory-state fact.
 nearby_state_courts:
 - state: NV
   county: Esmeralda County
