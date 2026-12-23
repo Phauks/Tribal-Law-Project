@@ -33,7 +33,7 @@ class NorthDakota(State):
     CODE_NAME = 'North Dakota Century Code'
     CODE_SHORT = 'N.D. Cent. Code'
     AUTHOR = 'North Dakota Legislative Branch'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'north-dakota-century-code'
     SOURCE_NOTE = "Text read from the North Dakota Legislative Branch's PDF of the section's chapter of the Century Code (ndlegis.gov/cencode) on Nov. 27, 2026."
