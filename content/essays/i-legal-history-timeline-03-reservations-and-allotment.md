@@ -56,4 +56,4 @@ NCAI writes that "Settlers' increasing desire for the land within reservations a
 :::: law indian-citizenship-act-1924
 ::::
 
-**1928. Meriam Report.** A government-commissioned survey found that "For the punishment of petty offenses and the settlement of minor civil disputes the only judicial machinery available is the Court of Indian Offenses," that "More than one-half of the reservations exist without them," and that decisions turned on "the current native ideas of property and justice" rather than on code or precedent [@meriam-report-1928, ch. 13].
+**1928. Meriam Report.** A government-commissioned survey found that "For the punishment of petty offenses and the settlement of minor civil disputes the only judicial machinery available is the Court of Indian Offenses," that "More than one-half of the reservations exist without them," and that decisions turned on "the current native ideas of property and justice" rather than on code or precedent [@meriam-report-1928, p. 769].
