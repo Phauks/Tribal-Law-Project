@@ -60,7 +60,7 @@
 		{/if}
 	{/snippet}
 
-	<DocumentText file={data.file} identifier="text" name={data.title} {italic} citation={opinion?.citation} citeOnly={data.citeOnly} original={data.original} />
+	<DocumentText file={data.file} identifier="text" name={data.title} {italic} citation={opinion?.citation ?? (details?.citation ? plainCitation(details.citation) : undefined)} citeOnly={data.citeOnly} original={data.original} />
 
 	{#if data.original}
 		<Collapsible heading="Where to read it" identifier="where-to-read" count={1}>
