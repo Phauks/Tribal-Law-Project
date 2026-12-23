@@ -31,6 +31,7 @@ class Delaware(State):
     NAME = 'Delaware'
     CODE_NAME = 'Delaware Code Annotated'
     CODE_SHORT = 'Del. Code Ann.'
+    CODE_TITLE = 'Delaware Code'
     AUTHOR = 'Delaware General Assembly'
     EDITION = 2025
     RETRIEVED = '2026-11-27'
@@ -40,6 +41,8 @@ class Delaware(State):
     PLACE_NAMES = ('Nanticoke River', 'Nanticoke Hundred', 'Indian River', 'Indian River School District', 'Indian River Inlet',
                    'Indian River Bay', 'Indian River Hundred', 'Lenape Trail')
     WORKERS = 8
+    UNIT = ('Chapter', 'Article')  # Title 6's Uniform Commercial Code is in articles
+    SORT_LEVELS = True  # the pages are found by walking each title's index pages, not in code order
 
     def links(self, url: str) -> list[str]:
         page = self.get(url).decode('utf-8', 'replace')
@@ -70,9 +73,29 @@ class Delaware(State):
         failed = self.download_all((url, raw / 'pages' / (url[len(BASE):].replace('/', '_'))) for url in pages)
         print(f'DE: {len(pages)} pages, {len(failed)} failed', *failed[:10])
 
+    def parts(self, raw: Path, pages: list[str]) -> dict[str, tuple[str, str]]:
+        """Each chapter's folder ("title7/c054/") -> its title's part ("VI", "Archaeological and Geological Resources"). Only the
+        title's own contents page numbers the parts; a chapter's page names its part without the number."""
+        found = {}
+        for url in pages:
+            match = re.fullmatch(re.escape(BASE) + r'(title\d+)/index\.html', url)
+            path = raw / 'pages' / url[len(BASE):].replace('/', '_')
+            if not match or not path.exists():
+                continue
+            page = path.read_text(errors='replace')
+            for block in re.split(r'<h3>\s*Part\s+', page)[1:]:
+                head = re.match(r'([IVXLC]+[A-Z]?)\s*</h3>\s*<h3>(.*?)</h3>', block, re.S)
+                if not head:
+                    continue
+                for chapter in re.findall(r'href="\.\./(title\d+/c[0-9a-z]+)/index\.html"', block):
+                    found.setdefault(chapter + '/', (head.group(1), text_of(head.group(2))))
+        return found
+
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
-        for url in json.loads((raw / 'pages.json').read_text()):
+        pages = json.loads((raw / 'pages.json').read_text())
+        parts = self.parts(raw, pages)
+        for url in pages:
             path = raw / 'pages' / url[len(BASE):].replace('/', '_')
             if not path.exists():
                 raise SystemExit(f'DE page {url} was not downloaded: run fetch again')
@@ -84,6 +107,7 @@ class Delaware(State):
             names = [text_of(name) for name in re.findall(r'<h[1-4][^>]*>(.*?)</h[1-4]>', head, re.S)]
             names = [name for name in names if name and not re.match(r'^TITLE \d+$', name, re.I)]
             title_name = f'Title {title}: ' + ' / '.join(re.sub(r'\bIi\b', 'II', name.title()) if name.isupper() else name for name in names)
+            path_names = self.path_of(head, title, url, parts)
             body = page.split('id="CodeBody"', 1)[1].split('<footer', 1)[0]
             for block in re.split(r'<div class="Section">', body)[1:]:
                 head_match = re.search(r'<div class="SectionHead" id="([^"]*)">(.*?)</div>', block, re.S)
@@ -97,7 +121,8 @@ class Delaware(State):
                 heading = (number_match.group(2) if number_match.lastindex and number_match.lastindex > 1 else '').strip().rstrip('.')
                 rest = block[head_match.end():]
                 paragraphs = re.findall(r'<p[^>]*>(.*?)</p>', rest, re.S)
-                text = ' '.join(text_of(p) for p in paragraphs)
+                lines = [line for line in (text_of(p) for p in paragraphs) if line]
+                text = ' '.join(lines)
                 tail = re.split(r'</p>', rest)[-1] if paragraphs else rest
                 history = text_of(tail).rstrip(';').strip()
                 number = f'{title}:{section}'
@@ -110,11 +135,49 @@ class Delaware(State):
                     status = 'repealed' if status == 'repealed' else 'reserved'
                 law = LAW.search(history)
                 yield Section(number=number, heading=heading, text=text, url=f'{url}#{anchor}', title=title, title_name=title_name,
-                              history=history, status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=None)
+                              history=history, status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=None,
+                              lines=lines, path=path_names)
+
+    def path_of(self, head: str, title: str, url: str, parts: dict[str, tuple[str, str]]) -> list[list[str]]:
+        """Title, subtitle or part, chapter or article, subchapter or part, from a page's heading block, which prints each level
+        as a label and its name, in one heading ("CHAPTER 54. Unmarked Human Burials") or two ("SUBTITLE I", "Uniform Commercial
+        Code"). A part's name printed with no label (Title 7's "Archaeological and Geological Resources") takes its number from
+        the title's contents page."""
+        texts = [text_of(body) for _tag, body in re.findall(r'<(h[1-4])[^>]*>(.*?)</\1>', head, re.S)]
+        named = lambda name: re.sub(r'\bIi\b', 'II', name.title()) if name.isupper() and len(name) > 3 else name
+        path, waiting = [], False
+        for text in (text for text in texts if text):
+            title_match = re.fullmatch(r'TITLE\s+(\d+)', text, re.I)
+            label = re.fullmatch(r'(SUBTITLE|PART|ARTICLE|SUBPART|SUBCHAPTER)\s+([0-9A-Z-]+)\.?', text, re.I)
+            labelled = re.fullmatch(r'(CHAPTER|SUBCHAPTER|ARTICLE|PART|SUBPART)\s+([0-9A-Z.-]+?)\.\s*(.+)', text, re.I)
+            if title_match:
+                path, waiting = [['Title', title_match.group(1), '']], True
+            elif label:
+                path.append([label.group(1).title(), label.group(2), ''])
+                waiting = True
+            elif labelled:
+                path.append([labelled.group(1).title(), labelled.group(2), named(labelled.group(3).strip().rstrip('.'))])
+                waiting = False
+            elif waiting and path:
+                path[-1][2] = named(text)
+                waiting = False
+            elif path and path[-1][0] == 'Title':
+                folder = re.search(r'(title\d+/c[0-9a-z]+/)', url)
+                number = parts.get(folder.group(1), ('', ''))[0] if folder else ''
+                path.append(['Part', number, named(text)])
+        if not path:
+            path = [['Title', title, '']]
+        return path
 
     def short_citation(self, number: str) -> str:
         title, section = split_number(number)
         return f'Del. Code Ann. tit. {title}, § {section}'
+
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return self.section_label(number)
 
     def key(self, number: str) -> str:
         title, section = split_number(number)

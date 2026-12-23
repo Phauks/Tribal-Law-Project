@@ -496,7 +496,19 @@ def sniff(data: bytes, content_type: str) -> str | None:
     if data.startswith(b"\xd0\xcf\x11\xe0"):
         return "doc"
     if data.startswith(b"PK\x03\x04"):
-        return "odt" if b"opendocument" in data[:200] else "docx"
+        # A zip is a document only when it is a Word or OpenDocument text package. On Dec. 18, 2026 eleven "Download"
+        # links on one nation's WordPress.com site turned out to be WordPress plugin packages, kept here as .docx.
+        import io
+        import zipfile
+        try:
+            names = zipfile.ZipFile(io.BytesIO(data)).namelist()
+        except zipfile.BadZipFile:
+            return None
+        if "[Content_Types].xml" in names and "word/document.xml" in names:
+            return "docx"
+        if "mimetype" in names and "content.xml" in names and b"opendocument.text" in data[:200]:
+            return "odt"
+        return None
     if data.startswith(b"{\\rtf"):
         return "rtf"
     return None
@@ -666,7 +678,7 @@ def classify_one(path: Path, link_text: str, url: str) -> tuple[str, str, str]:
         why += "; no text layer (scan or unreadable)"
     lines = [" ".join(line.split()) for line in text.splitlines() if len(line.strip()) > 3][:12]
     heading = next((line for line in lines if re.search(r"(?i)constitution|by-?laws|code|ordinance|title|chapter|act|law|charter|rules", line)), "")
-    title = heading[:200] or link_text[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
+    title = heading[:200] or visible_text(link_text)[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
     return kind, title, why
 
 
@@ -834,8 +846,14 @@ def official_name(nation: str) -> str:
     return yaml.safe_load(profile_path(nation).read_text(encoding="utf-8"))["names"]["official"]
 
 
+def visible_text(text: str) -> str:
+    """Link text without icon-font glyphs (private-use characters) or zero-width spaces, which show as nothing; empty when no letter or digit is left."""
+    text = " ".join(re.sub(r"[\ue000-\uf8ff\u200b-\u200f\u2060\ufeff]", " ", text or "").split())
+    return text if re.search(r"\w", text) else ""
+
+
 def document_title(row: dict) -> str:
-    text = " ".join((row.get("link_text") or "").split())
+    text = visible_text(row.get("link_text") or "")
     if len(text.split()) >= 2 and not GENERIC_LINK_TEXT.match(text):
         return text[:200]
     return (row.get("title") or text or "Untitled document")[:200]

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217202812/https://www.whiteearth.com/media/pages/divisions/judicial-services/codes-ordinances/ee7948b070-1749667120/resolution-057-24-030a-water-protection-ordinance-amended.pdf
+  captured: '2026-12-17'

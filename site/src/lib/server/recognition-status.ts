@@ -15,7 +15,7 @@ import type { CitedFact, NationRecord } from './content.ts';
 export type RecognitionFact = NonNullable<NationRecord['recognition']>[number];
 
 /** The three statuses, in the order shown. A nation recognized by both the United States and a state counts as federally recognized. */
-export const recognitionStatuses = ['Federally recognized', 'State recognized only', 'Not recognized'] as const;
+export const recognitionStatuses = ['Federally recognized', 'State recognized only', 'Not federally or state recognized'] as const;
 export type RecognitionStatus = (typeof recognitionStatuses)[number];
 
 const factsOf = (record: NationRecord, ...types: string[]): RecognitionFact[] => (record.recognition ?? []).filter((fact) => types.includes(fact.type));
@@ -28,7 +28,7 @@ export function recognitionStatus(record: NationRecord): RecognitionStatus | und
 	if (!isNativeNation(record)) return undefined;
 	if (factsOf(record, 'federal').length > 0) return 'Federally recognized';
 	if (factsOf(record, 'state').length > 0) return 'State recognized only';
-	return 'Not recognized';
+	return 'Not federally or state recognized';
 }
 
 /** The facts that put a nation under its status: its federal facts, its state facts, or its petition and "no recognition" facts. */
@@ -38,7 +38,7 @@ export function statusFacts(record: NationRecord): RecognitionFact[] {
 			return factsOf(record, 'federal');
 		case 'State recognized only':
 			return factsOf(record, 'state');
-		case 'Not recognized':
+		case 'Not federally or state recognized':
 			return factsOf(record, 'petitioning', 'unrecognized');
 		default:
 			return [];

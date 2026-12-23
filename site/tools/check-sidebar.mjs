@@ -79,11 +79,11 @@ const column = '.sidebar-wide .local-column';
 	await page.goto(`${base}/nations/navajo-nation`, { waitUntil: 'networkidle' });
 	// Each section's name links to its own page, and the chevron beside it opens its menu (Trevor, Nov. 27, 2026).
 	const sections = await page.locator(`${bar} .section-name`).evaluateAll((list) => list.map((link) => `${link.textContent.trim()} ${link.getAttribute('href')}`));
-	check(sections.join('|') === 'Nations /nations|Federal Law /laws|Courts and Cases /cases|Library /library|Writing /writing|About /about|Support /sponsor|Store /store', `The section bar lists ${sections.join(', ')}`);
+	check(sections.join('|') === 'Nations /nations|Federal Law /laws|State Law /state-law|Courts and Cases /cases|Library /library|Writing /writing|About /about|Support /sponsor|Store /store', `The section bar lists ${sections.join(', ')}`);
 	check((await page.locator(`${bar} .section-tab.current .section-name`).textContent()).includes('Nations'), 'The section bar does not mark Nations');
 	check((await page.locator(`${bar} .section-name[aria-current]`).getAttribute('aria-current')) === 'true', 'The Nations name does not say the reader is in that section');
 	const chevrons = await page.locator(`${bar} summary`).evaluateAll((list) => list.map((summary) => summary.textContent.trim()));
-	check(chevrons.join('|') === 'Nations menu|Federal Law menu|Courts and Cases menu|Library menu|Writing menu|About menu|Support menu|Store menu', `The chevrons are named ${chevrons.join(', ')}`);
+	check(chevrons.join('|') === 'Nations menu|Federal Law menu|State Law menu|Courts and Cases menu|Library menu|Writing menu|About menu|Support menu|Store menu', `The chevrons are named ${chevrons.join(', ')}`);
 	const chevron = await page.locator(`${bar} summary`).first().boundingBox();
 	check(chevron && chevron.width >= 24 && chevron.height >= 24, `A chevron is smaller than 24 px: ${JSON.stringify(chevron)}`);
 	check((await page.locator(`${bar} .section-home, ${bar} .menu-side`).count()) === 0, 'A menu still has an "All of …" link');
@@ -135,14 +135,18 @@ const column = '.sidebar-wide .local-column';
 	await federal.locator('summary').hover();
 	await page.waitForTimeout(100);
 	check(!(await isOpen(nations)) && (await isOpen(federal)), 'Moving to another section does not switch menus');
-	await page.mouse.move(640, 760);
+	// Below the open menu, wherever its longest column ends.
+	const panel = await federal.locator('.menu-panel').boundingBox();
+	const outside = Math.ceil(panel.y + panel.height) + 15;
+	check(outside < 800, 'The Federal Law menu runs past the bottom of a 1280 by 800 window');
+	await page.mouse.move(640, Math.min(outside, 799));
 	await page.waitForTimeout(600);
 	check(!(await isOpen(federal)), 'The menu stays open after the mouse leaves it');
 	// From the keyboard: Enter opens, the mouse leaving does not close it, Escape does.
 	await federal.locator('summary').focus();
 	await page.keyboard.press('Enter');
 	check(await isOpen(federal), 'Enter does not open the menu');
-	await page.mouse.move(640, 700);
+	await page.mouse.move(640, Math.min(outside, 799));
 	await page.waitForTimeout(600);
 	check(await isOpen(federal), 'A menu opened from the keyboard closed when the mouse moved');
 	await page.keyboard.press('Escape');
@@ -163,7 +167,7 @@ const column = '.sidebar-wide .local-column';
 	await page.locator(`${bar} .section-name[href='/laws']`).click();
 	await page.waitForURL(`${base}/laws`);
 	check((await page.locator('main h1').textContent()).trim() === 'Federal law', 'A click on Federal Law does not open its page');
-	check(await page.locator("main .card a[href='/stats/treaties']").isVisible(), 'The Federal law page does not list its pages');
+	check(await page.locator("main .card a[href='/laws/treaties']").isVisible(), 'The Federal law page does not list its pages');
 	// From the keyboard the name and the chevron are each one stop for Tab.
 	await page.locator(`${bar} .section-name[href='/nations']`).focus();
 	await page.keyboard.press('Tab');
@@ -178,7 +182,7 @@ const column = '.sidebar-wide .local-column';
 //    with nothing beneath it, has no column at all.
 {
 	const { context, page } = await newPage();
-	for (const address of ['/nations/map', '/nations/navajo-nation', '/stats/treaties', '/supreme-court', '/cases', '/glossary', '/library', '/writing', '/charter']) {
+	for (const address of ['/nations/map', '/nations/navajo-nation', '/stats/language-families', '/supreme-court', '/cases', '/glossary', '/library', '/writing', '/charter']) {
 		await page.goto(`${base}${address}`, { waitUntil: 'networkidle' });
 		const top = new Set(await page.locator(`${bar} a[href]`).evaluateAll((list) => list.map((a) => a.getAttribute('href'))));
 		const repeats = (await page.locator(`${column} a[href]`).evaluateAll((list) => list.map((a) => a.getAttribute('href')))).filter((link) => top.has(link));
@@ -261,7 +265,7 @@ const column = '.sidebar-wide .local-column';
 	const { context, page } = await newPage({ javaScriptEnabled: false });
 	await page.goto(`${base}/nations/navajo-nation`, { waitUntil: 'load' });
 	await page.locator(`${bar} summary`).nth(1).click();
-	check(await page.locator(`${bar} details[open] .menu-panel a[href='/stats/treaties']`).isVisible(), 'The Federal law menu does not open without JavaScript');
+	check(await page.locator(`${bar} details[open] .menu-panel a[href='/laws/treaties']`).isVisible(), 'The Federal law menu does not open without JavaScript');
 	check(await page.locator(`${column} a[href='/nations/navajo-nation/opinions']`).isVisible(), 'The column does not list the nation\'s pages without JavaScript');
 	await context.close();
 }
@@ -275,7 +279,7 @@ const column = '.sidebar-wide .local-column';
 	await context.addCookies([{ name: 'signed-in-hint', value: 'overview.inbox.requests.people.access', url: base }]);
 	await page.goto(`${base}/nations/navajo-nation`, { waitUntil: 'networkidle' });
 	const sections = await page.locator(`${bar} .section-name`).evaluateAll((list) => list.map((link) => link.textContent.trim()));
-	check(sections.join('|') === 'Nations|Federal Law|Courts and Cases|Library|Writing|About|Support|Store|Workspace', `Signed in, the section bar lists ${sections.join(', ')}`);
+	check(sections.join('|') === 'Nations|Federal Law|State Law|Courts and Cases|Library|Writing|About|Support|Store|Workspace', `Signed in, the section bar lists ${sections.join(', ')}`);
 	const workspace = page.locator(`${bar} details[data-key='workspace']`);
 	await workspace.locator('summary').click();
 	const links = await workspace.locator('.menu-link').evaluateAll((list) => list.map((a) => a.getAttribute('href')));
@@ -299,6 +303,45 @@ const column = '.sidebar-wide .local-column';
 	await page.goto(`${base}/charter`, { waitUntil: 'networkidle' });
 	check((await page.locator(`${bar} details[data-key='workspace']`).count()) === 0, 'Signed out, the section bar has a Workspace tab');
 	check((await page.locator(`${bar} details[data-key='about'] a[href='/changes']`).count()) === 1, 'The About menu has no Recent Changes');
+	await context.close();
+}
+
+// 11. The column holds still as the footer comes into view: where the
+//     browser puts it as the page scrolls is where it stays once the page's
+//     scripts have run, and at the end of the page it stops at the footer
+//     (Trevor, Dec. 18, 2026). At the top of the page it ends at the bottom
+//     of the window.
+{
+	const { context, page } = await newPage();
+	await page.goto(`${base}/nations/navajo-nation`, { waitUntil: 'networkidle' });
+	const result = await page.evaluate(async () => {
+		const sidebar = document.getElementById('site-sidebar');
+		const footer = document.querySelector('.site-body').nextElementSibling;
+		const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+		await frames();
+		const atTop = Math.round(sidebar.getBoundingClientRect().bottom - window.innerHeight);
+		// Parts of the page drawn late change its length, so the end is measured once it stops moving.
+		let end = -1;
+		for (let tries = 0; tries < 20 && end !== window.scrollY; tries += 1) {
+			end = window.scrollY;
+			window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+			await new Promise((resolve) => setTimeout(resolve, 500));
+		}
+		end = window.scrollY;
+		const jumps = [];
+		for (let y = end - 600; y <= end; y += 50) {
+			window.scrollTo({ top: y, behavior: 'instant' });
+			const before = Math.round(sidebar.getBoundingClientRect().top);
+			await frames();
+			const after = Math.round(sidebar.getBoundingClientRect().top);
+			if (before !== after) jumps.push(`${y}: ${before} then ${after}`);
+		}
+		const gap = Math.round(footer.getBoundingClientRect().top - sidebar.getBoundingClientRect().bottom);
+		return { atTop, jumps, gap };
+	});
+	check(Math.abs(result.atTop) <= 1, `At the top of the page the column ends ${result.atTop} px from the bottom of the window`);
+	check(result.jumps.length === 0, `The column jumps as the footer comes into view: ${result.jumps.join('; ')}`);
+	check(Math.abs(result.gap) <= 1, `At the end of the page the column ends ${result.gap} px from the footer`);
 	await context.close();
 }
 

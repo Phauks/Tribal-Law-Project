@@ -77,7 +77,13 @@ const collectionIcons: Record<string, Component> = {
 	'glossary-terms': BookA,
 	forms: ClipboardList,
 	'indian-affairs-manual': BookText,
-	'indian-health-manual': BookText
+	'indian-health-manual': BookText,
+	'attorney-general-opinions': BookOpen,
+	'commissioner-reports': BookText,
+	'american-state-papers': Library,
+	'concurrent-resolutions': FileText,
+	'interior-decisions': Scale,
+	'interior-board-of-land-appeals': Scale
 };
 
 export const collectionIcon = (identifier: string): Component => collectionIcons[identifier] ?? FileText;

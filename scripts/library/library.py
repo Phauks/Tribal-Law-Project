@@ -22,7 +22,7 @@ Commands:
                      stemmed (mediate matches mediation). Punctuated terms
                      like "25 U.S.C. 1302" are quoted for you if the query
                      does not parse.
-                     --nation ID --topic NAME --format pdf|html --served
+                     --nation ID --topic NAME --format pdf|html|word|... --served
                      --record KEY --limit N --per-document N --json
   titles QUERY       Documents whose title, citation, nations or key match.
   read DOCUMENT      Print a document's text. DOCUMENT is a key, a document
@@ -411,7 +411,7 @@ def main() -> None:
         command.add_argument("--nation", help="a nation's profile id, such as navajo-nation")
         command.add_argument("--topic", help="the bucket folder, such as constitutions, tribal-law, gaming, "
                                              "caselaw-access-project, govinfo, cited-pages, westlaw, articles")
-        command.add_argument("--format", choices=["pdf", "html", "plain", "word"])
+        command.add_argument("--format", choices=["pdf", "html", "plain", "word", "spreadsheet", "slides"])
         command.add_argument("--record", help="only documents this source record or profile cites")
         command.add_argument("--served", action="store_true", help="only documents the website serves")
 

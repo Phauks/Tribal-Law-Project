@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216024422/https://www.kootenai.org/_files/ugd/33a7a2_f757ff068fba4742b8229f9f442b7ca9.pdf
+  captured: '2026-12-16'

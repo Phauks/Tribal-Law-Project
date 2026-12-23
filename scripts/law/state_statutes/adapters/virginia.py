@@ -37,6 +37,10 @@ class Virginia(State):
                    'Powhatan County', 'Appomattox', 'Chesapeake', 'Occoquan', 'Potomac', 'Shenandoah', 'Accomack', 'Chickahominy Parkway',
                    'Upper Rappahannock', 'Middle Peninsula', 'Northern Neck')
     WORKERS = 12
+    REFERENCE = (r'§§? (\d+(?:\.\d+[A-Z]?)?:?\d*-\d+(?:\.\d+)*(?::\d+)?)\b', SITE + '/vacode/{number}/')
+
+    def printed_label(self, number: str) -> str:
+        return f'§ {number}'
 
     def hrefs(self, url: str, pattern: str) -> list[str]:
         page = self.get(url).decode('utf-8', 'replace')
@@ -83,13 +87,23 @@ class Virginia(State):
             if not number_match:
                 continue
             number = number_match.group(1).rstrip('.')
-            texts, history = [], ''
-            for version in versions:
+            levels = []
+            for name in trail:
+                found = re.match(r'^(Title|Subtitle|Part|Chapter|Article|Subpart)\s+([0-9A-Z.:]+?)\.\s+(.*)$', name)
+                if found:
+                    levels.append([found.group(1), found.group(2), found.group(3).strip()])
+            texts, history, lines = [], '', []
+            for index, version in enumerate(versions):
                 paragraphs = [text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', version, re.S)]
+                if index:
+                    # A later version prints its own heading ("(For contingent effective date, see ...) ..."): keep it as a line.
+                    note = re.match(r'[^<]*</span>\.?\s*(.*?)</h2>', version, re.S)
+                    lines.append(text_of(note.group(1)) if note else '')
                 if paragraphs and re.match(r'^(?:\d{4}|Code \d{4}|Acts \d{4}|\(Code)', paragraphs[-1]):
                     history = history or paragraphs[-1]
                     paragraphs = paragraphs[:-1]
                 texts.append(' '.join(p for p in paragraphs if p))
+                lines.extend(p for p in paragraphs if p)
             text = ' '.join(t for t in texts if t)
             if number in seen:
                 continue
@@ -99,7 +113,7 @@ class Virginia(State):
             law = LAW.search(history)
             yield Section(number=number, heading=heading, text=text, url=url, title=number.split('-')[0], title_name=title_name,
                           history=history, status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '',
-                          enacted=[int(law.group(1))] if law else None)
+                          enacted=[int(law.group(1))] if law else None, lines=[line for line in lines if line], path=levels)
 
 
 ADAPTER = Virginia()

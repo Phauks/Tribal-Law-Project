@@ -11,8 +11,9 @@
 	- Its header names the file: its format by extension, its pages and size,
 	  the date the copy was made and how far its words can be trusted, then
 	  icon buttons to find in the document, open the file in a new tab,
-	  download it (the original byte for byte, or the reading version as .md
-	  or .html) and ask for it to be removed or redacted.
+	  download it (the original byte for byte, the scan beside the text as a
+	  PDF, or the reading version as .md or .html) and ask for it to be
+	  removed or redacted.
 	- Its toolbar, where it applies: View (Text, Scan or Both, when a scan of
 	  the same document is kept), Lines (As printed or Flowing, when the copy
 	  keeps the printed lines; Flowing on phones) and Text size.
@@ -51,7 +52,7 @@
 	import CopyHash from './CopyHash.svelte';
 	import PdfViewer from './PdfViewer.svelte';
 	import { pinpointCitation, pageSpan, type DocumentFile, type ReadingAnswer } from '#lib/document-text.ts';
-	import { readingText } from '#lib/reading-text.ts';
+	import { linkReferences, markSubsections, readingText, type SectionReferences } from '#lib/reading-text.ts';
 	import { linkSigners } from '#lib/text-links.ts';
 
 	interface Props {
@@ -81,9 +82,13 @@
 		fallback?: Snippet;
 		/** A body of the page's own inside the card, such as a case's opinions. */
 		children?: Snippet;
+		/** A statute's text: its subsections step in as the code prints them (src/lib/reading-text.ts, markSubsections). */
+		subsections?: boolean;
+		/** A state statute's references to other sections of its code, linked (linkReferences). */
+		references?: SectionReferences;
 	}
 
-	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children }: Props = $props();
+	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children, subsections = false, references }: Props = $props();
 
 	/** A text longer than this many words shows its first part, with a button for the rest. */
 	const longText = 600;
@@ -110,7 +115,7 @@
 	let cite = $state<{ top: number; left: number; quote: string; first?: string; last?: string; link: string; open: boolean; copied: boolean }>();
 
 	const isText = $derived(file?.shown === 'text' || file?.shown === 'page');
-	const html = $derived(reading ? linkSigners(reading.html, signers) : '');
+	const html = $derived(reading ? (subsections ? linkReferences(markSubsections(linkSigners(reading.html, signers)), references) : linkSigners(reading.html, signers)) : '');
 	const clipped = $derived(Boolean(reading && reading.words > longText && !wholeShown));
 	const pagesLabel = $derived(file?.pages ?? (pdfPages || undefined));
 	const toolbar = $derived(Boolean(file && !children && isText && (file.scan || reading?.printedLines)) || Boolean(file && (isText || children)));
@@ -412,9 +417,11 @@
 					<span class="format" title="The file’s format">{file.extension}</span>
 					<span>{#if pagesLabel}{pagesLabel.toLocaleString('en-US')} {pagesLabel === 1 ? 'page' : 'pages'}{' · '}{/if}{file.size}</span>
 					{#if file.captured}<span class="captured">Copy made {file.captured}</span>{/if}
+					{#if file.trust.kind !== 'extract'}
 					<span class="review-badge trust" class:review-badge-verified={file.trust.verified} title={file.trust.detail}
 						>{#if file.trust.verified}<BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />{:else}<Clock size={14} strokeWidth={2} aria-hidden="true" />{/if}{file.trust.label}<span class="visually-hidden">: {file.trust.detail}</span></span
 					>
+					{/if}
 				</span>
 				<span class="card-tools no-print">
 					<button type="button" class="card-tool" class:on={findOpen} aria-pressed={findOpen} aria-label="Find in this document" title="Find in this document" onclick={toggleFind}><Search size={18} strokeWidth={2} aria-hidden="true" /></button>
@@ -424,10 +431,45 @@
 						{#if menuOpen}
 							<span class="download-menu" role="group" aria-label="Download">
 								<span class="menu-group">The copy we keep</span>
-								<a class="menu-row menu-original" href={file.file} download={file.name}>
-									<span class="format">{file.extension}</span>
-									<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
-								</a>
+								{#if file.madeFrom}
+									<!-- A PDF made from a Word or Excel file: the file itself, only when it passed every check (scripts/captures/office_copies.py). -->
+									{#if file.madeFrom.file}
+										<a class="menu-row menu-original" href={file.madeFrom.file} download={file.madeFrom.name}>
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file, {file.madeFrom.size}<small>Exactly as published, byte for byte. Checked for macros, embedded files and viruses. SHA&#8209;256 <span class="hash-start">{file.madeFrom.sha256.slice(0, 12)}…</span></small></span>
+										</a>
+									{:else}
+										<span class="menu-row menu-kept">
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file not offered<small>Kept private because {file.madeFrom.keptPrivate}. The PDF below shows its words.</small></span>
+										</span>
+									{/if}
+									<span class="menu-group">Our reading version</span>
+									<a class="menu-row" href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										<span>PDF made from the original, {file.size}<small>Made with no network, so nothing in the file could load. SHA&#8209;256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									</a>
+								{:else}
+									<!-- A text taken from the scan's words is ours, so the scan is the file as published. -->
+									<a class="menu-row" class:menu-original={!file.fromScan} href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										{#if file.fromScan}
+											<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{:else}
+											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{/if}
+									</a>
+									{#if file.scan}
+										<a class="menu-row" class:menu-original={file.fromScan} href={file.scan.file} download={file.scan.name}>
+											<span class="format">.pdf</span>
+											{#if file.fromScan}
+												<span>Original file{#if file.scan.size}, {file.scan.size}{/if}<small>The scan, exactly as published, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{:else}
+												<span>Scan{#if file.scan.pages}, {file.scan.pages.toLocaleString('en-US')} {file.scan.pages === 1 ? 'page' : 'pages'}{/if}{#if file.scan.size}, {file.scan.size}{/if}<small>The printed pages shown beside the text, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{/if}
+										</a>
+									{/if}
+								{/if}
 								{#if file.reading}
 									<span class="menu-group">Our reading version</span>
 									<a class="menu-row" href="{file.reading.path}.md" download="{file.reading.name}.md">
@@ -520,7 +562,7 @@
 								<div class="reading-text" class:flowing={lines === 'flowing'} class:clipped>{@html html}</div>
 								{#if clipped}
 									<p class="show-whole no-print">
-										<button type="button" class="button-quiet" onclick={() => (wholeShown = true)}><ChevronDown size={16} strokeWidth={2} aria-hidden="true" />Show the whole text</button>
+										<button type="button" class="show-more-button" onclick={() => (wholeShown = true)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" />Show all {reading.words.toLocaleString('en-US')} words</button>
 									</p>
 								{/if}
 							{:else if failed}
@@ -694,6 +736,19 @@
 		background: var(--color-surface);
 	}
 
+	/* A Word or Excel original kept private: a note, not a link. */
+	.menu-kept,
+	.menu-kept:hover {
+		background: none;
+		color: var(--color-ink-muted);
+	}
+
+	/* The format tag keeps its extension on one line, however long the words beside it. */
+	.menu-row .format {
+		flex: none;
+		white-space: nowrap;
+	}
+
 	.menu-row small {
 		display: block;
 		color: var(--color-ink-muted);
@@ -844,11 +899,47 @@
 	.reading-text.clipped {
 		max-height: 58rem;
 		overflow: hidden;
-		mask-image: linear-gradient(to bottom, currentColor 85%, transparent);
+		mask-image: linear-gradient(to bottom, currentColor 70%, transparent);
 	}
 
 	.reading-text :global(p) {
 		margin: 0 0 var(--space-3);
+	}
+
+	/* A statute's subsections step in by depth (markSubsections); its heading and history line read as in the code. */
+	.reading-text :global(p.subsection) {
+		margin-left: calc(var(--subsection-step, 1.75em) * var(--depth, 1));
+	}
+
+	.reading-text :global(p.subsection[data-depth='1']) {
+		--depth: 1;
+	}
+
+	.reading-text :global(p.subsection[data-depth='2']) {
+		--depth: 2;
+	}
+
+	.reading-text :global(p.subsection[data-depth='3']) {
+		--depth: 3;
+	}
+
+	.reading-text :global(p.subsection[data-depth='4']) {
+		--depth: 4;
+	}
+
+	.reading-text :global(p.subsection[data-depth='5']),
+	.reading-text :global(p.subsection[data-depth='6']) {
+		--depth: 5;
+	}
+
+	.reading-text :global(p.section-head) {
+		font-weight: var(--font-weight-bold, 700);
+	}
+
+	.reading-text :global(p.section-history) {
+		margin-top: 1em;
+		color: var(--color-ink-muted);
+		font-size: 0.92em;
 	}
 
 	.reading-text :global(h3),
@@ -1012,13 +1103,6 @@
 
 	.show-whole {
 		margin: var(--space-2) 0 0;
-	}
-
-	.show-whole button {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-		border-radius: 999px;
 	}
 
 	.image-holder {

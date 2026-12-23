@@ -23,7 +23,7 @@ Cloudflare cannot rename a D1 database or an R2 bucket, so on Nov. 26, 2026 the 
 | Kind | Name | Old name | Binding | How it was moved |
 | --- | --- | --- | --- | --- |
 | D1 | `tribal-law-project` (`eeb27102-f50e-40ff-bebd-5347c5c055c7`) | `model-tribal-adr-code` | `database` (site, live, scanner, watch) | Copied on Cloudflare's side: 127 tables, 4,800 rows and all 60 migrations matched, then a catch-up pass for rows written during the switch |
-| D1 | `tribal-law-project-library` (`90c5f0f5-6352-459e-a946-b3f18ea97d96`) | `model-tribal-adr-code-library` | `sourceLibrary` (site) until Dec. 17, 2026 | Loaded from the change files under `_library/d1/` in the bucket, as the site's hourly run does |
+| D1 | `tribal-law-project-library` (`90c5f0f5-6352-459e-a946-b3f18ea97d96`) | `model-tribal-adr-code-library` | `sourceLibrary` (site) until Dec. 17, 2026; deleted that day | Loaded from the change files under `_library/d1/` in the bucket, as the site's hourly run does |
 | R2 | `tribal-law-project-files` | `model-tribal-adr-code-sources` | `sourceDocuments` (site, live, scanner, wayback, watch) | R2 data migration (Super Slurper), then a second pass for files written during the switch |
 | R2 | `tribal-law-project-mail` | `model-tribal-adr-code-mail` | `mailFiles` (site, scanner) | R2 data migration for mail received during the switch |
 
@@ -33,7 +33,7 @@ The old databases (`model-tribal-adr-code`, `model-tribal-adr-code-library`) and
 
 ### The source library's databases
 
-D1 holds at most 10 GB in one database, so on Dec. 17, 2026 the source library's website copy moved from `tribal-law-project-library` to seven databases, one for each part of the library (`site/src/lib/source-library-sections.json`). Each was loaded once with D1's import from the library build of that day (118,132 documents, 5,030,534 passages, matched against the build). The old database is no longer bound and stays until the lead author says to delete it.
+D1 holds at most 10 GB in one database, so on Dec. 17, 2026 the source library's website copy moved from `tribal-law-project-library` to seven databases, one for each part of the library (`site/src/lib/source-library-sections.json`). Each was loaded once with D1's import from the library build of that day (118,132 documents, 5,030,534 passages, matched against the build). The old database was deleted at the lead author's request on Dec. 17, 2026, once the site had deployed on the seven and its hourly run had read each of them.
 
 | D1 database | Binding (site) | Holds |
 | --- | --- | --- |

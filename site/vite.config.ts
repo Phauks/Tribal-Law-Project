@@ -28,6 +28,7 @@ import {
 	nations,
 	nationsForReview,
 	copyMoves,
+	officeOriginals,
 	publicCopies,
 	scanTextCopies,
 	servableImages,
@@ -38,6 +39,7 @@ import { isoDate, storyIsShown, storySourceKeys } from './src/lib/story-visibili
 import { directoryNameOf, sourceKindOf } from './src/lib/address-book-sync.ts';
 import { markSiteText, type SiteTextEntry } from './src/lib/site-text-markers.ts';
 import { copyRestriction } from './src/lib/nation-restrictions.ts';
+import { officeFileName } from './src/lib/public-copies.ts';
 import { copyFileNames } from './src/lib/server/copy-lists.ts';
 import { installCandidates, readerToolFiles, type ManifestChunk } from './src/lib/offline-shell.ts';
 import { builtPdfDecoderFolder, isPdfDecoderFile } from './src/lib/pdf-decoders.ts';
@@ -315,6 +317,8 @@ function portraitList(): Plugin {
 	};
 }
 
+/** A Word or Excel format's extension, such as ".docx". */
+
 /** Every copy the Worker may serve, worked out once for the whole build. */
 let servedCopies: Record<string, StoredCopy> | undefined;
 const servedCopiesOnce = () => {
@@ -328,9 +332,26 @@ const servedCopiesOnce = () => {
 			// A nation's law or opinion carries its kind and nations, so the Worker can follow the nation's choices (src/lib/nation-restrictions.ts).
 			const restrict = copyRestriction(copy);
 			const name = names.get(key);
-			return [key, { mediaType, sha256, bytes, links, ...(charset ? { charset } : {}), ...(derivedFrom ? { derivedFrom } : {}), ...(name ? { name } : {}), ...(restrict ? { restrict } : {}) }];
+			const madeFrom = copy.madeFrom;
+			return [
+				key,
+				{ mediaType, sha256, bytes, links, ...(charset ? { charset } : {}), ...(derivedFrom ? { derivedFrom } : {}), ...(madeFrom ? { madeFrom } : {}), ...(name ? { name } : {}), ...(restrict ? { restrict } : {}) }
+			];
 		})
 	);
+	// The Word and Excel files that passed every check, downloaded as attachments under their PDF's name and the nation's choices (officeOriginals).
+	for (const original of officeOriginals()) {
+		const made = servedCopies[original.madeInto];
+		const name = made?.name;
+		servedCopies[original.key] = {
+			mediaType: original.mediaType,
+			sha256: original.sha256,
+			bytes: original.bytes,
+			links: original.links,
+			...(name ? { name: officeFileName(name, original.mediaType) } : {}),
+			...(made?.restrict ? { restrict: made.restrict } : {})
+		};
+	}
 	return servedCopies;
 };
 let movedCopies: Record<string, string> | undefined;
@@ -858,13 +879,26 @@ export default defineConfig({
 	build: {
 		rolldownOptions: {
 			output: {
+				// Each module runs when it is first needed, as it would unbundled, even
+				// when the common file below holds it with modules needed sooner.
+				// Without it SvelteKit's $app/env ran before the page's start data was
+				// in place, found no version, and stopped every page (Dec. 17, 2026).
+				strictExecutionOrder: true,
 				codeSplitting: {
 					groups: [
 						// Every Lucide icon the site uses, in one file. Each was a file of its
 						// own, about 300 bytes, and a law page asked for some 150 of them
 						// before it could start (Dec. 15, 2026: 175 scripts in all); the
 						// 244 icons together are one small file, kept by the browser for every page.
-						{ name: 'icons', test: /[\\/]@lucide[\\/]svelte[\\/]dist[\\/]icons[\\/]/ }
+						{ name: 'icons', test: /[\\/]@lucide[\\/]svelte[\\/]dist[\\/]icons[\\/]/ },
+						// The site's own shared code and small libraries that six or more pages
+						// use, in one file. Split by which pages share each one, they made
+						// dozens of files of a few hundred bytes: a law page asked for 90
+						// scripts and 25 style sheets, now 37 and 14, for 8 KB more
+						// (compressed) on a first visit, kept for every page after (Dec. 17,
+						// 2026). A module over 40 KB stays apart, so no page carries a large
+						// library only a few pages use.
+						{ name: 'common', test: /[\\/](?:src[\\/]lib[\\/]|node_modules[\\/](?!@sveltejs[\\/]kit[\\/]))/, minShareCount: 6, maxModuleSize: 40_000 }
 					]
 				}
 			}

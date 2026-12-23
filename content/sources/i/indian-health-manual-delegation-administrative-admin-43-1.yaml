@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219050617/https://www.ihs.gov/ihm/doa1/administrative-delegations/43-request-for-waivers-of-claims-out-of-erroneous-overpayment/admin-43-1/
+  captured: '2026-12-19'

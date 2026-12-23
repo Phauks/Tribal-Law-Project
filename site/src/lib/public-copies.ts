@@ -58,6 +58,48 @@ export interface PublicCopy {
 	charset?: string;
 	/** How many pages a PDF has (research/copy-pages.csv), when counted. */
 	pages?: number;
+	/**
+	 * For a PDF made from a Word or Excel file (scripts/captures/office_copies.py),
+	 * the original: offered as a download only when it passed every check
+	 * (research/office-copies/checks.csv), else kept private for the reason given.
+	 */
+	madeFrom?: OfficeOriginal;
+}
+
+/** The Word or Excel file a served PDF was made from. */
+export interface OfficeOriginal {
+	key: string;
+	mediaType: string;
+	bytes: number;
+	sha256: string;
+	/** Why the original is not offered, in a few words, such as "it holds a macro"; absent when it is offered. */
+	keptPrivate?: string;
+}
+
+/**
+ * Word and Excel formats, by media type, with their extensions. The site never
+ * shows one of these files: readers see a PDF made from it, and a file that
+ * passed every check (scripts/captures/office_copies.py) downloads as an
+ * attachment (Trevor chose "PDF to read, original to download", Dec. 18, 2026).
+ */
+export const officeMediaTypes: Record<string, string> = {
+	'application/vnd.openxmlformats-officedocument.wordprocessingml.document': '.docx',
+	'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': '.xlsx',
+	'application/msword': '.doc',
+	'application/vnd.ms-excel': '.xls'
+};
+
+export const isOfficeFile = (mediaType: string) => mediaType in officeMediaTypes;
+
+/**
+ * The name a Word or Excel original downloads under: its PDF's name with the
+ * original's extension. A name that already carries the extension, as
+ * "p8c15_ex_a.doc (a file the Indian Health Manual links)" does, loses it
+ * first, so the file is not saved as "….doc (…).doc".
+ */
+export function officeFileName(pdfName: string, mediaType: string): string {
+	const base = pdfName.replace(/\.pdf$/i, '').replace(/\.(?:docx?|xlsx?)(?=\s|$)/gi, '');
+	return `${base}${officeMediaTypes[mediaType] ?? ''}`;
 }
 
 /** A saved web page, counted apart from documents (Trevor, Nov. 27, 2026: "denote documents and pages separately"). */

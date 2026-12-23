@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://legislature.idaho.gov'
 BASE = SITE + '/statutesrules/idstat/'
@@ -59,6 +59,11 @@ class Idaho(State):
     PLACE_NAMES = ('Nez Perce County', 'Shoshone County', 'Bannock County', 'Kootenai County', 'Benewah County', 'Bonner County', 'city of Shoshone',
                    'City of Shoshone', 'Fort Hall Mine')
     WORKERS = 10
+
+    REFERENCE = (r'\bsections? (\d+[A-Z]?-\d+[0-9A-Z]*)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def page(self, url: str) -> str:
         return self.get(url).decode('utf-8', 'replace')
@@ -118,7 +123,8 @@ class Idaho(State):
             seen.add(number)
             heading = row['heading'].rstrip('.').strip()
             title_name = f"Title {number.split('-')[0]}: {row['title_name']} / Chapter {row['chapter'].split('CH')[-1]}: {row['chapter_name']}"
-            common = dict(number=number, url=row['url'], title=row['chapter'], title_name=title_name)
+            levels = [['Title', number.split('-')[0], row['title_name']], ['Chapter', row['chapter'].split('CH')[-1], row['chapter_name']]]
+            common = dict(number=number, url=row['url'], title=row['chapter'], title_name=title_name, path=levels)
             if GONE.match(heading):
                 yield Section(heading=heading, text='', status='repealed', **common)
                 continue
@@ -131,7 +137,9 @@ class Idaho(State):
             if split:
                 history = text_of(page[split.end():])
                 page = page[:split.start()]
-            body = text_of(page[page.find(number + '.'):] if number + '.' in page else page)
+            fragment = page[page.find(number + '.'):] if number + '.' in page else page
+            body = text_of(fragment)
+            lines = [line for line in paragraphs(fragment) if line]
             body = re.sub(r'^' + re.escape(number) + r'\.\s*', '', body)
             # The catchline is printed in the page's own case ("Council on Indian affairs created — Appointment of members.").
             lead = re.match(r'(.{0,600}?\.)\s', body)
@@ -139,9 +147,13 @@ class Idaho(State):
                 heading, body = tidy(lead.group(1).rstrip('.').strip()), body[lead.end():].strip()
             else:
                 heading = title_case(heading)
+            # The first paragraph leads with the number and catchline: the text starts where the body does.
+            if lines and body:
+                at = lines[0].find(body[:40])
+                lines[0] = lines[0][at:] if at >= 0 else lines[0]
             status = 'repealed' if GONE.match(body) and len(body) < 300 else ('reserved' if not body else 'live')
             law = LAW.search(history.strip('[] ').split(';')[0])
-            yield Section(heading=heading, text=body, history=history.strip('[] '), status=status,
+            yield Section(heading=heading, text=body, history=history.strip('[] '), status=status, lines=lines,
                           act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None, **common)
 
 

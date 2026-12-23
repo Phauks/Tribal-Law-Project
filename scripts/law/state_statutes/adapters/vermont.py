@@ -17,6 +17,8 @@ SITE = 'https://legislature.vermont.gov'
 # "Added 2005, No. 125 (Adj. Sess.), § 1" or "1959, No. 329 (Adj. Sess.), § 39": a session law at the head of the history line.
 LAW = re.compile(r'^(?:Added\s+)?(\d{4}),\s*No\.\s*(\d+)')
 GONE = re.compile(r'^[\d.,\s-]*\[?\s*(?:Repealed|Reserved|Recodified|Renumbered|Transferred|Expired|Omitted|Deleted)\b', re.I)
+# The history line is the last parenthesis of the last paragraph: "(Added 2005, No. 125 (Adj. Sess.), § 1, eff. May 3, 2006.)"
+HISTORY_AT_END = re.compile(r'\(((?:Added|Amended|\d{4},|[0-9]{4} No\.|V\.S\.|P\.S\.|G\.L\.|R\.L\.|G\.S\.|R\.S\.|Formerly)[^()]*(?:\([^()]*\)[^()]*)*)\)\s*$')
 HEAD = re.compile(r'^§+\s*([0-9]+[a-zA-Z]*(?:-[0-9a-zA-Z]+)?)\.?\s*(.*)$', re.S)
 
 
@@ -52,6 +54,13 @@ class Vermont(State):
                    'Nulhegan River', 'Indian Brook', 'Indian River', 'Indian Point')
     HELD = {'1:853a': 'vermont-statutes-1-853a'}
     WORKERS = 6
+
+    def section_label(self, number: str) -> str:
+        section = split_number(number)[1]
+        return f"§ {section.split('-', 1)[1] if split_number(number)[0].endswith('App') else section}"
+
+    def printed_label(self, number: str) -> str:
+        return self.section_label(number)
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -97,7 +106,16 @@ class Vermont(State):
             head = re.search(r'<h3 class="statute-chapter">(.*?)</h3>', page, re.S)
             chapter_name = text_of(head.group(1)) if head else row['name']
             title_name = f"Title {title_label(row['title'])}: {row['title_name']} / {chapter_name}".replace(':  ', ': ')
+            chapter_level = re.match(r'^Chapter\s+0*([0-9A-Za-z]+):\s*(.*)$', chapter_name)
+            outline = [['Title', title_label(row['title']), row['title_name'].strip()],
+                       ['Chapter', chapter_level.group(1), chapter_level.group(2).strip()] if chapter_level else ['Chapter', row['chapter'].lstrip('0'), '']]
+            subchapter = None
             for item in re.split(r'<li>', body)[1:]:
+                # A chapter in subchapters prints each one's name as a list item of its own: "Subchapter 001: General Provisions".
+                division = re.match(r'\s*<i><strong>Subchapter\s*<span[^>]*>0*([0-9A-Za-z]+)</span>:\s*(.*?)</strong>', item, re.S)
+                if division:
+                    subchapter = ['Subchapter', division.group(1), text_of(division.group(2))]
+                    continue
                 paragraphs = [text_of(p).replace('\u2014', '-').replace('\u2013', '-').replace('\u2011', '-') if i == 0 else text_of(p)
                               for i, p in enumerate(re.findall(r'<p[^>]*>(.*?)</p>', item, re.S))]
                 paragraphs = [p for p in paragraphs if p]
@@ -118,14 +136,15 @@ class Vermont(State):
                 gone = GONE.match(heading)
                 tail = section.split('-')[-1]  # the Uniform Commercial Code's "9-101" is page 00101 of chapter 9
                 url = f"{SITE}/statutes/section/{row['title']}/{row['chapter']}/{tail.zfill(5 + len(re.sub(r'^[0-9]+', '', tail)))}"
-                common = dict(number=number, url=url, title=f"{row['title']}/{row['chapter']}", title_name=title_name)
+                common = dict(number=number, url=url, title=f"{row['title']}/{row['chapter']}", title_name=title_name,
+                              path=outline + ([subchapter] if subchapter else []))
                 if gone and not text_parts:
                     yield Section(heading=heading.rstrip('.'), text='', status='repealed', **common)
                     continue
                 text = ' '.join(text_parts)
                 # The history line is the last parenthesis of the last paragraph: "(Added 2005, No. 125 (Adj. Sess.), § 1, eff. May 3, 2006.)"
                 history = ''
-                hist = re.search(r'\(((?:Added|Amended|\d{4},|[0-9]{4} No\.|V\.S\.|P\.S\.|G\.L\.|R\.L\.|G\.S\.|R\.S\.|Formerly)[^()]*(?:\([^()]*\)[^()]*)*)\)\s*$', text)
+                hist = HISTORY_AT_END.search(text)
                 if hist:
                     history = hist.group(1).strip()
                     text = text[:hist.start()].strip()
@@ -133,7 +152,10 @@ class Vermont(State):
                 if not text or (GONE.match(text) and len(text) < 300):
                     status = 'repealed' if text or gone else 'reserved'
                 law = LAW.match(history.split(';')[0].strip())
-                yield Section(heading=heading.rstrip('.').strip(), text=text, history=history, status=status,
+                lines = list(text_parts)
+                if hist and lines:
+                    lines[-1] = HISTORY_AT_END.sub('', lines[-1]).strip()
+                yield Section(heading=heading.rstrip('.').strip(), text=text, history=history, status=status, lines=[line for line in lines if line],
                               act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None, **common)
 
     def short_citation(self, number: str) -> str:

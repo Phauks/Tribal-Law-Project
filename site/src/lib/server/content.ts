@@ -17,7 +17,7 @@ import type { StoryRecord } from '../story-visibility.ts';
 import { imageMayBeShown, type OfficialImageRecord, type ServableImage } from '../official-images.ts';
 import { parseCsv } from '../csv.ts';
 import { readCaptureIndex } from './capture-index.ts';
-import { copiesByLink, copyPreference, linkForMatching, servedMediaTypes, type PublicCopy } from '../public-copies.ts';
+import { copiesByLink, copyPreference, isOfficeFile, linkForMatching, servedMediaTypes, type OfficeOriginal, type PublicCopy } from '../public-copies.ts';
 import type { RecordBox } from '../essays/record-boxes.ts';
 import { applyRecordText, type RecordTextWords } from '../record-text.ts';
 
@@ -606,6 +606,15 @@ export type { StoryRecord } from '../story-visibility.ts';
  */
 const neverServedTopics = new Set(['westlaw', 'articles']);
 
+/**
+ * The keys a copy may be served at. Besides letters, digits and . _ / -, a key may hold the spaces, apostrophes,
+ * parentheses, ampersands, commas and square brackets of the file names publishers gave, such as the Bureau of Indian
+ * Affairs' "508 Compliant 2016.08.22 Eastern Shoshone Tribal State Gaming Compact.pdf": 506 compacts and three
+ * opinions were kept but never served for their names (Dec. 18, 2026). A key never starts with anything but a letter or
+ * digit, and never holds a ".." folder.
+ */
+const servableKey = /^[a-z0-9][a-z0-9._/ '()&,[\]-]*$/i;
+
 let indexedCopyCache: PublicCopy[] | undefined;
 let publicCopyCache: PublicCopy[] | undefined;
 
@@ -657,11 +666,14 @@ function indexedCopies(): PublicCopy[] {
 					row.redistribution === 'yes' &&
 					!neverServedTopics.has(row.key.split('/')[0]) &&
 					!neverServedTopics.has(row.topic) &&
-					// A text taken from a served scan is kept apart (scanTextCopies); the other extracts are private working copies.
-					(!row.derived_from || (row.media_type === 'text/plain' && /^[a-z0-9][a-z0-9._/-]*$/i.test(row.derived_from))) &&
+					// A text taken from a served scan is kept apart (scanTextCopies), and a PDF made from a checked Word or Excel
+					// file stands for that file (officeOriginalOf); the other extracts are private working copies.
+					(!row.derived_from ||
+						(row.media_type === 'text/plain' && servableKey.test(row.derived_from)) ||
+						(row.media_type === 'application/pdf' && officeChecks().has(row.derived_from))) &&
 					servedMediaTypes.has(row.media_type) &&
 					/^[0-9a-f]{64}$/.test(row.sha256) &&
-					/^[a-z0-9][a-z0-9._/-]*$/i.test(row.key) &&
+					servableKey.test(row.key) &&
 					!row.key.split('/').includes('..')
 			)
 			.map((row) => ({
@@ -774,8 +786,69 @@ export function redactedOpinionKeys(): Set<string> {
  * the indexed copies, without those of material the site does not publish.
  */
 export function publicCopies(): PublicCopy[] {
-	publicCopyCache ??= indexedCopies().filter((copy) => !copy.derivedFrom && !isWithheld(copy));
+	publicCopyCache ??= indexedCopies()
+		.filter((copy) => (!copy.derivedFrom || isOfficeRendering(copy)) && !isWithheld(copy))
+		.map((copy) => (isOfficeRendering(copy) ? withOfficeOriginal(copy) : copy))
+		.filter((copy) => !isOfficeRendering(copy) || copy.madeFrom);
 	return publicCopyCache;
+}
+
+/** What scripts/captures/office_copies.py found in each Word and Excel file, by key: the file's SHA-256, its verdict and why. */
+type OfficeCheck = { sha256: string; verdict: string; findings: string };
+let officeCheckCache: Map<string, OfficeCheck> | undefined;
+let officeRowCache: Map<string, Record<string, string>> | undefined;
+
+/** The Word and Excel files' checks (research/office-copies/checks.csv). Empty when the file is missing. */
+export function officeChecks(): Map<string, OfficeCheck> {
+	if (officeCheckCache) return officeCheckCache;
+	const file = 'research/office-copies/checks.csv';
+	officeCheckCache = existsSync(path.join(repositoryRoot, file))
+		? new Map(parseCsv(readText(file)).map((row) => [row.key, { sha256: row.sha256, verdict: row.verdict, findings: row.findings }]))
+		: new Map();
+	return officeCheckCache;
+}
+
+/** A PDF made from a Word or Excel file the checks list. */
+const isOfficeRendering = (copy: PublicCopy) => copy.mediaType === 'application/pdf' && !!copy.derivedFrom && officeChecks().has(copy.derivedFrom);
+
+/** Why a checked file is kept private, in a few plain words, from its findings. */
+function keptPrivateBecause(findings: string): string {
+	if (/macros/.test(findings)) return 'it holds a macro';
+	if (/ActiveX/.test(findings)) return 'it holds ActiveX controls';
+	if (/embedded objects/.test(findings)) return 'it has other files embedded in it';
+	if (/outside links|other workbooks/.test(findings)) return 'it links to a file elsewhere that Word or Excel would open';
+	if (/fields/.test(findings)) return 'it has fields that fetch or run something when opened';
+	return 'it did not pass the site’s file checks';
+}
+
+/**
+ * A PDF made from a Word or Excel file, with that file's details. The original
+ * is offered only when its check found nothing and its row is the same file;
+ * a refused file or one still waiting for the malware scanner gets no PDF here.
+ */
+function withOfficeOriginal(copy: PublicCopy): PublicCopy {
+	const key = copy.derivedFrom as string;
+	const check = officeChecks().get(key);
+	officeRowCache ??= new Map(captureIndexRows().flatMap((candidate) => (isOfficeFile(candidate.media_type) ? [[candidate.key, candidate] as const] : [])));
+	const row = officeRowCache.get(key);
+	if (!check || !row || !isOfficeFile(row.media_type) || check.sha256 !== row.sha256) return { ...copy, madeFrom: undefined };
+	if (check.verdict !== 'original' && check.verdict !== 'pdf-only') return { ...copy, madeFrom: undefined };
+	const original: OfficeOriginal = {
+		key,
+		mediaType: row.media_type,
+		bytes: Number(row.bytes),
+		sha256: row.sha256,
+		...(check.verdict === 'original' && row.redistribution === 'yes' && servableKey.test(key) ? {} : { keptPrivate: keptPrivateBecause(check.findings) })
+	};
+	return { ...copy, madeFrom: original };
+}
+
+/**
+ * The Word and Excel originals the Worker may serve, as attachments only: those
+ * whose PDF the site serves and that passed every check.
+ */
+export function officeOriginals(): (OfficeOriginal & { links: string[]; madeInto: string })[] {
+	return publicCopies().flatMap((copy) => (copy.madeFrom && !copy.madeFrom.keptPrivate ? [{ ...copy.madeFrom, links: copy.links, madeInto: copy.key }] : []));
 }
 
 let scanTextCache: PublicCopy[] | undefined;

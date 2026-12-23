@@ -79,7 +79,8 @@
 
 	// ---- Where the reader is ----
 	const family = $derived(page.data.family as PageFamily | undefined);
-	const currentSection = $derived(navigationSectionOf(path));
+	// A page can name its section where its address would place it in another (see SectionBar).
+	const currentSection = $derived(navigationSections.find((section) => section.key === (page.data.navigationSection as string | undefined)) ?? navigationSectionOf(path));
 	// The Workspace, for people with access to it, and the Account pages, as places of their own, for the phone Menu sheet.
 	const access = new WorkspaceAccess();
 	const workspace = $derived(workspaceSection(access.pages));
@@ -149,10 +150,18 @@
 	let wideColumn: HTMLElement | undefined = $state();
 
 	// On wide screens the column scrolls on its own, separately from the page
-	// (Trevor, Nov. 22, 2026). It stays in view as the page scrolls, and its
-	// height follows the part of the window it can use: below the masthead
-	// and the section bar at the top of the page and above the footer at the
-	// end. Without scripts it is one window tall.
+	// (Trevor, Nov. 22, 2026). It stays in view as the page scrolls, and at
+	// the top of the page its height is the part of the window below the
+	// masthead and the section bar, so its last links are in view. Without
+	// scripts it is one window tall.
+	//
+	// Its height never follows the footer. The browser moves the page as it
+	// scrolls before any script runs, so a column made shorter by script as
+	// the footer came into view was first pushed up by the footer, then
+	// pulled back down a moment later, and it shook at the end of every page
+	// (Trevor, Dec. 18, 2026). At the end of a page the column now keeps its
+	// height and the footer carries it up the screen, as the browser alone
+	// does it.
 	$effect(() => {
 		const column = wideSidebar?.parentElement;
 		const element = wideSidebar;
@@ -160,10 +169,10 @@
 		let frame = 0;
 		const fit = () => {
 			frame = 0;
-			const area = column.getBoundingClientRect();
-			const top = Math.max(0, area.top);
-			const bottom = Math.min(window.innerHeight, area.bottom);
-			element.style.height = `${Math.max(bottom - top, 0)}px`;
+			// Below the masthead when it stays at the top of the screen for editing (SiteHeader.svelte).
+			const stuck = Number.parseFloat(getComputedStyle(element).top) || 0;
+			const top = Math.max(stuck, column.getBoundingClientRect().top);
+			element.style.height = `${Math.max(window.innerHeight - top, 0)}px`;
 		};
 		const schedule = () => {
 			if (!frame) frame = requestAnimationFrame(fit);

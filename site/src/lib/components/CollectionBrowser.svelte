@@ -8,13 +8,17 @@
 	other Federal collections too). Every choice is a link or a form that
 	sends the reader's choices in the address, so the Worker draws the page
 	with them applied, it works without scripts, and any view can be shared.
-	With scripts, a group's heading folds its rows.
+	With scripts, a group's heading folds its rows: the whole heading row
+	answers a click, not only the name, and the chevron appears only once the
+	page's script is running, so nothing on the page looks pressable before it
+	can answer.
 -->
 <script lang="ts">
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import { onMount } from 'svelte';
 	import Filter from '@lucide/svelte/icons/filter';
 	import Search from '@lucide/svelte/icons/search';
 	import X from '@lucide/svelte/icons/x';
@@ -36,6 +40,15 @@
 	const grouped = $derived(view.groupings.find((grouping) => grouping.chosen)?.key !== 'none');
 	const sort = $derived(view.sorts.find((candidate) => candidate.chosen)!);
 	const otherSort = $derived(view.sorts.find((candidate) => !candidate.chosen)!);
+
+	// The fold buttons are drawn only once this component is running, as the
+	// Download menu's is (DownloadMenu.svelte). The table shows before the
+	// page's script has loaded, a moment of a second or more on this long
+	// page, and a heading pressed then did nothing (Trevor, Dec. 18, 2026).
+	let scripted = $state(false);
+	onMount(() => {
+		scripted = true;
+	});
 
 	/** Groups folded by the reader, by their place in the table; a new view opens them all again. */
 	let folded = $state(new Set<number>());
@@ -117,10 +130,14 @@
 						{#if grouped}
 							<tr class="group">
 								<th scope="rowgroup" colspan={columnCount}>
-									<button type="button" class="fold" aria-expanded={!folded.has(index)} onclick={() => toggle(index)}>
-										{#if folded.has(index)}<ChevronRight size={16} aria-hidden="true" />{:else}<ChevronDown size={16} aria-hidden="true" />{/if}
-										<span class="group-name">{group.label}</span>
-									</button>
+									{#if scripted}
+										<button type="button" class="fold" aria-expanded={!folded.has(index)} onclick={() => toggle(index)}>
+											{#if folded.has(index)}<ChevronRight size={16} aria-hidden="true" />{:else}<ChevronDown size={16} aria-hidden="true" />{/if}
+											<span class="group-name">{group.label}</span>
+										</button>
+									{:else}
+										<span class="fold"><span class="group-name">{group.label}</span></span>
+									{/if}
 									<CountBadge count={group.count} />
 									{#if group.detail}<span class="group-detail">{group.detail}</span>{/if}
 								</th>
@@ -132,7 +149,7 @@
 									{#each leading as column (column.key)}
 										<td class={column.key}>{#if column.key === 'date'}{row.date ? readableDate(row.date) : ''}{:else}{row.number ?? '—'}{/if}</td>
 									{/each}
-									<th scope="row" class="title"><a href={row.href}>{row.title}</a></th>
+									<th scope="row" class="title">{#if row.href}<a href={row.href}>{row.title}</a>{:else}{row.title}{/if}</th>
 									{#each trailing as column (column.key)}<td class:wide={column.wide}>{row.cells[column.key]}</td>{/each}
 								</tr>
 							{/each}
@@ -366,6 +383,7 @@
 	}
 
 	tr.group th {
+		position: relative;
 		padding-top: var(--space-2);
 		padding-bottom: var(--space-2);
 		border-bottom: 2px solid var(--color-line);
@@ -387,9 +405,15 @@
 		cursor: pointer;
 	}
 
-	/* Without scripts the rows cannot fold, so the chevron is left out. */
-	:global(:root:not([data-scripts='on'])) .fold :global(svg) {
-		display: none;
+	/* The button reaches across its whole heading row, count and years included, so a click anywhere on the row folds the group. */
+	button.fold::after {
+		position: absolute;
+		inset: 0;
+		content: '';
+	}
+
+	tr.group:hover button.fold .group-name {
+		text-decoration: underline;
 	}
 
 	.group-detail {

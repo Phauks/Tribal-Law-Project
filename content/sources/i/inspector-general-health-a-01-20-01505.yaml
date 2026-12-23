@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-01-20-01505'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260512224726/https://oig.hhs.gov/reports/all/2024/two-tribes-in-oklahoma-and-their-health-programs-did-not-meet-all-federal-and-tribal-requirements-for-background-investigations-on-individuals-in-contact-with-indian-children/
+  captured: '2026-05-12'

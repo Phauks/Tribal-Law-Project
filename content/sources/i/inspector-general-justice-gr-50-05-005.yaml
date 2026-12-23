@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-50-05-005'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025332/https://oig.justice.gov/reports/white-earth-reservation-public-safety-division-white-earth-minnesota
+  captured: '2026-06-28'

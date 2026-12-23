@@ -23,6 +23,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { partsFolder, partsListFile } from './split-large-files.mjs';
+import { browsePaths } from '../src/lib/browse-identifiers.ts';
 
 const output = '.svelte-kit/cloudflare/client';
 const required = [
@@ -92,6 +93,7 @@ if (existsSync(path.join(output, 'offline-fingerprints.json'))) {
 		if (!(address in (fingerprints.pages ?? {})) && !networkOnly) problem(`offline-fingerprints.json does not list ${address}`);
 	}
 }
+const servedByWorker = new Set(Object.values(browsePaths));
 for (const file of pages) {
 	const html = joinedPages.get(file) ?? readFileSync(file, 'utf8');
 	const name = path.relative(output, file);
@@ -100,6 +102,8 @@ for (const file of pages) {
 	const refresh = /^<script>location\.href=[^<]*<\/script><meta http-equiv="refresh" content="0;url=([^"]+)">$/.exec(html.trim());
 	if (refresh) {
 		const target = refresh[1].replace(/^\//, '');
+		// A collection's section page is drawn by the Worker from the reader's filters, so it is never built (src/lib/browse-identifiers.ts).
+		if (servedByWorker.has(refresh[1])) continue;
 		if (!existsSync(path.join(output, `${target}.html`)) && !existsSync(path.join(output, target, 'index.html'))) {
 			problem(`${name}: redirects to ${refresh[1]}, which was not built`);
 		}

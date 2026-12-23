@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217173426/https://www.sagchip.org/tribalcourt/CourtRules/Procedural%20Rules%20Probate%20of%20Estates-5%20pages.pdf
+  captured: '2026-12-17'

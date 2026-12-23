@@ -32,6 +32,7 @@ import { bureauRegions, healthAreas } from '../federal-offices.ts';
 import { dataTopicLink, dataTopicList } from '../data-chart-list.ts';
 import { eventLabels } from '../story-labels.ts';
 import { collectionPath, collections, listedCollections, type CollectionItem } from './collections.ts';
+import { browsePaths, type BrowseIdentifier, type BrowseSection } from '../browse-identifiers.ts';
 import { nations, repositoryRoot, sources } from './content.ts';
 import { savedCopyFor } from './markdown.ts';
 import { copyPagePath } from '../public-copies.ts';
@@ -40,7 +41,11 @@ import { recordName, recordPageLink } from './law-records.ts';
 import { nationIndexRows } from './nation-index.ts';
 import { publishedStories, storySummaries, storyTags } from './stories.ts';
 import { removalJourneys } from './removals.ts';
+import { stateCodeList } from './state-codes.ts';
 import { journeyYears } from '../removal-journeys.ts';
+
+/** The section a browsed collection's page is in, as a search result names it. */
+const browseSectionTitles: Record<BrowseSection, string> = { laws: 'Federal law', nations: 'Native nations', 'state-law': 'State law', cases: 'Courts and cases' };
 
 /** The site's own pages a reader may look for by name. */
 export const sitePages: SearchEntry[] = [
@@ -64,6 +69,7 @@ export const sitePages: SearchEntry[] = [
 	{ kind: 'page', title: 'Stories', also: ['Traditional stories', 'Peacemaking stories', 'Treaty stories', 'Accounts', 'Teachings'], detail: 'Stories about law, justice and governance, in the words of the nations and people who tell them', link: '/stories' },
 	{ kind: 'page', title: 'Glossary', also: ['Terms', 'Definitions'], detail: 'Defined terms, and how to use them', link: '/glossary' },
 	{ kind: 'page', title: 'Federal law', also: ['Federal Indian law', 'Treaties', 'Statutes', 'Regulations', 'Executive orders'], detail: 'Treaties, statutes, the U.S. Code, executive orders, regulations and agency records', link: '/laws' },
+	{ kind: 'page', title: 'State law', also: ['State Indian law', 'State statutes', 'State regulations', 'State attorney general opinions'], detail: 'State statutes, regulations, Attorney General opinions and Indian affairs reports', link: '/state-law' },
 	{ kind: 'page', title: 'Courts and cases', also: ['Cases', 'Court opinions', 'Case law'], detail: 'Supreme Court cases, tribal, state and other courts\' opinions, and the courts', link: '/cases' },
 	{ kind: 'page', title: 'Title 25. Indians', also: ['U.S. Code, Title 25', 'United States Code', '25 U.S.C.', 'Federal Indian law statutes'], detail: 'Title 25 of the United States Code, by chapter, subchapter and section', link: '/laws/usc-25' },
 	{ kind: 'page', title: 'Library', also: ['Sources', 'Research'], link: '/library' },
@@ -201,7 +207,7 @@ export function collectionSearch(): { entries: SearchEntry[]; reached: Set<strin
 	return { entries, reached: seen };
 }
 
-/** Pages about one thing that no collection lists: federal offices, data topics, and each collection's list. */
+/** Pages about one thing that no collection lists: federal offices, data topics, each collection's list, and each collection's own page with filters. */
 function otherPages(): SearchEntry[] {
 	return [
 		...bureauRegions.map((office) => ({
@@ -223,7 +229,13 @@ function otherPages(): SearchEntry[] {
 		// Each removal's page, by the people moved and the years (src/lib/server/removals.ts).
 		...removalJourneys().map((journey) => ({ kind: 'reference' as const, title: `${journey.people} removal (${journeyYears(journey.years)})`, also: [journey.peopleFull], detail: 'Removals', link: `/nations/removals/${journey.id}` })),
 		...dataTopicList.map((topic) => ({ kind: 'reference' as const, title: topic.title, detail: 'Data and charts', link: dataTopicLink(topic.identifier) })),
-		...listedCollections().map((collection) => ({ kind: 'reference' as const, title: collection.title, detail: 'Statistics', link: collectionPath(collection.identifier) }))
+		...listedCollections().map((collection) => ({ kind: 'reference' as const, title: collection.title, detail: 'Statistics', link: collectionPath(collection.identifier) })),
+		...collections.flatMap((collection) => {
+			const link = browsePaths[collection.identifier as BrowseIdentifier];
+			return link ? [{ kind: 'reference' as const, title: collection.title, detail: browseSectionTitles[link.split('/')[1] as BrowseSection], link }] : [];
+		}),
+		// Each state code with an outline: its Indian law sections by title and chapter (src/lib/server/state-codes.ts).
+		...stateCodeList().map((code) => ({ kind: 'reference' as const, title: code.code, also: [`${code.state} statutes`], detail: 'State statutes', link: code.link }))
 	];
 }
 

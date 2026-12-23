@@ -57,6 +57,11 @@ class Oregon(State):
             failed = [name for name in pool.map(one, todo) if name]
         print(f"OR: {len(list((raw / 'chapters').glob('*.html')))} chapters, {len(failed)} failed", *failed[:10])
 
+    REFERENCE = (r'\bORS (\d{1,3}[A-C]?\.\d{3}[0-9]*)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def parse(self, raw: Path) -> Iterator[Section]:
         order = lambda path: (int(path.stem[:3]), path.stem[3:])
         for path in sorted((raw / 'chapters').glob('*.html'), key=order):
@@ -86,19 +91,26 @@ class Oregon(State):
     def section(self, head, body: list[str], stem: str, chapter: str, name: str) -> Section:
         number, rest = head.group(1), head.group(2)
         if rest.startswith('['):  # "1.010 [Repealed by 1981 s.s. c.3 §141]"
-            return Section(number=number, heading='', text=rest, url=PAGE.format(stem), title=chapter, status='repealed')
+            return Section(number=number, heading='', text=rest, url=PAGE.format(stem), title=chapter, status='repealed', lines=[rest],
+                           path=[['Chapter', chapter, name]])
         # The catchline ends at its first period that is followed by the text (or by the end, for a short section).
         split = re.match(r'^(.*?\.)(?:\s+(.*))?$', rest)
         heading, first = (split.group(1), split.group(2) or '') if split else (rest, '')
         text = clean(' '.join([first] + body))
+        lines = [line for line in [first] + body if line]
         history = ''
         tail = re.search(r'\[([^\[\]]*\d{4}[^\[\]]*)\]\s*$', text)
         if tail:
             history, text = f'[{tail.group(1)}]', text[:tail.start()].strip()
+            if lines and lines[-1].endswith(history):
+                lines[-1] = lines[-1][:-len(history)].strip()
+                if not lines[-1]:
+                    lines.pop()
         laws = LAW.findall(history)
         return Section(number=number, heading=heading.rstrip('.'), text=text, url=PAGE.format(stem), title=chapter,
                        title_name=f'ORS chapter {chapter}: {name}' if name else f'ORS chapter {chapter}', history=history,
-                       act=f'{laws[0][0]}-{laws[0][1]}' if laws else '', enacted=[int(laws[0][0])] if laws else None)
+                       act=f'{laws[0][0]}-{laws[0][1]}' if laws else '', enacted=[int(laws[0][0])] if laws else None,
+                       lines=lines, path=[['Chapter', chapter, name]])
 
 
 ADAPTER = Oregon()
