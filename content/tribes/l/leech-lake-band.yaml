@@ -166,14 +166,6 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No governing document is among the pages, so every fact comes from the band''s web pages, and one page says chairwoman where others say Chairman.'
-- aspect: head-of-government
-  value: President
-  source: bia-tribal-leaders-directory-2026
-  confidence: high
-  verification: bulk-import
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake); Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded.
 - aspect: head-of-government-selection
   value: Voted in as Chairperson
   quote: I was voted in as Chairperson

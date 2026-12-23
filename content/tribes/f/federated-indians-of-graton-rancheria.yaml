@@ -204,88 +204,77 @@ federal_programs:
   note: The list's name was matched to this nation by a person or AI review; the list names 'FEDERATED INDIANS OF GRATON RANCHERIA'.
 governance:
 - aspect: form
-  value: Constitution approved at May 3, 1997 General Membership Meeting
-  quote: AS APPROVED AT MAY 3, 1997
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Constitution ratified December 14, 2002, as amended July 21, 2012 and approved January 2013 under the Indian Reorganization Act
+  quote: This Constitution was originally ratified on December 14, 2002 by a majority of the registered voters of the Tribe
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
+  as_of: 2013-01
+  locator: Article XI
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Tribal Council
-  quote: The governing body of the Tribe shall be the Tribal Council, which shall
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  quote: The governing body of the Tribe shall be the Tribal Council, which shall consist of seven (7) tribal citizens elected from the General Council.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article III, Section 1
+  as_of: 2013-01
+  locator: Article III, Section 1(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-size
   value: 7 members
-  quote: consist of seven (7) Tribal members elected from the General Council.
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  quote: The Tribal Council shall consist of a Tribal Chair, Vice-Chair, Secretary, Treasurer, and three (3) members
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article III, Section 1
+  as_of: 2013-01
+  locator: Article III, Section 1(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
-  value: Elected by secret ballot
+  value: Elected by secret ballot of the General Council
   quote: Tribal Council elections shall be conducted by secret ballot.
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 3
+  as_of: 2013-01
+  locator: Article IV, Section 2(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: governing-body-term
-  value: 2 years
-  quote: all terms of office shall be for two (2)
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: general-council
-  value: All members of the Tribe 18 or older
-  quote: The General Council shall consist of all members of the Tribe who are
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: All citizens 18 or older; elects and recalls the council, amends the constitution, and adopts the election and citizenship statutes; meets every other month; quorum of 70
+  quote: The General Council shall consist of all citizens of the Tribe who are eighteen (18) years of age or older.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article III, Section 2
+  as_of: 2013-01
+  locator: Article III, Section 3; Article VI, Section 2
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
-  value: Chair
-  quote: The Chair shall preside at ail meetings of the Tribal Council and of the
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Tribal Chair
+  quote: The Tribal Chair is the elected Head of State of the Tribe and is responsible for the effective administration of tribal governmental operations
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article VIII, Section 1
+  as_of: 2013-01
+  locator: Article III, Section 2(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Chairperson
   source: bia-tribal-leaders-directory-2026
@@ -295,113 +284,113 @@ governance:
   locator: Federated Indians of Graton Rancheria, California
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
 - aspect: head-of-government-selection
-  value: Elected at election by General Council voters
-  quote: the Chair, Vice-Chair, Secretary, and Treasurer
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Elected by the General Council
+  quote: The General Council shall elect officers who have the following responsibilities and duties
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: head-of-government-term
-  value: 2 years
-  quote: shall be elected to two (2) year terms
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: other-officers
-  value: Vice-Chair, Secretary, Treasurer
-  quote: the Chair, Vice-Chair, Secretary, and Treasurer
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: elections
-  value: Annually
-  quote: elections shall be held annually
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: voting-age
-  value: '18'
-  quote: eighteen (18) years of age or older.
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
+  as_of: 2013-01
   locator: Article III, Section 2
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice-Chair; Secretary; Treasurer
+  quote: a Tribal Chair, Vice-Chair, Secretary, Treasurer, and three (3) members
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article III, Section 1(A)
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: '18'
+  quote: The General Council shall consist of all citizens of the Tribe who are eighteen (18) years of age or older.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article III, Section 3(A); Article IV, Section 1(A)
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: election-authority
-  value: Election Board
-  quote: The Election Board shall supervise and conduct all Tribal elections
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Election Board of at least 3 General Council members who live in California
+  quote: The Election Statute shall create an Election Board composed of at least three (3) General Council members who reside within California
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 5
+  as_of: 2013-01
+  locator: Article IV, Section 3
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judiciary
+  value: The General Council may create a court or other dispute resolution system; until then the Tribal Council may set up interim adjudicatory bodies
+  quote: The General Council reserves the power to adopt, modify, or confirm legislation that creates a court or other dispute resolution system.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article IX; Article III, Section 1(B)(12)
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: amendment
-  value: Petition of 30% of registered voters, then majority vote in amendment election
-  quote: Council accompanied by a petition signed by at least thirty percent (30%) of the
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Majority of those voting in a special election in which at least 30 percent of the General Council votes; the citizenship article needs two-thirds of the General Council
+  quote: The decision of a majority of the voters voting in the Special Election shall be determinative, provided that at least thirty percent (30%) of the General Council voted.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article XII
+  as_of: 2013-01
+  locator: Article X, Section 1; Article II, Section 8
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: secretarial-approval
+  value: Not required for later amendments, which take effect when the General Council adopts them
+  quote: Amendments shall become effective when they have been adopted by a majority of the General Council consistent with this Article.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article X
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: recall-and-removal
-  value: Removal by majority of Tribal Council for abuse of powers
-  quote: If a majority of the Tribal Council then in office determine that a member has
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Recall election on a petition of 30 percent of the General Council; the Tribal Council removes a member for a conviction, absences or abuse of office
+  quote: a recall petition signed by at least thirty percent (30%) of the General Council must be presented to the Election Board.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article V, Section 1
+  as_of: 2013-01
+  locator: Article V, Sections 1 and 2
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: recall-and-removal
-  value: Recall by petition of 40% of registered voters
-  quote: Upon receipt of a petition signed by at least forty percent (40%) of the
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: Initiative and referendum on a petition of 30 percent of the General Council
+  quote: The General Council reserves the power to independently propose legislation by initiative
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article V, Section 2
+  as_of: 2013-01
+  locator: Article VII
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: constitution
   title: Constitution

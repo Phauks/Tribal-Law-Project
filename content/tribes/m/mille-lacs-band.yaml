@@ -228,14 +228,6 @@ governance:
   as_of: '2026-11-23'
   locator: Title 4, § 2
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Band Constitution is referred to but its text is not among the pages; facts come from the website and the Title 4 statute text.'
-- aspect: head-of-government
-  value: President
-  source: bia-tribal-leaders-directory-2026
-  confidence: high
-  verification: bulk-import
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake); Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded.
 - aspect: head-of-government-selection
   value: Popularly elected
   quote: The leader of the Executive Branch shall be the popularly-elected tribal chairman
@@ -302,7 +294,7 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Band Constitution is referred to but its text is not among the pages; facts come from the website and the Title 4 statute text.'
 - aspect: recall-and-removal
-  value: Two-thirds Joint Session vote
+  value: 'Appointed officers: two-thirds vote of the Band Assembly in Joint Session'
   quote: The Joint Session of the Band Assembly shall by two-thirds majority vote render its final decision on the recall of the appointed officer.
   source: mille-lacs-band-website-government-tribal-register-constitution-and-band-statutes-ti
   confidence: high
