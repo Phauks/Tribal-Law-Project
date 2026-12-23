@@ -227,6 +227,13 @@ def names_that_say_nothing(profile, nation):
     profile.remove("names.alternate", NOT_ANOTHER_NAME[nation])
 
 
+PAMUNKEY_NOTE = (
+    "The notice of July 8, 2015 said the determination would take effect on October 6, 2015 unless "
+    "reconsideration was requested. A request was filed and the Interior Board of Indian Appeals dismissed it on "
+    "January 28, 2016 (62 IBIA 122); the Indian Health Service gives that day as the effective date of recognition "
+    "(FR Doc. 2023-16275). The petition number and stage are from ofa-petitions-resolved.")
+
+
 def other_corrections(profile, nation):
     if nation == "wampanoag-tribe-of-gay-head":
         profile.remove("names.alternate", {"name": "Wampanoag Tribe of Gay Head (Aquinnah)"})
@@ -238,6 +245,11 @@ def other_corrections(profile, nation):
     if nation == "shingle-springs-band-of-miwok-indians-shingle-springs-rancheria":
         profile.replace_text("recognition", {"earliest_record": "constitution"}, "legal_basis",
                              "Rancheria , California", "Rancheria, California")
+    if nation == "pamunkey-indian-tribe":
+        # The determination was to take effect on October 6, 2015 unless reconsideration was asked for.
+        # It was, and the Board of Indian Appeals dismissed the request on January 28, 2016.
+        profile.set("recognition", {"source": "federal-register-2015-16711"}, since="2016-01-28",
+                    locator="80 Fed. Reg. 39144", note=PAMUNKEY_NOTE)
     if nation == "lime-village":
         profile.set("contacts", {"kind": "phone", "source": DIRECTORY}, value="(907) 717-3859", as_of=CHECKED)
         profile.add("contacts", directory_fact("physical-address", "1 Main Road, Lime Village, AK 99627-8999",
@@ -252,7 +264,7 @@ def other_corrections(profile, nation):
         profile.set_text("federal_administration.note", None)
 
 
-OTHER = ["wampanoag-tribe-of-gay-head", "yupiit-of-andreafski", "lime-village",
+OTHER = ["pamunkey-indian-tribe", "wampanoag-tribe-of-gay-head", "yupiit-of-andreafski", "lime-village",
          "shingle-springs-band-of-miwok-indians-shingle-springs-rancheria",
          "three-affiliated-tribes-of-the-fort-berthold-reservation",
          *ZERO_ENROLLMENT, *[nation for nation in DIRECTORY_OFFICES if nation.endswith("-band")]]
