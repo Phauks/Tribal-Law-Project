@@ -54,6 +54,9 @@ sys.path.insert(0, str(REPO / "scripts" / "captures"))
 SCRIPT = "scripts/law/serial_set_titles.py"
 SOURCES = REPO / "content/sources"
 OUT = REPO / "research/serial-set/titles.csv"
+MODEL_TITLES = REPO / "research/serial-set/model-titles.csv"
+# The note on a title taken from research/serial-set/model-titles.csv (how those were chosen: scripts/law/serial_set_tags.py).
+MODEL_NOTE = "Title from a reading of the whole document by an open model (Qwen3.8-27B, Dec. 18, 2026), checked against its title page (Dec. 23, 2026)"
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 TODAY = dt.date.today()
 DAY = f"{TODAY.strftime('%b.').replace('May.', 'May').replace('Jun.', 'June').replace('Jul.', 'July').replace('Sep.', 'Sept.')} {TODAY.day}, {TODAY.year}"
@@ -541,6 +544,10 @@ def titles(args: argparse.Namespace) -> None:
 def records(args: argparse.Namespace) -> None:
     with OUT.open(encoding="utf-8") as handle:
         table = {row["key"]: row for row in csv.DictReader(handle)}
+    model_titles: dict[str, str] = {}
+    if MODEL_TITLES.exists():
+        with MODEL_TITLES.open(encoding="utf-8") as handle:
+            model_titles = {row["key"]: nfc(row["title"]) for row in csv.DictReader(handle)}
     changed = 0
     for path, record in collection_records():
         row = table.get(record["key"])
@@ -549,8 +556,10 @@ def records(args: argparse.Namespace) -> None:
         before = yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=float("inf"))
         citation = record["citation"]
         legislative = record.setdefault("legislative", {})
-        # A title the script could not write keeps the listing's title, also where an earlier run had renamed it.
-        title = nfc(row["listing_title"] if row["method"] == "needs-reader" else row["title"])
+        # A title the script could not write keeps the listing's title, also where an earlier run had renamed it. A
+        # model's title checked against the document (research/serial-set/model-titles.csv) stands, with its own note.
+        checked = model_titles.get(record["key"])
+        title = checked or nfc(row["listing_title"] if row["method"] == "needs-reader" else row["title"])
         if title != citation.get("title"):
             citation["title"] = title
         legislative["document_type"] = row["document_type"]
@@ -560,10 +569,17 @@ def records(args: argparse.Namespace) -> None:
             legislative["bills"] = [nfc(bill) for bill in row["bills"].split("; ") if bill]
         # The sentence this script writes always ends the notes, so a rerun takes off everything from its start: a
         # listing title can itself hold quotes and full stops, which a shorter match would cut in two.
-        notes = re.sub(r"\s*Title written by scripts/law/serial_set_titles\.py.*\Z", "", record.get("notes", "") or "", flags=re.S)
-        if row["method"] != "needs-reader" and row["title"] != row["listing_title"]:
+        # A rerun keeps the day the sentence was first written, so it changes nothing that has not changed.
+        notes = record.get("notes", "") or ""
+        written = re.search(r"Title written by scripts/law/serial_set_titles\.py from .*? \(([A-Z][a-z]+\.? \d{1,2}, \d{4})\); listed as", notes, flags=re.S)
+        notes = re.sub(r"\s*(Title written by scripts/law/serial_set_titles\.py|" + re.escape(MODEL_NOTE) + r").*\Z", "", notes, flags=re.S)
+        listed = nfc(row["listing_title"])
+        if checked:
+            notes = (notes + " " + f"{MODEL_NOTE}; listed as \"{listed}\".").strip()
+        elif row["method"] != "needs-reader" and row["title"] != row["listing_title"]:
             where = "the document's title page" if row["method"] == "title-page" else "its listing's title, with the clerk's dates and actions taken out"
-            notes = (notes + " " + f"Title written by {SCRIPT} from {where} ({DAY}); listed as \"{nfc(row['listing_title'])}\".").strip()
+            day = written.group(1) if written else DAY
+            notes = (notes + " " + f"Title written by {SCRIPT} from {where} ({day}); listed as \"{listed}\".").strip()
         if notes:
             record["notes"] = notes
         else:

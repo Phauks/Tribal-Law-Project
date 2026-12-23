@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- war-and-military
+- territorial-government
 access:
   open: true
   pull_from:
@@ -56,3 +59,5 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government

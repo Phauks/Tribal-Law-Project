@@ -36,6 +36,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- indian-service
 access:
   open: true
   pull_from:
@@ -56,3 +58,21 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government
+tribes:
+- mescalero-apache-tribe-of-the-mescalero-reservation
+- fort-sill-chiricahua-warm-springs-apache-tribe
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- crow-tribe-of-montana
+- klamath-tribes
+- modoc-nation
+- navajo-nation
+- pawnee-nation-of-oklahoma
+- cheyenne-and-arapaho-tribes
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- confederated-tribes-of-siletz-indians-of-oregon
+- tule-river-indian-tribe-of-the-tule-river-reservation
+- the-osage-nation
+- confederated-tribes-of-the-grand-ronde-community-of-oregon
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana

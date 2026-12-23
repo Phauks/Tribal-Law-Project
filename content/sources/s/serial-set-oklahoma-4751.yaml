@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- appropriations
+- war-and-military
 access:
   open: true
   pull_from:
@@ -56,3 +59,8 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- trust
+tribes:
+- pawnee-nation-of-oklahoma

@@ -36,6 +36,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- land-cessions
+- treaty-making
+- appropriations
+- railroads-and-rights-of-way
 access:
   open: true
   pull_from:
@@ -56,3 +60,7 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government

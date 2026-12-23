@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- mining-and-oil
+- appropriations
 access:
   open: true
   pull_from:
@@ -62,3 +65,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705174843/https://www.govinfo.gov/app/details/SERIALSET-05557_00_00-041-1305-0000
   captured: '2026-07-05'
+subjects:
+- land
+- government
+tribes:
+- san-carlos-apache-tribe-of-the-san-carlos-reservation

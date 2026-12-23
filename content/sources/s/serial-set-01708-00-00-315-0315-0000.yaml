@@ -45,6 +45,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- trade-and-traders
+- depredations
 access:
   open: true
   pull_from:
@@ -64,3 +67,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705184448/https://www.govinfo.gov/app/details/SERIALSET-01708_00_00-315-0315-0000
   captured: '2026-07-05'
+subjects:
+- treaties
+tribes:
+- otoe-missouria-tribe-of-indians

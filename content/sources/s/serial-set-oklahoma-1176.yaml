@@ -36,6 +36,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- indian-service
+- treaty-making
+- education
 access:
   open: true
   pull_from:
@@ -56,3 +60,14 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government
+tribes:
+- cherokee-nation
+- ho-chunk-nation-of-wisconsin
+- winnebago-tribe-of-nebraska
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation

@@ -36,6 +36,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- boundaries-and-surveys
+- territorial-government
 access:
   open: true
   pull_from:
@@ -56,3 +58,10 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- jurisdiction
+tribes:
+- iowa-tribe-of-kansas-and-nebraska
+- iowa-tribe-of-oklahoma
+- sac-and-fox-nation-of-missouri-in-kansas-and-nebraska

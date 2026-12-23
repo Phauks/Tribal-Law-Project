@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- war-and-military
+- depredations
+- treaty-making
+- indian-service
+- territorial-government
 access:
   open: true
   pull_from:
@@ -56,3 +61,10 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- treaties
+- government
+tribes:
+- navajo-nation
+- kiowa-tribe
+- comanche-nation

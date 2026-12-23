@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- depredations
+- appropriations
 access:
   open: true
   pull_from:
@@ -62,3 +64,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705124517/https://www.govinfo.gov/app/details/SERIALSET-02615_00_00-037-0067-0000
   captured: '2026-07-05'
+subjects:
+- government

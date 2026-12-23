@@ -41,6 +41,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- war-and-military
+- appropriations
+- reservations
+- treaty-making
+- indian-service
 access:
   open: true
   pull_from:
@@ -56,3 +61,13 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government
+tribes:
+- confederated-tribes-of-the-umatilla-indian-reservation
+- nez-perce-tribe
+- spokane-tribe-of-the-spokane-reservation
+- coeur-dalene-tribe
+- confederated-tribes-of-the-colville-reservation

@@ -43,6 +43,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- allotment
+- reservations
+- education
+- census-and-population
 access:
   open: true
   pull_from:
@@ -62,3 +67,6 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705182437/https://www.govinfo.gov/app/details/SERIALSET-06323_00_00-029-0866-0000
   captured: '2026-07-05'
+subjects:
+- land
+- government

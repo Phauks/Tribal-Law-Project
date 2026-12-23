@@ -43,6 +43,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- liquor
+- alaska
+- courts-and-crime
+- war-and-military
+- territorial-government
 access:
   open: true
   pull_from:
@@ -62,3 +67,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705155317/https://www.govinfo.gov/app/details/SERIALSET-01629_00_00-025-0024-0000
   captured: '2026-07-05'
+subjects:
+- jurisdiction
+- criminal
+- government

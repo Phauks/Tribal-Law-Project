@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- education
 access:
   open: true
   pull_from:
@@ -66,3 +68,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705130419/https://www.govinfo.gov/app/details/SERIALSET-03457_00_00-027-0027-0000
   captured: '2026-07-05'
+subjects:
+- land

@@ -48,6 +48,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- pensions
+- removal
 access:
   open: true
   pull_from:
@@ -67,3 +69,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705172924/https://www.govinfo.gov/app/details/SERIALSET-01068_00_00-038-0237-0000
   captured: '2026-07-05'
+tribes:
+- cherokee-nation
+- poarch-band-of-creek-indians
+- the-muscogee-nation

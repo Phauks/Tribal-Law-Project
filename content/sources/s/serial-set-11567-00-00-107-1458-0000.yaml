@@ -45,6 +45,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- private-claims
 access:
   open: true
   pull_from:
@@ -64,3 +66,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705181129/https://www.govinfo.gov/app/details/SERIALSET-11567_00_00-107-1458-0000
   captured: '2026-07-05'
+subjects:
+- land
+- citizenship
+tribes:
+- crow-tribe-of-montana

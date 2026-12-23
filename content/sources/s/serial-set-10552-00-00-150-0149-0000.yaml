@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- allotment
 access:
   open: true
   pull_from:
@@ -66,3 +68,6 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705190304/https://www.govinfo.gov/app/details/SERIALSET-10552_00_00-150-0149-0000
   captured: '2026-07-05'
+subjects:
+- land
+- trust

@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- indian-service
 access:
   open: true
   pull_from:
@@ -62,3 +64,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705123433/https://www.govinfo.gov/app/details/SERIALSET-02484_00_00-015-0194-0000
   captured: '2026-07-05'
+subjects:
+- government
+tribes:
+- te-moak-tribe-of-western-shoshone-indians-of-nevada

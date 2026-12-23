@@ -45,6 +45,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- reservations
 access:
   open: true
   pull_from:
@@ -64,3 +66,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20261204100608/https://digitalcommons.law.ou.edu/context/indianserialset/article/4344/viewcontent/House_47_1_Report_1654_Serial_2070.PDF
   captured: '2026-12-04'
+subjects:
+- land
+tribes:
+- confederated-tribes-of-the-umatilla-indian-reservation

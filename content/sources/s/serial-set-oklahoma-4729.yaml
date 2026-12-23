@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- appropriations
+- reservations
+- timber
+- fisheries-and-hunting
 access:
   open: true
   pull_from:
@@ -56,3 +61,11 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government
+tribes:
+- leech-lake-band
+- minnesota-chippewa-tribe
+- white-earth-band
