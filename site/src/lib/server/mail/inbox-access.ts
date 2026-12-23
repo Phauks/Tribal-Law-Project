@@ -39,3 +39,23 @@ export async function requireMessage(event: WorkspaceEvent, messageIdentifier: s
 	if (!row || !(await mayOpenThread(mailContext(), person.identifier, row.thread_identifier))) error(404, 'There is no such message in your inboxes.');
 	return person;
 }
+
+/**
+ * The identifier of a message or attachment named in a form on a
+ * conversation's page, if it belongs to that conversation; otherwise null.
+ * requireThread checks the conversation in the address, so a form there may
+ * act only on what the conversation holds.
+ */
+export async function namedInThread(threadIdentifier: string, kind: 'message' | 'attachment', identifier: string | null): Promise<string | null> {
+	if (!identifier) return null;
+	const row = await mailContext()
+		.database.prepare(
+			kind === 'message'
+				? 'SELECT 1 AS found FROM mail_messages WHERE identifier = ? AND thread_identifier = ?'
+				: `SELECT 1 AS found FROM mail_attachments a JOIN mail_messages m ON m.identifier = a.message_identifier
+				   WHERE a.identifier = ? AND m.thread_identifier = ?`
+		)
+		.bind(identifier, threadIdentifier)
+		.first();
+	return row ? identifier : null;
+}
