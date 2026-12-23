@@ -333,7 +333,7 @@ function stateLaw(kind: string, keep: (record: SourceRecord) => boolean = () => 
 			const state = [...new Set(states)].join('; ');
 			const relevance = record.state_law?.relevance;
 			const item = sourceItem(record, relevance ? `${state} (${relevance})` : state || undefined);
-			return short && record.citation.title ? { ...item, title: `${short}: ${record.citation.title}` } : item;
+			return short && record.citation.title && record.citation.title !== short ? { ...item, title: `${short}: ${record.citation.title}` } : item;
 		});
 }
 

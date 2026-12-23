@@ -14,8 +14,7 @@ import {
 	type NationSearchRow,
 	type SearchRecords
 } from './search-records.ts';
-import { searchEntries, searchKindLabels, type SearchEntry, type SearchKind, type SearchResult } from './site-search.ts';
-import { foldForSearch } from './tables/table-definition.ts';
+import { searchEntries, searchKindLabels, wordsOf, type SearchEntry, type SearchKind, type SearchResult } from './site-search.ts';
 
 /** The groups of results, in the order the panel and the search page list them. */
 export type ResultGroup = 'document' | SearchKind;
@@ -68,7 +67,7 @@ function nationsByLinkOf(nations: NationSearchRow[]): Map<string, NationSearchRo
 
 /** Every match for the words, best first within each group; nothing when no words are typed. */
 export function matchEverything(entries: SearchEntry[], records: SearchRecords, query: string): SearchMatches {
-	const words = foldForSearch(query.trim()).split(/\s+/).filter(Boolean);
+	const words = wordsOf(query);
 	if (words.length === 0) return noMatches();
 	const results = searchEntries(entries, query);
 	const nationsByLink = nationsByLinkOf(records.nations);

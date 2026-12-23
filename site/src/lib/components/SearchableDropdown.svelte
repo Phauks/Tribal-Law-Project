@@ -24,6 +24,7 @@
 	import { onMount, tick, type Snippet } from 'svelte';
 	import Check from '@lucide/svelte/icons/check';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import { foldForSiteSearch } from '#lib/site-search.ts';
 
 	let {
 		label,
@@ -103,23 +104,23 @@
 	// An empty value shows the placeholder, for a box where nothing is picked yet.
 	const selected = $derived(choices.find((choice) => choice.value === value) ?? (value === '' ? undefined : choices[0]));
 
-	/** Every word typed must start a word of the choice's label, group, description or keywords, so "law 280" finds "Public Law 280" and "bia" finds the Bureau of Indian Affairs by its keyword. */
+	/** Every word typed must start a word of the choice's label, group, description or keywords, so "law 280" finds "Public Law 280" and, folded as the site search folds them, "oodham" finds "O’odham", and "bia" finds the Bureau of Indian Affairs by its keyword. */
 	function matches(choice: SearchableChoice<Value>, words: string[]): boolean {
-		const text = [choice.label, choice.group, choice.description, ...(choice.keywords ?? [])].filter(Boolean).join(' ').toLowerCase();
+		const text = foldForSiteSearch([choice.label, choice.group, choice.description, ...(choice.keywords ?? [])].filter(Boolean).join(' '));
 		const textWords = text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 		return words.every((word) => textWords.some((textWord) => textWord.startsWith(word)) || text.includes(word));
 	}
 
 	/** How well a matching choice fits what was typed: 0 when its label starts with it, 1 when every word typed starts a word of the label, 2 otherwise. */
 	function rank(choice: SearchableChoice<Value>, typed: string, words: string[]): number {
-		const label = choice.label.toLowerCase();
+		const label = foldForSiteSearch(choice.label);
 		if (label.startsWith(typed)) return 0;
 		const labelWords = label.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 		return words.every((word) => labelWords.some((labelWord) => labelWord.startsWith(word))) ? 1 : 2;
 	}
 
 	const shown = $derived.by(() => {
-		const typed = typing ? query.trim().toLowerCase() : '';
+		const typed = typing ? foldForSiteSearch(query) : '';
 		const words = typed.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 		if (words.length === 0) return choices;
 		// The sort is stable, so choices that fit as well keep the order they were given in.

@@ -29,7 +29,7 @@
 	import { noneIdentified } from '#lib/search-status.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 
-	const nationChoices: SearchableChoice<string>[] = nationNames.map(([label, id]) => ({ value: id, label }));
+	const nationChoices: SearchableChoice<string>[] = nationNames.map(([label, id, keywords]) => ({ value: id, label, keywords }));
 	const subjectChoices: { value: LawSubjectChoice; label: string }[] = [
 		{ value: 'all', label: 'All subjects' },
 		...lawSubjects.map((subject) => ({ value: subject.key, label: subject.label }))

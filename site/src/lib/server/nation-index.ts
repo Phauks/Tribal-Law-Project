@@ -82,6 +82,19 @@ function rowOf(record: NationRecord): NationIndexRow {
 
 let rowCache: NationIndexRow[] | undefined;
 
+/** Every other name a nation's record gives it: the federal list's, its own names, other current names and former ones. The site search and the nation pickers find it by any of them. */
+export function otherNamesOf(row: NationIndexRow, record: NationRecord | undefined): string[] {
+	const names = record?.names;
+	const all = [
+		row.listedName,
+		...(names ? [names.official] : []),
+		...(names?.self_designation ?? []).flatMap((name) => [name.name, ...(name.romanized ? [name.romanized] : [])]),
+		...(names?.alternate ?? []).map((name) => name.name),
+		...(names?.former ?? []).map((name) => name.name)
+	];
+	return [...new Set(all)].filter((name) => name !== row.name);
+}
+
 export function nationIndexRows(): NationIndexRow[] {
 	rowCache ??= nations()
 		.map(rowOf)

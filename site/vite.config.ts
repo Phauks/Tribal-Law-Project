@@ -17,7 +17,7 @@ import type { StoredCopy } from './src/lib/server/copy-list.ts';
 import { caseLinks } from './src/lib/server/case-previews.ts';
 import { textLinkIndex } from './src/lib/server/text-link-index.ts';
 import { buildFormCatalog } from './src/lib/server/form-catalog.ts';
-import { nationIndexRows } from './src/lib/server/nation-index.ts';
+import { nationIndexRows, otherNamesOf } from './src/lib/server/nation-index.ts';
 import { followableBuild } from './src/lib/server/followable-build.ts';
 import { historyBuild } from './src/lib/server/page-history-build.ts';
 import { servablePortraits } from './src/lib/server/supreme-court-pictures.ts';
@@ -262,9 +262,10 @@ function sectionLists(): Plugin {
 		},
 		load(identifier) {
 			if (identifier !== resolvedSectionListsModule) return undefined;
+			const records = new Map(nations().map((record) => [record.id, record]));
 			const list = [...nationIndexRows()]
 				.sort((first, second) => first.name.localeCompare(second.name, 'en-US'))
-				.map((row) => [row.name, row.id]);
+				.map((row) => [row.name, row.id, otherNamesOf(row, records.get(row.id))]);
 			// The list also holds the Native Hawaiian community and the Indigenous
 			// peoples of the territories; the count beside "Native nations" leaves them out.
 			const nationCount = nationIndexRows().filter((row) => row.entityType === 'native-nation').length;

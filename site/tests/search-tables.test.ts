@@ -46,6 +46,10 @@ describe('the search tables', () => {
 		'oklahoma',
 		'john marshall',
 		'v.',
+		'435 U.S. 191',
+		'Pub. L. 95-608',
+		'Tohono O’odham',
+		'“Worcester vs. Georgia,”',
 		'zzzz nothing'
 	];
 

@@ -14,7 +14,7 @@ export function isLawRecord(record: SourceRecord): boolean {
 	return lawKinds.has(record.kind) || (record.kind === 'intergovernmental-agreement' && type === 'treaty');
 }
 
-function isCaseRecord(record: SourceRecord): boolean {
+export function isCaseRecord(record: SourceRecord): boolean {
 	return (record.citation as { type?: string }).type === 'legal_case' && Boolean(record.citation.title);
 }
 

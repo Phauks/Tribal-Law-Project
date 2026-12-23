@@ -50,14 +50,37 @@ export interface SearchResult extends SearchEntry {
 	score: number;
 }
 
-/** Folds text for matching, and writes initialisms without their periods, so "USC" finds "U.S.C." and "U.S.C." finds "USC". */
-function fold(text: string): string {
-	return foldForSearch(text).replace(/(?<![\p{L}\p{N}])(?:\p{L}\.){2,}/gu, (letters) => letters.replaceAll('.', ''));
+/**
+ * Folds text for the site search, the names in the index and the words typed alike, so that how a
+ * name is typed or pasted does not decide whether it is found:
+ *
+ * - Apostrophes and the ʻokina are left out: "O’odham", "O'odham" and "Oodham" are one word.
+ * - Initialisms lose their periods, so "USC" finds "U.S.C.".
+ * - "U.S." is written "united states", "vs." and "versus" "v", "&" "and", "E.O. 13175" "executive
+ *   order 13175", and "P.L.", "PL" or "Pub. L. No." before a number "public law". The longer form is
+ *   kept because each letter typed is searched: "united sta" must go on finding "United States".
+ * - A subsection after a section's number is left out, so "25 U.S.C. § 1911(b)" finds the section.
+ * - Other punctuation parts words, except a period or hyphen between digits ("95-608", "2.5").
+ */
+export function foldForSiteSearch(text: string): string {
+	return foldForSearch(text)
+		.replace(/[ʻʼʽ‘’'`]/g, '')
+		.replace(/(?<![\p{L}\p{N}])(?:\p{L}\.){2,}/gu, (letters) => letters.replaceAll('.', ''))
+		.replace(/&/g, ' and ')
+		.replace(/\b(?:pub\.?\s*l|public law|p\.?\s*l)\b\.?\s*(?:no\.?\s*)?(?=\d)/g, 'public law ')
+		.replace(/\be\.?\s?o\.?\s+(?=\d{4,5}\b)/g, 'executive order ')
+		.replace(/\b(?:versus|vs)\b/g, 'v')
+		.replace(/\bu\.?\s?s\b/g, 'united states')
+		.replace(/(\d[a-z]?)(?:\([a-z0-9]{1,4}\))+/g, '$1')
+		.replace(/[^\p{L}\p{N}.-]+/gu, ' ')
+		.replace(/(?<!\d)[.-]|[.-](?!\d)/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim();
 }
 
 /** The words typed, folded as names are, in the order typed. */
 export function wordsOf(query: string): string[] {
-	return fold(query).split(/\s+/).filter(Boolean);
+	return foldForSiteSearch(query).split(' ').filter(Boolean);
 }
 
 /** A name folded once, with its words, so typing does not fold it again. */
@@ -78,8 +101,8 @@ export interface PreparedEntry {
 }
 
 function foldName(name: string): FoldedName {
-	const folded = fold(name);
-	return { name, folded, words: folded.split(/[^\p{L}\p{N}]+/u) };
+	const folded = foldForSiteSearch(name);
+	return { name, folded, words: folded.split(' ') };
 }
 
 /** An entry with its names folded: what the search on the device keeps, and what the server's search tables hold (src/lib/server/search-tables.ts). */
@@ -89,7 +112,7 @@ export function prepare(entry: SearchEntry): PreparedEntry {
 		title: foldName(entry.title),
 		also: (entry.also ?? []).map(foldName),
 		groups: (entry.groups ?? []).map((names) => ({ shown: names[0], names: names.map(foldName) })),
-		everything: entry.detail ? fold(`${entry.title} ${(entry.also ?? []).join(' ')} ${entry.detail}`) : ''
+		everything: entry.detail ? foldForSiteSearch(`${entry.title} ${(entry.also ?? []).join(' ')} ${entry.detail}`) : ''
 	};
 }
 
@@ -174,6 +197,11 @@ export function searchEntries(entries: SearchEntry[], query: string): SearchResu
 		if (score > 0) results.push({ ...item.entry, matchedName, matchedGroup, score });
 	}
 	return results.sort((first, second) => second.score - first.score);
+}
+
+/** The other name to show beside a result found by one, unless the result's own line already gives it, as it gives a citation. */
+export function otherNameToShow(result: Pick<SearchResult, 'matchedName' | 'detail'>): string | undefined {
+	return result.matchedName && !result.detail?.includes(result.matchedName) ? result.matchedName : undefined;
 }
 
 let indexRequest: Promise<SearchEntry[]> | undefined;

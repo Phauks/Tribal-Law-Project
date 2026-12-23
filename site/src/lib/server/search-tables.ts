@@ -29,9 +29,8 @@
 import type { D1Database, D1PreparedStatement } from '@cloudflare/workers-types/index.ts';
 import { documentResult, panelResult, resultGroups, type PanelAnswer, type PanelResult, type ResultGroup } from '../search-everything.ts';
 import type { SearchRecords } from '../search-records.ts';
-import { prepare, wordsOf, type SearchEntry, type SearchKind } from '../site-search.ts';
+import { foldForSiteSearch, prepare, wordsOf, type SearchEntry, type SearchKind } from '../site-search.ts';
 import { restrictionStamp, restrictionStampSql, type RestrictionStampRow } from './restriction-stamp.ts';
-import { foldForSearch } from '../tables/table-definition.ts';
 import { sha256Hex } from '#lib/hex-digest.ts';
 
 /** Kinds of name, in the order the device tries them, and what each takes off the score. */
@@ -114,7 +113,7 @@ function* rowParts(listed: SearchEntry[], records: SearchRecords): Generator<{ t
 	}
 	for (const row of names) yield* add('site_search_names', row);
 	for (const [position, row] of records.documents.entries()) {
-		yield* add('site_search_documents', [position, JSON.stringify(documentResult(row)), foldForSearch(`${row.title} ${row.kindLabel} ${row.year ?? ''} ${row.nationName}`)]);
+		yield* add('site_search_documents', [position, JSON.stringify(documentResult(row)), foldForSiteSearch(`${row.title} ${row.kindLabel} ${row.year ?? ''} ${row.nationName}`)]);
 	}
 	if (part.length > 0) yield flush();
 }
@@ -213,7 +212,6 @@ type SearchRow = { kind?: SearchKind; result: string; rank?: number; shown?: str
 /** The statements that search the tables for the words typed, and how to read their rows as the panel's answer. */
 function searchStatements(database: D1Database, query: string, perGroup: number): { statements: D1PreparedStatement[]; read: (results: { results: SearchRow[] }[]) => PanelAnswer } {
 	const words = wordsOf(query).slice(0, mostWords);
-	const documentWords = foldForSearch(query.trim()).split(/\s+/).filter(Boolean).slice(0, mostWords);
 	if (words.length === 0) return { statements: [], read: () => ({ total: 0, groups: [] }) };
 	const phrase = words.join(' ');
 	const count = words.length;
@@ -245,11 +243,11 @@ function searchStatements(database: D1Database, query: string, perGroup: number)
 		) WHERE place <= ${limitParameter} ORDER BY kind, place`;
 	const documentsSql = `
 		SELECT result, total FROM (
-			SELECT result, position, COUNT(*) OVER () AS total FROM site_search_documents WHERE ${containsAll('words', documentWords.length)}
-		) ORDER BY position LIMIT ?${documentWords.length + 1}`;
+			SELECT result, position, COUNT(*) OVER () AS total FROM site_search_documents WHERE ${containsAll('words', words.length)}
+		) ORDER BY position LIMIT ?${words.length + 1}`;
 	const statements = [
 		database.prepare(entriesSql).bind(...words, phrase, perGroup),
-		documentWords.length > 0 ? database.prepare(documentsSql).bind(...documentWords, perGroup) : database.prepare('SELECT 1 AS result, 0 AS total WHERE 0')
+		database.prepare(documentsSql).bind(...words, perGroup)
 	];
 	return { statements, read: ([entryRows, documentRows]) => panelAnswerFrom(entryRows.results, documentRows.results) };
 }

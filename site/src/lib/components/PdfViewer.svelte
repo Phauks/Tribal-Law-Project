@@ -16,6 +16,7 @@
 -->
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { page as shownPage } from '$app/state';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { pdfDecoderFolder } from '#lib/pdf-decoders.ts';
@@ -239,6 +240,7 @@
 			{/each}
 		{/if}
 	</div>
+	<p class="print-only pdf-print-note">The PDF is not printed with this page. It is at {new URL(file, shownPage.url.href).href}.</p>
 </div>
 
 <style>
@@ -370,6 +372,22 @@
 		.pdf-pages {
 			max-height: none;
 			overflow: visible;
+		}
+
+		/* Pages are drawn as they near the screen, so a long PDF would print as blank sheets. One drawn in full prints; any other gives its address. */
+		.pdf-pages:has(.pdf-page:not(:global(.drawn))) {
+			display: none;
+		}
+
+		.pdf-viewer:not(:has(.pdf-page:not(:global(.drawn)))) .pdf-print-note {
+			display: none;
+		}
+
+		.pdf-print-note {
+			margin: 0;
+			padding: var(--space-2) var(--space-3);
+			background: var(--color-paper);
+			overflow-wrap: anywhere;
 		}
 	}
 </style>

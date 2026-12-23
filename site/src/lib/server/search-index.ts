@@ -33,15 +33,17 @@ import { dataTopicLink, dataTopicList } from '../data-chart-list.ts';
 import { eventLabels } from '../story-labels.ts';
 import { collectionPath, collections, listedCollections, type CollectionItem } from './collections.ts';
 import { browsePaths, type BrowseIdentifier, type BrowseSection } from '../browse-identifiers.ts';
-import { nations, repositoryRoot, sources } from './content.ts';
+import { nations, repositoryRoot, sources, type SourceRecord } from './content.ts';
 import { savedCopyFor } from './markdown.ts';
 import { copyPagePath } from '../public-copies.ts';
 import { glossaryTermSummaries, publishedGlossary } from './glossary-entries.ts';
-import { recordName, recordPageLink } from './law-records.ts';
-import { nationIndexRows } from './nation-index.ts';
+import { isCaseRecord, isLawRecord, recordName, recordPageLink } from './law-records.ts';
+import { nationIndexRows, otherNamesOf } from './nation-index.ts';
 import { publishedStories, storySummaries, storyTags } from './stories.ts';
 import { removalJourneys } from './removals.ts';
 import { stateCodeList } from './state-codes.ts';
+import { citationLine } from './record-citations.ts';
+import { lawCitation } from './timeline.ts';
 import { journeyYears } from '../removal-journeys.ts';
 
 /** The section a browsed collection's page is in, as a search result names it. */
@@ -115,19 +117,11 @@ function nationEntries(): SearchEntry[] {
 	const records = new Map(nations().map((record) => [record.id, record]));
 	return nationIndexRows().map((row) => {
 		const record = records.get(row.id);
-		const names = record?.names;
-		const also = [
-			...(row.listedName !== row.name ? [row.listedName] : []),
-			...(names && names.official !== row.name && names.official !== row.listedName ? [names.official] : []),
-			...(names?.self_designation ?? []).flatMap((name) => [name.name, ...(name.romanized ? [name.romanized] : [])]),
-			...(names?.alternate ?? []).map((name) => name.name),
-			...(names?.former ?? []).map((name) => name.name)
-		];
 		const group = row.entityType === 'native-nation' ? undefined : entityTypeLabels[row.entityType];
 		// The seal or logo, only where the nation's page may show it (docs/official-images.md).
 		const showsImage = (record?.official_images ?? []).some((image) => image.private_copy && imageMayBeShown(image));
 		const badges = recognitionBadges(record?.recognition ?? []);
-		const unique = [...new Set(also)].filter((name) => name !== row.name);
+		const unique = otherNamesOf(row, record);
 		return {
 			kind: 'nation',
 			title: row.name,
@@ -182,13 +176,15 @@ export function collectionSearch(): { entries: SearchEntry[]; reached: Set<strin
 	// Later collections repeat earlier ones (every copy is a source document), so an item is listed once, under the first that has it.
 	// Nations' laws known from source records are listed with the other laws and governing documents (search-records.ts).
 	const seen = new Set(collections.filter((collection) => collection.search.group === 'document' && collection.sourceKinds).flatMap((collection) => collection.items().map((item) => item.href ?? '')));
+	// A section of Title 25 is listed as the section, with its number, not as an older record of the same section.
+	const sections = new Set(collections.find((collection) => collection.identifier === 'united-states-code-sections')?.items().map(itemLink));
 	for (const collection of collections) {
 		const group = collection.search.group;
 		if (group === 'nation' || group === 'document' || group === 'story' || group === 'term') continue;
 		for (const item of collection.items()) {
 			const link = itemLink(item);
 			// A copy known only by its file's name has nothing a reader would type.
-			if (!link || seen.has(link) || item.title === item.href?.replace(/^\/copies\/view\//, '')) continue;
+			if (!link || seen.has(link) || (sections.has(link) && !item.citation) || item.title === item.href?.replace(/^\/copies\/view\//, '')) continue;
 			seen.add(link);
 			// The copy a law or case page shows is found through that page.
 			if (item.href) seen.add(item.href);
@@ -197,14 +193,41 @@ export function collectionSearch(): { entries: SearchEntry[]; reached: Set<strin
 			// A law by the name it is known by, such as "General Allotment Act (1887)", and also by its full title.
 			// A numbered section is found by its citation and its name together: "25 U.S.C. § 5321. Self-determination contracts".
 			const named = item.citation ? `${item.citation}. ${item.title}` : item.title;
-			const title = item.key && link !== item.href ? recordName(item.key).name : named;
-			// ...and by its name alone.
-			const also = [...(title !== named ? [named] : []), ...(item.citation ? [item.title] : [])];
-			const detail = [collection.search.label, item.detail ?? item.year].filter(Boolean).join(' · ');
+			const known = item.key && !item.citation && (group === 'law' || link !== item.href) ? recordName(item.key).name : named;
+			// "Act of Dec. 9, 1999" and a state section's bare number say less than the full title, so each is only another name.
+			const title = known.startsWith('Act of ') || named.startsWith(known) ? named : known;
+			// ...by its name alone, and by its citation and public law number.
+			const cited = item.key ? citationsOf(sources().get(item.key)) : undefined;
+			const also = [...new Set([...(named.startsWith(known) ? [] : [known]), named, ...(item.citation ? [item.title] : []), ...(cited?.names ?? [])])].filter((name) => name !== title);
+			const detail = detailLine(collection.search.label, item, cited?.shown);
 			entries.push({ kind: group as SearchKind, title, ...(also.length ? { also } : {}), ...(detail ? { detail } : {}), link });
 		}
 	}
 	return { entries, reached: seen };
+}
+
+/**
+ * How a case or law is cited: the names that find it ("435 U.S. 191", "Pub. L. No. 95-608") and the
+ * citation its result shows, which tells apart cases of one name ("496 F.2d 620 (9th Cir. 1974)").
+ */
+function citationsOf(record: SourceRecord | undefined): { names: string[]; shown?: string } | undefined {
+	if (!record) return undefined;
+	const { volume, page, number } = record.citation;
+	const publicLaw = /^Pub\. L\. No\. [\d-]+$/.test(number ?? '') ? [number!] : [];
+	const isCase = isCaseRecord(record);
+	if (!volume || !page || (!isCase && !isLawRecord(record))) return { names: publicLaw };
+	const full = isCase ? citationLine(record) : lawCitation(record, '');
+	const reported = full.replace(/ \([^)]*\)$/, '');
+	if (!reported) return { names: publicLaw };
+	const year = record.citation.issued?.['date-parts']?.[0]?.[0];
+	return { names: [reported, ...publicLaw], shown: isCase || !year ? full : `${full} (${year})` };
+}
+
+/** The line under a result: what it is, its own detail unless that repeats what it is, then its citation, or its year. */
+function detailLine(label: string | undefined, item: CollectionItem, citation: string | undefined): string {
+	const detail = item.detail && !label?.startsWith(item.detail) ? item.detail.replace(/ \((?:core|incidental)\)/g, '') : undefined;
+	const year = item.year && !detail?.includes(String(item.year)) ? String(item.year) : undefined;
+	return [label, detail, citation ?? year].filter(Boolean).join(' · ');
 }
 
 /** Pages about one thing that no collection lists: federal offices, data topics, each collection's list, and each collection's own page with filters. */
