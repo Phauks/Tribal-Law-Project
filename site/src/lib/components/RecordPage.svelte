@@ -23,6 +23,11 @@
 	follows the introduction, so on a phone the key facts come first. Links to other websites inside the
 	page open in a new tab.
 
+	SvelteKit keeps a page's components when a link goes to another record at
+	the same kind of address, so everything here is drawn afresh for each
+	address: what one record's parts have read, opened or picked never stays on
+	screen under the next record's name.
+
 	Use:
 	<RecordPage glanceLabel="Key facts">
 		{#snippet title()}<h1>…</h1>{/snippet}
@@ -34,6 +39,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import { newTabNoteIdentifier, outsideLinksOpenInNewTab } from '#lib/new-tab-links.ts';
 
 	interface Props {
@@ -50,35 +56,37 @@
 </script>
 
 <span id={newTabNoteIdentifier} hidden>Opens in a new tab</span>
-<article class="record-page" class:has-glance={glance !== undefined} {@attach outsideLinksOpenInNewTab}>
-	{#if title}
-		<div class="record-title">
-			{@render title()}
+{#key page.url.pathname}
+	<article class="record-page" class:has-glance={glance !== undefined} {@attach outsideLinksOpenInNewTab}>
+		{#if title}
+			<div class="record-title">
+				{@render title()}
+			</div>
+		{/if}
+
+		<div class="record-introduction">
+			{@render introduction?.()}
 		</div>
-	{/if}
 
-	<div class="record-introduction">
-		{@render introduction?.()}
-	</div>
+		{#if glance}
+			<aside class="record-glance" aria-label={glanceLabel}>
+				{@render glance()}
+			</aside>
+		{/if}
 
-	{#if glance}
-		<aside class="record-glance" aria-label={glanceLabel}>
-			{@render glance()}
-		</aside>
-	{/if}
+		{#if children}
+			<div class="record-details">
+				{@render children()}
+			</div>
+		{/if}
 
-	{#if children}
-		<div class="record-details">
-			{@render children()}
-		</div>
-	{/if}
-
-	{#if sources}
-		<div class="record-sources">
-			{@render sources()}
-		</div>
-	{/if}
-</article>
+		{#if sources}
+			<div class="record-sources">
+				{@render sources()}
+			</div>
+		{/if}
+	</article>
+{/key}
 
 <style>
 	/*
