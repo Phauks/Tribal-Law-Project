@@ -1,17 +1,22 @@
 id: chinik-eskimo-community
 entity_type: native-nation
 names:
-  official: Chinik Eskimo Community
+  official: Chinik Eskimo Community (Golovin)
   alternate:
-  - name: Cingik or Siŋik ;Yugtun (Yup'ik) or Inupiatun (Inupiaq)
+  - name: Cingik
     source: alaska-dcra-native-place-names
     confidence: medium
     verification: bulk-import
     as_of: '2018-10-15'
     locator: community row "Golovin"
-    note: Native place name for the community of Golovin in Central Yup'ik; Inupiaq (State of Alaska,
-      from the Alaska Native Language Center); it names the place, and the source does not state it is
-      the tribal government's self-designation.
+    note: Native place name for the community of Golovin in Central Yup'ik; Inupiaq (State of Alaska, from the Alaska Native Language Center); it names the place, and the source does not state it is the tribal government's self-designation. The row gives two names, Cingik (Yugtun) and Siŋik (Inupiatun).
+  - name: Siŋik
+    source: alaska-dcra-native-place-names
+    confidence: medium
+    verification: bulk-import
+    as_of: '2018-10-15'
+    locator: community row "Golovin"
+    note: Native place name for the community of Golovin in Central Yup'ik; Inupiaq (State of Alaska, from the Alaska Native Language Center); it names the place, and the source does not state it is the tribal government's self-designation. The row gives two names, Cingik (Yugtun) and Siŋik (Inupiatun).
   official_source: bia-recognized-entities-2026
 recognition:
 - type: federal
@@ -21,7 +26,6 @@ recognition:
   verification: bulk-import
   as_of: '2026-01-30'
   locator: 91 Fed. Reg. 4105
-  note: 'The notice adds in parentheses: Golovin.'
 - type: federal
   earliest_record: federal-list
   legal_basis: Indian Tribal Entities Recognized and Eligible To Receive Services From the United States Bureau of Indian Affairs, 47 Fed. Reg. 53130, 53134 (Nov. 24, 1982)

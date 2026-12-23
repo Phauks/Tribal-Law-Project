@@ -49,6 +49,13 @@ states:
   locator: tab20_aiannh20_county20_natl.txt rows for GEOID_AIANNH_20 1125
   note: 'Census area with land in this state: Fond du Lac Reservation and Off-Reservation Trust Land (code
     1125). Area matched to the nation by name.'
+- state: MN
+  presence: government-office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
 census_areas:
 - geographic_identifier: '1125'
   name: Fond du Lac Reservation and Off-Reservation Trust Land
@@ -75,6 +82,14 @@ population:
     the nation''s citizens. Component reservation of the Minnesota Chippewa Tribe (the 2026 list names
     six component reservations: Bois Forte (Nett Lake), Fond du Lac, Grand Portage, Leech Lake, Mille
     Lacs, White Earth).'
+- count: 3902
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Fond Du Lac Band, Minnesota Chippewa Tribe', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: website
   value: https://www.fdlband.org/
@@ -92,6 +107,38 @@ contacts:
   verification: title-only
   as_of: '2026-11-22'
   note: The nation's own website links this page as "Contact Us". Its title is "Fond du Lac Band - Contact Us - Directory". Found by scripts/tribes/find_contacts.py.
+- kind: physical-address
+  value: Fond du Lac Center 1720 Big Lake Road, Cloquet, MN 55720
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
+- kind: mailing-address
+  value: 1720 Big Lake Road, Cloquet, MN 55720
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
+- kind: phone
+  value: (218) 879-4593
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
+- kind: fax
+  value: (218) 879-4146
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
 official_images:
 - kind: logo
   alternative_text: navigation logo
@@ -140,12 +187,9 @@ federal_administration:
   bureau_of_indian_affairs_agency: Minnesota Agency
   source: bia-tribal-leaders-directory-2026
   confidence: high
-  verification: inferred
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake);
-    Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The Tribal Leaders Directory lists only the Minnesota Chippewa Tribe; the region and agency are
-    taken from its entry.
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
 indian_health_service:
 - area: Bemidji
   source: indian-health-service-bemidji-healthcare-facilities
