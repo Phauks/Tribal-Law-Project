@@ -25,9 +25,20 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20261125212424/https://www.ca5.uscourts.gov/Opinions/pub/05/05-50754-CV0.wpd.pdf
   captured: '2026-11-25'
+file:
+  storage_key: westlaw/texas-v-united-states-2007-westlaw.pdf
+  checksum: 094f11e75fb2bcfc51d8f4443946ca8cdabf0bce797557519726a5bfb3fa4882
+  media_type: application/pdf
+  bytes: 636499
 history:
   status: live
   last_checked: '2026-11-21'
+citator:
+  service: keycite
+  result: some-negative-treatment
+  detail: >-
+    Yellow flag. The most negative entry is Alabama v. United States, 630 F. Supp. 2d 1320 (S.D. Ala. 2008), which rejected its reasoning; New Mexico v. Department of the Interior, 126 F. Supp. 3d 1201 (D.N.M. 2014), declined to follow it; Restaurant Law Center v. U.S. Department of Labor, 120 F.4th 163 (5th Cir. 2024), called it into doubt. Others distinguish it, including Redding Rancheria v. Salazar, 881 F. Supp. 2d 1104 (N.D. Cal. 2012).
+  checked: '2026-11-22'
 courtlistener:
   cluster: 1273593
   citation: "497 F.3d 491"
@@ -69,6 +80,8 @@ topics:
 - gaming
 - tribal-state-compact
 - good-faith-negotiation
+annotation: >-
+  After the Supreme Court held that States cannot be sued under the Indian Gaming Regulatory Act without consent, the Interior Department adopted a substitute: 25 C.F.R. part 291, under which the Secretary could name a mediator and issue gaming procedures for a Tribe whose State claims immunity. Texas challenged the rule when the Kickapoo Traditional Tribe of Texas used it. The Fifth Circuit held the rule invalid, but by divided reasoning. The lead opinion finds no gap to fill and objects that the rule skips a neutral finding on good faith and lets the Tribes' trustee choose the mediator (at 501-09). The second judge agrees there is a gap but says the rule discards the court finding and court-directed mediation that Congress required (at 511-12). The dissent defends the rule as a reasonable substitute with a neutral mediator (at 514-26). The case sets out both the statutory steps and the regulatory ones in detail (at 494-95), and is useful on neutrality, consent and what happens when one government will not come to the table.
 access:
   open: true
   pull_from:
@@ -76,11 +89,8 @@ access:
   note: Free copy at the original link.
 found_in:
 - 2026-11-21-gaming-compacts-and-ordinances
-notes: Texas v. United States, 497 F.3d 491 (5th Cir. 2007). The court held that the State's challenge to the Secretary's
-  Class III gaming procedures regulations (25 C.F.R. pt. 291) was ripe, that Texas had standing, and that the Secretary
-  lacked authority to promulgate the regulations; it called the Secretarial procedures invalid and an unreasonable
-  interpretation of IGRA. Opinion revised Sept. 13, 2007; Judge Dennis dissented. Read on the original link. Citator
-  check (KeyCite) pending; see the project's Westlaw list.
+notes: >-
+  Texas v. United States, 497 F.3d 491 (5th Cir. 2007). The court held that the State's challenge to the Secretary's Class III gaming procedures regulations (25 C.F.R. pt. 291) was ripe, that Texas had standing, and that the Secretary lacked authority to promulgate the regulations. There is no majority reasoning on the merits: only Chief Judge Jones's lead opinion found no gap in the statute and called the regulations an unreasonable interpretation (at 501-11). Judge King concurred only in the judgment on that part, finding a gap but holding that the rule went too far (at 511-12). Judge Dennis dissented (at 514-26). The court's posted copy is marked revised Sept. 13, 2007. Read in full in the Westlaw print, Dec. 23, 2026. KeyCite printed Nov. 22, 2026; see the citator entry.
 tribes:
 - kickapoo-traditional-tribe-of-texas
 nations_in_case:

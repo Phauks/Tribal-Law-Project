@@ -10,6 +10,7 @@ citation:
   container-title-short: Am. Indian L. Rev.
   volume: '34'
   issue: '1'
+  page: 123-150
   issued:
     date-parts:
     - - 2009
@@ -33,19 +34,27 @@ rights:
   basis: link-only
   basis_note: Catalog record from the repository's public metadata; cited and linked only, nothing quoted.
   redistribution: false
+tribes:
+- absentee-shawnee-tribe-of-indians-of-oklahoma
 jurisdictions:
+- level: state
+  state: OK
+- level: federal
 - level: tribal
 topics:
 - scholarship
 - gaming
 - sovereign-immunity
 - tribal-state-relations
+- state-court-indian-law
+- gaming-compact
+annotation: A student note criticizing the Oklahoma Supreme Court's 2008 decision that a person injured by a drunk driver could sue the Absentee Shawnee Tribe in state court for over-serving him at its casino. The author argues that 18 U.S.C. § 1161 lets states regulate liquor in Indian country but does not open Native nations to private suits (at 133-41), and that accepting a state liquor license is not the explicit waiver that federal law requires (at 141-42). He shows that the state's model gaming compact limits consent to tort suits to patrons hurt at the facility (at 143-44) and suggests amending it to cover third parties (at 144). He also raises choice of law and exhaustion of Tribal court remedies in state court, conceding that the Tribe then had no dram-shop law of its own (at 147-50). Useful for how state courts read waivers and for what a missing Tribal remedy can cost. It is one-sided, and later Oklahoma law must be checked before relying on it. (project analysis)
 access:
   open: true
   pull_from:
   - free-web
   - heinonline
-  note: Free PDF from the law school repository (https://digitalcommons.law.ou.edu/cgi/viewcontent.cgi?article=1123&context=ailr). The repository refused automated downloads on 2026-11-23 (bot check), so the full text has not been read; it is on the pull list, part 1g.
+  note: Free PDF from the law school repository (https://digitalcommons.law.ou.edu/cgi/viewcontent.cgi?article=1123&context=ailr). The repository refused automated downloads on 2026-11-23 (bot check). Read in full, Dec. 23, 2026, from the stored copy.
 file:
   storage_key: articles/burget-2009-bittle-bahe-drunken-mistake.pdf
   checksum: c4cb279a7062be45a10fbaf652ec1f0d31460ffbb1401bbd220fcff66d4757ae
@@ -53,4 +62,4 @@ file:
   bytes: 1699989
 found_in:
 - 2026-11-23-indian-law-journals
-notes: 'Catalog record only, from the repository''s metadata (journal sweep, 2026-11-23). Sweep priority: high. Why kept (project analysis): Bittle v. Bahe: gaming tribal immunity and state court jurisdiction. The repository''s first-page field gives the article''s place in the issue, not a page number, so the first page is left out until the PDF is read.'
+notes: 'Read in full, Dec. 23, 2026. A student note. The first page of the stored copy is the repository''s cover sheet. Why kept (project analysis): Tribal immunity, gaming and state court jurisdiction in Bittle v. Bahe (bittle-v-bahe-2008).'
