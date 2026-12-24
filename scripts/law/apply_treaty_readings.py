@@ -75,6 +75,16 @@ A_PARTY = {
     ("treaty-with-the-wyandot-etc-1817", "shawnee-tribe"): "Shawanese at Wapaghkonetta and on Hog Creek",
     ("treaty-with-the-wyandot-etc-1817", "eastern-shawnee-tribe-of-oklahoma"): "Shawanese at Lewistown",
     ("treaty-with-the-new-york-indians-1838", "tuscarora-nation"): "Tuscaroras",
+    ("treaty-with-the-blackfeet-sioux-1865", "cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation"): "Blackfeet band of Dakota or Sioux Indians",
+    ("treaty-with-the-blackfeet-sioux-1865", "standing-rock-sioux-tribe-of-north-and-south-dakota"): "Blackfeet band of Dakota or Sioux Indians",
+}
+
+# What names a band as part of a nation today, where the treaty's own words don't.
+BAND_TODAY = {
+    ("treaty-with-the-blackfeet-sioux-1865", "cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation"):
+        "The Tribe's own history page names the Siha Sapa (Blackfeet) among its bands (cheyenneriversioux-history).",
+    ("treaty-with-the-blackfeet-sioux-1865", "standing-rock-sioux-tribe-of-north-and-south-dakota"):
+        "Reginald Bird Horse of the Black Hills Sioux Nation Treaty Council told the Senate in 1986 that the Sihasapa (Blackfeet) reside on the Standing Rock Reservation (senate-hearing-99-844, p. 228).",
 }
 
 
@@ -130,13 +140,14 @@ def removals() -> list[dict]:
     return found
 
 
-def additions(readings: dict[str, dict]) -> list[dict]:
-    facts: dict[str, dict] = {}
+def additions(readings: dict[str, dict], corrections: list[dict]) -> list[dict]:
+    # A treaty taken off the only profile that listed it keeps its citation in the correction.
+    facts = {treaty_key(entry["before"]): entry["before"] for entry in corrections if entry["key"] == "treaties" and "kappler" in (entry["before"] or {})}
     for path in sorted((ROOT / "content/tribes").glob("*/*.yaml")):
         text = path.read_text(encoding="utf-8")
         if "\ntreaties:\n" in text:
             for fact in yaml.load(text, Loader=yaml.CSafeLoader)["treaties"]:
-                facts.setdefault(treaty_key(fact), fact)
+                facts[treaty_key(fact)] = fact
     result = []
     for (key, nation), named_as in A_PARTY.items():
         party = next(p for p in readings[key]["parties"] if nation in p["ids"])
@@ -149,7 +160,7 @@ def additions(readings: dict[str, dict]) -> list[dict]:
             if name == "source":
                 after["confidence"] = "medium"
                 after["verification"] = "inferred"
-        after["note"] = f"{READER} matched this party to the nation. {party.get('note') or ''}".strip() + " No person has checked the match."
+        after["note"] = f"{READER} matched this party to the nation. {party.get('note') or ''}".strip() + f" {BAND_TODAY.get((key, nation), '')}".rstrip() + " No person has checked the match."
         result.append({"profile": nation, "key": "treaties", "fact": after})
     return result
 
@@ -166,10 +177,13 @@ def main() -> None:
     if new:
         CORRECTIONS.write_text(json.dumps(corrections + new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(new)} removals added to {CORRECTIONS.relative_to(ROOT)}")
-    if not BATCH.exists():
-        batch = {"session": "2026-12-23-records-against-sources", "facts": additions(readings), "searches": []}
+    batch = json.loads(BATCH.read_text(encoding="utf-8")) if BATCH.exists() else {"session": "2026-12-23-records-against-sources", "facts": [], "searches": []}
+    known = {(treaty_key(entry["fact"]), entry["profile"]) for entry in batch["facts"]}
+    added = [entry for entry in additions(readings, corrections + new) if (treaty_key(entry["fact"]), entry["profile"]) not in known]
+    if added:
+        batch["facts"] += added
         BATCH.write_text(json.dumps(batch, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{len(batch['facts'])} additions written to {BATCH.relative_to(ROOT)}")
+    print(f"{len(added)} additions written to {BATCH.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

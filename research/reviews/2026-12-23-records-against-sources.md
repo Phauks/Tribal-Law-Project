@@ -22,7 +22,7 @@ This review also made changes, which reviews here usually leave for a later pull
 ## What changed
 
 - 625 Supreme Court records now name the nations and subjects found by reading the opinions ([readings](../supreme-court-readings/README.md)). The site shows those nations as Unverified.
-- 296 treaties and agreements now give the day they were signed. Eight treaties came off nation profiles because the text shows the nation's people weren't a party, and nine were added where the text names the nation or band.
+- 296 treaties and agreements now give the day they were signed. Eight treaties came off nation profiles because the text shows the nation's people weren't a party, and eleven were added where the text names the nation or band.
 - Six cases no longer link or list a nation that a script cut out of a longer word, such as "First Nation" from "First National Bank".
 - The other changes are in the commit for each collection. Each one names its script, and the scripts can be run again.
 
