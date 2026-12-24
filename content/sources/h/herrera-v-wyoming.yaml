@@ -459,10 +459,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 587 U.S. 329 (2019). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/587bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2018-026), the Legal Information Institute''s text of the slip opinion and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [treaties, criminal]
+tribes:
+- crow-tribe-of-montana
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: crow-tribe-of-montana
+    named_as: Crow Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 329). The petitioner is a Crow citizen; the case decides the meaning of the Crow Tribe's 1868 treaty. The Tribe filed a friend-of-the-court brief (p. 332).
+  not_linked:
+  - named_as: Shoshone and Bannock Tribes (Shoshone-Bannock Tribes; Eastern Shoshone)
+    reason: Their own 1868 treaty, with the same hunting words, was at issue in Ward v. Race Horse (1896), which this decision repudiates in part; the hunting right decided here is the Crow Tribe's.
+  - named_as: Mille Lacs Band of Chippewa Indians
+    reason: Named only as a party to the 1999 case the Court followed.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

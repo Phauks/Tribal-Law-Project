@@ -24,7 +24,7 @@ class Arizona(State):
     CODE_NAME = 'Arizona Revised Statutes'
     CODE_SHORT = 'Ariz. Rev. Stat. Ann.'
     AUTHOR = 'Arizona State Legislature'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'arizona-revised-statutes'
     SOURCE_NOTE = "Text read from the Arizona State Legislature's page for the section in the Arizona Revised Statutes (azleg.gov/ars) on Nov. 27, 2026."
@@ -106,7 +106,9 @@ class Arizona(State):
             if not head:
                 continue
             number, heading = text_of(head.group(1)).rstrip('.'), text_of(head.group(2)).rstrip('.')
-            body = page[head.end():].split('</BODY>', 1)[0]
+            # The catchline sits inside the first paragraph's own tag ("<p><font>25-1004</font>. <font><u>Catchline</u></font>A. This
+            # state ..."): the tag is opened again, so the text that follows the catchline is read as the first paragraph.
+            body = '<p>' + page[head.end():].split('</BODY>', 1)[0]
             lines = [text_of(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S | re.I)]
             lines = [line for line in lines if line]
             text = ' '.join(lines)

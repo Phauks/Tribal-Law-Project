@@ -110,10 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 227 U.S. 355 (1913). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep227/usrep227355/usrep227355.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1912-100), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Yakima Nation of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 358). The case set the western boundary of the Yakama Reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

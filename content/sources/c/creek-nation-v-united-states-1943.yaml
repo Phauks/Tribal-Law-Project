@@ -114,13 +114,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 318 U.S. 629 (1943). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep318/usrep318629/usrep318629.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1942-104), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, treaties, land]
+tribes:
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek and Seminole nations
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 631). The Creek Nation sued in No. 321 and the Seminole Nation in No. 322; one opinion decided both.
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: Creek and Seminole nations
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 631). The Creek Nation sued in No. 321 and the Seminole Nation in No. 322; one opinion decided both.
   not_linked:
-  - named_as: Creek Nation
-    reason: More than one of today's nations shares this name (apalachicola-band-of-creek-indians, beaver-creek-indians, berry-creek-rancheria-of-maidu-indians-of-california, birch-creek-tribe, cache-creek-rancheria, cher-o-creek-intratribal-indians and 19 more); which the case concerns has not been checked.
+  - named_as: Papago (Arizona) reservation
+    reason: Named in a footnote as an example of another railroad law.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

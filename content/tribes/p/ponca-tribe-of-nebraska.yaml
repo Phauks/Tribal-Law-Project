@@ -806,8 +806,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Nebraska"
-  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -820,6 +819,14 @@ jurisdiction:
     prints its table as page images, so nation names were read from images and matched to the roster.
     Row re-read on 2026-11-22 from the page image (the govinfo PDF has no text layer for the table); verification
     level unchanged because the name was not matched word for word in machine-read text.'
+- topic: public-law-280
+  value: not-assumed
+  detail: Iowa took Public Law 280 jurisdiction only over the Sac and Fox settlement in Tama County, and only for civil matters (Iowa Code § 1.12), so it has none over this nation's Indian country in Iowa.
+  source: iowa-code-1-12
+  confidence: medium
+  verification: inferred
+  locator: Iowa Code § 1.12
+  note: Inferred from the statute's limit to one settlement. Nation placed in Iowa by the Census Bureau's land areas.
 nearby_state_courts:
 - state: NE
   county: Knox County

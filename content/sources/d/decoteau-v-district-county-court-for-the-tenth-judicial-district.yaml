@@ -239,10 +239,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 420 U.S. 425 (1975). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep420/usrep420425/usrep420425.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1974-058), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction, treaties]
+tribes:
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+    named_as: Sisseton-Wahpeton Sioux Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 426). The case decides whether the Tribe's reservation still existed. The Tribe was not a party, and filed an amicus brief. The nation is now the Sisseton-Wahpeton Oyate.
+  not_linked:
+  - named_as: Devil's Lake reservation; Cut head bands of Yanktonais Sioux
+    reason: Named only in the 1867 treaty text in Appendix A (pp. 452-453), which set apart a second reservation, now the Spirit Lake Tribe's. That reservation was not at issue.
+  - named_as: Citizen Band of Pottawatomie, Absentee Shawnee, Cheyenne and Arapahoe, Coeur d'Alene, Gros Ventres, Mandans and Arickarees, Crow
+    reason: Named only because Congress ratified their land agreements in the same 1891 Act (pp. 439-440 nn. 21-22, 463).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

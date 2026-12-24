@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 245 U.S. 308 (1917). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep245/usrep245308/usrep245308.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1917-018), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, citizenship]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw-Chickasaw Agreement
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 309), though which nation of today is meant is likely rather than certain. The opinion does not say whether Alberson was enrolled as Choctaw or Chickasaw; the land was allotted under the agreement of both Nations.
+  - nation: the-chickasaw-nation
+    named_as: Choctaw-Chickasaw Agreement
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 309), though which nation of today is meant is likely rather than certain. The opinion does not say whether Alberson was enrolled as Choctaw or Chickasaw; the land was allotted under the agreement of both Nations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

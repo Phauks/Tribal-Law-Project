@@ -109,10 +109,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 154 U.S. 163 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep154/usrep154163/usrep154163.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1893-276), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Chippewa Indians of Lake Superior and the Mississippi (Chief Buffalo)
+    reason: The land came from a clause of the 1854 treaty that let Chief Buffalo choose a section for his relatives. The report does not name his band, and the case turns only on the wording of a private deed.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -124,6 +124,14 @@ population:
   verification: read-in-full
   as_of: '2026'
   note: 'Source: ''more than 2,000 citizens''; count is a floor.'
+- count: 1450
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Waccamaw Siouan Tribe', PDF page 5, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: mailing-address
   value: PO Box 69 Bolton, NC 28423

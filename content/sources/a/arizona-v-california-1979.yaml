@@ -165,10 +165,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 439 U.S. 419 (1979). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep439/usrep439419/usrep439419.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1978-026), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, land]
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- fort-mojave-indian-tribe
+- cocopah-tribe-of-arizona
+- chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+- quechan-tribe-of-the-fort-yuma-indian-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Tribes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 437). Asked to join the case as a party. The decree also lists the Reservation's water rights in Arizona and California (pp. 423, 428).
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mojave Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 437). Asked to join the case as a party. The decree lists the Reservation's water rights in Arizona, California and Nevada (pp. 423, 428, 436).
+  - nation: cocopah-tribe-of-arizona
+    named_as: Cocopah Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 420). Argued by its own counsel. The decree lists the Cocopah Reservation's water rights (p. 423). The report does not say which motion the Tribe joined.
+  - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+    named_as: Chemehuevi Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 421). The decree lists the Reservation's water right (p. 428).
+  - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+    named_as: Fort Yuma Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 421). The decree names the Reservation, home of the Quechan Tribe, and lists its water right as "Yuma Indian Reservation" (p. 428). The Quechan Tribe itself is not named.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

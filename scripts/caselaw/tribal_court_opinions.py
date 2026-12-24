@@ -79,7 +79,13 @@ OPINION_RIGHTS = ("Tribal court opinion as the Caselaw Access Project (Harvard L
                   "decision record 0047; the nation can ask for removal or redaction.")
 VOLUME_RIGHTS = ("Released by the Harvard Library Innovation Lab without restriction (Mar. 2024); publisher headnotes removed. "
                  "Private archive of the volume; each opinion is filed and served as its own page.")
-CITE_FIELDS = ["case_id", "citation", "name", "decision_date", "nations", "cites", "record", "times"]
+# An opinion filed for the first time is held until someone has read it for
+# children, protected people and others whose names are replaced (decision
+# record 0057). scripts/caselaw/redact_opinions.py then files it and lifts the hold.
+HOLD_RIGHTS = "Held back for a privacy review"
+HELD_NAME = "Held back for a privacy review"
+# No case name here: opinions.csv holds each name once, by case_id, so a change made there is the only one needed.
+CITE_FIELDS = ["case_id", "citation", "decision_date", "nations", "cites", "record", "times"]
 SNIPPET_CHARS = 240
 # Redacted opinions (scripts/caselaw/redaction.py; policy in
 # research/analyses/2026-11-24-redaction-practices-for-opinions.md).
@@ -223,6 +229,20 @@ def opinion_page(case: dict, fragment: str, key: str, source_link: str, redactor
     ).encode("utf-8")
 
 
+def reviewed_opinions() -> tuple[dict[str, str], set[str], set[str]]:
+    """The public name of each opinion already listed, by case id, the page keys the privacy review has filed,
+    and those of them with names replaced, whose rows carry no link (decision record 0057)."""
+    names: dict[str, str] = {}
+    if (FOLDER / "opinions.csv").exists():
+        with (FOLDER / "opinions.csv").open(encoding="utf-8", newline="") as handle:
+            names = {row["case_id"]: row["name"] for row in csv.DictReader(handle)}
+    statuses: dict[str, str] = {}
+    if (FOLDER / "redacted.csv").exists():
+        with (FOLDER / "redacted.csv").open(encoding="utf-8", newline="") as handle:
+            statuses = {row["key"]: row["status"] for row in csv.DictReader(handle)}
+    return names, set(statuses), {key for key, status in statuses.items() if status == "redacted"}
+
+
 class CaptureFiler:
     """Files many small captures in one pass: uploads to the bucket and appends rows to the capture index."""
 
@@ -240,7 +260,14 @@ class CaptureFiler:
         # the "yes" these pages are filed with (decision record 0047).
         overrides_path = ROOT / "research" / "capture-index-overrides.json"
         self.overrides = json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path.exists() else {}
+        self.overrides_path = overrides_path
+        self.held = 0
         self.added = 0
+
+    def hold(self, key: str) -> None:
+        """Holds a page before it is first filed, in the overrides too, so no later step serves it unreviewed."""
+        self.overrides[key] = {"redistribution": "no", "rights": HOLD_RIGHTS}
+        self.held += 1
 
     def file(self, key: str, data: bytes, row: dict) -> None:
         digest = hashlib.sha256(data).hexdigest()
@@ -268,6 +295,9 @@ class CaptureFiler:
     def close(self) -> None:
         if self.added:
             self.mirror.write_index(self.rows)
+        if self.held:
+            self.overrides_path.write_text(json.dumps(self.overrides, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"held {self.held} new opinions for a privacy review (scripts/caselaw/redact_opinions.py)", file=sys.stderr)
         print(f"filed {self.added} opinion pages", file=sys.stderr)
 
 
@@ -289,6 +319,7 @@ def main() -> int:
     records = record_index()
     filed = filed_captures()
     pages = None
+    names, reviewed, replaced = reviewed_opinions()
     opinions, cites, snippets = [], [], []
     unmapped: Counter = Counter()
 
@@ -326,9 +357,15 @@ def main() -> int:
                     link = cap_case_link(reporter["slug"], volume["volume_folder"], file_name)
                     copy_key = f"{CAPTURE_TOPIC}/{reporter['slug']}/{volume['volume_folder']}/{file_name}.html"
                     fragment_name = f"html/{file_name}.html"
-                    if pages is not None and nations and fragment_name in archive.namelist():
+                    # A name the privacy review replaced stays replaced, and a new opinion's name waits for that review.
+                    name = names.get(str(case["id"]), HELD_NAME)
+                    if copy_key in reviewed:
+                        pass  # the page redact_opinions.py filed stays as it is; the original would undo the review
+                    elif pages is not None and nations and fragment_name in archive.namelist():
                         data = opinion_page(case, archive.read(fragment_name).decode("utf-8"), copy_key, link)
-                        title = f"{case.get('name_abbreviation') or case.get('name')}, {citations[0] if citations else ''} ({court}, {case.get('decision_date', '')[:4]})"
+                        title = f"{name}, {citations[0] if citations else ''} ({court}, {case.get('decision_date', '')[:4]})"
+                        if copy_key not in pages.by_key:
+                            pages.hold(copy_key)
                         pages.file(copy_key, data, {
                             "topic": CAPTURE_TOPIC, "title": title[:300], "nations": ";".join(nations), "link": link,
                             "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
@@ -337,11 +374,11 @@ def main() -> int:
                         copy_key = ""
                     row = {
                         "case_id": case["id"], "citation": citations[0] if citations else "",
-                        "other_citations": "; ".join(citations[1:]), "name": case.get("name_abbreviation") or case.get("name"),
+                        "other_citations": "; ".join(citations[1:]), "name": name,
                         "decision_date": case.get("decision_date", ""), "court": court, "nations": "; ".join(nations),
                         "docket_number": case.get("docket_number", ""), "words": len(text.split()),
                         "topics": "; ".join(topics), "reporter": reporter["slug"], "volume": volume["volume_number"],
-                        "copy_key": copy_key, "volume_key": volume_key, "link": link,
+                        "copy_key": copy_key, "volume_key": volume_key, "link": "" if copy_key in replaced else link,
                     }
                     opinions.append(row)
                     seen: Counter = Counter()
@@ -350,7 +387,7 @@ def main() -> int:
                         if key:
                             seen[(cited["cite"], key)] += 1
                     for (cite, key), times in sorted(seen.items()):
-                        cites.append({"case_id": case["id"], "citation": row["citation"], "name": row["name"],
+                        cites.append({"case_id": case["id"], "citation": row["citation"],
                                       "decision_date": row["decision_date"], "nations": row["nations"],
                                       "cites": cite, "record": key, "times": times})
 

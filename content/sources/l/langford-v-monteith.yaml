@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 102 U.S. 145 (1880). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep102/usrep102145/usrep102145.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1879-183), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, land, treaties]
+tribes:
+- nez-perce-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: nez-perce-tribe
+    named_as: Nez Percé tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 147). Buildings held by the federal Indian agency on the Nez Perce reservation were in dispute between two white men; the Tribe is not a party.
+  not_linked:
+  - named_as: Shoshones
+    reason: Their treaty comes up only because the Court corrects what it said about it in Harkness v. Hyde.
+  - named_as: Shawnees
+    reason: Their treaty in Kansas is only an example of one that excluded State jurisdiction.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

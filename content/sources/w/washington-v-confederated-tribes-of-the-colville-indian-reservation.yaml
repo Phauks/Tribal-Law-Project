@@ -171,16 +171,34 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 447 U.S. 134 (1980). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep447/usrep447134/usrep447134.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1979-110), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [taxation, jurisdiction, government]
 tribes:
 - confederated-tribes-of-the-colville-reservation
+- makah-indian-tribe-of-the-makah-indian-reservation
+- lummi-tribe-of-the-lummi-reservation
+- confederated-tribes-and-bands-of-the-yakama-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: confederated-tribes-of-the-colville-reservation
     named_as: Confederated Tribes of the Colville Indian Reservation
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 137). Plaintiff in the first case and an appellee; also the appellant in No. 78-60, decided in note 32.
+  - nation: makah-indian-tribe-of-the-makah-indian-reservation
+    named_as: Makah
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 139). Plaintiff in the first case. The Court upheld the State's jurisdiction over the Makah Reservation (p. 164).
+  - nation: lummi-tribe-of-the-lummi-reservation
+    named_as: Lummi
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 139). Plaintiff in the first case. The Court upheld the State's jurisdiction over the Lummi Reservation (p. 164).
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Confederated Bands and Tribes of the Yakima Indian Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 139). Joined the second case as a plaintiff in 1974. The same Nation now spells its name Yakama.
+  not_linked:
+  - named_as: Quinalt Indian Nation; Assiniboine and Sioux Tribes of the Fort Peck Reservation
+    reason: Filed friend-of-the-court briefs only (p. 138 n.).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

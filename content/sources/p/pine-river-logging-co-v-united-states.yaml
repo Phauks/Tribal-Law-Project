@@ -110,10 +110,15 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 186 U.S. 279 (1902). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep186/usrep186279/usrep186279.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1901-163), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Chippewa Indians of the Mississippi Indian Reservation in Minnesota
+    reason: The opinion says "Chippewa Indians", "Mississippi Indian Reservation" and "the Chippewa reservation in the State of Minnesota", and does not name a band. That reservation is generally understood to be part of the Leech Lake Reservation today, but the opinion does not settle it.
+  - named_as: Oneida reservation in Wisconsin
+    reason: Named only in describing an earlier timber case.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

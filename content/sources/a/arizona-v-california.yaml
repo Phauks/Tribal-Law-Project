@@ -171,10 +171,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 460 U.S. 605 (1983). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep460/usrep460605/usrep460605.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1982-051), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, land, trust]
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- fort-mojave-indian-tribe
+- chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+- cocopah-tribe-of-arizona
+- quechan-tribe-of-the-fort-yuma-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Tribes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 609). Its motion to intervene was granted (p. 615).
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mojave Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 609). Its motion to intervene was granted (p. 615).
+  - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+    named_as: Chemehuevi Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 609). Its motion to intervene was granted (p. 615).
+  - nation: cocopah-tribe-of-arizona
+    named_as: Cocopah Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 609). Its motion to intervene was granted (p. 615).
+  - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+    named_as: Fort Yuma (Quechan) Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 609). Its motion to intervene was granted (p. 615).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

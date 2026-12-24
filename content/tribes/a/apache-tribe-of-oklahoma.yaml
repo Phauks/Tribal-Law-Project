@@ -243,18 +243,6 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The constitution is a linked PDF whose text is not among the saved pages, and the Business Committee page lists officers with names.'
 - aspect: governing-body-size
-  value: All members 18 and older
-  quote: The tribal council shall consist of all members of the
-  source: constitution-apache-tribe-of-oklahoma-1987-text-2
-  confidence: medium
-  verification: read-in-full
-  as_of: '1987-06-20'
-  locator: Article III
-  document_version:
-    document: apache-tribe-of-oklahoma-constitution
-    version: 1987-text-2
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Extract skips Articles X to XIII (text runs from Article IX to Article XIV) and ends with the amendment certificate; several passages are OCR-garbled.'
-- aspect: governing-body-size
   value: 5 members on the Business Committee
   quote: provided in Article IV and two (2) members.
   source: constitution-apache-tribe-of-oklahoma-1987-text-2
