@@ -86,7 +86,7 @@ import {
 	withoutBuild,
 	type Fingerprints
 } from '#lib/offline-fingerprints.ts';
-import { corePages, offlinePage, scriptsIn } from '#lib/offline-shell.ts';
+import { corePages, offlinePage, scriptsIn, searchIndexFile } from '#lib/offline-shell.ts';
 import { asksSomething } from '#lib/address-questions.ts';
 import { sendProblem } from '#lib/problem-reports.ts';
 
@@ -901,6 +901,7 @@ function saveChosen(keys: string[], port: MessagePort | undefined): Promise<void
 			await Promise.all(Array.from({ length: 6 }, next));
 			await saveMissing(cache, scripts);
 		}
+		await saveSearchIndex(cache);
 		await writeFlag(cache, unfinishedKey, false);
 	})().finally(() => {
 		savingJob = undefined;
@@ -908,6 +909,13 @@ function saveChosen(keys: string[], port: MessagePort | undefined): Promise<void
 		savingListeners.clear();
 	});
 	return savingJob;
+}
+
+/** Saves the search index for a reader who saves pages to read offline, so search finds them there. Search still works online without it. */
+async function saveSearchIndex(cache: Cache): Promise<void> {
+	if (await cache.match(searchIndexFile)) return;
+	const response = await fetch(searchIndexFile);
+	if (await isFromThisBuild(response)) await cache.put(searchIndexFile, response);
 }
 
 async function readFlag(cache: Cache, key: string): Promise<boolean> {
