@@ -110,10 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 269 U.S. 13 (1925). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep269/usrep269013/usrep269013.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1925-001), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, tribal-courts, land]
+tribes:
+- seneca-nation-of-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Seneca Nation
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 15). The two men jailed were the marshal of the Cattaraugus Reservation and the administrator appointed by its peacemakers' court. The Nation itself was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

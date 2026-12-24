@@ -114,10 +114,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 155 U.S. 545 (1895). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep155/usrep155545/usrep155545.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1894-059), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Choctaws and Chickasaws (treaty of April 28, 1866)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 548), though which nation of today is meant is likely rather than certain. The killing was in the Chickasaw Nation, and one of the defendant's objections was that the two nations' treaty kept such cases for their own courts. The Court answered it by reading the indictment and did not decide the nations' powers. Neither nation is a party.
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaws and Chickasaws (treaty of April 28, 1866)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 548), though which nation of today is meant is likely rather than certain. The killing was in the Chickasaw Nation, and one of the defendant's objections was that the two nations' treaty kept such cases for their own courts. The Court answered it by reading the indictment and did not decide the nations' powers. Neither nation is a party.
+  not_linked:
+  - named_as: Cherokee
+    reason: Named only in a quotation from United States v. Rogers.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

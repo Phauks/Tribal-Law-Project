@@ -205,13 +205,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 534 U.S. 84 (2001). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep534/usrep534084/usrep534084.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2001-005), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, gaming]
+tribes:
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 87). The petitioner. The case came from the Tenth Circuit and was argued with that of the Choctaw Nation of Oklahoma; this is the federally recognized Chickasaw Nation in Oklahoma.
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation of Oklahoma
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 84). Petitioner in the companion case decided in the same opinion.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

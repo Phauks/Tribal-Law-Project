@@ -103,13 +103,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 250 U.S. 66 (1919). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep250/usrep250066/usrep250066.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1918-047), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, family]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 67).
   not_linked:
   - named_as: Five Civilized Tribes
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+    reason: Named only in the officer's title and in the statutes; the land and allottee were Creek.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

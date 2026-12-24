@@ -790,8 +790,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: public-law-280
   value: concurrent-federal-jurisdiction-accepted
   detail: The Deputy Attorney General granted the Hoopa Valley Tribe request for United States assumption
@@ -799,8 +798,9 @@ jurisdiction:
     18, 2016, federal jurisdiction to take effect no later than November 18, 2017 (81 FR 90870).
   source: federal-register-2016-hoopa-valley-concurrent-federal-jurisdiction
   confidence: high
-  verification: inferred
+  verification: read-in-full
   as_of: '2016-11-18'
+  locator: 81 FR at 90870
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

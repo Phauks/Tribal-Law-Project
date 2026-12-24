@@ -210,10 +210,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 555 U.S. 379 (2009). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/555bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2008-023), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [trust, land]
+tribes:
+- narragansett-indian-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: narragansett-indian-tribe
+    named_as: Narragansett Indian Tribe
+    role: subject
+    note: 'Matched by an AI reader who read the whole case (p. 382). Not a party: the parties are Rhode Island, its Governor, the town of Charlestown and the Secretary of the Interior. The whole case is about whether the Tribe''s 31 acres could be taken into trust. The opinion traces the federally recognized Tribe to the Narragansett and Niantic Tribes (p. 383 n. 1).'
+  not_linked:
+  - named_as: Niantic Tribe
+    reason: A predecessor that merged with the Narragansett after King Philip's War (p. 383 n. 1); covered by the Narragansett link.
+  - named_as: Stillaguamish Tribe; Grand Traverse Band of Ottawa and Chippewa Indians; Mole Lake Tribe
+    reason: Named only as examples in Justice Breyer's and Justice Stevens's opinions of Tribes recognized after 1934 (pp. 398-399, 406-408).
+  - named_as: Tunica-Biloxi Tribe; Snoqualmie Tribe; Miccosukee Tribe and others
+    reason: Named only as examples of other trust acquisitions or statutes (pp. 392 n. 6, 407-408).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

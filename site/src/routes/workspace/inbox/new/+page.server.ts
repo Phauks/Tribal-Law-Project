@@ -29,7 +29,8 @@ export const load: PageServerLoad = async (event) => {
 		error(404, 'That draft is gone. It may have been sent or discarded.');
 	}
 	// Suggestions come from the private address book, so only for whoever may read it.
-	const contacts = can(person, 'manage-address-book') ? await addressBookRecipients(context) : [];
+	const readsAddressBook = can(person, 'manage-address-book');
+	const contacts = readsAddressBook ? await addressBookRecipients(context) : [];
 	// From one of the writer's inboxes: the one they were looking at (?inbox=), or else their first (src/lib/server/mail/inboxes.ts).
 	const addresses = await replyAddresses(context, person.identifier, event.url.searchParams.get('inbox'));
 	return {
@@ -39,7 +40,8 @@ export const load: PageServerLoad = async (event) => {
 		to: event.url.searchParams.get('to') ?? '',
 		draft,
 		undone: event.url.searchParams.get('undone'),
-		writing: await composerData(context, person.displayName)
+		// The merge fields come from the address book too.
+		writing: await composerData(context, person.displayName, readsAddressBook ? undefined : [])
 	};
 };
 

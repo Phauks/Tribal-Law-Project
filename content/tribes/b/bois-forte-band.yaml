@@ -40,6 +40,13 @@ states:
   locator: tab20_aiannh20_county20_natl.txt rows for GEOID_AIANNH_20 0335
   note: 'Census area with land in this state: Bois Forte Reservation and Off-Reservation Trust Land (code
     0335). Area matched to the band by name.'
+- state: MN
+  presence: government-office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Bois Forte Band (Nett Lake))
 census_areas:
 - geographic_identifier: '0335'
   name: Bois Forte Reservation and Off-Reservation Trust Land
@@ -66,6 +73,14 @@ population:
     the nation''s citizens. Component reservation of the Minnesota Chippewa Tribe (the 2026 list names
     six component reservations: Bois Forte (Nett Lake), Fond du Lac, Grand Portage, Leech Lake, Mille
     Lacs, White Earth).'
+- count: 2988
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Bois Forte Band, Minnesota Chippewa Tribe', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: website
   value: https://boisforte.com/
@@ -91,6 +106,38 @@ contacts:
   verification: read-in-full
   as_of: '2026-11-22'
   note: General office address, shown as a mailto link on the page. Found by scripts/tribes/find_contacts.py.
+- kind: physical-address
+  value: 5344 Lakeshore Drive, Nett Lake, MN 55772
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Bois Forte Band (Nett Lake))
+- kind: mailing-address
+  value: 5344 Lakeshore Drive, Nett Lake, MN 55772
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Bois Forte Band (Nett Lake))
+- kind: phone
+  value: (218) 757-3261
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Bois Forte Band (Nett Lake))
+- kind: fax
+  value: (218) 757-3607
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Bois Forte Band (Nett Lake))
 official_images:
 - kind: logo
   alternative_text: Bois Forte
@@ -119,12 +166,9 @@ federal_administration:
   bureau_of_indian_affairs_agency: Minnesota Agency
   source: bia-tribal-leaders-directory-2026
   confidence: high
-  verification: inferred
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake);
-    Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The Tribal Leaders Directory lists only the Minnesota Chippewa Tribe; the region and agency are
-    taken from its entry.
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Bois Forte Band (Nett Lake))
 indian_health_service:
 - area: Bemidji
   source: indian-health-service-bemidji-healthcare-facilities
@@ -358,22 +402,21 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: retroceded
-  detail: 'Bois Forte Band (Nett Lake) only: Interior accepted retrocession of all criminal jurisdiction
-    exercised by Minnesota over the Bois Forte Indian Reservation at Nett Lake. Other component reservations
-    of the Minnesota Chippewa Tribe are not covered. (40 FR 4026)'
+  detail: Interior accepted retrocession of all criminal jurisdiction exercised by Minnesota over the Bois Forte Indian Reservation at Nett Lake, as of the day after the notice was published on January 27, 1975. Civil jurisdiction is not covered, nor are the other reservations of the Minnesota Chippewa Tribe. (40 FR 4026)
   source: federal-register-1975-bois-forte-retrocession
-  confidence: medium
-  verification: inferred
-  as_of: '1975-01-27'
+  confidence: high
+  verification: read-in-full
+  as_of: '1975-01-28'
+  locator: 40 FR at 4026
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country. Criminal jurisdiction over the Bois Forte Reservation at Nett Lake was returned to the United States in 1975 (see the retrocession fact).'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. Cited jointly with us-code-title-28-section-1360. Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
+  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280). Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -401,15 +444,6 @@ jurisdiction:
   as_of: 2024-11
   locator: p. 14 and Appendix D, (PDF p.51)
   note: Listed as "BOIS FORTE RESERVATION TRIBAL COUNCIL" with an "OVW TJ TRP FY 2024" award. Awards were based on 2023 expenses.
-- topic: indian-child-welfare-act
-  value: designated-agent-listed
-  detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
-  source: federal-register-2026-indian-child-welfare-act-designated-tribal-agents
-  confidence: medium
-  verification: inferred
-  as_of: '2026-05-26'
-  locator: 91 FR 30694 (Tribe column of the designated agent table)
-  note: 'Listed as: Minnesota Chippewa Tribe - Bois Forte Band (Nett Lake). Added on 2026-11-23: the second data gap review found this band''s own row in the notice (page image p-027; the govinfo PDF has no text layer for the table), and the Minnesota Chippewa Tribe profile already lists the six band rows (research/reviews/2026-11-22-second-gap-review.md). Verification is inferred because the name was read from a page image, not matched in machine-read text.'
 - topic: environmental-treatment-as-a-state
   value: toxic-substances-control-act-lead-programs
   detail: EPA has approved the nation for treatment in a similar manner as a state for lead abatement and renovation programs (Toxic Substances Control Act §§ 402, 404, 406).

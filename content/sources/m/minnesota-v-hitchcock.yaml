@@ -115,10 +115,27 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 185 U.S. 373 (1902). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep185/usrep185373/usrep185373.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1901-038), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, jurisdiction]
+tribes:
+- red-lake-band-of-chippewa-indians
+- minnesota-chippewa-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Red Lake Indian reservation (Red Lake band of Chippewa)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 388). The suit was over land that the Red Lake band ceded in 1889. A statute let the case go on without making the band a party, and the Secretary of the Interior stood in for it.
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewa Indians in the State of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 378), though which nation of today is meant is likely rather than certain. Money from the ceded land was to go to all the Chippewa people of Minnesota. The Minnesota Chippewa Tribe was formed later by six of the bands; the Red Lake band is separate.
+  not_linked:
+  - named_as: Pembina band of Chippewa Indians
+    reason: Named only as a party with the Red Lake band to the treaty of October 2, 1863.
+  - named_as: Menominee, Stockbridge and Munsee Indians
+    reason: Named only in the discussion of an earlier Wisconsin case, Beecher v. Wetherby.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -112,10 +112,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 78 U.S. (11 Wall. 616) 616 (1871). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep078/usrep078616/usrep078616.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1870-125), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, treaties]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Cherokee nation of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 617). The owners, Elias C. Boudinot and Stand Watie, were Cherokee citizens. The Nation itself was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

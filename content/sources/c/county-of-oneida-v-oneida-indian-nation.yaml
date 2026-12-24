@@ -175,18 +175,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 470 U.S. 226 (1985). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep470/usrep470226/usrep470226.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1984-039), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, sovereign-immunity]
 tribes:
 - oneida-indian-nation
+- oneida-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: oneida-indian-nation
-    named_as: Oneida Indian Nation
+    named_as: Oneida Indian Nation of New York
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 229). Plaintiff and lead respondent. The printed caption calls it the "Oneida Indian Nation of New York State".
+  - nation: oneida-nation
+    named_as: Oneida Indian Nation of Wisconsin
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 229). Plaintiff and respondent; today the Oneida Nation in Wisconsin.
   not_linked:
-  - named_as: Oneida Indian Nation of New York State
-    reason: More than one of today's nations shares this name (oneida-indian-nation, oneida-nation); which the case concerns has not been checked.
+  - named_as: Oneida of the Thames Band Council
+    reason: A party and respondent (p. 229), but it is a First Nation in Canada, and the site's list has no record for it.
+  - named_as: Seneca Nation
+    reason: Mentioned only for President Washington's assurance to Cornplanter about the 1790 Act (pp. 237-238, 255).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -709,7 +709,11 @@ export const collections: Collection[] = [
 		group: 'Native nations',
 		detailHeader: 'Nation',
 		sourceKinds: ['intergovernmental-agreement'],
-		items: () => oklahomaAgreements().map((record) => sourceItem(record, tribesOf(record)))
+		// A filing with no copy on this site has no link: the register gives no page of its own to a filing.
+		items: () => oklahomaAgreements().map((record) => {
+			const item = sourceItem(record, tribesOf(record));
+			return item.href?.startsWith('/copies/') ? item : { ...item, href: undefined };
+		})
 	},
 	{
 		identifier: 'approved-nation-laws',

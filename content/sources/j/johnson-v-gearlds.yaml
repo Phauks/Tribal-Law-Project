@@ -120,10 +120,42 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 234 U.S. 422 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep234/usrep234422/usrep234422.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-111), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction]
+tribes:
+- white-earth-band
+- leech-lake-band
+- mille-lacs-band
+- minnesota-chippewa-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: white-earth-band
+    named_as: Mississippi bands and the Pillager and Lake Winnibigoshish bands
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 425), though which nation of today is meant is likely rather than certain. Bands of the Chippewa that signed the 1855 treaty. The Court looks at the White Earth and Leech Lake people as those still protected (p. 443); the Mille Lac Reservation was one of those set apart for the Mississippi bands (p. 425). The Minnesota Chippewa Tribe is today's shared government of these bands.
+  - nation: leech-lake-band
+    named_as: Mississippi bands and the Pillager and Lake Winnibigoshish bands
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 425), though which nation of today is meant is likely rather than certain. Bands of the Chippewa that signed the 1855 treaty. The Court looks at the White Earth and Leech Lake people as those still protected (p. 443); the Mille Lac Reservation was one of those set apart for the Mississippi bands (p. 425). The Minnesota Chippewa Tribe is today's shared government of these bands.
+  - nation: mille-lacs-band
+    named_as: Mississippi bands and the Pillager and Lake Winnibigoshish bands
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 425), though which nation of today is meant is likely rather than certain. Bands of the Chippewa that signed the 1855 treaty. The Court looks at the White Earth and Leech Lake people as those still protected (p. 443); the Mille Lac Reservation was one of those set apart for the Mississippi bands (p. 425). The Minnesota Chippewa Tribe is today's shared government of these bands.
+  - nation: minnesota-chippewa-tribe
+    named_as: Mississippi bands and the Pillager and Lake Winnibigoshish bands
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 425), though which nation of today is meant is likely rather than certain. Bands of the Chippewa that signed the 1855 treaty. The Court looks at the White Earth and Leech Lake people as those still protected (p. 443); the Mille Lac Reservation was one of those set apart for the Mississippi bands (p. 425). The Minnesota Chippewa Tribe is today's shared government of these bands.
+  not_linked:
+  - named_as: Red Lake Reservation
+    reason: The Court set it aside because its land was not covered by the 1855 treaty (p. 442).
+  - named_as: Winnebagoes
+    reason: Named only for a similar liquor term in another treaty.
+  - named_as: Yankton Sioux
+    reason: Named only in the discussion of Perrin v. United States.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

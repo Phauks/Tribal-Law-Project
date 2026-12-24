@@ -110,13 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 249 U.S. 194 (1919). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep249/usrep249194/usrep249194.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1918-190), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, environment, land]
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Yakima Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 195). The United States sued as trustee and guardian of the Yakama.
   not_linked:
-  - named_as: Bands of the Yakima Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Walla-Walla and Wasco tribes
+    reason: Named only as parties to a similar treaty of June 25, 1855, and as neighbors who shared the fishing places; the case enforced only the Yakama treaty.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

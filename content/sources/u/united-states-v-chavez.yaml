@@ -115,10 +115,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 290 U.S. 357 (1933). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep290/usrep290357/usrep290357.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1933-030), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- pueblo-of-isleta
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pueblo-of-isleta
+    named_as: Pueblo of Isleta
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 358). The crime was charged as committed on Isleta's land against Isleta people; the Pueblo was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

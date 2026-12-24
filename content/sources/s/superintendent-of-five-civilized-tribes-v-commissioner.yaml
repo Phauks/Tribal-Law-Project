@@ -106,13 +106,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 295 U.S. 418 (1935). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep295/usrep295418/usrep295418.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1934-128), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, trust]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 418). The income belonged to a Creek citizen; the Nation was not a party. The petitioner was a federal official.
   not_linked:
   - named_as: Five Civilized Tribes
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+    reason: Part of the title of the federal official who brought the case for a Creek citizen.
+  - named_as: Osage
+    reason: Named only in describing Blackbird v. Commissioner, an earlier case.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

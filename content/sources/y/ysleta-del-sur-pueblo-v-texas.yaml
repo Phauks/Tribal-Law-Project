@@ -315,14 +315,24 @@ notes: >-
 tribes:
 - ysleta-del-sur-pueblo
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: ysleta-del-sur-pueblo
     named_as: Ysleta del Sur Pueblo
     role: party
+    note: Matched by an AI reader who read the whole case (p. 689). Petitioner.
+  not_linked:
+  - named_as: Alabama-Coushatta Tribe of Texas
+    reason: Named in the title of the 1987 Restoration Act and as a friend of the court (p. 689). The Court decides only the Pueblo's section of the Act, though a person may want a related link because the Act restored both nations.
+  - named_as: Kickapoo Traditional Tribe of Texas
+    reason: Mentioned once, as a Texas nation that already offers bingo under the Indian Gaming Regulatory Act (p. 707).
+  - named_as: Wampanoag Tribe of Gay Head (Aquinnah); Catawba Nation
+    reason: Their settlement Acts are compared with the Restoration Act as examples of clearer wording (pp. 701-702).
+  - named_as: Cabazon Band of Mission Indians
+    reason: Named as a party to the 1987 case whose test the Court applied.
 case_box:
   background: |-
-    The Ysleta del Sur Pueblo, near El Paso, traces its roots to the 1680 Pueblo Revolt. Congress recognized it in 1968 and handed the federal trust responsibility to Texas, which renounced it in 1983. In the 1987 Restoration Act Congress restored the federal relationship and prohibited on the reservation gaming "prohibited by the laws of the State of Texas". When the Pueblo offered bingo, Texas sued, arguing that the Act made all of its gaming rules apply [@ysleta-del-sur-pueblo-v-texas, pp. 689-692].
+    The Ysleta del Sur Pueblo, near El Paso, traces its roots to the 1680 Pueblo Revolt. Congress recognized it in 1968 and handed the federal trust responsibility to Texas, which renounced it in 1983. In the 1987 Restoration Act Congress restored the federal relationship and prohibited on the reservation gaming "prohibited by the laws of the State of Texas". When the Pueblo offered bingo, Texas sued, arguing that the Act made all of its gaming rules apply [@ysleta-del-sur-pueblo-v-texas, pp. 689-692, 694].
   question: |-
     Does the 1987 Restoration Act subject all of the Pueblo's gaming to Texas gaming regulations, or only bar games that Texas prohibits outright?
   holding: |-
