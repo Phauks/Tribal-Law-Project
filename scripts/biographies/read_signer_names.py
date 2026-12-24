@@ -496,7 +496,8 @@ def apply(work):
                 kept.append((page['key'], address))
             elif address != page['key']:
                 moved.append((page['key'], address))
-                page['key'], target = address, folder / f'{address}.yaml'
+                page = {'key': address, 'former_keys': [*page.get('former_keys', []), page['key']]} | {field: value for field, value in page.items() if field not in ('key', 'former_keys')}
+                target = folder / f'{address}.yaml'
         target.write_text(yaml.safe_dump(page, sort_keys=False, allow_unicode=True, width=10000), encoding='utf-8')
         if target != path:
             path.unlink()

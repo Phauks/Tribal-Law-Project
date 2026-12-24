@@ -715,17 +715,18 @@ def main() -> int:
                 errors.append(f"{path}: cites a missing source record '{key}'")
         check_official_images(path, record, errors)
 
-    # A merged profile's old id redirects to the profile that absorbed it, so no live profile may use it
-    # and no two profiles may claim it.
-    live_ids = {record.get("id") for _, record in records.get("tribe.schema.json", [])}
-    former_owner: dict[str, pathlib.Path] = {}
-    for path, record in records.get("tribe.schema.json", []):
-        for former in record.get("former_ids", []):
-            if former in live_ids:
-                errors.append(f"{path}: former id '{former}' is still a live profile id")
-            if former in former_owner:
-                errors.append(f"{path}: former id '{former}' is also claimed by {former_owner[former]}")
-            former_owner[former] = path
+    # The old id of a merged nation profile, or the old key of a renamed or merged biography, redirects to the page that
+    # has its place now, so no live page may use it and no two pages may claim it.
+    for schema, live_field, former_field in (("tribe.schema.json", "id", "former_ids"), ("biography.schema.json", "key", "former_keys")):
+        live = {record.get(live_field) for _, record in records.get(schema, [])}
+        former_owner: dict[str, pathlib.Path] = {}
+        for path, record in records.get(schema, []):
+            for former in record.get(former_field, []):
+                if former in live:
+                    errors.append(f"{path}: former {live_field} '{former}' is still the {live_field} of a live page")
+                if former in former_owner:
+                    errors.append(f"{path}: former {live_field} '{former}' is also claimed by {former_owner[former]}")
+                former_owner[former] = path
 
     check_outreach(records.get("outreach-organization.schema.json", []), errors)
     check_supreme_court(

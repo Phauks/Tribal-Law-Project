@@ -345,7 +345,7 @@ for key, group in extend:
             count = len({e['source'] for e in signed})
             record['lead'] = f"Signed {WORDS.get(count, count)} treaties with the United States for the {group_name.group(1)}, {span}" + (f", listed in one as {label.group(1)}" if label else '') + '.'
     record['checked'] = CHECKED
-    order = ['key', 'name', 'lead', 'living', 'names', 'nations', 'cases', 'events']
+    order = ['key', 'former_keys', 'name', 'lead', 'living', 'names', 'nations', 'cases', 'events']
     record = {k: record[k] for k in order + [k for k in record if k not in order] if k in record}
     with open(path, 'w') as handle:
         yaml.safe_dump(record, handle, sort_keys=False, allow_unicode=True, width=10000)

@@ -9,7 +9,7 @@ import { building } from '$app/env';
 import { error } from '@sveltejs/kit';
 import { stringify } from 'devalue';
 import { pageDataFamilies, pageDataFileCounts, pageDataFileNumber, type PageDataFamily } from '#lib/page-data.ts';
-import { biographies, biographyPage } from '#lib/server/biographies.ts';
+import { biographyKeys, biographyPageOrMoved } from '#lib/server/biographies.ts';
 import { browseCollection, browseKeys } from '#lib/server/browse-collections.ts';
 import { caseKeys, casePage } from '#lib/server/case-pages.ts';
 import { sectionKeys } from '#lib/server/code-outline.ts';
@@ -25,7 +25,7 @@ const families: Record<PageDataFamily, { keys: () => string[]; page: (key: strin
 	laws: { keys: lawKeys, page: lawPage },
 	collections: { keys: browseKeys, page: browseCollection },
 	sections: { keys: sectionKeys, page: sectionPageData },
-	biographies: { keys: () => biographies().map((person) => person.key), page: biographyPage },
+	biographies: { keys: biographyKeys, page: biographyPageOrMoved },
 	justices: { keys: justiceKeys, page: justicePage },
 	presidents: { keys: presidentKeys, page: presidentPage },
 	courts: { keys: () => courtsWithPages().map((court) => court.key), page: courtPage }
