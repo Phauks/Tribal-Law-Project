@@ -33,7 +33,8 @@ describe('Federal awards to a nation’s government', () => {
 	it('says why an amount is below zero', () => {
 		expect(agencyRows([{ agency: 'Department of the Interior', amount: 5000 }, { agency: 'Department of the Treasury', amount: -2000 }])[1]).toEqual({
 			label: 'Treasury',
-			text: '−$2,000 (more taken back than awarded)'
+			text: '−$2,000',
+			detail: 'More taken back than awarded'
 		});
 	});
 

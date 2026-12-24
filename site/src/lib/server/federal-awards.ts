@@ -88,16 +88,14 @@ export function dollars(amount: number): string {
  * agencies" with the sum of the rest, so the rows add up to the total. An
  * agency whose amount nets to nothing is not counted.
  */
-export function agencyRows(agencies: AgencyAmount[]): { label: string; text: string }[] {
+export function agencyRows(agencies: AgencyAmount[]): { label: string; text: string; detail?: string }[] {
 	const counted = agencies.filter((item) => Math.round(item.amount) !== 0);
 	const shown = counted.length <= agenciesShown + 1 ? counted : counted.slice(0, agenciesShown);
 	const rest = counted.slice(shown.length);
-	// A sum below zero is not a mistake, and the row says why: the agency took back more than it awarded in the year.
-	const text = (amount: number) => (amount < 0 ? `${dollars(amount)} (more taken back than awarded)` : dollars(amount));
-	const rows = shown.map((item) => ({ label: agencyName(item.agency), text: text(item.amount) }));
-	if (rest.length > 0) {
-		rows.push({ label: `${rest.length} other agencies`, text: text(rest.reduce((sum, item) => sum + item.amount, 0)) });
-	}
+	// A sum below zero is not a mistake, and a line under the row says why. In the amount itself, which never wraps, the words crushed the label on a phone.
+	const row = (label: string, amount: number) => ({ label, text: dollars(amount), ...(amount < 0 ? { detail: 'More taken back than awarded' } : {}) });
+	const rows = shown.map((item) => row(agencyName(item.agency), item.amount));
+	if (rest.length > 0) rows.push(row(`${rest.length} other agencies`, rest.reduce((sum, item) => sum + item.amount, 0)));
 	return rows;
 }
 
