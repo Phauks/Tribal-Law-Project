@@ -1,12 +1,36 @@
 key: john-b-richardville
 name: John B. Richardville
-lead: Principal chief of the Miami tribe of Indians, as listed in the Treaty with the Miami, 1840. Signed three treaties with the United States, 1834–1840.
+lead: Principal chief of the Miami tribe of Indians, as listed in the Treaty with the Miami, 1840. Signed seven treaties with the United States, 1795–1840.
 living: false
 names:
-- name: J. B. Richard ville
+- name: J. B. Richardville
   note: as the Treaty with the Miami, 1838 prints it
   source: treaty-with-the-miami-1838
   where: 7 Stat. 572
+- name: Pee-jee-wa
+  note: as the Treaty with the Wyandot, etc., 1795 prints it
+  source: treaty-with-the-wyandot-etc-1795
+  where: 7 Stat. 54
+- name: Peshawa
+  note: as the Treaty with the Miami, 1818 prints it
+  source: treaty-with-the-miami-1818
+  where: 7 Stat. 192
+- name: Peshe-a-wauh
+  note: as the Treaty with the Miami, 1840 prints it
+  source: treaty-with-the-miami-1840
+  where: 7 Stat. 584
+- name: Richerville
+  note: as the Treaty with the Delawares, etc., 1803 prints it
+  source: treaty-with-the-delawares-etc-1803
+  where: 7 Stat. 76
+- name: Richardville
+  note: as the Treaty with the Delawares, etc., 1805 prints it
+  source: treaty-with-the-delawares-etc-1805
+  where: 7 Stat. 92
+- name: Richard Ville
+  note: as the Treaty with the Wyandot, etc., 1795 prints it
+  source: treaty-with-the-wyandot-etc-1795
+  where: 7 Stat. 54
 nations:
 - nation: miami-tribe-of-oklahoma
   named_as: Miami tribe
@@ -14,6 +38,22 @@ nations:
   where: 7 Stat. 462
 cases: []
 events:
+- when: Aug. 3, 1795
+  text: Signed the Treaty with the Wyandot, etc., 1795, for the Miamis and Eel-River.
+  source: treaty-with-the-wyandot-etc-1795
+  where: 7 Stat. 54
+- when: June 7, 1803
+  text: Signed the Treaty with the Delawares, etc., 1803, for the Miamies.
+  source: treaty-with-the-delawares-etc-1803
+  where: 7 Stat. 76
+- when: Aug. 21, 1805
+  text: Signed the Treaty with the Delawares, etc., 1805, for the Miamies.
+  source: treaty-with-the-delawares-etc-1805
+  where: 7 Stat. 92
+- when: Oct. 6, 1818
+  text: Signed the Treaty with the Miami, 1818, for the Miami nation of Indians.
+  source: treaty-with-the-miami-1818
+  where: 7 Stat. 192
 - when: Oct. 23, 1834
   text: Signed the Treaty with the Miami, 1834, for the Miami tribe, listed as principal chief.
   source: treaty-with-the-miami-1834
@@ -26,4 +66,4 @@ events:
   text: Signed the Treaty with the Miami, 1840, for the Miami tribe of Indians, listed as principal chief.
   source: treaty-with-the-miami-1840
   where: 7 Stat. 584
-checked: '2026-11-27'
+checked: '2026-12-24'

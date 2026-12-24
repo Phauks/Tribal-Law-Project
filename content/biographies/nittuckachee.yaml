@@ -1,12 +1,16 @@
 key: nittuckachee
 name: Nittuckachee
-lead: Signed two treaties with the United States for the Choctaw nation, 1825–1830.
+lead: Signed three treaties with the United States for the Choctaw nation, 1825–1835.
 living: false
 names:
 - name: Nittucachee
   note: as the Treaty with the Choctaw, 1830 prints it
   source: treaty-with-the-choctaw-1830
   where: 7 Stat. 341
+- name: Na-tuck-a-chee
+  note: as the Treaty with the Comanche, etc., 1835 prints it
+  source: treaty-with-the-comanche-etc-1835
+  where: 7 Stat. 476
 nations:
 - nation: the-choctaw-nation-of-oklahoma
   named_as: Choctaw nation
@@ -22,4 +26,8 @@ events:
   text: Signed the Treaty with the Choctaw, 1830, for the Choctaw nation.
   source: treaty-with-the-choctaw-1830
   where: 7 Stat. 341
-checked: '2026-11-26'
+- when: Aug. 24, 1835
+  text: Signed the Treaty with the Comanche, etc., 1835, for the Choctaws.
+  source: treaty-with-the-comanche-etc-1835
+  where: 7 Stat. 476
+checked: '2026-12-24'

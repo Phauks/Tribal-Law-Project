@@ -304,8 +304,9 @@ def vote(work):
     hand = load(HAND)
     by_eye = {(row['index'], row['field']): row['name'] for row in hand['names']}
     stay_out = {*hand['not_signers'], *hand['wrong_treaty']}
-    counts, rows = collections.Counter(), []
+    counts, rows, met = collections.Counter(), [], set()
     for row in votes(work):
+        met.add((row['index'], row['field']))
         if row['index'] in hand['wrong_treaty'] or signers[row['index']].get('source') == 'read by eye':
             continue
         seen = by_eye.get((row['index'], row['field']))
@@ -318,6 +319,10 @@ def vote(work):
             continue
         rows.append([row['page']['key'], row['page']['statutes_page'], row['index'], row['field'], row['recorded'], status, name,
                      *[row['readings'].get(reading, '') for reading in ('gov paddle', 'loc layer', 'loc paddle')], 'yes' if seen is not None else '', 'yes' if left_out else ''])
+    # An English form the page prints and the list lacked: no reading can vote on it.
+    for (index, field), name in by_eye.items():
+        if (index, field) not in met and not signers[index].get(f'first_{field}') and index not in stay_out:
+            rows.append([signers[index]['key'], signers[index]['page'], index, field, '', 'read by eye', name, '', '', '', 'yes', ''])
     with open(REVIEW, 'w', newline='', encoding='utf-8') as handle:
         csv.writer(handle, lineterminator='\n').writerows([COLUMNS, *sorted(rows, key=lambda row: row[2])])
     print(len(signers), 'signers;', dict(counts))
@@ -399,8 +404,9 @@ def score(work):
 def display(name):
     """A name as the biography pages show it (make_treaty_records.py)."""
     name = re.sub(r'\s+', ' ', name.strip(' ,.;:'))
-    if name.isupper() or name.islower():
+    if re.sub(r'\bMc(?=[A-Z])', 'MC', name).isupper() or name.islower():  # "JAMES McDANIEL" is all capitals too
         name = ' '.join(word[:1].upper() + word[1:] for word in name.lower().split(' '))
+        name = re.sub(r'\bMc([a-z])', lambda match: 'Mc' + match.group(1).upper(), name)
     return name
 
 
@@ -441,10 +447,12 @@ def apply(work):
     for (index, field), name in sorted(fixed.items()):
         signer = signers[index]
         first = signer.get(f'first_{field}', signer[field])
-        if first == name:
+        if (first or '') == name:
             continue
-        changes.append((signer['key'], keymap.get(signer['key'], signer['key']), signer['page'], first, name))
-        signer[f'first_{field}'], signer[field] = first, name
+        # An English form can be missing from the list, or a place name listed as one: neither is a misread name.
+        if first and name:
+            changes.append((signer['key'], keymap.get(signer['key'], signer['key']), signer['page'], first, name))
+        signer[f'first_{field}'], signer[field] = first, name or None
     SIGNERS.write_text(json.dumps(signers, indent=0, ensure_ascii=False) + '\n', encoding='utf-8')
     # The biography pages: a name changes where the page cites the treaty it was misread from.
     folder, moved, touched, kept = REPO / 'content/biographies', [], set(), []
@@ -505,8 +513,9 @@ def texts(work, changes):
     where = {(page['key'], page['statutes_page']): page for page in load(work / 'pages.json')}
     by_scan, missed = collections.defaultdict(list), []
     for key, _, page, old, new in changes:
-        # An English form listed without the "or" or the band's name before it is right in the text as it stands.
-        if not (loose(new) in loose(old) and len(loose(old)) - len(loose(new)) > 1) and likeness(old, new) > 0.6:
+        # A name listed with a word too many or too few, such as the "or" before an English form, is right in the text as it stands.
+        cut = (loose(new) in loose(old) or loose(old) in loose(new)) and abs(len(loose(old)) - len(loose(new))) > 1
+        if not cut and likeness(old, new) > 0.6:
             by_scan[where[key, page]['scan']].append((where[key, page]['page'], old, new))
     for scan in sorted({page['scan'] for page in where.values()}):
         served = text_of(work, scan)

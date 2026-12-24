@@ -11,8 +11,24 @@ names:
   note: as the Treaty with the Chippewa, 1854 prints it
   source: treaty-with-the-chippewa-1854
   where: 10 Stat. 1113
+- name: Monga, Zid
+  note: as the Treaty with the Sioux, etc., 1825 prints it
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 276
+- name: Mongazid
+  note: as the Treaty with the Chippewa, 1826 prints it
+  source: treaty-with-the-chippewa-1826
+  where: 7 Stat. 293
 cases: []
 events:
+- when: Aug. 19, 1825
+  text: Signed the Treaty with the Sioux, etc., 1825, for the Chipaways.
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 276
+- when: Aug. 5, 1826
+  text: Signed the Treaty with the Chippewa, 1826, for the Fond du Lac.
+  source: treaty-with-the-chippewa-1826
+  where: 7 Stat. 293
 - when: July 29, 1837
   text: Signed the Treaty with the Chippewa, 1837, for the Fond du Lac, (on Lake Superior).
   source: treaty-with-the-chippewa-1837-july-29
@@ -21,4 +37,4 @@ events:
   text: Signed the Treaty with the Chippewa, 1854, for the Fond Du Lac Band, listed as 2d chief.
   source: treaty-with-the-chippewa-1854
   where: 10 Stat. 1113
-checked: '2026-11-27'
+checked: '2026-12-24'

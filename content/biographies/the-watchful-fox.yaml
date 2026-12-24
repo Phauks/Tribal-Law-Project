@@ -1,16 +1,77 @@
 key: the-watchful-fox
 name: The Watchful Fox
-lead: Principal chief of the Sacs or Saukes, as listed in the Treaty with the Sauk and Foxes, 1837.
+lead: Principal chief of the Sacs or Saukes, as listed in the Treaty with the Sauk and Foxes, 1837. Signed eight treaties with the United States, 1824–1842.
 living: false
 names:
 - name: Kee-o-kuck
   note: as the Treaty with the Sauk and Foxes, 1837 prints it
   source: treaty-with-the-sauk-and-foxes-1837-oct-21-7-stat-540
   where: 7 Stat. 542
+- name: Keo-kuck
+  note: as the Treaty with the Sauk and Fox Tribe, 1836 prints it
+  source: treaty-with-the-sauk-and-fox-tribe-1836
+  where: 7 Stat. 517
+- name: Ke-o-kuck
+  note: as the Treaty with the Sioux, etc., 1825 prints it
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 276
+- name: Ke o kuk
+  note: as the Treaty with the Sauk and Foxes, 1842 prints it
+  source: treaty-with-the-sauk-and-foxes-1842
+  where: 7 Stat. 599
+- name: He who has been everywhere
+  note: as the Treaty with the Sauk and Foxes, 1832 prints it
+  source: treaty-with-the-sauk-and-foxes-1832
+  where: 7 Stat. 376
+- name: Keeocuck
+  note: as the Treaty with the Sauk and Foxes, 1822 prints it
+  source: treaty-with-the-sauk-and-foxes-1822
+  where: 7 Stat. 223
+nations:
+- nation: sac-and-fox-nation
+  named_as: Sacs
+  source: treaty-with-the-sauk-and-foxes-1842
+  where: 7 Stat. 599
+- nation: sac-and-fox-tribe-of-the-mississippi-in-iowa
+  named_as: Sacs
+  source: treaty-with-the-sauk-and-foxes-1842
+  where: 7 Stat. 599
 cases: []
 events:
+- when: Sept. 3, 1822
+  text: Signed the Treaty with the Sauk and Foxes, 1822, for the Sac and Fox Tribes.
+  source: treaty-with-the-sauk-and-foxes-1822
+  where: 7 Stat. 223
+- when: Aug. 4, 1824
+  text: Signed the Treaty with the Sauk and Foxes, 1824, for the Socks.
+  source: treaty-with-the-sauk-and-foxes-1824
+  where: 7 Stat. 230
+- when: Aug. 19, 1825
+  text: Signed the Treaty with the Sioux, etc., 1825, for the Socs.
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 276
+- when: Sept. 21, 1832
+  text: Signed the Treaty with the Sauk and Foxes, 1832, for the Sacs.
+  source: treaty-with-the-sauk-and-foxes-1832
+  where: 7 Stat. 376
+- when: Sept. 27, 1836
+  text: Signed the Treaty with the Sauk and Fox Tribe, 1836, for the Sacs and Foxes.
+  source: treaty-with-the-sauk-and-fox-tribe-1836
+  where: 7 Stat. 517
+- when: Sept. 28, 1836
+  text: Signed the Treaty with the Sauk and Foxes, 1836, for the Sacs.
+  source: treaty-with-the-sauk-and-foxes-1836-sept-28-7-stat-517
+  where: 7 Stat. 519
+- when: Sept. 28, 1836
+  text: Signed the Treaty with the Sauk and Foxes, 1836, for the Sacs.
+  source: treaty-with-the-sauk-and-foxes-1836-sept-28-7-stat-520
+  where: 7 Stat. 522
 - when: Oct. 21, 1837
   text: Signed the Treaty with the Sauk and Foxes, 1837, for the Sacs or Saukes, listed as principal chief.
   source: treaty-with-the-sauk-and-foxes-1837-oct-21-7-stat-540
   where: 7 Stat. 542
-checked: '2026-11-27'
+- when: Oct. 11, 1842
+  text: Signed the Treaty with the Sauk and Foxes, 1842, for the Sacs.
+  source: treaty-with-the-sauk-and-foxes-1842
+  where: 7 Stat. 599
+checked: '2026-12-24'
