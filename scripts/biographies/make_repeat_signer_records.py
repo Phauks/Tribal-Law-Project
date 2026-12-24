@@ -163,7 +163,8 @@ def describe(m):
 
 
 def ident(m):
-    return f"{m['key']}|{m['nation']}|{m['printed']}"
+    """How the decisions below name a signer line: by the name first recorded, which read_signer_names.py may since have corrected."""
+    return f"{m['key']}|{m['nation']}|{m.get('first_printed', m['printed'])}"
 
 
 # Decisions on the review list (Trevor, Nov. 26, 2026: "use best effort for treaty signers"): each pair was read by
