@@ -104,10 +104,17 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 11 U.S. (7 Cranch 164) 164 (1812). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep011/usrep011164/usrep011164.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1812-015), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
+tribes:
+- stockbridge-munsee-community
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: stockbridge-munsee-community
+    named_as: the tribe of Delaware Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 165), though which nation of today is meant is likely rather than certain. The opinion says these Delawares sold their New Jersey land to join "their brethren at Stockbridge, in the state of New York". That community later moved to Wisconsin and is today the Stockbridge-Munsee Community; the last step is history, not stated in the opinion.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

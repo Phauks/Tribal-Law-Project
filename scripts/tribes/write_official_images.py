@@ -146,7 +146,7 @@ class Sources:
             "kind": "web-page",
             "citation": {
                 "type": "webpage",
-                "title": title or "Home page",
+                "title": title or f"{author} home page",
                 "author": [{"literal": author}],
                 "container-title": f"{author} website",
                 "URL": link,
@@ -166,7 +166,7 @@ class Sources:
             "found_in": [SESSION],
         }
         if not title:
-            record["notes"] = "The page gave no title when it was read; 'Home page' stands in for one."
+            record["notes"] = "The page gave no title when it was read; the title here describes it."
         self.records[key] = record
         self.by_link[normalize(link)] = key
         self.changed.add(key)

@@ -109,10 +109,20 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 216 U.S. 84 (1910). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep216/usrep216084/usrep216084.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1909-061), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, culture, land]
+tribes:
+- wyandotte-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: wyandotte-nation
+    named_as: Wyandotte Nation
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 88), though which nation of today is meant is likely rather than certain. The tribe that made the 1855 treaty in Kansas and was dissolved by it; part of the people resumed tribal life under an 1867 treaty (p. 89) and are today's Wyandotte Nation in Oklahoma. Descendants who stayed in Kansas are organized separately.
+  not_linked:
+  - named_as: Senecas
+    reason: Named only as a party to the 1867 treaty.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

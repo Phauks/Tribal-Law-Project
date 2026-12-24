@@ -110,10 +110,41 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 283 U.S. 753 (1931). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep283/usrep283753/usrep283753.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1930-085), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, citizenship, treaties]
+tribes:
+- quinault-indian-nation
+- confederated-tribes-of-the-chehalis-reservation
+- chinook-indian-tribe-chinook-nation
+- cowlitz-indian-tribe
+- quileute-tribe-of-the-quileute-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: quinault-indian-nation
+    named_as: Quinaielt
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 755). The case is about who could take allotments on the Quinault Reservation. "Quinaielt" is an older spelling.
+  - nation: confederated-tribes-of-the-chehalis-reservation
+    named_as: Chehalis
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 755). Citizens of this nation were plaintiffs. The opinion says only "Chehalis"; some Lower Chehalis people are at Shoalwater Bay.
+  - nation: chinook-indian-tribe-chinook-nation
+    named_as: Chinook
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 760). Citizens of this nation were plaintiffs.
+  - nation: cowlitz-indian-tribe
+    named_as: Cowlitz
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 760). Citizens of this nation were plaintiffs.
+  - nation: quileute-tribe-of-the-quileute-reservation
+    named_as: Quillehute (also called Quileute)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 756), though which nation of today is meant is likely rather than certain. Listed because the case turns on the treaty that this nation signed with the Quinault and on the reservation set apart for both.
+  not_linked:
+  - named_as: Hoh, Quit and Ozette
+    reason: Named in the 1873 order or the 1911 Act as other coastal peoples who could be allotted land; none of the suits is described as theirs.
+  - named_as: Walla Walla
+    reason: Named only in comparing an earlier case, Hy-Yu-Tse-Mil-Kin v. Smith.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

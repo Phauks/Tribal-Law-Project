@@ -158,16 +158,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 473 U.S. 753 (1985). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep473/usrep473753/usrep473753.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1984-167), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [treaties, environment]
 tribes:
 - klamath-tribes
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: klamath-tribes
     named_as: Klamath Indian Tribe
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 755). Plaintiff and respondent. The opinion says the name covers the Klamath and Modoc Tribes and the Yahooskin Band of Snake Indians, who signed the 1864 Treaty.
+  not_linked:
+  - named_as: Modoc Tribe
+    reason: The Modoc took part in the 1864 Treaty and the opinion includes them in the Klamath Indian Tribe (p. 755). It says nothing of the separate Modoc Nation in Oklahoma, so that nation is left for the project to decide.
+  - named_as: Yahooskin Band of Snake Indians
+    reason: A signer of the 1864 Treaty that the opinion includes in the Klamath Indian Tribe (p. 755), so the link to the Klamath Tribes covers it.
+  - named_as: Red Lake Band of Chippewa Indians
+    reason: Mentioned only for an earlier case that decided a similar question (p. 764 & n. 14).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -922,6 +922,15 @@ jurisdiction:
   verification: inferred
   as_of: '2004'
   locator: Congressional Research Service, R44148, Table 1, 2004
+- topic: public-law-280
+  value: optional-state
+  detail: 'The Nez Perce Tribe consented to more state jurisdiction than the seven subjects of the 1963 act: by Resolution NP 65-126 of April 13, 1965, it agreed to give Idaho concurrent jurisdiction over several other offenses. (H.R. Rep. No. 91-1498, at 10 (1970).) Idaho law makes jurisdiction taken this way concurrent, not exclusive (Idaho Code § 67-5102).'
+  source: house-report-91-1498
+  confidence: medium
+  verification: read-in-full
+  as_of: '1965-04-13'
+  locator: p. 10, "Law and Order"
+  note: 'The report does not list the other offenses. Whether the resolution was later changed was not checked. Also cites: idaho-code-67-5102.'
 court_practice:
 - kind: public-defender
   title: Law and Justice (Public Defender's Office)

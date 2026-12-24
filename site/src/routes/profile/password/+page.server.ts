@@ -2,6 +2,7 @@ import { fail } from '@sveltejs/kit';
 import { provedRecently, removePassword, setPassword, tryPassword, usablePasswordKey } from '#lib/server/accounts.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { newPasswordProblem } from '#lib/server/password-checks.ts';
+import { safeReturnPath } from '#lib/server/sign-in.ts';
 import { requireAccount, storage } from '#lib/server/workspace.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
@@ -13,7 +14,10 @@ export const load: PageServerLoad = async (event) => {
 		// Right after a code or link sign-in the old password is not asked
 		// for, so a forgotten password can be replaced.
 		needsCurrent: hasPassword && !provedRecently(event.locals.session),
-		welcome: event.url.searchParams.has('welcome')
+		welcome: event.url.searchParams.has('welcome'),
+		// Someone who confirmed a new account in another browser (src/lib/server/sign-in.ts, passwordPageFor).
+		chooseAgain: event.url.searchParams.get('choose') === 'again' && !hasPassword,
+		returnTo: safeReturnPath(event.url.searchParams.get('returnTo'))
 	};
 };
 

@@ -193,15 +193,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 363 U.S. 555 (1960). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep363/usrep363555/usrep363555.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1959-110), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [jurisdiction, environment]
 tribes:
 - metlakatla-indian-community-annette-island-reserve
+- organized-village-of-kake
+- angoon-community-association
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: metlakatla-indian-community-annette-island-reserve
-    named_as: Metlakatla Indian Community
+    named_as: Metlakatla Indian Community, Annette Island Reserve
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 555). Appellant in No. 326. The quotation is the printed caption.
+  - nation: organized-village-of-kake
+    named_as: Organized Village of Kake
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 555). First-named appellant in the case decided together with this one, No. 327, named only in the note to the caption.
+  - nation: angoon-community-association
+    named_as: Organized Village of Kake et al.
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 555), though which nation of today is meant is likely rather than certain. This report does not print Angoon's name. The 1962 opinion in Organized Village of Kake v. Egan, 369 U.S. 60, 61-62, says that Kake and the Angoon Community Association both brought the suit.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

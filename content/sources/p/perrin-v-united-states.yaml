@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 232 U.S. 478 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep232/usrep232478/usrep232478.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-237), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, treaties]
+tribes:
+- yankton-sioux-tribe-of-south-dakota
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: yankton-sioux-tribe-of-south-dakota
+    named_as: Yankton tribe of Sioux Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 480).
+  not_linked:
+  - named_as: Chippewas
+    reason: Named only in the discussion of an earlier liquor case from Minnesota.
+  - named_as: Nez Perce tribe
+    reason: Named only in the discussion of Dick v. United States.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 152 U.S. 570 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep152/usrep152570/usrep152570.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1893-196), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Choctaw Nation
+    reason: Named only as the place where the beer was brought in. The opinion decides nothing about the Nation, its land, its laws or its citizens.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

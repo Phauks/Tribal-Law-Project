@@ -273,6 +273,18 @@ government_structure:
   note: Historical constitution; a later constitution may have replaced it.
 governance:
 - aspect: form
+  value: Constitution and bylaws under the Oklahoma Indian Welfare Act of 1936, ratified June 26, 1976 and amended in 1982 and 2002
+  quote: Both the 1938 governing document and this constitution are pursuant to the Oklahoma Indian Welfare Act of 1936 (49 Stat. 1967).
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Preamble
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: form
   value: Constitution (initially ratified 1938)
   quote: The Caddo Nation constitution, initially ratified in 1938,
   source: caddo-nation-of-oklahoma-website-constitution-project
@@ -280,6 +292,30 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
+- aspect: governing-body
+  value: 'Caddo Tribal Active Membership: enrolled citizens 18 or older who have registered to vote'
+  quote: Caddo Tribal Active Membership shall be the governing body of the tribe, composed of all enrolled members at least eighteen (18) years of age or over, who have registered to vote.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article I, Section 2
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Caddo Tribal Council, the representative body
+  quote: Caddo Tribal Council shall be a representative body composed of Chairman, Vice-Chairman, Secretary, Treasurer and District Representatives
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article I, Section 3
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Tribal Council
   quote: The Tribal Council is composed of eight members
@@ -289,6 +325,18 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
 - aspect: governing-body-size
+  value: 4 officers and 4 to 15 District Representatives (Tribal Council)
+  quote: Treasurer and at least four (4), but no more than fifteen (15), District Representatives who shall be elected by districts.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article IV, Section 1
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-size
   value: 8 members
   quote: The Tribal Council is composed of eight members
   source: caddo-nation-of-oklahoma-website-caddo-tribal-council
@@ -296,6 +344,18 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
+- aspect: governing-body-selection
+  value: Officers elected at large; District Representatives elected by district
+  quote: The Tribal Council shall consist of four (4) officers elected at large;
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article IV, Section 1
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
   value: Representatives elected by constituency
   quote: While these Representatives are elected to represent their individual constituencies,
@@ -306,12 +366,36 @@ governance:
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
 - aspect: governing-body-term
   value: 4 years
+  quote: The four (4) year terms of office will become effective at the July 2002 Caddo Election. Thereafter, all terms will be four (4)
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article IV, Section 3
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-term
+  value: 4 years
   quote: Terms are for four years.
   source: caddo-nation-of-oklahoma-website-caddo-tribal-council
   confidence: high
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
+- aspect: head-of-government
+  value: Tribal Chairman
+  quote: principal executive officer of the tribe.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article VI, Section 2(a)
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Chairperson
   quote: 'eight members: Chairperson, Vice Chairperson, Secretary, Treasurer'
@@ -328,30 +412,30 @@ governance:
   as_of: '2026-11-20'
   locator: Caddo Nation of Oklahoma
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
-- aspect: head-of-government-selection
-  value: Elected at large
-  quote: (4) officers elected at large; Tribal Chairman, Vice-Chairman,
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1976-06-26'
-  locator: Article IV, Section 1
-  document_version:
-    document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
 - aspect: head-of-government-term
-  value: 2 years
-  quote: Tribal Council shall be for a period of two (2) years
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
+  value: 4 years; no more than 3 consecutive terms
+  quote: The Tribal Chairman shall be eligible to be elected to serve three (3) consecutive terms.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
   verification: read-in-full
-  as_of: '1976-06-26'
+  as_of: '2002'
   locator: Article IV, Section 3
   document_version:
     document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice-Chairman; Secretary; Treasurer
+  quote: a representative body composed of Chairman, Vice-Chairman, Secretary, Treasurer and District Representatives
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article I, Section 3
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: other-officers
   value: Vice Chairperson, Secretary, Treasurer, four Representatives
   quote: Vice Chairperson, Secretary, Treasurer, Anadarko Representative, Binger Representative, Fort Cobb Representative and an Oklahoma City Representative
@@ -360,30 +444,30 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
-- aspect: elections
-  value: Annual regular election of the tribe
-  quote: until the next regular annual election of the tribe.
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1976-06-26'
-  locator: Article VIII, Section 2
-  document_version:
-    document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
 - aspect: voting-age
   value: '18'
-  quote: who are eighteen (18) years of age or older and who are
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
+  quote: All enrolled members of the Caddo Indian Tribe, who are eighteen (18) years of age or older and who are registered according to the election ordinances adopted by the Tribal Council, shall be entitled to vote in any tribal election.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
   verification: read-in-full
-  as_of: '1976-06-26'
+  as_of: '2002'
   locator: Article VII, Section 1
   document_version:
     document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: election-authority
+  value: Election Board of 5 appointed by the Tribal Council; its decisions are final
+  quote: To appoint an Election Board consisting of a Chairman, Secretary and three (3) other persons, all of whom shall be members of the tribe and none of whom shall be members of the Tribal Council.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Article V, Section 1(a)
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: election-authority
   value: Election Board
   quote: The Caddo Nation of Oklahoma Election Board consist of 5 members.
@@ -392,54 +476,66 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The site links a 1976 Constitution PDF, whose text is not among the saved pages, and says the constitution was first ratified in 1938.'
+- aspect: judiciary
+  value: Hearing Board of 5 elected to 2-year terms, which decides whether charges against Tribal Council members go to a recall election
+  quote: The Hearing Board shall be composed of five (5) members of the tribe.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2002'
+  locator: Bylaws, Article IV
+  document_version:
+    document: caddo-nation-of-oklahoma-constitution
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: amendment
-  value: Majority of those who cast ballots, after Secretary approval
-  quote: Such amendments shall be effective if ratified by a majority
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
+  value: Majority of those who vote, in an election held under regulations of the Secretary of the Interior
+  quote: Such amendments shall be effective if ratified by a majority of those who cast ballots.
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
   verification: read-in-full
-  as_of: '1976-06-26'
+  as_of: '2002'
   locator: Article XI
   document_version:
     document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: secretarial-approval
-  value: Required for amendments proposed by petition
-  quote: if approved by the Secretary of the Interior
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
+  value: Required before an amendment goes to a vote
+  quote: if approved by the Secretary of the Interior shall be submitted to a vote of the adult members of the Tribe
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
   verification: read-in-full
-  as_of: '1976-06-26'
+  as_of: '2002'
   locator: Article XI
   document_version:
     document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: recall-and-removal
-  value: Recall by petition of 50 registered voters
-  quote: Upon receipt of a valid petition signed by at least fifty
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
+  value: Recall on a petition of 50 registered voters or on charges to the Hearing Board; removal by the Tribal Council under an ordinance
+  quote: The Tribal Council shall be empowered to remove a member of that body from office in accordance with the criteria and procedures provided in the ordinance
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
   verification: read-in-full
-  as_of: '1976-06-26'
-  locator: Article XII, Section 2(a)
+  as_of: '2002'
+  locator: Article XII, Sections 2 and 3
   document_version:
     document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
-- aspect: recall-and-removal
-  value: Removal by the Tribal Council at a special meeting
-  quote: The Tribal Council shall be empowered to remove
-  source: constitution-caddo-nation-of-oklahoma-1976-text
-  confidence: medium
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: 'Initiative: 50 registered voters may petition for an election on a policy or ordinance'
+  quote: the signatures of at least fifty (50) of the registered voters of the Tribe
+  source: constitution-caddo-nation-of-oklahoma-2002-text
+  confidence: high
   verification: read-in-full
-  as_of: '1976-06-26'
-  locator: Article XII, Section 3
+  as_of: '2002'
+  locator: Article IX, Section 1
   document_version:
     document: caddo-nation-of-oklahoma-constitution
-    version: 1976-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The ratification certificate''s vote counts are illegible in the scan.'
+    version: 2002-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: law-code
   title: Election Ordinance

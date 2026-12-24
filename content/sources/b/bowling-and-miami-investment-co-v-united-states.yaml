@@ -105,10 +105,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 233 U.S. 528 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep233/usrep233528/usrep233528.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-147), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- peoria-tribe-of-indians-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: peoria-tribe-of-indians-of-oklahoma
+    named_as: confederated Wea, Peoria, Kaskaskia and Piankeshaw tribes of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 532). The four peoples united in 1854; the opinion also calls them "the confederated Peoria Indians".
+  not_linked:
+  - named_as: Miamis
+    reason: Named only because some of them joined the confederated tribes in 1873; the allottee was a Wea of the confederated tribes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

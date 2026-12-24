@@ -103,10 +103,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 145 U.S. 310 (1892). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep145/usrep145310/usrep145310.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1891-235), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: '"certain Indians under the treaty of Prairie du Chien of July 29, 1829" (Alexander Robinson and his children)'
+    reason: The report names the treaty and Robinson, one of the "descendants from Indians" given land in it, but never says with which nations the treaty was made. The treaty's own text (7 Stat. 320) would settle it.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

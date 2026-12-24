@@ -210,14 +210,6 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The 1936 Constitution is mentioned on the About Us page, but its text is not among the saved pages.'
-- aspect: governing-body-size
-  value: 4 members
-  quote: Tribal Secretary
-  source: big-valley-band-of-pomo-indians-of-the-big-valley-rancheria-website-tribal-council
-  confidence: high
-  verification: read-in-full
-  as_of: '2026-11-23'
-  note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The 1936 Constitution is mentioned on the About Us page, but its text is not among the saved pages.'
 - aspect: governing-body-selection
   value: Officers elected by secret ballot from council members
   quote: from its own members by secret ballot (a) a chairman, (b) vice chairman,
@@ -566,8 +558,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 86 U.S. (19 Wall. 591) 591 (1874). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep086/usrep086591/usrep086591.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1873-178), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, environment]
+tribes:
+- oneida-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: oneida-nation
+    named_as: first Christian and Orchard parties of the Oneida Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 592). The timber was cut on the Oneida reservation in Wisconsin (treaty of February 3, 1838), so the nation is the Oneida Nation of Wisconsin, not the Oneida Indian Nation of New York. The name is in the reporter's statement of the case; the opinion itself says only "the Indians."
+  not_linked:
+  - named_as: Menomonee Indians
+    reason: The report mentions the Menominee only as the nation that had earlier ceded the land set apart for the New York Indians; the timber and the rights at issue were the Oneidas'.
+  - named_as: New York Indians
+    reason: This is the treaty's general name for several nations for whom the land was first set apart; only the Oneida tract was at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

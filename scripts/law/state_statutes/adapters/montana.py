@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean, paragraphs
+from core import Section, after_heading, clean, paragraphs
 
 BASE = 'https://mca.legmt.gov/bills/mca/'
 LAW = re.compile(r'Ch\. (\d+), (?:Sp\. )?L\. (\d{4})')
@@ -92,9 +92,7 @@ class Montana(State):
             if re.match(r'^(?:(?:(?:through|and) \S+ )?reserved$|Not codified|\*+\s*No Montana Rules?\b)', heading, re.I) or not body.strip():
                 status = 'reserved'
             lines = [line for content in contents for line in paragraphs(content) if line]
-            if lines and body:
-                at = lines[0].find(body[:30])
-                lines = ([lines[0][at:]] if at >= 0 else []) + lines[1:]
+            lines = after_heading(lines, body)
             levels = []
             for key in ('title', 'chapter', 'part'):
                 found = re.match(r'^(TITLE|CHAPTER|PART)\s+([0-9A-Z.]+?)\.\s*(.*)$', titles.get(key, ''), re.I)

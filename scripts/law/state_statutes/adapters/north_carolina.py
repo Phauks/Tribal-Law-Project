@@ -35,7 +35,7 @@ class NorthCarolina(State):
     CODE_NAME = 'General Statutes of North Carolina'
     CODE_SHORT = 'N.C. Gen. Stat.'
     AUTHOR = 'North Carolina General Assembly'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'north-carolina-general-statutes'
     SOURCE_NOTE = "Text read from the North Carolina General Assembly's page for the section's chapter of the General Statutes (ncleg.gov) on Nov. 27, 2026."

@@ -182,10 +182,31 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 530 U.S. 392 (2000). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep530/usrep530392/usrep530392.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1999-080), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, land]
+tribes:
+- quechan-tribe-of-the-fort-yuma-indian-reservation
+- fort-mojave-indian-tribe
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+    named_as: Quechan Tribe (Fort Yuma (Quechan) Indian Reservation)
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 397). Intervened in the original action; its exceptions to the Special Master's report were sustained. The report lists it as "defendant Quechan Indian Tribe" (p. 396).
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mojave Indian Reservation / Fort Mojave Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 418). The five reservations' Tribes were permitted to intervene in Arizona II (p. 399); the Court here approves the settlement of the Fort Mojave claim to additional water (p. 418).
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Reservation / Colorado River Indian Tribes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 418). The Court approves the settlement of this reservation's claim to additional water (pp. 418-419).
+  not_linked:
+  - named_as: Chemehuevi Indian Reservation
+    reason: Named only as one of the five reservations whose water rights the wider case decreed (p. 397); no claim of the Chemehuevi was decided in this opinion.
+  - named_as: Cocopah Indian Reservation
+    reason: Named only as one of the five reservations whose water rights the wider case decreed (p. 397); no claim of the Cocopah was decided in this opinion.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

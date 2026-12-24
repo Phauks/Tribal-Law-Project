@@ -99,10 +99,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 14 U.S. (1 Wheat. 155) 155 (1816). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep014/usrep014155/usrep014155.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1816-021), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- cherokee-nation
+- eastern-band-of-cherokee-indians
+- united-keetoowah-band-of-cherokee-indians-in-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 156-57). The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band.
+  - nation: eastern-band-of-cherokee-indians
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 156-57). The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band.
+  - nation: united-keetoowah-band-of-cherokee-indians-in-oklahoma
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 156-57). The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

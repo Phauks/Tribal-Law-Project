@@ -15,7 +15,7 @@ import {
 } from '#lib/forms.ts';
 import { activityStatement } from './activity-log.ts';
 import type { SignedInPerson } from './people.ts';
-import { maximumFiles, readFile, type NewRequest, type UploadedFile } from './request-form.ts';
+import { maximumFileBytes, maximumFiles, readFile, type NewRequest, type UploadedFile } from './request-form.ts';
 import type { NewFormSubmission } from './request-store.ts';
 
 const shortText = 300;
@@ -25,6 +25,9 @@ function text(form: FormData, name: string): string {
 	const value = form.get(name);
 	return typeof value === 'string' ? value.normalize('NFC').trim() : '';
 }
+
+/** The largest form a Forms page sends: its scans at their largest, and a megabyte for the text and the form's own wrapping. */
+export const largestSentForm = maximumFiles * maximumFileBytes + 1024 * 1024;
 
 export type SentForm =
 	| { ok: true; request: NewRequest; submission: NewFormSubmission; answers: FormAnswers }

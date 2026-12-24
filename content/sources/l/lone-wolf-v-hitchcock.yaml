@@ -134,18 +134,25 @@ tribes:
 - comanche-nation
 - apache-tribe-of-oklahoma
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: kiowa-tribe
     named_as: Kiowa
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 560). The suit was brought by Lone Wolf and other citizens of the three Tribes. The bill said a general council of the Tribes had voted to bring legal proceedings (page 562).
   - nation: comanche-nation
     named_as: Comanche
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 560). One of the three Tribes of the reservation.
   - nation: apache-tribe-of-oklahoma
     named_as: Apache
     role: subject
     note: The Apache of the Kiowa, Comanche and Apache Reservation, today the Apache Tribe of Oklahoma.
+  not_linked:
+  - named_as: Choctaw and Chickasaw tribes
+    reason: Named only because they had their own claim to the surplus land, which the act set aside for later.
+  - named_as: Cheyenne and Arapahoe; Indians of the Fort Hall reservation
+    reason: Named only for the price of other land and for the bill to which the ratification was added.
 case_box:
   background: |-
     The Medicine Lodge Treaty of 1867 set aside a reservation for the Kiowa, Comanche and Apache and provided that no cession of its common land would be valid unless signed by three-fourths of the adult men [@lone-wolf-v-hitchcock, pp. 563-564]. In 1892 federal commissioners obtained an agreement, signed by 456 men, to allot the reservation and cede the rest. Congress ratified it with amendments in an act of June 6, 1900 [@lone-wolf-v-hitchcock, pp. 553-554, 558-559]. Lone Wolf, a Kiowa leader, and other members sued the Secretary of the Interior to stop the opening of the land, relying on the treaty's consent clause [@lone-wolf-v-hitchcock, p. 564].

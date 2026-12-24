@@ -620,8 +620,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -661,12 +660,13 @@ jurisdiction:
   note: 1976 holding about service of process on the Tohono O'odham (Papago) reservation, reasoning from the 1968 consent requirement. The research did not find any later Arizona assumption. Other federal statutes can still give Arizona limited authority; none checked here.
 - topic: public-law-280
   value: not-assumed
-  detail: The 1975 retrocession notice lists only the areas over which Nevada had acquired jurisdiction; Fallon, Walker River, Duck Valley, Fort McDermitt, Moapa, Las Vegas, Summit Lake, Yerington, Fort Mojave and Timbisha lands are not on it, and the notice does not say why. (40 Fed. Reg. 27,501.)
-  source: federal-register-1975-nevada-retrocession
-  confidence: low
-  verification: inferred
-  locator: 40 Fed. Reg. at 27,501
-  note: 'INFERENCE, not stated in any source the research read: because the notice covers only jurisdiction "acquired by the State," a nation absent from it was not under state jurisdiction in 1975. The 1976 AIPRC report (fn. 21) lists the previously covered areas and omits these nations. The 1955 act let counties exclude Indian country by Governor''s proclamation (Pyramid Lake did); the research did not locate the proclamations or minutes for the other counties, so the reason for each nation is unconfirmed. Fort Mojave also has AZ/CA lands; Duck Valley ID; Fort McDermitt OR. Also cites: american-indian-policy-review-commission-task-force-four-1976, goldberg-2010-tribal-jurisdictional-status-analysis.'
+  detail: 'Nevada''s 1955 act did not reach this nation''s Indian country: the counties that asked the Governor to leave their Indian country out of the act included all of Clark County, so the federal government kept jurisdiction. Since 1974 the act applies only where a Tribe has consented (Nev. Rev. Stat. § 41.430(3)-(4)).'
+  source: congressional-hearing-94shrg63950op1
+  confidence: medium
+  verification: read-in-full
+  as_of: '1972-09-27'
+  locator: p. 265 (PDF p. 271) and n.127, reporting a letter of the Nevada Attorney General's office, September 27, 1972
+  note: 'The 1961 list of areas excluded by name (congressional-hearing-87shrg76907p1, p. 258) does not name Fort Mojave, so this rests on the exclusion of the whole county, where the reservation''s Nevada land lies. Also cites: nevada-revised-statutes-41-430.'
 court_practice:
 - kind: bar-admission
   title: Attorney Admissions

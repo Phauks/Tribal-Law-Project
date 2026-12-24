@@ -108,10 +108,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 43 U.S. (2 How. 581) 581 (1844). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep043/usrep043581/usrep043581.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1844-035), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- the-muscogee-nation
+- poarch-band-of-creek-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: the Creek tribe of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 588). The Creek Nation in Alabama before removal; its people are today mainly in the Muscogee Nation and the Poarch Band of Creek Indians. Sally Ladiga was a Creek head of family.
+  - nation: poarch-band-of-creek-indians
+    named_as: the Creek tribe of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 588). The Creek Nation in Alabama before removal; its people are today mainly in the Muscogee Nation and the Poarch Band of Creek Indians. Sally Ladiga was a Creek head of family.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -302,6 +302,18 @@ government_structure:
   note: Historical constitution; a later constitution may have replaced it.
 governance:
 - aspect: form
+  value: Constitution ratified April 4, 2006, as amended through 2021
+  quote: Ratified April 4, 2006
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Title page
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: form
   value: Constitution ratified and adopted in 2006
   quote: The Tribes operate under a Constitution ratified and adopted in 2006.
   source: cheyenne-and-arapaho-tribes-judicial-branch
@@ -309,6 +321,30 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
+- aspect: governing-body
+  value: 'Tribal Council: all citizens 18 or older; sets policy and approves the budget'
+  quote: The Tribal Council shall be composed of all Members of the Tribes age eighteen and older.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article V, Section 1
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Legislature
+  quote: Legislative power shall be vested in the Legislature.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VI, Section 5(a)
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Tribal Council
   quote: The Tribal Council is composed of all Member of the Tribes ages eighteen and older and operates with an official Office of the Tribal Council.
@@ -326,6 +362,18 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
 - aspect: governing-body-size
+  value: 8 District Legislators (4 Cheyenne, 4 Arapaho)
+  quote: Each Cheyenne District shall have one Cheyenne Legislator and each Arapaho District shall have one Arapaho Legislator, for a total of eight District Legislators.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VI, Section 1
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-size
   value: 8 members (one per district)
   quote: consists of one legislator from each of the four Arapaho Districts and four Cheyenne Districts.
   source: cheyenne-and-arapaho-tribes-website-government-legislative
@@ -333,6 +381,18 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
+- aspect: governing-body-selection
+  value: Legislators elected by district
+  quote: There shall be four Cheyenne Districts and four Arapaho Districts for purposes of voting by Members of the Tribes and representation on the Legislature.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VI, Section 2(a)
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
   value: Elected
   quote: Legislators are elected to staggered four-year terms and can serve up to three terms in office.
@@ -342,6 +402,18 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
 - aspect: governing-body-term
+  value: 4 years, staggered; no more than 3 consecutive terms
+  quote: District Legislators shall serve four year staggered terms of office. A Legislator shall be eligible to serve three consecutive terms under this Constitution.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VI, Section 3
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-term
   value: 4 years, staggered
   quote: Legislators are elected to staggered four-year terms and can serve up to three terms in office.
   source: cheyenne-and-arapaho-tribes-website-government-legislative
@@ -350,17 +422,29 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
 - aspect: general-council
-  value: All enrolled members at least 18 years of age
-  quote: composed of all enrolled members at least eighteen (18)
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+  value: Annual Meeting of the Tribal Council on the first Saturday in October; quorum of 75; special meetings called by 5 legislators or a petition of 150 citizens
+  quote: A quorum of the Tribal Council shall consist of at least seventy-five Members of the Tribal Council.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Art. I, Sec. 2
+  as_of: '2021'
+  locator: Article V, Sections 3 and 4
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
+  value: Governor
+  quote: The Executive power of the Tribes shall be vested in the Governor.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VII, Section 4(a)
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Governor
   quote: The Cheyenne and Arapaho Tribes Office of the Governor is led by Governor
@@ -378,29 +462,41 @@ governance:
   locator: Cheyenne and Arapaho Tribes, Oklahoma
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded.
 - aspect: head-of-government-selection
-  value: Chosen by the Business Committee from its membership
-  quote: shall select the following officers from its membership
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+  value: Elected by the voters as a team with the Lieutenant Governor
+  quote: The Governor and Lieutenant Governor shall be elected by the eligible voters of the Tribes.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Article VIII, Section 4
+  as_of: '2021'
+  locator: Article VII, Section 1(b)
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government-term
-  value: 2 years
-  quote: They shall hold office for a term of two (2) years
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+  value: 4 years; no limit on terms
+  quote: The Governor and Lieutenant Governor shall serve four year terms or until a successor has been sworn into office.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Article VIII, Section 4
+  as_of: '2021'
+  locator: Article VII, Section 2
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Lieutenant Governor; Speaker of the Legislature; Coordinator of the Office of the Tribal Council
+  quote: The Executive Branch shall be comprised of a Governor and Lieutenant Governor.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VII, Section 1(a)
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: other-officers
   value: Lieutenant Governor
   quote: Office of the Lieutenant Governor
@@ -409,18 +505,54 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
-- aspect: election-authority
-  value: Election Board of 8 members of the tribal council
-  quote: Election Board shall be a board composed of eight (8) members of
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+- aspect: elections
+  value: General election on the first Tuesday after the first Monday in November of odd-numbered years, after a primary in October
+  quote: A General Election for Governor and Lieutenant Governor, and Legislators shall be held on the first Tuesday following the first Monday in November in odd numbered years.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Art. I, Sec. 6
+  as_of: '2021'
+  locator: Article IX, Sections 9 and 10
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: '18'
+  quote: Members of the Tribes age eighteen or older shall be eligible to vote in an election.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article IX, Section 1
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: election-authority
+  value: Election Commission of 8, elected by district to 4-year terms
+  quote: The Election Commission shall consist of eight Members with one Cheyenne Member and one Arapaho Member from each District.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article IX, Section 3
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: branches
+  value: '4: Tribal Council, Legislative, Executive and Judicial'
+  quote: 'The power of the government shall be divided into four branches: Tribal Council, Legislative, Executive, and Judicial.'
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article II, Section 2
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: branches
   value: Executive, Legislative, Tribal Council, Judicial
   quote: 'The Constitution implements four (4) branches of government to ensure a separation of powers: Executive Branch, Legislative Branch, Tribal Council, and Judicial Branch.'
@@ -431,12 +563,36 @@ governance:
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
 - aspect: separation-of-powers
   value: Stated
+  quote: No official of any branch of Government shall exercise any power granted in this Constitution or properly delegated by law to any other branch of Government except as expressly directed or permitted by this Constitution.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article II, Section 3
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: separation-of-powers
+  value: Stated
   quote: The Constitution implements four (4) branches of government to ensure a separation of powers
   source: cheyenne-and-arapaho-tribes-judicial-branch
   confidence: high
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
+- aspect: judiciary
+  value: Supreme Court (a Chief Justice and 4 Associate Justices) and Trial Court; the Legislature may add lower courts and forums for traditional dispute resolution
+  quote: The Judicial Branch shall be comprised of one Supreme Court, one Trial Court, such other lower courts of special jurisdiction as deemed necessary by the Legislature by law, and other forums of special jurisdiction for traditional dispute resolution as deemed necessary by the Legislature by law.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VIII, Section 1
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: judiciary
   value: Supreme Court and Trial Court
   quote: The Judicial Branch is comprised of one Supreme Court, and one Trial Court, such other lower courts of special jurisdiction as deemed necessary by the Legislature by law,
@@ -446,6 +602,18 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
 - aspect: judicial-selection
+  value: Nominated by the Governor, confirmed by the Legislature and approved by the Tribal Council
+  quote: Each Judge and Justice shall be selected upon nomination by the Governor, subject to confirmation by the Legislature and approval by the Tribal Council
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VIII, Section 2
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judicial-selection
   value: Governor nominates; Legislature confirms; Tribal Council approves
   quote: Each Judge and Justice is selected upon nomination by the Governor, subject to confirmation by the Legislature and approval by the Tribal Council,
   source: cheyenne-and-arapaho-tribes-judicial-branch
@@ -453,6 +621,30 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
+- aspect: judicial-term
+  value: 4 years (Supreme Court terms staggered)
+  quote: The Chief Justice and each Associate Justice of the Supreme Court shall serve four year staggered terms or until a successor is sworn into office.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article VIII, Section 3
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judicial-independence
+  value: Judges and justices are removed only by impeachment, on a unanimous vote of the Legislature; their pay cannot change until after the next general election
+  quote: The Legislature shall have the power to impeach and remove a Judge or Justice for good cause by a unanimous vote of the Legislature.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2021'
+  locator: Article XII, Section 3; Article VIII, Section 8
+  document_version:
+    document: cheyenne-and-arapaho-tribes-constitution
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: judicial-independence
   value: Independent branch of government
   quote: We are an independent branch of government constitutionally entrusted with the fair and just resolution of disputes
@@ -462,53 +654,41 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The Constitution text is not among the saved pages, so the facts come from the Tribe''s government web pages.'
 - aspect: amendment
-  value: Majority vote of those voting in a referendum
-  quote: shall be submitted to a referendum
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+  value: Majority vote in a special election in which at least 30 percent of the registered voters vote; called by the Tribal Council, the Legislature or a petition of 30 percent of adult citizens
+  quote: The Constitution may be amended by a majority vote of the voters who vote in the Special Election, provided, that at least thirty percent of the registered voters cast a vote in the Special Election.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Article XIII
+  as_of: '2021'
+  locator: Article XIII, Section 2
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
-- aspect: secretarial-approval
-  value: Required for amendments
-  quote: approved by the Secretary of the Interior, shall be submitted to a referendum
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Article XIII
-  document_version:
-    document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: recall-and-removal
-  value: Removal by at least 5 committee members
-  quote: provided at least five (5) of the members vote in favor of removal.
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+  value: Recall election on a petition of 30 percent of registered voters; the Governor and Lieutenant Governor may be impeached by a unanimous vote of the Legislature
+  quote: A Legislator shall be subject to a recall vote in a Special Election called by petition of at least thirty percent of the number of registered voters in their respective District.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Article IX, Section 1
+  as_of: '2021'
+  locator: Article XII, Sections 2 and 6
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
-- aspect: recall-and-removal
-  value: Recall by petition of one-third of a district's registered voters
-  quote: a valid petition signed by one-third (1/3) of the registered voters of any one
-  source: constitution-cheyenne-and-arapaho-tribes-1982-text
-  confidence: medium
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: 'Referendum: a petition of 250 eligible voters sends an enacted law to a special election'
+  quote: Upon receipt of a petition signed by at least two-hundred fifty eligible voters, any enacted law shall be submitted to the voters in a Special Election.
+  source: constitution-cheyenne-and-arapaho-tribes-2021-text
+  confidence: high
   verification: read-in-full
-  as_of: '1982-01-09'
-  locator: Article IX, Section 2
+  as_of: '2021'
+  locator: Article XI, Section 1
   document_version:
     document: cheyenne-and-arapaho-tribes-constitution
-    version: 1982-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1974 Revised Constitution with a 1976 boundary correction, not a 1982 version; it also carries a Caddo Indian Tribe amendment that is not part of this document.'
+    version: 2021-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: law-code
   title: Tribal code

@@ -110,13 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 248 U.S. 354 (1919). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep248/usrep248354/usrep248354.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1918-227), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government, sovereign-immunity]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Creek Nation of Indians
-    reason: More than one of today's nations shares this name (apalachicola-band-of-creek-indians, beaver-creek-indians, berry-creek-rancheria-of-maidu-indians-of-california, birch-creek-tribe, cache-creek-rancheria, cher-o-creek-intratribal-indians and 19 more); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 354).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

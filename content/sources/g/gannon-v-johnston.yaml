@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 243 U.S. 108 (1917). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep243/usrep243108/usrep243108.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1916-161), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: full-blood Chickasaw Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 109). The allottee was "a full-blood Chickasaw Indian" (pp. 108-09).
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw and Chickasaw Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 110), though which nation of today is meant is likely rather than certain. Party to the agreement being construed; the allotment itself was Chickasaw.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

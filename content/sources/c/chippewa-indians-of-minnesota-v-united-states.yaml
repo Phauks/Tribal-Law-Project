@@ -109,13 +109,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 307 U.S. 1 (1939). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep307/usrep307001/usrep307001.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1938-090), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, land]
+tribes:
+- minnesota-chippewa-tribe
+- red-lake-band-of-chippewa-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Chippewa Indians of Minnesota
-    reason: More than one of today's nations shares this name (bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation, burt-lake-band-of-ottawa-and-chippewa-indians, chippewa-cree-indians-of-the-rocky-boys-reservation, christian-pembina-chippewa-indians, grand-traverse-band-of-ottawa-and-chippewa-indians, kah-bay-kah-nong and 15 more); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewa Indians of Minnesota
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 2). The plaintiffs were all the Chippewa Indians in Minnesota covered by the 1889 Act. They are now the six bands of the Minnesota Chippewa Tribe (White Earth, Leech Lake, Mille Lacs, Fond du Lac, Grand Portage and Bois Forte) and the Red Lake Band.
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Chippewa Indians of Minnesota
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 2). The plaintiffs were all the Chippewa Indians in Minnesota covered by the 1889 Act. They are now the six bands of the Minnesota Chippewa Tribe (White Earth, Leech Lake, Mille Lacs, Fond du Lac, Grand Portage and Bois Forte) and the Red Lake Band.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

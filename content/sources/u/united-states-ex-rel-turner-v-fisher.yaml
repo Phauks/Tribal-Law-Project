@@ -107,10 +107,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 222 U.S. 204 (1911). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep222/usrep222204/usrep222204.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-011), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 209). The claim was to the rolls of Creek Freedmen.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py
