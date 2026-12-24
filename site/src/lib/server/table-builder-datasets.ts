@@ -108,7 +108,7 @@ function nationDataset(): BuilderDataset {
 			{ key: 'court-count', header: 'Courts', type: 'number', value: (record) => count(record.justice_institutions?.length) },
 			{ key: 'provision-count', header: 'Dispute resolution provisions', type: 'number', value: (record) => count(provisionCounts.get(record.id)) },
 			{ key: 'opinion-count', header: 'Tribal court opinions', type: 'number', value: (record) => count(opinionCounts.get(record.id)) },
-			{ key: 'public-law-280', header: 'Public Law 280', type: 'list', value: (record) => viewWords('public-law-280', record) },
+			{ key: 'public-law-280', header: 'Public Law 280 summary', type: 'list', value: (record) => viewWords('public-law-280', record) },
 			{ key: 'violence-against-women-act', header: 'Violence Against Women Act jurisdiction', type: 'list', value: (record) => viewWords('violence-against-women-act', record) },
 			{ key: 'other-jurisdiction-laws', header: 'Other jurisdiction laws', type: 'list', value: (record) => viewWords('other-jurisdiction-laws', record) },
 			{ key: 'agreements', header: 'Agreements with states', type: 'list', value: (record) => viewWords('agreements-with-states', record) },

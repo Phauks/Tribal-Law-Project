@@ -64,7 +64,7 @@
 		{ label: 'Self-governance and federal programs', href: '/nations/federal-programs' }
 	]}
 >
-	<Collapsible heading="Nations taking part" identifier="nations-taking-part" count={data.count} class="past-glance">
+	<Collapsible heading="Nations taking part" identifier="nations-taking-part" count={data.count || undefined} class="past-glance">
 		{#if data.rows.length > 0}
 			<DataTable
 				identifier="program-{program.key}"
@@ -72,7 +72,8 @@
 				{columns}
 				{rows}
 				defaultSort={{ key: 'nation', direction: 'ascending' }}
-				rowName={['nation', 'nations']}
+				rowName={['entry', 'entries']}
+				namedAbove
 				searchLabel="Search nations"
 				download={program.key}
 			>

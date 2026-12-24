@@ -17,8 +17,9 @@ import { displayName, stateName } from '../nation-labels.ts';
 import { copyPagePath } from '../public-copies.ts';
 import { readableSlashDates } from '../readable-date.ts';
 import type { TableColumn, TableRow } from '../tables/table-definition.ts';
-import { nations, publicCopyFor, type CitedFact, type NationRecord } from './content.ts';
+import { documentHistories, nations, publicCopyFor, type CitedFact, type DocumentHistoryRecord, type NationRecord } from './content.ts';
 import type { ChartRecords, RecordItem } from './data-charts.ts';
+import { labelOf, textLink } from './document-history.ts';
 import { SourceUses } from './source-uses.ts';
 import { federalBasis, federalBases, basisNotTraced, isNativeNation, listSection, listSections, recognitionStatus, recognitionStatuses, statusFacts, withoutFederalRecord, withoutFederalRecords } from './recognition-status.ts';
 import { courtPage, courtsWithPages } from './supreme-court-pages.ts';
@@ -125,6 +126,34 @@ function barsByState(factsOf: (record: NationRecord) => CountedFact[], statesFor
 	};
 }
 
+/** The kinds of governing document that can have a history of their own (content/documents/); the other histories are of gaming compacts. */
+const governingHistoryKinds = new Set(['constitution', 'corporate-charter']);
+let governingHistories: Map<string, DocumentHistoryRecord[]> | undefined;
+
+/** A governing document as a nation's page lists it: what it is, its words there, and where it can be read. */
+export type GoverningDocument = CitedFact & { kind: string; text: string; href?: string };
+
+/** Every governing document on a nation's page: each version in a document's own history, then the documents listed without one. The page does not list a document again once its kind has a history, so neither does this (publishedLaw in src/routes/nations/[id]/+page.server.ts). */
+export function governingDocumentsOn(record: NationRecord): GoverningDocument[] {
+	if (!governingHistories) {
+		governingHistories = new Map();
+		for (const history of documentHistories().filter((entry) => governingHistoryKinds.has(entry.kind))) {
+			for (const nation of history.nations ?? []) governingHistories.set(nation, [...(governingHistories.get(nation) ?? []), history]);
+		}
+	}
+	const histories = governingHistories.get(record.id) ?? [];
+	const withHistory = new Set(histories.map((history) => history.kind));
+	return [
+		...histories.flatMap((history) => history.versions.map((version) => ({ source: version.source, locator: version.locator, as_of: version.as_of, kind: history.kind, text: labelOf(version, history.title), href: textLink(version) }))),
+		...(record.governing_documents ?? [])
+			.filter((fact) => !withHistory.has(fact.kind))
+			.map((fact) => {
+				const copy = publicCopyFor(fact.link);
+				return { ...fact, text: [readableTitle(fact.title) ?? 'Untitled', fact.year ? `(${fact.year})` : ''].filter(Boolean).join(' '), href: copy ? copyPagePath(copy) : webLink(fact.link) };
+			})
+	];
+}
+
 const governance = (aspect: string) => (record: NationRecord) => (record.governance ?? []).filter((fact) => fact.aspect === aspect);
 const jurisdictionOn = (topic: string) => (record: NationRecord) => (record.jurisdiction ?? []).filter((fact) => fact.topic === topic);
 const yearsOf = (value: string) => value.match(/^(\d+) years?\b/i)?.[1];
@@ -165,14 +194,11 @@ const nationCharts: NationChart[] = [
 		section: 'law-heading',
 		part: 'Laws and agreements',
 		bars: barsByValue(
-			(record) => record.governing_documents ?? [],
-			(fact) => fact.kind,
+			governingDocumentsOn,
+			(document) => document.kind,
 			{ constitution: 'Constitution', 'law-code': 'Law code', 'corporate-charter': 'Corporate charter', 'articles-of-association': 'Articles of association', 'court-rules': 'Court rules', other: 'Other' },
-			(fact) => [readableTitle(fact.title) ?? 'Untitled', fact.year ? `(${fact.year})` : ''].filter(Boolean).join(' '),
-			(fact) => {
-				const copy = publicCopyFor(fact.link);
-				return copy ? copyPagePath(copy) : webLink(fact.link);
-			}
+			(document) => document.text,
+			(document) => document.href
 		)
 	},
 	{
@@ -238,7 +264,7 @@ const nationCharts: NationChart[] = [
 	},
 	{
 		identifier: 'public-law-280-status',
-		description: (count) => `Where Public Law 280 (18 U.S.C. § 1162; 28 U.S.C. § 1360) stands for the land of ${count.toLocaleString('en-US')} nations. A nation in several states can count under several. Pick a line to see the nations.`,
+		description: (count) => `Where Public Law 280 (18 U.S.C. § 1162; 28 U.S.C. § 1360) stands for the land of ${count.toLocaleString('en-US')} nations. A nation can count under several, as when it is in more than one state or a state gave some jurisdiction back. The Map of Native Nations puts each nation under one, so its counts are lower. Pick a line to see the nations.`,
 		labelHeader: 'Status',
 		source: 'Bureau of Indian Affairs lists of Public Law 280 states, state statutes and retrocession notices in the Federal Register, each cited on the nation’s page.',
 		section: 'jurisdiction-heading',

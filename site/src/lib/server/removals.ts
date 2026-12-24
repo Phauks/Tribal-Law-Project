@@ -14,7 +14,7 @@ import path from 'node:path';
 import type { CitationMark } from '../citation-marks.ts';
 import { escapeHtml } from '../escape-html.ts';
 import { displayName, stateName } from '../nation-labels.ts';
-import { type RemovalArrow, type RemovalArrowStyle, type RemovalJourneyLine, type RemovalMove } from '../removal-journeys.ts';
+import { journeyYears, type RemovalArrow, type RemovalArrowStyle, type RemovalJourneyLine, type RemovalMove } from '../removal-journeys.ts';
 import { nations, repositoryRoot, sources } from './content.ts';
 import { isLawRecord, recordName } from './law-records.ts';
 import { SourceUses, type SourceEntry } from './source-uses.ts';
@@ -58,7 +58,7 @@ interface EvidenceFile {
 	journeys: Record<string, EvidenceItem[]>;
 }
 
-/** A law that ordered or agreed to a move: its citation, and its page on this site where it has one. */
+/** What ordered or agreed to a move: a law's citation, and its page on this site where it has one, or words such as "Army orders" where a stage rests on no treaty or statute. */
 export interface RemovalOrder {
 	citation: string;
 	/** The law's name on this site, such as "Treaty with the Cherokee (1835)", or the act's own words, such as "Act of May 8, 1872, ch. 141". */
@@ -76,11 +76,12 @@ export interface RemovalJourney extends RemovalJourneyLine {
 	/** The states the nation was moved from, by name. */
 	from: string[];
 	fromDescription: string;
+	/** Every place the nation was sent to, in order, each with its years where there was more than one: an exile that ended in a return names the exile too. */
 	to: string;
-	toDescription: string;
+	/** The same places as the research describes them. */
+	stops: { description: string; years: [number, number] }[];
+	/** What ordered each stage, in order. */
 	orderedBy: RemovalOrder[];
-	/** What ordered the move where no treaty or statute is cited, such as "Army orders". */
-	orderedOtherwise: string;
 	nations: { id: string; name: string }[];
 	/** The land left, where no arrow can be drawn because the land sent to has no place on the map, such as "Texas (then outside the United States)". */
 	origin?: [number, number];
@@ -179,13 +180,29 @@ export function shownCitation(citation: string): string {
 		.trim();
 }
 
-/** The first part of a description, before any semicolon or parenthesis: "Cherokee Nation west of Arkansas and Missouri". */
-function shortPlace(description: string): string {
-	return description.split(/[;(]/)[0].trim().replace(/,$/, '');
+/** The first part of a description, before any semicolon and without its parentheses: "Cherokee Nation west of Arkansas and Missouri". The words after a parenthesis stay, since they can name a second place: "Lapwai (Nez Perce Reservation, Idaho) and the Colville Reservation, Washington". */
+export function shortPlace(description: string): string {
+	return clauses(description)[0]
+		.replace(/\s*\([^()]*\)/g, '')
+		.trim()
+		.replace(/,$/, '');
 }
 
-/** Where no treaty or statute is cited, what the first stage says ordered the move. */
-const otherwise: Record<string, string> = { military: 'Army orders', executive: 'Executive order', statute: 'Act of Congress' };
+/** A description without the research's pointers to its own stages, such as "see ponca-1878 for the Salt Fork reservation". */
+function shownDescription(description: string): string {
+	return clauses(description)
+		.filter((clause) => !/^see [a-z-]+-\d{4}\b/.test(clause))
+		.join('; ');
+}
+
+/** What ordered a stage that rests on no treaty or statute with a citation, by what the research says of it, else by the kind of stage. */
+export function orderInWords(stage: { kind: string; legal_basis: { citation?: string }[] }): string | undefined {
+	const basis = stage.legal_basis.map((entry) => entry.citation ?? '').join('; ');
+	if (/state militia/i.test(basis)) return 'State militia and Indian Affairs orders';
+	if (/^Executive order/.test(basis)) return 'Executive order';
+	if (/Interior Department|Secretary of the Interior/.test(basis)) return 'Interior Department order';
+	return { military: 'Army orders', executive: 'Executive order', statute: 'Act of Congress' }[stage.kind];
+}
 
 /** The laws with a page on this site, by Statutes at Large citation ("7 Stat. 478"). */
 let lawsByCitation: Map<string, string[]> | undefined;
@@ -232,18 +249,18 @@ function build() {
 	const journeys: RemovalJourney[] = [];
 	for (const [id, list] of stages) {
 		const first = list[0];
-		const last = list[list.length - 1];
 		const finding = evidence.findings[id];
 		if (!finding) throw new Error(`The removal journey ${id} has no finding in evidence.json`);
 		const years = list.flatMap((stage) => stage.years);
 		const people = /^(.*?)\s*\((.*)\)\s*$/.exec(first.people)?.[1] ?? first.people;
 		const orderedBy: RemovalOrder[] = [];
 		for (const stage of list) {
-			for (const basis of stage.legal_basis) {
-				const order = orderOf(basis);
-				if (order && !orderedBy.some((known) => known.citation === order.citation)) orderedBy.push(order);
-			}
+			const laws = stage.legal_basis.map(orderOf).filter((order) => order !== undefined);
+			// A stage the Army or an agency ordered is named too, so a later treaty does not stand as the order for all of them.
+			const words = laws.length === 0 ? orderInWords(stage) : undefined;
+			for (const order of words ? [{ citation: words }] : laws) if (!orderedBy.some((known) => known.citation === order.citation)) orderedBy.push(order);
 		}
+		const stops = list.map((stage) => ({ place: shortPlace(stage.to.description), description: shownDescription(stage.to.description), years: [Math.min(...stage.years), Math.max(...stage.years)] as [number, number] }));
 		const arrows: RemovalArrow[] = list.flatMap((stage) => {
 			const points = placed.get(stage.id);
 			return points?.from.point && points.to.point ? [{ from: points.from.point, to: points.to.point, years: [Math.min(...stage.years), Math.max(...stage.years)] as [number, number] }] : [];
@@ -264,10 +281,9 @@ function build() {
 			arrows,
 			from: states.length > 0 ? states : [shortPlace(first.from.description)],
 			fromDescription: shortPlace(first.from.description),
-			to: shortPlace(last.to.description),
-			toDescription: last.to.description,
+			to: stops.length === 1 ? stops[0].place : stops.map((stop) => (/\b\d{4}$/.test(stop.place) ? stop.place : `${stop.place} (${journeyYears(stop.years)})`)).join('; '),
+			stops: stops.map(({ description, years }) => ({ description, years })),
 			orderedBy,
-			orderedOtherwise: otherwise[first.kind] ?? 'None Identified',
 			nations: nationIds.map((nation) => ({ id: nation, name: names.get(nation) ?? nation })),
 			origin,
 			counts: { order: items.filter((item) => item.category === 'A').length, move: items.filter((item) => item.category === 'B').length, force: items.filter((item) => item.category === 'C').length }

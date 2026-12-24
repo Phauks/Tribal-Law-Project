@@ -31,7 +31,8 @@
 			{#each part.list as entry (entry.program.key)}
 				<li>
 					<a href="/nations/federal-programs/{entry.program.key}">{entry.program.title}</a>
-					<CountBadge count={entry.count} label={entry.count === 1 ? 'nation' : 'nations'} />
+					<!-- No number where no nation is recorded yet: a 0 would say that no nation takes part. -->
+					{#if entry.count > 0}<CountBadge count={entry.count} label={entry.count === 1 ? 'nation' : 'nations'} />{/if}
 				</li>
 			{/each}
 		</ul>
