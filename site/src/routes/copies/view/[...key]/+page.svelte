@@ -15,7 +15,7 @@
 	import { escapeHtml } from '#lib/escape-html.ts';
 	import { markOffsiteLinks } from '#lib/reading-links.ts';
 	import { plainCitation } from '#lib/essay-citation-files.ts';
-	import { nameWithCitation } from '#lib/name-with-citation.ts';
+	import { copyPageName } from '#lib/name-with-citation.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -24,7 +24,7 @@
 	const italic = $derived(Boolean(opinion || details?.isCase));
 	const nations = $derived(details?.nations ?? []);
 	const originalName = $derived((data.original?.name ?? '').replace(/^the /, '').replace(/^./, (first) => first.toUpperCase()));
-	const named = $derived(nameWithCitation(data.title, opinion?.citation ?? (details?.citation ? plainCitation(details.citation) : undefined)));
+	const named = $derived(copyPageName({ key: data.key, title: data.title, citation: opinion?.citation ?? (details?.citation ? plainCitation(details.citation) : undefined), nations }));
 </script>
 
 <svelte:head>

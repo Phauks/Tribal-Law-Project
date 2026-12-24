@@ -18,6 +18,7 @@
 
 <svelte:head>
 	<title>Self-governance and federal programs · Nations · Tribal Law Project</title>
+	<meta name="description" content="Federal programs Native nations run for themselves or take part in, and which nations take part in each." />
 </svelte:head>
 
 <Breadcrumbs trail={[{ label: 'Nations', href: '/nations' }]} current="Self-governance and federal programs" />

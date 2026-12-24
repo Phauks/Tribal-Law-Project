@@ -21,7 +21,10 @@
 	const marks = $derived(new Map(data.rows.map((row) => [row.tag, row.citations])));
 </script>
 
-<svelte:head><title>{data.title} · Languages · Tribal Law Project</title></svelte:head>
+<svelte:head>
+	<title>{data.title} · Languages · Tribal Law Project</title>
+	<meta name="description" content="{data.title}: the languages in this family that Native nations’ records name." />
+</svelte:head>
 
 <InfoPage title={data.title} glance={data.glance} sources={data.sources} trail={[{ label: 'Nations', href: '/nations' }, { label: 'Languages', href: '/languages' }]}>
 	<Collapsible heading="Languages" identifier="languages" count={data.rows.length} class="past-glance">

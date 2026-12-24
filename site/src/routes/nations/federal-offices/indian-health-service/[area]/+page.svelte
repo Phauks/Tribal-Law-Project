@@ -31,6 +31,7 @@
 
 <svelte:head>
 	<title>{name} · Indian Health Service · Tribal Law Project</title>
+	<meta name="description" content="{name} of the Indian Health Service: how to reach it and the Native nations it serves." />
 </svelte:head>
 
 <InfoPage

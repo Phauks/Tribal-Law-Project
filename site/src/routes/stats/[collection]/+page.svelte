@@ -76,7 +76,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.title} · Statistics</title>
+	<title>{data.title} · Statistics · Tribal Law Project</title>
 	<meta name="description" content="Every item counted under {data.title} on the Statistics page." />
 </svelte:head>
 

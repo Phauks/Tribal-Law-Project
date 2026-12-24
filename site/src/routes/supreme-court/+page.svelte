@@ -55,6 +55,7 @@
 
 <svelte:head>
 	<title>Supreme Court · Tribal Law Project</title>
+	<meta name="description" content="U.S. Supreme Court cases about Native nations, the Justices who decided them and how each voted." />
 </svelte:head>
 
 <Breadcrumbs trail={[{ label: 'Courts and cases', href: '/cases' }]} current="Supreme Court of the United States" />

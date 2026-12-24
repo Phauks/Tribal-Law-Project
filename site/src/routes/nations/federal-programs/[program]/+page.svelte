@@ -52,6 +52,7 @@
 
 <svelte:head>
 	<title>{program.title} · Nations · Tribal Law Project</title>
+	<meta name="description" content="{program.title}: the law behind it, the federal agency that runs it and the Native nations that take part." />
 </svelte:head>
 
 <InfoPage

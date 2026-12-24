@@ -62,6 +62,7 @@
 
 <svelte:head>
 	<title>{data.title} · Languages · Tribal Law Project</title>
+	<meta name="description" content="{data.title}: its language family, its codes and the Native nations whose records name it." />
 </svelte:head>
 
 <InfoPage

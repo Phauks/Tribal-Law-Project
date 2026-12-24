@@ -697,6 +697,7 @@
 
 <svelte:head>
 	<title>Map · Nations · Tribal Law Project</title>
+	<meta name="description" content="A map of Native nations in the United States, with their courts, laws, lands and history." />
 	<!-- The tiled map's data starts coming while the page is still arriving, rather than after it starts (src/lib/tile-map-loading.ts fetches the same address, and the browser hands it this copy). -->
 	<link rel="preload" href="/nations/map/tile-map.json" as="fetch" crossorigin="anonymous" />
 	<!-- Without scripts the view buttons cannot work, so every view is shown, one after another. -->

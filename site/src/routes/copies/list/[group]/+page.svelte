@@ -42,6 +42,7 @@
 
 <svelte:head>
 	<title>{data.title} · Source documents · Tribal Law Project</title>
+	<meta name="description" content="{data.title}: the copies this site keeps, each to read or download, with where it was published." />
 </svelte:head>
 
 <div class="reading">

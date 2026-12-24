@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>Coverage · Nations</title>
+	<title>Coverage · Nations · Tribal Law Project</title>
 	<meta name="description" content="Which sections of each nation’s page say None Identified." />
 </svelte:head>
 

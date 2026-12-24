@@ -12,6 +12,7 @@ import { endSession, pastWorkspaceLimits, sessionAccount, sessionCookie } from '
 import { activePersonBySubject } from '#lib/server/people.ts';
 import { isLiveEditingRequest, openLiveEditing } from '#lib/server/live-editing.ts';
 import { restrictedPageAnswer, restrictedPagePrefix } from '#lib/server/restricted-pages.ts';
+import { lowercaseAddress } from '#lib/lowercase-address.ts';
 import { changesSomething, isCrossSite, isGuardedPath } from '#lib/server/request-guard.ts';
 import { framePolicy, publicSecurityHeaders } from '#lib/server/security-headers.ts';
 import { report } from '#lib/server/report.ts';
@@ -134,6 +135,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (!building && isLiveEditingRequest(event.request, event.url)) return openLiveEditing(event);
 
 	const response = await resolve(event);
+
+	// An address typed with capitals opens the page it means.
+	if (!building && response.status === 404 && event.request.method === 'GET') {
+		const lower = lowercaseAddress(path);
+		if (lower) return new Response(null, { status: 308, headers: { location: lower + event.url.search } });
+	}
 
 	// Recording a refusal and sealing the log are at least three database
 	// calls; they run after the answer has gone, so nobody waits for them.

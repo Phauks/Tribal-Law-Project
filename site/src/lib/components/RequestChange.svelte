@@ -25,7 +25,7 @@
 	import type { applyAction } from '$app/forms';
 	import Flag from '@lucide/svelte/icons/flag';
 	import { requestKindHints, requestKindLabels, type RequestKind } from '#lib/requests.ts';
-	import { presetFromFragment, reportedAddress, reportRequestEvent, type RequestPreset } from '#lib/report-request.ts';
+	import { pageOfRecord, presetFromFragment, reportedAddress, reportRequestEvent, type RequestPreset } from '#lib/report-request.ts';
 	import Dropdown from './Dropdown.svelte';
 	import Modal from './Modal.svelte';
 	import RequestForm from './RequestForm.svelte';
@@ -117,8 +117,9 @@
 	/** What the request is about: the record (and its part), the address a link named, or else the page's address. */
 	const material = $derived.by(() => {
 		if (onErrorPage && !preset) return reportedAddress(page.url);
-		// A nation's request names its page as readers know it, not the record behind it.
-		const subject = record.startsWith('tribes/') ? reportedAddress({ origin: page.url.origin, pathname: `/nations/${record.slice('tribes/'.length)}` }) : record;
+		// A record with a page of its own is named by that page's address, as readers know it, not by the record behind it.
+		const recordPage = pageOfRecord(record);
+		const subject = recordPage ? reportedAddress({ origin: page.url.origin, pathname: recordPage }) : record;
 		if (subject) return preset?.field ? `${subject} (${preset.field})` : subject;
 		return preset?.material ?? reportedAddress(page.url);
 	});

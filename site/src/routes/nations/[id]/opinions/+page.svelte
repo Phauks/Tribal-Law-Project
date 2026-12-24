@@ -61,6 +61,7 @@
 
 <svelte:head>
 	<title>Court opinions · {data.nation.name} · Tribal Law Project</title>
+	<meta name="description" content="Opinions of the courts of {data.nation.name} on this site, to search and read." />
 </svelte:head>
 
 <div class="reading">
