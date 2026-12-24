@@ -20,6 +20,7 @@
 	import FileText from '@lucide/svelte/icons/file-text';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { pdfDecoderFolder } from '#lib/pdf-decoders.ts';
+	import { joinedWords, matchesIn, type JoinedWords, type WordPiece } from '#lib/pdf-find.ts';
 	// pdf.js's worker, which reads the file: its address only, so the page can
 	// ask for it from the start (below). It is the larger part of pdf.js.
 	import workerAddress from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -35,9 +36,11 @@
 		startPage?: number;
 		/** Says how many pages the file has once it is read. */
 		onpages?: (count: number) => void;
+		/** Called when a page's words are laid over its picture, so matches in them can be marked. */
+		onwords?: () => void;
 	}
 
-	let { file, title, name, startPage, onpages }: Props = $props();
+	let { file, title, name, startPage, onpages, onwords }: Props = $props();
 
 	let pageCount = $state(0);
 	let failed = $state(false);
@@ -50,6 +53,8 @@
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the pdf.js module, loaded on demand
 	let library: any;
 	const drawn = new Set<number>();
+	/** The width each drawn page had when it was drawn, to tell when the window or a turned phone has changed it. */
+	const drawnWidths = new Map<number, number>();
 	/** Each page's size at scale 1, once known, for its placeholder. */
 	let sizes = $state<{ width: number; height: number }[]>([]);
 
@@ -119,6 +124,7 @@
 	function draw(number: number, holder: HTMLElement): void {
 		if (drawn.has(number) || !pdf) return;
 		drawn.add(number);
+		drawnWidths.set(number, holder.clientWidth);
 		waiting.set(number, holder);
 		void work();
 	}
@@ -182,10 +188,12 @@
 			canvas.height = Math.floor(viewport.height * ratio);
 			await page.render({ canvas, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] }).promise;
 			holder.classList.add('painted');
-			wordsToDo.push({ number, page, viewport, scale, holder });
+			// Its width changed while it was drawn: it is drawn again at the new one (redrawChanged).
+			if (drawnWidths.get(number) === holder.clientWidth) wordsToDo.push({ number, page, viewport, scale, holder });
 		} catch (problem) {
 			// The page stays a blank sheet, to be drawn again when it next comes near the screen.
 			drawn.delete(number);
+			settle(number);
 			if (navigator.onLine) sendProblem(problem, { code: 'document.pdf-page', path: location.pathname, place: 'PdfViewer' });
 		}
 	}
@@ -194,17 +202,120 @@
 	async function words({ number, page, viewport, scale, holder }: (typeof wordsToDo)[number]): Promise<void> {
 		try {
 			const layer = holder.querySelector('.textLayer') as HTMLDivElement;
+			layer.replaceChildren();
 			layer.style.setProperty('--scale-factor', String(scale));
 			layer.style.setProperty('--total-scale-factor', String(scale));
 			const textLayer = new library.TextLayer({ textContentSource: page.streamTextContent(), container: layer, viewport });
 			await textLayer.render();
 			holder.classList.add('drawn');
+			settle(number);
+			onwords?.();
 		} catch (problem) {
 			// The picture stays; the words are tried again with it when the page next comes near the screen.
 			holder.querySelector('.textLayer')?.replaceChildren();
 			drawn.delete(number);
+			settle(number);
 			if (navigator.onLine) sendProblem(problem, { code: 'document.pdf-page', path: location.pathname, place: 'PdfViewer' });
 		}
+	}
+
+	// ---- A changed width
+
+	/** The page's holder on screen. */
+	const holderOf = (number: number) => frame?.querySelector<HTMLElement>(`#pdf-page-${number}`) ?? undefined;
+
+	/**
+	 * Pages whose width changed since they were drawn are drawn again: a
+	 * turned phone or a narrowed window left the words at their old size, so
+	 * a selection or a match no longer lay on the printed words.
+	 */
+	function redrawChanged(): void {
+		const shown = frame?.getBoundingClientRect();
+		if (!shown) return;
+		for (const number of [...drawn]) {
+			const holder = holderOf(number);
+			if (!holder || holder.clientWidth === 0 || holder.clientWidth === drawnWidths.get(number)) continue;
+			drawn.delete(number);
+			const queued = wordsToDo.findIndex((entry) => entry.number === number);
+			if (queued >= 0) wordsToDo.splice(queued, 1);
+			holder.querySelector('.textLayer')?.replaceChildren();
+			holder.classList.remove('drawn');
+			const box = holder.getBoundingClientRect();
+			// A page away from the screen is drawn when it next comes near.
+			if (box.bottom > shown.top - 600 && box.top < shown.bottom + 600) draw(number, holder);
+		}
+	}
+
+	$effect(() => {
+		if (!width) return;
+		// Once the reader has stopped dragging the window's edge.
+		const later = setTimeout(redrawChanged, 200);
+		return () => clearTimeout(later);
+	});
+
+	// ---- Finding words (DocumentText.svelte, "Find in this document")
+
+	const wordsRead = new Map<number, JoinedWords>();
+	/** Those waiting for a page's words to be laid over it. */
+	const waitingForWords = new Map<number, (() => void)[]>();
+
+	function settle(number: number): void {
+		for (const done of waitingForWords.get(number) ?? []) done();
+		waitingForWords.delete(number);
+	}
+
+	/** How many times a page's words, read from the file whether or not the page is drawn, hold the term. */
+	export async function countOnPage(number: number, term: string): Promise<number> {
+		let words = wordsRead.get(number);
+		if (!words) {
+			if (!pdf || closed) return 0;
+			const page = await pdf.getPage(number);
+			const content = await page.getTextContent();
+			// The same pieces, in the same order, as the layer over a drawn page has (pdf.js's TextLayer).
+			const pieces: WordPiece[] = content.items.flatMap((item: { str?: string; hasEOL?: boolean }) => (item.str === undefined ? [] : [{ text: item.str, endsLine: Boolean(item.hasEOL) }]));
+			words = joinedWords(pieces);
+			wordsRead.set(number, words);
+		}
+		return matchesIn(words, term).length;
+	}
+
+	/** The matches in one drawn page's layer of words, as ranges to mark. */
+	function rangesOn(holder: HTMLElement, term: string): Range[] {
+		const layer = holder.querySelector('.textLayer');
+		if (!layer) return [];
+		const nodes: Text[] = [];
+		const pieces: WordPiece[] = [];
+		const walker = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			if (node instanceof Text) {
+				nodes.push(node);
+				pieces.push({ text: node.data, endsLine: false });
+			} else if (node.nodeName === 'BR' && pieces.length > 0) pieces[pieces.length - 1].endsLine = true;
+		}
+		return matchesIn(joinedWords(pieces), term).map(({ first, last }) => {
+			const range = document.createRange();
+			range.setStart(nodes[first.piece], first.offset);
+			range.setEnd(nodes[last.piece], last.offset + 1);
+			return range;
+		});
+	}
+
+	/** The matches on every page drawn so far. */
+	export function drawnMatches(term: string): Range[] {
+		return [...(frame?.querySelectorAll<HTMLElement>('.pdf-page.drawn') ?? [])].flatMap((holder) => rangesOn(holder, term));
+	}
+
+	/** Shows one match, by its page and its place on it, drawing the page first when it is not drawn. */
+	export async function showMatch(number: number, term: string, place: number): Promise<Range | undefined> {
+		const holder = holderOf(number);
+		if (!holder || !frame) return undefined;
+		if (!holder.classList.contains('drawn')) {
+			frame.scrollTop += holder.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+			const laid = new Promise<void>((resolve) => waitingForWords.set(number, [...(waitingForWords.get(number) ?? []), resolve]));
+			draw(number, holder);
+			await laid;
+		}
+		return rangesOn(holder, term)[place];
 	}
 </script>
 

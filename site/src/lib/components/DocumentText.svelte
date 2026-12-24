@@ -112,6 +112,11 @@
 	let hitAt = $state(0);
 	let findBox = $state<HTMLInputElement>();
 	let pdfPages = $state(0);
+	let pdfViewer = $state<PdfViewer>();
+	/** A PDF's matches, by page and place on it, and how many of its pages have been looked at. */
+	let pdfHits = $state<{ page: number; place: number }[]>([]);
+	let pagesSearched = $state(0);
+	let searching = $state(false);
 	let cite = $state<{ top: number; left: number; quote: string; first?: string; last?: string; link: string; open: boolean; copied: boolean }>();
 
 	const isText = $derived(file?.shown === 'text' || file?.shown === 'page');
@@ -210,12 +215,82 @@
 	const highlightName = 'document-find';
 	const currentName = 'document-find-current';
 
+	// Counts each search, so an older one still reading a PDF stops when the reader types on or closes the box.
+	let searchNumber = 0;
+	/** The words are looked for in the PDF itself: the pages not on screen are not in the page's text. */
+	const findsInPdf = $derived(file?.shown === 'pdf' && !children);
+	const hitCount = $derived(findsInPdf ? pdfHits.length : hits.length);
+	const findStatus = $derived.by(() => {
+		if (!query.trim()) return '';
+		const place = hitCount === 0 ? 'No matches' : `${(hitAt + 1).toLocaleString('en-US')} of ${hitCount.toLocaleString('en-US')}`;
+		return searching ? `${hitCount === 0 ? 'No matches yet' : place}, searched ${pagesSearched.toLocaleString('en-US')} of ${pdfPages.toLocaleString('en-US')} pages` : place;
+	});
+
+	/** Looks through the PDF page by page, showing the first match as soon as it is found. */
+	async function searchPdf() {
+		const mine = ++searchNumber;
+		const term = query;
+		pdfHits = [];
+		pagesSearched = 0;
+		hitAt = 0;
+		markPdf();
+		searching = Boolean(term.trim());
+		if (!searching) return;
+		// A moment for the reader to finish typing.
+		await new Promise((resolve) => setTimeout(resolve, 250));
+		// The file may still be opening.
+		while (pdfPages === 0 && mine === searchNumber && !failed) await new Promise((resolve) => setTimeout(resolve, 200));
+		for (let number = 1; number <= pdfPages; number++) {
+			if (mine !== searchNumber || !pdfViewer) return;
+			let found = 0;
+			try {
+				found = await pdfViewer.countOnPage(number, term);
+			} catch {
+				// expected: a page whose words cannot be read, as with no connection, has no matches to show.
+			}
+			if (mine !== searchNumber) return;
+			const first = pdfHits.length === 0 && found > 0;
+			if (found > 0) pdfHits = [...pdfHits, ...Array.from({ length: found }, (_, place) => ({ page: number, place }))];
+			pagesSearched = number;
+			if (first) void showPdfHit();
+		}
+		searching = false;
+	}
+
+	/** Marks the matches on the pages drawn so far; the current one stands out. */
+	function markPdf(current?: Range) {
+		const highlights = (globalThis as { CSS?: { highlights?: Map<string, unknown> } }).CSS?.highlights;
+		const Painter = (globalThis as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+		if (!highlights || !Painter) return;
+		highlights.set(highlightName, new Painter(...(findOpen && query.trim() ? (pdfViewer?.drawnMatches(query) ?? []) : [])));
+		if (current) highlights.set(currentName, new Painter(current));
+		else if (!query.trim() || pdfHits.length === 0) highlights.delete(currentName);
+	}
+
+	async function showPdfHit() {
+		const mine = searchNumber;
+		const hit = pdfHits[hitAt];
+		if (!hit) return;
+		const range = await pdfViewer?.showMatch(hit.page, query, hit.place);
+		// The reader has typed on or stepped past it.
+		if (!range || mine !== searchNumber || pdfHits[hitAt] !== hit) return;
+		markPdf(range);
+		if (!('highlights' in CSS)) {
+			const selection = getSelection();
+			selection?.removeAllRanges();
+			selection?.addRange(range);
+		}
+		range.startContainer.parentElement?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+	}
+
 	function textRanges(term: string): Range[] {
 		if (!body || term.trim().length === 0) return [];
 		const wanted = term.toLocaleLowerCase('en-US');
 		const found: Range[] = [];
 		const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
 		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			// "Loading page 5…" on a sheet not drawn yet is the viewer's word, not the document's.
+			if (node.parentElement?.closest('.pdf-page-waiting')) continue;
 			const text = (node.nodeValue ?? '').toLocaleLowerCase('en-US');
 			let at = text.indexOf(wanted);
 			while (at >= 0) {
@@ -247,6 +322,7 @@
 	}
 
 	async function search() {
+		if (findsInPdf) return searchPdf();
 		// A match beyond the first part shows the whole text.
 		if (clipped && query.trim()) {
 			wholeShown = true;
@@ -258,9 +334,10 @@
 	}
 
 	function step(by: number) {
-		if (hits.length === 0) return;
-		hitAt = (hitAt + by + hits.length) % hits.length;
-		paint();
+		if (hitCount === 0) return;
+		hitAt = (hitAt + by + hitCount) % hitCount;
+		if (findsInPdf) void showPdfHit();
+		else paint();
 	}
 
 	function clearFind() {
@@ -268,6 +345,9 @@
 		highlights?.delete(highlightName);
 		highlights?.delete(currentName);
 		hits = [];
+		searchNumber++;
+		searching = false;
+		pdfHits = [];
 	}
 
 	async function toggleFind() {
@@ -276,13 +356,14 @@
 			void load();
 			await tick();
 			findBox?.focus();
+			if (findsInPdf && query.trim()) void search();
 		} else clearFind();
 	}
 
 	function findKeys(event: KeyboardEvent) {
 		if (event.key === 'Enter') {
 			event.preventDefault();
-			if (hits.length === 0) void search();
+			if (hitCount === 0 && !searching) void search();
 			else step(event.shiftKey ? -1 : 1);
 		} else if (event.key === 'Escape') {
 			event.preventDefault();
@@ -492,9 +573,9 @@
 				<div class="find-bar no-print" role="search">
 					<label class="visually-hidden" for="{identifier}-find">Find in this document</label>
 					<input id="{identifier}-find" type="search" placeholder="Find in this document" bind:this={findBox} bind:value={query} oninput={() => void search()} onkeydown={findKeys} />
-					<span class="find-count" aria-live="polite">{query.trim() ? (hits.length === 0 ? 'No matches' : `${hitAt + 1} of ${hits.length.toLocaleString('en-US')}`) : ''}</span>
-					<button type="button" class="card-tool" aria-label="Previous match" title="Previous match" disabled={hits.length === 0} onclick={() => step(-1)}><ChevronUp size={18} strokeWidth={2} aria-hidden="true" /></button>
-					<button type="button" class="card-tool" aria-label="Next match" title="Next match" disabled={hits.length === 0} onclick={() => step(1)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" /></button>
+					<span class="find-count" aria-live="polite">{findStatus}</span>
+					<button type="button" class="card-tool" aria-label="Previous match" title="Previous match" disabled={hitCount === 0} onclick={() => step(-1)}><ChevronUp size={18} strokeWidth={2} aria-hidden="true" /></button>
+					<button type="button" class="card-tool" aria-label="Next match" title="Next match" disabled={hitCount === 0} onclick={() => step(1)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" /></button>
 					<button
 						type="button"
 						class="card-tool"
@@ -549,7 +630,7 @@
 						</div>
 					{/if}
 				{:else if file.shown === 'pdf'}
-					<PdfViewer file={file.file} title={file.title} name={file.name} onpages={(count) => (pdfPages = count)} />
+					<PdfViewer bind:this={pdfViewer} file={file.file} title={file.title} name={file.name} onpages={(count) => (pdfPages = count)} onwords={() => findOpen && query.trim() && markPdf()} />
 					<p class="print-only">This copy is at {file.file} on this site{#if file.publishedAt}, and was published at {file.publishedAt.link}{/if}.</p>
 				{:else if file.shown === 'image'}
 					<p class="image-holder image-backing"><img src={file.file} alt={file.title} /></p>
