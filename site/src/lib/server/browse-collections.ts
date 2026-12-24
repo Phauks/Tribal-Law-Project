@@ -20,6 +20,7 @@ import { presidentTerms } from '../president-terms.ts';
 import { collections, type CollectionItem } from './collections.ts';
 import { nations, sources, type SourceRecord } from './content.ts';
 import { isoOf, orderNumber, orderPresident } from './law-facts.ts';
+import { caseCourtName } from './record-citations.ts';
 import { courts as supremeCourts } from './supreme-courts.ts';
 
 const federalLaw = { label: 'Federal law', href: '/laws' };
@@ -77,7 +78,7 @@ function executiveOrders(): BrowseCollection {
 		itemPath: '/laws',
 		lead: 'Executive orders, proclamations and memoranda',
 		itemName: 'order',
-		findHint: 'Find an order: a number (6000) or words (Walker River)',
+		findHint: 'Find an order: a number (6968) or words (Walker River)',
 		section: federalLaw,
 		facets: [
 			{ key: 'kind', label: 'Kind', order: 'given', shown: 3, values: { 'executive-order': 'Executive orders', proclamation: 'Proclamations', memorandum: 'Memoranda' }, single: { 'executive-order': 'Order', proclamation: 'Proclamation', memorandum: 'Memorandum' } },
@@ -311,7 +312,7 @@ const shortCourt = (name: string | undefined) =>
 		.replace(/^United States Court of Appeals for the /, '')
 		.replace(/^United States District Court for the /, '')
 		.replace(/^United States /, 'U.S. ');
-const courtFacet: RecordFacet = { key: 'court', label: 'Court', of: (record, item) => [shortCourt(record?.citation.authority ?? item.detail)] };
+const courtFacet: RecordFacet = { key: 'court', label: 'Court', of: (record, item) => [shortCourt((record && caseCourtName(record)) ?? item.detail)] };
 
 /** A reported decision's citation, such as "573 U.S. 782". */
 const reportCitation = (record: SourceRecord | undefined) => {
@@ -358,7 +359,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'tribal-constitutions',
 		lead: 'Native nations’ constitutions, charters and their amendments',
 		itemName: 'constitution',
-		findHint: 'Find a constitution: a nation (Navajo) or words (amendment)',
+		findHint: 'Find a constitution: a nation (Hopi) or words (amendment)',
 		facets: [
 			nationFacet,
 			nationStateFacet,
@@ -508,7 +509,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'federal-acknowledgment',
 		lead: 'The Interior Department’s findings and decisions on petitions to be acknowledged as a tribe',
 		itemName: 'decision',
-		findHint: 'Find a decision: a petitioner (Duwamish) or words (final)',
+		findHint: 'Find a decision: a petitioner (Mohegan) or words (final)',
 		facets: [{ ...nationFacet, label: 'Petitioner', key: 'petitioner', of: (record) => (record?.tribes ?? []).map((id) => nationName(id) ?? id) }, kindFacet()],
 		groupings: [{ key: 'petitioner', label: 'Petitioner', facet: 'petitioner', byName: true, detail: 'kind' }, { key: 'kind', label: 'Kind', facet: 'kind', byName: true }],
 		columns: [dateColumn, wide('kind', 'Kind')]
@@ -564,7 +565,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'commissioner-reports',
 		lead: 'Annual reports of the Commissioner of Indian Affairs',
 		itemName: 'report',
-		findHint: 'Find a report: a year (1880) or words (agencies)',
+		findHint: 'Find a report: a year (1825)',
 		facets: [decadeFacet],
 		groupings: [byDecade(), byYear],
 		columns: [dateColumn]
@@ -593,7 +594,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'indian-affairs-films',
 		lead: 'Films and sound recordings of the Bureau of Indian Affairs, held by the National Archives',
 		itemName: 'recording',
-		findHint: 'Find a recording: words (school) or a year (1940)',
+		findHint: 'Find a recording: words (school)',
 		facets: [kindFacet(), decadeFacet],
 		groupings: [{ key: 'kind', label: 'Kind', facet: 'kind', byName: true }, byDecade('kind')],
 		columns: [dateColumn, wide('kind', 'Kind')]
@@ -618,7 +619,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'floor-debate',
 		lead: 'The Congressional Record’s pages of debate on bills about Native nations and people',
 		itemName: 'debate',
-		findHint: 'Find a debate: words (Indian Child Welfare) or a citation (141 Cong. Rec.)',
+		findHint: 'Find a debate: words (tribal) or a year (2018)',
 		facets: [chamberFacet, congressFacet(), decadeFacet],
 		groupings: [{ key: 'congress', label: 'Congress', facet: 'congress', detail: 'chamber', byName: true }, byDecade('chamber'), byYear],
 		columns: [dateColumn, wide('chamber', 'Chamber')]
@@ -636,7 +637,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'committee-reports',
 		lead: 'House and Senate committee reports on bills about Native nations and people',
 		itemName: 'report',
-		findHint: 'Find a report: a number (105-339) or words (land into trust)',
+		findHint: 'Find a report: words (water rights)',
 		number: citationNumber,
 		facets: [chamberFacet, congressFacet(), committeeFacet, decadeFacet, nationFacet],
 		groupings: [{ key: 'congress', label: 'Congress', facet: 'congress', detail: 'committee', byName: true }, { key: 'committee', label: 'Committee', facet: 'committee', byName: true }, byDecade('committee')],
@@ -655,7 +656,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'congressional-research-service-reports',
 		lead: 'Congressional Research Service reports and briefs on Indian affairs',
 		itemName: 'report',
-		findHint: 'Find a report: a number (R46647) or words (McGirt)',
+		findHint: 'Find a report: a number (R46647) or words (gaming)',
 		number: citationNumber,
 		facets: [kindFacet((record) => [genreOf(record)?.replace(/^CRS /, '').replace(/^./, (letter) => letter.toUpperCase())]), decadeFacet],
 		groupings: [byYear, { key: 'kind', label: 'Kind', facet: 'kind', byName: true }],
@@ -665,7 +666,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'american-state-papers',
 		lead: 'The Indian Affairs volumes of the American State Papers',
 		itemName: 'volume',
-		findHint: 'Find a volume: words (Indian Affairs)',
+		findHint: 'Find a volume: words (American State Papers)',
 		facets: [decadeFacet],
 		groupings: [byDecade()],
 		columns: [dateColumn]
@@ -730,7 +731,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'supreme-court-cases',
 		lead: 'Cases of the Supreme Court of the United States that reach Native nations and people',
 		itemName: 'case',
-		findHint: 'Find a case: a party (Cherokee Nation) or words (jurisdiction)',
+		findHint: 'Find a case: a party (Cherokee Nation) or a year (1978)',
 		number: reportCitation,
 		facets: [
 			{ key: 'court', label: 'Court', rank: (name) => supremeCourts().findIndex((court) => court.name === name), of: (record) => [(record as (SourceRecord & { supreme_court?: { court?: string } }) | undefined)?.supreme_court?.court] },
@@ -744,7 +745,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'supreme-court-recordings',
 		lead: 'Recordings of the arguments in the Supreme Court’s cases on this site',
 		itemName: 'recording',
-		findHint: 'Find a recording: a party (Navajo Nation) or words (treaty)',
+		findHint: 'Find a recording: a party (Navajo Nation) or words (water)',
 		facets: [detailFacet('recorded-by', 'Recorded by'), decadeFacet, nationFacet],
 		groupings: [byDecade(), byYear],
 		columns: [decidedColumn, wide('recorded-by', 'Recorded by')]
@@ -753,7 +754,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'federal-court-opinions',
 		lead: 'Opinions of the lower federal courts in cases that reach Native nations, people and lands',
 		itemName: 'opinion',
-		findHint: 'Find an opinion: a party (Navajo Nation) or words (allotment)',
+		findHint: 'Find an opinion: a party (Navajo Nation) or words (gaming)',
 		facets: [courtFacet, decadeFacet, nationFacet],
 		groupings: [{ key: 'court', label: 'Court', facet: 'court', byName: true }, byDecade('court'), byYear],
 		defaultGroup: 'decade',
@@ -772,7 +773,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'state-court-opinions',
 		lead: 'Opinions of state and territorial courts in cases that reach Native nations and people',
 		itemName: 'opinion',
-		findHint: 'Find an opinion: a party (Cherokee Nation) or words (adoption)',
+		findHint: 'Find an opinion: a party (Cherokee Nation) or a state (Montana)',
 		facets: [stateFacet, { ...courtFacet, shown: 8 }, decadeFacet, nationFacet],
 		groupings: [byState('court'), byDecade('court'), byYear],
 		columns: [decidedColumn, wide('court', 'Court')]
@@ -781,7 +782,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'tribal-court-opinions',
 		lead: 'Opinions of Native nations’ own courts',
 		itemName: 'opinion',
-		findHint: 'Find an opinion: a party or words (custom)',
+		findHint: 'Find an opinion: a party or words (estate)',
 		facets: [detailFacet('court', 'Court', { shown: 8 }), decadeFacet],
 		groupings: [{ key: 'court', label: 'Court', facet: 'court', byName: true }, byDecade('court'), byYear],
 		columns: [decidedColumn, wide('court', 'Court')]
@@ -800,7 +801,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'interior-board-of-indian-appeals',
 		lead: 'Decisions of the Interior Board of Indian Appeals',
 		itemName: 'decision',
-		findHint: 'Find a decision: a party (Navajo Nation) or words (probate)',
+		findHint: 'Find a decision: a party (Navajo Nation) or words (Estate)',
 		number: reportCitation,
 		facets: [nationFacet, decadeFacet],
 		groupings: [byYear, byDecade()],
@@ -810,7 +811,7 @@ const registryCollections: RegistryBrowse[] = [
 		identifier: 'interior-board-of-land-appeals',
 		lead: 'Decisions of the Interior Board of Land Appeals that reach Native nations and people',
 		itemName: 'decision',
-		findHint: 'Find a decision: a party or words (allotment)',
+		findHint: 'Find a decision: a party or words (Alaska)',
 		number: reportCitation,
 		facets: [nationFacet, decadeFacet],
 		groupings: [byDecade(), byYear],

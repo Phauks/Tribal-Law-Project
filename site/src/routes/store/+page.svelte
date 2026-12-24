@@ -14,8 +14,8 @@
 
 	const merchandise = merchandiseOnSale();
 
-	// Prices and the buy buttons show only while copies can be ordered.
-	let open = $state(false);
+	// Nothing can be bought until ordering opens, so the cart buttons wait for the answer.
+	let open = $state<boolean | undefined>();
 	onMount(async () => {
 		open = await orderingIsOpen();
 	});
@@ -100,7 +100,9 @@
 
 	<section aria-labelledby="books">
 		<h2 id="books">Books</h2>
-		{#if !open}<div class="notice"><p>{notYetAvailable}</p></div>{/if}
+		{#if open === false}
+			<div class="notice"><p>{notYetAvailable} The prices below are estimates.</p></div>
+		{/if}
 		<ul class="items">
 			{#each standardFormats as item (item.identifier)}
 				<li class="item">
@@ -110,7 +112,7 @@
 					<div class="about">
 						<h3>{item.label}</h3>
 						<p class="muted">{item.detail}</p>
-						{#if open}<p class="price">{formatDollars(formatEstimate(item))} <span class="muted">+ shipping</span></p>{/if}
+						<p class="price">{formatDollars(formatEstimate(item))} <span class="muted">+ shipping</span></p>
 					</div>
 					{#if open}
 						<button class="icon-button buy" type="button" aria-haspopup="dialog" aria-label={`Buy the ${item.label.toLowerCase()}`} title="Buy" onclick={() => buy(item)}>
@@ -119,15 +121,13 @@
 					{/if}
 				</li>
 			{/each}
-			{#if open}
-				<li class="item special">
-					<div class="cover special-cover" aria-hidden="true"><SlidersHorizontal size={32} /></div>
-					<div class="about">
-						<h3><a href="/book">Special order</a></h3>
-						<p class="muted">Other sizes, linen, coil, paper and ink</p>
-					</div>
-				</li>
-			{/if}
+			<li class="item special">
+				<div class="cover special-cover" aria-hidden="true"><SlidersHorizontal size={32} /></div>
+				<div class="about">
+					<h3><a href="/book">Special order</a></h3>
+					<p class="muted">Other sizes, linen, coil, paper and ink</p>
+				</div>
+			</li>
 		</ul>
 	</section>
 

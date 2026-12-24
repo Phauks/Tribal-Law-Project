@@ -30,12 +30,13 @@ import { displayName, stateName } from '../nation-labels.ts';
 import { escapeHtml } from '../escape-html.ts';
 import type { FactGroup } from './justice-pages.ts';
 import { accountsOf, type AccountEntry } from './impact-accounts.ts';
-import { isoOf, nationsCiting, orderNumber, orderPresident, type LawNation } from './law-facts.ts';
+import { isoOf, nationsCiting, nationsListingTreaty, orderNumber, orderPresident, treatyStatus, type LawNation } from './law-facts.ts';
 import { isLawRecord, recordName } from './law-records.ts';
 import { boundsOfCessions, cessionsOfTreaty, treatyMapData } from './land-cessions.ts';
 import { savedCopyFor } from './markdown.ts';
 import { codeSectionDocument, recordDocument, whereToRead } from './record-document.ts';
 import { documentTypeLabel } from '../document-types.ts';
+import { treatyDates } from './president-documents.ts';
 import { presidentByKey } from './supreme-court-people.ts';
 import { partialDate } from './stories.ts';
 import type { SourceEntry } from './source-uses.ts';
@@ -275,8 +276,8 @@ function lawContent(key: string): LawPage {
 	const president = order ? orderPresident(record) : undefined;
 	const presidentPage = president && presidentByKey(president.key) ? `/presidents/${president.key}` : undefined;
 	const nationsCited = nationsCiting(key);
-	// An agency's document or notice no nation page cites yet still names its nations in the record (tribes).
-	const nationsNamed = nationsCited.length > 0 ? nationsCited : namedNations(record.tribes ?? []);
+	// An agency's document or notice no nation page cites yet still names its nations in the record (tribes), and a treaty is listed on its nations' pages.
+	const nationsNamed = nationsCited.length > 0 ? nationsCited : namedNations(record.tribes?.length ? record.tribes : named.what === 'Treaty' ? nationsListingTreaty(record) : []);
 	const ceded = cessionsOfTreaty(key);
 	const cededBounds = boundsOfCessions(ceded);
 	const glance: FactGroup[] = [
@@ -290,6 +291,7 @@ function lawContent(key: string): LawPage {
 		{ field: 'number', label: 'Number', items: number ? [{ text: number }] : [] },
 		// A chapter of the Code is dated by the edition it was read from, not enacted on one day.
 		{ field: 'date', label: /^usc-\d+-chapter-/.test(key) ? 'Edition' : (record.citation as { genre?: string }).genre === 'Hearing' ? 'Held' : (dateLabels[record.kind] ?? 'Date'), items: date ? [{ text: date }] : [] },
+		...(named.what === 'Treaty' ? treatyStatus((record as SourceRecord & { notes?: string }).notes, treatyDates().treaties.find((entry) => entry.key === key)) : []),
 		{ field: 'president', label: 'President', items: president ? [{ text: president.name, link: presidentPage }] : [] },
 		{ field: 'citation', label: 'Citation', items: citation ? [{ text: citation }] : [] },
 		// Each cession opens on the Map page at its year; Royce's map sheets open in the image viewer.
