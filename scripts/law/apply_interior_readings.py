@@ -209,7 +209,7 @@ def main() -> None:
             for field, value in record.items():
                 if field == "nations_in_case":
                     continue
-                if field == "topics":
+                if field in ("topics", "access") and "tribes" not in placed:
                     placed["tribes"] = [entry["nation"] for entry in named]
                     if record["kind"] == "federal-case":
                         placed["nations_in_case"] = {"checked": CHECKED, "named": named}
