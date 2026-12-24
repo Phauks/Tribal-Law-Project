@@ -56,7 +56,11 @@
 		message = '';
 	});
 
+	const argumentPage = /^\/cases\/[^/]+\/argument\/[^/]+$/;
+
 	function pageTitle(): string {
+		// An argument's heading is its case's name alone, so its citation takes the browser title, which says it is the argument and when.
+		if (argumentPage.test(page.url.pathname)) return document.title.split(' · ')[0];
 		const heading = document.querySelector('#main-content h1')?.textContent?.replace(/\s+/g, ' ').trim();
 		return heading || document.title.split(' · ')[0];
 	}
@@ -67,9 +71,11 @@
 
 	// A case or law page cites the case or law first, from its record.
 	const record = $derived.by((): (CitedRecord & { heading: string }) | undefined => {
-		const data = page.data as { name?: unknown; citation?: unknown; reference?: CitedRecord['reference']; kind?: unknown };
+		const data = page.data as { name?: unknown; heading?: unknown; citation?: unknown; reference?: CitedRecord['reference']; kind?: unknown };
 		if (typeof data.name !== 'string' || typeof data.citation !== 'string' || !data.citation) return undefined;
 		if (/^\/cases\/[^/]+$/.test(page.url.pathname)) return { heading: 'The case', kind: 'case', name: data.name, citation: data.citation, reference: data.reference };
+		// A section of the U.S. Code: its own citation, "25 U.S.C. § 1911 (2024)", with its heading as its name.
+		if (/^\/laws\/usc-25\/[^/]+$/.test(page.url.pathname)) return { heading: 'The section', kind: 'law', name: typeof data.heading === 'string' ? data.heading : data.name, citation: data.citation };
 		if (/^\/laws\/[^/]+$/.test(page.url.pathname)) {
 			return { heading: data.kind === 'intergovernmental-agreement' ? 'The treaty' : 'The law', kind: 'law', name: data.name, citation: data.citation, lawKind: typeof data.kind === 'string' ? data.kind : undefined };
 		}
