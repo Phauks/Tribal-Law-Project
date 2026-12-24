@@ -38,8 +38,9 @@
 	const trailing = $derived(view.columns.filter((column) => column.key !== 'number' && column.key !== 'date'));
 	const columnCount = $derived(view.columns.length + 1);
 	const grouped = $derived(view.groupings.find((grouping) => grouping.chosen)?.key !== 'none');
-	const sort = $derived(view.sorts.find((candidate) => candidate.chosen)!);
-	const otherSort = $derived(view.sorts.find((candidate) => !candidate.chosen)!);
+	// A list in section order has no other order to choose, and no date column.
+	const sort = $derived(view.sorts.find((candidate) => candidate.chosen));
+	const otherSort = $derived(view.sorts.find((candidate) => !candidate.chosen));
 
 	// The fold buttons are drawn only once this component is running, as the
 	// Download menu's is (DownloadMenu.svelte). The table shows before the
@@ -85,14 +86,14 @@
 				{/each}
 			</ul>
 		</div>
-		<details class="sort">
+		{#if sort}<details class="sort">
 			<summary><span class="visually-hidden">Order: </span>{sort.label}<ChevronDown size={16} aria-hidden="true" /></summary>
 			<ul>
 				{#each view.sorts as choice (choice.key)}
 					<li><a href={choice.href} aria-current={choice.chosen ? 'true' : undefined} data-sveltekit-reset="false">{choice.label}</a></li>
 				{/each}
 			</ul>
-		</details>
+		</details>{/if}
 	</div>
 
 	<p class="showing">
@@ -112,7 +113,7 @@
 					<tr>
 						{#each leading as column (column.key)}
 							<th scope="col" class={column.key}>
-								{#if column.key === 'date'}
+								{#if column.key === 'date' && sort && otherSort}
 									<a class="sort-header" href={otherSort.href} data-sveltekit-reset="false" aria-label="Date, {sort.label.toLocaleLowerCase('en-US')}; show {otherSort.label.toLocaleLowerCase('en-US')}"
 										>{column.label}{#if sort.key === 'newest'}<ArrowDown size={14} aria-hidden="true" />{:else}<ArrowUp size={14} aria-hidden="true" />{/if}</a
 									>

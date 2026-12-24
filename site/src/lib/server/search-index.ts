@@ -195,7 +195,9 @@ export function collectionSearch(): { entries: SearchEntry[]; reached: Set<strin
 			const named = item.citation ? `${item.citation}. ${item.title}` : item.title;
 			const known = item.key && !item.citation && (group === 'law' || link !== item.href) ? recordName(item.key).name : named;
 			// "Act of Dec. 9, 1999" and a state section's bare number say less than the full title, so each is only another name.
-			const title = known.startsWith('Act of ') || named.startsWith(known) ? named : known;
+			// A statute's list title is its known name, then its official title (collections.ts): the result is headed by the name alone.
+			const nameFirst = collection.identifier === 'federal-statutes' && named.startsWith(`${known}: `);
+			const title = known.startsWith('Act of ') || (named.startsWith(known) && !nameFirst) ? named : known;
 			// ...by its name alone, and by its citation and public law number.
 			const cited = item.key ? citationsOf(sources().get(item.key)) : undefined;
 			const also = [...new Set([...(named.startsWith(known) ? [] : [known]), named, ...(item.citation ? [item.title] : []), ...(cited?.names ?? [])])].filter((name) => name !== title);

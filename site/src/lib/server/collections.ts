@@ -34,10 +34,12 @@ import { isNativeNation, recognitionStatus } from './recognition-status.ts';
 import type { Holding } from '../holding.ts';
 import { dataChartList, dataChartTrail } from '../data-chart-list.ts';
 import { landCessions, royceSheets } from './land-cessions.ts';
+import { nationsListingTreaty } from './law-facts.ts';
 import { historicMapScans } from './historic-map-scans.ts';
 import type { ResultGroup } from '../search-everything.ts';
 import { allSections } from './title-25-sections.ts';
-import { isLawRecord, recordPageLink } from './law-records.ts';
+import { isLawRecord, knownName, recordPageLink } from './law-records.ts';
+import { savedCopyFor } from './markdown.ts';
 import { nationsInPrograms, programSummaries } from './federal-programs.ts';
 import { federalProgramPage } from '../federal-programs.ts';
 import { familyPath, languageFamilies, languages } from './languages.ts';
@@ -188,11 +190,18 @@ function copiesIndexed() {
 	return copyIndexes;
 }
 
-/** The copies of a source record: those that name it, and the one of the address it cites. */
+/**
+ * The copies of a source record: those that name it, and the one of the
+ * address it cites, else the copy its own page shows (savedCopyFor), which
+ * can be found by the official report or the file's SHA-256 alone. Without
+ * that, 2,697 of 2,900 statutes counted as having no copy while their pages
+ * showed one.
+ */
 function copiesOfRecord(record: SourceRecord, linked: PublicCopy | undefined): PublicCopy[] {
 	const copies = new Map((copiesIndexed().byRecord.get(record.key) ?? []).map((copy) => [copy.key, copy]));
 	if (linked) copies.set(linked.key, linked);
-	return [...copies.values()];
+	const shown = copies.size === 0 ? savedCopyFor(record) : undefined;
+	return shown ? [shown] : [...copies.values()];
 }
 
 /** Every copy that names a nation. */
@@ -305,9 +314,30 @@ function sourcesOfKind(kinds: string[], detail?: (record: SourceRecord) => strin
 			.map((record) => sourceItem(record, detail?.(record)));
 }
 
-/** Treaties and the agreements ratified like them, cited as treaties whatever their kind. */
+/**
+ * Treaties and the agreements ratified like them, cited as treaties whatever
+ * their kind, each with its nations: the ones its record names, and the ones
+ * whose own pages list it. Few records name any, so the list's Nation filter
+ * had 14 of 695.
+ */
 function treaties(): CollectionItem[] {
-	return [...sources().values()].filter((record) => typeOf(record) === 'treaty').map((record) => sourceItem(record, tribesOf(record)));
+	const name = nationNameOf();
+	return [...sources().values()]
+		.filter((record) => typeOf(record) === 'treaty')
+		.map((record) => sourceItem(record, [...new Set([...(record.tribes ?? []), ...nationsListingTreaty(record)])].map(name).join('; ') || undefined));
+}
+
+/**
+ * Acts of Congress, each with the name it is known by before its official
+ * title, so the list and its find box have "Public Law 280" as well as "An
+ * Act To confer jurisdiction on the States of California, Minnesota ...".
+ */
+function statutes(): CollectionItem[] {
+	return sourcesOfKind(['federal-statute'])().map((item) => {
+		const record = item.key ? sources().get(item.key) : undefined;
+		const known = record && knownName(record);
+		return known && !item.title.toLocaleLowerCase('en-US').includes(known.toLocaleLowerCase('en-US')) ? { ...item, title: `${known}: ${item.title}` } : item;
+	});
 }
 
 /**
@@ -766,7 +796,7 @@ export const collections: Collection[] = [
 
 	// Federal law
 	{ identifier: 'treaties', search: { group: 'law', label: 'Treaty' }, title: 'Treaties and Agreements', group: 'Federal law', detailHeader: 'Nation', items: treaties },
-	{ identifier: 'federal-statutes', search: { group: 'law', label: 'Statute' }, title: 'Statutes', group: 'Federal law', sourceKinds: ['federal-statute'], items: sourcesOfKind(['federal-statute']) },
+	{ identifier: 'federal-statutes', search: { group: 'law', label: 'Statute' }, title: 'Statutes', group: 'Federal law', sourceKinds: ['federal-statute'], items: statutes },
 	{ identifier: 'federal-regulations', search: { group: 'law', label: 'Regulation' }, title: 'Regulations', group: 'Federal law', sourceKinds: ['federal-regulation'], items: sourcesOfKind(['federal-regulation']) },
 	// Each section in force of Title 25 of the Code and of 25 C.F.R., listed on its chapter's or part's page (title-25-sections.ts).
 	{ identifier: 'united-states-code-sections', list: '/laws/usc-25', search: { group: 'law', label: 'U.S. Code section' }, title: 'U.S. Code Sections (Title 25)', group: 'Federal law', detailHeader: 'Chapter', items: () => allSections('code'), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'chapter', 'chapters')}`] },

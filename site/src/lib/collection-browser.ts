@@ -118,7 +118,7 @@ const showParameter = 'show';
 export function choicesOf(collection: BrowseCollection, parameters: URLSearchParams): Choices {
 	const filters: Record<string, string[]> = {};
 	for (const facet of collection.facets) {
-		const chosen = parameters.getAll(facet.key).filter((value) => value in facet.values);
+		const chosen = parameters.getAll(facet.key).filter((value) => valueName(facet, value) !== undefined);
 		if (chosen.length > 0) filters[facet.key] = [...new Set(chosen)];
 	}
 	const group = parameters.get(groupParameter);
@@ -151,14 +151,52 @@ function listChoices(collection: BrowseCollection, choices: Choices): Choices {
 	return { ...choices, group: collection.defaultGroup, more: [], show: collection.pageSize };
 }
 
-/** The words of a find, each of which an item's title or number must hold. */
-function findWords(find: string): string[] {
-	return find.toLocaleLowerCase('en-US').split(/\s+/).filter(Boolean);
+/**
+ * The value of the Nation filter for items whose record names no nation. Most
+ * lists have a nation on only some of their items, so the counts of the named
+ * ones read as totals they are not ("Cherokee Nation 2" of 695 treaties).
+ */
+const notRecorded = 'not-recorded';
+
+/** An item's values of one filter; an item with no nation has the value that says so. */
+function valuesOf(item: BrowseItem, key: string): string[] {
+	return item.values[key] ?? (key === 'nation' ? [notRecorded] : []);
 }
 
-function matchesFind(item: BrowseItem, words: string[]): boolean {
+/** A filter value's name, or nothing for a value the filter does not have. */
+function valueName(facet: BrowseFacet, value: string): string | undefined {
+	if (value in facet.values) return facet.values[value];
+	return facet.key === 'nation' && value === notRecorded ? 'Nation not recorded' : undefined;
+}
+
+/** The words of a find, each of which an item must hold. "Pub. L. 83-280" and "P.L. 280" are read as the number, as the lists print it. */
+function findWords(find: string): string[] {
+	return find
+		.toLocaleLowerCase('en-US')
+		.replace(/\b(?:pub\.?\s*l\.?|p\.\s?l\.|pl)\s*(?:no\.\s*)?(?=\d)/g, '')
+		.split(/\s+/)
+		.filter(Boolean);
+}
+
+/** Filters whose names a find leaves out: a decade ("1880s") would answer for every year in it, and a kind ("Notices") for most of a list. */
+const notFound = new Set(['decade', 'kind']);
+
+const searchTexts = new WeakMap<BrowseItem, string>();
+
+/** What a find looks in: an item's number, title and year, and the names its filters give it, such as its nation, court or committee. */
+function searchText(collection: BrowseCollection, item: BrowseItem): string {
+	let text = searchTexts.get(item);
+	if (text === undefined) {
+		const names = collection.facets.flatMap((facet) => (notFound.has(facet.key) ? [] : (item.values[facet.key] ?? []).map((value) => facet.values[value] ?? '')));
+		text = [item.number ?? '', item.title, item.date?.slice(0, 4) ?? '', ...names].join(' ').toLocaleLowerCase('en-US');
+		searchTexts.set(item, text);
+	}
+	return text;
+}
+
+function matchesFind(collection: BrowseCollection, item: BrowseItem, words: string[]): boolean {
 	if (words.length === 0) return true;
-	const text = `${item.number ?? ''} ${item.title}`.toLocaleLowerCase('en-US');
+	const text = searchText(collection, item);
 	return words.every((word) => text.includes(word));
 }
 
@@ -166,7 +204,7 @@ function matchesFind(item: BrowseItem, words: string[]): boolean {
 function matchesFilters(item: BrowseItem, filters: Record<string, string[]>, except?: string): boolean {
 	for (const [key, chosen] of Object.entries(filters)) {
 		if (key === except) continue;
-		const values = item.values[key] ?? [];
+		const values = valuesOf(item, key);
 		if (!chosen.some((value) => values.includes(value))) return false;
 	}
 	return true;
@@ -182,6 +220,21 @@ function sorted(items: BrowseItem[], sort: Choices['sort']): BrowseItem[] {
 	});
 }
 
+/** Law in force, such as a state's statutes: in the order of its section numbers, which its titles begin with. */
+function inSectionOrder(items: BrowseItem[]): BrowseItem[] {
+	return [...items].sort((first, second) => (first.number ?? '').localeCompare(second.number ?? '', 'en-US', { numeric: true }) || first.title.localeCompare(second.title, 'en-US', { numeric: true }));
+}
+
+/**
+ * Whether a list is put in section order: one with no date column. By date,
+ * a state's sections stood in an order the page did not show and no reader
+ * could look through. Grouped by year, it keeps the order of its years.
+ */
+function sectionOrdered(collection: BrowseCollection, choices: Choices): boolean {
+	const grouping = collection.groupings.find((candidate) => candidate.key === choices.group);
+	return !collection.columns.some((column) => column.key === 'date') && !(grouping && !grouping.byName);
+}
+
 /** The name of the group an item is listed under. */
 function groupName(collection: BrowseCollection, grouping: BrowseGrouping | undefined, item: BrowseItem): string {
 	if (!grouping) return '';
@@ -193,10 +246,8 @@ function groupName(collection: BrowseCollection, grouping: BrowseGrouping | unde
 /** The items a set of choices lists, in order. */
 export function listed(collection: BrowseCollection, choices: Choices): BrowseItem[] {
 	const words = findWords(choices.find);
-	const items = sorted(
-		collection.items.filter((item) => matchesFilters(item, choices.filters) && matchesFind(item, words)),
-		choices.sort
-	);
+	const found = collection.items.filter((item) => matchesFilters(item, choices.filters) && matchesFind(collection, item, words));
+	const items = sectionOrdered(collection, choices) ? inSectionOrder(found) : sorted(found, choices.sort);
 	const grouping = collection.groupings.find((candidate) => candidate.key === choices.group);
 	if (!grouping?.byName) return items;
 	// Each group whole, in the order of its name, or of its filter's values when it gives them (a Congress, newest first), the items without a value last; date order within it (the sort is stable).
@@ -269,6 +320,7 @@ export interface BrowseView {
 	chips: { label: string; href: string }[];
 	clear?: string;
 	groupings: { key: string; label: string; href: string; chosen: boolean }[];
+	/** None for a list in section order. */
 	sorts: { key: Choices['sort']; label: string; href: string; chosen: boolean }[];
 	columns: BrowseColumn[];
 	groups: BrowseGroup[];
@@ -326,7 +378,7 @@ function itemHref(collection: BrowseCollection, item: BrowseItem, choices?: Choi
 export function browseView(collection: BrowseCollection, parameters: URLSearchParams): BrowseView {
 	const choices = choicesOf(collection, parameters);
 	const words = findWords(choices.find);
-	const found = collection.items.filter((item) => matchesFind(item, words));
+	const found = collection.items.filter((item) => matchesFind(collection, item, words));
 	const list = listed(collection, choices);
 	const with_ = (change: Partial<Choices>) => addressOf(collection, { ...choices, show: collection.pageSize, ...change });
 
@@ -335,20 +387,21 @@ export function browseView(collection: BrowseCollection, parameters: URLSearchPa
 		const counts = new Map<string, number>();
 		for (const item of found) {
 			if (!matchesFilters(item, choices.filters, facet.key)) continue;
-			for (const value of item.values[facet.key] ?? []) counts.set(value, (counts.get(value) ?? 0) + 1);
+			for (const value of valuesOf(item, facet.key)) counts.set(value, (counts.get(value) ?? 0) + 1);
 		}
 		const chosen = choices.filters[facet.key] ?? [];
 		const values = Object.keys(facet.values).filter((value) => counts.has(value) || chosen.includes(value));
 		if (facet.order === 'count') values.sort((first, second) => (counts.get(second) ?? 0) - (counts.get(first) ?? 0) || facet.values[first].localeCompare(facet.values[second]));
 		else if (facet.order === 'newest') values.sort((first, second) => second.localeCompare(first));
+		if (counts.size > 1 && (counts.has(notRecorded) || chosen.includes(notRecorded))) values.push(notRecorded);
 		const options = values.map((value) => {
 			const isChosen = chosen.includes(value);
 			const next = isChosen ? chosen.filter((other) => other !== value) : [...chosen, value];
-			return { value, label: facet.values[value], count: counts.get(value) ?? 0, chosen: isChosen, href: with_({ filters: { ...choices.filters, [facet.key]: next } }) };
+			return { value, label: valueName(facet, value) ?? value, count: counts.get(value) ?? 0, chosen: isChosen, href: with_({ filters: { ...choices.filters, [facet.key]: next } }) };
 		});
 		const showAll = choices.more.includes(facet.key);
-		// Chosen values always show, even past the first few.
-		const shown = showAll ? options : options.filter((option, index) => index < facet.shown || option.chosen);
+		// Chosen values always show, even past the first few, and so does the count of items with no nation.
+		const shown = showAll ? options : options.filter((option, index) => index < facet.shown || option.chosen || option.value === notRecorded);
 		const hidden = options.length - shown.length;
 		return {
 			key: facet.key,
@@ -361,7 +414,7 @@ export function browseView(collection: BrowseCollection, parameters: URLSearchPa
 
 	const chips = collection.facets.flatMap((facet) =>
 		(choices.filters[facet.key] ?? []).map((value) => ({
-			label: facet.values[value],
+			label: valueName(facet, value) ?? value,
 			href: with_({ filters: { ...choices.filters, [facet.key]: (choices.filters[facet.key] ?? []).filter((other) => other !== value) } })
 		}))
 	);
@@ -406,7 +459,8 @@ export function browseView(collection: BrowseCollection, parameters: URLSearchPa
 		title: collection.title,
 		path: collection.path,
 		lead: collection.lead,
-		years: yearsOf(collection.items),
+		// Law in force is dated by each section's last change, which is not the years of the list.
+		years: collection.columns.some((column) => column.key === 'date') ? yearsOf(collection.items) : undefined,
 		itemName: collection.itemName,
 		findHint: collection.findHint,
 		find: choices.find,
@@ -421,11 +475,11 @@ export function browseView(collection: BrowseCollection, parameters: URLSearchPa
 			href: with_({ group: candidate.key }),
 			chosen: candidate.key === choices.group
 		})),
-		sorts: (['newest', 'oldest'] as const).map((key) => ({ key, label: key === 'newest' ? 'Newest first' : 'Oldest first', href: with_({ sort: key }), chosen: key === choices.sort })),
+		sorts: sectionOrdered(collection, choices) ? [] : (['newest', 'oldest'] as const).map((key) => ({ key, label: key === 'newest' ? 'Newest first' : 'Oldest first', href: with_({ sort: key }), chosen: key === choices.sort })),
 		columns,
 		groups,
 		more: left > 0 ? { label: `Show ${Math.min(left, collection.pageSize).toLocaleString('en-US')} more of ${left.toLocaleString('en-US')}`, href: addressOf(collection, { ...choices, show: choices.show + collection.pageSize }) } : undefined,
-		focus: focus ? focus.facet.values[focus.value] : undefined,
+		focus: focus ? valueName(focus.facet, focus.value) : undefined,
 		kept
 	};
 }
@@ -512,7 +566,7 @@ export function itemPlace(collection: BrowseCollection, key: string, parameters:
 	const nearby = list.slice(from, from + around).map((other) => ({ number: other.number, label: itemLabel(other), link: other === item ? `${collection.itemPath}/${encodeURIComponent(other.key)}` : link(other) }));
 	const listHref = addressOf(collection, choices);
 	return {
-		label: focus ? focus.facet.values[focus.value] : collection.title,
+		label: (focus && valueName(focus.facet, focus.value)) ?? collection.title,
 		href: listHref,
 		position: index + 1,
 		total: list.length,
@@ -520,6 +574,6 @@ export function itemPlace(collection: BrowseCollection, key: string, parameters:
 		next: index < list.length - 1 ? { label: name(list[index + 1]), href: link(list[index + 1]) } : undefined,
 		nearby,
 		notShown: list.length - nearby.length,
-		focus: focus ? { label: focus.facet.values[focus.value], href: listHref } : undefined
+		focus: focus ? { label: valueName(focus.facet, focus.value) ?? focus.value, href: listHref } : undefined
 	};
 }
