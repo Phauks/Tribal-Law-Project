@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- comanche-nation
+- kiowa-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: comanche-nation
+    named_as: Comanche Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 8 times; not yet checked.
+  - nation: kiowa-tribe
+    named_as: KCA reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 6 times; not yet checked.
 access:
   open: true
   pull_from:

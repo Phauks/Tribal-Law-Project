@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-chehalis-reservation
+- quinault-indian-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: confederated-tribes-of-the-chehalis-reservation
+    named_as: Chehalis Tribe
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: quinault-indian-nation
+    named_as: Quinault Indian Nation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 54 times; not yet checked.
 access:
   open: true
   pull_from:

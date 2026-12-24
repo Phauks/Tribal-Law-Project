@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-umatilla-indian-reservation
+- nez-perce-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: confederated-tribes-of-the-umatilla-indian-reservation
+    named_as: Umatilla Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 8 times; not yet checked.
+  - nation: nez-perce-tribe
+    named_as: Nez Perce
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 4 times; not yet checked.
 access:
   open: true
   pull_from:

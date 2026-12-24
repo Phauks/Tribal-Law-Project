@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- citizen-potawatomi-nation
+- absentee-shawnee-tribe-of-indians-of-oklahoma
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: citizen-potawatomi-nation
+    named_as: Citizen Band
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: absentee-shawnee-tribe-of-indians-of-oklahoma
+    named_as: Absentee-Shawnee Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 68 times; not yet checked.
 access:
   open: true
   pull_from:
