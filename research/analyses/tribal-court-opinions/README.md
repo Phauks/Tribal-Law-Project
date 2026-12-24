@@ -88,4 +88,4 @@ On the third, fourth, sixth and seventh questions, the opinions give a drafter f
 - **The reading.** Claude, an AI model, read every opinion in full and filled in the same form for each. A script checked every quotation in these sections word for word against our copies. Separate AI readers then checked about 1,000 statements against the opinions and found about 270 problems, which were corrected. No lawyer has reviewed the work.
 - **The counts.** They depend on how the readers classified each opinion. Statements that no opinion says something rest on the reading notes and word searches, and could miss a passage.
 - **Current law.** The study does not check whether a statute, rule or constitution has changed since an opinion was issued.
-- **Privacy.** Opinions about children, families and protected people are cited by volume and page without the case title.
+- **Privacy.** Opinions about children and protected people, and many family cases, are cited by volume and page without the case title.
