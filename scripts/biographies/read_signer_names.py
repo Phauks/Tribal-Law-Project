@@ -31,7 +31,7 @@ Decisions made by eye are in research/biographies/2026-12-23/signer-name-hand-ch
 
 Usage: python3 scripts/biographies/read_signer_names.py <step> --work DIR
 """
-import argparse, collections, csv, difflib, functools, json, os, re, subprocess, sys, unicodedata
+import argparse, collections, csv, difflib, functools, json, os, re, shutil, subprocess, sys, unicodedata
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
@@ -306,7 +306,7 @@ def vote(work):
     stay_out = {*hand['not_signers'], *hand['wrong_treaty']}
     counts, rows = collections.Counter(), []
     for row in votes(work):
-        if row['index'] in hand['wrong_treaty']:
+        if row['index'] in hand['wrong_treaty'] or signers[row['index']].get('source') == 'read by eye':
             continue
         seen = by_eye.get((row['index'], row['field']))
         status = row['status'] if seen is None else 'read by eye'
@@ -429,16 +429,22 @@ def apply(work):
         signers[index]['ok'] = False
     for index, page in hand['pages'].items():
         signers[int(index)]['page'] = page
+    headings = collections.defaultdict(dict)  # biography source -> the misread name of a nation or town -> the right one
+    for row in hand['nations']:
+        for signer in signers:
+            if signer['key'] == row['key'] and signer['nation'] == row['read']:
+                signer['first_nation'], signer['nation'] = signer['nation'], row['name']
+        headings[keymap.get(row['key'], row['key'])][row['read']] = row['name']
     listed = {(signer['key'], signer['page'], signer['printed']) for signer in signers}
     signers += [{**signer, 'label': None, 'ok': True, 'source': 'read by eye'} for signer in hand['added'] if (signer['key'], signer['page'], signer['printed']) not in listed]
     changes = []  # treaty source key, statutes page, recorded, corrected
     for (index, field), name in sorted(fixed.items()):
         signer = signers[index]
-        if signer[field] == name:
+        first = signer.get(f'first_{field}', signer[field])
+        if first == name:
             continue
-        changes.append((signer['key'], keymap.get(signer['key'], signer['key']), signer['page'], signer[field], name))
-        signer.setdefault(f'first_{field}', signer[field])
-        signer[field] = name
+        changes.append((signer['key'], keymap.get(signer['key'], signer['key']), signer['page'], first, name))
+        signer[f'first_{field}'], signer[field] = first, name
     SIGNERS.write_text(json.dumps(signers, indent=0, ensure_ascii=False) + '\n', encoding='utf-8')
     # The biography pages: a name changes where the page cites the treaty it was misread from.
     folder, moved, touched, kept = REPO / 'content/biographies', [], set(), []
@@ -447,10 +453,17 @@ def apply(work):
         by_source[source][display(old)] = display(new)
     for path in sorted(folder.glob('*.yaml')):
         text = path.read_text(encoding='utf-8')
-        if not any(source in text for source in by_source):
+        if not any(source in text for source in [*by_source, *headings]):
             continue
         page = yaml.safe_load(text)
         sources = {event.get('source') for event in page.get('events', [])}
+        for old, new in [pair for source in sources & set(headings) for pair in headings[source].items()]:
+            page['lead'] = page['lead'].replace(old, new)
+            for entry in [*page.get('events', []), *page.get('nations', [])]:
+                if headings.get(entry.get('source'), {}).get(old) == new:
+                    for field in ('text', 'named_as'):
+                        if field in entry:
+                            entry[field] = entry[field].replace(old, new)
         before = page['name']
         for source in sources & set(by_source):
             page['name'] = by_source[source].get(page['name'], page['name'])
@@ -487,11 +500,14 @@ def apply(work):
 
 def texts(work, changes):
     """The treaty texts with the corrected names in them, for `store`. A name is replaced on its own page only."""
-    (work / 'texts').mkdir(exist_ok=True)
+    shutil.rmtree(work / 'texts', ignore_errors=True)
+    (work / 'texts').mkdir()
     where = {(page['key'], page['statutes_page']): page for page in load(work / 'pages.json')}
     by_scan, missed = collections.defaultdict(list), []
     for key, _, page, old, new in changes:
-        by_scan[where[key, page]['scan']].append((where[key, page]['page'], old, new))
+        # An English form listed without the "or" or the band's name before it is right in the text as it stands.
+        if not (loose(new) in loose(old) and len(loose(old)) - len(loose(new)) > 1) and likeness(old, new) > 0.6:
+            by_scan[where[key, page]['scan']].append((where[key, page]['page'], old, new))
     for scan in sorted({page['scan'] for page in where.values()}):
         served = text_of(work, scan)
         found = served.split('\f')

@@ -21,7 +21,7 @@ from matching import core, phon, eng, fams, tagfam  # noqa: E402
 
 repo = sys.argv[1]
 WINDOW = 30
-CHECKED = '2026-11-26'
+CHECKED = '2026-12-24'
 WORDS = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}
 MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
 # Christian names and titles many signers shared, left out as make_treaty_records.py leaves them out.
@@ -89,7 +89,14 @@ for r in rows:
     mentions.append(dict(r, i=len(mentions), year=int(t['date_signed'][:4]), fam=(gf & tf) or gf or tf, core=core(r['printed']), phon=phon(r['printed']), eng=eng(r['english']) if r['english'] else None))
 
 
+# Signers known to be other people than the earlier signers of the same name and nation, and the year the earlier one
+# died: Black Fox, principal chief of the Cherokees, and the Mdewakanton chief Wabasha (the second of that name).
+APART = {('treaty-with-the-western-cherokee-1828-0288', 'Black Fox'): 1811, ('treaty-with-the-sioux-mdewakanton-and-wahpakoota-bands-1851-0591', 'Wa-pa-sha'): 1836}
+
+
 def compatible(a, b):
+    if any(other['year'] < APART.get((one['key'], one['printed']), 0) for one, other in ((a, b), (b, a))):
+        return False
     return a['key'] != b['key'] and abs(a['year'] - b['year']) <= WINDOW and bool(a['fam'] & b['fam'])
 
 
@@ -164,7 +171,7 @@ def describe(m):
 
 def ident(m):
     """How the decisions below name a signer line: by the name first recorded, which read_signer_names.py may since have corrected."""
-    return f"{m['key']}|{m['nation']}|{m.get('first_printed', m['printed'])}"
+    return f"{m['key']}|{m.get('first_nation', m['nation'])}|{m.get('first_printed', m['printed'])}"
 
 
 # Decisions on the review list (Trevor, Nov. 26, 2026: "use best effort for treaty signers"): each pair was read by

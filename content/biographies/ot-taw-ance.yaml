@@ -2,6 +2,11 @@ key: ot-taw-ance
 name: Ot-taw-ance
 lead: Chief of the Saginaw Bands, as listed in the Treaty with the Chippewa of Saginaw, etc., 1855.
 living: false
+names:
+- name: Ott taw wance
+  note: as the Treaty with the Chippewa, 1842 prints it
+  source: treaty-with-the-chippewa-1842
+  where: 7 Stat. 593
 nations:
 - nation: saginaw-chippewa-indian-tribe-of-michigan
   named_as: Saginaw Bands
@@ -9,8 +14,12 @@ nations:
   where: 11 Stat. 635
 cases: []
 events:
+- when: Oct. 4, 1842
+  text: Signed the Treaty with the Chippewa, 1842, for the Red Ceder Lake, listed as 2d chief.
+  source: treaty-with-the-chippewa-1842
+  where: 7 Stat. 593
 - when: Aug. 2, 1855
   text: Signed the Treaty with the Chippewa of Saginaw, etc., 1855, for the Saginaw Bands, listed as chief.
   source: treaty-with-the-chippewa-of-saginaw-etc-1855
   where: 11 Stat. 635
-checked: '2026-11-27'
+checked: '2026-12-24'
