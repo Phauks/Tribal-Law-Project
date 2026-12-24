@@ -15,7 +15,9 @@ The usual command, after files are added to the bucket:
 
   update    List the bucket, download only the files the published library
             has not read, read them, rebuild and publish. It does nothing
-            when there are no new files, so it is safe to run on a schedule.
+            when there are no new files and none to take out, so it is safe to
+            run on a schedule. Files held back from readers (WITHHELD_RIGHTS)
+            are left out, and leave the library if an earlier build read them.
             Add --ocr to read scanned pages of the new files. New files are
             read in batches (--batch-gigabytes, default 4): each batch is
             downloaded, read and deleted before the next, so the work folder
@@ -129,6 +131,12 @@ SKIPPED_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".
 # A fetch record next to a saved Tribal law page ({"link": ..., "status": ...})
 # is metadata, not text.
 METADATA_JSON = re.compile(r"^tribal-law/documents/[0-9a-f]+\.json$")
+
+# The rights notes of files held back from readers, as redact_opinions.py and
+# withhold_copies.py write them in research/capture-index-overrides.json. The
+# library leaves these files out until the note is gone, unlike other private
+# copies (redistribution "no"), whose text writers may search.
+WITHHELD_RIGHTS = ("Held back for a privacy review", "Not served until a replacement copy is ready.")
 
 # A page with fewer characters than this has no usable text layer.
 EMPTY_PAGE_CHARACTERS = 40
@@ -612,6 +620,13 @@ def load_capture_index() -> dict[str, dict]:
     return {row["key"]: row for row in capture_index.read_rows()}
 
 
+def withheld_keys(captures: dict[str, dict]) -> set[str]:
+    """The files the library leaves out: those whose rights note says they
+    are held back, and the text extracts made from them."""
+    held = {key for key, row in captures.items() if (row.get("rights") or "").startswith(WITHHELD_RIGHTS)}
+    return held | {key for key, row in captures.items() if row.get("derived_from") in held}
+
+
 def known_files(work: Path) -> dict[tuple[str, int], str]:
     """The files an earlier library read, as (key, bytes) -> SHA-256, from
     the copy of the library in the work folder."""
@@ -696,7 +711,7 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
     read instead, but only once the other file has been read: until then the
     extract is the document's only text, so it stays a document of its own.
     (On Dec. 3, 2026, folding extracts of unread files dropped 1,185
-    documents from the library.)"""
+    documents from the library.) Files held back from readers are left out."""
     listing_file = work / "bucket-listing.json"
     if not listing_file.exists():
         sys.exit("No bucket listing in the work folder: run sync or update first.")
@@ -705,10 +720,11 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
     known = known_files(work)
     read_earlier = read_file_hashes(work)
     objects_folder = work / "objects"
+    withheld = withheld_keys(captures)
     files = []
     for item in listing:
         key, size = item["key"], item["bytes"]
-        if not wanted(key):
+        if not wanted(key) or key in withheld:
             continue
         path = objects_folder / key
         path = path if path.is_file() and path.stat().st_size == size else None
@@ -1573,7 +1589,8 @@ def rebuild_and_publish(arguments) -> None:
 
 def command_update(arguments) -> None:
     """List the bucket, read only the files no published library has read,
-    rebuild and publish. Does nothing when the bucket has no new files.
+    rebuild and publish. Does nothing when the bucket has no new files and
+    the published library holds no file held back from readers since.
 
     New files are read in batches of about --batch-gigabytes: each batch is
     downloaded, read into the cache and deleted before the next, so the work
@@ -1595,9 +1612,13 @@ def command_update(arguments) -> None:
         known.pop(file, None)
     captures = load_capture_index()
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
+    withheld = withheld_keys(captures)
     new = [item for item in listing if wanted(item["key"]) and item["key"] not in derived
-           and (item["key"], item["bytes"]) not in known]
-    if not new and not arguments.force:
+           and item["key"] not in withheld and (item["key"], item["bytes"]) not in known]
+    to_remove = withheld & held_keys(work)
+    if to_remove:
+        print(f"{len(to_remove)} files in the published library are held back now and leave it.", flush=True)
+    if not new and not to_remove and not arguments.force:
         print(f"The library is up to date: no new files among {len(listing)} objects in the bucket.")
         return
     print(f"{len(new)} new or changed files ({sum(item['bytes'] for item in new) / 1e9:.2f} GB).", flush=True)
@@ -1692,12 +1713,13 @@ def command_plan_links(arguments) -> None:
     fetch_published(work, client)
     known = known_files(work)
     captures = load_capture_index()
+    withheld = withheld_keys(captures)
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
     items, seen = [], set()
     for item in listing:
         key, size = item["key"], item["bytes"]
         row = captures.get(key) or {}
-        if (not wanted(key) or key in derived or (key, size) in known or not row.get("link")
+        if (not wanted(key) or key in derived or key in withheld or (key, size) in known or not row.get("link")
                 or not row.get("sha256") or row.get("bytes") != str(size) or row["sha256"] in seen):
             continue
         if extract_cache_path(work, row["sha256"]).exists():
