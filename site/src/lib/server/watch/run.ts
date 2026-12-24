@@ -9,6 +9,7 @@
  * a run that fails part way asks again from the same place next time; finding an
  * item twice does nothing.
  */
+import { gunzipSync, gzipSync } from 'node:zlib';
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { readSettings, restrictsAnything } from '../../nation-restrictions.ts';
 import { isMissingTable, messageOf } from '../../problems.ts';
@@ -18,7 +19,7 @@ import { bucketPageTexts } from './drivers/page.ts';
 import { matchKnown, nationsNamedIn, type KnownLookup, type MatchInput } from './known.ts';
 import { bodyOf, ComeBackLater, NotAllowed, politeFetch, type Desks } from './polite-fetch.ts';
 import { applyRules } from './rules.ts';
-import { addCandidate, candidateExists, finishRun, heldPageMemory, pageMemory, readCursor, startRun, writeCursor, type RunCounts } from './store.ts';
+import { addCandidate, candidateExists, finishRun, heldPageMemory, pageMemory, readCursor, startRun, writeCursor, type PageState, type RunCounts } from './store.ts';
 import type { CheckContext, FoundItem, WatcherDefinition } from './watcher.ts';
 
 /** The part of a Workflows step a run uses. */
@@ -48,6 +49,15 @@ export interface RunReport extends RunCounts {
 }
 
 const itemsPerStep = 10;
+
+/** What a check found, as its step hands it on. */
+interface Checked {
+	items: FoundItem[];
+	cursor: string | null;
+	more: boolean;
+	pages: [string, PageState][];
+	notes: string[];
+}
 
 /** Nations whose newest choice restricts how the site shows their laws, opinions or agreements (decision record 0056). */
 export async function restrictedNations(database: D1Database): Promise<Set<string>> {
@@ -101,7 +111,8 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 	const { database, bucket } = dependencies;
 	const fetchPolitely = (address: string, options = {}) => politeFetch(dependencies.desks, address, options, dependencies.fetcher);
 
-	const checked = await steps.do('check', async () => {
+	// Packed, since Workflows keeps at most 1 MiB for a step and a thousand notices with their summaries are more.
+	const packed = await steps.do('check', async () => {
 		const notes: string[] = [];
 		const { pages, held } = heldPageMemory(pageMemory(database, watcher.identifier));
 		const context: CheckContext = {
@@ -115,8 +126,10 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 			note: (line) => notes.push(line)
 		};
 		const result = await watcher.check(context);
-		return { items: result.items, cursor: result.cursor, more: result.more ?? false, pages: held(), notes };
+		const found: Checked = { items: result.items, cursor: result.cursor, more: result.more ?? false, pages: held(), notes };
+		return new Uint8Array(gzipSync(JSON.stringify(found)));
 	});
+	const checked = JSON.parse(gunzipSync(packed).toString('utf8')) as Checked;
 
 	counts.found = checked.items.length;
 	const restricted = await steps.do('restrictions', async () => [...(await restrictedNations(database))]);

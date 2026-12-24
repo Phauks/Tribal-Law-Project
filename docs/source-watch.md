@@ -238,7 +238,7 @@ Collections are the identifiers in the collections registry. Nation page parts a
 
 | Collection or data | Watchers | Notes |
 | --- | --- | --- |
-| Source Documents (`source-copies`) | Every watcher above; `cited-links` | `cited-links` re-checks every source record's original link on a 60-day rotation (about 9,300 records, so about 155 checks a day, estimate): a changed file is a candidate new version, a dead link goes to the Wayback queue and the workspace. |
+| Source Documents (`source-copies`) | Every watcher above; `cited-links` | `cited-links` re-checks every source record's original link on a 60-day rotation (about 97,700 records on Dec. 24, 2026, so about 1,630 checks a day, estimate): a changed file is a candidate new version, a dead link goes to the Wayback queue and the workspace. |
 | Charts (`charts`) and data sets on Data and charts | Derived | Rebuilt from records; the census watcher feeds their inputs. |
 | Glossary Terms (`glossary-terms`) | Not watched | Definitions come only from Black's Law Dictionary, 12th ed. (project rule). Words in newly accepted records that are not in the glossary are listed for a person, from the records, not the internet. |
 | Forms (`forms`) | Not watched | The project's own forms. Nations' court forms are found by `nation-sites` as part of court practice. |

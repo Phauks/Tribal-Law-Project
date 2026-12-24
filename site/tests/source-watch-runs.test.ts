@@ -3,6 +3,7 @@
  * (docs/source-watch.md, "How a run works"): the step object, a run that
  * fails after its check, and runs that died without writing their problem.
  */
+import { serialize } from 'node:v8';
 import type { R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { describe, expect, it } from 'vitest';
 import { noteDeadRuns, runIdentifier, type RunInstances } from '../src/lib/server/watch/dead-runs.ts';
@@ -57,6 +58,23 @@ describe('steps backed by Workflows', () => {
 		const steps = workflowSteps(remoteStep());
 		await expect(steps.do('check', async () => Promise.reject(new ComeBackLater('example.gov', 5, 'busy')))).rejects.toBeInstanceOf(ComeBackLater);
 		await expect(steps.do('check', async () => Promise.reject(new NotAllowed('barred')))).rejects.toBeInstanceOf(NotAllowed);
+	});
+});
+
+describe('a large answer', () => {
+	it('stays under the 1 MiB Workflows keeps for a step', async () => {
+		const items = Array.from({ length: 1000 }, (_, place) => ({ sourceIdentifier: `2026-${place}`, kind: 'notice', title: `Agency Information Collection Activities ${place}`, summary: `§ ${place} ${'The agency’s summary, in its own words. '.repeat(30)}` }));
+		const large = { ...watcher, check: async () => ({ cursor: 'moved', items }) };
+		let largest = 0;
+		const steps: RunSteps = {
+			do: async (_name, work) => {
+				const value = await work();
+				largest = Math.max(largest, serialize(value).length);
+				return value;
+			}
+		};
+		expect(await runWatcher(large, 'test-watcher-1', dependencies(testDatabase()), steps)).toMatchObject({ outcome: 'finished', newItems: 1000 });
+		expect(largest).toBeLessThan(2 ** 20);
 	});
 });
 
