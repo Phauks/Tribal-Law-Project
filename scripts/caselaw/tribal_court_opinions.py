@@ -185,11 +185,13 @@ def readable(date: str) -> str:
     return f"{day:%B} {day.day}, {day.year}"
 
 
-def opinion_page(case: dict, fragment: str, key: str, source_link: str, redactor: Redactor | None = None, links=None) -> bytes:
+def opinion_page(case: dict, fragment: str, key: str, source_link: str, redactor: Redactor | None = None, links=None, cited=None) -> bytes:
     """A standalone page for one opinion. Built the same way each run, so its SHA-256 only changes with the source.
 
     With a redactor (scripts/caselaw/redaction.py), protected people's names are replaced: in brackets in the
     text, without brackets in the heading. The page then says so and does not link to the unredacted original.
+
+    With cited (cited_captions.CitedCaptions), the captions of other redacted opinions take their initials too, and a page they change is treated as redacted.
 
     With links (copy_links.CitationLinks), the citations of a page that is not redacted link to this site's pages, or to case.law, as that module says."""
     citations = ", ".join(c["cite"] for c in case.get("citations", []))
@@ -198,7 +200,7 @@ def opinion_page(case: dict, fragment: str, key: str, source_link: str, redactor
     date = case.get("decision_date", "")
     body = re.sub(r"\s+data-(blocks|firstpage|lastpage|case-id)='[^']*'", "", fragment)
     body = re.sub(r'\s+data-(blocks|firstpage|lastpage|case-id)="[^"]*"', "", body)
-    redacted = redactor is not None and bool(redactor.replacements)
+    redacted = redactor is not None and (bool(redactor.replacements) or redactor.entry.get("pictures") == "remove")
     if redacted:
         # A redacted page keeps no citation links: the redactor takes them out, since their addresses can carry
         # other words (scripts/caselaw/redaction.py), and linking first would change what it replaces.
@@ -206,6 +208,10 @@ def opinion_page(case: dict, fragment: str, key: str, source_link: str, redactor
         body = redactor.html(body)
     elif links is not None:
         body = links.rewrite(body, key)
+    private = redacted
+    if cited is not None:
+        body, changed, _ = cited.rewrite(body, key)
+        redacted = redacted or bool(changed)
     removal = request_link("remove", key)
     title = f"{name}, {citations} ({court} {date[:4]})" if citations else f"{name} ({court} {date[:4]})"
     if redacted:
@@ -220,7 +226,7 @@ def opinion_page(case: dict, fragment: str, key: str, source_link: str, redactor
     return (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-        + ("<meta name=\"robots\" content=\"noindex\">\n" if redacted else "") +
+        + ("<meta name=\"robots\" content=\"noindex\">\n" if private else "") +
         f"<title>{html.escape(title)}</title>\n<style>{PAGE_STYLE}</style>\n</head>\n<body>\n<header>\n"
         f"<h1>{html.escape(name)}</h1>\n"
         f"<p>{html.escape(citations)}{' · ' if citations else ''}{html.escape(court)}{', decided ' + readable(date) if date else ''}</p>\n"
