@@ -112,10 +112,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 144 U.S. 658 (1892). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep144/usrep144658/usrep144658.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1891-208), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: confederated bands of the Ute Indians in Colorado
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 659). The 1868 Ute treaty and the later cession of the San Juan country decide the case. The quoted sentence is from the statement of the case; the opinion says the same at p. 662. The bands are not parties. The three nations are the governments of the Ute bands today, as in United States v. McBratney.
+  - nation: ute-mountain-ute-tribe
+    named_as: confederated bands of the Ute Indians in Colorado
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 659). The 1868 Ute treaty and the later cession of the San Juan country decide the case. The quoted sentence is from the statement of the case; the opinion says the same at p. 662. The bands are not parties. The three nations are the governments of the Ute bands today, as in United States v. McBratney.
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: confederated bands of the Ute Indians in Colorado
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 659). The 1868 Ute treaty and the later cession of the San Juan country decide the case. The quoted sentence is from the statement of the case; the opinion says the same at p. 662. The bands are not parties. The three nations are the governments of the Ute bands today, as in United States v. McBratney.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

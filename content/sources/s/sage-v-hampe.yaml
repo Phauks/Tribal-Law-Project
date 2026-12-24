@@ -110,10 +110,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 235 U.S. 99 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep235/usrep235099/usrep235099.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1914-003), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Pottawatomie Tribe
+    reason: The opinion says only that the land was allotted to members of the Pottawatomie Tribe under the 1887 act; it does not say which Potawatomi reservation the land was on, and both the Prairie Band (Kansas) and the Citizen Potawatomi (Oklahoma) had allotments. The suit came from Kansas, which points to the Prairie Band but does not settle it.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -100,10 +100,61 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 170 U.S. 614 (1898). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep170/usrep170614/usrep170614.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-188), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- seneca-nation-of-indians
+- onondaga-nation
+- cayuga-nation
+- tuscarora-nation
+- oneida-indian-nation
+- oneida-nation
+- saint-regis-mohawk-tribe
+- stockbridge-munsee-community
+- brothertown-indians-of-wisconsin
+- tonawanda-band-of-seneca
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: onondaga-nation
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: cayuga-nation
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: tuscarora-nation
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: oneida-indian-nation
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: oneida-nation
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: saint-regis-mohawk-tribe
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: stockbridge-munsee-community
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: brothertown-indians-of-wisconsin
+    named_as: New York Indians
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 614). The order does not name the Tribes. The opinion it amends, 170 U.S. 1, page 26, names them: Senecas, Onondagas, Cayugas, Tuscaroras, Oneidas, St. Regis, Stockbridges, Munsees and Brothertowns.'
+  - nation: tonawanda-band-of-seneca
+    named_as: Tonawandas
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 614-615), though which nation of today is meant is likely rather than certain. Not a claimant. The order takes the Tonawanda settlement out of the judgment; the sentence goes on "ment was made with the Tonawandas" on page 615.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

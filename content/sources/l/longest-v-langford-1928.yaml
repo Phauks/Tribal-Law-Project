@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 276 U.S. 69 (1928). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep276/usrep276069/usrep276069.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1927-090), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, family]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw and Chickasaw tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 69). The allottee was a Choctaw citizen.
+  - nation: the-chickasaw-nation
+    named_as: Choctaw and Chickasaw tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 71), though which nation of today is meant is likely rather than certain. Listed because the ruling construes section 22 of the 1902 agreement that the Chickasaw Nation made jointly with the Choctaw Nation; the allotment itself was Choctaw.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

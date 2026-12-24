@@ -200,25 +200,33 @@ notes: >-
 tribes:
 - seminole-tribe-of-florida
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: seminole-tribe-of-florida
     named_as: Seminole Tribe of Florida
     role: party
+    note: Matched by an AI reader who read the whole case (p. 51).
+  not_linked:
+  - named_as: Poarch Band of Creek Indians
+    reason: Its separate suit against Alabama was joined with this one in the court of appeals (p. 52, n. 3), but it was not a party in the Supreme Court; it also filed a friend-of-the-court brief (p. 46, footnote).
+  - named_as: Miccosukee Tribe of Indians of Florida; Spokane Tribe; Tohono O'odham Nation; San Manuel Band of Mission Indians; Stockbridge-Munsee Indian Community
+    reason: They filed or joined friend-of-the-court briefs only (pp. 46-47, footnote).
+  - named_as: Ponca Tribe of Oklahoma; Cheyenne River Sioux Tribe; Kickapoo Tribe; Sault Ste. Marie Tribe; Lower Sioux Indian Community
+    reason: Named only in citations to lower-court gaming cases (p. 56, n. 8).
 case_box:
   background: |-
     The Indian Gaming Regulatory Act of 1988 allows casino-style (class III) gaming only under a Tribal-State compact. It requires States to negotiate compacts in good faith and lets a Tribe sue a State in federal court to enforce that duty [@seminole-tribe-v-florida-1996, p. 47; @indian-gaming-regulatory-act-1988]. In 1991 the Seminole Tribe of Florida sued Florida and its governor, Lawton Chiles, alleging that the State had refused to negotiate, and the State moved to dismiss on the ground of its sovereign immunity [@seminole-tribe-v-florida-1996, pp. 51-52].
   question: |-
     May Congress, under the Indian Commerce Clause, authorize a Tribe to sue a State in federal court to compel good-faith negotiation of a gaming compact under the Indian Gaming Regulatory Act?
   holding: |-
-    No. The Court held that the Eleventh Amendment bars Congress from abrogating state sovereign immunity under its Article I powers, including the Indian Commerce Clause, overruled Pennsylvania v. Union Gas, and held that Ex parte Young could not be used to enforce the Indian Gaming Regulatory Act's remedial scheme against the Governor.
+    No. The Court held that the Eleventh Amendment bars Congress from abrogating state sovereign immunity under its Article I powers, including the Indian Commerce Clause, overruled *Pennsylvania v. Union Gas Co.*, and held that *Ex parte Young* could not be used to enforce the Indian Gaming Regulatory Act's duty to negotiate against the Governor.
   quotes:
   - text: "Even when the Constitution vests in Congress complete lawmaking authority over a particular area, the Eleventh Amendment prevents congressional authorization of suits by private parties against unconsenting States."
     pinpoint: "p. 72"
   - text: "Article I cannot be used to circumvent the constitutional limitations placed upon federal jurisdiction."
     pinpoint: "p. 73"
   treatment: |-
-    The opinion itself overrules Pennsylvania v. Union Gas Co. (1989). [@seminole-tribe-v-florida-1996]
+    The opinion itself overrules *Pennsylvania v. Union Gas Co.* (1989). [@seminole-tribe-v-florida-1996]
   topics:
   - "Dispute resolution and arbitration"
   - "Sovereign immunity"

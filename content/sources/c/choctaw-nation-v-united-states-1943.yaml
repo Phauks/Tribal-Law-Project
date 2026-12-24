@@ -110,15 +110,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 318 U.S. 423 (1943). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep318/usrep318423/usrep318423.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1942-161), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 424). The petitioner in the Supreme Court.
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 423). The Chickasaw Nation started the case and was a respondent in the Supreme Court. "Jurisditional" is the report's own misprint.
   not_linked:
-  - named_as: Choctaw Nation of Indians
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
-  - named_as: Choctaw Nation
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
+  - named_as: Five Civilized Tribes
+    reason: Part of the name of the federal commission that negotiated the agreements.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

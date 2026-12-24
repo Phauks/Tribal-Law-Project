@@ -159,10 +159,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 531 U.S. 1 (2000). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep531/usrep531001/usrep531001.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2000-001), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment]
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- fort-mojave-indian-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Reservation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 2). The decree fixes the reservation's water right; the Tribes intervened in the wider case (460 U.S. 605; 530 U.S. 392, 399).
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mojave Indian Reservation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 2). The decree fixes the reservation's water right; the Tribe intervened in the wider case (460 U.S. 605; 530 U.S. 392, 399).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

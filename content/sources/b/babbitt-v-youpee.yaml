@@ -175,10 +175,31 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 519 U.S. 234 (1997). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep519/usrep519234/usrep519234.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1996-017), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- spirit-lake-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+    named_as: Sioux and Assiniboine Tribes of the Fort Peck Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 241). Youpee was a citizen, and some of the disputed interests would have passed to this Tribal government.
+  - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+    named_as: Standing Rock
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 242), though which nation of today is meant is likely rather than certain. Some of the allotment interests at issue would have passed to this Tribal government.
+  - nation: spirit-lake-tribe
+    named_as: Devils Lake Sioux
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 242), though which nation of today is meant is likely rather than certain. The Devils Lake Sioux Tribe is now the Spirit Lake Tribe. Some of the allotment interests at issue would have passed to this Tribal government.
+  not_linked:
+  - named_as: Oglala Sioux Tribe
+    reason: Mentioned only in the account of the earlier case, Hodel v. Irving (p. 239).
+  - named_as: Quinault Reservation allottees and affiliated tribes and bands
+    reason: They filed a friend-of-the-court brief only (p. 236, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

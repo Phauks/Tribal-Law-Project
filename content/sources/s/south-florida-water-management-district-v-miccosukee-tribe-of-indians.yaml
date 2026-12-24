@@ -196,15 +196,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 541 U.S. 95 (2004). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep541/usrep541095/usrep541095.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2003-042), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [environment]
 tribes:
 - miccosukee-tribe-of-indians
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: miccosukee-tribe-of-indians
     named_as: Miccosukee Tribe of Indians
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 99). A respondent and one of the two original plaintiffs. The script's match is right. From p. 102 the opinion uses "Tribe" for both plaintiffs together.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

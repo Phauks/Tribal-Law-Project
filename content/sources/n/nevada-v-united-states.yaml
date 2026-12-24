@@ -170,10 +170,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 463 U.S. 110 (1983). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep463/usrep463110/usrep463110.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1982-137), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, trust]
+tribes:
+- pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation
+    named_as: Pyramid Lake Paiute Tribe of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 127). Intervened beside the United States (pp. 113, 118) and was petitioner in the companion case, No. 82-38 (p. 110).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

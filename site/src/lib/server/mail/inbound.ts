@@ -115,6 +115,19 @@ export function spamReason(email: Email): string | null {
 	return null;
 }
 
+/**
+ * The address a message is proved to come from by the checks the arriving
+ * server recorded (spamReason): the From address when DMARC passed, else the
+ * envelope sender when SPF passed for its domain. Null when neither did, since
+ * anyone can write any address there.
+ */
+function provedSender(email: Email, envelopeFrom: string): string | null {
+	const results = allHeaders(email, 'authentication-results').join('; ');
+	if (/\bdmarc=pass\b/i.test(results)) return addressOf(email.from)?.email ?? null;
+	if (/\bspf=pass\b/i.test(results)) return cleanAddress(envelopeFrom);
+	return null;
+}
+
 export interface DeliveryReport {
 	/** "bounced" for a permanent failure, "deferred" for a delay. */
 	status: 'bounced' | 'deferred';
@@ -228,7 +241,8 @@ async function nationForAddress(context: MailContext, email: string): Promise<st
 /**
  * Plain text for a message sent only as HTML, for reading, search and the
  * preview line: block elements become line breaks, other tags are dropped,
- * and the common character references are read.
+ * and the common character references are read. A reference to no character
+ * is left as it is.
  */
 export function htmlToText(html: string): string {
 	return html
@@ -241,7 +255,7 @@ export function htmlToText(html: string): string {
 		.replace(/&gt;/g, '>')
 		.replace(/&quot;/g, '"')
 		.replace(/&#39;|&apos;/g, "'")
-		.replace(/&#(\d+);/g, (_whole, code: string) => String.fromCodePoint(Number(code)))
+		.replace(/&#(\d+);/g, (whole, code: string) => (Number(code) <= 0x10ffff ? String.fromCodePoint(Number(code)) : whole))
 		.replace(/&amp;/g, '&')
 		.replace(/[ \t]+/g, ' ')
 		.replace(/ *\n */g, '\n')
@@ -264,7 +278,8 @@ export async function receiveMail(context: MailContext, arriving: ArrivingMail):
 		const row = recipient
 			? await context.database.prepare('SELECT email FROM outreach_recipients WHERE identifier = ?').bind(recipient).first<{ email: string }>()
 			: null;
-		const address = row?.email ?? cleanAddress(arriving.from) ?? addressOf(email.from)?.email ?? null;
+		// Without a token of ours, only an address the message is proved to come from, so no one can take another person off the list of people we may write to.
+		const address = row?.email ?? provedSender(email, arriving.from);
 		if (!address) return { outcome: 'rejected', reason: 'This unsubscribe address is not valid.' };
 		await suppress(context, address, 'unsubscribed', { source: row ? 'unsubscribe address' : 'unsubscribe address, unsigned' });
 		return { outcome: 'unsubscribed', email: address };
@@ -410,7 +425,7 @@ export async function receiveMail(context: MailContext, arriving: ArrivingMail):
 				automatic ? 1 : 0,
 				header(email, 'list-unsubscribe')?.slice(0, 2000) ?? null,
 				header(email, 'list-unsubscribe-post')?.slice(0, 200) ?? null,
-				email.date ? new Date(email.date).toISOString() : stamp,
+				sentTime(email.date) ?? stamp,
 				stamp
 			),
 		database
@@ -481,17 +496,33 @@ export async function receiveMail(context: MailContext, arriving: ArrivingMail):
 	return { outcome: 'filed', threadIdentifier, messageIdentifier: identifier, inboxIdentifier: inbox.identifier, spam: spam !== null, automatic, notify, answerable, sortedBy };
 }
 
-/** Marks the message a delivery report is about, and puts a permanently failed address on the do-not-email list. */
+/** The time in a message's Date header, or null when there is none or it cannot be read. */
+function sentTime(date: string | undefined): string | null {
+	const time = date ? Date.parse(date) : Number.NaN;
+	return Number.isNaN(time) ? null : new Date(time).toISOString();
+}
+
+/**
+ * Marks the message a delivery report is about, and puts a permanently failed
+ * address on the do-not-email list. Anyone can send something that looks like
+ * a delivery report, so an address goes on the list only when the report names
+ * a message the project sent to it.
+ */
 async function applyDeliveryReport(context: MailContext, report: DeliveryReport, reportIdentifier: string): Promise<void> {
 	const at = currentTime(context).toISOString();
 	let messageIdentifier: string | null = null;
+	let sentTo = new Set<string>();
 	for (const id of report.originalMessageIdentifiers) {
 		const row = await context.database
-			.prepare('SELECT identifier FROM mail_messages WHERE (message_id = ?1 OR provider_message_id = ?1) AND direction = ? LIMIT 1')
+			.prepare(
+				`SELECT identifier, to_list AS toList, cc_list AS ccList, bcc_list AS bccList FROM mail_messages
+				 WHERE (message_id = ?1 OR provider_message_id = ?1) AND direction = ? LIMIT 1`
+			)
 			.bind(id, 'out')
-			.first<{ identifier: string }>();
+			.first<{ identifier: string; toList: string; ccList: string; bccList: string }>();
 		if (row) {
 			messageIdentifier = row.identifier;
+			sentTo = new Set([row.toList, row.ccList, row.bccList].flatMap((list) => JSON.parse(list) as { email: string }[]).map((item) => item.email.toLowerCase()));
 			break;
 		}
 	}
@@ -522,6 +553,6 @@ async function applyDeliveryReport(context: MailContext, report: DeliveryReport,
 	}
 	await context.database.batch(statements);
 	if (report.status === 'bounced') {
-		for (const recipient of report.recipients) await suppress(context, recipient, 'hard-bounce', { source: 'delivery report' });
+		for (const recipient of report.recipients.filter((address) => sentTo.has(address.toLowerCase()))) await suppress(context, recipient, 'hard-bounce', { source: 'delivery report' });
 	}
 }

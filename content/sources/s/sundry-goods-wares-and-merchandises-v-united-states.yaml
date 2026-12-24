@@ -104,10 +104,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 27 U.S. (2 Pet. 358) 358 (1829). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep027/usrep027358/usrep027358.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1829-032), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, treaties]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: the Indian tribes on the north or west side of the Tippecanoe River
+    reason: The opinion gives only the place, "the Indian country lying on the north or west side of the Tippecanoe river" in Indiana, and never names the nations the trader dealt with.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

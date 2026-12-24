@@ -110,10 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 210 U.S. 50 (1908). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep210/usrep210050/usrep210050.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1907-109), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [religion, treaties, trust]
+tribes:
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Sioux tribe of Indians of the Rosebud Agency
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 50). Three citizens sued for themselves and all others of the Rosebud Agency. The treaty and trust funds came from the 1868 treaty and 1889 act with the Sioux Nation as a whole, but the contract and school were at Rosebud.
+  not_linked:
+  - named_as: Menominee, Osage, Northern Cheyenne and Quapaw
+    reason: Named only in the government's answer, as other tribes whose funds paid for mission schools.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

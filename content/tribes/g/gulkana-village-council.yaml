@@ -244,17 +244,29 @@ federal_programs:
   locator: Assistance Listing 15.022, recipient 'GULKANA VILLAGE COUNCIL' (UEI QL7BYD83M133), Oct. 1, 2024 to Sept. 30, 2025
 governance:
 - aspect: form
-  value: Traditional Constitution
-  quote: TRADITIONAL CONSTITUTION
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: Traditional constitution adopted in March 2001, amended November 2017 and October 23, 2023
+  quote: do hereby ratify and establish this Tribal Constitution of the Gulkana Village Council.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Title
+  as_of: '2023-10-23'
+  locator: Preamble
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Gulkana Village Council
+  quote: member council known as the Gulkana Village Council and hereinafter will be referred to as the Council.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2023-10-23'
+  locator: Article V, Section 1
+  document_version:
+    document: gulkana-village-council-constitution
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Village Council
   quote: today has an active and progressive Village Council
@@ -264,41 +276,53 @@ governance:
   as_of: '2026-11-23'
   note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-size
-  value: 7 members
-  quote: member council known as the Gulkana Village Council and hereinafter will
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: '7 members: a President and 6 council members'
+  quote: The Council shall consist of a President and six (6) Council members elected by the majority of adult members of the Tribe.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Article V, Section 1
-  document_version:
-    document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
-- aspect: governing-body-selection
-  value: Elected by the voters
-  quote: Six (6) members of the Council shall-be elected directly by the
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '2001-03-31'
+  as_of: '2023-10-23'
   locator: Article V, Section 2
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-selection
+  value: Elected directly by the voters, by secret ballot
+  quote: Six (6) members of the Council shall be elected directly by the voters.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2023-10-23'
+  locator: Article V, Sections 2 and 4
+  document_version:
+    document: gulkana-village-council-constitution
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-term
   value: 2 years
-  quote: Council members shall be for two years.
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  quote: The term of the Council members shall be two years.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
+  as_of: '2023-10-23'
   locator: Article V, Section 4
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
+  value: President
+  quote: The president shall be the official representative of the Tribe
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2023-10-23'
+  locator: Article VI, Section 1
+  document_version:
+    document: gulkana-village-council-constitution
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: President
   quote: Ahtna Shareholder Service Manager and President of the Gulkana Village Council
@@ -317,16 +341,28 @@ governance:
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded.
 - aspect: head-of-government-selection
   value: Elected directly by the voters
-  quote: The office of President is a distinct position, to be elected directly
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  quote: The office of President is a distinct position, to be elected directly by the voters
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
+  as_of: '2023-10-23'
   locator: Article V, Section 2
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice-President and Secretary/treasurer, elected each year by the Council from its members
+  quote: each year, elect from its members a Vice-President, a Secretary/treasurer and such other officers, as it may deem appropriate.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2023-10-23'
+  locator: Article V, Section 2
+  document_version:
+    document: gulkana-village-council-constitution
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: other-officers
   value: Vice President
   quote: Vice President of Gulkana Village Council
@@ -336,102 +372,87 @@ governance:
   as_of: '2026-11-23'
   note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: elections
-  value: Annually, on a date set by the Village Council
-  quote: The annual general tribal election or meeting shall be held
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: Annual general election or meeting on a date set by the Council; at least 20 percent of eligible voters must take part
+  quote: a minimum participation of twenty percent (20%) of the eligible tribal voters shall be required for a general or specific tribal election.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Article VII, Election Day
+  as_of: '2023-10-23'
+  locator: Article VII, Section 1
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: voting-age
   value: '18'
-  quote: Any member of the Tribe eighteen (18) years of age or
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  quote: Any member of the Tribe eighteen (18) years of age or older shall have the right to vote in all tribal elections
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Article VII, Voter Qualification
+  as_of: '2023-10-23'
+  locator: Article VII, Section 3
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: judiciary
-  value: Council may establish a Tribal judicial system
-  quote: including through the establishment of an
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: The Council may establish a Tribal judicial system
+  quote: including through the establishment of an appropriate Tribal judicial system.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Article VIII, Other Council Powers, n.
+  as_of: '2023-10-23'
+  locator: Article VIII, Section 2(n)
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: amendment
-  value: Majority vote of eligible tribal members in an election
-  quote: ratified by a majority vote of eligible tribal members voting in an election
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: Majority vote in an election in which at least 30 percent of those entitled to vote take part
+  quote: ratified by a majority vote of eligible tribal members voting in an election called for that purpose, provided that at least thirty percent (30%) of those entitled to vote have cast their vote.
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
+  as_of: '2023-10-23'
   locator: Article XII
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: recall-and-removal
-  value: Recall by voters on petition of 30% of eligible voters
-  quote: Any or all members of the Tribal Council may be recalled by the
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: Recall election on a petition of 30 percent of eligible voters; removal by at least 4 Council votes by secret ballot
+  quote: may be removed from office by the Tribal Council by at least four (4) Council members voting by secret ballot
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Article V, Recall
+  as_of: '2023-10-23'
+  locator: Article V, Sections 8 and 10
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
-- aspect: recall-and-removal
-  value: Removal by 4 Council votes for neglect or misconduct
-  quote: at least four (4) Council members voting by secret ballot, provided that
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Article V, Removal
-  document_version:
-    document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: other
-  value: Initiative on petition of 30% of eligible voters
-  quote: thirty percent (30%) of the eligible voting members, the Council shall call
-  source: constitution-gulkana-village-council-2001-text
-  confidence: medium
+  value: Initiative on a petition of 30 percent of eligible voters; referendum called by at least 5 Council votes
+  quote: Upon receipt of a valid petition signed by at least thirty percent (30%) of the eligible voting members
+  source: constitution-gulkana-village-council-2023-text
+  confidence: high
   verification: read-in-full
-  as_of: '2001-03-31'
-  locator: Section 1 (Initiative)
+  as_of: '2023-10-23'
+  locator: Article IX
   document_version:
     document: gulkana-village-council-constitution
-    version: 2001-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Batch status is superseded; this is the 2001 constitution as adopted, and the scan omits the Article heading above the initiative and referendum section.'
+    version: 2023-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Alaska. Applies to the nation''s Indian country
-    within Alaska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Alaska; the criminal section adds that on the Annette Islands the Metlakatla Indian Community may exercise jurisdiction over offenses committed by Indians as Tribes do where state jurisdiction has not been extended. Applies to the nation''s Indian country within Alaska; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Alaska"
-  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

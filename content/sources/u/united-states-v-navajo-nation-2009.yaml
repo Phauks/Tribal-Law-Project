@@ -216,15 +216,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 556 U.S. 287 (2009). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/556bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2008-042), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [trust, land, environment]
 tribes:
 - navajo-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: navajo-nation
     named_as: Navajo Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 289). Respondent; it brought the suit in 1993.
+  not_linked:
+  - named_as: Hopi Tribe
+    reason: Named only in the quoted text of the Navajo-Hopi Rehabilitation Act of 1950 (p. 299); not a party and nothing about it is decided.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

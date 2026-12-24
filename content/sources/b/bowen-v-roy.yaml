@@ -191,10 +191,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 476 U.S. 693 (1986). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep476/usrep476693/usrep476693.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1985-104), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [religion]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Abenaki Tribe
+    reason: Mr. Roy is described as descended from the Abenaki Tribe and as holding Abenaki religious beliefs, but the opinions do not say which Abenaki community he or the chief he consulted belonged to, and several exist today.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

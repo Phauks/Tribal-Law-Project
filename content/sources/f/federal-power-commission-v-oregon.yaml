@@ -119,10 +119,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 349 U.S. 435 (1955). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep349/usrep349435/usrep349435.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1954-094), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, land, jurisdiction]
+tribes:
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-the-warm-springs-reservation-of-oregon
+    named_as: Warm Springs Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 438). The opinion also construes the reservation's status under the Treaty of June 25, 1855 (p. 438 n. 5) and says the Indians consented to the project (p. 444).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

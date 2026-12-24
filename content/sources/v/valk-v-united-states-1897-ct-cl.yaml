@@ -32,12 +32,23 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+subjects: [treaties, citizenship]
+tribes:
+- confederated-tribes-of-siletz-indians-of-oregon
+- confederated-tribes-of-the-grand-ronde-community-of-oregon
 nations_in_case:
-  checked: '2026-12-15'
-  named: []
-  not_linked:
-  - named_as: Rogue River Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-siletz-indians-of-oregon
+    named_as: Rogue River Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case, though which nation of today is meant is likely rather than certain. The quotation is the caption at 33 Ct. Cl. 501, on the official page the record links; the stored text holds only one sentence. The Court of Claims opinion (29 Ct. Cl. 62) ties them to the Rogue River treaties at 10 Stat. 1018 and 1119. The site already links both of these nations to those treaties as successors.
+  - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+    named_as: Rogue River Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case, though which nation of today is meant is likely rather than certain. The quotation is the caption at 33 Ct. Cl. 501, on the official page the record links; the stored text holds only one sentence. The Court of Claims opinion (29 Ct. Cl. 62) ties them to the Rogue River treaties at 10 Stat. 1018 and 1119. The site already links both of these nations to those treaties as successors.
 jurisdictions:
 - level: federal
 topics:

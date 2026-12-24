@@ -116,16 +116,21 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 195 U.S. 469 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep195/usrep195469/usrep195469.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1904-022), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [jurisdiction]
 tribes:
 - kiowa-tribe
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: kiowa-tribe
     named_as: Kiowa Indians
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 470). The Kiowa Tribe is the same continuing nation, so this is not a historical name.
+  not_linked:
+  - named_as: Ute tribe of Indians
+    reason: First named as the defendant, but the claimant dropped it for the Kiowas, and the opinion does not say which of the several Ute nations was meant.
+  - named_as: Comanche tribe
+    reason: Named only in the dissent's account of the earlier Gorham case.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

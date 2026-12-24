@@ -149,6 +149,14 @@ population:
   verification: read-in-full
   as_of: '2026'
   note: 'Source: ''approximately 2,700 members''.'
+- count: 1600
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Coharie Tribe', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: physical-address
   value: 7531 N U.S. Hwy 421, Clinton, NC 28328

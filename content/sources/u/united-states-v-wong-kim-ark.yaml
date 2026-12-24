@@ -119,10 +119,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 169 U.S. 649 (1898). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep169/usrep169649/usrep169649.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-100), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Indian tribes
+    reason: The opinions discuss citizens of Indian Tribes as a class, through Elk v. Wilkins, 112 U.S. 94; no nation is a party and the case is not about any one nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

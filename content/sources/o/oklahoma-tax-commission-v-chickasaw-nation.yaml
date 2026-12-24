@@ -180,13 +180,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 515 U.S. 450 (1995). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep515/usrep515450/usrep515450.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1994-078), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, treaties]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 453). The opinion settles it: the federally recognized nation in Oklahoma, not the groups in South Carolina or Georgia that use the name.'
   not_linked:
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
+  - named_as: Choctaw Nation
+    reason: The Treaty of Dancing Rabbit Creek was first made with the Choctaw Nation in 1830, but the Court read it only as it applies to the Chickasaw Nation under an 1837 treaty (p. 465, n. 15).
+  - named_as: Cherokee Nation; Cheyenne-Arapaho Tribes of Oklahoma; Sac and Fox Nation
+    reason: They filed friend-of-the-court briefs only (p. 452, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -21,7 +21,10 @@ citation:
       - 21
 original_link: https://law.justia.com/cases/california/court-of-appeal/4th/95/1.html
 retrieved: '2026-11-21'
-archives: []   # Wayback capture pending: the shared archive workflow fills this in
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261223065110/https://law.justia.com/cases/california/court-of-appeal/4th/95/1.html
+  captured: '2026-12-23'
 history:
   status: live
   last_checked: '2026-11-21'
@@ -96,12 +99,12 @@ case_box:
   question: |-
     Did the Tribe waive sovereign immunity from a state-court suit by signing an architect's contract with an arbitration clause and choice of law?
   holding: |-
-    Yes. The court held that by entering into the contract containing the arbitration clause, the Tribe clearly and explicitly waived its sovereign immunity, and it reversed the dismissal and remanded. The reasoning also relies on the Tribal council's resolutions: the council authorized the chairperson to sign, knew the arbitration and California-law terms, and approved the contract by resolution.
+    Yes. The court held that by entering into the contract containing the arbitration clause, the Tribe clearly and explicitly waived its sovereign immunity, and it reversed the dismissal and remanded. The reasoning also relies on the Tribal council's resolutions: the council authorized the chairperson to sign, knew the arbitration and California-law terms, and approved the contract by resolution. It declined to treat the Band's own waiver ordinance as making the contract ineffective, reasoning that the council's resolution may have satisfied it, that federal law decides whether such a contract is a waiver, and that the contract chose California law [@smith-v-hopland-band-of-pomo-indians, pp. 9-11].
   quotes:
-  - text: "[E]ntered into a contract with Smith that clearly and explicitly waived the Tribe's sovereign immunity."
+  - text: "We conclude that the Tribe, through Sandra Sigala, and by resolution of the tribal council, entered into a contract with Smith that clearly and explicitly waived the Tribe's sovereign immunity."
     pinpoint: "p. 12"
   - text: "We hold only that the Tribe waived its sovereign immunity by entering into a contract containing the arbitration clause."
-    pinpoint: "n. 11"
+    pinpoint: "p. 12 n.11"
   topics:
   - "Dispute resolution and arbitration"
   - "Enforcement of awards, orders and judgments"

@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 271 U.S. 484 (1926). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep271/usrep271484/usrep271484.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1925-138), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, family]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 485). The case is about the will of a Chickasaw citizen and his allotment of Tribal land.
+  not_linked:
+  - named_as: Five Civilized Tribes
+    reason: Named because the 1906 Act on wills applied to all five nations; the allotment in the case was Chickasaw.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

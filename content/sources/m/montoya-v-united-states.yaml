@@ -112,10 +112,27 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 180 U.S. 261 (1901). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep180/usrep180261/usrep180261.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1900-109), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
+tribes:
+- mescalero-apache-tribe-of-the-mescalero-reservation
+- fort-sill-chiricahua-warm-springs-apache-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: mescalero-apache-tribe-of-the-mescalero-reservation
+    named_as: Mescalero Apache Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 261). A defendant with the United States. The Mescalero Tribe was found to be at peace.
+  - nation: fort-sill-chiricahua-warm-springs-apache-tribe
+    named_as: Chiricahua Apache Indians and Victoria's band
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 269), though which nation of today is meant is likely rather than certain. The band under Victoria (Victorio), which the Court treated as separate, was made up of Chiricahua, Warm Springs, Mescalero and other Apache people. Chiricahua and Warm Springs Apache people are now in the Fort Sill Chiricahua Warm Springs Apache Tribe and the Mescalero Apache Tribe. The quote is the Court's own wording of 1901.
+  not_linked:
+  - named_as: San Carlos reservation
+    reason: Named only as the place where some Chiricahua people were moved and held.
+  - named_as: Gila, Membres and Mogollen Apaches (Southern Apaches)
+    reason: Named only as people who joined Victoria; the opinion does not say what became of them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

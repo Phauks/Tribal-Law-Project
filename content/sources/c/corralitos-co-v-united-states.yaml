@@ -116,10 +116,13 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 178 U.S. 280 (1900). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep178/usrep178280/usrep178280.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1899-061), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Apache Indians
+    reason: A defendant with the United States, but the opinion says only "Apache Indians" and does not say which Apache people took the property. Several of today's nations are Apache.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

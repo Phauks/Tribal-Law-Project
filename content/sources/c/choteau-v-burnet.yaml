@@ -115,10 +115,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 283 U.S. 691 (1931). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep283/usrep283691/usrep283691.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1930-136), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, trust]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 692). The income was an Osage citizen's share of the Nation's oil and gas royalties; the Nation was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -184,10 +184,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 481 U.S. 704 (1987). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep481/usrep481704/usrep481704.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1986-098), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: oglala-sioux-tribe
+    named_as: Oglala Sioux Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 709). The Tribe was not a party. The people suing were the heirs or representatives of four of its citizens, whose land interests would have passed to it under § 207.
+  not_linked:
+  - named_as: Sisseton-Wahpeton Sioux Tribe
+    reason: It filed a friend-of-the-court brief and is used as an example of divided land ownership (p. 712); the case is not about its land.
+  - named_as: Devils Lake Sioux Tribe
+    reason: It appears only in Justice Stevens's account of an earlier bill (p. 720).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

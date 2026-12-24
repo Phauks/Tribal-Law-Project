@@ -145,10 +145,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 368 U.S. 351 (1962). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep368/usrep368351/usrep368351.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1961-021), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- confederated-tribes-of-the-colville-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-the-colville-reservation
+    named_as: Colville Indian Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 354). The opinion calls the petitioner an enrolled member of the "Colville Indian Tribe" (p. 352) and also names the "Confederated Tribes" (p. 356 n. 13).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

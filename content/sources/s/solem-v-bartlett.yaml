@@ -175,10 +175,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 465 U.S. 463 (1984). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep465/usrep465463/usrep465463.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1983-041), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction, criminal]
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Cheyenne River Sioux Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 464). The case decided the boundaries of the Tribe's reservation. The Tribe was not a party but filed an amicus brief.
+  not_linked:
+  - named_as: Standing Rock
+    reason: The 1908 Act also opened part of the Standing Rock Reservation, but the Court said it was concerned only with the Act's effect on the Cheyenne River Reservation (n. 14, p. 472).
+  - named_as: Rosebud Sioux, Colville and Lake Traverse
+    reason: Discussed only as earlier cases for comparison (n. 10, pp. 469-470).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py
