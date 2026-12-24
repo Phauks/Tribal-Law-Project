@@ -3,8 +3,8 @@
 "Make the Serial Set documents findable", Dec. 14, 2026). Summaries come later (Trevor, Dec. 14, 2026: "we can
 identify how to do summaries later").
 
-Nothing here sends anything to a model. It writes the requests and reads the answers back, so the paid run is a separate
-step that waits on Trevor's go-ahead, and starts with a 50-document pilot.
+Only the send step reaches a model, and only with Trevor's go-ahead; it started with a 50-document pilot (Trevor,
+Dec. 17, 2026: "start on all now").
 
 The model reads every page of every document. Nothing is cut or truncated, however long the document is (Trevor,
 Dec. 14, 2026: "we are not cutting documents to review them ... we are not cutting at 90k tokens, full stop"). A volume
@@ -16,6 +16,8 @@ Steps:
             10 other short papers and 10 that scripts/law/serial_set_titles.py could not title
   requests  write one Message Batches request a document (JSON lines) with the whole text, and the token count
   answers   read a batch's answers into research/serial-set/reading.csv, for review before any record changes
+  send      send the requests' documents, each read whole, to the reading Worker (a Worker with an AI binding, so no
+            key is outside Cloudflare) and keep the answers in the batch results shape; only with Trevor's go-ahead
 
 Usage:
   python3 scripts/law/serial_set_reading.py pilot
@@ -152,17 +154,17 @@ def pilot(args: argparse.Namespace) -> None:
     print(f"{len(chosen)} pilot documents in {PILOT.relative_to(REPO)}", file=sys.stderr)
 
 
-def pieces(text: str) -> list[str]:
+def pieces(text: str, size: int = PIECE_CHARACTERS) -> list[str]:
     """The document whole, or in consecutive pieces of whole pages when it is too long for one request."""
-    if len(text) <= PIECE_CHARACTERS:
+    if len(text) <= size:
         return [text]
     found, current = [], ""
     for page in text.split("\f"):
-        while len(page) > PIECE_CHARACTERS:  # one enormous page (a table run together): split it between lines
-            cut = page.rfind("\n", 0, PIECE_CHARACTERS) or PIECE_CHARACTERS
+        while len(page) > size:  # one enormous page (a table run together): split it between lines
+            cut = page.rfind("\n", 0, size) or size
             found.append(current + page[:cut]) if current else found.append(page[:cut])
             current, page = "", page[cut:]
-        if current and len(current) + len(page) + 1 > PIECE_CHARACTERS:
+        if current and len(current) + len(page) + 1 > size:
             found.append(current)
             current = ""
         current = f"{current}\f{page}" if current else page
@@ -227,14 +229,124 @@ def answers(args: argparse.Namespace) -> None:
         found = next((block["input"] for block in outcome["message"]["content"] if block.get("type") == "tool_use"), None)
         if not found:
             continue
-        rows.append([key, found["title"], found["document_type"], ";".join(found["subjects"]), ";".join(found["topics"]),
-                     ";".join(found["nations"]), ";".join(found["people"]), ";".join(found["places"]), MODEL])
+        rows.append([key, found.get("title", ""), found.get("document_type", ""), ";".join(found.get("subjects") or []), ";".join(found.get("topics") or []),
+                     ";".join(found.get("nations") or []), ";".join(found.get("people") or []), ";".join(found.get("places") or []), result.get("model", MODEL)])
     rows = join_pieces(rows)
-    with ANSWERS.open("w", encoding="utf-8", newline="") as handle:
+    out = Path(args.out) if args.out else ANSWERS
+    with out.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["key", "title", "document_type", "subjects", "topics", "nations", "people", "places", "model"])
         writer.writerows(sorted(rows))
-    print(f"{len(rows)} answers in {ANSWERS.relative_to(REPO)}", file=sys.stderr)
+    print(f"{len(rows)} answers in {out}", file=sys.stderr)
+
+
+def documents_from_requests(path: Path) -> list[tuple[str, str, str]]:
+    """Each document's key, the question's opening lines and its whole text, put back together from a requests file
+    (pieces joined in order), so a model that reads more at once gets bigger pieces; no text is lost or cut."""
+    found: dict[str, dict] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        request = json.loads(line)
+        key, _, number = request["custom_id"].partition("--piece-")
+        question = request["params"]["messages"][0]["content"]
+        head, _, rest = question.partition("\n<document>\n")
+        document = found.setdefault(key, {"head": "\n".join(head.splitlines()[:2]), "pieces": {}})
+        document["pieces"][int(number or 0)] = rest.rsplit("\n</document>", 1)[0]
+    return [(key, value["head"], "\f".join(value["pieces"][number] for number in sorted(value["pieces"]))) for key, value in found.items()]
+
+
+def model_input(model: str, system: str, question: str) -> dict:
+    """The request body: Anthropic Messages for Claude through AI Gateway, Chat Completions for Workers AI."""
+    if model.startswith("anthropic/"):
+        return {"max_tokens": 2048, "system": system, "messages": [{"role": "user", "content": question}],
+                "tools": [answer_tool()], "tool_choice": {"type": "tool", "name": "answer"}}
+    tool = answer_tool()
+    return {"messages": [{"role": "system", "content": system}, {"role": "user", "content": question}],
+            "tools": [{"type": "function", "function": {"name": tool["name"], "description": tool["description"], "parameters": tool["input_schema"]}}],
+            "tool_choice": "required", "reasoning_effort": "low", "max_completion_tokens": 8192}
+
+
+def read_answer(model: str, body: dict) -> tuple[dict | None, dict]:
+    """The answer tool's input and the tokens used, from either shape of answer."""
+    if model.startswith("anthropic/"):
+        found = next((block.get("input") for block in body.get("content", []) if block.get("type") == "tool_use"), None)
+        usage = body.get("usage", {})
+        return found, {"input_tokens": usage.get("input_tokens", 0), "output_tokens": usage.get("output_tokens", 0)}
+    usage = body.get("usage", {})
+    calls = ((body.get("choices") or [{}])[0].get("message") or {}).get("tool_calls") or body.get("tool_calls") or []
+    call = next((each for each in calls if (each.get("function") or each).get("name") == "answer"), None)
+    arguments = (call.get("function") or call).get("arguments") if call else None
+    if isinstance(arguments, str):
+        try:
+            arguments = json.loads(arguments)
+        except json.JSONDecodeError:
+            arguments = None
+    return (arguments if isinstance(arguments, dict) else None), {"input_tokens": usage.get("prompt_tokens", 0), "output_tokens": usage.get("completion_tokens", 0)}
+
+
+def send(args: argparse.Namespace) -> None:
+    """Sends each pilot document, read whole, to the reading Worker (a Worker with an AI binding, so no key leaves
+    Cloudflare) and adds its answer to the results file in the Message Batches results shape the answers step reads."""
+    import threading
+    import time
+    import urllib.error
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+
+    token = Path(args.token_file).read_text(encoding="utf-8").strip()
+    listing = "Types: " + "; ".join(f"{key} ({label})" for key, label in serial_set_titles.TYPES.items())
+    listing += "\nSubjects: " + ", ".join(SUBJECTS) + "\nTopics: " + "; ".join(f"{key} ({meaning})" for key, meaning in TOPICS.items())
+    system = INSTRUCTIONS + "\n\n" + listing
+    results = Path(args.results)
+    done = set()
+    if results.exists():
+        for line in results.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            if row["result"]["type"] == "succeeded":
+                done.add(row["custom_id"])
+    jobs = []
+    for key, head, text in documents_from_requests(Path(args.requests)):
+        parts = pieces(text, args.piece_characters)
+        for number, piece in enumerate(parts, 1):
+            custom_id = key if len(parts) == 1 else f"{key}--piece-{number}"
+            if custom_id in done:
+                continue
+            where = f"\nThis is piece {number} of {len(parts)} of the document, pages in order; answer for this piece.\n" if len(parts) > 1 else "\n"
+            jobs.append((custom_id, f"{head}{where}\n<document>\n{piece}\n</document>"))
+    lock = threading.Lock()
+    totals = {"input_tokens": 0, "output_tokens": 0, "failed": 0}
+
+    def one(job: tuple[str, str]) -> None:
+        custom_id, question = job
+        payload = json.dumps({"model": args.model, "input": model_input(args.model, system, question)}).encode("utf-8")
+        outcome: dict = {"type": "errored", "error": "not sent"}
+        usage = {"input_tokens": 0, "output_tokens": 0}
+        for attempt in range(4):
+            request = urllib.request.Request(args.reader, data=payload, method="POST",
+                                             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(request, timeout=900) as response:
+                    body = json.loads(response.read())
+                found, usage = read_answer(args.model, body)
+                if found:
+                    outcome = {"type": "succeeded", "message": {"content": [{"type": "tool_use", "name": "answer", "input": found}]}}
+                    break
+                outcome = {"type": "errored", "error": "no answer tool call", "body": json.dumps(body)[:2000]}
+            except urllib.error.HTTPError as problem:
+                outcome = {"type": "errored", "error": f"HTTP {problem.code}: {problem.read()[:500].decode('utf-8', 'replace')}"}
+            except (urllib.error.URLError, TimeoutError, OSError) as problem:
+                outcome = {"type": "errored", "error": str(problem)}
+            time.sleep(10 * (attempt + 1))
+        with lock:
+            totals["input_tokens"] += usage["input_tokens"]
+            totals["output_tokens"] += usage["output_tokens"]
+            totals["failed"] += outcome["type"] != "succeeded"
+            with results.open("a", encoding="utf-8") as out:
+                out.write(json.dumps({"custom_id": custom_id, "model": args.model, "usage": usage, "result": outcome}) + "\n")
+            print(f"{custom_id}: {outcome['type']} ({usage['input_tokens']:,} in, {usage['output_tokens']:,} out)", file=sys.stderr, flush=True)
+
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        list(pool.map(one, jobs))
+    print(f"{len(jobs)} requests sent, {totals['failed']} failed; {totals['input_tokens']:,} tokens in, {totals['output_tokens']:,} out", file=sys.stderr)
 
 
 def main() -> None:
@@ -246,8 +358,18 @@ def main() -> None:
     step.add_argument("--out", required=True)
     step = steps.add_parser("answers")
     step.add_argument("--results", required=True)
+    step.add_argument("--out", help="where the answers go (default research/serial-set/reading.csv)")
+    step = steps.add_parser("send")
+    step.add_argument("--requests", required=True, help="the requests step's JSON lines")
+    step.add_argument("--model", required=True, help="a Workers AI model (@cf/...) or anthropic/claude-haiku-5.5 through AI Gateway")
+    step.add_argument("--reader", required=True, help="the reading Worker's address")
+    step.add_argument("--token-file", required=True, help="a file holding the reading Worker's token")
+    step.add_argument("--results", required=True, help="answers are added here, one JSON line a request; a rerun skips those done")
+    step.add_argument("--piece-characters", type=int, default=PIECE_CHARACTERS,
+                      help="the longest piece the model is sent; 2,400,000 suits a model that reads a million tokens")
+    step.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    {"pilot": pilot, "requests": requests, "answers": answers}[args.step](args)
+    {"pilot": pilot, "requests": requests, "answers": answers, "send": send}[args.step](args)
 
 
 if __name__ == "__main__":

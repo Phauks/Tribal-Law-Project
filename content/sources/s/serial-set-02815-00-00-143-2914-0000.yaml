@@ -47,6 +47,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- appropriations
+- private-claims
 access:
   open: true
   pull_from:
@@ -66,3 +69,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705192819/https://www.govinfo.gov/app/details/SERIALSET-02815_00_00-143-2914-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- kaw-nation

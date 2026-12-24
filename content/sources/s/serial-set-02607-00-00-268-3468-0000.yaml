@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- depredations
 access:
   open: true
   pull_from:
@@ -66,3 +68,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705172133/https://www.govinfo.gov/app/details/SERIALSET-02607_00_00-268-3468-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- cow-creek-band-of-umpqua-tribe-of-indians
+- confederated-tribes-of-siletz-indians-of-oregon

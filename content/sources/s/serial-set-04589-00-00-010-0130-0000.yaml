@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- depredations
+- appropriations
+- private-claims
 access:
   open: true
   pull_from:
@@ -62,3 +65,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705125614/https://www.govinfo.gov/app/details/SERIALSET-04589_00_00-010-0130-0000
   captured: '2026-07-05'
+subjects:
+- land

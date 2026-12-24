@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- education
 access:
   open: true
   pull_from:
@@ -66,3 +68,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705151222/https://www.govinfo.gov/app/details/SERIALSET-02915_00_00-102-0950-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- ponca-tribe-of-indians-of-oklahoma
+- ponca-tribe-of-nebraska

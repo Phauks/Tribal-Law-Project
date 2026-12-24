@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- depredations
+- reservations
+- courts-and-crime
 access:
   open: true
   pull_from:
@@ -62,3 +65,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705171155/https://www.govinfo.gov/app/details/SERIALSET-02565_00_00-111-0113-0000
   captured: '2026-07-05'
+subjects:
+- land
+- jurisdiction
+- criminal

@@ -45,6 +45,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- removal
 access:
   open: true
   pull_from:
@@ -64,3 +66,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705161410/https://www.govinfo.gov/app/details/SERIALSET-00373_00_00-003-0589-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- cherokee-nation

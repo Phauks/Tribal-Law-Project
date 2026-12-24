@@ -45,6 +45,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- allotment
+- reservations
 access:
   open: true
   pull_from:
@@ -64,3 +67,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705180739/https://www.govinfo.gov/app/details/SERIALSET-11488_00_00-034-0436-0000
   captured: '2026-07-05'
+subjects:
+- land
+- trust
+tribes:
+- crow-tribe-of-montana

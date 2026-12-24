@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- allotment
+- grazing-and-leasing
+- appropriations
+- courts-and-crime
 access:
   open: true
   pull_from:
@@ -56,3 +61,8 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- trust
+tribes:
+- round-valley-indian-tribes-round-valley-reservation

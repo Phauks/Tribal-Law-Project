@@ -36,6 +36,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- war-and-military
+- courts-and-crime
+- indian-service
+- state-relations
 access:
   open: true
   pull_from:
@@ -56,3 +60,10 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- criminal
+- government
+- treaties
+- trust
+tribes:
+- cherokee-nation

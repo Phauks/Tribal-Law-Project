@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- citizenship-and-enrollment
+- private-claims
 access:
   open: true
   pull_from:
@@ -62,3 +65,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705161020/https://www.govinfo.gov/app/details/SERIALSET-05661_00_00-192-0444-0000
   captured: '2026-07-05'
+subjects:
+- citizenship
+- land
+tribes:
+- cherokee-nation

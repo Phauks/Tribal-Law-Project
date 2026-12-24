@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- war-and-military
+- indian-service
+- census-and-population
+- annuities-and-trust-funds
+- allotment
 access:
   open: true
   pull_from:
@@ -56,3 +61,6 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government
+- land

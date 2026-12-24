@@ -45,6 +45,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- reservations
+- removal
 access:
   open: true
   pull_from:
@@ -64,3 +67,9 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20261203142120/https://digitalcommons.law.ou.edu/context/indianserialset/article/7140/viewcontent/Senate_46_2_Report_575_Serial_1880.pdf
   captured: '2026-12-03'
+subjects:
+- land
+- treaties
+tribes:
+- ho-chunk-nation-of-wisconsin
+- winnebago-tribe-of-nebraska

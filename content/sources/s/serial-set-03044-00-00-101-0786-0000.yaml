@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- mining-and-oil
 access:
   open: true
   pull_from:
@@ -66,3 +68,9 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705150107/https://www.govinfo.gov/app/details/SERIALSET-03044_00_00-101-0786-0000
   captured: '2026-07-05'
+subjects:
+- land
+- trust
+tribes:
+- iowa-tribe-of-kansas-and-nebraska
+- iowa-tribe-of-oklahoma

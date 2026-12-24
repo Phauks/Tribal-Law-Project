@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- removal
+- appropriations
 access:
   open: true
   pull_from:
@@ -62,3 +64,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705161321/https://www.govinfo.gov/app/details/SERIALSET-00359_00_00-043-0320-0000
   captured: '2026-07-05'
+subjects:
+- land
+- treaties
+tribes:
+- cherokee-nation

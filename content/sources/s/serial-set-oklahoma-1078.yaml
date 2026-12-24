@@ -38,6 +38,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- pensions
+- war-and-military
+- land-cessions
+- treaty-making
+- ethnology-and-history
 access:
   open: true
   pull_from:
@@ -58,3 +63,7 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government

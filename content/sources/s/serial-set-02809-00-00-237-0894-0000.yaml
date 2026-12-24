@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- courts-and-crime
 access:
   open: true
   pull_from:
@@ -66,3 +68,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705192701/https://www.govinfo.gov/app/details/SERIALSET-02809_00_00-237-0894-0000
   captured: '2026-07-05'
+subjects:
+- jurisdiction
+- criminal
+tribes:
+- three-affiliated-tribes-of-the-fort-berthold-reservation

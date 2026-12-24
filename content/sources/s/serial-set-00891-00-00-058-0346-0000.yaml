@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- reservations
 access:
   open: true
   pull_from:
@@ -66,3 +68,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705120835/https://www.govinfo.gov/app/details/SERIALSET-00891_00_00-058-0346-0000
   captured: '2026-07-05'
+subjects:
+- land

@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- land-cessions
 access:
   open: true
   pull_from:
@@ -62,3 +64,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705184011/https://www.govinfo.gov/app/details/SERIALSET-01463_00_00-013-0077-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- confederated-tribes-of-siletz-indians-of-oregon

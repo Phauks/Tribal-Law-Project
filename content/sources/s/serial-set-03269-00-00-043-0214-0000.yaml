@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- land-cessions
+- reservations
 access:
   open: true
   pull_from:
@@ -66,3 +68,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705132250/https://www.govinfo.gov/app/details/SERIALSET-03269_00_00-043-0214-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation

@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- depredations
+- removal
 access:
   open: true
   pull_from:
@@ -62,3 +65,12 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705121903/https://www.govinfo.gov/app/details/SERIALSET-00741_00_00-045-0045-0000
   captured: '2026-07-05'
+subjects:
+- land
+- government
+tribes:
+- jicarilla-apache-nation
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- ute-mountain-ute-tribe
+- navajo-nation

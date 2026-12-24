@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- land-cessions
+- allotment
+- reservations
+- appropriations
+- annuities-and-trust-funds
 access:
   open: true
   pull_from:
@@ -56,3 +61,10 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- trust
+tribes:
+- cheyenne-and-arapaho-tribes
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation

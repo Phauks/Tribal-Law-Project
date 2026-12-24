@@ -47,6 +47,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- depredations
+- trade-and-traders
+- annuities-and-trust-funds
 access:
   open: true
   pull_from:
@@ -66,3 +70,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705131429/https://www.govinfo.gov/app/details/SERIALSET-02444_00_00-169-3031-0000
   captured: '2026-07-05'
+subjects:
+- trust
+tribes:
+- otoe-missouria-tribe-of-indians
