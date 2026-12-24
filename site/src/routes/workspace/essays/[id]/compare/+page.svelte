@@ -13,7 +13,7 @@
 <Breadcrumbs
 	trail={[
 		{ label: 'Workspace', href: '/workspace' },
-		{ label: 'Essays', href: '/workspace/essays' },
+		{ label: 'Essays', href: '/essays' },
 		{ label: data.title, href: `/workspace/essays/${data.identifier}` }
 	]}
 	current="Version {data.from.number} to version {data.to.number}"

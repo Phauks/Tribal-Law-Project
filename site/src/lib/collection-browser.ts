@@ -368,7 +368,8 @@ function cellOf(collection: BrowseCollection, item: BrowseItem, column: BrowseCo
 }
 
 /** An item's address on its own page, carrying the list it was found in, or the page its collection gives it (ownLinks). */
-function itemHref(collection: BrowseCollection, item: BrowseItem, choices?: Choices): string | undefined {
+/** Where an item's page is; none for an item without one. */
+export function itemHref(collection: BrowseCollection, item: BrowseItem, choices?: Choices): string | undefined {
 	if (collection.ownLinks) return item.href === undefined ? `${collection.itemPath}/${encodeURIComponent(item.key)}` : item.href || undefined;
 	const path = `${collection.itemPath}/${encodeURIComponent(item.key)}`;
 	return choices ? addressOf(collection, listChoices(collection, choices), path) : path;
@@ -507,13 +508,15 @@ export const itemFilterColumn = (collection: BrowseCollection): FilterColumn => 
 
 /** The collection's name as a trail writes it, in sentence case: "Executive orders". */
 export const crumbOf = (title: string) =>
-	title.charAt(0) +
 	title
-		.slice(1)
 		.split(/(\s+)/)
-		.map((word) => (keptInCrumbs.test(word) ? word : word.toLocaleLowerCase('en-US')))
+		.map((word, index) => (keptInCrumbs.test(word) ? word : index === 0 ? word.charAt(0) + word.slice(1).toLocaleLowerCase('en-US') : word.toLocaleLowerCase('en-US')))
 		.join('')
-		.replace(/\bsupreme court\b/g, 'Supreme Court');
+		.replace(namesInCrumbs, (name) => name.replace(/(^|\s)(?!(?:of|the|and)\b)(\p{L})/gu, (_whole, space: string, letter: string) => space + letter.toLocaleUpperCase('en-US')));
+
+/** Names of courts, offices and publications, which keep their capitals in a breadcrumb. */
+const namesInCrumbs =
+	/\b(?:supreme court|federal register|congressional record|congressional research service|serial set|american state papers|indian affairs manual|indian health manual|indian affairs(?= reports)|indian claims commission|interior board of Indian appeals|interior board of land appeals|interior department|government accountability office|accountability office|national Indian gaming commission|gaming commission)\b/gi;
 
 /** Words a breadcrumb keeps as the title writes them: initials ("U.S."), and the names of peoples and places. */
 const keptInCrumbs = /^(?:[^a-z]*\.[^a-z]*|[A-Z]{2,}\W*|\(?(?:Indian|Native|American|Alaska|Hawaiian|Oklahoma|Congress)\W*)$/;
