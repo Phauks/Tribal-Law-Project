@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 271 U.S. 467 (1926). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep271/usrep271467/usrep271467.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1925-135), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage Tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 468). The victim was an Osage citizen and the crime was charged as committed on a restricted Osage allotment.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

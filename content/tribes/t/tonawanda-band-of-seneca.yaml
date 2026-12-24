@@ -70,16 +70,6 @@ population:
   note: People in the United States who reported 'Tonawanda Band of Seneca' (race code 5873) alone or
     in combination with other tribes or races in the 2020 Census; self-identification, not enrollment.
     Includes noise added for disclosure avoidance. Census label exact name match.
-- count: 0
-  kind: citizens
-  source: hud-indian-housing-block-grant-fy2025-final-allocation
-  confidence: medium
-  verification: inferred
-  as_of: '2025'
-  locator: HUD office section Chicago, row 'Tonawanda Band of Seneca', PDF page 5, Enrollment column
-  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD),
-    not a count published by the nation. A count of 0 appears in the HUD table. Row name matched to the
-    nation by name.
 contacts:
 - kind: physical-address
   value: 7027 Meadville Road, Basom, NY 14013

@@ -110,10 +110,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 155 U.S. 180 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep155/usrep155180/usrep155180.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1894-020), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, trust]
+tribes:
+- shawnee-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shawnee-tribe
+    named_as: Shawnee tribe of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 181), though which nation of today is meant is likely rather than certain. The Shawnees are the claimant, through Blackfeather. The claims arise from the treaties of 1825 (Missouri Shawnees), 1831 (Ohio band) and 1854 (Kansas). That the government of those people today is the Shawnee Tribe is general knowledge and needs a check; the report does not settle whether descendants of the Missouri Shawnees now in the Absentee Shawnee Tribe were included.
+  not_linked:
+  - named_as: Delaware Indians
+    reason: Named in the act that allowed the suits and in the Spanish grant; the Delawares are not a party here.
+  - named_as: Cherokee Nation
+    reason: Named only because the act of 1892 also allowed claims against it; this suit is against the United States.
+  - named_as: Osages
+    reason: Named only as the people who had ceded the land given to the Shawnees in 1825.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

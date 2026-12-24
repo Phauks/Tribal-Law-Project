@@ -351,10 +351,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 586 U.S. 347 (2019). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/586bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2018-013), the Legal Information Institute''s text of the slip opinion and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [treaties, taxation]
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Yakama Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 352). The case turns on the Yakama Nation's treaty of June 9, 1855. The Nation itself filed a friend-of-the-court brief (p. 350); the respondent, Cougar Den, Inc., is a company owned by a Yakama citizen.
+  not_linked:
+  - named_as: Nez Perce Tribe
+    reason: It filed a friend-of-the-court brief (p. 350); the case is not about its treaty.
+  - named_as: Chickasaw Nation; Squaxin Island Tribe; Puyallup Tribe; Mille Lacs Band of Chippewa Indians
+    reason: Named only as parties to earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

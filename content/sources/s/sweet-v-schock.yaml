@@ -105,10 +105,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 245 U.S. 192 (1917). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep245/usrep245192/usrep245192.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1917-007), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 194).
+  not_linked:
+  - named_as: certain Indians (New Jersey v. Wilson)
+    reason: The opinion only cites the earlier New Jersey tax case and does not name the Indians.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

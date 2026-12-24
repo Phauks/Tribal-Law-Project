@@ -291,10 +291,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 430 U.S. 73 (1977). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep430/usrep430073/usrep430073.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1976-054), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, trust, citizenship]
+tribes:
+- delaware-tribe-of-indians
+- delaware-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: delaware-tribe-of-indians
+    named_as: Delaware Tribe of Indians
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 77). Its business committee is the appellant in No. 75-1301. The opinion calls this nation the "Cherokee Delawares".
+  - nation: delaware-nation
+    named_as: Absentee Delaware Tribe of Western Oklahoma
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 77). Its business committee is the appellant in No. 75-1335. This Tribe, whose people settled with the Wichita and Caddo, is now the Delaware Nation, Oklahoma.
+  not_linked:
+  - named_as: Kansas Delawares
+    reason: They are the plaintiffs, but the opinion says they are descendants of people who left the Tribe in 1866 and are not a federally recognized tribe; it does not tie them to any present-day organization.
+  - named_as: Munsee Indians
+    reason: They are discussed only as claimants to a separate 1968 award whose disputes led Congress to narrow this law, and the opinion does not say which present-day nation they belong to.
+  - named_as: Cherokee Nation
+    reason: It appears only in the history of how the Cherokee Delawares came to live in Indian Territory and is not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

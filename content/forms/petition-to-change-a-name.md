@@ -161,7 +161,7 @@ Notary or clerk, if the court requires it:
 These notes are not part of the form. They explain where each part came from.
 
 - **What the forms share.** Six of the seven courts' materials ask for the present name, the new name, the reason, enrollment status and the person's residence. Five ask the person to state the change is not to avoid debts or crimes, five require a sworn or notarized petition, and five require publication (comparison of the forms listed in `based_on`, read Nov. 23, 2026).
-- **Adult and child on one form.** Courts split these into two packets (an adult form at Ponca, Puyallup and the Southern Plains Court of Indian Offenses; a child form at Acoma, Sisseton Wahpeton and Wyandotte). One form with a child section is the project's choice, to cut paperwork.
+- **Adult and child on one form.** Most courts split these into two packets (an adult form at Lummi, Ponca, Puyallup and the Southern Plains Court of Indian Offenses; a child form at Acoma and Wyandotte). Sisseton Wahpeton uses one form for both, and the model does the same, to cut paperwork.
 - **Safety and publication.** Puyallup can exempt people in a victim or witness protection program or an address-confidentiality program from publication. The model offers that to anyone at risk and lets the judge decide.
 - **Who may file.** Puyallup limits name changes to enrolled adult members; Acoma charges members and non-members different fees. That is a jurisdiction choice for the court's code, so the form only asks for enrollment status.
 - **Child support.** Wyandotte's form names "child support orders" among the debts a name change must not avoid. The model keeps that wording.

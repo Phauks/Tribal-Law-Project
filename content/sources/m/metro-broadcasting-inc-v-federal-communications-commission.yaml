@@ -236,10 +236,15 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 497 U.S. 547 (1990). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep497/usrep497547/usrep497547.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1989-136), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Cook Inlet Region, Inc.
+    reason: Alaska Native regional corporation listed only as a friend-of-the-court filer (p. 552 note); a corporation, not a Native nation
+  - named_as: Washoe Shoshone Broadcasting
+    reason: Name of a broadcast license applicant in a cited FCC decision (p. 595, n. 48); a company name, not a Native nation
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

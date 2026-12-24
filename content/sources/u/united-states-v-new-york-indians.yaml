@@ -109,10 +109,61 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 173 U.S. 464 (1899). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep173/usrep173464/usrep173464.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1898-103), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- seneca-nation-of-indians
+- onondaga-nation
+- cayuga-nation
+- tuscarora-nation
+- oneida-indian-nation
+- oneida-nation
+- saint-regis-mohawk-tribe
+- stockbridge-munsee-community
+- brothertown-indians-of-wisconsin
+- tonawanda-band-of-seneca
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Senecas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. The Tonawanda band had already settled its share with the United States by an 1857 treaty.
+  - nation: onondaga-nation
+    named_as: Onondagas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. Both those at Onondaga and those living on the Seneca reservation.
+  - nation: cayuga-nation
+    named_as: Cayugas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. They lived with the Senecas in New York at the time of the treaty.
+  - nation: tuscarora-nation
+    named_as: Tuscaroras
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below.
+  - nation: oneida-indian-nation
+    named_as: Oneidas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. The Court of Claims found that both the Oneidas in New York and those at Green Bay, Wisconsin, were parties to the treaty; they are now two nations.
+  - nation: oneida-nation
+    named_as: Oneidas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. The Court of Claims found that both the Oneidas in New York and those at Green Bay, Wisconsin, were parties to the treaty; they are now two nations.
+  - nation: saint-regis-mohawk-tribe
+    named_as: St. Regis
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. The Saint Regis Mohawk Tribe today.
+  - nation: stockbridge-munsee-community
+    named_as: Stockbridges and Munsees
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below. Named separately in the treaty; one nation today.
+  - nation: brothertown-indians-of-wisconsin
+    named_as: Brothertowns
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 468). One of the New York Indians, who won the judgment below.
+  - nation: tonawanda-band-of-seneca
+    named_as: Tonawanda band
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 472), though which nation of today is meant is likely rather than certain. Not a claimant. Its earlier settlement was taken out of the judgment.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

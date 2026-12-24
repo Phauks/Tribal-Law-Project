@@ -1,11 +1,12 @@
 import { deviceLabel } from '#lib/device-label.ts';
-import { fail, redirect } from '@sveltejs/kit';
+import { fail, redirect, type Cookies } from '@sveltejs/kit';
 import {
 	adoptWaitingPassword,
 	cleanEmail,
 	codeLifetimeMinutes,
 	issueCode,
 	looksLikeEmail,
+	newAccountCookie,
 	tryPassword,
 	usablePasswordKey,
 	useCode,
@@ -18,7 +19,7 @@ import { workerEnvironment } from '#lib/server/environment.ts';
 import { newPasswordProblem } from '#lib/server/password-checks.ts';
 import { availableProviders } from '#lib/server/outside-sign-in.ts';
 import { emailDelivery } from '#lib/server/sign-in-email.ts';
-import { finishSignIn, safeReturnPath } from '#lib/server/sign-in.ts';
+import { finishSignIn, passwordPageFor, safeReturnPath } from '#lib/server/sign-in.ts';
 import { checkTurnstile, turnstileActions, turnstileProblem, turnstileSiteKey, type TurnstileAction } from '#lib/server/turnstile.ts';
 import { refusalCookie } from './refused/reasons.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -85,8 +86,7 @@ function formText(form: FormData, name: string): string {
  * was on.
  */
 async function sendCode(
-	request: Request,
-	url: URL,
+	{ request, url, cookies }: { request: Request; url: URL; cookies: Cookies },
 	from: { step: 'email' | 'create'; email: string; returnTo: string; keep: boolean },
 	newPassword?: string | WaitingPassword
 ) {
@@ -108,6 +108,10 @@ async function sendCode(
 	if (typeof newPassword === 'string') waiting = await waitingPassword(newPassword, usablePasswordKey(environment.PASSWORD_KEY));
 	else waiting = newPassword;
 	const issued = await issueCode(environment.database, email, 'email', null, waiting);
+	// The chosen password goes to the account only in this browser (newAccountCookie).
+	if (waiting) {
+		cookies.set(newAccountCookie, issued.identifier, { path: '/', httpOnly: true, secure: true, sameSite: 'lax', maxAge: codeLifetimeMinutes.email * 60 });
+	}
 	const link = new URL('/sign-in/link', url.origin);
 	link.searchParams.set('token', issued.linkToken);
 	if (returnTo !== '/workspace') link.searchParams.set('returnTo', returnTo);
@@ -133,7 +137,7 @@ async function sendCode(
 
 export const actions: Actions = {
 	/** Sends a code and a link to the address. */
-	send: async ({ request, url }) => {
+	send: async ({ request, url, cookies }) => {
 		const form = await request.formData();
 		const email = cleanEmail(formText(form, 'email'));
 		const returnTo = safeReturnPath(formText(form, 'returnTo'));
@@ -150,7 +154,7 @@ export const actions: Actions = {
 		if (!(await personChecked(request, form, [turnstileActions.signIn, turnstileActions.forgotPassword]))) {
 			return fail(403, { step: 'email' as const, email, returnTo, keep, problem: turnstileProblem });
 		}
-		return sendCode(request, url, { step: 'email', email, returnTo, keep });
+		return sendCode({ request, url, cookies }, { step: 'email', email, returnTo, keep });
 	},
 
 	/**
@@ -159,7 +163,7 @@ export const actions: Actions = {
 	 * account; if the old code has run out, the person chooses the password
 	 * again.
 	 */
-	resend: async ({ request, url }) => {
+	resend: async ({ request, url, cookies }) => {
 		const form = await request.formData();
 		const email = cleanEmail(formText(form, 'email'));
 		const returnTo = safeReturnPath(formText(form, 'returnTo'));
@@ -168,7 +172,7 @@ export const actions: Actions = {
 		if (!(await personChecked(request, form, turnstileActions.createAccount))) {
 			return fail(403, { step: 'create' as const, email, returnTo, keep, problem: turnstileProblem });
 		}
-		const waiting = environment.database && looksLikeEmail(email) ? await waitingPasswordFor(environment.database, email) : undefined;
+		const waiting = environment.database && looksLikeEmail(email) ? await waitingPasswordFor(environment.database, email, cookies.get(newAccountCookie)) : undefined;
 		if (!waiting) {
 			return fail(400, {
 				step: 'create' as const,
@@ -177,7 +181,7 @@ export const actions: Actions = {
 				field: 'new-password' as const
 			});
 		}
-		return sendCode(request, url, { step: 'create', email, returnTo, keep }, waiting);
+		return sendCode({ request, url, cookies }, { step: 'create', email, returnTo, keep }, waiting);
 	},
 
 	/**
@@ -188,9 +192,11 @@ export const actions: Actions = {
 	 * starts with a confirmed address. The answer is the same whether or not the
 	 * address has an account already, so this form cannot be used to find out
 	 * who has signed up; an account that already has a password keeps it
-	 * (src/lib/server/accounts.ts, adoptWaitingPassword).
+	 * (src/lib/server/accounts.ts, adoptWaitingPassword). The password counts
+	 * only in this browser, because anyone can type any address here
+	 * (newAccountCookie).
 	 */
-	create: async ({ request, url }) => {
+	create: async ({ request, url, cookies }) => {
 		const form = await request.formData();
 		const email = cleanEmail(formText(form, 'email'));
 		const password = formText(form, 'password');
@@ -203,7 +209,7 @@ export const actions: Actions = {
 		const problem = await newPasswordProblem(password, email);
 		if (problem) return again(problem, 'new-password');
 		if (!(await personChecked(request, form, turnstileActions.createAccount))) return again(turnstileProblem, undefined, 403);
-		return sendCode(request, url, { step: 'create', email, returnTo, keep }, password);
+		return sendCode({ request, url, cookies }, { step: 'create', email, returnTo, keep }, password);
 	},
 
 	/** Checks the code typed from the email. */
@@ -227,7 +233,7 @@ export const actions: Actions = {
 		if (!/^\d{6}$/.test(code)) return again('Enter the six-digit code from the email.');
 		if (!(await withinLimit(request, email, 'code'))) return again(tooMany, 429);
 
-		const result = await useCode(environment.database, email, code);
+		const result = await useCode(environment.database, email, code, cookies.get(newAccountCookie));
 		if (result.outcome !== 'accepted') {
 			const messages = {
 				wrong: 'That code is not right. Check the newest email and try again.',
@@ -239,6 +245,7 @@ export const actions: Actions = {
 
 		const account = await verifiedAccount(environment.database, result.email);
 		if (result.newPassword) await adoptWaitingPassword(environment.database, account.identifier, result.newPassword);
+		cookies.delete(newAccountCookie, { path: '/', secure: true });
 		const finished = await finishSignIn(environment.database, cookies, account, 'code', returnTo, environment.LEAD_AUTHOR_EMAIL, {
 			device: deviceLabel(request.headers.get('user-agent')),
 			keep: form.get('keep') === 'yes'
@@ -247,7 +254,7 @@ export const actions: Actions = {
 			cookies.set(refusalCookie, finished.reason, { path: '/sign-in', maxAge: 300, httpOnly: true, sameSite: 'lax' });
 			redirect(303, '/sign-in/refused');
 		}
-		redirect(303, finished.destination);
+		redirect(303, result.passwordLeftOut ? passwordPageFor(account, finished.destination) : finished.destination);
 	},
 
 	/**

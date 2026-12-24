@@ -110,13 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 304 U.S. 119 (1938). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep304/usrep304119/usrep304119.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1937-043), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, trust]
+tribes:
+- klamath-tribes
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Moadoc Tribes of Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: klamath-tribes
+    named_as: Klamath and Modoc Tribes and Yahooskin Band of Snake Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 120). Today's Klamath Tribes (Klamath, Modoc and Yahooskin) in Oregon.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

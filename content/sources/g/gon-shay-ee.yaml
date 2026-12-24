@@ -107,10 +107,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 130 U.S. 343 (1889). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep130/usrep130343/usrep130343.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1888-181), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Apache Indian
+    reason: The indictment calls Gon-shay-ee "an Apache Indian" and names no band, reservation or place other than the Second Judicial District of Arizona. Several of today's nations are Apache, and the opinion does not settle which was his.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -623,16 +623,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian
-    country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation matched to Minnesota by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Minnesota by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -654,6 +651,15 @@ jurisdiction:
   verification: inferred
   as_of: '2016-03-03'
   locator: Bureau of Indian Affairs, Approved HEARTH Act Regulations, Approved in 2016
+- topic: public-law-280
+  value: not-assumed
+  detail: 'South Dakota holds no Public Law 280 jurisdiction: its 1957 act was never consented to, its 1961 act never took general effect, and the part of the 1961 act on highways was held invalid. (Rosebud Sioux Tribe v. South Dakota, 900 F.2d 1164, 1166-67, 1172 (8th Cir. 1990).) This covers the nation''s Indian country in South Dakota.'
+  source: rosebud-sioux-tribe-v-south-dakota-1990
+  confidence: medium
+  verification: inferred
+  as_of: '1990'
+  locator: 900 F.2d at 1166-67, 1172
+  note: The case concerned four other Tribes; its reading of the state statutes covers all Indian lands in the state. Nation placed in South Dakota by the Census Bureau's land areas.
 jurisdiction_agreements:
 - kind: tax-agreement
   other_party: Minnesota Department of Revenue

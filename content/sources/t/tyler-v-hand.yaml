@@ -104,10 +104,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 48 U.S. (7 How. 573) 573 (1849). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep048/usrep048573/usrep048573.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1849-009), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, trust, land]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- mississippi-band-of-choctaw-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: the Choctaw nation; the Choctaw Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 581). The Choctaw Nation in Mississippi at the 1830 Treaty of Dancing Rabbit Creek; its people are today in the Choctaw Nation of Oklahoma and the Mississippi Band of Choctaw Indians (and, by later moves, the Jena Band). The suit was for Choctaw orphans' treaty land money.
+  - nation: mississippi-band-of-choctaw-indians
+    named_as: the Choctaw nation; the Choctaw Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 581). The Choctaw Nation in Mississippi at the 1830 Treaty of Dancing Rabbit Creek; its people are today in the Choctaw Nation of Oklahoma and the Mississippi Band of Choctaw Indians (and, by later moves, the Jena Band). The suit was for Choctaw orphans' treaty land money.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

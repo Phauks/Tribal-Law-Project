@@ -107,10 +107,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 203 U.S. 146 (1906). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep203/usrep203146/usrep203146.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1906-014), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land, treaties]
+tribes:
+- puyallup-tribe-of-the-puyallup-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: puyallup-tribe-of-the-puyallup-reservation
+    named_as: Puyallup Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 146). The land was a Puyallup allotment under the 1854 treaty.
+  not_linked:
+  - named_as: Omahas
+    reason: Named only because the Puyallup treaty borrowed allotment terms from the 1854 treaty with the Omahas.
+  - named_as: Wyandotts
+    reason: Named only for a treaty clause given as an illustration.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

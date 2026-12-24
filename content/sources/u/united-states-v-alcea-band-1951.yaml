@@ -108,15 +108,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 341 U.S. 48 (1951). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep341/usrep341048/usrep341048.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1950-059), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- confederated-tribes-of-siletz-indians-of-oregon
+- coquille-indian-tribe
+- confederated-tribes-of-the-grand-ronde-community-of-oregon
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Alcea Band of Tillamooks
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
-  - named_as: Alcea Band
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-siletz-indians-of-oregon
+    named_as: Alcea Band of Tillamooks et al.
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 48). The 1951 opinion names only the Tillamooks. The 1946 opinion (329 U.S. at 42-43) names the four winning tribes as Tillamooks, Coquilles, Too-too-to-neys and Chetcos, all placed on the Coast or Siletz Reservation.
+  - nation: coquille-indian-tribe
+    named_as: Coquilles (named in the 1946 opinion)
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 48), though which nation of today is meant is likely rather than certain. From the 1946 opinion in the same case; the 1951 opinion does not name them.
+  - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+    named_as: Tillamooks
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 48), though which nation of today is meant is likely rather than certain. Tillamook people are today in both the Siletz and the Grand Ronde confederations. The opinion does not trace the succession.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

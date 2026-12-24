@@ -839,6 +839,24 @@ jurisdiction:
   verification: read-in-full
   locator: N.D. Legis. Council Memo. 59215, Conclusion (p. 3)
   note: 'Secondary source (legislative staff memo, 2004); the research has no later source. "This amendment" is the 1968 consent amendment. The 1946 Devils Lake act (separate fact) is a separate criminal grant. Also cites: three-affiliated-tribes-v-wold-engineering-1984.'
+- topic: public-law-280
+  value: not-assumed
+  detail: 'South Dakota holds no Public Law 280 jurisdiction: its 1957 act was never consented to, its 1961 act never took general effect, and the part of the 1961 act on highways was held invalid. (Rosebud Sioux Tribe v. South Dakota, 900 F.2d 1164, 1166-67, 1172 (8th Cir. 1990).) This covers the nation''s Indian country in South Dakota.'
+  source: rosebud-sioux-tribe-v-south-dakota-1990
+  confidence: medium
+  verification: inferred
+  as_of: '1990'
+  locator: 900 F.2d at 1166-67, 1172
+  note: The case concerned four other Tribes; its reading of the state statutes covers all Indian lands in the state. Nation placed in South Dakota by the Census Bureau's land areas.
+- topic: public-law-280
+  value: not-assumed
+  detail: Montana took Public Law 280 jurisdiction only over the Flathead Reservation (Mont. Code Ann. § 2-1-301), so it has none over this nation's Indian country in Montana. (Mont. Legis. Servs. Div., Montana & Public Law 280, at 1 (Apr. 2024).)
+  source: montana-legislative-services-division-public-law-280-2024
+  confidence: medium
+  verification: inferred
+  as_of: 2024-04
+  locator: p. 1
+  note: 'Nation placed in Montana by the Census Bureau''s land areas. Also cites: montana-code-annotated-2-1-301.'
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: North Dakota Department of Human Services

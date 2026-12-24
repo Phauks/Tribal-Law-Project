@@ -109,13 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 302 U.S. 620 (1938). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep302/usrep302620/usrep302620.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1937-039), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 621). Today's Muscogee (Creek) Nation.
   not_linked:
-  - named_as: Creek Nation
-    reason: More than one of today's nations shares this name (apalachicola-band-of-creek-indians, beaver-creek-indians, berry-creek-rancheria-of-maidu-indians-of-california, birch-creek-tribe, cache-creek-rancheria, cher-o-creek-intratribal-indians and 19 more); which the case concerns has not been checked.
+  - named_as: Sac and Fox Indians
+    reason: Named because Creek land was wrongly allotted to them; they were not a party and the claim was the Creek Nation's.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

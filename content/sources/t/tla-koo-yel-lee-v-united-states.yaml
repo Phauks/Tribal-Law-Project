@@ -114,10 +114,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 167 U.S. 274 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep167/usrep167274/usrep167274.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1896-199), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: an Indian (Tla-Koo-Yel-Lee), near Shekan, Alaska
+    reason: The opinion calls the defendant and the witnesses Indians and places the events near Shekan, about 70 miles from Fort Wrangel, but names no nation, Tribe or village.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -164,15 +164,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 501 U.S. 775 (1991). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep501/usrep501775/usrep501775.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1990-123), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [sovereign-immunity, jurisdiction, government]
 tribes:
 - native-village-of-noatak
+- circle-native-community
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: native-village-of-noatak
     named_as: Native Village of Noatak
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 777).
+  - nation: circle-native-community
+    named_as: Circle Village
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 777). The second respondent, behind "et al." in the caption. Today the federally listed Circle Native Community.
+  not_linked:
+  - named_as: Native Village of Tanana; Metlakatla Indian Community; Miccosukee Tribe of Indians of Florida
+    reason: They filed friend-of-the-court briefs only (p. 777, footnote).
+  - named_as: Seneca Nation
+    reason: Named only in a footnote quoting what President Washington said to Cornplanter (p. 781).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

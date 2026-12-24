@@ -202,13 +202,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 526 U.S. 865 (1999). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep526/usrep526865/usrep526865.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1998-067), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Southern Ute Indian Tribe
-    reason: More than one of today's nations shares this name (american-indian-council-of-mariposa-county, cherokee-nation-west-of-missouri-and-arkansas, san-juan-southern-paiute-tribe-of-arizona, southern-cherokee-indian-tribe, southern-cherokee-nation-of-kentucky, southern-cherokee-treaty-tribe and 4 more); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Southern Ute Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 870). The Tribe of the Southern Ute Reservation in Colorado.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 241 U.S. 379 (1916). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep241/usrep241379/usrep241379.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1915-165), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- flandreau-santee-sioux-tribe-of-south-dakota
+- santee-sioux-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: flandreau-santee-sioux-tribe-of-south-dakota
+    named_as: Santee Sioux Band of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 381), though which nation of today is meant is likely rather than certain. The Santee Sioux Band's people are in more than one nation today. The homestead was in Moody County, South Dakota, where the Flandreau Santee Sioux Tribe is; the Santee Sioux Nation in Nebraska carries the band's name. The opinion does not say which community Taylor belonged to.
+  - nation: santee-sioux-nation
+    named_as: Santee Sioux Band of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 381), though which nation of today is meant is likely rather than certain. The Santee Sioux Band's people are in more than one nation today. The homestead was in Moody County, South Dakota, where the Flandreau Santee Sioux Tribe is; the Santee Sioux Nation in Nebraska carries the band's name. The opinion does not say which community Taylor belonged to.
+  not_linked:
+  - named_as: Winnebago Band of Indians
+    reason: The opinion says Taylor had no connection with the Winnebago; his first patent wrongly cited an act that applied only to them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py
