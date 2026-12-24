@@ -107,10 +107,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 215 U.S. 278 (1909). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep215/usrep215278/usrep215278.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1909-032), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- tulalip-tribes-of-washington
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: tulalip-tribes-of-washington
+    named_as: Tulalip Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 286).
+  not_linked:
+  - named_as: Omaha Indians
+    reason: Named only because the Point Elliott treaty borrowed the allotment terms of the 1854 treaty with the Omaha.
+  - named_as: Puyallup Indians
+    reason: Named only in the discussion of an earlier case, Eells v. Ross.
+  - named_as: Nez Perce
+    reason: Named only in distinguishing Dick v. United States.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

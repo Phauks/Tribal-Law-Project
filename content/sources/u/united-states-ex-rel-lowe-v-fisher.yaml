@@ -107,10 +107,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 223 U.S. 95 (1912). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep223/usrep223095/usrep223095.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-133), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, treaties]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 97).
+  not_linked:
+  - named_as: Choctaws, Seminoles and Creeks
+    reason: Named only in the account of how the 1866 treaties were negotiated.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

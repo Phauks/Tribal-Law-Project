@@ -110,10 +110,30 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 270 U.S. 181 (1926). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep270/usrep270181/usrep270181.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1925-072), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, trust]
+tribes:
+- leech-lake-band
+- mille-lacs-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: leech-lake-band
+    named_as: Leech Lake
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 206). The Leech Lake, Winnibigoshish and Cass Lake reservations are today the Leech Lake Reservation.
+  - nation: mille-lacs-band
+    named_as: Mille Lac band
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 199). The first patent, of May 13, 1871, covered land in the Mille Lac Reservation.
+  not_linked:
+  - named_as: Chippewas
+    reason: The money was to go into the fund for all the Chippewas of Minnesota under the act of 1889, but the reserved lands at issue belonged to the Leech Lake and Mille Lac bands.
+  - named_as: White Earth reservation
+    reason: Described only as part of the history; no land there was at issue.
+  - named_as: Red Lake reservation
+    reason: Named only in describing Minnesota v. Hitchcock.
+  - named_as: Caddo Indians, New York Indians and Tonawanda band of Senecas
+    reason: Named only in describing earlier cases about treaties.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

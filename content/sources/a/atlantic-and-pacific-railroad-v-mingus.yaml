@@ -110,10 +110,37 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 165 U.S. 413 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep165/usrep165413/usrep165413.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1896-105), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- cherokee-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 436), though which nation of today is meant is likely rather than certain. Not a party. The Court construes the Cherokee treaties of 1835 and 1846 to decide that Cherokee land in the Indian Territory did not pass under the railroad grant.
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation of Red People
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 436), though which nation of today is meant is likely rather than certain. Not a party. The Court construes the Choctaw treaty of 1830 on the same point.
+  - nation: the-muscogee-nation
+    named_as: Creeks
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 436), though which nation of today is meant is likely rather than certain. Not a party. The Court construes the Creek treaty of 1832 on the same point.
+  not_linked:
+  - named_as: Seminoles
+    reason: Named only in a list of the 1866 treaties that provided a railroad right of way through the Indian Territory (page 440).
+  - named_as: Chickasaws
+    reason: Named only in a list of the 1866 treaties that provided a railroad right of way through the Indian Territory (page 440).
+  - named_as: Delawares
+    reason: Named only in a list of the 1866 treaties that provided a railroad right of way through the Indian Territory (page 440).
+  - named_as: Osage tribe of Indians
+    reason: Named only in the description of an earlier case about railroad land in Kansas (page 435).
+  - named_as: Indian reservations in New Mexico and Arizona
+    reason: The opinion mentions reservations made along the route in New Mexico and Arizona but names no nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

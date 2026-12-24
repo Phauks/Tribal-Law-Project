@@ -40,7 +40,7 @@ class Kansas(State):
     CODE_NAME = 'Kansas Statutes Annotated'
     CODE_SHORT = 'Kan. Stat. Ann.'
     AUTHOR = 'Kansas Office of Revisor of Statutes'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'kansas-statutes-annotated'
     SOURCE_NOTE = "Text read from the Kansas Revisor of Statutes' page for the section in the Kansas Statutes Annotated (ksrevisor.gov/statutes) on Nov. 27, 2026."

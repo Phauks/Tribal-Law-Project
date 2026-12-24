@@ -288,13 +288,31 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 397 U.S. 620 (1970). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep397/usrep397620/usrep397620.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1969-083), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 621). The Choctaw Nation that moved to Indian Territory under the 1830 Treaty of Dancing Rabbit Creek and holds land in Oklahoma.
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 626).
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 621). Petitioner in No. 59. The caption there reads Cherokee Nation or Tribe of Indians in Oklahoma. The claim rests on its 1838 patent in Indian Territory.
   not_linked:
-  - named_as: Choctaw Nation
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
+  - named_as: Osage Indians
+    reason: Named only in the discussion of the earlier Brewer-Elliott case on the Osage reservation (pp. 632-633, 651).
+  - named_as: Quapaws
+    reason: Named only in a reservation made in the Cherokee patent (p. 636).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

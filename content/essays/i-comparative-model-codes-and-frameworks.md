@@ -31,11 +31,11 @@ The first table shows what each framework is and how parties enter it. The secon
 | --- | --- | --- |
 | Uniform Mediation Act (2001, amended 2003) | Uniform act, evidence and process rules | Covers required, referred and agreed mediation; parties may opt out of the privilege in a signed record |
 | Revised Uniform Arbitration Act (2000) | Uniform act, court support for arbitration | Written agreement in a record; some rights cannot be waived in advance |
-| Uniform Family Law Arbitration Act (2016) | Uniform act, family disputes | Signed record; child-related agreements must be reaffirmed after the dispute arises |
+| Uniform Family Law Arbitration Act (2016) | Uniform act, family disputes | Signed record; child-related agreements made in advance must be affirmed after the dispute arises or have been approved by a court |
 | Uniform Collaborative Law Rules and Act (2009, amended 2010) | Uniform rules or act, lawyer-assisted negotiation | Signed participation agreement |
 | Tribal arbitration ordinances (for example Ho-Chunk Nation) | Enacted Tribal law | Written agreement |
 | Gaming compact clauses | Intergovernmental agreement shaped by state templates | Negotiated once per compact, often from a state model |
-| UNDRIP (2007) and American Declaration (2016) | International declarations | Self-determination; free, prior and informed consent in land matters |
+| UNDRIP (2007) and American Declaration (2016) | International declarations | Self-determination; free, prior and informed consent on relocation, cultural property, laws that affect them, and land |
 | Māori Land Court mediation (Part 3A, 2020) | Statute, court-connected mediation | Voluntary at entry and throughout |
 | Framework Agreement on First Nation Land Management | Intergovernmental agreement | Mediation, neutral evaluation and arbitration by referral rules |
 | Nisg̱a'a Final Agreement, chapter 19 | Modern treaty | Staged: negotiation, then a facilitated process, then adjudication |
@@ -47,26 +47,26 @@ The first table shows what each framework is and how parties enter it. The secon
 | Revised Uniform Arbitration Act (2000) | Court confirms the award; judgment enforced like any other | Narrow grounds to vacate; listed appealable orders |
 | Uniform Family Law Arbitration Act (2016) | Confirmation; child-related awards need a best-interests finding | Vacatur grounds plus child-related review; listed appealable orders |
 | Uniform Collaborative Law Rules and Act (2009, amended 2010) | Tribunal may approve agreements | Not applicable |
-| Tribal arbitration ordinances (for example Ho-Chunk Nation) | Tribal court confirms; judgment enforced | No review on the merits; no appeal |
+| Tribal arbitration ordinances (for example Ho-Chunk Nation) | Tribal court confirms; judgment enforced | Varies: most of those read bar review and appeal; Little River allows vacatur on listed grounds |
 | Gaming compact clauses | Varies: court action, arbitration, or declaratory relief only | Varies; Oklahoma's de novo review clause was held invalid |
 | UNDRIP (2007) and American Declaration (2016) | Not binding on the United States | Not addressed |
 | Māori Land Court mediation (Part 3A, 2020) | Agreement becomes a court order after a legality check | Ordinary court process if mediation fails |
 | Framework Agreement on First Nation Land Management | Arbitral awards final and binding | Judicial review within 30 days on narrow grounds |
 | Nisg̱a'a Final Agreement, chapter 19 | Arbitral awards final and binding | Court review only as the arbitration appendix allows |
-| Native Title Act right to negotiate (Australia) | Determination takes effect as if agreed | Ministerial override; law reform recommended |
+| Native Title Act right to negotiate (Australia) | Determination takes effect as if agreed | Appeal to the Federal Court on a question of law; ministerial override; law reform recommended |
 
 | Framework | Confidentiality |
 | --- | --- |
 | Uniform Mediation Act (2001, amended 2003) | Evidentiary privilege; general confidentiality only "to the extent agreed by the parties or provided by other law" |
 | Revised Uniform Arbitration Act (2000) | Protective orders only; no general duty |
-| Uniform Family Law Arbitration Act (2016) | Not addressed; left to agreement |
+| Uniform Family Law Arbitration Act (2016) | No general duty; arbitrator may bar disclosure and court may seal the record |
 | Uniform Collaborative Law Rules and Act (2009, amended 2010) | Confidential as agreed; evidentiary privilege |
-| Tribal arbitration ordinances (for example Ho-Chunk Nation) | Not addressed in the sections read |
+| Tribal arbitration ordinances (for example Ho-Chunk Nation) | Not addressed in the four read |
 | Gaming compact clauses | Rarely addressed |
 | UNDRIP (2007) and American Declaration (2016) | Not addressed |
 | Māori Land Court mediation (Part 3A, 2020) | Statutory confidentiality and inadmissibility |
 | Framework Agreement on First Nation Land Management | Not addressed in Part IX |
-| Nisg̱a'a Final Agreement, chapter 19 | Not addressed in the chapter body |
+| Nisg̱a'a Final Agreement, chapter 19 | Not addressed in the chapter body; its appendices make the negotiations and facilitated processes confidential |
 | Native Title Act right to negotiate (Australia) | Not addressed in the sources read |
 
 Sources for each row are cited in the sections below. The tables summarize those sections.
@@ -79,7 +79,7 @@ The Uniform Law Commission drafts acts for states to enact. Four of its acts gov
 
 **Structure.** The act is short: definitions, scope, a privilege for mediation communications with waiver and exceptions, a ban on mediator reports to decision-makers, a confidentiality rule, mediator disclosure, and a right to bring a lawyer or support person [@uniform-law-commission-mediation-act, §§ 2-10]. The 2003 amendment adds a section applying the United Nations model law on international commercial conciliation to international commercial mediation [@uniform-law-commission-mediation-act, § 11].
 
-**Provisions that matter for drafting.** Mediation is "a process in which a mediator facilitates communication and negotiation between parties to assist them in reaching a voluntary agreement regarding their dispute" [@uniform-law-commission-mediation-act, § 2(1)]. The act reaches mediations required by statute or court rule, mediations the parties agree in a record to treat as privileged, and mediations by anyone who holds themselves out as a mediator [@uniform-law-commission-mediation-act, § 3(a)]. It excludes mediations "conducted by a judge who might make a ruling on the case" [@uniform-law-commission-mediation-act, § 3(b)(3)]. It does not require any "special qualification by background or profession" [@uniform-law-commission-mediation-act, § 9(f)].
+**Provisions that matter for drafting.** Mediation is "a process in which a mediator facilitates communication and negotiation between parties to assist them in reaching a voluntary agreement regarding their dispute" [@uniform-law-commission-mediation-act, § 2(1)]. The act reaches mediations required by statute or court rule, mediations the parties and the mediator agree in a record to treat as privileged, and mediations by anyone who holds themselves out as a mediator [@uniform-law-commission-mediation-act, § 3(a)]. It excludes mediations "conducted by a judge who might make a ruling on the case" [@uniform-law-commission-mediation-act, § 3(b)(3)]. It does not require any "special qualification by background or profession" [@uniform-law-commission-mediation-act, § 9(f)].
 
 **Consent.** The act protects consent indirectly. Its prefatory note ties the privilege to fairness provisions that preserve "the parties' knowing consent": exceptions to the privilege, limits on mediator reports, conflict disclosure, and the right to bring a support person [@uniform-law-commission-mediation-act, prefatory note]. A waiver of the right to bring a lawyer or other person "given before the mediation may be rescinded" [@uniform-law-commission-mediation-act, § 10].
 
@@ -113,7 +113,7 @@ Section 4 is a ready-made list of minimum fairness guarantees that a nation coul
 
 **Appeals.** Vacatur is limited to corruption, fraud or undue means, partiality or misconduct, refusal to hear material evidence, excess of powers, no agreement, and lack of notice [@uniform-law-commission-arbitration-act-2000, § 23(a)]. Appeals lie only from listed orders, such as an order denying a motion to compel or confirming an award [@uniform-law-commission-arbitration-act-2000, § 28(a)].
 
-**Fit with sovereignty.** The Federal Arbitration Act sits behind any arbitration code. It makes written arbitration provisions in contracts "evidencing a transaction involving commerce" valid and enforceable [@usc-9-2], and the Supreme Court has held that its grounds for vacating and modifying awards are exclusive and cannot be expanded by contract [@hall-street-associates-v-mattel-2008]. On immunity, the Supreme Court held that a nation's form contract with an arbitration clause and a choice of law clause clearly waived its immunity from a suit to enforce the award [@c-and-l-enterprises-v-citizen-band-potawatomi-2001].
+**Fit with sovereignty.** The Federal Arbitration Act sits behind any arbitration code. It makes written arbitration provisions in contracts "evidencing a transaction involving commerce" valid and enforceable [@usc-9-2], and the Supreme Court has held that its grounds for vacating and modifying awards are exclusive for review under the act and cannot be expanded by contract, while leaving open review under other law, such as "state statutory or common law" [@hall-street-associates-v-mattel-2008, at 584-90]. On immunity, the Supreme Court held that a nation's form contract with an arbitration clause and a choice of law clause clearly waived its immunity from a suit to enforce the award [@c-and-l-enterprises-v-citizen-band-potawatomi-2001].
 
 ::: analysis The Federal Arbitration Act and Tribal courts
 Whether and how the Federal Arbitration Act applies in Tribal courts is not settled in the sources read so far and is a research question for the outline. The *C & L Enterprises* holding makes the wording of any model arbitration clause a sovereignty question, not only a procedural one.
@@ -129,7 +129,7 @@ Whether and how the Federal Arbitration Act applies in Tribal courts is not sett
 
 **Enforceability.** A confirmed award "is enforceable as a judgment," but a child-related award is confirmed only if the court finds it complies with the law and "is in the best interests of the child" [@uniform-law-commission-family-law-arbitration-act-2016, § 16(c)-(d)].
 
-**Confidentiality.** Not addressed in the act; the comments treat confidentiality as a matter for the parties' agreement, with a contract remedy for breach [@uniform-law-commission-family-law-arbitration-act-2016, § 13 cmt.].
+**Confidentiality.** The act sets no general duty of confidentiality. An arbitrator may, "for good cause, prohibit a party from disclosing information" [@uniform-law-commission-family-law-arbitration-act-2016, § 13(c)(11)], and a court may order part of the record "sealed or redacted to prevent public disclosure" as other state law permits [@uniform-law-commission-family-law-arbitration-act-2016, § 21(b)]. Otherwise the comments leave confidentiality to the parties' agreement, with a contract remedy for breach [@uniform-law-commission-family-law-arbitration-act-2016, § 21 cmt.].
 
 **Appeals.** The appeals section tracks the general act, with bracketed options to allow immediate appeal of orders compelling arbitration [@uniform-law-commission-family-law-arbitration-act-2016, § 24].
 
@@ -147,10 +147,10 @@ The act's screening and child-protection sections are its most transferable part
 
 **Confidentiality.** A collaborative law communication "is confidential to the extent agreed by the parties in a signed record or as provided by law of this state other than this [act]" [@uniform-law-commission-collaborative-law-rules-act, § 16]. The act also provides an evidentiary privilege modeled on the mediation act [@uniform-law-commission-collaborative-law-rules-act, §§ 17-19].
 
-**Fit with sovereignty.** It can be adopted as court rules. Twenty-eight jurisdictions have enacted it [@uniform-law-commission-collaborative-law-act-enactment-status].
+**Fit with sovereignty.** It can be adopted as court rules, though the drafting committee recommends that the privilege be enacted by legislation [@uniform-law-commission-collaborative-law-rules-act, §§ 17-19 cmts.]. Twenty-eight jurisdictions have enacted it [@uniform-law-commission-collaborative-law-act-enactment-status].
 
 ::: analysis The Uniform Collaborative Law Act for a nation
-Because it can be adopted as court rules, the act fits a nation whose court has rulemaking power. Its disqualification rule assumes a supply of lawyers; where few lawyers practice in a nation's court, the rule may limit who can take part.
+Because most of it can be adopted as court rules, the act fits a nation whose court has rulemaking power; the privilege may need the nation's legislature. Its disqualification rule assumes a supply of lawyers; where few lawyers practice in a nation's court, the rule may limit who can take part.
 :::
 
 ## 2. Model Laws for Nations and Tribal Ordinances
@@ -161,7 +161,7 @@ No published intertribal model code was found for civil mediation, arbitration o
 
 Two models show how codes for Native nations have been built.
 
-**Model Code of Judicial Conduct for Indian Court Judges (1981).** The National American Indian Court Judges Association's model applies to "anyone, whether or not a lawyer," who performs judicial functions in a Tribal judicial system. It says "It is expected that tribes will modify some provisions of the code to reflect tribal customs" [@ncjrs-1981-model-code-judicial-conduct-indian-court-judges].
+**Model Code of Judicial Conduct for Indian Court Judges (1981).** The National American Indian Court Judges Association's model applies to "anyone, whether or not a lawyer," who performs judicial functions in a Tribal judicial system. Its preface says that "different tribes may wish to modify some provisions of this code to reflect the customs and traditions of that particular tribe" [@ncjrs-1981-model-code-judicial-conduct-indian-court-judges, preface].
 
 ::: analysis The model code of judicial conduct for Indian court judges
 The judges' model is a starting point for ethics rules for neutrals who are not lawyers.
@@ -175,7 +175,7 @@ This is the nearest precedent for the model code's own method: a template for ad
 
 ### 2.2 Enacted Tribal Arbitration Ordinances
 
-A provisional review of the dataset of nations' published laws found four commercial arbitration ordinances, of the Ho-Chunk Nation, the Pascua Yaqui Tribe, the Little River Band of Ottawa Indians and the Jamestown S'Klallam Tribe [@ho-chunk-2-hcc-13-arbitration; @pascua-yaqui-7-pytc-6-arbitration; @little-river-arbitration-code-01-300-02; @jamestown-title-2-arbitration]. The four share a shape in their records: written agreements to arbitrate are enforceable, the Tribal court confirms awards with limited or no appeal, and claims against the nation proceed only where a separate instrument waives immunity.
+A provisional review of the dataset of nations' published laws found four commercial arbitration ordinances, of the Ho-Chunk Nation, the Pascua Yaqui Tribe, the Little River Band of Ottawa Indians and the Jamestown S'Klallam Tribe [@ho-chunk-2-hcc-13-arbitration; @pascua-yaqui-7-pytc-6-arbitration; @little-river-arbitration-code-01-300-02; @jamestown-title-2-arbitration]. The four share a shape: written agreements to arbitrate are enforceable, the Tribal court confirms awards with no appeal, and claims against the nation proceed only where it has expressly waived immunity. Three bar the court from reviewing or modifying an award; the Little River Band's code lets the court vacate one on listed grounds such as fraud and partiality [@little-river-arbitration-code-01-300-02, § 8.03].
 
 The Ho-Chunk Nation's ordinance, read in full, shows the shape in full. A written agreement to arbitrate a future or existing dispute is valid, irrevocable and enforceable [@ho-chunk-2-hcc-13-arbitration, § 3]. A party may apply to the Tribal forum within one year to confirm an award; the forum confirms the award as the arbitrator made it, without review or modification, and the judgment is enforced like a civil judgment [@ho-chunk-2-hcc-13-arbitration, § 8]. No appeal lies from an order enforcing an agreement or an award [@ho-chunk-2-hcc-13-arbitration, § 9]. Where the nation or its entity is a party, the forum's jurisdiction depends on an explicit waiver of immunity in the contract, and the ordinance itself waives nothing [@ho-chunk-2-hcc-13-arbitration, §§ 10, 12]. Tribal police carry out the forum's orders [@ho-chunk-2-hcc-13-arbitration, § 13].
 
@@ -185,7 +185,7 @@ Compared with the Revised Uniform Arbitration Act, the ordinance in the sections
 
 ### 2.3 Court-Connected Forums in the Dataset
 
-The provisional review also found recurring features among 77 forum records: forums inside the Tribal court system, consent to enter, and agreements entered as judgments. Another recurring feature is a return path to court when a process does not resolve the matter. Examples include the Chickasaw Nation's peacemaking court as a division of the District Court [@chickasaw-title-5-courts-and-procedures] and the Oneida Nation's Peacemaking and Mediation Division with a training rule for mediators [@oneida-wi-8-oc-801-judiciary]. Most of that data is not yet reviewed (Gate 1), so these features are hypotheses to test, not findings.
+The provisional review also found recurring features among 77 forum records: forums inside the Tribal court system, consent to enter, and agreements entered as judgments. Another recurring feature is a return path to court when a process does not resolve the matter. Examples include the Chickasaw Nation's peacemaking court as a division of the District Court [@chickasaw-title-5-courts-and-procedures] and the Oneida Nation's Peacemaking and Mediation Division with a training rule for mediators [@oneida-wi-8-oc-801-judiciary]. Most of that data has not yet been reviewed, so these features are hypotheses to test, not findings.
 
 ## 3. Peacemaking, Kept as Its Own Track
 
@@ -193,7 +193,7 @@ The Native American Rights Fund's Indigenous Peacemaking Initiative says "peacem
 
 Two points from the peacemaking sources matter for an ADR code's design all the same.
 
-**Peacemaking is housed in nations' own institutions.** The Navajo Nation's code recognizes a Peacemaking Program within the Judicial Branch. It sets its purposes (among them a non-adversarial forum for parties who agree to or are referred to peacemaking). It directs the Program to conform its procedures to Navajo concepts such as K'é and clanship, under a plan of operation approved by the Judiciary Committee of the Navajo Nation Council [@navajo-title-7-courts-and-procedures, 7 N.N.C. §§ 409-411, 413; @navajo-peacemaking-plan-of-operations]. The Initiative's collection of enacted laws shows many nations doing the same in their own codes [@narf-ipi-tribal-peacemaking-laws].
+**Peacemaking is housed in nations' own institutions.** The Navajo Nation's code recognizes a Peacemaking Program within the Judicial Branch. It sets its purposes (among them a non-adversarial forum for parties who agree to or are referred to peacemaking). It directs the Program to conform its procedures to Navajo concepts such as K'é and clanship, under a plan of operation approved by a committee of the Navajo Nation Council. The code names the Judiciary Committee [@navajo-title-7-courts-and-procedures, 7 N.N.C. §§ 409-411, 413]; the 2012 plan names the Law and Order Committee [@navajo-peacemaking-plan-of-operations-2012]. The Initiative's collection of enacted laws shows many nations doing the same in their own codes [@narf-ipi-tribal-peacemaking-laws].
 
 **Its grounding is self-government and culture.** The Initiative reads UNDRIP as giving "plentiful, broad, and welcome support for the rights of Indigenous Peoples to continue or revitalize their own ways of dispute resolution," and Article 34 as "a clear affirmation of a right to develop Peacemaking programs" [@narf-ipi-2019-peacemaking-support-in-undrip, at 1, 4].
 
@@ -205,7 +205,7 @@ The comparative question for the outline is not how an ADR code would regulate p
 
 ### 4.1 The Federal Frame
 
-The Indian Gaming Regulatory Act lists subjects a Tribal-State compact "may include," among them "remedies for breach of contract" [@usc-25-2710, (d)(3)(C)(v)]. If a state fails to negotiate in good faith, the act's court process ends with each side submitting "a proposed compact that represents their last best offer" to a court-appointed mediator, who "shall select from the two proposed compacts" [@usc-25-2710, (d)(7)(B)(iv)]. That last step is final-offer selection, not facilitative mediation. The Supreme Court held that the Eleventh Amendment bars Congress from authorizing such suits against a state that has not consented [@seminole-tribe-v-florida-1996].
+The Indian Gaming Regulatory Act lists subjects a Tribal-State compact "may include," among them "remedies for breach of contract" [@usc-25-2710, (d)(3)(C)(v)]. If a court finds that a state has not negotiated in good faith and the two still cannot agree, each side submits "a proposed compact that represents their last best offer" to a court-appointed mediator, who "shall select from the two proposed compacts" [@usc-25-2710, (d)(7)(B)(iv)]. That step is final-offer selection, not facilitative mediation. If the state does not consent to the selected compact within 60 days, the Secretary of the Interior prescribes procedures under which the nation may conduct the gaming [@usc-25-2710, (d)(7)(B)(v)-(vii)]. The Supreme Court held that the Eleventh Amendment bars Congress from authorizing such suits against a state that has not consented [@seminole-tribe-v-florida-1996].
 
 ::: analysis Compact disputes after *Seminole Tribe*
 In practice, after *Seminole Tribe*, compact disputes depend on the clauses the parties negotiate.
@@ -213,22 +213,22 @@ In practice, after *Seminole Tribe*, compact disputes depend on the clauses the 
 
 ### 4.2 State Templates
 
-The dataset behind the model code holds 286 compact dispute summaries for 276 nations in 28 states. When the comparison was first drafted, most had been copied from a state's model compact. A recheck finished on Nov. 22, 2026 read them against each nation's own compact or Secretarial Procedures: 279 now cite the nation's own document, they fall into 127 distinct summaries, and five await the lead author's review. Many nations in a state still signed the same model, so the rows below are state patterns, each shown by one nation's compact.
+The dataset behind the model code holds 285 compact dispute summaries for 275 nations in 28 states, as counted on Dec. 23, 2026. All but one were read against the nation's own compact or Secretarial Procedures (rules the Secretary of the Interior issues when a state does not consent), and they fall into 132 distinct summaries. Many nations in a state still signed the same model, so the rows below are state patterns, each shown by one nation's compact.
 
 | State template (example record) | Steps | Binding outcome |
 | --- | --- | --- |
 | California [@california-ione-band-of-miwok-gaming-compact] | Notice, response within 15 days, meet and confer within 30 days; mediation by agreement | Optional arbitration; otherwise federal or state court for injunctive, declaratory or specific-performance relief under a limited waiver |
 | Oklahoma [@compact-ok-cherokee-nation-2005] | Notice, meeting within 30 days | Arbitration under American Arbitration Association rules, then de novo federal review (see 4.3) |
 | Washington [@compact-wa-stillaguamish-tribe-of-indians-of-washin-2021] | Notice, meet and confer within 20 business days; mediation by agreement | Arbitration only by mutual agreement; court if mediation fails |
-| Arizona [@compact-az-ak-chin-indian-community-2003] | Notice, negotiation by agency heads and then representatives, non-binding mediation on request | Binding arbitration under CPR rules, three arbitrators |
+| Arizona [@compact-az-ak-chin-indian-community-2021] | Notice, negotiation by agency heads and then representatives, non-binding mediation on request | Binding arbitration under CPR rules, three arbitrators |
 | New Mexico [@compact-nm-pueblo-of-santa-ana-2016] | Notice within two years, notice to cease after 20 days | Binding arbitration before three attorney arbitrators; injunction to enforce |
 | Michigan [@compact-mi-bay-mills-indian-community-1993] | Notice, meeting within 30 days, notice to cease after 90 days | Arbitration under American Arbitration Association rules while play continues |
-| Wisconsin [@compact-wi-menominee-indian-tribe-of-wisconsin-1992] | Notice, meeting within 30 days | Any available remedy after 90 days; mediation or arbitration only by agreement |
+| Wisconsin [@compact-wi-menominee-indian-tribe-of-wisconsin-2003-07-22] | Notice, written response within 7 days, meeting within 10 days, then non-binding mediation | Arbitration before one arbitrator, enforced in federal court; listed disputes go to court |
 | Nevada [@nevada-te-moak-tribe-gaming-compact-2014] | Notice, 90 days to cure, meeting within 30 days | Federal court, declaratory or injunctive relief only, under a limited mutual waiver |
 | New York [@compact-ny-seneca-nation-of-indians-2002] | Notice, meeting within 14 days, 30 days to resolve | Binding arbitration, no money damages |
 | Florida [@compact-fl-seminole-tribe-of-florida-2021] | Notice, meeting within 30 days, mediation under American Arbitration Association procedures | Federal court, or a named state court if federal jurisdiction is lacking |
 
-Source for the steps: the compact dispute summaries for the example compact, checked against the rechecked summaries on Nov. 22, 2026 (the rows still match).
+Source for the steps: the dispute clause of each example compact, read on Dec. 23, 2026.
 
 ::: analysis Dispute steps in state compact templates
 Three features recur and are worth testing in the outline. First, almost every template begins with written notice and a meeting between governments, which is a negotiation step framed as a matter of government-to-government relations. Second, mediation is usually optional. Third, the binding stage is where the templates differ most, and where immunity waivers are written most narrowly, often to declaratory and injunctive relief.
@@ -236,7 +236,7 @@ Three features recur and are worth testing in the outline. First, almost every t
 
 ### 4.3 The Oklahoma Lesson
 
-Oklahoma's model compact, enacted as state law, provides for arbitration and then lets "either party to the Compact . . . bring an action against the other in a federal district court for the de novo review of any arbitration award" [@oklahoma-model-tribal-gaming-compact-3a-281, Part 12(3)]. In Citizen Potawatomi Nation v. Oklahoma, the Tenth Circuit held that clause invalid under Hall Street Associates. Because de novo review was "a material aspect of the parties' agreement to engage in binding arbitration," it held the obligation to arbitrate unenforceable and directed that the Nation's award be vacated [@citizen-potawatomi-nation-v-oklahoma-2018, slip op. at 2-3, 30; @hall-street-associates-v-mattel-2008].
+Oklahoma's model compact, enacted as state law, provides for arbitration and then lets "either party to the Compact . . . bring an action against the other in a federal district court for the de novo review of any arbitration award" [@oklahoma-model-tribal-gaming-compact-3a-281, Part 12(3)]. In *Citizen Potawatomi Nation v. Oklahoma*, 881 F.3d 1226 (10th Cir.), *cert. denied*, 586 U.S. 944 (2018), the Tenth Circuit held that clause invalid under *Hall Street Associates*. Because de novo review was "a material aspect of the parties' agreement to engage in binding arbitration," it held the obligation to arbitrate unenforceable and directed that the Nation's award be vacated [@citizen-potawatomi-nation-v-oklahoma-2018, slip op. at 19-31; @hall-street-associates-v-mattel-2008].
 
 ::: analysis Oklahoma's compact arbitration clause
 The lesson for any intergovernmental clause is that a negotiated review route the governing arbitration law does not allow can take the whole arbitration clause down with it. A drafter can ask, at the outline stage, which arbitration law governs an intergovernmental clause, and whether review is better placed before the award (for example an appellate arbitration panel) than in a court.
@@ -270,7 +270,7 @@ Article 40 has two parts a code can map onto. One is a procedural standard (acce
 
 ### 5.2 American Declaration on the Rights of Indigenous Peoples
 
-The Organization of American States adopted its declaration in June 2016 [@oas-2016-american-declaration-rights-indigenous-peoples]. Article XXII(2) provides: "Indigenous law and legal systems shall be recognized and respected by national, regional and international legal systems." Article XXXIV calls for "just, equitable and effective mechanisms" for conflicts with Indigenous peoples, developed with their participation, "and procedures for their prompt resolution," with due consideration of their customs, norms and legal systems [@oas-2016-american-declaration-rights-indigenous-peoples, arts. XXII(2), XXXIV]. A footnote records the United States' view that the Declaration "is not itself legally binding" and that the United States "has, however, persistently objected" to the text [@oas-2016-american-declaration-rights-indigenous-peoples, n.1].
+The Organization of American States adopted its declaration in June 2016 [@oas-2016-american-declaration-rights-indigenous-peoples]. Article XXII(2) provides: "Indigenous law and legal systems shall be recognized and respected by national, regional and international legal systems." Article XXXIV calls for "just, equitable and effective mechanisms" for conflicts with Indigenous peoples, developed with their participation, "and procedures for their prompt resolution," with "due consideration and recognition" given to their customs, traditions, norms and legal systems [@oas-2016-american-declaration-rights-indigenous-peoples, arts. XXII(2), XXXIV]. A footnote records the United States' view that the Declaration "is not itself legally binding" and that the United States "has, however, persistently objected" to the text [@oas-2016-american-declaration-rights-indigenous-peoples, n.1].
 
 ::: analysis Article XXII(2) of the American Declaration
 Article XXII(2) speaks directly to the recognition problem a model code faces: whether courts outside the nation will respect a process that runs under the nation's own law.
@@ -278,7 +278,7 @@ Article XXII(2) speaks directly to the recognition problem a model code faces: w
 
 ### 5.3 Aotearoa New Zealand
 
-**The Waitangi Tribunal.** Under the Treaty of Waitangi Act 1975, a Māori claimant prejudiced by Crown action "inconsistent with the principles of the Treaty" may submit a claim. If the claim is well founded, the Tribunal "may . . . recommend to the Crown that action be taken to compensate for or remove the prejudice" [@nz-treaty-of-waitangi-act-1975, s 6(1), (3)]. For land transferred to State enterprises and for Crown forest land, interim recommendations for return take effect as final recommendations after 90 days unless the claim is settled [@nz-treaty-of-waitangi-act-1975, ss 8A, 8B(6), 8HB, 8HC].
+**The Waitangi Tribunal.** Under the Treaty of Waitangi Act 1975, a Māori claimant prejudiced by Crown action "inconsistent with the principles of the Treaty" may submit a claim, though no new historical claim has been allowed since Sept. 1, 2008 [@nz-treaty-of-waitangi-act-1975, s 6AA(1)]. If the claim is well founded, the Tribunal "may . . . recommend to the Crown that action be taken to compensate for or remove the prejudice" [@nz-treaty-of-waitangi-act-1975, s 6(1), (3)]. For land transferred to State enterprises and for Crown forest land, interim recommendations for return take effect as final recommendations after 90 days unless the claim is settled [@nz-treaty-of-waitangi-act-1975, ss 8A, 8B(6), 8HB, 8HC].
 
 ::: analysis The Waitangi Tribunal
 The design pairs a broad inquiry power with a narrow binding power, and keeps settlement by negotiation as the expected outcome.
@@ -290,7 +290,7 @@ The design pairs a broad inquiry power with a narrow binding power, and keeps se
 - *Consent.* "An issue may be referred to mediation only if all the parties agree to mediation," and it may be mediated only while all still agree [@nz-te-ture-whenua-maori-amendment-act-2020-part-3a, s 98J(1)-(2)]. Judge Aidan Warren explains that "Mediation will always be voluntary" and that, unlike an earlier proposal, "there is no longer a decision-making role for the mediators" [@maori-land-court-warren-2022-dispute-resolution].
 - *Confidentiality.* Mediation material "must be kept confidential by the mediator and participants in the mediation, unless the person who produces the material consents to its disclosure," and statements are not admissible in other proceedings without consent [@nz-te-ture-whenua-maori-amendment-act-2020-part-3a, s 98O(5), (7)].
 - *Enforceability.* The mediator records the terms and reports them to the referring Judge or Registrar, and a Judge may make an order including them, but only if satisfied the resolution complies with the law and tikanga purposes [@nz-te-ture-whenua-maori-amendment-act-2020-part-3a, s 98P(1)-(4)].
-- *Neutrals.* The parties must agree on the mediator; at first only Māori Land Court Judges could mediate, and a Judge who mediates cannot sit on the matter [@te-puni-kokiri-2020-faq-dispute-resolution]. Up to two mediators may be appointed, so that one can bring legal skills and another tikanga or te reo Māori [@maori-land-court-warren-2022-dispute-resolution].
+- *Neutrals.* The parties may choose the mediator; if they do not agree, the Judge or Registrar who referred the matter appoints one. At first only Māori Land Court Judges could mediate, and a Judge who mediates cannot sit on the matter [@te-puni-kokiri-2020-faq-dispute-resolution]. Up to two mediators may be appointed, so that one can bring legal skills and another tikanga or te reo Māori [@maori-land-court-warren-2022-dispute-resolution].
 - *Appeals.* None within the mediation; if it fails, the matter returns to the ordinary court process [@nz-te-ture-whenua-maori-amendment-act-2020-part-3a, ss 98Q-98R].
 
 ::: analysis Mediation in the Māori Land Court
@@ -313,19 +313,19 @@ The Specific Claims Tribunal shows a negotiation-first design backed by an indep
 - in mediation the other party must attend an initial meeting, after which either may end it [@framework-agreement-first-nation-land-management-2022, cl. 43.2];
 - one party may refer a dispute to neutral evaluation, but arbitration needs both, except for expropriation compensation, which always goes to arbitration [@framework-agreement-first-nation-land-management-2022, cl. 43.3-43.4];
 - the parties and the Lands Advisory Board build rosters of neutrals, who must be "unbiased and free from any conflict of interest" [@framework-agreement-first-nation-land-management-2022, cl. 44];
-- awards are "final and binding," and judicial review lies only within 30 days for excess of jurisdiction or a failure of natural justice [@framework-agreement-first-nation-land-management-2022, cl. 47.3-47.5].
+- awards are "final and binding," and judicial review lies only within 30 days for excess of jurisdiction, refusal to exercise it or a failure of natural justice [@framework-agreement-first-nation-land-management-2022, cl. 47.3-47.5].
 
 ::: analysis The First Nations land management framework
 The attend-one-meeting rule is a middle path between voluntary and mandatory mediation. The two-level design (each nation builds its own forum; the framework handles disputes between governments) is close to the choice a model code faces between internal and intergovernmental chapters.
 :::
 
-**Nisg̱a'a Final Agreement, chapter 19.** The chapter aims to resolve disagreements "in a non-adversarial, collaborative, and informal atmosphere" [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 3(d)]. Disagreements move through collaborative negotiations, then a facilitated process with "a neutral, who has no authority to resolve the dispute," then arbitration or court [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 12]. The facilitated options include mediation, a technical advisory panel, neutral evaluation and an "elders advisory council," with mediation as the default [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 24]. Negotiating parties must disclose information, send representatives with authority, and "negotiate in good faith" [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 26]. Arbitration is mandatory only where the agreement names it, and otherwise needs every party's written agreement; awards are "final and binding" [@nisgaa-final-agreement-chapter-19-dispute-resolution, paras. 28-29, 33]. The elders advisory council appendix was not read for this essay.
+**Nisg̱a'a Final Agreement, chapter 19.** The chapter aims to resolve disagreements "in a non-adversarial, collaborative, and informal atmosphere" [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 3(d)]. Disagreements move through collaborative negotiations, then a facilitated process with "a neutral, who has no authority to resolve the dispute," then arbitration or court [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 12]. The facilitated options include mediation, a technical advisory panel, neutral evaluation and an "elders advisory council," with mediation as the default [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 24]. Negotiating parties must disclose information, make "every reasonable effort" to appoint representatives with authority, and "negotiate in good faith" [@nisgaa-final-agreement-chapter-19-dispute-resolution, para. 26]. Arbitration is mandatory only where the agreement names it, and otherwise needs every party's written agreement; awards are "final and binding" [@nisgaa-final-agreement-chapter-19-dispute-resolution, paras. 28-29, 33]. The elders advisory council appendix was not read for this chapter.
 
 ### 5.5 Australia
 
-**The right to negotiate under the Native Title Act.** For future acts such as mining that affect native title, the Act sets a negotiation procedure and, failing agreement, a determination by an arbitral body [@australia-native-title-act-1993, ss 31, 35, 38-39, 41-42]. The Australian Law Reform Commission describes "a minimum six-month negotiation period before any party can apply to the arbitral body for a future act determination, as long as the requirements to negotiate in good faith during that time have been met" [@alrc-2026-report-144-future-acts-summary, paras. 37-38]. After that period the arbitral body, usually the National Native Title Tribunal, may decide the act can be done, cannot be done, or can be done with conditions that take effect as if agreed [@alrc-2026-report-144-future-acts-summary, paras. 37-38]. The section text of the Act was not read for this essay.
+**The right to negotiate under the Native Title Act.** For future acts such as mining that affect native title, the Act sets a negotiation procedure and, failing agreement, a determination by an arbitral body [@australia-native-title-act-1993, ss 31, 35, 38-39, 41-42]. The Australian Law Reform Commission describes "a minimum six-month negotiation period before any party can apply to the arbitral body for a future act determination, as long as the requirements to negotiate in good faith during that time have been met" [@alrc-2026-report-144-future-acts-summary, paras. 37-38]. After that period the arbitral body, usually the National Native Title Tribunal, may decide the act can be done, cannot be done, or can be done with conditions that take effect as if agreed [@alrc-2026-report-144-future-acts-summary, paras. 37-38].
 
-The Commission found that the fallback shapes the bargain. Arbitration puts "significant structural pressure" on native title parties, because "the alternative, arbitration, is perceived as likely to lead to a worse outcome". Citing the Tribunal's own figures, the Commission reports that six of 200 contested future acts were determined not to be done [@alrc-2026-report-144-future-acts-summary, paras. 61-62 & n.63]. It recommends repealing the bar on profit-based conditions and reforming the criteria for determinations [@alrc-2026-report-144-future-acts-summary, para. 63].
+The Commission found that the fallback shapes the bargain. Arbitration puts "significant structural pressure" on native title parties, because "the alternative, arbitration, is perceived as likely to lead to a worse outcome". Citing the Tribunal's own figures, the Commission reports that from 1994 to mid-2024 six of 200 contested future acts were determined not to be done [@alrc-2026-report-144-future-acts-summary, paras. 61-62 & n.63]. It recommends repealing the bar on profit-based conditions and reforming the criteria for determinations [@alrc-2026-report-144-future-acts-summary, para. 63].
 
 ::: analysis Arbitration as the fallback under the Native Title Act
 This is the clearest documented caution in the comparison: a binding fallback is not neutral. Who designs it, what remedies it can give, and how often it rules for each side all reach back into the negotiation that comes first.
@@ -360,7 +360,7 @@ The question for the outline is whether an agreement or award should become a Tr
 
 ### 6.3 Confidentiality
 
-The uniform acts split confidentiality into an evidentiary privilege, which the law grants, and general secrecy, which the parties must agree to [@uniform-law-commission-mediation-act, §§ 4, 8; @uniform-law-commission-collaborative-law-rules-act, § 16]. The Māori Land Court provision makes confidentiality a statutory duty of the mediator and participants [@nz-te-ture-whenua-maori-amendment-act-2020-part-3a, s 98O(5)]. The arbitration sources and the intergovernmental agreements say little about it.
+The uniform acts split confidentiality into an evidentiary privilege, which the law grants, and general secrecy, which the parties must agree to [@uniform-law-commission-mediation-act, §§ 4, 8; @uniform-law-commission-collaborative-law-rules-act, § 16]. The Māori Land Court provision makes confidentiality a statutory duty of the mediator and participants [@nz-te-ture-whenua-maori-amendment-act-2020-part-3a, s 98O(5)]. The arbitration sources say little about it. The appendices to the Nisg̱a'a Final Agreement require the parties to keep negotiations and facilitated processes confidential, with listed exceptions.
 
 ::: analysis Confidentiality in a small community
 The question for the outline is how confidentiality interacts with a small community, with a nation's open records law, and with exceptions for safety and child protection like those in the mediation act [@uniform-law-commission-mediation-act, § 6(a)].
@@ -376,7 +376,7 @@ The question for the outline is whether review belongs in the nation's courts, i
 
 ### 6.5 Fit with Sovereignty
 
-Every uniform act is written for a state; nations appear only in optional brackets. The models that start from a nation's own authority are the nations' own codes, the Framework Agreement's requirement that each nation establish its own forum, and the international texts that ask for "due consideration" or recognition of Indigenous law [@framework-agreement-first-nation-land-management-2022, cl. 5.2(h); @un-general-assembly-2007-declaration-rights-indigenous-peoples, art. 40; @oas-2016-american-declaration-rights-indigenous-peoples, art. XXII(2)]. Immunity is the sovereignty question that runs through every binding process: an arbitration clause can itself be a waiver [@c-and-l-enterprises-v-citizen-band-potawatomi-2001], and compact templates limit waivers to narrow relief [@nevada-te-moak-tribe-gaming-compact-2014].
+The four dispute resolution acts are written for states, and only the family law arbitration act mentions Native nations, in an optional bracket. The custody jurisdiction act does more: its comment says a nation could adopt it by replacing "this State" with "this Tribe" [@uniform-law-commission-child-custody-jurisdiction-enforcement-act-104, § 104 cmt.]. The models that start from a nation's own authority are the nations' own codes, the Framework Agreement's requirement that each nation establish its own forum, and the international texts that ask for "due consideration" or recognition of Indigenous law [@framework-agreement-first-nation-land-management-2022, cl. 5.2(h); @un-general-assembly-2007-declaration-rights-indigenous-peoples, art. 40; @oas-2016-american-declaration-rights-indigenous-peoples, art. XXII(2)]. Immunity is the sovereignty question that runs through every binding process: an arbitration clause, read with the arbitration rules and governing law it adopts, can be a waiver [@c-and-l-enterprises-v-citizen-band-potawatomi-2001, at 418-20], and compact templates limit waivers to narrow relief [@nevada-te-moak-tribe-gaming-compact-2014].
 
 ::: analysis Uniform act or the nation's own institutions
 The question for the outline is whether the model code is built as a state-style uniform act adapted for nations, or starts from each nation's own institutions and offers the uniform-act provisions as optional modules.
@@ -384,11 +384,9 @@ The question for the outline is whether the model code is built as a state-style
 
 ## Limits and Items to Check
 
-- The Native Title Act's sections were not read; the Australian section relies on the Australian Law Reform Commission's summary.
-- The OAS declaration, the New Zealand amendment act and the Australian practice report were read through a summarizing tool; their records say so.
+- The New Zealand provisions were checked against an official reprint of Apr. 13, 2021, and later amendments only through secondary pages.
 - The Nisg̱a'a elders advisory council appendix and the 2009 Australian report were not read.
-- Oklahoma's Part 12 was read as quoted by the Tenth Circuit; the reporter citation and certiorari denial for Citizen Potawatomi Nation v. Oklahoma have not yet been confirmed.
-- The gaming compact patterns are state templates; 256 of 286 summaries have not been checked against the nation's own compact.
+- The gaming compact rows are state patterns, each shown by one nation's compact. A nation's own clause may differ.
 - No intertribal model ADR code was found, but the search did not cover library-only collections.
 
 ## CARE and Terminology Notes

@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 190 U.S. 368 (1903). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep190/usrep190368/usrep190368.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1902-168), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, treaties, trust]
+tribes:
+- shawnee-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shawnee-tribe
+    named_as: Shawnee Tribe or Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 368). The principal chief sued for the Shawnees who settled in the Cherokee Nation under the 1869 agreement; they are today the Shawnee Tribe (formerly the Loyal or Cherokee Shawnee), not the Absentee or Eastern Shawnee.
+  not_linked:
+  - named_as: Cherokee Nation
+    reason: The 1890 and 1892 acts let the Shawnees and Delawares sue the Cherokee Nation, but this suit sought money only from the United States and the Cherokee Nation was not a party.
+  - named_as: Delaware Indians
+    reason: Named only because the 1890 act also covered their claims; no Delaware claim was before the Court.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -228,6 +228,90 @@ federal_programs:
   locator: AK, row 'Birch Creek' (Fairbanks)
   note: The list's name was matched to this nation by a person or AI review; the list names 'Birch Creek'.
 governance:
+- aspect: form
+  value: Constitution under the Indian Reorganization Act of June 18, 1934, replacing the Traditional Constitution of 1993
+  quote: This Constitution shall supersede the previously adopted Traditional Constitution of the Dendu Tribe, Birch Creek, Alaska adopted May 14, 1993.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Preamble
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Birch Creek Tribal Council
+  quote: The governing body of the Birch Creek Tribe shall be the ‘Birch Creek Tribal Council,’
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 4, Section 1
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-size
+  value: 5 members
+  quote: The Birch Creek Tribal Council shall consist of five (5) members
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 4, Section 2
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-selection
+  value: Elected by the Tribal voters
+  quote: who shall be elected by the tribal voters casting their ballots in such an election.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 4, Section 2
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-term
+  value: 2 years, staggered
+  quote: All Tribal Council members shall hold office for a term of two (2) years, provided that shorter terms may be used to begin or restore the staggering of terms.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 4, Section 6
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: general-council
+  value: Tribal membership meetings called by the First Chief or a quorum of the Council; quorum of 50 percent of the adult resident membership
+  quote: A quorum for tribal membership meetings shall be 50 percent of the adult resident tribal membership.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 6, Section 5
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
+  value: First Chief
+  quote: When the Council is not in session, he or she shall be the official representative of the Tribe.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 5, Section 2
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: First Chief
   source: bia-tribal-leaders-directory-2026
@@ -236,6 +320,126 @@ governance:
   as_of: '2026-11-20'
   locator: Birch Creek Tribe
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “1st Chief”; recorded without the holder's own form of the title.
+- aspect: head-of-government-selection
+  value: Chosen by the Council from among its members
+  quote: Council members shall elect officers among themselves.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 4, Section 3
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Second Chief; Secretary/Treasurer
+  quote: The Council shall include a First Chief, Second Chief, and a Secretary/Treasurer.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 4, Section 3
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: elections
+  value: The Tribal Council sets the date, with at least two weeks' notice; secret ballot
+  quote: The Tribal Council shall set the date and shall give at least two (2) weeks notice of such elections.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 8, Section 3
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: '18'
+  quote: members who are enrolled to the Birch Creek Tribe and who are 18 years of age or older.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 8, Section 1
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: election-authority
+  value: Election committee of at least two members appointed by the Council
+  quote: The Council shall appoint an election committee of at least two members to supervise, administer, and conduct all tribal elections.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 8, Section 5
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judiciary
+  value: The Council may establish Tribal courts; the constitution names a Birch Creek Tribal Court for claims against the Tribe
+  quote: persons subject to the jurisdiction of the Tribe may bring claims against the tribe in the Birch Creek Tribal Court
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 13
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: amendment
+  value: Majority vote in an election called by the Secretary of the Interior in which at least 30 percent of those entitled to vote take part
+  quote: provided that at least 30 percent of those entitled to vote shall vote in such an election.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 14, Section 1
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: secretarial-approval
+  value: Required for amendments
+  quote: No amendment shall become effective until approved by the Secretary of the Interior or his authorized representative.
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 14, Section 1
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: recall-and-removal
+  value: Removal by at least 4 Council votes for neglect, gross misconduct or dishonesty; recall election on a petition of 50 percent of the eligible voters residing in Birch Creek
+  quote: shall be removed from office by an affirmative vote of at least four (4) Tribal Council members
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 7, Sections 1 and 2
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: Tribal land may not be sold, leased or encumbered without a majority vote of the adult Tribal voters
+  quote: No lands or interests in lands owned by the Tribe may be sold, leased, encumbered, or disposed of without an affirmative vote of at least a majority of the adult tribal voters
+  source: constitution-birch-creek-tribe-1999-text
+  confidence: high
+  verification: read-in-full
+  as_of: '1999-09-15'
+  locator: Article 10, Section 1
+  document_version:
+    document: birch-creek-tribe-constitution
+    version: 1999-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 justice_institutions:
 - kind: tribal-court
   name: Birch Creek Tribal Court
@@ -247,16 +451,13 @@ justice_institutions:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Alaska. Applies to the nation''s Indian country
-    within Alaska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Alaska; the criminal section adds that on the Annette Islands the Metlakatla Indian Community may exercise jurisdiction over offenses committed by Indians as Tribes do where state jurisdiction has not been extended. Applies to the nation''s Indian country within Alaska; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Alaska"
-  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

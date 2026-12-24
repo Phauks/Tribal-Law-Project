@@ -190,13 +190,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 523 U.S. 696 (1998). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep523/usrep523696/usrep523696.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1997-066), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, trust, land]
+tribes:
+- crow-tribe-of-montana
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: crow-tribe-of-montana
+    named_as: Crow Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 700). The Tribe of the Crow Reservation in Montana, not the Crow Creek Sioux Tribe of South Dakota.
   not_linked:
-  - named_as: Crow Tribe of Indians
-    reason: More than one of today's nations shares this name (crow-creek-sioux-tribe-of-the-crow-creek-reservation, crow-tribe-of-montana); which the case concerns has not been checked.
+  - named_as: Jicarilla Apache Reservation
+    reason: Named only in the discussion of Cotton Petroleum Corp. v. New Mexico (p. 714).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

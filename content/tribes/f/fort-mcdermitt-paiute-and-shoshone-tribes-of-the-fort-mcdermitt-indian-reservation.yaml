@@ -280,17 +280,6 @@ government_structure:
   locator: preamble / approval and certification of adoption
   note: Historical constitution; a later constitution may have replaced it.
 governance:
-- aspect: form
-  value: Federal corporate charter under the Act of June 18, 1934
-  quote: A FEDERAL CORPORATION CHARTERED UNDER THE ACT OF JUNE 18, 1934
-  source: university-of-oklahoma-indian-reorganization-act-pai-shochtr
-  confidence: medium
-  verification: read-in-full
-  as_of: '1945-02-02'
-  document_version:
-    document: fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation-constitution
-    version: 1945-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1936 Corporate Charter with its 1945 Amendment I (to Section 5(g)), not the constitution and by-laws the version label names; the constitution itself is not in the text, so few government facts are available.'
 - aspect: governing-body
   value: Tribal Council
   quote: The Fort McDermitt Paiute-Shoshone Tribal Council
@@ -315,30 +304,6 @@ governance:
   as_of: '2026-11-20'
   locator: Fort McDermitt Paiute and Shoshone Tribes of the Fort McDermitt Indian Reservation, Nevada and Oregon
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
-- aspect: amendment
-  value: Tribal Council resolution, Secretary approval, then majority referendum vote
-  quote: amendments may be proposed by resolutions of the Tribal Council which, if approved by the Secretary of the lnterior
-  source: university-of-oklahoma-indian-reorganization-act-pai-shochtr
-  confidence: medium
-  verification: read-in-full
-  as_of: '1945-02-02'
-  locator: Sec. 10 (Amendments)
-  document_version:
-    document: fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation-constitution
-    version: 1945-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1936 Corporate Charter with its 1945 Amendment I (to Section 5(g)), not the constitution and by-laws the version label names; the constitution itself is not in the text, so few government facts are available.'
-- aspect: secretarial-approval
-  value: Required for amendments
-  quote: which, if approved by the Secretary of the lnterior, shall be effective when ratified
-  source: university-of-oklahoma-indian-reorganization-act-pai-shochtr
-  confidence: medium
-  verification: read-in-full
-  as_of: '1945-02-02'
-  locator: Sec. 10 (Amendments)
-  document_version:
-    document: fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation-constitution
-    version: 1945-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: The text is the 1936 Corporate Charter with its 1945 Amendment I (to Section 5(g)), not the constitution and by-laws the version label names; the constitution itself is not in the text, so few government facts are available.'
 governing_documents:
 - kind: law-code
   title: Law and Order Code of the Fort McDermitt Paiute and Shoshone Tribe, Nevada
@@ -444,16 +409,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Oregon. Applies to the nation''s Indian country
-    within Oregon; the statute itself does not identify which lands are Indian country.'
+  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Oregon except the Warm Springs Reservation. Applies to the nation''s Indian country within Oregon; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: bulk-import
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Oregon"
-  note: Statute is primary; nation matched to Oregon by state named in the nation's official name in the
-    2026 list (multi-state nation), so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Oregon by state named in the nation's official name in the 2026 list (multi-state nation), so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -469,12 +431,13 @@ jurisdiction:
     because the name was not matched word for word in machine-read text.'
 - topic: public-law-280
   value: not-assumed
-  detail: The 1975 retrocession notice lists only the areas over which Nevada had acquired jurisdiction; Fallon, Walker River, Duck Valley, Fort McDermitt, Moapa, Las Vegas, Summit Lake, Yerington, Fort Mojave and Timbisha lands are not on it, and the notice does not say why. (40 Fed. Reg. 27,501.)
-  source: federal-register-1975-nevada-retrocession
-  confidence: low
-  verification: inferred
-  locator: 40 Fed. Reg. at 27,501
-  note: 'INFERENCE, not stated in any source the research read: because the notice covers only jurisdiction "acquired by the State," a nation absent from it was not under state jurisdiction in 1975. The 1976 AIPRC report (fn. 21) lists the previously covered areas and omits these nations. The 1955 act let counties exclude Indian country by Governor''s proclamation (Pyramid Lake did); the research did not locate the proclamations or minutes for the other counties, so the reason for each nation is unconfirmed. Fort Mojave also has AZ/CA lands; Duck Valley ID; Fort McDermitt OR. Also cites: american-indian-policy-review-commission-task-force-four-1976, goldberg-2010-tribal-jurisdictional-status-analysis.'
+  detail: 'Nevada''s 1955 act did not reach this nation''s Indian country: the counties that asked the Governor to leave their Indian country out of the act included Humboldt County (McDermitt and Summit Lake Reservations only), so the federal government kept jurisdiction. Since 1974 the act applies only where a Tribe has consented (Nev. Rev. Stat. § 41.430(3)-(4)).'
+  source: congressional-hearing-94shrg63950op1
+  confidence: high
+  verification: read-in-full
+  as_of: '1972-09-27'
+  locator: p. 265 (PDF p. 271) and n.127, reporting a letter of the Nevada Attorney General's office, September 27, 1972
+  note: 'A 1961 hearing lists the areas the Governor excluded by name: Fallon, Walker River, Moapa, Las Vegas Colony, Duck Valley, Fort McDermitt, Summit Lake, Yerington, Campbell Ranch, Lovelock and Pyramid Lake (congressional-hearing-87shrg76907p1, p. 258). The 1975 retrocession notice (40 FR 27501) does not list this nation. Also cites: nevada-revised-statutes-41-430.'
 nearby_state_courts:
 - state: OR
   county: Malheur County

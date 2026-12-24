@@ -888,16 +888,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Oregon. Applies to the nation''s Indian country
-    within Oregon; the statute itself does not identify which lands are Indian country.'
+  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Oregon except the Warm Springs Reservation. Applies to the nation''s Indian country within Oregon; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Oregon"
-  note: Statute is primary; nation matched to Oregon by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Oregon by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -927,6 +924,15 @@ jurisdiction:
   verification: inferred
   as_of: '2026-10-21'
   locator: 'Table of approvals by Tribe, column "Administrative Functions": "CAA § 505(a)(2)"'
+- topic: state-jurisdiction-statute
+  value: state-criminal-and-civil-jurisdiction
+  detail: The Coos, Lower Umpqua, and Siuslaw Restoration Act says in its own terms that Oregon exercises criminal and civil jurisdiction over the reservation, in accordance with 18 U.S.C. § 1162 and 28 U.S.C. § 1360. (Pub. L. No. 98-481, § 7(c), 98 Stat. 2250, 2254.)
+  source: public-law-98-481
+  confidence: high
+  verification: read-in-full
+  as_of: '1984-10-17'
+  locator: 98 Stat. at 2254 (subsection (c) before § 8)
+  note: The same jurisdiction Oregon holds as a mandatory Public Law 280 state (see that fact).
 court_practice:
 - kind: bar-admission
   title: Bar Admission Fees

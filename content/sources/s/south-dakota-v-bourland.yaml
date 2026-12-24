@@ -168,10 +168,25 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 508 U.S. 679 (1993). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep508/usrep508679/usrep508679.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1992-097), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction, environment]
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Cheyenne River Sioux Tribe
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 685). Suit against the Tribe's officials over its authority on its own reservation.
+  not_linked:
+  - named_as: Sioux Tribes of the Great Sioux Reservation
+    reason: The 1868 treaty and its reservation are background only; the lands at issue are on the Cheyenne River Reservation (p. 682).
+  - named_as: Crow Tribe
+    reason: Its treaty is discussed only as the subject of an earlier case, Montana v. United States (p. 688).
+  - named_as: Yakima Nation
+    reason: Discussed only as the subject of an earlier case, Brendale (p. 688).
+  - named_as: Standing Rock Sioux Tribe
+    reason: It filed a friend-of-the-court brief and is named in a footnote on dam lands (pp. 681, 683).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -110,10 +110,43 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 175 U.S. 1 (1899). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep175/usrep175001/usrep175001.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1899-001), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- red-lake-band-of-chippewa-indians
+- turtle-mountain-band-of-chippewa-indians-of-north-dakota
+- little-shell-tribe-of-chippewa-indians-of-montana
+- white-earth-band
+- chippewa-cree-indians-of-the-rocky-boys-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Red Lake band of Chippewa Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 6). The case is about land set apart for a Red Lake chief by the treaty of October 2, 1863, and about the inheritance customs of the band. The band was not a party.
+  - nation: turtle-mountain-band-of-chippewa-indians-of-north-dakota
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 2), though which nation of today is meant is likely rather than certain. The other party to the treaty the Court read. The opinion says nothing more about the band. Its descendants are now in more than one nation.
+  - nation: little-shell-tribe-of-chippewa-indians-of-montana
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 2), though which nation of today is meant is likely rather than certain. The other party to the treaty the Court read. The opinion says nothing more about the band. Its descendants are now in more than one nation.
+  - nation: white-earth-band
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 2), though which nation of today is meant is likely rather than certain. The other party to the treaty the Court read. The opinion says nothing more about the band. Its descendants are now in more than one nation.
+  - nation: chippewa-cree-indians-of-the-rocky-boys-reservation
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 2), though which nation of today is meant is likely rather than certain. The other party to the treaty the Court read. The opinion says nothing more about the band. Its descendants are now in more than one nation.
+  not_linked:
+  - named_as: Pottawatomies, Choctaw, Caddo, Kansas, Chickasaw, Ottawa, Shawnee and others
+    reason: Named only in the discussion of earlier treaties and cases (pages 12-21 and 29-30).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

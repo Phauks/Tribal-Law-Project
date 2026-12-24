@@ -45,7 +45,7 @@ class Vermont(State):
     CODE_NAME = 'Vermont Statutes Annotated'
     CODE_SHORT = 'Vt. Stat. Ann.'
     AUTHOR = 'Vermont General Assembly'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'vermont-statutes'
     SOURCE_NOTE = "Text read from the Vermont General Assembly's full-chapter page for the section in the Vermont Statutes Online (legislature.vermont.gov/statutes) on Nov. 27, 2026."

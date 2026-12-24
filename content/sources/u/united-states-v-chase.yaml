@@ -105,16 +105,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 245 U.S. 89 (1917). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep245/usrep245089/usrep245089.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1917-041), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, treaties]
 tribes:
 - omaha-tribe-of-nebraska
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: omaha-tribe-of-nebraska
     named_as: Omaha Tribe of Indians
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 98). The caption is "United States of America, as Trustee and Guardian of the Omaha Tribe of Indians, et al., v. Chase."
+  not_linked:
+  - named_as: Pottawatomie Indians
+    reason: Their treaties appear only in a discussion of the Kansas case Veale v. Maynes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

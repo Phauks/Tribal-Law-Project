@@ -110,10 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 239 U.S. 62 (1915). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep239/usrep239062/usrep239062.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1915-052), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: white-earth-band
+    named_as: White Earth Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 63). The allotment was on the White Earth Reservation in Minnesota.
+  not_linked:
+  - named_as: Red Lake Chippewas
+    reason: The Nelson Act gave them allotments on their own reservation; the opinion mentions this only in describing the act.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

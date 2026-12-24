@@ -187,10 +187,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 445 U.S. 253 (1980). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep445/usrep445253/usrep445253.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1979-054), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: American Indian (respondent Bertha Mae Tabbytite)
+    reason: The opinion says only that she is an American Indian and an allottee; it names no nation (p. 259).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

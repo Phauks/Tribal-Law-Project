@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 326 U.S. 496 (1946). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep326/usrep326496/usrep326496.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1945-059), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, treaties]
+tribes:
+- seneca-nation-of-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Seneca Indians (Allegany Reservation)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 498). The Allegany Reservation is land of the Seneca Nation of Indians, which was not a party.
+  not_linked:
+  - named_as: Ute Reservation (Colorado)
+    reason: Named only in describing United States v. McBratney.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

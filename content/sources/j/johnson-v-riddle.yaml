@@ -112,10 +112,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 240 U.S. 467 (1916). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep240/usrep240467/usrep240467.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1915-122), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw and Chickasaw tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 469). Both Nations made the Atoka Agreement; the lot was in Chickasha, in the Chickasaw district.
+  - nation: the-chickasaw-nation
+    named_as: Choctaw and Chickasaw tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 469). Both Nations made the Atoka Agreement; the lot was in Chickasha, in the Chickasaw district.
+  not_linked:
+  - named_as: Creek and Cherokee
+    reason: Their agreements are cited only to contrast the wording of the townsite rules.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

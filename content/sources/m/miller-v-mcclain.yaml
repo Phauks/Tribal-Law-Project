@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 249 U.S. 308 (1919). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep249/usrep249308/usrep249308.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1918-141), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- prairie-band-potawatomi-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: prairie-band-potawatomi-nation
+    named_as: Prairie Band of the Pottawatomies
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 308).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

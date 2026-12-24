@@ -2066,10 +2066,17 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Indigo Book citation: Students for Fair Admissions, Inc. v. President & Fellows of Harvard Coll., 600 U.S. 181 (2023). Decided with No. 21–707, Students for Fair Admissions, Inc. v. University of North Carolina. Official report: the Court''s preliminary print of volume 600, part 1 (pp. 181-411): https://www.supremecourt.gov/opinions/22pdf/600us1r53_4g15.pdf. No Native nation or person is a party. The case is listed because the admissions programs it holds unlawful counted Native American applicants among the groups they covered: Harvard reported its classes in categories including "Native American" (p. 216), and UNC''s underrepresented minority candidates included those identifying as "American Indian or Alaska Native" (p. 296, Gorsuch, J., concurring). Written by hand from the preliminary print; not yet read by a person.'
-tribes: []
+subjects: [government]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Native American
+    reason: An application category used by the two schools (pp. 216, 291, 296, 345). No Tribal Nation is a party to, or a subject of, the case.
+  - named_as: Native Hawaiian
+    reason: A category on the application form (pp. 216, 291-292). Not a party or subject of the case.
+  - named_as: Cora
+    reason: Heritage of a student witness quoted in the Sotomayor dissent (p. 362). An Indigenous people of Mexico, not a nation in the site's list, and not a subject of the case.
 review:
   status: verified
   by: Claude, by hand from the official report (thread "Add the remaining Supreme Court Native cases")

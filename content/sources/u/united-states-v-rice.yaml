@@ -118,10 +118,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 327 U.S. 742 (1946). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep327/usrep327742/usrep327742.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1945-041), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, trust]
+tribes:
+- the-seminole-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: Seminole
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 746). The dispute grew out of the estate of a Seminole citizen in Okfuskee County, Oklahoma. The Nation was not a party.
+  not_linked:
+  - named_as: Five Civilized Tribes
+    reason: The 1926 Act covers all five nations, but the estate was that of a Seminole citizen.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

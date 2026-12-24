@@ -468,11 +468,21 @@ notes: >-
 tribes:
 - navajo-nation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: navajo-nation
     named_as: Navajo Nation
     role: party
+    note: Matched by an AI reader who read the whole case (p. 558). Respondent, and plaintiff below. The Court mostly calls it the Navajo Tribe or the Navajos. Its 1868 treaty and its reservation in Arizona, New Mexico and Utah are what the case is about.
+  not_linked:
+  - named_as: The Tribes of the Fort Belknap Reservation
+    reason: They appear only in the dissent's account of Winters v. United States, the 1908 case that first recognized reserved water rights (p. 588).
+  - named_as: Five other Tribes whose interests the United States asserted
+    reason: The dissent mentions, without naming them, the Tribes given Colorado River water in the 1964 decree in Arizona v. California; this case does not concern their rights (p. 583).
+  - named_as: White Mountain Apache Tribe, Jicarilla Apache Nation, Seminole Nation, Choctaw Nation, Mille Lacs Band and others
+    reason: They are named only in the titles of earlier cases the opinions cite.
+  - named_as: Southern Ute Indian Tribe and Ute Indian Tribe of the Uintah and Ouray Reservation
+    reason: They only filed friend-of-the-court briefs (p. 558 note).
 case_box:
   background: |-
     The 1868 treaty ended years of war between the Navajos and the United States and set aside a reservation in the Navajos' homeland, with its land, minerals, timber and the water it needed [@arizona-v-navajo-nation, p. 558]. The region is arid and water is growing scarcer. The Navajo Nation sued the Interior Department and the Bureau of Indian Affairs, claiming that the treaty required the United States to assess the Nation's water needs and develop a plan to meet them [@arizona-v-navajo-nation, pp. 561-562].
@@ -486,5 +496,5 @@ case_box:
   reading:
     title: "*Arizona v. Navajo Nation* (2023)"
     text: |-
-      Limits judicial enforcement of trust duties unless specific duties are written into treaties or statutes.
+      Limits judicial enforcement of trust duties unless specific duties are written into a treaty, statute or regulation [@arizona-v-navajo-nation, p. 564].
 subjects: [trust, treaties, environment]

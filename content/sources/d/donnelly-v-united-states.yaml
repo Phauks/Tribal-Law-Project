@@ -113,10 +113,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 228 U.S. 243 (1913). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep228/usrep228243/usrep228243.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1912-161), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- yurok-tribe-of-the-yurok-reservation
+- hoopa-valley-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: yurok-tribe-of-the-yurok-reservation
+    named_as: Klamath Tribe
+    role: subject
+    note: 'Matched by an AI reader who read the whole case (p. 252), though which nation of today is meant is likely rather than certain. Also "Lower Klamath Tribe" (p. 258): the people of the lower Klamath River in California, not the Klamath Tribes of Oregon. The strip in the case is today within the Yurok Reservation. The opinion does not use the name Yurok.'
+  - nation: hoopa-valley-tribe
+    named_as: Hoopa Valley Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 253), though which nation of today is meant is likely rather than certain. The Court upheld the 1891 extension of this reservation along the Klamath River and discussed how the reservation was made.
+  not_linked:
+  - named_as: Tule River, Round Valley and Mission Reservations
+    reason: Named only to show how Presidents had used the 1864 act.
+  - named_as: Sioux Indians
+    reason: Named only in the discussion of Ex parte Crow Dog.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

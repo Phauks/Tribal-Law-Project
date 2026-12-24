@@ -116,10 +116,21 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 165 U.S. 316 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep165/usrep165316/usrep165316.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1896-091), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
+tribes:
+- comanche-nation
+- kiowa-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: comanche-nation
+    named_as: Comanche and Kiowa Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 316). Named as defendants with the United States in the petition in the Court of Claims. That court dismissed the petition as to them because the depredators' Tribe could not be identified, so they are not in the Supreme Court's caption.
+  - nation: kiowa-tribe
+    named_as: Comanche and Kiowa Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 316). Named as defendants with the United States in the petition in the Court of Claims. That court dismissed the petition as to them because the depredators' Tribe could not be identified, so they are not in the Supreme Court's caption.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

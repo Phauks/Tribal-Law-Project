@@ -4,7 +4,7 @@
 	// The calendar follows the WAI-ARIA Authoring Practices "Date Picker Dialog" example: a dialog holding a grid of days, where arrow keys move a day or a week, Page Up and Page Down a month (with Shift, a year), Home and End the start and end of the week, Enter or Space picks the day, and Escape closes the dialog and returns focus to the button. Days outside `min` and `max` are struck through and cannot be picked. On a phone the calendar rises from the bottom of the screen.
 	//
 	// Without scripts the field is the browser's own date box, with the same id, name, value, min, max and required.
-	import { onMount, tick } from 'svelte';
+	import { flushSync, onMount, tick } from 'svelte';
 	import CalendarIcon from '@lucide/svelte/icons/calendar';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -147,6 +147,13 @@
 		announcement = problem || (value ? spokenDate(value) : '');
 	}
 
+	/** Enter sends the form without leaving the box, so what was typed is read first; a form does not go with words that are not a date. */
+	function enter(event: KeyboardEvent): void {
+		leave();
+		flushSync();
+		if (problem) event.preventDefault();
+	}
+
 	async function openCalendar(): Promise<void> {
 		today = localToday();
 		const start = value || readTypedDate(text, today) || (inRange(today) ? today : (min ?? max ?? today));
@@ -274,7 +281,7 @@
 					if (event.key === 'ArrowDown' && event.altKey) {
 						event.preventDefault();
 						openCalendar();
-					}
+					} else if (event.key === 'Enter') enter(event);
 				}}
 				{required}
 				aria-describedby={describedBy}

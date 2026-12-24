@@ -408,15 +408,6 @@ governance:
   as_of: '2026-11-23'
   locator: Section 4
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. The governing document as the nation''s website posts it; the page does not say whether it is the version now in effect. Reader''s note on the pages: Only the Revised Tribal Election Ordinance is saved as governing text (the constitution itself is not among the pages), its adoption year is unreadable in the scan, and the homepage agrees with it.'
-- aspect: amendment
-  value: Two-thirds vote of all Tribal Council seats
-  quote: suspended only by affirmative vote of two-thirds of all Tribal Council seats
-  source: northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-website-nct-legislative-district-20vote-tribalelection-pdf
-  confidence: medium
-  verification: read-in-full
-  as_of: '2026-11-23'
-  locator: Section 24
-  note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. The governing document as the nation''s website posts it; the page does not say whether it is the version now in effect. Reader''s note on the pages: Only the Revised Tribal Election Ordinance is saved as governing text (the constitution itself is not among the pages), its adoption year is unreadable in the scan, and the homepage agrees with it.'
 - aspect: secretarial-approval
   value: Required for amendments
   quote: ecnve until it shall have been approved by the Secretary of the
@@ -805,7 +796,7 @@ jurisdiction:
   locator: Mont. Legis. Servs. Div. memo p. 1; Mont. Code Ann. § 2-1-301
   note: 'Secondary source (legislative staff). Statutory text names only Flathead in § 2-1-301. Little Shell has no reservation in the roster data. Turtle Mountain (ND-based) has MT presence only. Fort Peck: a state court allowed divorce under a 1938 tribal enactment (State ex rel. Iron Bear v. Dist. Ct., 162 Mont. 335, 512 P.2d 1292 (1973)); that is tribal consent in a domestic-relations setting, not Public Law 280; the research read only the opening. Also cites: montana-code-annotated-2-1-301.'
 - topic: public-law-280
-  value: optional-state
+  value: not-assumed
   detail: Montana law lets any other tribe request state jurisdiction by resolution to the governor, who must proclaim it within 60 days, but only after the tribe's own approval and the consent of each affected county commission. (Mont. Code Ann. § 2-1-302.)
   source: montana-code-annotated-2-1-301
   confidence: high
@@ -852,6 +843,15 @@ jurisdiction:
   verification: inferred
   as_of: '1992'
   locator: Congressional Research Service, R44148, Table 1, 1992
+- topic: public-law-280
+  value: not-assumed
+  detail: 'South Dakota holds no Public Law 280 jurisdiction: its 1957 act was never consented to, its 1961 act never took general effect, and the part of the 1961 act on highways was held invalid. (Rosebud Sioux Tribe v. South Dakota, 900 F.2d 1164, 1166-67, 1172 (8th Cir. 1990).) This covers the nation''s Indian country in South Dakota.'
+  source: rosebud-sioux-tribe-v-south-dakota-1990
+  confidence: medium
+  verification: inferred
+  as_of: '1990'
+  locator: 900 F.2d at 1166-67, 1172
+  note: The case concerned four other Tribes; its reading of the state statutes covers all Indian lands in the state. Nation placed in South Dakota by the Census Bureau's land areas.
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Montana Department of Public Health and Human Services

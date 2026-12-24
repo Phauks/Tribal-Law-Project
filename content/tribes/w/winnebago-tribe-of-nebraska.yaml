@@ -846,16 +846,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Nebraska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Nebraska. Applies to the nation''s Indian country
-    within Nebraska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Nebraska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Nebraska. Applies to the nation''s Indian country within Nebraska; the statute itself does not identify which lands are Indian country. Criminal jurisdiction over the Winnebago Reservation was returned to the United States in 1986 (see the retrocession fact).'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Nebraska"
-  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: public-law-280
   value: retroceded
   detail: Interior accepted retrocession of all criminal jurisdiction exercised by Nebraska over the Winnebago
@@ -864,6 +861,7 @@ jurisdiction:
   confidence: high
   verification: read-in-full
   as_of: '1986-07-03'
+  locator: 51 FR at 24234
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -884,6 +882,14 @@ jurisdiction:
   verification: inferred
   as_of: '2021-01-19'
   locator: 'Table of approvals by Tribe, column "Regulatory Programs": "WQS Program"'
+- topic: public-law-280
+  value: not-assumed
+  detail: Iowa took Public Law 280 jurisdiction only over the Sac and Fox settlement in Tama County, and only for civil matters (Iowa Code § 1.12), so it has none over this nation's Indian country in Iowa.
+  source: iowa-code-1-12
+  confidence: medium
+  verification: inferred
+  locator: Iowa Code § 1.12
+  note: Inferred from the statute's limit to one settlement. Nation placed in Iowa by the Census Bureau's land areas.
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Nebraska Department of Health and Human Services, Division of Children and Family Services

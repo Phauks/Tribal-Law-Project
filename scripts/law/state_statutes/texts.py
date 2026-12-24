@@ -186,6 +186,13 @@ def narrowed_path(raw: Path, name: str, needed: Needed, log) -> Path:
 EDITORS_NOTE = re.compile(r"\[(?:Editor['’]s note:|See Note\b)[^\]]*\]\s*", re.IGNORECASE)
 
 
+def lost_words(whole: str, paragraphs: list[str]) -> bool:
+    """Whether the paragraphs hold fewer letters than the section's text. In December 2026 some sections of Arizona, Montana, North
+    Dakota and Missouri were stored without their first paragraph (or a form's lines), because their paragraphs were split another
+    way than their text; a few letters' difference is the two readings of one PDF line break."""
+    return len(core.letters(''.join(paragraphs))) + 8 < len(core.letters(whole))
+
+
 def text_of_section(adapter, section: core.Section) -> str:
     heading = section.heading.strip().rstrip('.').strip()
     # A code that prints no catchlines names each record by its citation; the text heads with the number alone, as printed.
@@ -193,7 +200,12 @@ def text_of_section(adapter, section: core.Section) -> str:
         heading = ''
     # The section's paragraphs apart, as the code prints them, when the adapter keeps them (a blank line between each).
     paragraphs = [EDITORS_NOTE.sub('', line).strip() for line in section.lines] if section.lines else []
-    body = '\n\n'.join(line for line in paragraphs if line) or EDITORS_NOTE.sub('', section.text).strip()
+    whole = EDITORS_NOTE.sub('', section.text).strip()
+    if paragraphs and lost_words(whole, paragraphs):
+        # An adapter's paragraphs that leave out words of the section are not stored: the whole text is, in one piece.
+        print(f'{section.number}: the paragraphs leave out some of the text; stored in one piece', file=sys.stderr)
+        paragraphs = []
+    body = '\n\n'.join(line for line in paragraphs if line) or whole
     label = adapter.printed_label(section.number)
     lines = [f'{label}. {heading}.' if heading else f'{label}.', '', body]
     if section.history.strip():

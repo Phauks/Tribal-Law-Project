@@ -469,10 +469,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 591 U.S. 977 (2020). Official report scan: https://www.supremecourt.gov/opinions/preliminaryprint/591US2PP_web.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2019-075), the Legal Information Institute''s text of the slip opinion and the Court''s preliminary print; not yet read by a person.'
-tribes: []
+subjects: [criminal, land]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Reservation (Muscogee (Creek) Nation)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 977). The record's tribes list is empty. The report says only that Murphy "is an Indian"; the Tenth Circuit's opinion, printed with the petition, says he is a member of the Muscogee (Creek) Nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

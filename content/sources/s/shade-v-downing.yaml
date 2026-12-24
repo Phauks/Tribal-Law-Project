@@ -116,10 +116,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 333 U.S. 586 (1948). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep333/usrep333586/usrep333586.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1947-063), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 586). The case is about who inherited a Cherokee allotment in Cherokee County, Oklahoma. The Nation was not a party.
+  not_linked:
+  - named_as: Five Civilized Tribes
+    reason: The 1918 and 1926 Acts cover all five nations, but the allotment was Cherokee.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py
