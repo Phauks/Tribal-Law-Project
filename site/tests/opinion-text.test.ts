@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanOpinionHtml, opinionTexts } from '#lib/opinion-text.ts';
+import { cleanOpinionHtml, opinionTexts, withoutCourtWebsite } from '#lib/opinion-text.ts';
 
 const copy = `<!doctype html><html><head><title>A v. B</title></head><body><header><h1>A v. B</h1></header>
 <main>
@@ -52,6 +52,25 @@ describe('the opinions in a served copy', () => {
 
 	it('leaves out the head matter', () => {
 		expect(opinions.map((opinion) => opinion.html).join('')).not.toContain('parties');
+	});
+});
+
+describe('an opinion saved with the court website around it', () => {
+	const copy = [
+		'<main><article class="opinion" data-type="majority">',
+		'<p>TREAT v. STITT</p>\n<p>Skip to Main Content</p>\n<p>Help</p>\n<p>OSCN Found Document:TREAT v. STITT</p>\n<p>Print Only</p>',
+		'<p>TREAT v. STITT</p>\n<p>2020 OK 64</p>\n<p>¶1 The question before this Court is the validity of the compacts.</p>',
+		'<p>Citationizer© Summary of Documents Citing This Document</p>\n<p>None Found.</p>\n<p>EMAIL: webmaster@oscn.net</p>\n<p>Careers</p>',
+		'</article></main>'
+	].join('\n');
+
+	it('shows the opinion alone', () => {
+		expect(opinionTexts(copy)[0].html).toBe('<p>TREAT v. STITT</p>\n<p>2020 OK 64</p>\n<p>¶1 The question before this Court is the validity of the compacts.</p>');
+	});
+
+	it('leaves any other copy as it is', () => {
+		const other = '<article class="opinion" data-type="majority"><p>The Citationizer© is not the opinion’s own.</p></article>';
+		expect(withoutCourtWebsite(other)).toBe(other);
 	});
 });
 
