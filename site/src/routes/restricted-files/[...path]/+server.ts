@@ -63,13 +63,13 @@ const restrictedFiles: RestrictedFile[] = [
 	{
 		pattern: /^\/nations\/([a-z0-9-]+)\/timeline\.csv$/,
 		from: (match) => `/nations/${match[1]}/timeline.json`,
-		filter: (text, restrictions, match) => timelineCsv(filterTimelineRows(JSON.parse(text), restrictions, match[1]))
+		filter: (text, restrictions, match, _assets, origin) => timelineCsv(filterTimelineRows(JSON.parse(text), restrictions, match[1]), origin)
 	},
 	{ pattern: /^\/nations\/timeline\/entries\.json$/, filter: (text, restrictions) => json(filterTimelineRows(JSON.parse(text), restrictions)) },
 	{
 		pattern: /^\/nations\/timeline\/entries\.csv$/,
 		from: () => '/nations/timeline/entries.json',
-		filter: (text, restrictions) => timelineCsv(filterTimelineRows(JSON.parse(text), restrictions))
+		filter: (text, restrictions, _match, _assets, origin) => timelineCsv(filterTimelineRows(JSON.parse(text), restrictions), origin)
 	},
 	{
 		pattern: /^\/nations\/law\/([a-z0-9-]+)\.json$/,
@@ -111,7 +111,7 @@ async function filteredDataZip(restrictions: SiteRestrictions, assets: Assets, o
 	if (copies !== undefined) files['document-copies.csv'] = strToU8(filterCopiesCsv(copies, restrictions));
 	if (files['timeline.csv']) {
 		const entries = await assets.fetch(new URL('/nations/timeline/entries.json', origin).toString());
-		if (entries.ok) files['timeline.csv'] = strToU8(timelineCsv(filterTimelineRows((await entries.json()) as TimelineRow[], restrictions)));
+		if (entries.ok) files['timeline.csv'] = strToU8(timelineCsv(filterTimelineRows((await entries.json()) as TimelineRow[], restrictions), origin));
 	}
 	const sums: string[] = [];
 	for (const [name, content] of Object.entries(files)) {

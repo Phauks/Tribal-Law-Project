@@ -51,6 +51,7 @@
 		byDate,
 		clampRange,
 		countsByBar,
+		citationAfterTitle,
 		entryCitation,
 		eraOf,
 		eras,
@@ -675,7 +676,7 @@
 			{@const Icon = icons[entry.kind]}
 			<div class="card kind-{entry.kind}" style:left="{active.left}px" style:top="{active.top}px" role="group" aria-label={entry.title}>
 				<p class="card-kind"><Icon size={16} aria-hidden="true" /> {kindLabels[entry.kind]} · {timelineDate(entry.date)}</p>
-				<p class="card-title">{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}, {entry.citation}{/if}{#if entry.citations?.length}<sup class="card-marks"
+				<p class="card-title">{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}{citationAfterTitle(entry.citation)}{/if}{#if entry.citations?.length}<sup class="card-marks"
 							>{entry.citations.map((mark) => `[${mark.number}]`).join('')}</sup
 						>{/if}</p>
 				{#if entry.detail}<p class="card-detail">{entry.detail}</p>{/if}
@@ -827,7 +828,7 @@
 		<span class="date">{timelineDate(entry.date)}</span>
 		<span class="icon"><svg width="16" height="16" aria-hidden="true"><use href={iconHref(entry.kind)} /></svg><span class="visually-hidden">{kindLabels[entry.kind]}:</span></span>
 		<span class="what">
-			{#if entry.link}<a href={entry.link} rel={external(entry.link) ? 'noopener' : undefined}>{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}</a>{:else if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}, {entry.citation}{/if}<CitationMarks marks={entry.citations} />
+			{#if entry.link}<a href={entry.link} rel={external(entry.link) ? 'noopener' : undefined}>{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}</a>{:else if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}{citationAfterTitle(entry.citation)}{/if}<CitationMarks marks={entry.citations} />
 			{#if entry.detail}<span class="detail">{entry.detail}</span>{:else if entry.context && down}<span class="detail">Applies to federally recognized nations</span>{/if}
 			{#if entry.nations?.length}
 				<span class="detail">{entry.nations.map((nation) => nations[nation]?.name ?? nation).join(' · ')}</span>

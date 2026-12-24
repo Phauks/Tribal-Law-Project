@@ -5,7 +5,7 @@ const built = new Date('2026-11-23T17:13:44Z');
 
 describe('one download workflow', () => {
 	it('saves a file under the name given, its dated address name, or leaves it to the Worker', () => {
-		expect(savedName({ address: '/nations/recourse/provisions.csv' }, built)).toBe('provisions-2026-11-23.csv');
+		expect(savedName({ address: '/nations/recourse/provisions.csv' }, built)).toBe('dispute-resolution-provisions-2026-11-23.csv');
 		expect(savedName({ address: '/help/forms/proof-of-service.docx', name: 'proof-of-service.docx' }, built)).toBe('proof-of-service.docx');
 		expect(savedName({ address: '/account/data/download', name: null }, built)).toBeNull();
 	});

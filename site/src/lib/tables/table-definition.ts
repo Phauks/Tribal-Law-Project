@@ -48,6 +48,8 @@ export interface TableColumn {
 	hiddenHeader?: boolean;
 	/** The .csv and .xlsx downloads leave this column out: a column of buttons, or private details such as a person's access needs. */
 	keepOutOfDownload?: boolean;
+	/** The column's header in the .csv and .xlsx files, where the page's own says too little on its own, as "Check" over a column of SHA-256 links does. */
+	downloadHeader?: string;
 }
 
 export interface TableCell {
@@ -391,8 +393,9 @@ export function downloadCells(allColumns: TableColumn[], rows: TableRow[], origi
 	const linked = columns.filter((column) => rows.some((row) => row.cells[column.key]?.href || row.cells[column.key]?.parts?.some((part) => part.href)));
 	const header: string[] = [];
 	for (const column of columns) {
-		header.push(column.header);
-		if (linked.includes(column)) header.push(`${column.header} (link)`);
+		const name = column.downloadHeader ?? column.header;
+		header.push(name);
+		if (linked.includes(column)) header.push(`${name} (link)`);
 	}
 	const lines = rows.map((row) => {
 		const fields: DownloadCell[] = [];

@@ -4,6 +4,7 @@
 	import DataTable from '#lib/components/DataTable.svelte';
 	import { fileName, verifyLink } from '#lib/checksums.ts';
 	import { listCell, type TableColumn, type TableRow } from '#lib/tables/table-definition.ts';
+	import { page } from '$app/state';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -14,8 +15,8 @@
 		{ key: 'original', header: 'Published at', sortable: true, searchable: true },
 		{ key: 'captured', header: 'Copy made', type: 'date', sortable: true },
 		{ key: 'size', header: 'Size', type: 'number', sortable: true },
-		{ key: 'verify', header: 'Check', custom: true },
-		{ key: 'removal', header: 'Remove', custom: true }
+		{ key: 'verify', header: 'Check', downloadHeader: 'SHA-256', custom: true },
+		{ key: 'removal', header: 'Remove', custom: true, keepOutOfDownload: true }
 	];
 
 	const rows: TableRow[] = $derived(
@@ -28,7 +29,8 @@
 				original: copy.original ? { text: new URL(copy.original).hostname, href: copy.original } : { text: 'Caselaw Access Project' },
 				captured: { text: copy.capturedText, sortValue: copy.captured },
 				size: { text: copy.size, sortValue: copy.bytes },
-				verify: { text: 'SHA-256', href: verifyLink(copy.sha256, fileName(copy.path)) },
+				// The cell shows a link and an icon; a downloaded list holds the SHA-256 itself.
+				verify: { text: copy.sha256, href: verifyLink(copy.sha256, fileName(copy.path)) },
 				removal: { text: 'Ask to remove', href: copy.removal }
 			}
 		}))
@@ -52,6 +54,7 @@
 	label="Table: {data.title}"
 	{columns}
 	{rows}
+	download="source-documents-{page.params.group}"
 	defaultSort={{ key: 'title', direction: 'ascending' }}
 	searchLabel="Search this list"
 	rowName={['copy', 'copies']}

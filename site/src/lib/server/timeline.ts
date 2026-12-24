@@ -97,7 +97,9 @@ export function caseCitation(record: SourceRecord): string {
 	const year = citation.issued?.['date-parts']?.[0]?.[0];
 	const court = courtAbbreviation(citation.authority, { ...citation, 'container-title': reporter });
 	const parenthetical = [typeof court === 'string' ? court : '', year ? String(year) : ''].filter(Boolean).join(' ');
-	return [[citation.volume, reporter, citation.page].filter(Boolean).join(' '), parenthetical ? `(${parenthetical})` : '']
+	// A case in no reporter is cited by its docket number: "No. 19-15671 (9th Cir. 2020)".
+	const docket = !citation.volume && citation.number ? citation.number.trim().replace(/^(?=\d+[-:])/, 'No. ') : '';
+	return [docket || [citation.volume, reporter, citation.page].filter(Boolean).join(' '), parenthetical ? `(${parenthetical})` : '']
 		.filter(Boolean)
 		.join(' ');
 }

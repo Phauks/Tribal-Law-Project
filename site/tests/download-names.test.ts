@@ -16,10 +16,10 @@ describe('dated download names', () => {
 	});
 
 	it('names a file from its address', () => {
-		expect(datedFileName('/nations/recourse/provisions.csv', built)).toBe('provisions-2026-11-23.csv');
-		expect(datedFileName('/nations/timeline/entries.json', built)).toBe('entries-2026-11-23.json');
+		expect(datedFileName('/nations/recourse/provisions.csv', built)).toBe('dispute-resolution-provisions-2026-11-23.csv');
+		expect(datedFileName('/nations/timeline/entries.json', built)).toBe('timeline-entries-2026-11-23.json');
 		expect(datedFileName('/nations/map/land-areas.geojson', built)).toBe('land-areas-2026-11-23.geojson');
-		expect(datedFileName('/zip/data.zip', built)).toBe('model-tribal-adr-code-data-2026-11-23.zip');
+		expect(datedFileName('/zip/data.zip', built)).toBe('tribal-law-project-data-2026-11-23.zip');
 	});
 
 	it('names a nation’s own file with the nation', () => {
