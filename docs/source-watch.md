@@ -101,7 +101,7 @@ The Worker cannot read `content/` while it runs, so its own build writes an inde
 - Each document history's identifier and the links of its versions.
 - Nation names and aliases, for the name matcher.
 
-A candidate whose identifier or file hash is already known is closed as "already have it" without a person seeing it. One whose link is known but whose file hash is new is proposed as a new version of that record. One that matches only on normalized title, date and nation is shown as "possibly the same as" with the record linked, for a person to decide.
+A candidate whose identifier or file hash is already known is closed as "already have it" without a person seeing it. One whose link is known but whose file hash is new is proposed as a new version of that record. A record's own link, checked again by the cited-links watcher, always matches that record, so there only a file already held closes the item; a changed file is proposed as a new version, and a dead link goes to a person. One that matches only on normalized title, date and nation is shown as "possibly the same as" with the record linked, for a person to decide.
 
 ### Triage
 

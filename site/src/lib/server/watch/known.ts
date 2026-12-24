@@ -21,7 +21,7 @@ export interface KnownSource {
 	key: string;
 	kind: string;
 	title: string;
-	/** The original link, normalized (linkForMatching). */
+	/** The original link as the record cites it. It is reduced only to compare (normalizeLink), since the reduced address may not answer. */
 	link?: string;
 	/** The stored file's SHA-256 (file.checksum), cut by shortHash. */
 	checksum?: string;
@@ -163,6 +163,8 @@ export interface MatchInput {
 	sha256?: string | null;
 	/** For a changed regulation section: its title, part and section, such as 25, "522", "522.2". */
 	regulation?: { title: string | number; part: string; section: string } | null;
+	/** For a record's own link, re-checked: the record. The link always matches it, so only a file already held closes the item. */
+	record?: string | null;
 }
 
 export interface Match {
@@ -190,6 +192,11 @@ export function matchKnown(lookup: KnownLookup, input: MatchInput): Match {
 	if (input.sha256) {
 		const found = lookup.byChecksum.get(shortHash(input.sha256));
 		if (found) return { kind: 'same', record: found, reason: `The same file (SHA-256 ${input.sha256.slice(0, 12)}…) is already held.` };
+	}
+	if (input.record) {
+		return input.sha256
+			? { kind: 'new-version', record: input.record, reason: `The link the record ${input.record} cites, but the file is new.` }
+			: { kind: 'none', record: input.record, reason: `The link the record ${input.record} cites.` };
 	}
 	const link = input.link ? normalizeLink(input.link) : undefined;
 	if (link) {

@@ -5,9 +5,9 @@
  * is durable and retried on its own. Tests run it with steps that simply call
  * through.
  *
- * The cursor is saved only after every item is written, so a run that fails
- * part way asks again from the same place next time; finding an item twice
- * does nothing.
+ * The cursor and the page memory are saved only after every item is written, so
+ * a run that fails part way asks again from the same place next time; finding an
+ * item twice does nothing.
  */
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { readSettings, restrictsAnything } from '../../nation-restrictions.ts';
@@ -16,9 +16,9 @@ import { report } from '../report.ts';
 import { storeCapture } from './capture.ts';
 import { bucketPageTexts } from './drivers/page.ts';
 import { matchKnown, nationsNamedIn, type KnownLookup, type MatchInput } from './known.ts';
-import { ComeBackLater, NotAllowed, politeFetch, type Desks } from './polite-fetch.ts';
+import { bodyOf, ComeBackLater, NotAllowed, politeFetch, type Desks } from './polite-fetch.ts';
 import { applyRules } from './rules.ts';
-import { addCandidate, candidateExists, finishRun, pageMemory, readCursor, startRun, writeCursor, type RunCounts } from './store.ts';
+import { addCandidate, candidateExists, finishRun, heldPageMemory, pageMemory, readCursor, startRun, writeCursor, type RunCounts } from './store.ts';
 import type { CheckContext, FoundItem, WatcherDefinition } from './watcher.ts';
 
 /** The part of a Workflows step a run uses. */
@@ -103,18 +103,19 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 
 	const checked = await steps.do('check', async () => {
 		const notes: string[] = [];
+		const { pages, held } = heldPageMemory(pageMemory(database, watcher.identifier));
 		const context: CheckContext = {
 			cursor: await readCursor(database, watcher.identifier),
 			now: now(),
 			fetch: fetchPolitely,
 			known: async () => (await dependencies.known()).index,
 			keep: (sourceIdentifier, file) => storeCapture(bucket, database, watcher.identifier, sourceIdentifier, file, now()),
-			pages: pageMemory(database, watcher.identifier),
+			pages,
 			pageTexts: bucketPageTexts(bucket),
 			note: (line) => notes.push(line)
 		};
 		const result = await watcher.check(context);
-		return { items: result.items, cursor: result.cursor, more: result.more ?? false, notes };
+		return { items: result.items, cursor: result.cursor, more: result.more ?? false, pages: held(), notes };
 	});
 
 	counts.found = checked.items.length;
@@ -132,9 +133,10 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 				let noModelText = item.noModelText ?? false;
 				const federalRegisterNumber = typeof item.facts?.documentNumber === 'string' ? item.facts.documentNumber : null;
 				const regulation = regulationOf(item);
+				const record = typeof item.facts?.record === 'string' ? item.facts.record : null;
 				const nations = nationsNamedIn(lookup, `${item.title} ${item.summary ?? ''}`);
 				const decide = () => {
-					const match = matchKnown(lookup, { title: item.title, link: item.link ?? item.fileAddress ?? null, federalRegisterNumber, sha256: capture?.sha256 ?? null, regulation });
+					const match = matchKnown(lookup, { title: item.title, link: item.link ?? item.fileAddress ?? null, federalRegisterNumber, sha256: capture?.sha256 ?? null, regulation, record });
 					return { match, ruled: applyRules({ watcher, item: { ...item, noModelText }, match, nations, restrictedNations: restrictedSet, modelAvailable: dependencies.modelAvailable, now: now() }) };
 				};
 				let { match, ruled } = decide();
@@ -142,8 +144,8 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 				if (!capture && item.fileAddress && ruled.status !== 'closed-by-rules') {
 					try {
 						const { response, modelMayRead } = await fetchPolitely(item.fileAddress);
-						if (response.ok) {
-							const bytes = await response.arrayBuffer();
+						const bytes = response.ok ? await bodyOf(response) : null;
+						if (bytes) {
 							capture = await storeCapture(bucket, database, watcher.identifier, item.sourceIdentifier, { bytes, mediaType: response.headers.get('content-type') ?? 'application/octet-stream', address: item.fileAddress, entityTag: response.headers.get('etag'), lastModified: response.headers.get('last-modified') }, now());
 							noModelText ||= !modelMayRead;
 							({ match, ruled } = decide());
@@ -210,6 +212,7 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 	}
 
 	await steps.do('finish', async () => {
+		for (const [address, state] of checked.pages) await pageMemory(database, watcher.identifier).write(address, state);
 		await writeCursor(database, watcher.identifier, checked.cursor, now());
 		await finishRun(database, runIdentifier, 'finished', counts, null, now());
 		for (const line of checked.notes) console.log(`${watcher.identifier}: ${line}`);

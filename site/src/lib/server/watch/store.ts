@@ -346,6 +346,22 @@ export function pageMemory(database: D1Database, watcher: string): PageMemory {
 	};
 }
 
+/**
+ * A page memory that holds its writes for the end of a run. A change is then
+ * forgotten only once its item is stored: a run that fails before that finds
+ * the change again.
+ */
+export function heldPageMemory(memory: PageMemory): { pages: PageMemory; held: () => [string, PageState][] } {
+	const held = new Map<string, PageState>();
+	return {
+		pages: {
+			read: async (address) => held.get(address) ?? (await memory.read(address)),
+			write: async (address, state) => void held.set(address, state)
+		},
+		held: () => [...held]
+	};
+}
+
 /* Model spend -------------------------------------------------------------- */
 
 export interface ModelUse {

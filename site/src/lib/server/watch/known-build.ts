@@ -11,26 +11,28 @@
  * have it", which the review page's "Closed by rules" view lets a person undo.
  */
 import { createHash } from 'node:crypto';
-import { captureIndexSha256s, documentHistories, nations, sources } from '../content.ts';
+import { captureIndexSha256s, documentHistories, nations, sources, type SourceRecord } from '../content.ts';
 import { normalizeFederalRegisterNumber, normalizeLink, regulationOfCitation, shortHash, type KnownIdentifiers, type KnownSource } from './known.ts';
 
+/** What the index keeps of a source record. */
+export function knownSource(record: SourceRecord): KnownSource {
+	const withFile = record as typeof record & { file?: { checksum?: string } };
+	const link = record.original_link ?? record.citation.URL;
+	const number = record.citation.number && /federal register|fr doc/i.test(`${record.citation['container-title'] ?? ''} ${record.citation.number}`) ? normalizeFederalRegisterNumber(record.citation.number) : undefined;
+	const regulation = regulationOfCitation(record.citation as Parameters<typeof regulationOfCitation>[0]);
+	return {
+		key: record.key,
+		kind: record.kind,
+		title: record.citation.title ?? record.key,
+		...(link && normalizeLink(link) ? { link } : {}),
+		...(withFile.file?.checksum ? { checksum: shortHash(withFile.file.checksum) } : {}),
+		...(number ? { federalRegisterNumber: number } : {}),
+		...(regulation ? { regulation } : {})
+	};
+}
+
 export function knownIdentifiersBuild(madeAt = new Date()): KnownIdentifiers {
-	const known: KnownSource[] = [];
-	for (const record of sources().values()) {
-		const withFile = record as typeof record & { file?: { checksum?: string } };
-		const link = record.original_link ?? record.citation.URL;
-		const number = record.citation.number && /federal register|fr doc/i.test(`${record.citation['container-title'] ?? ''} ${record.citation.number}`) ? normalizeFederalRegisterNumber(record.citation.number) : undefined;
-		const regulation = regulationOfCitation(record.citation as Parameters<typeof regulationOfCitation>[0]);
-		known.push({
-			key: record.key,
-			kind: record.kind,
-			title: record.citation.title ?? record.key,
-			...(link && normalizeLink(link) ? { link: normalizeLink(link) } : {}),
-			...(withFile.file?.checksum ? { checksum: shortHash(withFile.file.checksum) } : {}),
-			...(number ? { federalRegisterNumber: number } : {}),
-			...(regulation ? { regulation } : {})
-		});
-	}
+	const known = [...sources().values()].map(knownSource);
 	const histories = documentHistories().map((history) => ({
 		identifier: history.id,
 		title: history.title,
