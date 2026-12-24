@@ -202,6 +202,23 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 	};
 }
 
+/** A copy of a whole volume of the United States Reports, as the Court publishes its bound volumes and preliminary prints. */
+export const wholeVolume = /^supremecourt\.gov\/opinions\/(?:boundvolumes|preliminaryprint)\//;
+
+/** The sites whose saved web page is the opinion itself. Other pages, such as a court's viewer, can hold none of its words. */
+const opinionPageHosts = new Set(['static.case.law', 'law.resource.org', 'wicourts.gov']);
+
+/**
+ * Whether a saved copy holds one opinion and nothing else, so it can be read
+ * as the case's Text. The site's own pages of lower federal opinions are left
+ * out: one with an opinion in it is listed by opinionTextsOf, so one that is
+ * not holds only the case's name.
+ */
+export function isOpinionCopy(copy: Pick<PublicCopy, 'key' | 'mediaType' | 'links'>): boolean {
+	if (copy.mediaType === 'application/pdf') return !wholeVolume.test(copy.key);
+	return copy.mediaType === 'text/html' && !copy.key.startsWith('federal-court-opinions/') && copy.links.some((link) => opinionPageHosts.has(hostOf(link) ?? ''));
+}
+
 /** The details the card needs that a served copy's own entry may lack. */
 export interface DocumentFileOptions {
 	/** The record's title, for the PDF viewer's bar and the downloads. */

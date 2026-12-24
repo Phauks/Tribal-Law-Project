@@ -98,6 +98,19 @@ export function courtPagePath(name: string | undefined): string | undefined {
 	return key ? `/courts/${key}` : undefined;
 }
 
+/**
+ * A court's value in the Court filter of /cases/federal-courts and
+ * /cases/state-courts, such as "ninth-circuit", made as those lists make it
+ * (src/lib/server/browse-collections.ts, shortCourt).
+ */
+export function courtFilterValue(name: string): string {
+	const short = courtName(name)
+		.replace(/^United States Court of Appeals for the /, '')
+		.replace(/^United States District Court for the /, '')
+		.replace(/^United States /, 'U.S. ');
+	return plainCourtKey(short);
+}
+
 /** Whether a name is the Supreme Court of the United States, which has its own pages. */
 export function isSupremeCourt(name: string): boolean {
 	return supremeCourt.test(name.trim());

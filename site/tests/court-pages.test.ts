@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { courtKey, courtName, courtPagePath } from '#lib/court-pages.ts';
+import { courtFilterValue, courtKey, courtName, courtPagePath } from '#lib/court-pages.ts';
 import { filterCourtPage, restrictedPageView } from '#lib/restricted-pages.ts';
 import { stubRequestLink } from '#lib/stubs.ts';
 
@@ -30,6 +30,13 @@ describe('court pages', () => {
 		expect(courtPagePath('9th Cir.')).toBe(courtPagePath('U.S. Court of Appeals for the Ninth Circuit'));
 		expect(courtPagePath('U.S. Supreme Court')).toBe('/supreme-court');
 		expect(courtPagePath('')).toBeUndefined();
+	});
+
+	it('names a court as the filter of the lists of opinions does', () => {
+		expect(courtFilterValue('9th Cir.')).toBe('ninth-circuit');
+		expect(courtFilterValue('United States Court of Claims')).toBe('u-s-court-of-claims');
+		expect(courtFilterValue('W.D. Okla.')).toBe('western-district-of-oklahoma');
+		expect(courtFilterValue('Oklahoma Supreme Court')).toBe('supreme-court-of-oklahoma');
 	});
 
 	it('leaves out of a court page the opinions a nation hid, and links cited ones to their originals', () => {

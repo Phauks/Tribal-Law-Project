@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { documentFile, pageSpan, pinpointCitation, publisherName, readingPath, trustOf } from '#lib/document-text.ts';
+import { documentFile, isOpinionCopy, pageSpan, pinpointCitation, publisherName, readingPath, trustOf } from '#lib/document-text.ts';
 
 describe('pinpointCitation', () => {
 	it('puts the pinpoint after a reporter’s first page', () => {
@@ -45,6 +45,20 @@ describe('trustOf', () => {
 		const notice = (year: number) => trustOf({ mediaType: 'text/plain', links: [`https://www.govinfo.gov/content/pkg/FR-${year}-04-29/pdf/a.pdf`], derivedFrom: 'federal-register/a.pdf' });
 		expect(notice(2010)).toMatchObject({ kind: 'pdf-text', verified: false, label: 'Text from the PDF' });
 		expect(notice(1985)).toMatchObject({ kind: 'ocr', label: 'Text from the scan, unchecked' });
+	});
+});
+
+describe('isOpinionCopy', () => {
+	const copy = (key: string, mediaType: string, link = `https://${key}`) => ({ key, mediaType, links: [link] });
+	it('takes a copy of one opinion', () => {
+		expect(isOpinionCopy(copy('supremecourt.gov/opinions/22pdf/21-376_7l48.pdf', 'application/pdf'))).toBe(true);
+		expect(isOpinionCopy(copy('cited-pages/t/teague-v-bad-river-band-2000.html', 'text/html', 'https://www.wicourts.gov/html/sc/98/98-3484.htm'))).toBe(true);
+	});
+	it('leaves out a whole volume, a page that may hold no opinion, and our own page with none in it', () => {
+		expect(isOpinionCopy(copy('supremecourt.gov/opinions/boundvolumes/587bv.pdf', 'application/pdf'))).toBe(false);
+		expect(isOpinionCopy(copy('supremecourt.gov/opinions/preliminaryprint/591US2PP_web.pdf', 'application/pdf'))).toBe(false);
+		expect(isOpinionCopy(copy('cited-pages/v/vi-whyte-v-bockino-2018.html', 'text/html', 'https://supreme.vicourts.org/court_opinions/x'))).toBe(false);
+		expect(isOpinionCopy(copy('federal-court-opinions/f-cas/2/0770-01.html', 'text/html', 'https://static.case.law/f-cas/2/html/0770-01.html'))).toBe(false);
 	});
 });
 
