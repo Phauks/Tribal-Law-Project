@@ -42,6 +42,8 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  note: The Department's signature on the compact is dated July 6, 2012, but its letter of July 13, 2012, says it
+    took no action within 45 days.
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
@@ -58,7 +60,7 @@ versions:
     locator: 83 Fed. Reg. 3015 (Jan. 22, 2018)
   source: compact-ca-federated-indians-of-graton-rancheria-2018-01-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 01.22.2018 Federated Indians of Graton Rancheria.pdf
     sha256: 847400be602bea10bd41e3afa2578cfb4d50b7dd753db95dc5b9680ae5b93426
@@ -93,6 +95,7 @@ versions:
   - 2012-original
   - 2018-amendment
   dates:
+    approved: '2023-07-07'
     listed: '2023-07-14'
     published: '2023-07-14'
   approval:

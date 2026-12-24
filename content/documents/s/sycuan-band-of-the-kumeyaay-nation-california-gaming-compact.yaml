@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-10-14'
     listed: '1998-10-22'
     published: '1998-10-22'
   approval:
@@ -53,6 +54,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -105,6 +107,7 @@ versions:
   amends:
   - 2000-replacement
   dates:
+    approved: '2007-10-22'
     listed: '2007-12-19'
     published: '2007-12-19'
   approval:
@@ -114,7 +117,7 @@ versions:
     locator: 72 Fed. Reg. 71940 (Dec. 19, 2007)
   source: compact-ca-sycuan-band-of-the-kumeyaay-nation-2007-12-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2007.12.19 Sycuan Band of Kumeyaay Nation Tribal
       State Gaming Compact.pdf
@@ -216,7 +219,7 @@ versions:
       later compact provides for other Class III games elsewhere (for example in its scope sections, which are not
       compared here) is outside this item.'
 - id: 2026-amendment
-  label: 2026 amendment
+  label: First amendment (2026)
   event: amendment
   status: in-effect
   amends:
@@ -231,7 +234,7 @@ versions:
     locator: 91 Fed. Reg. 5508 (Feb. 6, 2026)
   source: compact-ca-sycuan-band-of-the-kumeyaay-nation-2026-02-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/first_amendment_to_sycuan_compact_0.pdf
     sha256: 6738560431073132634e20b5466350fdd6cf85b6e9afd71a8e9918e92638a5c6

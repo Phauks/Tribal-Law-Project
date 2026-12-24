@@ -621,8 +621,8 @@ dispute_resolution:
 gaming:
   compacts:
   - state: NV
-    status: deemed-approved
-    approved: '2010-07-06'
+    status: approved
+    approved: '2010-06-24'
     federal_register_citation: 75 FR 38834
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -630,13 +630,15 @@ gaming:
     as_of: '2010-07-06'
     locator: result page 25 (?page=25), row 12
     note: 'Listed as: "Shoshone-Paiute Tribes of the Duck Valley Reservation Tribal State Gaming Compact"
-      (Deemed Approved); list''s Tribe column: "Shoshone-Paiute Tribes of the Duck Valley Reservation,
-      Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2010.07.06_shoshone-pauite_tribes_tribal_state_gaming_compact.pdf.
+      (Deemed Approved); list''s Tribe column: "Shoshone-Paiute Tribes of the Duck Valley Reservation, Nevada".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2010.07.06_shoshone-pauite_tribes_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2010/07/06/2010-16214/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 24, 2010. (source compact-nv-shoshone-paiute-tribes-of-the-duck-valley-reservation-2010-07-06)'
   - state: NV
-    status: deemed-approved
+    status: approved
+    approved: '2010-06-24'
     dispute_resolution_summary: A party alleging a substantial and continuing default gives written notice
       with 60 days to cure, the parties then meet within 30 days, and if the dispute is not resolved within
       30 days after meeting either party may pursue any lawful remedy, with disputes under the compact

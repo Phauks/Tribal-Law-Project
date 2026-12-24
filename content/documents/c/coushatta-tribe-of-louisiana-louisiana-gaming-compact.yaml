@@ -9,15 +9,16 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Coushatta Tribe of Louisiana and the State of Louisiana under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Coushatta Tribe of Louisiana
-  and the State of Louisiana as of Nov. 21, 2026: 1 original, 4 amendments, 2 extensions and 1 replacement. The
-  order, the kind of each event and which version is in effect are inferred from the list (project analysis); clause
-  summaries and comparisons are a small model''s reading of excerpts.'
+  and the State of Louisiana as of Nov. 21, 2026: 1 original, 3 extensions, 1 other document, 1 replacement and
+  2 amendments. The order, the kind of each event and which version is in effect are inferred from the list (project
+  analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1992-original
   label: 1992 compact
   event: original
   status: superseded
   dates:
+    approved: '1992-10-29'
     listed: '1992-11-04'
   approval:
     authority: secretary-of-the-interior
@@ -51,12 +52,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1999-amendment
-  label: 1999 amendment
-  event: amendment
+  label: 1999 extension
+  event: extension
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1999-11-18'
     listed: '1999-11-26'
     published: '1999-11-26'
   approval:
@@ -66,7 +68,7 @@ versions:
     locator: 64 Fed. Reg. 66488 (Nov. 26, 1999)
   source: compact-la-coushatta-tribe-of-louisiana-1999-11-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_1999.11.26_coushatta_tribe_tribal_state_gaming_compact.pdf
     sha256: 4d070fe4fd682ccfa01b13f52914b32ce3def163fc405ec5d1f0ce00192a61f5
@@ -102,6 +104,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2000-05-04'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -111,7 +114,7 @@ versions:
     locator: 65 Fed. Reg. 31189 (May 16, 2000)
   source: compact-la-coushatta-tribe-of-louisiana-2000-05-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2000.05.16_coushatta_tribe_tribal_state_gaming_compact.pdf
     sha256: 1761c7e68f5ca7457e6d45a35cc99336140044ea27af23064bffef820a754013
@@ -132,6 +135,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2000-12-01'
     listed: '2000-12-08'
     published: '2000-12-08'
   approval:
@@ -141,7 +145,7 @@ versions:
     locator: 65 Fed. Reg. 77038 (Dec. 8, 2000)
   source: compact-la-coushatta-tribe-of-louisiana-2000-12-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2000.12.08_coushatta_tribe_tribal_state_gaming_compact.pdf
     sha256: 462999d107dba19a8b15b7420739bb8226f3edcbd53c64dddf5f6c78fd8ef312
@@ -156,12 +160,11 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2001-amendment
-  label: 2001 amendment
-  event: amendment
+  label: 2001 letter
+  event: other
   status: superseded
-  amends:
-  - 1992-original
   dates:
+    approved: '2001-01-25'
     listed: '2001-02-12'
     published: '2001-02-12'
   approval:
@@ -171,7 +174,7 @@ versions:
     locator: 66 Fed. Reg. 9878 (Feb. 12, 2001)
   source: compact-la-coushatta-tribe-of-louisiana-2001-02-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2001.02.12_coushatta_tribe_tribal_state_gaming_compact.pdf
     sha256: 2f5ac1832e2c9308cf4d19a9bf9b58104e7bb08099cae495d5bb5cd3a98f199e
@@ -203,8 +206,8 @@ versions:
   - 1999-amendment
   - 2000-extension
   - 2000-extension-2
-  - 2001-amendment
   dates:
+    approved: '2001-09-04'
     listed: '2001-09-25'
     published: '2001-09-25'
   approval:
@@ -269,6 +272,7 @@ versions:
   amends:
   - 2001-replacement
   dates:
+    approved: '2021-07-23'
     listed: '2021-07-28'
     published: '2021-07-28'
   approval:
@@ -278,7 +282,7 @@ versions:
     locator: 86 Fed. Reg. 40617 (July 28, 2021)
   source: compact-la-coushatta-tribe-of-louisiana-2021-07-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2021.07.28_coushatta_tribe_tribal_state_gaming_compact.pdf
     sha256: 6a2db6113ad9062d20697ecdce0d9f86dbf9690635dae3f00fd8d7ffd0b038fe
@@ -321,6 +325,7 @@ versions:
   amends:
   - 2001-replacement
   dates:
+    approved: '2024-01-23'
     listed: '2024-01-29'
     published: '2024-01-29'
   approval:
@@ -330,7 +335,7 @@ versions:
     locator: 89 Fed. Reg. 5572 (Jan. 29, 2024)
   source: compact-la-coushatta-tribe-of-louisiana-2024-01-29
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2024.01_coushatta_tribe_tribal_state_gaming_compact.pdf
     sha256: 008416bf0d70568116023818d4158bcf8d1c9a937630efdab024453df9c897a8

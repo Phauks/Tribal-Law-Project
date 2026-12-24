@@ -17,8 +17,9 @@ versions:
 - id: 2000-original
   label: 2000 compact
   event: original
-  status: in-effect
+  status: unknown
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -52,6 +53,7 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  note: The last extension on the list ran to Dec. 31, 2024; whether the compact is still in effect is not known.
 - id: 2021-disapproval
   label: 2021 compact (disapproved)
   event: disapproval
@@ -61,9 +63,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2021-11-23
+    locator: Interior's letter of Nov. 23, 2021
   source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2021-11-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2021.10.14 Middleton Rancheria Tribal State
       Gaming Compact.pdf
@@ -78,31 +82,36 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22
+    locator: Interior's letter of July 22, 2022
   source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.07.22_middletown_rancheria_disapproval_letter_tribe.pdf
     sha256: b880083cc2d401c0cd5e7243ecf262e352b517a311e0c7fb381bed5a1a916601
     pages: 12
 - id: 2023-extension
-  label: 2023 extension
+  label: 2022 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2000-original
   dates:
     listed: '2022-06-30'
-    published: '2023-06-30'
+    published: '2022-06-30'
+    ended: '2023-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
-    source: federal-register-2023-14084
-    locator: 88 Fed. Reg. 42386 (June 30, 2023)
+    action: not-required
+    source: federal-register-2022-14054
+    locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-06-30
   confidence: high
-  verification: bulk-import
-  note: 'List row flags: Federal Register notice published 365 days from the listed date.'
+  verification: read-in-full
+  note: 'List row flags: Federal Register notice published 365 days from the listed date. The file the list gives
+    for this row is the 2023 extension; the 2022 extension, which ran to June 30, 2023, is described there and in
+    the Federal Register notice.'
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_middletown_rancheria_of_pomo_indians_tribal_state_gaming_compact_0.pdf
     sha256: 15724e608a8ea2278660cfafa1b00ac769e6cb5dacc1006955fffd57913adbec
@@ -117,9 +126,9 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension-2
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
-  status: in-effect
+  status: unknown
   amends:
   - 2000-original
   dates:
@@ -127,12 +136,12 @@ versions:
     published: '2023-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-14084
     locator: 88 Fed. Reg. 42386 (June 30, 2023)
   source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2023-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.06.30_middletown_rancheria_of_pomo_indians_tribal_state_gaming_compact_0.pdf
     sha256: e4d3e29472c0fb056da8b28e5977fbf3ca9ae977c55eb4d179e2a8b342c146b3
@@ -146,5 +155,7 @@ versions:
     compared_with: 2000-original
     change: not-compared
     verification: inferred
+  note: The extension runs to Dec. 31, 2024. The list, as of Nov. 21, 2026, has no later document, so whether the
+    compact is still in effect is not known.
 found_in:
 - 2026-11-21-gaming-compact-histories

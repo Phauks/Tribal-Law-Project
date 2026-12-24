@@ -10,7 +10,7 @@ jurisdictions:
   note: Class III gaming compact for Spirit Lake Tribe, North Dakota and the State of North Dakota under 25 U.S.C.
     § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Spirit Lake Tribe, North
-  Dakota and the State of North Dakota as of Nov. 21, 2026: 1 original, 2 amendments, 1 replacement and 1 restatement.
+  Dakota and the State of North Dakota as of Nov. 21, 2026: 1 original, 1 amendment, 1 replacement and 2 restatements.
   The order, the kind of each event and which version is in effect are inferred from the list (project analysis);
   clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1992-12-17'
     listed: '1992-12-30'
   approval:
     authority: secretary-of-the-interior
@@ -53,13 +54,14 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1993-08-03'
     listed: '1993-08-18'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-nd-spirit-lake-tribe-1993-08-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_1993.08.18_spirit_lake_tribe_tribal_gaming_compact.pdf
     sha256: 224da11279dd09ab68c37ef608e0410c2a110ff4abae055dde7849517d4a7dae
@@ -101,6 +103,7 @@ versions:
   - 1992-original
   - 1993-amendment
   dates:
+    approved: '1999-11-17'
     listed: '1999-11-26'
     published: '1999-11-26'
   approval:
@@ -147,10 +150,11 @@ versions:
 - id: 2013-restatement
   label: 2013 amended and restated compact
   event: restatement
-  status: in-effect
+  status: superseded
   supersedes:
   - 1999-replacement
   dates:
+    approved: '2013-03-11'
     listed: '2013-03-21'
     published: '2013-03-21'
   approval:
@@ -160,7 +164,7 @@ versions:
     locator: 78 Fed. Reg. 17427 (Mar. 21, 2013)
   source: compact-nd-spirit-lake-tribe-2013-03-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_2013.03.21_spirit_lake_tribe_tribal_state_gaming_compact.pdf
     sha256: cdbc3b076f7cc98f683386ebbd7f11015037c1d4f403034742702ffbefec63a8
@@ -208,12 +212,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2022-amendment
-  label: 2022 amendment
-  event: amendment
+  label: 2022 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2013-restatement
   dates:
+    approved: '2022-12-13'
     listed: '2022-12-19'
     published: '2022-12-19'
   approval:
@@ -223,7 +228,7 @@ versions:
     locator: 87 Fed. Reg. 77633 (Dec. 19, 2022)
   source: compact-nd-spirit-lake-tribe-2022
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_2022.12.19_spirit_lake_tribe_tribal_state_gaming_compact.pdf
     sha256: b5f1ec167c6df44a3bafa105cd31047013313b77c60049e47c794cf371f8080c

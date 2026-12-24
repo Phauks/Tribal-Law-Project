@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -66,12 +67,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-cahto-tribe-of-the-laytonville-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_cahto_tribe_of_the_laytonville_rancheria_tribal_state_gaming_compact1999.pdf
     sha256: acd9f0ec7ae4b4781007f2ef55a8e9421c203818356925b82497cae80c631d26
@@ -86,7 +87,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: superseded
   amends:
@@ -96,12 +97,12 @@ versions:
     published: '2023-12-22'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28198
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ca-cahto-tribe-of-the-laytonville-rancheria-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.22_cahto_tribe_of_the_laytonville_rancheria_tribal_state_gaming_compact.pdf
     sha256: de25515b50999fb9da22729a2c2b5428dc2ef6da15f76e84ab6a1fb9f29473e7

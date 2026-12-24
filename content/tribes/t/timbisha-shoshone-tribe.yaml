@@ -484,18 +484,19 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2024-12-26'
     federal_register_citation: 89 FR 105090
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2024-12-26'
     locator: result page 12 (?page=12), row 12
-    note: 'Listed as: "Timbisha Shoshone Tribe Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Timbisha Shoshone Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.12.26_timbisha_shoshone_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Timbisha Shoshone Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Timbisha Shoshone Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.12.26_timbisha_shoshone_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/12/26/2024-30744/indian-gaming-approval-by-operation-of-law-tribal-state-class-iii-gaming-compacts-in-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Dec. 20, 2024. (source compact-ca-timbisha-shoshone-tribe-2024)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days

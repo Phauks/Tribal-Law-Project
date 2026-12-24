@@ -9,15 +9,45 @@ jurisdictions:
 - level: multiple
   note: Class III blackjack compact for Fond du Lac Band and the State of Minnesota under 25 U.S.C. § 2710(d).
 summary: 'The Class III blackjack compact documents the Office of Indian Gaming lists for Fond du Lac Band and the
-  State of Minnesota as of Nov. 21, 2026: 1 amendment. The order, the kind of each event and which version is in
-  effect are inferred from the list (project analysis); clause summaries and comparisons are a small model''s reading
-  of excerpts.'
+  State of Minnesota as of Nov. 21, 2026: 1 original and 1 amendment. The order, the kind of each event and which
+  version is in effect are inferred from the list (project analysis); clause summaries and comparisons are a small
+  model''s reading of excerpts.'
 versions:
+- id: 1991-replacement
+  label: 1991 compact
+  event: original
+  status: in-effect
+  dates:
+    approved: '1991-09-25'
+    listed: '1991-10-03'
+  approval:
+    authority: secretary-of-the-interior
+    action: approved
+  source: compact-mn-fond-du-lac-band-1991-10-03
+  confidence: high
+  verification: bulk-import
+  note: 'List row flags: no profile cites this list row. The Office of Indian Gaming lists this under the same title
+    as the nation''s other compact with the State; the document itself is the blackjack compact.'
+  capture:
+    path: research/captures/gaming/compacts/minnesota/508_compliant_1991.10.03_fond_du_lac_band_tribal_state_gaming_compact_blackjack.pdf
+    sha256: 50dcaa74b0708bab495cd7dcefa5845369abf0fb37c612f7772245cbd88dc92c
+    pages: 35
+  clauses:
+  - topic: renegotiation
+    locator: Section 2.2 Renegotiation
+    summary: Either the State or the Band may request in writing, by certified mail, negotiations to amend, replace
+      or repeal the compact; the parties have 180 days to negotiate before IGRA procedures and remedies apply, and
+      the compact stays in effect meanwhile.
+    verification: read-in-full
+    reviewer: larger model, second pass, whole document
 - id: 2024-amendment
   label: 2024 amendment
   event: amendment
   status: in-effect
+  amends:
+  - 1991-replacement
   dates:
+    approved: '2024-10-10'
     listed: '2024-10-17'
     published: '2024-10-17'
   approval:
@@ -27,7 +57,7 @@ versions:
     locator: 89 Fed. Reg. 83698 (Oct. 17, 2024)
   source: compact-mn-fond-du-lac-band-2024-10-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/minnesota/508_com[pliant_2024.10.17_fond_du_lac_band_tribal_state_gaming_compact.pdf
     sha256: c8d6cefcaec3a05ba6a59789810a27663d46600126b2f0310f02c544e44be5af

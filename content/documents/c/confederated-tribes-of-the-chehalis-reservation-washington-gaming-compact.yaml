@@ -58,6 +58,7 @@ versions:
   amends:
   - 1993-original
   dates:
+    approved: '1995-04-04'
     listed: '1995-04-20'
     published: '1995-04-20'
   approval:
@@ -67,7 +68,7 @@ versions:
     locator: 60 Fed. Reg. 19822 (Apr. 20, 1995)
   source: compact-wa-confederated-tribes-of-the-chehalis-reservation-1995-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.04.20 Confederated Tribes of the Chehalis
       Reservation Tribal State Gaming Compact.pdf
@@ -112,12 +113,13 @@ versions:
       which this answer does not describe in full. The amended XV.D.8 adds an adverse-economic-impact condition
       for tribes East of the Cascade Mountains.'
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Third amendment (1999)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -127,7 +129,7 @@ versions:
     locator: 64 Fed. Reg. 4458 (Jan. 28, 1999)
   source: compact-wa-confederated-tribes-of-the-chehalis-reservation-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_1999.01.28_confederated_tribes_of_the_chehalis_reservation_tribal_state_gaming_compact_0.pdf
     sha256: 3dc6bb7285c2975af672464da96dd1ee0456963009b671e6acb8ddae3bb28277
@@ -166,12 +168,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fourth amendment (2007)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -181,7 +184,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-confederated-tribes-of-the-chehalis-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2007.05.31 Confederated Tribes of the Chehalis
       Reservation Tribal State Gaming Compact_0.pdf
@@ -205,12 +208,13 @@ versions:
       its heading, so its dispute section (if any) and its effect on the Section III.S freeze cannot be read here.
       The Fourth Amendment''s Section 2 amends nothing beyond Section III.'
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fifth amendment (2015)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-30'
   approval:
@@ -220,7 +224,7 @@ versions:
     locator: 80 Fed. Reg. 37293 (June 30, 2015)
   source: compact-wa-confederated-tribes-of-the-chehalis-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Confederated Tribes of the Chehalis
       Reservation Tribal State Gaming Compact.pdf
@@ -246,6 +250,7 @@ versions:
   - 2007-amendment
   - 2015-amendment
   dates:
+    approved: '2022-08-04'
     listed: '2022-08-09'
     published: '2022-08-09'
   approval:
@@ -297,12 +302,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2024-amendment
-  label: 2024 amendment
+  label: Seventh amendment (2024)
   event: amendment
   status: in-effect
   amends:
   - 2022-replacement
   dates:
+    approved: '2024-02-08'
     listed: '2024-02-14'
     published: '2024-02-14'
   approval:
@@ -312,7 +318,7 @@ versions:
     locator: 89 Fed. Reg. 11312 (Feb. 14, 2024)
   source: compact-wa-confederated-tribes-of-the-chehalis-reservation-2024-02-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.02.14_confederated_tribes_of_the_chehalis_reservation_tribal_state_gaming_compact.pdf
     sha256: 6b863fa8b4c459e3ae66b081717e232bf4ddd4aacef02656f0902fc1dfd4c218

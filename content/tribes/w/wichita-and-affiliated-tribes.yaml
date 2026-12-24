@@ -361,7 +361,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -369,14 +369,13 @@ gaming:
     as_of: '2018-08-17'
     locator: result page 29 (?page=29), row 18
     note: 'Listed as: "Wichita and Affiliated Tribes Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Wichita and Affiliated Tribes (Wichita, Keechi, Waco, & Tawakonie), Oklahoma". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Wichita%20and%20Affiliated%20Tribes%20compact%20amendments.pdf.
+      column: "Wichita and Affiliated Tribes (Wichita, Keechi, Waco, & Tawakonie), Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Wichita%20and%20Affiliated%20Tribes%20compact%20amendments.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 9, 2018. (source compact-ok-wichita-and-affiliated-tribes-2018-08-17)'
   - state: OK
     status: deemed-approved
-    approved: '2006-09-12'
     federal_register_citation: 71 FR 53706
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -387,10 +386,12 @@ gaming:
       Tribe column: "Wichita and Affiliated Tribes (Wichita, Keechi, Waco, & Tawakonie), Oklahoma". Document:
       https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2006.09.12_wichita_affiliated_tribes_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2006/09/12/E6-15027/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated July 20, 2006. (source compact-ok-wichita-and-affiliated-tribes-oklahoma-2006)'
   - state: OK
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

@@ -554,7 +554,6 @@ gaming:
   compacts:
   - state: OK
     status: deemed-approved
-    approved: '2005-03-11'
     federal_register_citation: 70 FR 12230
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -563,9 +562,11 @@ gaming:
     locator: result page 28 (?page=28), row 1
     note: 'Listed as: "Kickapoo Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Kickapoo Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.03.11%20Kickapoo%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/03/11/05-4885/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/03/11/05-4885/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Jan.
+      6, 2006. (source compact-ok-kickapoo-tribe-of-oklahoma-2005)'
   - state: OK
     status: deemed-approved
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30

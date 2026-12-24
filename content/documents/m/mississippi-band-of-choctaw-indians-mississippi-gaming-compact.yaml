@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1993-01-15'
     listed: '1993-01-29'
   approval:
     authority: secretary-of-the-interior
@@ -58,6 +59,7 @@ versions:
   amends:
   - 1993-original
   dates:
+    approved: '1994-10-28'
     listed: '1994-11-09'
     published: '1994-11-09'
   approval:
@@ -67,7 +69,7 @@ versions:
     locator: 59 Fed. Reg. 0 (Nov. 9, 1994)
   source: compact-ms-mississippi-band-of-choctaw-indians-1994-11-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/mississippi/508_compliant_1994.11.09_mississippi_band_of_choctaw_indians_tribal_state_gaming_compact.pdf
     sha256: 5e500fbc4c1de7f12122a1824061ad6d20a6f7706cc67d5be92b5e198d16bef3
@@ -99,12 +101,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1996-amendment
-  label: 1996 amendment
+  label: Second amendment (1996)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1996-07-08'
     listed: '1996-07-15'
     published: '1996-07-15'
   approval:
@@ -114,7 +117,7 @@ versions:
     locator: 61 Fed. Reg. 36892 (July 15, 1996)
   source: compact-ms-mississippi-band-of-choctaw-indians-1996-07-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/mississippi/508_compliant_1996.07.15_mississippi_choctaw_band_of_choctaw_indians_tribal_state_gaming_compact.pdf
     sha256: f19fc5f5cc036be6189e89484f20c71207992ce885f09be5e534133c2833b016

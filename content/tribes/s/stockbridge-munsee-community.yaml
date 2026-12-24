@@ -778,20 +778,19 @@ gaming:
   compacts:
   - state: NY
     status: disapproved
-    approved: '2011-02-18'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: bulk-import
     as_of: '2011-02-18'
     locator: result page 26 (?page=26), row 2
-    note: 'Listed as: "Stockbridge-Munsee Band of Mohicans Tribal State Gaming Compact" (Disapproved);
-      list''s Tribe column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.02.18%20Stockbridge%20Munsee%20DISAPPROVED%20Gaming%20Compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact. Matched on the Tribe column because the title spelling
-      did not match the roster.'
+    note: 'Listed as: "Stockbridge-Munsee Band of Mohicans Tribal State Gaming Compact" (Disapproved); list''s
+      Tribe column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.02.18%20Stockbridge%20Munsee%20DISAPPROVED%20Gaming%20Compact.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. Matched on the Tribe column because the title spelling did not match
+      the roster. What the document shows: The Interior Department disapproved it by a letter dated Feb. 18,
+      2011. (source compact-ny-stockbridge-munsee-community-2011-02-18)'
   - state: WI
     status: deemed-approved
-    approved: '2024-10-16'
     federal_register_citation: 89 FR 83514
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -801,21 +800,24 @@ gaming:
     note: 'Listed as: "Stockbridge Munsee Community Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.10.16_stockbridge-munsee_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/10/16/2024-23787/indian-gaming-approval-by-operation-of-law-tribal-state-class-iii-gaming-compact-amendment-between.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Oct. 10, 2024. (source compact-wi-stockbridge-munsee-community-2024-10-16)'
   - state: WI
     status: approved
-    approved: '1992-04-23'
+    approved: '1992-04-15'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-04-23'
     locator: result page 47 (?page=47), row 13
     note: 'Listed as: "Stockbridge-Munsee Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2004.23.1992%20Stockbridge%20Munsee%20Community%20Tribal%20State%20Gaming%20Compact.pdf.'
+      column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2004.23.1992%20Stockbridge%20Munsee%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Apr. 15, 1992. (source compact-wi-stockbridge-munsee-community-1992-04-23)'
   - state: WI
     status: approved
-    approved: '2009-08-19'
+    approved: '2009-08-12'
     federal_register_citation: 74 FR 41930
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -825,11 +827,11 @@ gaming:
     note: 'Listed as: "Stockbridge-Munsee Community Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202009.08.19%20Stockbridge%20Munsee%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2009/08/19/E9-19887/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 12, 2009. (source compact-wi-stockbridge-munsee-community-2009-08-19)'
   - state: WI
     status: deemed-approved
-    approved: '2003-12-09'
     federal_register_citation: 68 FR 68649
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -839,11 +841,13 @@ gaming:
     note: 'Listed as: "Stockbridge-Munsee Community Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.12.09%20Stockbridge%20Munsee%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/12/09/03-30504/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Dec. 2, 2003. (source compact-wi-stockbridge-munsee-community-2003-12-09)'
   - state: WI
     status: approved
-    approved: '1998-10-02'
+    approved: '1998-09-24'
     federal_register_citation: 63 FR 53093
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -853,8 +857,9 @@ gaming:
     note: 'Listed as: "Stockbridge-Munsee Community Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Stockbridge Munsee Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.10.02%20Stockbridge%20Munsee%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/10/02/98-26492/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 24, 1998. (source compact-wi-stockbridge-munsee-community-1998-10-02)'
   - state: WI
     status: deemed-approved
     dispute_resolution_summary: After written notice and 30 days, the party seeking resolution may choose

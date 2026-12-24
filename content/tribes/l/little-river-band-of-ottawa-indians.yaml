@@ -844,7 +844,6 @@ gaming:
   compacts:
   - state: MI
     status: deemed-approved
-    approved: '2008-04-21'
     federal_register_citation: 73 FR 21361
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -853,12 +852,13 @@ gaming:
     locator: result page 16 (?page=16), row 13
     note: 'Listed as: "Little River Band of Ottawa Indians Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Little River Band of Ottawa Indians, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.04.21_little_river_band_of_ottawa_indians_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2008/04/21/E8-8494/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2008/04/21/E8-8494/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Mar.
+      11, 2008. (source compact-mi-little-river-band-of-ottawa-indians-2008-04-21)'
   - state: MI
-    status: approved
-    approved: '1999-02-18'
+    status: deemed-approved
     federal_register_citation: 64 FR 8111
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -867,12 +867,13 @@ gaming:
     locator: result page 16 (?page=16), row 14
     note: 'Listed as: "Little River Band of Ottawa Indians Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Little River Band of Ottawa Indians, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.02.18_little_river_band_of_ottawa_indians_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/02/18/99-4005/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1999/02/18/99-4005/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Feb.
+      9, 1999. (source compact-mi-little-river-band-of-ottawa-indians-1999)'
   - state: MI
-    status: approved
-    approved: '1999-02-18'
+    status: deemed-approved
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules

@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1995-03-06'
     listed: '1995-03-13'
     published: '1995-03-13'
   approval:
@@ -55,12 +56,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1996-amendment
-  label: 1996 amendment
+  label: Amendment I (1996)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-01-26'
     listed: '1996-02-06'
     published: '1996-02-06'
   approval:
@@ -70,7 +72,7 @@ versions:
     locator: 61 Fed. Reg. 4478 (Feb. 6, 1996)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1996-02-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.02.06 Confederated Tribes of Warm Springs
       Tribal State Gaming Compact.pdf
@@ -104,12 +106,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1996-amendment-2
-  label: 1996 amendment
+  label: Amendment II (1996)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-08-21'
     listed: '1996-09-04'
     published: '1996-09-04'
   approval:
@@ -119,7 +122,7 @@ versions:
     locator: 61 Fed. Reg. 46662 (Sept. 4, 1996)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1996-09-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508_compliant_1996.09.04_confederated_tribes_of_the_warm_springs_reservation_tribal_state_gaming_compact.pdf
     sha256: 379faadc6c6464e7f2dcafb5fbdab571d4549b2e3362c5d2a6e97af69cef1714
@@ -151,12 +154,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Amendment III (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-02-19'
     listed: '1998-02-27'
     published: '1998-02-27'
   approval:
@@ -166,7 +170,7 @@ versions:
     locator: 63 Fed. Reg. 10035 (Feb. 27, 1998)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1998-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.02.27 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -201,12 +205,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1998-amendment-2
-  label: 1998 amendment
+  label: Amendment IV (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-05-12'
     listed: '1998-05-19'
     published: '1998-05-19'
   approval:
@@ -216,7 +221,7 @@ versions:
     locator: 63 Fed. Reg. 27585 (May 19, 1998)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1998-05-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.05.19 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -251,7 +256,7 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Amendment V (1999)
   event: amendment
   status: superseded
   amends:
@@ -266,7 +271,7 @@ versions:
     locator: 64 Fed. Reg. 29333 (June 1, 1999)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1999-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.06.01 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -291,12 +296,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2000-amendment
-  label: 2000 amendment
+  label: Amendment VI (2000)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2000-05-17'
     listed: '2000-05-31'
     published: '2000-05-31'
   approval:
@@ -306,7 +312,7 @@ versions:
     locator: 65 Fed. Reg. 34726 (May 31, 2000)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2000-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.05.31 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -341,12 +347,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2000-amendment-2
-  label: 2000 amendment
+  label: Amendment VII (2000)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2000-11-09'
     listed: '2000-11-24'
     published: '2000-11-24'
   approval:
@@ -356,7 +363,7 @@ versions:
     locator: 65 Fed. Reg. 70609 (Nov. 24, 2000)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2000-11-24
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.11.24 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -391,12 +398,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2001-amendment
-  label: 2001 amendment
+  label: Amendment VIII (2001)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2001-03-16'
     listed: '2001-04-20'
     published: '2001-04-20'
   approval:
@@ -406,7 +414,7 @@ versions:
     locator: 66 Fed. Reg. 20324 (Apr. 20, 2001)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2001-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2001.04.20 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -441,12 +449,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2001-amendment-2
-  label: 2001 amendment
+  label: Amendment IX (2001)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: 2001-06
     listed: '2001-06-28'
     published: '2001-06-28'
   approval:
@@ -456,7 +465,7 @@ versions:
     locator: 66 Fed. Reg. 34458 (June 28, 2001)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2001-06-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2001.06.28 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -491,12 +500,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2002-amendment
-  label: 2002 amendment
+  label: Amendment X (2002)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2002-02-06'
     listed: '2002-02-19'
     published: '2002-02-19'
   approval:
@@ -506,7 +516,7 @@ versions:
     locator: 67 Fed. Reg. 7393 (Feb. 19, 2002)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2002-02-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2002.02.19 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -541,12 +551,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Amendment XI (2003)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2003-02-12'
     listed: '2003-02-27'
     published: '2003-02-27'
   approval:
@@ -556,7 +567,7 @@ versions:
     locator: 68 Fed. Reg. 9095 (Feb. 27, 2003)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2003-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2003.02.27 Confederated Tribes of the Warm Spring
       Reservation Tribal State Gaming Compact.pdf
@@ -577,15 +588,14 @@ versions:
   status: disapproved
   dates:
     listed: '2005-05-20'
-    published: '2005-06-01'
   approval:
     authority: secretary-of-the-interior
     action: disapproved
-    source: federal-register-05-10878
-    locator: 70 Fed. Reg. 31499 (June 1, 2005)
+    source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2005-05-20
+    locator: Interior's letter of May 20, 2005
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2005-05-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2005.05.20 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -609,6 +619,7 @@ versions:
   - 2002-amendment
   - 2003-amendment
   dates:
+    approved: '2005-05-20'
     listed: '2005-06-01'
     published: '2005-06-01'
   approval:
@@ -618,7 +629,7 @@ versions:
     locator: 70 Fed. Reg. 31499 (June 1, 2005)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2005-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2005.06.01 Confederated Tribes of the Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -678,6 +689,7 @@ versions:
   supersedes:
   - 2005-restatement
   dates:
+    approved: '2011-01-07'
     listed: '2011-03-01'
     published: '2011-03-01'
   approval:
@@ -736,6 +748,7 @@ versions:
   supersedes:
   - 2011-replacement
   dates:
+    approved: '2011-10-14'
     listed: '2011-10-20'
     published: '2011-10-20'
   approval:
@@ -745,7 +758,7 @@ versions:
     locator: 76 Fed. Reg. 65208 (Oct. 20, 2011)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2011-10-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2011.10.20 Confederated Tribe of the  Warm Springs
       Reservation Tribal State Gaming Compact.pdf
@@ -791,12 +804,13 @@ versions:
       to Article XVII for disputes without showing its text. The later compact is a Warm Springs compact dated 2011-10-20.
       The earlier ''dispute_resolution'' excerpts include licensing text, not the dispute procedure.'
 - id: 2019-amendment
-  label: 2019 amendment
+  label: Amendment I (2019)
   event: amendment
   status: in-effect
   amends:
   - 2011-restatement
   dates:
+    approved: '2019-03-13'
     listed: '2019-04-16'
     published: '2019-04-16'
   approval:
@@ -806,7 +820,7 @@ versions:
     locator: 84 Fed. Reg. 15629 (Apr. 16, 2019)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2019-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant.2019.04.16 Confederated Tribes Warm Springs and
       State of Oregon Tribal State Compact. Amdt I.pdf
@@ -831,12 +845,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2024-amendment
-  label: 2024 amendment
+  label: Amendment II (2024)
   event: amendment
   status: in-effect
   amends:
   - 2011-restatement
   dates:
+    approved: '2024-12-12'
     listed: '2024-12-13'
     published: '2024-12-13'
   approval:
@@ -846,7 +861,7 @@ versions:
     locator: 89 Fed. Reg. 101036 (Dec. 13, 2024)
   source: compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2024-12-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508_compliant_2024.12.13_confederated_tribes_of_the_warm_springs_reservation_tribal_state_gaming_compact.pdf
     sha256: ab9249e8bd292fe68cff5372ad2533d86b3b0e85545b37da92b4a02fb561afb2

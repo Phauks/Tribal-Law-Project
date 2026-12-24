@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Pueblo of Isleta, New Mexico and the State of New Mexico under 25 U.S.C. §
     2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Pueblo of Isleta, New Mexico
-  and the State of New Mexico as of Nov. 21, 2026: 1 original, 3 replacements and 1 amendment. The order, the kind
-  of each event and which version is in effect are inferred from the list (project analysis); clause summaries and
-  comparisons are a small model''s reading of excerpts.'
+  and the State of New Mexico as of Nov. 21, 2026: 1 original and 4 replacements. The order, the kind of each event
+  and which version is in effect are inferred from the list (project analysis); clause summaries and comparisons
+  are a small model''s reading of excerpts.'
 versions:
 - id: 1995-original
   label: 1995 compact
   event: original
   status: superseded
   dates:
+    approved: '1995-03-15'
     listed: '1995-03-22'
     published: '1995-03-22'
   approval:
@@ -105,6 +106,7 @@ versions:
   supersedes:
   - 1997-replacement
   dates:
+    approved: '2001-11-21'
     listed: '2001-12-14'
     published: '2001-12-14'
   approval:
@@ -138,13 +140,16 @@ versions:
     compared_with: 1997-replacement
     change: not-compared
     verification: inferred
+  note: Interior's letter approving the compact is dated Nov. 21, 2001; the Department's signature page is stamped
+    Nov. 30, 2001.
 - id: 2007-amendment
-  label: 2007 amendment
-  event: amendment
+  label: 2007 compact
+  event: replacement
   status: superseded
-  amends:
+  supersedes:
   - 2001-replacement
   dates:
+    approved: '2007-06-18'
     listed: '2007-07-05'
     published: '2007-07-05'
   approval:
@@ -154,7 +159,7 @@ versions:
     locator: 72 Fed. Reg. 36717 (July 5, 2007)
   source: compact-nm-pueblo-of-isleta-2007-07-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_2007.07.05_pueblo_of_isleta_tribal_state_gaming_compact.pdf
     sha256: cd695750fef7c17ae0e4bb79cb757a8f3ff9758773cb2bd1f14e51f17b97d2b5
@@ -186,7 +191,6 @@ versions:
   event: replacement
   status: in-effect
   supersedes:
-  - 2001-replacement
   - 2007-amendment
   dates:
     listed: '2015-07-28'

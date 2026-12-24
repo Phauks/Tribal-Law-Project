@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: 1993-02
     listed: '1993-02-19'
   approval:
     authority: secretary-of-the-interior
@@ -55,12 +56,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1995-amendment
-  label: 1995 amendment
+  label: First amendment (1995)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1995-03-17'
     listed: '1995-03-31'
     published: '1995-03-31'
   approval:
@@ -70,7 +72,7 @@ versions:
     locator: 60 Fed. Reg. 16764 (Mar. 31, 1995)
   source: compact-wa-swinomish-indian-tribal-community-1995-03-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.03.31 Swinomish Indian Tribal Community
       Tribal State Gaming Compact.pdf
@@ -108,12 +110,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1997-amendment
-  label: 1997 amendment
+  label: Second amendment (1997)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1996-12-26'
     listed: '1997-01-07'
     published: '1997-01-07'
   approval:
@@ -123,7 +126,7 @@ versions:
     locator: 62 Fed. Reg. 997 (Jan. 7, 1997)
   source: compact-wa-swinomish-indian-tribal-community-1997-01-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1997.01.07 Swinomish Indian Tribal Community
       Tribal State Gaming Compact.pdf
@@ -159,12 +162,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Third amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -174,7 +178,7 @@ versions:
     locator: 64 Fed. Reg. 4460 (Jan. 28, 1999)
   source: compact-wa-swinomish-indian-tribal-community-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Swinomish Indian Tribal Community
       Tribal State Gaming Compact.pdf
@@ -220,12 +224,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fourth amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -235,7 +240,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-swinomish-indian-tribal-community-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_swinomish_indian_tribal_community_tribal_state_gaming_compact.pdf
     sha256: c3cbc6497e1ce8fcc3d1033778ae91348e650cad4860a2f39a6e896e0559e467
@@ -278,12 +283,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2014-amendment
-  label: 2014 amendment
+  label: Fifth amendment (2014)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2014-07-16'
     listed: '2014-07-23'
     published: '2014-07-23'
   approval:
@@ -293,7 +299,7 @@ versions:
     locator: 79 Fed. Reg. 42808 (July 23, 2014)
   source: compact-wa-swinomish-indian-tribal-community-2014-07-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2014.07.23 Swinomish Indian Tribal Community
       Tribal State Gaming Compact.pdf
@@ -323,12 +329,13 @@ versions:
     note: 'Marked hard by the reviewer: The excerpt is short (about 4,000 characters of the amendment) and is cut
       before the full text, so the unchanged findings are limited to the visible text.'
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Sixth amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -338,7 +345,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-swinomish-indian-tribal-community-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Swinomish Indian Tribal Community
       Tribal State Gaming Compact.pdf
@@ -377,12 +384,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Seventh amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2021-10-19'
     listed: '2021-10-22'
     published: '2021-10-22'
   approval:
@@ -392,7 +400,7 @@ versions:
     locator: 86 Fed. Reg. 58685 (Oct. 22, 2021)
   source: compact-wa-swinomish-indian-tribal-community-2021-10-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.10.22_swinomish_indian_tribal_community_tribal_state_gaming_compact.pdf
     sha256: ddcee711db5d6af51f6c3904543f8b77e27aaa441849879d8fe6e1c4b47dd2ad
@@ -413,6 +421,7 @@ versions:
   amends:
   - 1993-original
   dates:
+    approved: '2024-05-12'
     listed: '2024-08-22'
     published: '2024-08-22'
   approval:
@@ -422,7 +431,7 @@ versions:
     locator: 89 Fed. Reg. 67959 (Aug. 22, 2024)
   source: compact-wa-swinomish-indian-tribal-community-2024-08-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.08.14_swinomish_compact_rescan).pdf
     sha256: a985622770681e31f2ba1c6faa8e8d4b241e907b9143f3430a8df3c97fd9a5af

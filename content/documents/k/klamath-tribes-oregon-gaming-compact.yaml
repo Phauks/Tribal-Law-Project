@@ -9,7 +9,7 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Klamath Tribes and the State of Oregon under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Klamath Tribes and the State
-  of Oregon as of Nov. 21, 2026: 1 original, 11 amendments and 1 restatement. The order, the kind of each event
+  of Oregon as of Nov. 21, 2026: 1 original, 10 amendments and 2 restatements. The order, the kind of each event
   and which version is in effect are inferred from the list (project analysis); clause summaries and comparisons
   are a small model''s reading of excerpts.'
 versions:
@@ -18,6 +18,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1995-02-13'
     listed: '1995-02-24'
     published: '1995-02-24'
   approval:
@@ -52,12 +53,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1996-amendment
-  label: 1996 amendment
+  label: First amendment (1996)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-06-07'
     listed: '1996-06-17'
     published: '1996-06-17'
   approval:
@@ -67,7 +69,7 @@ versions:
     locator: 61 Fed. Reg. 30635 (June 17, 1996)
   source: compact-or-klamath-tribes-1996-06-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.06.17 Klamath Tribes Tribal State Gaming Compact_0.pdf
     sha256: 99643a8c08a1abcd0fe8f0dcb2a0cbc7c92a64cc914504adf80a0f837df8a4b2
@@ -89,12 +91,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1997-amendment
-  label: 1997 amendment
+  label: Second amendment (1997)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-12-26'
     listed: '1997-01-07'
     published: '1997-01-07'
   approval:
@@ -104,7 +107,7 @@ versions:
     locator: 62 Fed. Reg. 996 (Jan. 7, 1997)
   source: compact-or-klamath-tribes-1997-01-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1997.01.07 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: 232f4b9e31897db5664bfb29401275a659e60d05320450e292df01b9a03b23e2
@@ -126,12 +129,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1997-amendment-2
-  label: 1997 amendment
+  label: Third amendment (1997)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1997-05-14'
     listed: '1997-05-20'
     published: '1997-05-20'
   approval:
@@ -141,7 +145,7 @@ versions:
     locator: 62 Fed. Reg. 27619 (May 20, 1997)
   source: compact-or-klamath-tribes-1997-05-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1997.05.20 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: 941af269e612d546c961f064b49551aed59ee2b6c93f44d65f5161e35e46c8b5
@@ -177,12 +181,13 @@ versions:
     note: 'Marked hard by the reviewer: The later dispute excerpt is a blackjack player-complaint requirement, which
       does not match the topic. The ''unchanged'' call is a judgment from the list of amended provisions.'
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Fourth amendment (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-02-18'
     listed: '1998-02-27'
     published: '1998-02-27'
   approval:
@@ -192,7 +197,7 @@ versions:
     locator: 63 Fed. Reg. 10036 (Feb. 27, 1998)
   source: compact-or-klamath-tribes-1998-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant1998.02.27 Klamath Tribes Tribal State Gaming Compact_0.pdf
     sha256: e2b6b9a4e24a77f411c5c658d8416486c1f9950cf059c1ac6a5be99e621df8b3
@@ -228,12 +233,13 @@ versions:
     note: 'Marked hard by the reviewer: The later text is partly garbled by OCR, so no later quotation is given
       for the renegotiation topic.'
 - id: 1998-amendment-2
-  label: 1998 amendment
+  label: Fifth amendment (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-05-20'
     listed: '1998-06-01'
     published: '1998-06-01'
   approval:
@@ -243,7 +249,7 @@ versions:
     locator: 63 Fed. Reg. 29746 (June 1, 1998)
   source: compact-or-klamath-tribes-1998-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.06.01 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: ecb63c8a76403d5eca2f7affb1a41197b516f1545385d0c5be2d16d5946af5bd
@@ -274,12 +280,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Sixth amendment (1999)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1999-05-14'
     listed: '1999-06-01'
     published: '1999-06-01'
   approval:
@@ -289,7 +296,7 @@ versions:
     locator: 64 Fed. Reg. 29334 (June 1, 1999)
   source: compact-or-klamath-tribes-1999-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.06.01 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: 5e06ba1603aa7681e3c780f868a451f4124e90dca4d43bf087b1a7ffe2514083
@@ -324,12 +331,13 @@ versions:
     note: 'Marked hard by the reviewer: Amendment VI amends only part of Section 10, which is outside the dispute
       and amendment clauses.'
 - id: 2000-amendment
-  label: 2000 amendment
+  label: Seventh amendment (2000)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2000-05-18'
     listed: '2000-05-31'
     published: '2000-05-31'
   approval:
@@ -339,7 +347,7 @@ versions:
     locator: 65 Fed. Reg. 34727 (May 31, 2000)
   source: compact-or-klamath-tribes-2000-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.05.31 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: ced6b77e4d826eda3deec4ef362ddf98b20572350f1ee1549b120444440af665
@@ -370,12 +378,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2002-amendment
-  label: 2002 amendment
+  label: Eighth amendment (2002)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2002-02-06'
     listed: '2002-02-19'
     published: '2002-02-19'
   approval:
@@ -385,7 +394,7 @@ versions:
     locator: 67 Fed. Reg. 7393 (Feb. 19, 2002)
   source: compact-or-klamath-tribes-2002-02-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2002.02.19 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: 1fdd177d8fc445fce775100beb12bb8fe2eaffd78913bccd200e42e8eb2233f1
@@ -418,7 +427,7 @@ versions:
 - id: 2002-restatement
   label: 2002 amended and restated compact
   event: restatement
-  status: in-effect
+  status: superseded
   supersedes:
   - 1995-original
   - 1996-amendment
@@ -430,6 +439,7 @@ versions:
   - 2000-amendment
   - 2002-amendment
   dates:
+    approved: '2002-08-24'
     listed: '2002-09-17'
     published: '2002-09-17'
   approval:
@@ -439,7 +449,7 @@ versions:
     locator: 67 Fed. Reg. 58633 (Sept. 17, 2002)
   source: compact-or-klamath-tribes-2002-09-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2002.09.17 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: 9774c40f87ba55501e21bb0cac70f90916a32e5c6700d5a4d0ff8139d966a277
@@ -488,12 +498,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: First amendment (2008)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 2002-restatement
   dates:
+    approved: '2008-02-28'
     listed: '2008-03-17'
     published: '2008-03-17'
   approval:
@@ -503,7 +514,7 @@ versions:
     locator: 73 Fed. Reg. 14267 (Mar. 17, 2008)
   source: compact-or-klamath-tribes-2008-03-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2008.03.17 Klamath Tribes Tribal State Gaming Compact.pdf
     sha256: 033dedb1f91271ba38ac647700538d0dddf8394c6e174a7ae23cb2b6c3ff0e11
@@ -525,12 +536,14 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2016-amendment
-  label: 2016 amendment
-  event: amendment
+  label: 2016 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2002-restatement
+  - 2008-amendment
   dates:
+    approved: '2016-06-24'
     listed: '2016-07-06'
     published: '2016-07-06'
   approval:
@@ -540,7 +553,7 @@ versions:
     locator: 81 Fed. Reg. 44039 (July 6, 2016)
   source: compact-or-klamath-tribes-2016-07-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2016.07.06 Klamath Tribes Amended & Restated Gaming
       Compact.pdf
@@ -574,11 +587,11 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2019-amendment
-  label: 2019 amendment
+  label: Amendment I (2019)
   event: amendment
   status: in-effect
   amends:
-  - 2002-restatement
+  - 2016-amendment
   dates:
     listed: '2019-04-16'
     published: '2019-04-16'
@@ -589,7 +602,7 @@ versions:
     locator: 84 Fed. Reg. 15629 (Apr. 16, 2019)
   source: compact-or-klamath-tribes-2019-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant.2019.04.16 Klamath Tribes Deemed Approved Gaming
       Compact.pdf

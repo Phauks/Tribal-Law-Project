@@ -10,15 +10,52 @@ jurisdictions:
   note: Class III blackjack compact for Shakopee Mdewakanton Sioux Community of Minnesota and the State of Minnesota
     under 25 U.S.C. § 2710(d).
 summary: 'The Class III blackjack compact documents the Office of Indian Gaming lists for Shakopee Mdewakanton Sioux
-  Community of Minnesota and the State of Minnesota as of Nov. 21, 2026: 2 amendments. The order, the kind of each
-  event and which version is in effect are inferred from the list (project analysis); clause summaries and comparisons
-  are a small model''s reading of excerpts.'
+  Community of Minnesota and the State of Minnesota as of Nov. 21, 2026: 1 original and 2 amendments. The order,
+  the kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
+  and comparisons are a small model''s reading of excerpts.'
 versions:
-- id: 2021-amendment
-  label: 2021 amendment
-  event: amendment
+- id: 1991-replacement
+  label: 1991 compact
+  event: original
   status: in-effect
   dates:
+    approved: '1991-09-25'
+    listed: '1991-10-03'
+  approval:
+    authority: secretary-of-the-interior
+    action: approved
+  source: compact-mn-shakopee-mdewakanton-sioux-community-of-minnesota-1991-10-03
+  confidence: high
+  verification: bulk-import
+  capture:
+    path: research/captures/gaming/compacts/minnesota/508_compliant_1991.10.03_shakopee_mdewakanton_indian_community_tribal_state_gaming_compact.pdf
+    sha256: 17453788b8a019e5928d3f765aaf10cccd8938cb42476a028a09162bfd0dc946
+    pages: 18
+  clauses:
+  - topic: dispute-resolution
+    locator: Section 10 (Effect of Breach)
+    summary: If a tribal government bound by the consent judgment breaches it or the compact, the State directs
+      legal action at that government only; the excerpt describes no notice, negotiation or arbitration steps.
+    verification: read-in-full
+    reviewer: small model, first pass
+    note: A small model read excerpts of this document and marked it hard; check against the text.
+  - topic: renegotiation
+    locator: Section 2.2 Renegotiation
+    summary: The State or the Community may request negotiations to amend, replace or repeal the compact, which
+      stays in effect meanwhile; the parties have 180 days to negotiate, after which IGRA procedures apply.
+    verification: read-in-full
+    reviewer: small model, first pass
+    note: A small model read excerpts of this document and marked it hard; check against the text.
+  note: The Office of Indian Gaming lists this under the same title as the nation's other compact with the State;
+    the document itself is the blackjack compact.
+- id: 2021-amendment
+  label: Third amendment (2021)
+  event: amendment
+  status: in-effect
+  amends:
+  - 1991-replacement
+  dates:
+    approved: '2021-09-30'
     listed: '2021-10-01'
     published: '2021-10-01'
   approval:
@@ -28,7 +65,7 @@ versions:
     locator: 86 Fed. Reg. 54469 (Oct. 1, 2021)
   source: compact-mn-shakopee-mdewakanton-sioux-community-of-minnesota-2021-10-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/minnesota/508 Compliant 2021.10.01 Shakopee Mdewakanton Sioux Community
       Tribal State Gaming Compact.pdf
@@ -46,7 +83,10 @@ versions:
   label: 2024 amendment
   event: amendment
   status: in-effect
+  amends:
+  - 1991-replacement
   dates:
+    approved: '2024-03-07'
     listed: '2024-03-13'
     published: '2024-03-13'
   approval:
@@ -56,7 +96,7 @@ versions:
     locator: 89 Fed. Reg. 18427 (Mar. 13, 2024)
   source: compact-mn-shakopee-mdewakanton-sioux-community-of-minnesota-2024-03-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/minnesota/508_compliant_2024.03.13_shakopee_mdewakanton_sioux_community_tribal_state_gaming_compact_0.pdf
     sha256: db99a58952043ad1a25fe6c517809eea148865a19979896756debf791be02427

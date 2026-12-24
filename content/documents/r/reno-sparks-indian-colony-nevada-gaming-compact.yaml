@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1996-01-10'
     listed: '1996-02-06'
     published: '1996-02-06'
   approval:
@@ -51,13 +52,15 @@ versions:
       by mutual agreement if the Native nation plans a financed casino.
     verification: read-in-full
     reviewer: larger model, second pass, whole document
+  note: Interior's letter says the 45 days ran out on Jan. 10, 1996.
 - id: 2005-amendment
-  label: 2005 amendment
+  label: First amendment (2005)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2005-02-09'
     listed: '2005-03-21'
     published: '2005-03-21'
   approval:
@@ -67,7 +70,7 @@ versions:
     locator: 70 Fed. Reg. 13536 (Mar. 21, 2005)
   source: compact-nv-reno-sparks-indian-colony-2005-03-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2005.03.21_reno-sparks_indian_colony_tribal_state_gaming_compact.pdf
     sha256: 610cbae00caed09d9418cbc4341ad286f51f59dc3338db0abc98da07fe0f0d5e

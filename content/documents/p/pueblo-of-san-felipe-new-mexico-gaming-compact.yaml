@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Pueblo of San Felipe, New Mexico and the State of New Mexico under 25 U.S.C.
     § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Pueblo of San Felipe, New
-  Mexico and the State of New Mexico as of Nov. 21, 2026: 1 original, 3 replacements and 1 amendment. The order,
-  the kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
-  and comparisons are a small model''s reading of excerpts.'
+  Mexico and the State of New Mexico as of Nov. 21, 2026: 1 original and 4 replacements. The order, the kind of
+  each event and which version is in effect are inferred from the list (project analysis); clause summaries and
+  comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1995-original
   label: 1995 compact
   event: original
   status: superseded
   dates:
+    approved: '1995-03-15'
     listed: '1995-03-22'
     published: '1995-03-22'
   approval:
@@ -89,6 +90,7 @@ versions:
   supersedes:
   - 1997-replacement
   dates:
+    approved: '2001-11-30'
     listed: '2001-12-14'
     published: '2001-12-14'
   approval:
@@ -127,12 +129,13 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass on the full text
 - id: 2007-amendment
-  label: 2007 amendment
-  event: amendment
+  label: 2007 compact
+  event: replacement
   status: superseded
-  amends:
+  supersedes:
   - 2001-replacement
   dates:
+    approved: '2007-06-18'
     listed: '2007-07-05'
     published: '2007-07-05'
   approval:
@@ -142,7 +145,7 @@ versions:
     locator: 72 Fed. Reg. 36717 (July 5, 2007)
   source: compact-nm-pueblo-of-san-felipe-2007-07-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_2007.07.05_pueblo_of_san_felipe_tribal_state_gaming_compact.pdf
     sha256: 4c5d5bf02c80b442057fc988d8ada4fd6aa351e01085a1b6f484213f87539ea6
@@ -174,7 +177,6 @@ versions:
   event: replacement
   status: in-effect
   supersedes:
-  - 2001-replacement
   - 2007-amendment
   dates:
     listed: '2016-04-04'
