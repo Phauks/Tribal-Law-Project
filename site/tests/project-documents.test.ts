@@ -8,8 +8,10 @@ import {
 	resolveDocumentLink,
 	unwrapLines,
 	withNumberedBackLinks,
+	withoutFolderColumn,
 	withoutRepositoryOnlyText,
-	withScrollingTables
+	withScrollingTables,
+	withSeparatedNotes
 } from '#lib/server/project-documents.ts';
 
 const repository = 'https://github.com/Phauks/Tribal-Law-Project';
@@ -80,6 +82,23 @@ describe('text marked repository-only', () => {
 				'by its own tradition<!-- repository-only --> ([decision record 0026](x.md))<!-- /repository-only -->.'
 			)
 		).toBe('by its own tradition.');
+	});
+});
+
+describe('details of project documents that only the repository needs', () => {
+	it('leaves the column of folders out of a table, and other tables as they are', () => {
+		expect(withoutFolderColumn('| Material | Where it lives | License |\n| --- | --- | --- |\n| Essays | `content/essays/` | CC BY 4.0 |\n\n| A | B |')).toBe(
+			'| Material | License |\n| --- | --- |\n| Essays | CC BY 4.0 |\n\n| A | B |'
+		);
+		expect(projectDocumentPage('/licenses')?.html).not.toMatch(/content\/|\.svelte|Where it lives/);
+	});
+
+	it('puts a comma between notes cited side by side, and cites each source of the charter in full', () => {
+		const note = (number: number) => `<sup><a id="footnote-ref-${number}" href="#footnote-${number}" data-footnote-ref aria-describedby="footnote-label">${number}</a></sup>`;
+		expect(withSeparatedNotes(`${note(1)}${note(2)} and`)).toBe(`${note(1)}<sup>, </sup>${note(2)} and`);
+		const charter = projectDocumentPage('/charter')?.html ?? '';
+		expect(charter).toContain('<sup>, </sup>');
+		expect(charter).not.toContain('<em>Id.</em>');
 	});
 });
 

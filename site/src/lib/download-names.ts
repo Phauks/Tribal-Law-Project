@@ -33,15 +33,25 @@ export function datedName(name: string, date: Date | undefined): string {
 
 /** Files whose own name says too little once saved, and the name each is saved under instead. */
 const savedNames: Record<string, string> = {
-	'/zip/data.zip': 'model-tribal-adr-code-data.zip'
+	'/zip/data.zip': 'tribal-law-project-data.zip',
+	'/copies/list.csv': 'source-documents.csv',
+	'/glossary/terms.json': 'glossary-terms.json',
+	'/nations/recourse/provisions.csv': 'dispute-resolution-provisions.csv',
+	'/nations/recourse/provisions.json': 'dispute-resolution-provisions.json',
+	'/nations/map/tables/regions.csv': 'bureau-of-indian-affairs-regions.csv',
+	'/nations/timeline/entries.csv': 'timeline-entries.csv',
+	'/nations/timeline/entries.json': 'timeline-entries.json',
+	'/nations/timeline/sources.bib': 'timeline-sources.bib',
+	'/nations/timeline/sources.json': 'timeline-sources.json',
+	'/nations/timeline/sources.ris': 'timeline-sources.ris'
 };
 
 /** Folders under /nations that hold the site's own lists rather than one nation's files. */
 const sharedFolders = new Set(['map', 'recourse', 'law', 'timeline', 'removals', 'land-cessions', 'homelands', 'reservations-over-time']);
 
 /**
- * The dated name a file on this site is saved under, from its address: "/nations/recourse/provisions.csv" ->
- * "provisions-2026-11-23.csv". A nation's own file also carries the nation, since every nation's record is
+ * The dated name a file on this site is saved under, from its address: "/nations/map/land-areas.geojson" ->
+ * "land-areas-2026-11-23.geojson". A nation's own file also carries the nation, since every nation's record is
  * record.json: "/nations/navajo-nation/record.json" -> "navajo-nation-record-2026-11-23.json".
  */
 export function datedFileName(path: string, date: Date | undefined): string {

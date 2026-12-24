@@ -68,7 +68,7 @@ describe('the sections in the bar under the masthead', () => {
 		expect(sectionOf('/nations/directory')).toBe('Nations');
 		expect(sectionOf('/')).toBeUndefined();
 		expect(sectionOf('/nationsx')).toBeUndefined();
-		// Pages not published yet do not claim their addresses.
+		// A section holds its own pages that are not published yet, such as Essays, but the codes being written claim no address.
 		expect(sectionOf('/code')).toBeUndefined();
 	});
 

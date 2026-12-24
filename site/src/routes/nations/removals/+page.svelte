@@ -117,8 +117,8 @@
 				move: { text: moveLabel(journey.move), values: [moveLabel(journey.move)] },
 				from: { text: journey.from.join(', ') },
 				to: { text: journey.to },
-				ordered: { text: journey.orderedBy.length > 0 ? journey.orderedBy.map((order) => order.citation).join('; ') : journey.orderedOtherwise },
-				nations: { text: journey.nations.map((nation) => nation.name).join('; '), values: journey.nations.map((nation) => nation.name) }
+				ordered: { text: journey.orderedBy.map((order) => order.citation).join('; ') || 'None Identified' },
+				nations: { text: journey.nations.map((nation) => nation.name).join('; ') || 'None Identified', values: journey.nations.map((nation) => nation.name) }
 			}
 		}))
 	);
@@ -247,10 +247,14 @@
 		{#if journey.orderedBy.length > 0}
 			<span class="link-stack">{#each journey.orderedBy as order (order.citation)}{#if order.link}<a href={order.link}>{order.citation}</a>{:else}<span>{order.citation}</span>{/if}{/each}</span>
 		{:else}
-			<span class="muted">{journey.orderedOtherwise}</span>
+			<span class="muted">None Identified</span>
 		{/if}
 	{:else if journey && column.key === 'nations'}
-		<span class="link-stack">{#each journey.nations as nation (nation.id)}<a href="/nations/{nation.id}">{nation.name}</a>{/each}</span>
+		{#if journey.nations.length > 0}
+			<span class="link-stack">{#each journey.nations as nation (nation.id)}<a href="/nations/{nation.id}">{nation.name}</a>{/each}</span>
+		{:else}
+			<span class="muted">None Identified</span>
+		{/if}
 	{/if}
 {/snippet}
 
@@ -311,7 +315,8 @@
 		pointer-events: none;
 	}
 
-	.explorer > :global(*) {
+	/* The strip that holds the map's top controls lets clicks through to the map and to the Key button under it. */
+	.explorer > :global(*:not(.explorer-top)) {
 		pointer-events: auto;
 	}
 

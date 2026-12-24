@@ -48,6 +48,6 @@ describe('reader data export and import', () => {
 	});
 
 	it('names the file with the day it was made', () => {
-		expect(readerDataFileName(when)).toBe('model-tribal-adr-code-data-2026-11-22.json');
+		expect(readerDataFileName(when)).toBe('tribal-law-project-data-2026-11-22.json');
 	});
 });

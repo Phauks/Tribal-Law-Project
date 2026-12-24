@@ -34,7 +34,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import { matchEverything, panelAnswer, resultGroupLabels, type PanelAnswer, type ResultGroup } from '#lib/search-everything.ts';
 	import { loadSearchRecords, type SearchRecords } from '#lib/search-records.ts';
-	import { loadSearchIndex, prepareSearchIndex, type SearchEntry } from '#lib/site-search.ts';
+	import { loadSearchIndex, otherNameToShow, prepareSearchIndex, type SearchEntry } from '#lib/site-search.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { closeWhenLeft } from '#lib/close-when-left.ts';
 
@@ -298,7 +298,7 @@
 													onerror={() => failedImages.add(result.image ?? '')}
 												/>{/if}
 											<a href={result.link}>{result.title}</a>
-											{#if result.matchedName}<span class="detail">also called {result.matchedName}</span>{:else if result.matchedGroup}<span class="detail">{result.matchedGroup}</span>{/if}
+											{#if otherNameToShow(result)}<span class="detail">also called {otherNameToShow(result)}</span>{:else if result.matchedGroup}<span class="detail">{result.matchedGroup}</span>{/if}
 											{#if result.badges}<span class="detail"><RecognitionBadges badges={result.badges} size="small" /></span>{/if}
 											{#if result.detail}<span class="detail">{result.detail}</span>{/if}
 										</li>

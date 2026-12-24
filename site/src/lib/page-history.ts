@@ -393,6 +393,9 @@ export function pageAddressOfFile(file: string): string | undefined {
 // ---------------------------------------------------------------------------
 // What the build lists (src/lib/server/page-history-build.ts)
 
+/** A merged change that touched more pages than this is a bulk update. */
+export const bulkPageCount = 25;
+
 /** A merged change that touched a page. */
 export interface HistoryCommit {
 	title: string;
@@ -424,4 +427,6 @@ export interface HistoryBuild {
 	/** Merged changes, listed once for all the pages they touched. */
 	commits: HistoryCommit[];
 	pages: HistoryPage[];
+	/** Addresses that now lead to another page, such as that of a nation's record merged into another, with the page they lead to. */
+	moved?: Record<string, string>;
 }

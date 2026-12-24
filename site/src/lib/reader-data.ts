@@ -61,9 +61,9 @@ export function buildReaderData(
 	};
 }
 
-/** The file name for an export, with the day it was made: model-tribal-adr-code-data-2026-11-22.json. */
+/** The file name for an export, with the day it was made: tribal-law-project-data-2026-11-22.json. */
 export function readerDataFileName(now = new Date()): string {
-	return madeName('model-tribal-adr-code-data.json', now);
+	return madeName('tribal-law-project-data.json', now);
 }
 
 /**

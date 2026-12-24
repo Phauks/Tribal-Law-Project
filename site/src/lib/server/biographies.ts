@@ -97,6 +97,8 @@ export interface BiographyTreaty {
 export interface BiographyPage {
 	key: string;
 	name: string;
+	/** The name for the page's title, with who the person was when another biography has the same name. */
+	pageName: string;
 	lead: string;
 	names: InfoName[];
 	picture?: InfoPicture;
@@ -221,6 +223,14 @@ export function signersOfTreaty(treatyKey: string): { name: string; link: string
 // Built once, not for each of the thousand biography pages.
 let nationDisplayNames: Map<string, string> | undefined;
 let casePreviewsById: Map<string, ReturnType<typeof casePreviewList>['cases'][number]> | undefined;
+
+let nameCounts: Map<string, number> | undefined;
+
+/** Whether another biography has the same name, as three people named Big Bear do. */
+function isSharedName(name: string): boolean {
+	nameCounts ??= biographies().reduce((counts, person) => counts.set(person.name, (counts.get(person.name) ?? 0) + 1), new Map<string, number>());
+	return (nameCounts.get(name) ?? 0) > 1;
+}
 
 export function biographyPage(key: string): BiographyPage | null {
 	const person = biographies().find((candidate) => candidate.key === key);
@@ -353,6 +363,7 @@ export function biographyPage(key: string): BiographyPage | null {
 	return {
 		key,
 		name: person.name,
+		pageName: isSharedName(person.name) ? `${person.name}: ${person.lead.replace(/\.$/, '')}` : person.name,
 		lead: person.lead,
 		names,
 		picture,

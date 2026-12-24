@@ -18,7 +18,7 @@ import { copyPagePath, copyPath, nameRequestPath, officeFileName, officeMediaTyp
 import { readableDate } from './readable-date.ts';
 
 /** How far the words of a copy can be trusted (the trust label). */
-export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'made';
+export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'pdf-text' | 'made';
 
 export interface TrustLabel {
 	kind: TrustKind;
@@ -136,7 +136,7 @@ function isGovernmentHost(host: string | undefined): boolean {
 }
 
 /** How far a copy's words can be trusted, from where it was published and what kind of file it is. */
-export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'derivedFrom' | 'madeFrom' | 'topic'>>): TrustLabel {
+export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'key' | 'derivedFrom' | 'madeFrom'>>): TrustLabel {
 	const host = hostOf(copy.links.at(-1) ?? copy.links[0] ?? '');
 	const publisher = host ? (publisherName(`https://${host}/`) ?? host) : 'its publisher';
 	if (copy.madeFrom) {
@@ -149,11 +149,24 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 		};
 	}
 	// A state statute's text is the section's words taken from the legislature's page (scripts/law/state_statutes/texts.py), not
-	// that page's own file: the card shows no badge for it (design/state-statute-outline, approved Dec. 18, 2026).
-	if (copy.topic === 'state-statutes') {
+	// that page's own file: the card shows no badge for it (design/state-statute-outline, approved Dec. 18, 2026). The key says
+	// which copies these are, because the Worker's own list of copies keeps no topic (src/lib/server/copy-list.ts).
+	const folder = copy.key?.split('/')[0];
+	if (folder === 'state-statutes') {
 		return { kind: 'extract', label: 'Text from the official site', detail: `The section’s words, paragraphs and history line as ${publisher} prints them, taken from its page without the page itself or its notes.`, verified: false };
 	}
-	if (copy.derivedFrom) {
+	// A treaty's text is taken from the words in the printing's scan (scripts/law/treaty_texts.py), so its address is the scan's.
+	const textOfScan = copy.mediaType === 'text/plain' && /\.pdf(?:#|$)/i.test(copy.links.at(-1) ?? '');
+	if (copy.derivedFrom || textOfScan) {
+		// From 1994 on a Federal Register PDF is a digital file, not a scan, so its words are its own (none of 20 opened from 1995 to 2023 was a scan, Dec. 23, 2026).
+		if (copy.links.some((link) => Number(/\/FR-(\d{4})-\d\d-\d\d\//.exec(link)?.[1]) >= 1994)) {
+			return {
+				kind: 'pdf-text',
+				label: 'Text from the PDF',
+				detail: `Taken by computer from the words in the PDF ${publisher} published. Tables and columns can fall out of order, so check a quotation against the PDF.`,
+				verified: false
+			};
+		}
 		return {
 			kind: 'ocr',
 			label: 'Text from the scan, unchecked',
@@ -169,11 +182,17 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 			verified: false
 		};
 	}
+	// Collected from the nations' own websites, whatever the address ends in (scripts/captures/nation_site_documents.py).
+	if (copy.key?.startsWith('tribal-law/nation-sites/')) {
+		return { kind: 'official', label: 'Official text', detail: `The nation’s own published file, byte for byte as ${publisher} published it.`, verified: true };
+	}
 	if (isGovernmentHost(host)) {
 		return { kind: 'official', label: 'Official text', detail: `The government’s own published file, byte for byte as ${publisher} published it.`, verified: true };
 	}
 	if (copy.mediaType === 'application/pdf' || copy.mediaType === 'image/jpeg') {
-		return { kind: 'publisher', label: 'Publisher’s file', detail: `The file byte for byte as ${publisher} published it, which is not the government’s own copy.`, verified: false };
+		// The publisher of a nation's law can be the nation itself at a .com or .org address, so the label does not say it is not.
+		const nationsLaw = folder === 'tribal-law' || folder === 'constitutions';
+		return { kind: 'publisher', label: 'Publisher’s file', detail: `The file byte for byte as ${publisher} published it${nationsLaw ? '' : ', which is not the government’s own copy'}.`, verified: false };
 	}
 	return {
 		kind: 'transcription',
@@ -181,6 +200,23 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 		detail: `Typed from the printed text by ${publisher}. It has not been checked word for word against the printing.`,
 		verified: false
 	};
+}
+
+/** A copy of a whole volume of the United States Reports, as the Court publishes its bound volumes and preliminary prints. */
+export const wholeVolume = /^supremecourt\.gov\/opinions\/(?:boundvolumes|preliminaryprint)\//;
+
+/** The sites whose saved web page is the opinion itself. Other pages, such as a court's viewer, can hold none of its words. */
+const opinionPageHosts = new Set(['static.case.law', 'law.resource.org', 'wicourts.gov']);
+
+/**
+ * Whether a saved copy holds one opinion and nothing else, so it can be read
+ * as the case's Text. The site's own pages of lower federal opinions are left
+ * out: one with an opinion in it is listed by opinionTextsOf, so one that is
+ * not holds only the case's name.
+ */
+export function isOpinionCopy(copy: Pick<PublicCopy, 'key' | 'mediaType' | 'links'>): boolean {
+	if (copy.mediaType === 'application/pdf') return !wholeVolume.test(copy.key);
+	return copy.mediaType === 'text/html' && !copy.key.startsWith('federal-court-opinions/') && copy.links.some((link) => opinionPageHosts.has(hostOf(link) ?? ''));
 }
 
 /** The details the card needs that a served copy's own entry may lack. */

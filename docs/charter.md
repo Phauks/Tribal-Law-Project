@@ -1,8 +1,8 @@
 # Project charter
 
-**Status:** draft, adopted by the lead author, Trevor Goldsmith, on 2026-11-20 for review by the project's faculty advisors. Changes to this charter are made by pull request and recorded in git history.
+**Status:** draft, adopted by the lead author, Trevor Goldsmith, on Nov. 20, 2026, for review by the project's faculty advisors.<!-- repository-only --> Changes to this charter are made by pull request and recorded in git history.<!-- /repository-only -->
 
-This charter states how the Model Tribal ADR Code project gathers, credits, publishes and protects knowledge about Native nations' dispute resolution. It binds everyone who contributes. Where a commitment rests on a published principle or law, a footnote cites it; where it is the project's own judgment, it says so.
+This charter states how the Tribal Law Project gathers, credits, publishes and protects knowledge about Native nations' dispute resolution. It binds everyone who contributes. Where a commitment rests on a published principle or law, a footnote cites it; where it is the project's own judgment, it says so.
 
 ## Purpose
 
@@ -18,7 +18,7 @@ The project adopts the CARE Principles for Indigenous Data Governance: Collectiv
 | --- | --- | --- |
 | Collective benefit | Data ecosystems should "enable Indigenous Peoples to derive benefit from the data"[^care-gida] | Model provisions are dedicated to the public domain (CC0) so any nation can enact them freely; the work is published openly |
 | Authority to control | "Indigenous Peoples' rights and interests in Indigenous data must be recognised"[^care-gida] | A nation's request to correct, restrict or remove material about it is honored (commitment 6) |
-| Responsibility | Those working with Indigenous data must "share how those data are used"[^care-gida] | Every source, research session and permission is recorded in this public repository |
+| Responsibility | Those working with Indigenous data must "share how those data are used"[^care-gida] | Every source, research session and permission is recorded in the project's public files |
 | Ethics | "Indigenous Peoples' rights and wellbeing should be the primary concern at all stages of the data life cycle"[^care-gida] | Restricted knowledge is never published, exported, cached offline or served by any API (commitment 5) |
 
 ### 2. Respect for each nation's own institutions
@@ -40,7 +40,7 @@ Indigenous peoples have the right "to participate in decision-making in matters 
 
 In practice:
 
-- every record about a nation carries a review status, from "drafted from public sources" through "sent to nation", "reviewed by nation" and "approved by nation";
+- every page about a nation shows whether the nation has taken it up or reviewed it;
 - before the 1st Edition is published, each nation profiled or used as an illustration is offered the chance to review what is said about it;
 - contact goes through the nation's own representatives or offices, such as its tribal court or government, not through individuals acting alone.
 
@@ -100,7 +100,7 @@ See [citation-style.md](citation-style.md) and [data-model.md](data-model.md).
 
 ### 9. Copyright and permissions
 
-The project quotes only what the law allows or what owners permit, and records the basis for every quotation. Fair use depends on four factors: the purpose and character of the use, the nature of the work, "the amount and substantiality of the portion used," and "the effect of the use upon the potential market."[^usc-107] Because tribal law belongs to each nation, the project quotes tribal legal texts only as the permission statuses allow (project analysis, not legal advice). Since 2026-11-22 the website also serves its own copies of the nations' constitutions and laws it cites, each with its original address and a link to ask for its removal or redaction, which the project honors<!-- repository-only --> ([decision record 0031](decisions/0031-serve-copies-of-documents-from-the-private-bucket.md))<!-- /repository-only -->.
+The project quotes only what the law allows or what owners permit, and records the basis for every quotation. Fair use depends on four factors: the purpose and character of the use, the nature of the work, "the amount and substantiality of the portion used," and "the effect of the use upon the potential market."[^usc-107] Because tribal law belongs to each nation, the project quotes tribal legal texts only as the permission statuses allow (project analysis, not legal advice). Since Nov. 22, 2026, the website also serves its own copies of the nations' constitutions and laws it cites, each with its original address and a link to ask for its removal or redaction, which the project honors<!-- repository-only --> ([decision record 0031](decisions/0031-serve-copies-of-documents-from-the-private-bucket.md))<!-- /repository-only -->.
 
 ### 10. Positionality and transparency
 
@@ -119,13 +119,13 @@ This charter is a statement of the project's practices. It is not legal advice, 
 [^care-gida]: Global Indigenous Data Alliance, *CARE Principles for Indigenous Data Governance* (one-page summary, Sept. 2019), [read via a hosted copy](https://www.causeweb.org/jedi/sites/default/files/2023-06/careprinciples_onepagersfinal_oct_17_2019.pdf); overview at [gida-global.org/care](https://www.gida-global.org/care).
 [^care-dsj]: Stephanie Russo Carroll et al., *The CARE Principles for Indigenous Data Governance*, 19 Data Sci. J. 43 (2020), [doi:10.5334/dsj-2020-043](https://datascience.codata.org/articles/10.5334/dsj-2020-043).
 [^undrip-5]: United Nations Declaration on the Rights of Indigenous Peoples, G.A. Res. 61/295, art. 5 (Sept. 13, 2007), [text as reproduced by the Government of Canada](https://justice.gc.ca/eng/declaration/decl_doc.html).
-[^undrip-18]: *Id.* art. 18.
-[^undrip-19]: *Id.* art. 19.
-[^undrip-31]: *Id.* art. 31(1).
-[^undrip-34]: *Id.* art. 34.
+[^undrip-18]: Declaration on the Rights of Indigenous Peoples, G.A. Res. 61/295, art. 18.
+[^undrip-19]: Declaration on the Rights of Indigenous Peoples, G.A. Res. 61/295, art. 19.
+[^undrip-31]: Declaration on the Rights of Indigenous Peoples, G.A. Res. 61/295, art. 31(1).
+[^undrip-34]: Declaration on the Rights of Indigenous Peoples, G.A. Res. 61/295, art. 34.
 [^eo-13175]: Exec. Order No. 13175, *Consultation and Coordination With Indian Tribal Governments*, 65 Fed. Reg. 67249 (Nov. 9, 2000), [govinfo.gov](https://www.govinfo.gov/content/pkg/FR-2000-11-09/html/00-29003.htm).
 [^ncai]: NCAI Policy Research Center & MSU Center for Native Health Partnerships, *"Walk Softly and Listen Carefully": Building Research Relationships with Tribal Communities* 13 (2012), [archive.ncai.org](https://archive.ncai.org/resources/ncai_publications/walk-softly-and-listen-carefully-building-research-relationships-with-tribal-communities).
-[^peacemaking-research]: [Comparing model codes and dispute frameworks](../content/essays/i-comparative-model-codes-and-frameworks.md), section 3 (citing Navajo Nation Code tit. 7, §§ 409–411, 413); [Peacemaking programs in the United States: a first survey](../research/analyses/2026-11-21-peacemaking-programs.md), section 2.
+[^peacemaking-research]: Navajo Nation Code tit. 7, §§ 409–411, 413.<!-- repository-only --> See [Comparing model codes and dispute frameworks](../content/essays/i-comparative-model-codes-and-frameworks.md), section 3; [Peacemaking programs in the United States: a first survey](../research/analyses/2026-11-21-peacemaking-programs.md), section 2.<!-- /repository-only -->
 [^narf-ipi]: Native American Rights Fund, *Indigenous Peacemaking Initiative* (home page), [peacemaking.narf.org](https://peacemaking.narf.org/) (accessed Nov. 20, 2026).
 [^lc-tk]: Local Contexts, *TK Notice*, [localcontexts.org/notice/tk-notice](https://localcontexts.org/notice/tk-notice/) (accessed Nov. 20, 2026).
 [^usc-107]: 17 U.S.C. § 107, [law.cornell.edu](https://www.law.cornell.edu/uscode/text/17/107).

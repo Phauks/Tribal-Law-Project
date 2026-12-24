@@ -409,11 +409,12 @@ export const navigationSections: NavigationSection[] = [
 				links: [
 					{ label: 'Statistics', link: '/stats', icon: 'chart-pie' },
 					{ label: 'Licenses by Material', link: '/licenses', icon: 'copyright' },
-					{ label: 'Back Matter', link: '/back-matter', icon: 'book-open' }
+					// Remove `soon` when the first page is published.
+					{ label: 'Back Matter', link: '/back-matter', icon: 'book-open', soon: true }
 				]
 			}
 		],
-		holds: ['/library', '/verify', '/presidents', '/stats/biographies', '/stats/glossary-terms', '/stats/source-copies', '/stats/forms']
+		holds: ['/library', '/back-matter', '/verify', '/presidents', '/stats/biographies', '/stats/glossary-terms', '/stats/source-copies', '/stats/forms']
 	},
 	{
 		key: 'writing',
@@ -425,8 +426,9 @@ export const navigationSections: NavigationSection[] = [
 				line: 'The foundations, essays, methods and stories.',
 				picture: { src: '/pictures/writing/published.jpg', alt: '', width: 720, height: 400, credit: 'Printing Press, mural by John W. Alexander in the Evolution of the Book series, Library of Congress Thomas Jefferson Building, photograph by Carol M. Highsmith, 2007. Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2007684315' },
 				links: [
-					{ label: 'Foundations', link: '/foundations', icon: 'layers' },
-					{ label: 'Essays', link: '/essays', icon: 'pen-tool' },
+					// Nothing is published in these two yet, so they are named, not linked. Remove `soon` when the first page of each is published.
+					{ label: 'Foundations', link: '/foundations', icon: 'layers', soon: true },
+					{ label: 'Essays', link: '/essays', icon: 'pen-tool', soon: true },
 					{ label: 'Methods and Stories', link: '/stories', icon: 'notebook-pen', count: 'stories' }
 				]
 			},
@@ -440,7 +442,7 @@ export const navigationSections: NavigationSection[] = [
 				]
 			}
 		],
-		holds: ['/stats/stories']
+		holds: ['/foundations', '/essays', '/stats/stories']
 	},
 	{
 		key: 'about',
@@ -452,7 +454,8 @@ export const navigationSections: NavigationSection[] = [
 				line: 'What the project is, how it is going and how to help with it.',
 				picture: { src: '/pictures/about/project.jpg', alt: '', width: 720, height: 400, credit: 'William S. Boyd School of Law, University of Nevada, Las Vegas, photograph by VinceyB, 2006. Wikimedia Commons, released to the public domain by the photographer.', source: 'https://commons.wikimedia.org/wiki/File:UNLVLawschool.JPG' },
 				links: [
-					{ label: 'About the Project', link: '/about/project', icon: 'info' },
+					// The page still says that it is being written. Remove `soon` once content/about/about.md has its text.
+					{ label: 'About the Project', link: '/about/project', icon: 'info', soon: true },
 					{ label: 'Timeline to Public Review', link: '/about/timeline', icon: 'calendar-clock' },
 					// Every change to the site's pages, like a wiki's (site/COLLABORATION.md, "Recent changes"); it left the side column on Nov. 27, 2026.
 					{ label: 'Recent Changes', link: '/changes', icon: 'history' },
@@ -471,7 +474,7 @@ export const navigationSections: NavigationSection[] = [
 				]
 			}
 		],
-		holds: ['/contributors', '/acknowledgments', '/charter', '/changelog', '/using-ai', '/join']
+		holds: ['/about/project', '/contributors', '/acknowledgments', '/charter', '/changelog', '/using-ai', '/join']
 	},
 	// Sponsorship and the Store involve people spending money, so each is a section of its own, apart from About and from each other (Trevor, Nov. 28, 2026: "two sections, store feels separate as well?"); each section's existing page is its home.
 	{

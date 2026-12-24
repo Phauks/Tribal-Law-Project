@@ -118,6 +118,12 @@ describe('Biographies of Native people', () => {
 		expect(biographyPage('william-clark')!.lead).toContain('Governor of the Missouri Territory');
 	});
 
+	it('tells people of one name apart in their pages’ titles', () => {
+		const names = biographies().map((person) => biographyPage(person.key)!.pageName);
+		expect(new Set(names).size).toBe(names.length);
+		expect(biographyPage('crow-dog')!.pageName).toBe(biographyPage('crow-dog')!.name);
+	});
+
 	it('marks a page that holds only treaty signings as a stub, and no other', () => {
 		expect(biographyPage('little-robe')!.stub).toEqual({ kind: 'person', record: 'biographies/little-robe' });
 		expect(biographyPage('william-clark')!.stub?.kind).toBe('person');

@@ -12,6 +12,7 @@ import { filterSitemapEntries, type SiteRestrictions } from '#lib/restricted-fil
 import { openToSearchEngines, robotsText } from '#lib/search-engines.ts';
 import { indexXml, maxEntriesPerPart, sitemapLeavesOutStubs, partNamePattern, splitPart, urlsetXml, withNationChanges, type BuiltSitemapPart, type SitemapEntry } from '#lib/sitemap.ts';
 import { readCaptureIndex } from '#lib/server/capture-index.ts';
+import { argumentDays } from '#lib/server/case-arguments.ts';
 import { collections } from '#lib/server/collections.ts';
 import { nationsForReview, publicCopies, repositoryRoot, sources } from '#lib/server/content.ts';
 import { itemLink } from '#lib/server/search-index.ts';
@@ -51,6 +52,12 @@ describe('the sitemap grows with the collections', () => {
 
 	it('lists the home page and the site’s own pages', () => {
 		for (const page of ['/', '/nations', '/nations/map', '/glossary', '/stats', '/supreme-court', '/charter']) expect(pages.has(page), page).toBe(true);
+	});
+
+	it('lists the page for each day a case was argued', () => {
+		const days = [...sources().values()].flatMap((record) => argumentDays(record));
+		expect(days.length).toBeGreaterThan(0);
+		for (const day of days) expect(pages.has(day.path), day.path).toBe(true);
 	});
 
 	it('lists each page once, in the part its address belongs to', () => {

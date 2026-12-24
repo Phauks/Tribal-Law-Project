@@ -11,7 +11,7 @@
  * A court named several ways is one court (src/lib/court-pages.ts).
  */
 import { error } from "@sveltejs/kit";
-import { courtKey, courtName, isSupremeCourt } from "../court-pages.ts";
+import { courtFilterValue, courtKey, courtName, isSupremeCourt, plainCourtKey } from "../court-pages.ts";
 import { displayName } from "../nation-labels.ts";
 import type { Stub } from "../stubs.ts";
 import { caseCourtName, citationLine } from "./record-citations.ts";
@@ -34,14 +34,45 @@ const shownCaseCount = 25;
 /** The lists of every case of a court with thousands (the Statistics page's collections, collections.ts). */
 const caseLists: Record<string, string> = {
   "interior-board-of-indian-appeals": "/cases/indian-appeals",
+  "interior-board-of-land-appeals": "/cases/land-appeals",
   "indian-claims-commission": "/cases/indian-claims-commission",
 };
+
+/**
+ * Where all of a court's cases are listed, when one list holds every one of
+ * them: a list of the court's own above, or the lower federal courts' or the
+ * state courts' list narrowed to it. The two shared lists hold what
+ * collections.ts puts in them (isFederalOpinion, isStateOpinion).
+ */
+function caseListOf(court: Court): string | undefined {
+  if (caseLists[court.key]) return caseLists[court.key];
+  if (court.name.startsWith("United States ") && court.records.every((record) => record.kind === "federal-case"))
+    return `/cases/federal-courts?court=${courtFilterValue(court.name)}`;
+  if (court.records.every((record) => record.kind === "state-case" || record.topics?.includes("state-court-indian-law")))
+    return `/cases/state-courts?court=${courtFilterValue(court.name)}`;
+  return undefined;
+}
 
 const caseKinds: Record<string, string> = {
   "tribal-case": "Tribal court",
   "federal-case": "Federal court",
   "state-case": "State court",
   "territorial-case": "Territorial court",
+};
+
+/**
+ * Boards and offices whose decisions the site keeps with the cases although
+ * they are agencies', not a court's (scripts/law/ibia_decisions.py and the
+ * scripts beside it).
+ */
+const agencyKinds: Record<string, string> = {
+  "Interior Board of Indian Appeals": "Federal appeals board",
+  "Interior Board of Land Appeals": "Federal appeals board",
+  "Alaska Native Claims Appeal Board": "Federal appeals board",
+  "Indian Claims Commission": "Federal claims commission",
+  "National Indian Gaming Commission": "Federal agency",
+  "Office of Hearings and Appeals": "Federal agency",
+  "U.S. Department of the Interior": "Federal agency",
 };
 
 const reporterNames: Record<string, string> = {
@@ -61,7 +92,7 @@ export interface CourtCase {
 export interface Court {
   key: string;
   name: string;
-  /** "Tribal court", "Federal court", "Federal appeals board", "State court", "Territorial court" or "Court". */
+  /** "Tribal court", "Federal court", "Federal appeals board", "Federal agency", "State court", "Territorial court" or "Court". */
   kind: string;
   /** The nations whose courts these are, from the opinions. */
   nations: { id: string; name: string }[];
@@ -125,14 +156,9 @@ export function courts(): Court[] {
       continue;
     const named = caseCourtName(record);
     if (!named || isSupremeCourt(named)) continue;
-    // Interior's Board of Indian Appeals decides cases but is an agency's board, not a court (scripts/law/ibia_decisions.py).
     const court = courtOf(
       named,
-      named === "Interior Board of Indian Appeals"
-        ? "Federal appeals board"
-        : named === "Indian Claims Commission"
-          ? "Federal claims commission"
-          : (caseKinds[record.kind] ?? "Court"),
+      agencyKinds[named] ?? caseKinds[record.kind] ?? "Court",
     );
     court.records.push(record);
     court.cases.push({
@@ -157,6 +183,19 @@ export function courts(): Court[] {
       first.name.localeCompare(second.name),
   );
   return courtCache;
+}
+
+/** Addresses made from a court's other names before they were put in one form, each with the court's page now. */
+export function movedCourts(): Map<string, string> {
+  const pages = new Set(courts().map((court) => court.key));
+  const moved = new Map<string, string>();
+  for (const record of courts().flatMap((court) => court.records)) {
+    const named = caseCourtName(record);
+    if (!named) continue;
+    const plain = plainCourtKey(named);
+    if (plain && !pages.has(plain)) moved.set(plain, courtKey(named));
+  }
+  return moved;
 }
 
 /** A place on the site that names the court, as "Mentioned on" lists it. */
@@ -191,7 +230,7 @@ export interface CourtPage {
   opinions: CourtOpinion[];
   /** Where all of them are listed: each nation's table of opinions. */
   opinionLists: { name: string; link: string }[];
-  /** Oldest first; for a court with more than shownCaseCount, only its newest that many. */
+  /** Newest first; for a court with more than shownCaseCount in a list elsewhere, only its newest that many. */
   cases: CourtCase[];
   caseCount: number;
   caseYears?: { from: string; to: string };
@@ -280,7 +319,7 @@ export function courtPage(key: string): CourtPage {
     });
   }
   const caseList =
-    court.cases.length > shownCaseCount ? caseLists[court.key] : undefined;
+    court.cases.length > shownCaseCount ? caseListOf(court) : undefined;
   const nationNames = nationNamesAndKinds();
   const caseNations = new Set(
     court.records.flatMap((record) => record.tribes ?? []),
@@ -326,7 +365,7 @@ export function courtPage(key: string): CourtPage {
         }),
       ),
     opinionLists,
-    cases: caseList ? court.cases.slice(-shownCaseCount) : court.cases,
+    cases: court.cases.toReversed().slice(0, caseList ? shownCaseCount : undefined),
     caseCount: court.cases.length,
     caseYears,
     caseList,

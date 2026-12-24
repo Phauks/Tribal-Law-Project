@@ -1,11 +1,14 @@
 import { error, redirect } from '@sveltejs/kit';
-import { collectionCount, collections, holdingOf, listedCollections } from '#lib/server/collections.ts';
+import { movedStatisticsList } from '#lib/browse-identifiers.ts';
+import { collectionCount, collectionPath, collections, holdingOf, listedCollections } from '#lib/server/collections.ts';
 import { presidentsByEra } from '#lib/server/justice-pages.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // One list for each collection the Statistics page counts, so a reader can see what makes up each number (Trevor, Nov. 24, 2026),
-// and for each collection with a page of its own, the old address of its list sending the reader there (Dec. 18, 2026).
-export const entries: EntryGenerator = () => [...listedCollections(), ...collections.filter((collection) => collection.list?.startsWith('/') && !collection.list.startsWith('/stats/'))].map(({ identifier }) => ({ collection: identifier }));
+// and for each collection with a built page of its own, the old address of its list sending the reader there (Dec. 18, 2026).
+// A collection the Worker draws is sent on by the Worker instead (movedStatisticsList, src/lib/browse-identifiers.ts).
+export const entries: EntryGenerator = () =>
+	[...listedCollections(), ...collections.filter((collection) => collection.list?.startsWith('/') && !collection.list.startsWith('/stats/') && !movedStatisticsList(collectionPath(collection.identifier)))].map(({ identifier }) => ({ collection: identifier }));
 
 export const load: PageServerLoad = ({ params }) => {
 	const moved = collections.find((candidate) => candidate.identifier === params.collection && candidate.list);

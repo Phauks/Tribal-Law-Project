@@ -2,6 +2,7 @@
 	// The Store (docs/store.md): the standard book formats, bought in one step
 	// from a dialog, and a special order for every other print choice (/book).
 	// Merchandise shows only once an item can be bought.
+	import { onMount } from 'svelte';
 	import ShoppingCart from '@lucide/svelte/icons/shopping-cart';
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
 	import ReceiptText from '@lucide/svelte/icons/receipt-text';
@@ -9,9 +10,15 @@
 	import type { GiftChoice } from '#lib/checkout-gift.ts';
 	import CheckoutGift from '#lib/components/CheckoutGift.svelte';
 	import Modal from '#lib/components/Modal.svelte';
-	import { formatEstimate, merchandiseOnSale, standardFormats, type StandardFormat } from '#lib/store.ts';
+	import { formatEstimate, merchandiseOnSale, notYetAvailable, orderingIsOpen, standardFormats, type StandardFormat } from '#lib/store.ts';
 
 	const merchandise = merchandiseOnSale();
+
+	// Nothing can be bought until ordering opens, so the cart buttons wait for the answer.
+	let open = $state<boolean | undefined>();
+	onMount(async () => {
+		open = await orderingIsOpen();
+	});
 
 	let buyDialog: Modal<string> | undefined = $state();
 	let format = $state<StandardFormat>(standardFormats[0]);
@@ -93,6 +100,9 @@
 
 	<section aria-labelledby="books">
 		<h2 id="books">Books</h2>
+		{#if open === false}
+			<div class="notice"><p>{notYetAvailable} The prices below are estimates.</p></div>
+		{/if}
 		<ul class="items">
 			{#each standardFormats as item (item.identifier)}
 				<li class="item">
@@ -104,9 +114,11 @@
 						<p class="muted">{item.detail}</p>
 						<p class="price">{formatDollars(formatEstimate(item))} <span class="muted">+ shipping</span></p>
 					</div>
-					<button class="icon-button buy" type="button" aria-haspopup="dialog" aria-label={`Buy the ${item.label.toLowerCase()}`} title="Buy" onclick={() => buy(item)}>
-						<ShoppingCart size={24} aria-hidden="true" />
-					</button>
+					{#if open}
+						<button class="icon-button buy" type="button" aria-haspopup="dialog" aria-label={`Buy the ${item.label.toLowerCase()}`} title="Buy" onclick={() => buy(item)}>
+							<ShoppingCart size={24} aria-hidden="true" />
+						</button>
+					{/if}
 				</li>
 			{/each}
 			<li class="item special">

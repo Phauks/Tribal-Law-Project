@@ -107,7 +107,8 @@
 			layers = { ...layers, lands: true, states: false };
 		} else if (key === 'regions') {
 			colorBy = '';
-			layers = { ...layers, regions: true, states: false };
+			// The table under the map is the first layer's that is on, so the land areas go off.
+			layers = { ...layers, regions: true, lands: false, states: false };
 		} else {
 			colorBy = '';
 			statesColor = 'count';
@@ -696,6 +697,7 @@
 
 <svelte:head>
 	<title>Map · Nations · Tribal Law Project</title>
+	<meta name="description" content="A map of Native nations in the United States, with their courts, laws, lands and history." />
 	<!-- The tiled map's data starts coming while the page is still arriving, rather than after it starts (src/lib/tile-map-loading.ts fetches the same address, and the browser hands it this copy). -->
 	<link rel="preload" href="/nations/map/tile-map.json" as="fetch" crossorigin="anonymous" />
 	<!-- Without scripts the view buttons cannot work, so every view is shown, one after another. -->
@@ -1264,7 +1266,8 @@
 		pointer-events: none;
 	}
 
-	.explorer > :global(*) {
+	/* The strip that holds the map's top controls lets clicks through to the map and to the Key button under it. */
+	.explorer > :global(*:not(.explorer-top)) {
 		pointer-events: auto;
 	}
 

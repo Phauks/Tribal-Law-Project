@@ -82,6 +82,6 @@ export const GET: RequestHandler = async ({ fetch }) => {
 	files[verifyShellName] = strToU8(verifyShell);
 	files[verifyPowerShellName] = strToU8(verifyPowerShell);
 	return new Response(zipSync(files, { level: 6 }) as Uint8Array<ArrayBuffer>, {
-		headers: { 'content-type': 'application/zip', 'content-disposition': attachment(savedName({ address: '/zip/data.zip' }, built) ?? 'model-tribal-adr-code-data.zip') }
+		headers: { 'content-type': 'application/zip', 'content-disposition': attachment(savedName({ address: '/zip/data.zip' }, built) ?? 'tribal-law-project-data.zip') }
 	});
 };

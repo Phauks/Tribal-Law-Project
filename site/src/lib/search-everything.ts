@@ -9,18 +9,25 @@
  * page searched, and counted stories it did not show).
  */
 import {
-	documentMatches,
+	documentScore,
 	type DocumentSearchRow,
 	type NationSearchRow,
 	type SearchRecords
 } from './search-records.ts';
-import { searchEntries, searchKindLabels, type SearchEntry, type SearchKind, type SearchResult } from './site-search.ts';
-import { foldForSearch } from './tables/table-definition.ts';
+import { searchEntries, searchKindLabels, typedWords, wordsOf, type SearchEntry, type SearchKind, type SearchResult } from './site-search.ts';
 
-/** The groups of results, in the order the panel and the search page list them. */
+/** The groups of results. */
 export type ResultGroup = 'document' | SearchKind;
 
-export const resultGroups: ResultGroup[] = ['nation', 'document', 'law', 'case', 'person', 'story', 'term', 'reference', 'page'];
+/** The groups in the order the panel and the search page list them, unless groupsInOrder puts the site's own pages first. */
+export const resultGroups: ResultGroup[] = ['nation', 'document', 'law', 'state-law', 'case', 'person', 'story', 'term', 'reference', 'page'];
+
+/** The groups in the order to list them for one search, given each group's best score: as resultGroups has them, but the site's own pages first when one of them matches better than anything else, so "forms" opens on the Forms page and not under a hundred federal laws. */
+export function groupsInOrder(best: Partial<Record<ResultGroup, number>>): ResultGroup[] {
+	const others = resultGroups.filter((group) => group !== 'page');
+	const pagesFirst = (best.page ?? 0) > Math.max(0, ...others.map((group) => best[group] ?? 0));
+	return pagesFirst ? ['page', ...others] : resultGroups;
+}
 
 /** The groups listed straight from the search index, each entry of the index's kind of the same name. */
 export type EntryGroup = Exclude<ResultGroup, 'nation' | 'document'>;
@@ -48,10 +55,12 @@ export interface NationMatch {
 export type SearchMatches = {
 	nation: NationMatch[];
 	document: DocumentSearchRow[];
+	/** Every group, in the order to list them for this search. */
+	order: ResultGroup[];
 } & Record<EntryGroup, SearchResult[]>;
 
 function noMatches(): SearchMatches {
-	return { nation: [], document: [], ...forEntryGroups<SearchResult[]>(() => []) };
+	return { nation: [], document: [], order: resultGroups, ...forEntryGroups<SearchResult[]>(() => []) };
 }
 
 /** Each records file's nations by their addresses, made once. */
@@ -68,7 +77,7 @@ function nationsByLinkOf(nations: NationSearchRow[]): Map<string, NationSearchRo
 
 /** Every match for the words, best first within each group; nothing when no words are typed. */
 export function matchEverything(entries: SearchEntry[], records: SearchRecords, query: string): SearchMatches {
-	const words = foldForSearch(query.trim()).split(/\s+/).filter(Boolean);
+	const words = wordsOf(query);
 	if (words.length === 0) return noMatches();
 	const results = searchEntries(entries, query);
 	const nationsByLink = nationsByLinkOf(records.nations);
@@ -78,10 +87,16 @@ export function matchEverything(entries: SearchEntry[], records: SearchRecords, 
 		.filter((match): match is NationMatch => match.row !== undefined);
 	const matches = noMatches();
 	matches.nation = nation;
-	matches.document = records.documents.filter((row) => documentMatches(row, words));
+	const typed = typedWords(words);
+	const documents = records.documents
+		.map((row) => ({ row, score: documentScore(row, typed) }))
+		.filter((match) => match.score > 0)
+		.sort((first, second) => second.score - first.score);
+	matches.document = documents.map((match) => match.row);
 	for (const result of results) {
 		if (result.kind !== 'nation') matches[result.kind].push(result);
 	}
+	matches.order = groupsInOrder({ nation: nation[0]?.result.score, document: documents[0]?.score, ...forEntryGroups((group) => matches[group][0]?.score) });
 	return matches;
 }
 
@@ -133,6 +148,6 @@ export function panelAnswer(matches: SearchMatches, perGroup: number): PanelAnsw
 	};
 	return {
 		total: countMatches(matches),
-		groups: resultGroups.filter((group) => matches[group].length > 0).map((group) => ({ group, count: matches[group].length, results: lists[group] }))
+		groups: matches.order.filter((group) => matches[group].length > 0).map((group) => ({ group, count: matches[group].length, results: lists[group] }))
 	};
 }

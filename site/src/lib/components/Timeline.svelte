@@ -51,6 +51,7 @@
 		byDate,
 		clampRange,
 		countsByBar,
+		citationAfterTitle,
 		entryCitation,
 		eraOf,
 		eras,
@@ -496,7 +497,7 @@
 	{#if interactive}
 		<div class="toolbar no-print" class:beside={besideHeading && !down}>
 			{#if summary || down}
-				<p class="summary"><strong>{plural(inViewCount, 'entry', 'entries')}, {shownYears}</strong></p>
+				<p class="summary"><strong><span role="status">{plural(inViewCount, 'entry', 'entries')}</span>, {shownYears}</strong></p>
 			{/if}
 			{@render toolbarStart?.()}
 			{#if chips && !down}
@@ -675,7 +676,7 @@
 			{@const Icon = icons[entry.kind]}
 			<div class="card kind-{entry.kind}" style:left="{active.left}px" style:top="{active.top}px" role="group" aria-label={entry.title}>
 				<p class="card-kind"><Icon size={16} aria-hidden="true" /> {kindLabels[entry.kind]} · {timelineDate(entry.date)}</p>
-				<p class="card-title">{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}, {entry.citation}{/if}{#if entry.citations?.length}<sup class="card-marks"
+				<p class="card-title">{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}{citationAfterTitle(entry.citation)}{/if}{#if entry.citations?.length}<sup class="card-marks"
 							>{entry.citations.map((mark) => `[${mark.number}]`).join('')}</sup
 						>{/if}</p>
 				{#if entry.detail}<p class="card-detail">{entry.detail}</p>{/if}
@@ -704,7 +705,7 @@
 			{/each}
 			<span><span class="key-ring partial"></span>Year or month only</span>
 			{#if entries.some((entry) => entry.context)}
-				<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to every nation</span>
+				<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to federally recognized nations</span>
 			{/if}
 		</p>
 	{:else}
@@ -712,7 +713,7 @@
 		<span><svg width="12" height="12"><circle class="key-mark" cx="6" cy="6" r="5" /></svg> Exact date</span>
 		<span><svg width="12" height="12"><circle class="key-mark partial" cx="6" cy="6" r="4.5" /></svg> Year or month only</span>
 		{#if entries.some((entry) => entry.context)}
-			<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to every nation</span>
+			<span><svg width="12" height="12"><rect class="key-context" x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" /></svg> Applies to federally recognized nations</span>
 		{/if}
 	</p>
 	{/if}
@@ -827,8 +828,8 @@
 		<span class="date">{timelineDate(entry.date)}</span>
 		<span class="icon"><svg width="16" height="16" aria-hidden="true"><use href={iconHref(entry.kind)} /></svg><span class="visually-hidden">{kindLabels[entry.kind]}:</span></span>
 		<span class="what">
-			{#if entry.link}<a href={entry.link} rel={external(entry.link) ? 'noopener' : undefined}>{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}</a>{:else if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}, {entry.citation}{/if}<CitationMarks marks={entry.citations} />
-			{#if entry.detail}<span class="detail">{entry.detail}</span>{:else if entry.context && down}<span class="detail">Applies to every nation</span>{/if}
+			{#if entry.link}<a href={entry.link} rel={external(entry.link) ? 'noopener' : undefined}>{#if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}</a>{:else if entry.italic}<i>{entry.title}</i>{:else}{entry.title}{/if}{#if entry.citation}{citationAfterTitle(entry.citation)}{/if}<CitationMarks marks={entry.citations} />
+			{#if entry.detail}<span class="detail">{entry.detail}</span>{:else if entry.context && down}<span class="detail">Applies to federally recognized nations</span>{/if}
 			{#if entry.nations?.length}
 				<span class="detail">{entry.nations.map((nation) => nations[nation]?.name ?? nation).join(' · ')}</span>
 			{/if}
@@ -1337,6 +1338,11 @@
 		z-index: 2;
 		background: var(--color-paper);
 		padding-top: var(--space-2);
+	}
+
+	/* A link reached backward from the keyboard stops below the held toolbar and era heading, not under them. */
+	.down .entries :is(a, button, summary) {
+		scroll-margin-top: calc(var(--held-under-toolbar) + 3.5rem);
 	}
 
 	.down .entries {

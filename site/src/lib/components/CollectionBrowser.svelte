@@ -38,8 +38,9 @@
 	const trailing = $derived(view.columns.filter((column) => column.key !== 'number' && column.key !== 'date'));
 	const columnCount = $derived(view.columns.length + 1);
 	const grouped = $derived(view.groupings.find((grouping) => grouping.chosen)?.key !== 'none');
-	const sort = $derived(view.sorts.find((candidate) => candidate.chosen)!);
-	const otherSort = $derived(view.sorts.find((candidate) => !candidate.chosen)!);
+	// A list in section order has no other order to choose, and no date column.
+	const sort = $derived(view.sorts.find((candidate) => candidate.chosen));
+	const otherSort = $derived(view.sorts.find((candidate) => !candidate.chosen));
 
 	// The fold buttons are drawn only once this component is running, as the
 	// Download menu's is (DownloadMenu.svelte). The table shows before the
@@ -81,27 +82,27 @@
 			<span class="control-label" id="group-by-label">Group by</span>
 			<ul class="segments" aria-labelledby="group-by-label">
 				{#each view.groupings as grouping (grouping.key)}
-					<li><a href={grouping.href} aria-current={grouping.chosen ? 'true' : undefined} data-sveltekit-noscroll data-sveltekit-keepfocus>{grouping.label}</a></li>
+					<li><a href={grouping.href} aria-current={grouping.chosen ? 'true' : undefined} data-sveltekit-reset="false">{grouping.label}</a></li>
 				{/each}
 			</ul>
 		</div>
-		<details class="sort">
+		{#if sort}<details class="sort">
 			<summary><span class="visually-hidden">Order: </span>{sort.label}<ChevronDown size={16} aria-hidden="true" /></summary>
 			<ul>
 				{#each view.sorts as choice (choice.key)}
-					<li><a href={choice.href} aria-current={choice.chosen ? 'true' : undefined} data-sveltekit-noscroll>{choice.label}</a></li>
+					<li><a href={choice.href} aria-current={choice.chosen ? 'true' : undefined} data-sveltekit-reset="false">{choice.label}</a></li>
 				{/each}
 			</ul>
-		</details>
+		</details>{/if}
 	</div>
 
 	<p class="showing">
 		{#if view.chips.length > 0}<Filter size={16} aria-hidden="true" />{/if}
 		<span>Showing {number(view.shown)} of {number(view.total)}</span>
 		{#each view.chips as chip (chip.href)}
-			<a class="chip" href={chip.href} data-sveltekit-noscroll>{chip.label}<X size={14} aria-hidden="true" /><span class="visually-hidden"> (remove)</span></a>
+			<a class="chip" href={chip.href} data-sveltekit-reset="false">{chip.label}<X size={14} aria-hidden="true" /><span class="visually-hidden"> (remove)</span></a>
 		{/each}
-		{#if view.clear}<a class="clear" href={view.clear} data-sveltekit-noscroll>Clear</a>{/if}
+		{#if view.clear}<a class="clear" href={view.clear} data-sveltekit-reset="false">Clear</a>{/if}
 	</p>
 
 	{#if view.groups.length > 0}
@@ -112,8 +113,8 @@
 					<tr>
 						{#each leading as column (column.key)}
 							<th scope="col" class={column.key}>
-								{#if column.key === 'date'}
-									<a class="sort-header" href={otherSort.href} data-sveltekit-noscroll aria-label="Date, {sort.label.toLocaleLowerCase('en-US')}; show {otherSort.label.toLocaleLowerCase('en-US')}"
+								{#if column.key === 'date' && sort && otherSort}
+									<a class="sort-header" href={otherSort.href} data-sveltekit-reset="false" aria-label="Date, {sort.label.toLocaleLowerCase('en-US')}; show {otherSort.label.toLocaleLowerCase('en-US')}"
 										>{column.label}{#if sort.key === 'newest'}<ArrowDown size={14} aria-hidden="true" />{:else}<ArrowUp size={14} aria-hidden="true" />{/if}</a
 									>
 								{:else}
@@ -158,7 +159,7 @@
 				{/each}
 			</table>
 		</div>
-		{#if view.more}<p class="show-more"><a href={view.more.href} data-sveltekit-noscroll>{view.more.label}</a></p>{/if}
+		{#if view.more}<p class="show-more"><a href={view.more.href} data-sveltekit-reset="false">{view.more.label}</a></p>{/if}
 	{:else}
 		<p class="none">None Identified</p>
 	{/if}
@@ -357,8 +358,17 @@
 
 	td.number,
 	td.date {
-		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
+	}
+
+	/* One number stays on its line; a list of them, such as fifty docket numbers, wraps and leaves the title its room. */
+	td.number {
+		min-width: 7rem;
+		max-width: 12rem;
+	}
+
+	td.date {
+		white-space: nowrap;
 	}
 
 	td.date {

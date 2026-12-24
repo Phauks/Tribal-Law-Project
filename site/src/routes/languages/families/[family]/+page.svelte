@@ -11,7 +11,7 @@
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, params }: PageProps = $props();
 	const columns: TableColumn[] = [
 		{ key: 'language', header: 'Language', isRowHeader: true, sortable: true, searchable: true, custom: true },
 		{ key: 'code', header: 'ISO 639-3', sortable: true },
@@ -21,11 +21,14 @@
 	const marks = $derived(new Map(data.rows.map((row) => [row.tag, row.citations])));
 </script>
 
-<svelte:head><title>{data.title} · Languages · Tribal Law Project</title></svelte:head>
+<svelte:head>
+	<title>{data.title} · Languages · Tribal Law Project</title>
+	<meta name="description" content="{data.title}: the languages in this family that Native nations’ records name." />
+</svelte:head>
 
 <InfoPage title={data.title} glance={data.glance} sources={data.sources} trail={[{ label: 'Nations', href: '/nations' }, { label: 'Languages', href: '/languages' }]}>
-	<Collapsible heading="Languages" identifier="family-languages" count={data.rows.length} class="past-glance">
-		<DataTable identifier="family-languages" label="Table: languages in this family" {columns} {rows} defaultSort={{ key: 'language', direction: 'ascending' }} rowName={['language', 'languages']} searchLabel="Search languages">
+	<Collapsible heading="Languages" identifier="languages" count={data.rows.length} class="past-glance">
+		<DataTable identifier="family-languages" download="{params.family}-languages" label="Table: languages in this family" {columns} {rows} defaultSort={{ key: 'language', direction: 'ascending' }} rowName={['language', 'languages']} searchLabel="Search languages">
 			{#snippet cell(row: TableRow, column: TableColumn)}
 				{#if column.key === 'language'}<span class="marked"><a href={row.cells.language.href}>{row.cells.language.text}</a><CitationMarks marks={marks.get(row.key)} /></span>{/if}
 			{/snippet}

@@ -146,6 +146,7 @@
 
 <svelte:head>
 	<title>Starred · Tribal Law Project</title>
+	<meta name="description" content="Pages you star, with your own notes, kept on this device." />
 </svelte:head>
 
 <div class="reading">

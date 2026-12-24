@@ -12,7 +12,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(`${JSON.stringify(data, null, '\t')}\n`, {
 		headers: {
 			'content-type': 'application/json; charset=utf-8',
-			'content-disposition': attachment(madeName('model-tribal-adr-code-account.json')),
+			'content-disposition': attachment(madeName('tribal-law-project-account.json')),
 			'cache-control': 'no-store'
 		}
 	});

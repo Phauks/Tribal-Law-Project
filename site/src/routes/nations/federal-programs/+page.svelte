@@ -18,6 +18,7 @@
 
 <svelte:head>
 	<title>Self-governance and federal programs · Nations · Tribal Law Project</title>
+	<meta name="description" content="Federal programs Native nations run for themselves or take part in, and which nations take part in each." />
 </svelte:head>
 
 <Breadcrumbs trail={[{ label: 'Nations', href: '/nations' }]} current="Self-governance and federal programs" />
@@ -31,7 +32,8 @@
 			{#each part.list as entry (entry.program.key)}
 				<li>
 					<a href="/nations/federal-programs/{entry.program.key}">{entry.program.title}</a>
-					<CountBadge count={entry.count} label={entry.count === 1 ? 'nation' : 'nations'} />
+					<!-- No number where no nation is recorded yet: a 0 would say that no nation takes part. -->
+					{#if entry.count > 0}<CountBadge count={entry.count} label={entry.count === 1 ? 'nation' : 'nations'} />{/if}
 				</li>
 			{/each}
 		</ul>

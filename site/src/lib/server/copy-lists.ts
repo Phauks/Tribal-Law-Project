@@ -4,6 +4,7 @@
  * Register documents, other federal documents, tribal court opinions by
  * nation, and nations' documents by the first letter of the nation's name.
  */
+import { escapeHtml } from '../escape-html.ts';
 import { fileSize } from '../file-size.ts';
 import { displayName, stateName } from '../nation-labels.ts';
 import {
@@ -513,7 +514,9 @@ function detailShards(): Map<string, Record<string, CopyDetails>> {
  * title: the name is left out when it is the title, so Fletcher v. Peck reads "10 U.S. 87 (1810)."
  * A web address in the citation stays as text, since the page links the original already.
  */
-function citationOf(record: SourceRecord | undefined, texts: Map<string, string>, title: string): Partial<CopyDetails> {
+export function citationOf(record: SourceRecord | undefined, texts: Map<string, string>, title: string): Partial<CopyDetails> {
+	// A section of a state's code is cited by the year of the code, as on the section's own page. The record's date is that of its last amendment.
+	if (record?.state_law?.citation) return { citation: `${escapeHtml(record.state_law.citation).replace(/\.$/, '')}.`, isCase: false };
 	const text = record ? texts.get(record.key) : undefined;
 	if (!record || !text) return {};
 	const name = record.citation.title ?? '';

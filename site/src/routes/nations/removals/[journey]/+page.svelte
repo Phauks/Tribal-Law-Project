@@ -32,14 +32,14 @@
 		{ field: 'years', label: 'Years', items: [{ text: years }] },
 		{ field: 'move', label: 'Kind of move', items: [{ text: moveLabel(journey.move), detail: `Record ${journey.record}` }] },
 		{ field: 'from', label: 'From', items: [{ text: journey.fromDescription }] },
-		{ field: 'to', label: 'To', items: [{ text: journey.toDescription }] },
+		{ field: 'to', label: 'To', items: journey.stops.map((stop) => ({ text: stop.description, detail: journey.stops.length > 1 ? journeyYears(stop.years) : undefined })) },
 		{
 			field: 'ordered',
 			label: 'Ordered by',
 			items:
 				journey.orderedBy.length > 0
 					? journey.orderedBy.map((order) => (order.link && order.name ? { text: order.name, link: order.link, after: `, ${order.citation}` } : { text: order.name ? `${order.name}, ${order.citation}` : order.citation }))
-					: [{ text: journey.orderedOtherwise }]
+					: [{ text: 'None Identified' }]
 		},
 		{ field: 'nations', label: 'Nations today', items: journey.nations.length > 0 ? journey.nations.map((nation) => ({ text: nation.name, link: `/nations/${nation.id}` })) : [{ text: 'None Identified' }] }
 	]);

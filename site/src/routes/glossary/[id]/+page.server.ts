@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import {
 	entriesLinkingTo,
 	glossaryEntryViews,
+	glossaryTermSummaries,
 	publishedGlossary
 } from '#lib/server/glossary-entries.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
@@ -16,5 +17,7 @@ export const load: PageServerLoad = ({ params }) => {
 		entries: [entry],
 		sources
 	} = glossaryEntryViews([record]);
-	return { entry, sources, linkedFrom: entriesLinkingTo(record.id) };
+	// For search results and shared links: the definition's first sentence or two.
+	const summary = glossaryTermSummaries().find((term) => term.id === record.id)?.summary ?? '';
+	return { entry, sources, summary, linkedFrom: entriesLinkingTo(record.id) };
 };

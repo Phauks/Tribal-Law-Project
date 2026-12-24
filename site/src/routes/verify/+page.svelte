@@ -23,6 +23,7 @@
 
 <svelte:head>
 	<title>Verify File · Tribal Law Project</title>
+	<meta name="description" content="Check that a file you downloaded from this site is the one published here, with nothing changed or missing." />
 </svelte:head>
 
 <div class="reading">

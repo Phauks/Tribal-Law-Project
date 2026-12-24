@@ -102,8 +102,11 @@ function lastSentence(text: string): string {
 }
 
 function kindOfBlank(label: string): FormFieldKind {
-	if (/\bdates?\b/i.test(label) || /\bon$/i.test(label)) return 'date';
+	// "Date of birth, or age" takes either, so it cannot ask for a date alone.
+	if ((/\bdates?\b/i.test(label) && !/\bor age\b/i.test(label)) || /\bon$/i.test(label)) return 'date';
 	if (/signature|agreed aloud/i.test(label)) return 'signature';
+	// An account of events needs room for more than one line.
+	if (/^what happened\b/i.test(label)) return 'long';
 	return 'text';
 }
 
@@ -146,6 +149,7 @@ function tokenize(segment: Segment, fields: FormField[], fixed: Record<string, s
 		let kind: FormFieldKind;
 		let label: string;
 		let projectOnly = segment.projectOnly;
+		let hint: string | undefined;
 		if (match[0] === '☐') {
 			kind = 'check';
 			const choice = choiceLabel(text.slice(end, next));
@@ -158,6 +162,8 @@ function tokenize(segment: Segment, fields: FormField[], fixed: Record<string, s
 					: (placeholderLabels[placeholder] ??
 						placeholder.replace(/[._]+/g, ' ').replace(/^./, (letter) => letter.toUpperCase()));
 			kind = 'text';
+			// These sit inside a sentence or a line of the form, which does not say what goes in them.
+			hint = label;
 		} else {
 			const previous = position === 0 ? 0 : (matches[position - 1].index ?? 0) + matches[position - 1][0].length;
 			const lead = lastSentence(questionLabel(text.slice(previous, start)));
@@ -172,7 +178,7 @@ function tokenize(segment: Segment, fields: FormField[], fixed: Record<string, s
 			const alone = plainText(text.replace(match[0], '')) === '';
 			kind = alone ? 'long' : kindOfBlank(lead || label);
 		}
-		fields.push({ name: `f${fields.length}`, kind, label, projectOnly });
+		fields.push({ name: `f${fields.length}`, kind, label, projectOnly, ...(hint && !projectOnly ? { hint } : {}) });
 		result += tokenFor(fields.length - 1);
 	}
 	return result + text.slice(last);
@@ -198,6 +204,7 @@ export function templateMarkdown(
 	let context = '';
 	let projectParagraph = false;
 	let tableHeader: string[] | undefined;
+	let emptyRows = 0;
 
 	for (let index = 0; index < lines.length; index += 1) {
 		const line = lines[index];
@@ -220,6 +227,7 @@ export function templateMarkdown(
 		if (trimmed.startsWith('|')) {
 			if (!tableHeader) {
 				tableHeader = splitRow(line).map((cell) => plainText(cell));
+				emptyRows = 0;
 				output.push(line);
 				continue;
 			}
@@ -230,13 +238,17 @@ export function templateMarkdown(
 			const cells = splitRow(line);
 			const rowLabel = plainText(cells[0] ?? '');
 			const labelTable = tableHeader.every((cell) => cell === '');
+			// A row with nothing in its first cell is one to fill in, such as a date in a list of incidents.
+			const emptyRow = !labelTable && (cells[0] ?? '').trim() === '' && tableHeader[0] !== '';
+			if (emptyRow) emptyRows += 1;
 			const rewritten = cells.map((cell, column) => {
 				const header = tableHeader?.[column] ?? '';
 				let cellContext = labelTable || column === 0 ? rowLabel : header;
 				if (!labelTable && column > 0 && rowLabel) {
 					cellContext = /^\d+$/.test(rowLabel) ? `${header}, item ${rowLabel}` : `${header}, ${rowLabel}`;
 				}
-				if (cell.trim() === '' && column > 0) {
+				if (emptyRow) cellContext = `${header}, row ${emptyRows}`;
+				if (cell.trim() === '' && (column > 0 || emptyRow)) {
 					const label = cellContext || context || 'Answer';
 					fields.push({ name: `f${fields.length}`, kind: kindOfBlank(label), label, projectOnly: false });
 					return ` ${tokenFor(fields.length - 1)} `;
@@ -254,6 +266,31 @@ export function templateMarkdown(
 		output.push(tokenize({ text: line, context, projectOnly: projectParagraph }, fields, fixed));
 	}
 	return { markdown: output.join('\n'), fields };
+}
+
+const notesHeading = /<h2[^>]*>Notes for courts adapting this form<\/h2>/;
+
+/** The nation's official name, for the list of forms a model form was compared with. */
+function nationName(root: string, identifier: string): string | undefined {
+	const file = path.join(root, 'content/tribes', identifier[0], `${identifier}.yaml`);
+	if (!existsSync(file)) return undefined;
+	return (parseYaml(readFileSync(file, 'utf8')) as { names?: { official?: string } }).names?.official;
+}
+
+/** The court forms a model form draws on ("based_on" in its front matter), as a list of links. */
+function comparedForms(root: string, frontMatter: string | undefined): string {
+	if (!frontMatter) return '';
+	const { based_on: compared } = parseYaml(frontMatter) as {
+		based_on?: { nation?: string; title?: string; link?: string }[] | null;
+	};
+	const items = (compared ?? [])
+		.filter((entry) => entry.title && entry.link)
+		.map((entry) => {
+			const name = entry.nation ? nationName(root, entry.nation) : undefined;
+			const nation = name ? `, <a href="/nations/${escapeHtml(entry.nation!)}">${escapeHtml(name)}</a>` : '';
+			return `<li><a href="${escapeHtml(entry.link!)}">${escapeHtml(entry.title!)}</a>${nation}</li>`;
+		});
+	return items.length ? `<h3>Court forms compared</h3>\n<ul>\n${items.join('\n')}\n</ul>\n` : '';
 }
 
 function checksumOf(text: string): string {
@@ -403,6 +440,11 @@ function buildForm(
 	);
 	// Hidden when the form is filled in online; printed for the project to fill in.
 	html = html.replace(/<p><strong>Project use\.<\/strong>/g, '<p class="form-project-use"><strong>Project use.</strong>');
+	// The notes explain the form to courts and are not part of it, so they stay off paper.
+	const notes = notesHeading.exec(html);
+	if (notes) {
+		html = `${html.slice(0, notes.index)}<section class="form-notes no-print">\n${html.slice(notes.index)}${comparedForms(root, frontMatter?.[1])}</section>\n`;
+	}
 	const firstParagraph = body
 		.split(/\n\s*\n/)
 		.map((block) => block.trim())

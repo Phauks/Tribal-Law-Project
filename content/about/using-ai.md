@@ -63,4 +63,4 @@ Clear, detailed questions get better answers [@civil-law-self-help-center-using-
 
 ## How This Site Uses AI
 
-The people who write this site use an AI research assistant to help find and read sources. Every statement is meant to cite its source, so you can check it yourself, and the [charter](/charter) explains how sources are recorded. If you find a mistake, use Report a problem at the top of any page.
+The people who write this site use an AI research assistant to help find and read sources. Every statement is meant to cite its source, so you can check it yourself, and the [charter](/charter) explains how sources are recorded. If you find a mistake, use Request a Change at the top of any page.

@@ -6,6 +6,7 @@
  */
 import { displayName } from '../nation-labels.ts';
 import { presidentOn, presidentTerms, type PresidentTerm } from '../president-terms.ts';
+import { readableDate } from '../readable-date.ts';
 import { nations, type SourceRecord } from './content.ts';
 
 export interface LawNation {
@@ -103,3 +104,52 @@ export function nationsCiting(key: string): LawNation[] {
 	return citingNations.get(key) ?? [];
 }
 
+
+let treatyNations: Map<string, string[]> | undefined;
+
+/**
+ * The nations whose own pages list a treaty, by id: a nation's list gives each
+ * treaty's address in the Oklahoma State University Tribal Treaties Database,
+ * which is the address the treaty's own record cites.
+ */
+export function nationsListingTreaty(record: SourceRecord): string[] {
+	if (!treatyNations) {
+		treatyNations = new Map();
+		for (const nation of nations()) {
+			if ((nation as { example?: boolean }).example) continue;
+			for (const treaty of nation.treaties ?? []) {
+				const link = treaty.kappler?.link;
+				if (!link) continue;
+				const listed = treatyNations.get(link) ?? [];
+				if (!listed.includes(nation.id)) treatyNations.set(link, [...listed, nation.id]);
+			}
+		}
+	}
+	return (record.original_link && treatyNations.get(record.original_link)) || (record.citation.URL && treatyNations.get(record.citation.URL)) || [];
+}
+
+/** A dated or worded fact, as Key facts lists it. */
+export interface TreatyFact {
+	field: 'ratified' | 'proclaimed';
+	label: string;
+	items: { text: string }[];
+}
+
+/**
+ * Whether a treaty was ratified and when it was proclaimed, as far as the
+ * records say: the dates in Kappler's headers (content/law/treaty-proclamations.yaml),
+ * else what the treaty's own record notes of the Tribal Treaties Database and
+ * of Kappler's list of ratified treaties. A treaty never ratified looked just
+ * like one in force. Nothing is said where the records say nothing.
+ */
+export function treatyStatus(notes: string | undefined, dates?: { ratified?: string; proclaimed?: string }): TreatyFact[] {
+	const facts: TreatyFact[] = [];
+	const ratified = dates?.ratified && readableDate(dates.ratified);
+	const proclaimed = dates?.proclaimed && readableDate(dates.proclaimed);
+	if (ratified) facts.push({ field: 'ratified', label: 'Ratified', items: [{ text: ratified }] });
+	if (proclaimed) facts.push({ field: 'proclaimed', label: 'Proclaimed', items: [{ text: proclaimed }] });
+	if (facts.length > 0) return facts;
+	if (/^Agreement, marked not ratified in the database\b/.test(notes ?? '')) return [{ field: 'ratified', label: 'Ratified', items: [{ text: 'Not ratified, by the Oklahoma State University Tribal Treaties Database' }] }];
+	if (/^Unratified treaty or related paper, not in Kappler's list of ratified treaties\b/.test(notes ?? '')) return [{ field: 'ratified', label: 'Ratified', items: [{ text: 'Not in Kappler’s list of ratified treaties' }] }];
+	return [];
+}

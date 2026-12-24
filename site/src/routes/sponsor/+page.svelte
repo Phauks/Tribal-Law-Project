@@ -193,7 +193,7 @@
 			</fieldset>
 			<button class="button give-button" type="submit" disabled={!giftsOpen}><Heart aria-hidden="true" />Sponsor</button>
 			<p class="gift-note">
-				{giftsOpen ? `Gifts go to ${receiver}.` : 'Who receives gifts, and the notice Nevada law requires, go here once chosen.'}
+				{giftsOpen ? `Gifts go to ${receiver}.` : 'Gifts are not open yet.'}
 			</p>
 		</form>
 	</section>

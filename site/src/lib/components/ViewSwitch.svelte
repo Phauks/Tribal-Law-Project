@@ -75,4 +75,14 @@
 	.view-button[aria-pressed='true'].labeled {
 		font-weight: var(--font-weight-bold);
 	}
+
+	/* Windows high contrast removes the color and the shadow that mark the view shown, so it takes the system's own selected colors. */
+	@media (forced-colors: active) {
+		.view-button[aria-pressed='true'] {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+			box-shadow: none;
+		}
+	}
 </style>

@@ -48,7 +48,7 @@ export interface TimelineEntry {
 	link?: string;
 	/** The nations the record is about, by id (the full timeline names them). */
 	nations?: string[];
-	/** A federal law that applies to every nation, shown for context on a nation's timeline. */
+	/** A federal law that applies to federally recognized nations in general, shown for context on a nation's timeline. */
 	context?: boolean;
 	/** The markers of the entry's sources on a page with a References list. */
 	citations?: CitationMark[];
@@ -229,11 +229,16 @@ export function countsByBar(points: { year: number; count: number }[], width: nu
 /** A row with more marks than this in the view is drawn as bars that count them. */
 export const mostMarks = 60;
 
+/** An entry's citation as it follows the title: after a comma, or after a space where it is only a court and year, as "Navajo Nation v. DOI (D. Ariz. 2019)" is. */
+export function citationAfterTitle(citation: string): string {
+	return citation.startsWith('(') ? ` ${citation}` : `, ${citation}`;
+}
+
 /** The citation a reader copies from an entry: its title, then its citation. */
 export function entryCitation(entry: TimelineEntry): string {
 	// A statute or order is listed beside its date without a year; a citation copied on its own needs one, as the Indigo Book cites session laws.
 	const citation = entry.citation && /^\d+ (Stat\.|Fed\. Reg\.) \d+$/.test(entry.citation) ? `${entry.citation} (${entry.date.slice(0, 4)})` : entry.citation;
-	return [entry.title, citation].filter(Boolean).join(', ');
+	return `${entry.title}${citation ? citationAfterTitle(citation) : ''}`;
 }
 
 /** One row of the timeline downloads. */
@@ -266,7 +271,7 @@ export function timelineRows(
 		kind: kindLabels[entry.kind],
 		title: entry.title,
 		citation: entry.citation ?? '',
-		detail: entry.detail ?? (entry.context ? 'Applies to every nation' : ''),
+		detail: entry.detail ?? (entry.context ? 'Applies to federally recognized nations' : ''),
 		nations: names(entry.nations),
 		link: address(entry.link)
 	}));
@@ -291,8 +296,8 @@ const csvColumns: TableColumn[] = [
 	{ key: 'nations', header: 'Nations' }
 ];
 
-/** The rows as CSV, with the title's link in a column of its own (src/lib/tables/table-definition.ts). */
-export function timelineCsv(rows: TimelineRow[]): string {
+/** The rows as CSV, with the title's link in a column of its own (src/lib/tables/table-definition.ts), made whole with `origin` where it is on this site. */
+export function timelineCsv(rows: TimelineRow[], origin = ''): string {
 	const tableRows: TableRow[] = rows.map((row, index) => ({
 		key: String(index),
 		cells: {
@@ -304,5 +309,5 @@ export function timelineCsv(rows: TimelineRow[]): string {
 			nations: { text: row.nations }
 		}
 	}));
-	return rowsToCsv(csvColumns, tableRows);
+	return rowsToCsv(csvColumns, tableRows, origin);
 }
