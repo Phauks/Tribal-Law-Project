@@ -240,16 +240,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 420 U.S. 395 (1975). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep420/usrep420395/usrep420395.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1974-057), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [environment, jurisdiction]
 tribes:
 - chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+- cocopah-tribe-of-arizona
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
     named_as: Chemehuevi Tribe of Indians
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 397). Same government under an older form of its name.
+  - nation: cocopah-tribe-of-arizona
+    named_as: Cocopah Tribe of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 397). One of the two nations that filed the complaint (n. 1).
+  not_linked:
+  - named_as: Navajo Indian Reservation
+    reason: Two of the six power plants stand on it (p. 397 n. 3), but the Navajo Nation was not a party and none of its rights was at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

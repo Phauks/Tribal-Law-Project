@@ -197,10 +197,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 406 U.S. 128 (1972). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep406/usrep406128/usrep406128.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1971-097), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, sovereign-immunity, land]
+tribes:
+- affiliated-ute-citizens-of-the-state-of-utah
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: affiliated-ute-citizens-of-the-state-of-utah
+    named_as: Affiliated Ute Citizens of the State of Utah
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 132). Formed in 1956 by the people the statute calls mixed-blood members of the Ute Indian Tribe. Counsel said the preferred term is terminated Utes (p. 133 n. 3).
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Ute Indian Tribe of the Uintah and Ouray Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 133). Not a party. The Act divided the Tribe's assets.
+  not_linked:
+  - named_as: Southern Ute Tribe
+    reason: Mentioned only for its share of an earlier settlement (p. 134 n. 4).
+  - named_as: Menominee, Klamath, Alabama and Coushatta, Paiute, Wyandotte, Peoria, Ottawa, Catawba and Ponca
+    reason: Named only in a list of other termination statutes (p. 133 n. 1).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

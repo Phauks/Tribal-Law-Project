@@ -179,16 +179,56 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 463 U.S. 545 (1983). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep463/usrep463545/usrep463545.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1982-150), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [environment, jurisdiction]
 tribes:
 - san-carlos-apache-tribe-of-the-san-carlos-reservation
+- navajo-nation
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- crow-tribe-of-montana
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+- fort-mcdowell-yavapai-nation
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: san-carlos-apache-tribe-of-the-san-carlos-reservation
     named_as: San Carlos Apache Tribe of Arizona
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 545). Lead respondent in No. 81-2147; quotation is the printed caption.
+  - nation: navajo-nation
+    named_as: Navajo Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 568). Respondent; Arizona et al. v. Navajo Tribe of Indians et al. was decided together with No. 81-2147 (p. 545). The quotation is from its brief, as quoted by the Court.
+  - nation: northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+    named_as: Northern Cheyenne Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 553). Lead respondent in No. 81-2188.
+  - nation: crow-tribe-of-montana
+    named_as: Crow Tribe of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 546). Named as a respondent only in the list of counsel in the official report.
+  - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+    named_as: Assiniboine and Sioux Tribes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 546), though which nation of today is meant is likely rather than certain. Respondents in No. 81-2188 (also p. 565, n. 16). The opinion does not name the reservation; "Assiniboine and Sioux Tribes" is the legal name of the Tribes of the Fort Peck Reservation in Montana.
+  - nation: salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+    named_as: Salt River Pima-Maricopa Indian Community
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 546). Named as a respondent only in the list of counsel in the official report.
+  - nation: fort-mcdowell-yavapai-nation
+    named_as: Ft. McDowell Mohave-Apache Indian Community
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 546). Named as a respondent only in the list of counsel. This is the former name of the Fort McDowell Yavapai Nation.
+  - nation: blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+    named_as: Blackfeet Indian Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 571), though which nation of today is meant is likely rather than certain. Its motions to suspend or dismiss the proceedings about its water rights were denied, and its papers were accepted as an amicus brief (n. 22, pp. 571-572).
+  not_linked:
+  - named_as: White Mountain Apache Tribe
+    reason: Named only in a footnote denying its motion for leave to seek dismissal and accepting its papers as an amicus brief (n. 22, pp. 571-572); the report does not say that it was a party.
+  - named_as: San Carlos Apache Indian Tribe et al.
+    reason: The list of counsel says one brief was filed for San Carlos "et al." but does not name the other Tribes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

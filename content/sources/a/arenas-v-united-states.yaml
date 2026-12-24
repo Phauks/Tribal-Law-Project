@@ -110,10 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 322 U.S. 419 (1944). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep322/usrep322419/usrep322419.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1943-122), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+    named_as: Agua Caliente or Palm Springs Band
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 420). The case is about allotting the Palm Springs Reservation; the Band was not a party. Today's Agua Caliente Band of Cahuilla Indians.
+  not_linked:
+  - named_as: Mission Indians of California
+    reason: The 1891 and 1917 Acts covered many bands, but only the Palm Springs Reservation was at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

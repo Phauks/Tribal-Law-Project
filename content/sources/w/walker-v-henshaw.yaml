@@ -108,10 +108,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 83 U.S. (16 Wall. 436) 436 (1873). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep083/usrep083436/usrep083436.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1872-133), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- shawnee-tribe
+- wyandotte-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shawnee-tribe
+    named_as: the Shawnee nation; the Shawnee tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 443). The Shawnees in Kansas, today the Shawnee Tribe. The 1854 treaty also kept land for absent Shawnees, whose people are today in the Absentee-Shawnee Tribe.
+  - nation: wyandotte-nation
+    named_as: the Wyandotte nation of Indians; the Wyandottes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 441). The Wyandots who moved from Ohio to Kansas in the 1840s, today the Wyandotte Nation in Oklahoma; some of their people stayed in Kansas.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

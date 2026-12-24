@@ -110,10 +110,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 197 U.S. 488 (1905). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep197/usrep197488/usrep197488.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1904-102), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, citizenship, jurisdiction]
+tribes:
+- kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
+    named_as: Kickapoo tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 489). The sale was in Brown County, Kansas, and the opinion relies on the 1862 treaty with the Kickapoos of Kansas.
+  not_linked:
+  - named_as: Cherokees, Creeks, Choctaws, Chickasaws and Seminoles
+    reason: Named only in a quoted 1893 allotment law given as an example of federal policy.
+  - named_as: Pottawatomie Indians
+    reason: Named only for a similar clause in their 1862 treaty.
+  - named_as: Shawnees
+    reason: Named only in a quotation from The Kansas Indians.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

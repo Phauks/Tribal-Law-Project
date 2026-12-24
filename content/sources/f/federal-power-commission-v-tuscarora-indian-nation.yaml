@@ -176,13 +176,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 362 U.S. 99 (1960). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep362/usrep362099/usrep362099.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1959-045), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, environment]
+tribes:
+- tuscarora-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: tuscarora-nation
+    named_as: Tuscarora Indian Nation
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 99). The Nation on the reservation near Lewiston, New York, not any of the Tuscarora groups in North Carolina: the opinion traces its removal from North Carolina and its 1804 land purchase in Niagara County (pp. 105-106, 133-134).'
   not_linked:
-  - named_as: Tuscarora Indian Nation
-    reason: More than one of today's nations shares this name (cherokee-indians-of-hoke-county-inc, hatteras-tuscarora-indians, tuscarora-indian-tribe-drowning-creek-reservation, tuscarora-nation, tuscarora-nation-east-of-the-mountains, tuscarora-nation-of-indians-of-the-carolinas and 1 more); which the case concerns has not been checked.
+  - named_as: Senecas
+    reason: Named only in the history of who held the land before the Tuscarora Nation bought it (p. 121 n. 18).
+  - named_as: Oneidas
+    reason: Named only because the Tuscaroras once lived with them in central New York.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 147 U.S. 640 (1893). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep147/usrep147640/usrep147640.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1892-107), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Sioux Indian (Thomas K. West)
+    reason: The court below found that West was "a Sioux Indian" who had left his tribal relations and taken a homestead in Moody County, Dakota Territory. The report does not name his band or nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

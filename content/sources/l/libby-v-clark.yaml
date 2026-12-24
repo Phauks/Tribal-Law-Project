@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 118 U.S. 250 (1886). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep118/usrep118250/usrep118250.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1885-261), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- ottawa-tribe-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: ottawa-tribe-of-oklahoma
+    named_as: Ottawa Indians of Blanchard's Fork and Roche de Boeuf
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 251). The treaty of June 24, 1862 is construed. William Hurr, whose land was at issue, was a chief of the tribe. The treaty provided for the tribal relation to end after five years; the same people are today the Ottawa Tribe of Oklahoma.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -105,10 +105,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 250 U.S. 590 (1919). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep250/usrep250590/usrep250590.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1919-010), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw and Chickasaw tribes of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 590). The opinion does not say which of the two Nations enrolled each decedent.
+  - nation: the-chickasaw-nation
+    named_as: Choctaw and Chickasaw tribes of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 590). The opinion does not say which of the two Nations enrolled each decedent.
+  not_linked:
+  - named_as: Pottawatomie Indians
+    reason: Named only in discussing earlier cases on an 1832 treaty.
+  - named_as: Chippewa Indians
+    reason: Named only in discussing Jones v. Meehan.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

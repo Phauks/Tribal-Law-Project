@@ -114,10 +114,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 319 U.S. 474 (1943). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep319/usrep319474/usrep319474.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1942-135), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
+tribes:
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: white-earth-band
+    named_as: Indian reservation in Mahnomen County, Minnesota
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 475), though which nation of today is meant is likely rather than certain. The opinion does not name the nation or the reservation. The county, the Nelson Act and the Clapp Amendments point to the White Earth Reservation. The Band was not a party. Confirm from the lower-court opinion, 131 F.2d 936, before linking.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

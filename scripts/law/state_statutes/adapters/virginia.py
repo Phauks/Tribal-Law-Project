@@ -26,7 +26,7 @@ class Virginia(State):
     CODE_NAME = 'Code of Virginia'
     CODE_SHORT = 'Va. Code Ann.'
     AUTHOR = 'Virginia General Assembly'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'code-of-virginia'
     SOURCE_NOTE = "Text read from the Virginia Division of Legislative Systems' page for the section in the Code of Virginia (law.lis.virginia.gov) on Nov. 27, 2026."

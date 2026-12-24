@@ -104,8 +104,8 @@ I received the papers listed in section 1 on ______ (date).
 
 These notes are not part of the form. They explain where each part came from.
 
-- **What the three forms share.** All three list the documents, require an adult non-party server, use a penalty-of-perjury declaration, and record personal delivery, the date and time, the place and the server's signature (comparison of the forms listed under Court forms compared, read Nov. 23, 2026).
-- **Who serves.** Lummi says "The server must be a nonparty who is over the age of 18" and that a "paid process server is not required." Puyallup says papers "must be served by someone who is not a party to the case."
+- **What the three forms share.** All three list the documents, require a non-party to serve the first papers, use a penalty-of-perjury declaration, and record personal delivery, the date, the place and the server's signature; two record the time (comparison of the forms listed under Court forms compared, read Nov. 23, 2026).
+- **Who serves.** Lummi says "The server must be a nonparty who is over the age of 18" and that a "paid process server is not required." Puyallup says a summons, notice of hearing or petition "must be served by someone who is not a party to the case," and lets a party serve other papers.
 - **Mail and email.** Little River Band and Puyallup allow certified mail and email in some cases; Little River Band accepts email service "if all parties agree." The model marks each method as allowed only where the court's rules allow it.
 - **Acknowledgment.** Little River Band accepts a "Written acknowledgement of receipt of a summons & copy of complaint, dated and signed." The model includes one.
-- **Failed service.** None of the three forms records a failed attempt. The model adds that box so the court can order another method; this is the project's choice.
+- **Failed service.** Little River Band's form is a "certificate of service/nonservice" with a box for a server who tried and could not serve. The model includes one so the court can order another method.

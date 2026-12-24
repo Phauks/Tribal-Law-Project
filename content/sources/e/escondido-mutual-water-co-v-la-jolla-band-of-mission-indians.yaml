@@ -168,13 +168,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 466 U.S. 765 (1984). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep466/usrep466765/usrep466765.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1983-095), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, land]
+tribes:
+- la-jolla-band-of-luiseno-indians
+- rincon-band-of-luiseno-indians
+- san-pasqual-band-of-diegueno-mission-indians-of-california
+- pala-band-of-mission-indians
+- pauma-band-of-luiseno-mission-indians-of-the-pauma-and-yuima-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: La Jolla Band of Mission Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: la-jolla-band-of-luiseno-indians
+    named_as: La Jolla Band of Mission Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 767-768). Lead respondent. Its reservation holds the diversion point and part of the canal. It is now the La Jolla Band of Luiseno Indians.
+  - nation: rincon-band-of-luiseno-indians
+    named_as: Rincon Band of Mission Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 767-768). Respondent. The canal and the Rincon powerhouse are on its reservation. It is now the Rincon Band of Luiseno Indians.
+  - nation: san-pasqual-band-of-diegueno-mission-indians-of-california
+    named_as: San Pasqual Band
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 769). Respondent. The canal crosses its reservation. The opinion prints the name in the plural, "San Pasqual Bands of Mission Indians" (p. 768).
+  - nation: pala-band-of-mission-indians
+    named_as: Pala Band
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 769). Respondent. No project works are on its reservation.
+  - nation: pauma-band-of-luiseno-mission-indians-of-the-pauma-and-yuima-reservation
+    named_as: Pauma Band
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 769). Respondent. It also has jurisdiction over the Yuima lands (n. 2, p. 768). No project works are on its reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

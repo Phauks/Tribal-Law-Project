@@ -181,13 +181,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 502 U.S. 251 (1992). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep502/usrep502251/usrep502251.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1991-021), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Confederated Tribes and Bands of the Yakima Indian Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 251). Now spelled Yakama. The Nation was respondent in No. 90-408 and petitioner in No. 90-577.
   not_linked:
-  - named_as: Bands of the Yakima Indian Nation
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Mashantucket Pequot Tribe
+    reason: It joined a friend-of-the-court brief only (p. 253, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

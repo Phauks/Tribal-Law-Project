@@ -20,6 +20,7 @@
  * once and kept only as SHA-256 hashes. Each works once.
  */
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
+import { clearWrongSecondSteps, recordWrongSecondStep, secondStepPausedUntil } from './accounts.ts';
 import { now } from './identifiers.ts';
 import { sha256Hex } from '#lib/hex-digest.ts';
 
@@ -369,12 +370,15 @@ export type SecondStepResult =
 	| { outcome: 'accepted'; usedBackupCode: boolean; backupCodesLeft: number }
 	| { outcome: 'wrong' }
 	| { outcome: 'too-many' }
+	| { outcome: 'paused'; until: string }
 	| { outcome: 'unavailable' };
 
 /**
  * Checks the code typed at the second step: a code from the app, or a backup
  * code. A right one completes the sign-in; after five wrong ones the
- * session is ended and the person starts again.
+ * session is ended and the person starts again. Wrong ones are also counted
+ * for the account, and after ten in a row the second step pauses
+ * (src/lib/server/accounts.ts, recordWrongSecondStep).
  */
 export async function trySecondStep(
 	database: D1Database,
@@ -389,6 +393,8 @@ export async function trySecondStep(
 		.bind(accountIdentifier)
 		.first<{ stored: string | null; lastStep: number | null }>();
 	if (!row?.stored) return { outcome: 'unavailable' };
+	const pausedUntil = await secondStepPausedUntil(database, accountIdentifier, time);
+	if (pausedUntil) return { outcome: 'paused', until: pausedUntil };
 
 	const digits = typed.replace(/\s+/g, '');
 	let accepted = false;
@@ -433,10 +439,12 @@ export async function trySecondStep(
 			.prepare("UPDATE sessions SET second_step = 'done', wrong_second_steps = 0 WHERE token_hash = ?")
 			.bind(sessionHash)
 			.run();
+		await clearWrongSecondSteps(database, accountIdentifier);
 		const { backupCodesLeft } = await twoStepState(database, accountIdentifier);
 		return { outcome: 'accepted', usedBackupCode, backupCodesLeft };
 	}
 
+	await recordWrongSecondStep(database, accountIdentifier, time);
 	const counted = await database
 		.prepare('UPDATE sessions SET wrong_second_steps = wrong_second_steps + 1 WHERE token_hash = ? RETURNING wrong_second_steps AS wrong')
 		.bind(sessionHash)

@@ -810,7 +810,7 @@ export interface NationCase {
 }
 
 /** A match the case-gathering scripts made by name alone, which nobody has checked against the opinion yet. */
-const matchedByScript = /^Matched by the script\b/;
+const matchedByScript = /^Matched by (the script|an AI reader)\b/;
 
 /**
  * The decisions of one lawsuit share a caption, apart from small differences

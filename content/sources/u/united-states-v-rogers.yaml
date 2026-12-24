@@ -108,10 +108,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 45 U.S. (4 How. 567) 567 (1846). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep045/usrep045567/usrep045567.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1846-041), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, citizenship]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Cherokee tribe; the Cherokee nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 572). The Cherokee Nation in its country west of Arkansas.
+  not_linked:
+  - named_as: the Osage tribe of Indians
+    reason: Named only to describe a boundary of the Indian country in the indictment (p. 567).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

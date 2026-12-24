@@ -50,6 +50,13 @@
 			{#if data.welcome}You can also skip this and <a href="/workspace">go to the workspace</a>.{/if}
 		</p>
 	</div>
+{:else if data.chooseAgain}
+	<div class="notice" role="status">
+		<p>
+			You are signed in. A password chosen in another browser is not saved, so choose it here. You can also skip this and
+			<a href={data.returnTo}>continue</a>.
+		</p>
+	</div>
 {:else if data.welcome}
 	<div class="notice" role="status">
 		<p>

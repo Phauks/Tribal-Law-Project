@@ -111,22 +111,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 174 U.S. 445 (1899). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep174/usrep174445/usrep174445.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1898-156), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [citizenship, government, jurisdiction]
 tribes:
 - cherokee-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 469). The Cherokee Nation in Indian Territory, in No. 423 and many other appeals.
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 472). The Choctaw Nation in Indian Territory, appellant in No. 453.
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 473). The Muskogee or Creek Nation in Indian Territory, appellee in No. 461.
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 473). The Chickasaw Nation in Indian Territory, appellant in No. 496.
   not_linked:
-  - named_as: Choctaw Nation
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
-  - named_as: Creek Nation
-    reason: More than one of today's nations shares this name (apalachicola-band-of-creek-indians, beaver-creek-indians, berry-creek-rancheria-of-maidu-indians-of-california, birch-creek-tribe, cache-creek-rancheria, cher-o-creek-intratribal-indians and 19 more); which the case concerns has not been checked.
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
+  - named_as: Seminole Nation
+    reason: One of the Five Tribes the acts of Congress covered, but no case in this group was brought by or against it.
+  - named_as: Eastern Band of Cherokee Indians
+    reason: Named only in the title of an earlier case the trial judge relied on (page 471).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

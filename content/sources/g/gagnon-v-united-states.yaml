@@ -109,10 +109,13 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 193 U.S. 451 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep193/usrep193451/usrep193451.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-167), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: the defendant tribes
+    reason: The report says only that "Indians belonging to the defendant tribes" took the horses and cattle; it never names the tribes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

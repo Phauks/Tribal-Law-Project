@@ -109,13 +109,59 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 246 U.S. 214 (1918). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep246/usrep246214/usrep246214.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1917-072), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, government]
+tribes:
+- white-earth-band
+- leech-lake-band
+- mille-lacs-band
+- fond-du-lac-band
+- bois-forte-band
+- grand-portage-band
+- red-lake-band-of-chippewa-indians
+- minnesota-chippewa-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Chippewa Tribe of Indians
-    reason: More than one of today's nations shares this name (bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation, burt-lake-band-of-ottawa-and-chippewa-indians, chippewa-cree-indians-of-the-rocky-boys-reservation, christian-pembina-chippewa-indians, grand-traverse-band-of-ottawa-and-chippewa-indians, kah-bay-kah-nong and 15 more); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: white-earth-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: leech-lake-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: mille-lacs-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: fond-du-lac-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: bois-forte-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: grand-portage-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 215), though which nation of today is meant is likely rather than certain. The fund came from the act of January 14, 1889, for all the Chippewa Indians in Minnesota; the bands named here are today's Chippewa nations in the State. The opinion names no band.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

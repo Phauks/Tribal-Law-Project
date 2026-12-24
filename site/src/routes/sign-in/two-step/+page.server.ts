@@ -53,6 +53,10 @@ export const actions: Actions = {
 			clearSessionCookie(cookies);
 			return fail(429, { problem: 'Too many wrong codes, so this sign-in has ended. Sign in again to try once more.', ended: true });
 		}
+		if (result.outcome === 'paused') {
+			const minutes = Math.max(1, Math.ceil((Date.parse(result.until) - Date.now()) / 60_000));
+			return again(`There were too many wrong codes for your account, so this step is paused. Try again in ${minutes === 1 ? 'a minute' : `${minutes} minutes`}.`, 429);
+		}
 		if (result.outcome === 'unavailable') {
 			return again('Two-step sign-in is not set up for this account any more. Sign in again.');
 		}

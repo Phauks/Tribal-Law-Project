@@ -105,14 +105,18 @@ notes: >-
 tribes:
 - fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
-    named_as: Fort Belknap Indian Reservation
+    named_as: Gros Ventre and Assiniboine bands or tribes of Indians
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 565). The Fort Belknap Reservation; the United States sued on the Indians' behalf.
+  not_linked:
+  - named_as: Piegan, Blood, Blackfoot and River Crow Indians
+    reason: Named only as peoples who shared the larger 1874 reserve; the water rights at issue were those of the Fort Belknap Reservation.
 case_box:
   background: |-
-    Under an agreement of May 1888, the Gros Ventre and other bands ceded a large tract in northern Montana and kept the smaller Fort Belknap Reservation along the Milk River [@winters-v-united-states, pp. 575-576]. The land was arid and nearly worthless without irrigation, and the agreement made no reservation of the water. Settlers and irrigation companies upstream then built dams and diverted the river, and the United States sued to keep the water flowing to the reservation [@winters-v-united-states, pp. 565-566].
+    Under an agreement of May 1888, the Gros Ventre and other bands ceded a large tract in northern Montana and kept the smaller Fort Belknap Reservation along the Milk River [@winters-v-united-states, pp. 565, 567-568, 575-576]. The land was arid and nearly worthless without irrigation, and the agreement did not mention rights to the water. Settlers and irrigation companies upstream then built dams and diverted the river, and the United States sued to keep the water flowing to the reservation [@winters-v-united-states, pp. 565-568].
   question: |-
     Did the agreement creating the Fort Belknap Reservation impliedly reserve water from the Milk River for the reservation, as against later upstream settlers?
   holding: |-

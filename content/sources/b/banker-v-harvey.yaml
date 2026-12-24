@@ -110,10 +110,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 181 U.S. 481 (1901). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep181/usrep181481/usrep181481.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1900-186), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Mission Indians
+    reason: The opinion says only "Mission Indians, so called" living on the Warner's ranch land (Agua Caliente and Valle de San José) and names no nation. The people of that place are generally understood to be Cupeño, whose descendants are in more than one of today's nations, but that comes from outside the opinion. This is not the Agua Caliente Band of Cahuilla Indians of Palm Springs.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -33,7 +33,7 @@ class Delaware(State):
     CODE_SHORT = 'Del. Code Ann.'
     CODE_TITLE = 'Delaware Code'
     AUTHOR = 'Delaware General Assembly'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'delaware-code'
     SOURCE_NOTE = "Text read from the Delaware Legislative Council's page for the section's chapter in the Delaware Code (delcode.delaware.gov) on Nov. 27, 2026."
