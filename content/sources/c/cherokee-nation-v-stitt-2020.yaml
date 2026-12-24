@@ -2,7 +2,10 @@ key: cherokee-nation-v-stitt-2020
 kind: federal-case
 citation:
   type: legal_case
-  title: The Cherokee Nation et al. v. Stitt
+  title: Cherokee Nation v. Stitt
+  container-title: F. Supp. 3d
+  volume: '475'
+  page: '1277'
   authority: U.S. District Court, W.D. Oklahoma
   number: CIV-19-1198-D
   issued:
@@ -22,9 +25,20 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20261121071819/https://nill.narf.org/bulletins/federal/documents/cherokee_v_stitt.html
   captured: '2026-11-21'
+file:
+  storage_key: westlaw/cherokee-nation-v-stitt-2020-westlaw.pdf
+  checksum: 33727c80a971e5f76dcc0c8f123b2cd3ee909f1b6d5d479ce70caea2686c6f82
+  media_type: application/pdf
+  bytes: 227227
 history:
   status: live
   last_checked: '2026-11-21'
+citator:
+  service: keycite
+  result: no-negative-treatment
+  detail: >-
+    No flag printed. History: motion to certify appeal granted, 2020 WL 5665799 (W.D. Okla. Sept. 23, 2020); earlier order in the same case, 2020 WL 963380 (W.D. Okla. Feb. 27, 2020). Related: Wichita & Affiliated Tribes v. Stitt, 658 F. Supp. 3d 1043 (W.D. Okla. 2023), aff'd in part, rev'd in part and remanded, 2026 WL 1805130 (10th Cir. June 23, 2026).
+  checked: '2026-11-22'
 rights:
   status: no-permission-needed
   basis: fact-only
@@ -38,7 +52,8 @@ jurisdictions:
 topics:
 - gaming
 - tribal-state-compact
-- good-faith-negotiation
+annotation: >-
+  A federal district court read the renewal clause in the gaming compacts that nine Native nations made on Oklahoma's statutory model. The Governor said the compacts ended on January 1, 2020. The court held that they renewed for 15 years because a state agency had licensed racetracks to run electronic games after the compacts took effect, which was a "governmental action of the state" in the ordinary sense of those words (at 1281-83). It applied federal common law of contracts, following the Tenth Circuit (at 1281). It also held that a request to renegotiate exclusivity fees is separate from renewal, and that a demand to reopen the whole compact did not invoke the narrower reopening clause (at 1282 n.4). The opinion is short and decides one clause. It is useful for anyone drafting the term, renewal and reopening clauses of an agreement between governments, and as an example of a contract dispute between nations and a state settled by the plain text. It says nothing on the compacts' arbitration clause.
 access:
   open: true
   pull_from:
@@ -46,10 +61,8 @@ access:
   note: Free copy at the original link.
 found_in:
 - 2026-11-21-gaming-compacts-and-ordinances
-notes: Cherokee Nation v. Stitt, No. CIV-19-1198-D, 2020 WL 4340549 (W.D. Okla. July 28, 2020). On partial summary
-  judgment, the court found the 2004 Oklahoma model compacts automatically renewed for a further 15-year term on
-  January 1, 2020 under Part 15(B), rejecting the Governor's position that they expired. Read on the original link.
-  Citator check (KeyCite) pending; see the project's Westlaw list.
+notes: >-
+  Cherokee Nation v. Stitt, 475 F. Supp. 3d 1277 (W.D. Okla. July 28, 2020). On partial summary judgment, the court found the 2004 Oklahoma model compacts automatically renewed for a further 15-year term on January 1, 2020 under Part 15(B), rejecting the Governor's position that they expired. The judgment is partial and limited to renewal: a request to renegotiate exclusivity fees is separate from renewal (at 1282 n.4). Read in full in the Westlaw print, Dec. 23, 2026. KeyCite printed Nov. 22, 2026; see the citator entry.
 tribes:
 - cherokee-nation
 - the-chickasaw-nation

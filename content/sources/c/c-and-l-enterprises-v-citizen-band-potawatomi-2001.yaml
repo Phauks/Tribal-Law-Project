@@ -14,6 +14,17 @@ citation:
   page: '411'
   accessed:
     date-parts: [[2026, 11, 21]]
+caption:
+  printed: "C & L ENTERPRISES, INC. v. CITIZEN BAND POTAWATOMI INDIAN TRIBE OF OKLAHOMA"
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep532/usrep532411/usrep532411.pdf
+  checked: '2026-12-23'
+opinions:
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep532/usrep532411/usrep532411.pdf
+  checked: '2026-12-23'
+  list:
+  - kind: majority
+    justice: "Ruth Bader Ginsburg"
+    page: 414
 original_link: https://www.law.cornell.edu/supct/html/00-292.ZS.html
 retrieved: 2026-11-21
 archives:
@@ -29,6 +40,23 @@ court_dates:
   printed: "Argued March 19, 2001—Decided April 30, 2001"
   source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep532/usrep532411/usrep532411.pdf
   checked: '2026-11-23'
+supreme_court:
+  court: Rehnquist Court
+  natural_court: Rehnquist Court (1994-2005)
+  decision_type: majority opinion
+  vote: {majority: 9, minority: 0}
+  justices:
+  - {name: "William H. Rehnquist", vote: majority}
+  - {name: "John Paul Stevens", vote: majority}
+  - {name: "Sandra Day O'Connor", vote: majority}
+  - {name: "Antonin Scalia", vote: majority}
+  - {name: "Anthony M. Kennedy", vote: majority}
+  - {name: "David H. Souter", vote: majority}
+  - {name: "Clarence Thomas", vote: majority}
+  - {name: "Ruth Bader Ginsburg", vote: majority, opinion: majority}
+  - {name: "Stephen G. Breyer", vote: majority}
+  source: https://api.oyez.org/cases/2000/00-292
+  checked: '2026-12-23'
 courtlistener:
   cluster: 118423
   citation: "532 U.S. 411"
@@ -155,39 +183,17 @@ methods: [arbitration]
 topics: [tribal-sovereign-immunity, waiver, enforcement, tribal-state-forum, landmark-case,
   intersection]
 annotation: >-
-  C & L Enterprises, 532 U.S. 411 (decided Apr. 30, 2001), held that "by the clear
-  import of the arbitration clause, the Tribe is amenable to a state-court suit to
-  enforce an arbitral award" (532 U.S. at 414, 121 S. Ct. at 1592). The building
-  was commercial and the land "off-reservation, nontrust property" (id.). The Court
-  restated that "to relinquish its immunity, a tribe's waiver must be 'clear'" (id.
-  at 418, 121 S. Ct. at 1594, citing Oklahoma Tax Comm'n v. Citizen Band Potawatomi,
-  498 U.S. 505, 509 (1991)). It found the waiver in the Tribe's own form contract:
-  an arbitration clause, American Arbitration Association rules under which an award
-  "may be entered in any federal or state court having jurisdiction thereof" (id.
-  at 419), and a choice of Oklahoma law, which had adopted the Uniform Arbitration
-  Act (id. at 419-20). (project analysis) This is the key intersection case for
-  the project: a model Tribal ADR code and its commentary should tell Tribal contracting
-  officers that agreeing to arbitration plus a court-enforcement clause can itself
-  be a waiver, and should offer model clauses that state the scope of any waiver
-  and the enforcing forum (e.g., Tribal court) expressly.
+  A unanimous Supreme Court held that the Citizen Potawatomi Nation waived its immunity from a state suit to enforce an arbitration award. The contract, a construction form the Nation proposed, called for binding arbitration, allowed judgment "in any court having jurisdiction thereof," adopted American Arbitration Association rules, and chose Oklahoma law (at 414-15). A waiver must be clear (at 418), but it need not name sovereign immunity (at 420-21). Justice Ginsburg's opinion builds the waiver from all four terms together. The choice of Oklahoma law supplied the court, because the state's arbitration act names its own courts (at 419-20). The holding is therefore narrower than the common summary that an arbitration clause waives immunity. It concerns a suit to enforce an award, and it does not rule on a clause that is silent about courts. The Court also declined to decide whether the people who signed had authority to bind the Nation (at 423 n.6). That question matters to any nation whose law says who may waive immunity. (project analysis)
 access:
   open: true
   pull_from: [free-web, westlaw]
   note: >-
-    Opinion text also at https://www.law.cornell.edu/supremecourt/text/532/411. Pinpoints
-    were checked against a Westlaw copy and a Supreme Court Reporter copy that the
-    lead author pulled on 2026-11-20 (532
-    U.S. 411, 121 S. Ct. 1589, 149 L. Ed. 2d 623). The copy is kept privately for the
-    project and is not redistributed. Still to do: KeyCite for later cases on Tribal
-    arbitration waivers.
+    Opinion text also at https://www.law.cornell.edu/supremecourt/text/532/411. Read in full, Dec. 23, 2026, in a Supreme Court Reporter copy (532 U.S. 411, 121 S. Ct. 1589, 149 L. Ed. 2d 623); page cites checked against the official report. The copy is kept privately for the project and is not redistributed.
 found_in:
 - 2026-11-21-united-states-dispute-resolution
 - 2026-11-21-legal-history-and-key-cases
 notes: >-
-  Read on the original page. Citator check not yet run. Legal history session (2026-11-21): Full
-  citation: 532 U.S. 411 (2001). Official report scan or slip opinion:
-  https://tile.loc.gov/storage-services/service/ll/usrep/usrep532/usrep532411/usrep532411.pdf.
-  Citator check (KeyCite) pending; see research/pull-lists/2026-11-21-legal-history-westlaw.md.
+  Full citation: 532 U.S. 411 (2001). Official report: https://tile.loc.gov/storage-services/service/ll/usrep/usrep532/usrep532411/usrep532411.pdf. The opinion itself calls the party the Citizen Potawatomi Nation (at 414). The award was $25,400 plus fees and costs (at 416). The Court did not decide whether the signers had authority or whether 25 U.S.C. § 81 voided the contract (at 423 n.6). No citator result is recorded.
 tribes:
 - citizen-potawatomi-nation
 nations_in_case:
