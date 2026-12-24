@@ -3,8 +3,8 @@
  * the records we have"). The watch Worker cannot read content/ while it
  * runs, so its build makes an index of known identifiers from the records
  * (./known-build.ts, written by site/watch/make-known-identifiers.ts) and
- * bundles it. Workers Builds rebuilds the Worker when the records change. The
- * index is never served.
+ * the Worker carries it (./known-pack.ts). Workers Builds rebuilds the Worker
+ * when the records change. The index is never served.
  *
  * A candidate whose identifier or file hash is already known is closed as
  * "already have it" without a person seeing it. One whose link is known but
@@ -27,11 +27,8 @@ export interface KnownSource {
 	checksum?: string;
 	/** A Federal Register document number, such as "2022-01789", from citation.number. */
 	federalRegisterNumber?: string;
-	/** U.S. Reports or another reporter, as "volume reporter page". */
-	reporter?: string;
 	/** A Code of Federal Regulations part or section, as regulationKey writes it. */
 	regulation?: string;
-	nations?: string[];
 }
 
 export interface KnownHistory {

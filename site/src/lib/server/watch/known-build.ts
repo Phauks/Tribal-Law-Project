@@ -2,8 +2,8 @@
  * Makes the source watch's index of known identifiers while the watch
  * Worker is built (./known.ts; docs/source-watch.md, "Dedupe against the
  * records we have"). site/watch/make-known-identifiers.ts writes it to
- * site/watch/known-identifiers.json, which the Worker bundles. It is kept out
- * of the website's own bundle, where it would add about 700 KB compressed.
+ * site/watch/known-identifiers.bin (./known-pack.ts), which the Worker
+ * carries. It is kept out of the website's own bundle, for its size.
  *
  * File hashes are cut to their first 20 hexadecimal characters (80 bits),
  * which keeps the index small; two different files sharing
@@ -21,7 +21,6 @@ export function knownIdentifiersBuild(madeAt = new Date()): KnownIdentifiers {
 		const link = record.original_link ?? record.citation.URL;
 		const number = record.citation.number && /federal register|fr doc/i.test(`${record.citation['container-title'] ?? ''} ${record.citation.number}`) ? normalizeFederalRegisterNumber(record.citation.number) : undefined;
 		const regulation = regulationOfCitation(record.citation as Parameters<typeof regulationOfCitation>[0]);
-		const reporter = record.citation.volume && record.citation.page && record.citation['container-title-short'] ? `${record.citation.volume} ${record.citation['container-title-short']} ${record.citation.page}` : undefined;
 		known.push({
 			key: record.key,
 			kind: record.kind,
@@ -29,9 +28,7 @@ export function knownIdentifiersBuild(madeAt = new Date()): KnownIdentifiers {
 			...(link && normalizeLink(link) ? { link: normalizeLink(link) } : {}),
 			...(withFile.file?.checksum ? { checksum: shortHash(withFile.file.checksum) } : {}),
 			...(number ? { federalRegisterNumber: number } : {}),
-			...(reporter ? { reporter } : {}),
-			...(regulation ? { regulation } : {}),
-			...(record.tribes?.length ? { nations: record.tribes } : {})
+			...(regulation ? { regulation } : {})
 		});
 	}
 	const histories = documentHistories().map((history) => ({

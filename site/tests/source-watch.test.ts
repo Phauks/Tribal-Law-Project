@@ -10,6 +10,7 @@ import { mainText, readFeed, readSitemap, shortDifference } from '../src/lib/ser
 import { checkPage, type PageTexts } from '../src/lib/server/watch/drivers/page.ts';
 import { newDeskState, reportAnswer, takeTicket } from '../src/lib/server/watch/host-desk.ts';
 import { emptyKnownIdentifiers, lookupFor, matchKnown, nationsNamedIn, normalizeFederalRegisterNumber, normalizeLink, shortHash, type KnownIdentifiers } from '../src/lib/server/watch/known.ts';
+import { packKnownIdentifiers, unpackKnownIdentifiers } from '../src/lib/server/watch/known-pack.ts';
 import { costMicrodollars, dollars } from '../src/lib/server/watch/model-prices.ts';
 import { outcomeOf } from '../src/lib/server/watch/model-triage.ts';
 import { ComeBackLater, NotAllowed, politeFetch, type Desks } from '../src/lib/server/watch/polite-fetch.ts';
@@ -144,6 +145,13 @@ const index: KnownIdentifiers = {
 
 describe('matching against known records', () => {
 	const lookup = lookupFor(index);
+
+	it('packs the index into bytes, in parts, and unpacks the same index', () => {
+		const many = { ...index, sources: Array.from({ length: 12_001 }, (_, place) => ({ key: `source-${place}`, kind: 'web-page', title: `Diné “law” § ${place}` })) };
+		const packed = packKnownIdentifiers(many);
+		expect(unpackKnownIdentifiers(packed.buffer as ArrayBuffer)).toEqual(many);
+		expect(packed.length).toBeLessThan(JSON.stringify(many).length / 4);
+	});
 
 	it('normalizes links and Federal Register numbers', () => {
 		expect(normalizeLink('http://WWW.Example.gov/a/#part')).toBe('https://example.gov/a');
@@ -395,7 +403,7 @@ describe('a whole run', () => {
 			database,
 			bucket,
 			desks: openDesks,
-			known: async () => index,
+			known: async () => lookupFor(index),
 			modelAvailable: false,
 			fetcher: async (address) => {
 				fetched.push(String(address));
@@ -415,7 +423,7 @@ describe('a whole run', () => {
 		expect((await latestRuns(database))[0]).toMatchObject({ watcher: 'test-watcher', outcome: 'finished' });
 
 		// Finding the same items again adds nothing.
-		const again = await runWatcher(watcher, 'test-watcher-2', { database, bucket, desks: openDesks, known: async () => index, modelAvailable: false, fetcher: async () => new Response('') });
+		const again = await runWatcher(watcher, 'test-watcher-2', { database, bucket, desks: openDesks, known: async () => lookupFor(index), modelAvailable: false, fetcher: async () => new Response('') });
 		expect(again.newItems).toBe(0);
 	});
 
@@ -423,7 +431,7 @@ describe('a whole run', () => {
 		const database = testDatabase();
 		const waiting: Desks = { ticket: async () => ({ go: false, retryAt: 0, reason: 'example.gov asked us to wait' }), report: async () => undefined };
 		const failing = defineWatcher({ ...watcher, check: async (context) => (await context.fetch('https://example.gov/api'), { items: [], cursor: 'moved' }) });
-		const report = await runWatcher(failing, 'test-watcher-3', { database, bucket: memoryBucket(), desks: waiting, known: async () => index, modelAvailable: false });
+		const report = await runWatcher(failing, 'test-watcher-3', { database, bucket: memoryBucket(), desks: waiting, known: async () => lookupFor(index), modelAvailable: false });
 		expect(report.outcome).toBe('come-back-later');
 		expect(await readCursor(database, 'test-watcher')).toBeNull();
 	});

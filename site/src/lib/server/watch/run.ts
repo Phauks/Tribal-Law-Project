@@ -15,7 +15,7 @@ import { isMissingTable, messageOf } from '../../problems.ts';
 import { report } from '../report.ts';
 import { storeCapture } from './capture.ts';
 import { bucketPageTexts } from './drivers/page.ts';
-import { lookupFor, matchKnown, nationsNamedIn, type KnownIdentifiers, type KnownLookup, type MatchInput } from './known.ts';
+import { matchKnown, nationsNamedIn, type KnownLookup, type MatchInput } from './known.ts';
 import { ComeBackLater, NotAllowed, politeFetch, type Desks } from './polite-fetch.ts';
 import { applyRules } from './rules.ts';
 import { addCandidate, candidateExists, finishRun, pageMemory, readCursor, startRun, writeCursor, type RunCounts } from './store.ts';
@@ -33,8 +33,8 @@ export interface RunDependencies {
 	database: D1Database;
 	bucket: R2Bucket;
 	desks: Desks;
-	/** The known-identifiers index (./known.ts). */
-	known(): Promise<KnownIdentifiers>;
+	/** The known-identifiers index with its lookups (./known.ts), which the caller makes once and keeps. */
+	known(): Promise<KnownLookup>;
 	/** Whether a model will look at the middle band (./triage.ts). */
 	modelAvailable: boolean;
 	fetcher?: typeof fetch;
@@ -99,8 +99,6 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, dependencies: RunDependencies, steps: RunSteps, counts: RunCounts): Promise<RunReport> {
 	const now = () => dependencies.now?.() ?? new Date();
 	const { database, bucket } = dependencies;
-	let lookup: KnownLookup | null = null;
-	const known = async () => (lookup ??= lookupFor(await dependencies.known())).index;
 	const fetchPolitely = (address: string, options = {}) => politeFetch(dependencies.desks, address, options, dependencies.fetcher);
 
 	const checked = await steps.do('check', async () => {
@@ -109,7 +107,7 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 			cursor: await readCursor(database, watcher.identifier),
 			now: now(),
 			fetch: fetchPolitely,
-			known,
+			known: async () => (await dependencies.known()).index,
 			keep: (sourceIdentifier, file) => storeCapture(bucket, database, watcher.identifier, sourceIdentifier, file, now()),
 			pages: pageMemory(database, watcher.identifier),
 			pageTexts: bucketPageTexts(bucket),
@@ -127,7 +125,7 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 		const batch = checked.items.slice(start, start + itemsPerStep);
 		const result = await steps.do(`items-${start}`, async () => {
 			const batchCounts = { newItems: 0, closedByRules: 0, toReview: 0, later: null as string | null };
-			lookup ??= lookupFor(await dependencies.known());
+			const lookup = await dependencies.known();
 			for (const item of batch) {
 				if (await candidateExists(database, watcher.identifier, item.sourceIdentifier)) continue;
 				let capture = item.capture ?? null;
@@ -136,7 +134,7 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 				const regulation = regulationOf(item);
 				const nations = nationsNamedIn(lookup, `${item.title} ${item.summary ?? ''}`);
 				const decide = () => {
-					const match = matchKnown(lookup as KnownLookup, { title: item.title, link: item.link ?? item.fileAddress ?? null, federalRegisterNumber, sha256: capture?.sha256 ?? null, regulation });
+					const match = matchKnown(lookup, { title: item.title, link: item.link ?? item.fileAddress ?? null, federalRegisterNumber, sha256: capture?.sha256 ?? null, regulation });
 					return { match, ruled: applyRules({ watcher, item: { ...item, noModelText }, match, nations, restrictedNations: restrictedSet, modelAvailable: dependencies.modelAvailable, now: now() }) };
 				};
 				let { match, ruled } = decide();
@@ -173,7 +171,7 @@ async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, d
 						feeds: ruled.feeds,
 						nations,
 						// The matched record's title, for the review page, which cannot read the records.
-						facts: { ...(item.facts ?? {}), ...(match.record && lookup?.titles.get(match.record) ? { matchTitle: lookup.titles.get(match.record) } : {}) },
+						facts: { ...(item.facts ?? {}), ...(match.record && lookup.titles.get(match.record) ? { matchTitle: lookup.titles.get(match.record) } : {}) },
 						summary: item.summary?.slice(0, 8000) ?? null,
 						captureKey: capture?.key ?? null,
 						captureSha256: capture?.sha256 ?? null,

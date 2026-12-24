@@ -6,7 +6,7 @@
 import type { R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { describe, expect, it } from 'vitest';
 import { noteDeadRuns, runIdentifier, type RunInstances } from '../src/lib/server/watch/dead-runs.ts';
-import { emptyKnownIdentifiers } from '../src/lib/server/watch/known.ts';
+import { emptyKnownIdentifiers, lookupFor } from '../src/lib/server/watch/known.ts';
 import { ComeBackLater, NotAllowed, type Desks } from '../src/lib/server/watch/polite-fetch.ts';
 import { watchState, type WatchProgress } from '../src/lib/server/watch/progress.ts';
 import { runWatcher, type RunSteps } from '../src/lib/server/watch/run.ts';
@@ -43,7 +43,7 @@ const watcher = defineWatcher({
 	check: async () => ({ cursor: 'moved', items: [{ sourceIdentifier: 'one', kind: 'notice', title: 'A notice' }] })
 });
 const desks: Desks = { ticket: async () => ({ go: true, waitMilliseconds: 0, modelMayRead: true }), report: async () => undefined };
-const dependencies = (database: ReturnType<typeof testDatabase>) => ({ database, bucket: {} as R2Bucket, desks, known: async () => emptyKnownIdentifiers, modelAvailable: false });
+const dependencies = (database: ReturnType<typeof testDatabase>) => ({ database, bucket: {} as R2Bucket, desks, known: async () => lookupFor(emptyKnownIdentifiers), modelAvailable: false });
 
 describe('steps backed by Workflows', () => {
 	it('runs a whole watcher on a remote step object', async () => {

@@ -92,7 +92,7 @@ Candidates and each watcher's cursor live in the site's D1 database (new tables 
 
 ### Dedupe against the records we have
 
-The Worker cannot read `content/` while it runs, so its own build writes an index of known identifiers and bundles it (`site/watch/make-known-identifiers.ts`); Workers Builds rebuilds the Worker when the records change. The index is about 700 KB compressed, so it is kept out of the website's bundle. It holds:
+The Worker cannot read `content/` while it runs, so its own build writes an index of known identifiers that the Worker carries (`site/watch/make-known-identifiers.ts`); Workers Builds rebuilds the Worker when the records change. On Dec. 24, 2026 the index held 110,289 source records and 177,213 file hashes in 6.9 MB compressed, so it is kept out of the website's bundle. Three limits bear on it: a Worker may be 10 MB compressed, may take one second to start, and may use 128 MB of memory. The Worker carries the index as packed bytes and unpacks it at the first use, not while it starts, and keeps one copy with its lookups, which take about 77 MB. When the records outgrow that, the index has to be looked up by key outside the Worker instead. It holds:
 
 - Federal Register document numbers (`citation.number`, such as "FR Doc. 2022-01789"), volume and page.
 - U.S. Reports volume and page, docket numbers, CourtListener cluster numbers (the `courtlistener` block).

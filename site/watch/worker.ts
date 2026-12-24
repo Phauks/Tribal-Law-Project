@@ -26,7 +26,8 @@ import { messageOf } from '../src/lib/problems.ts';
 import { report } from '../src/lib/server/report.ts';
 import { reported } from '../src/lib/server/reported.ts';
 import { noteDeadRuns, runIdentifier } from '../src/lib/server/watch/dead-runs.ts';
-import { lookupFor, type KnownIdentifiers, type KnownLookup } from '../src/lib/server/watch/known.ts';
+import { unpackKnownIdentifiers } from '../src/lib/server/watch/known-pack.ts';
+import { lookupFor, type KnownLookup } from '../src/lib/server/watch/known.ts';
 import { dollars } from '../src/lib/server/watch/model-prices.ts';
 import { checkSample, triageWaiting } from '../src/lib/server/watch/model-triage.ts';
 import type { Desks } from '../src/lib/server/watch/polite-fetch.ts';
@@ -38,7 +39,7 @@ import { chooseTriageProvider, chosenModels, type TriageSettings } from '../src/
 import { watcherIsOn } from '../src/lib/server/watch/watcher.ts';
 import { workflowSteps } from '../src/lib/server/watch/workflow-steps.ts';
 import { HostDesk } from './host-desk.ts';
-import builtIndex from './known-identifiers.json';
+import packedIndex from './known-identifiers.bin';
 import { watcherNamed, watchers } from './watchers/index.ts';
 
 export { HostDesk };
@@ -74,19 +75,16 @@ function desksFor(environment: WatchEnvironment): Desks {
 
 /* The index of known identifiers ------------------------------------------ */
 
-let knownCache: { index: KnownIdentifiers; lookup: KnownLookup } | null = null;
+let knownCache: KnownLookup | null = null;
 
 /**
  * The index of the records this Worker was built with (make-known-identifiers.ts
  * writes it during the build; Workers Builds rebuilds the Worker when the
- * records change). Its lookups are made once per isolate.
+ * records change). It is unpacked, and its lookups made, once per isolate: a
+ * second copy would not fit in the Worker's 128 MB.
  */
-function knownIdentifiers(): { index: KnownIdentifiers; lookup: KnownLookup } {
-	if (!knownCache) {
-		const index = builtIndex as KnownIdentifiers;
-		knownCache = { index, lookup: lookupFor(index) };
-	}
-	return knownCache;
+function knownIdentifiers(): KnownLookup {
+	return (knownCache ??= lookupFor(unpackKnownIdentifiers(packedIndex)));
 }
 
 function runDependencies(environment: WatchEnvironment): RunDependencies {
@@ -94,7 +92,7 @@ function runDependencies(environment: WatchEnvironment): RunDependencies {
 		database: environment.database,
 		bucket: environment.sourceDocuments,
 		desks: desksFor(environment),
-		known: async () => knownIdentifiers().index,
+		known: async () => knownIdentifiers(),
 		modelAvailable: chooseTriageProvider(environment).ready === true
 	};
 }
@@ -172,7 +170,8 @@ async function tick(environment: WatchEnvironment, now: Date): Promise<void> {
 	};
 	let knownIndex: WatchProgress['knownIndex'] = previous?.knownIndex ?? null;
 	try {
-		const { index, lookup } = knownIdentifiers();
+		const lookup = knownIdentifiers();
+		const { index } = lookup;
 		knownIndex = index.buildHash ? { buildHash: index.buildHash, madeAt: index.madeAt, readAt: now.toISOString() } : null;
 		const triage = await triageWaiting(environment.database, provider, provider.ready === true ? lookup : null, now);
 		if (triage.asked > 0) models.lastCallAt = now.toISOString();
