@@ -52,7 +52,7 @@ Form `petition-to-recognize-an-order-from-another-court`, version 0.1.0. A court
 - Use this form to ask {{court.name}} to recognize a judgment or order made by another court, so it can be enforced here.
 - Attach a **certified copy** of the other court's order. Ask that court's clerk for one.
 - Leave the case number blank. The clerk gives the case a number.
-- A **protection order** from another court can be enforced here without filing anything, if it meets federal law (18 U.S.C. § 2265). You may still file this form so the court has a copy.
+- A **protection order** from another court can be enforced here without filing anything, if it meets federal law (18 U.S.C. § 2265). You may still file this form so the court has a copy. The court will not tell the other party that you filed it unless the person the order protects asks the court to (18 U.S.C. § 2265(d)(1)).
 - Filing fee: {{court.fee_foreign_order}}. If you cannot pay, ask for the fee waiver form.
 - Court staff can explain the steps but cannot give legal advice.
 
@@ -83,6 +83,10 @@ What kind of order is it?
 - ☐ Child custody or parenting time
 - ☐ Protection order
 - ☐ Other: ______
+
+For a protection order only. If you leave this box blank, the court will not tell the other party about this petition.
+
+- ☐ I am the person the order protects, and I ask the court to notify the other party.
 
 ## 2. If the order is for money
 
@@ -135,6 +139,8 @@ Notary or clerk, if the court requires it:
 
 ## Notice to the respondent
 
+**Clerk:** If the order is a protection order, do not send this notice, or any other notice of this petition or a hearing on it, unless the protected person checked the box in section 1 asking for notice (18 U.S.C. § 2265(d)(1)).
+
 A petition has been filed asking {{court.name}} to recognize an order from another court against you. If you object, you must file a written objection with the clerk within {{court.objection_days}} days after you receive this notice, and say why. Reasons may include that the other court lacked authority, that you did not get notice, or that the order has been changed or appealed. If you do not object in time, the court may recognize and enforce the order without a hearing.
 
 ## For the court
@@ -157,5 +163,5 @@ These notes are not part of the form. They explain where each part came from.
 - **Indian Child Welfare Act check.** Grand Traverse Band bars recognition of a custody judgment if "[t]he provisions of the Indian Child Welfare Act [25 USC §§1901-1963], if applicable, were not properly followed." The box in section 3 carries that check.
 - **Objection period.** Courts give 20 days (Mashantucket Pequot), 21 days (Little River Band) or 28 days (Grand Traverse Band). The model leaves it as `court.objection_days`.
 - **Standard of recognition.** Courts name full faith and credit, comity, or reciprocity, and some require the other court's nation to return the favor. That choice belongs in the court's code, not the form, so the form asks only for facts the court needs under any standard.
-- **Protection orders.** Federal law makes a valid protection order enforceable without registration (18 U.S.C. § 2265(d)(2)). Ute Mountain Ute's form charges a fee to register an order, but not for "a protection order involving domestic violence." The model tells people registration is optional.
+- **Protection orders.** Federal law makes a valid protection order enforceable without registration (18 U.S.C. § 2265(d)(2)). Ute Mountain Ute's form charges a fee to register an order, but not for "a protection order involving domestic violence." The model tells people registration is optional. A court giving full faith and credit to a protection order "shall not notify or require notification of the party against whom a protection order has been issued that the protection order has been registered or filed" there "unless requested to do so by the party protected under such order" (18 U.S.C. § 2265(d)(1)). The model sends no notice unless the protected person checks a box asking for it. Every other kind of order keeps its notice.
 - **Left out on purpose.** One form asks for the respondent's Social Security number. The model does not, because the clerk can ask for it privately when enforcement needs it.
