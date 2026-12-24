@@ -138,7 +138,16 @@
 		border-bottom-style: dotted;
 	}
 
+	/* A blank's hint is for the screen; on paper the blank is a line. */
+	.form-document :global(.form-blank::placeholder) {
+		color: var(--color-ink-muted);
+	}
+
 	@media print {
+		.form-document :global(.form-blank::placeholder) {
+			color: transparent;
+		}
+
 		.form-document :global(.form-blank:has(+ .form-printed)),
 		.form-document :global(.form-area:has(+ .form-printed)) {
 			display: none;

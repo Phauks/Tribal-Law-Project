@@ -30,7 +30,7 @@ export const formGroups: {
 		group: 'model',
 		title: 'Model forms',
 		description:
-			'Forms from the model code, for nations to adapt and use. Fill one in and print it. Nothing you type is sent to us.',
+			'Forms to file in a Tribal court, for nations to adapt and use. Fill one in and print it. Nothing you type is sent to us.',
 		sendable: false
 	}
 ];
@@ -45,6 +45,8 @@ export interface FormField {
 	label: string;
 	/** Filled in by the project, such as the filing number or "Project use" lines; never asked online. */
 	projectOnly: boolean;
+	/** Words shown in the empty box online, for a blank with no question beside it, such as "Court" at the top of a petition. */
+	hint?: string;
 }
 
 export interface FormTemplate {
@@ -133,7 +135,7 @@ export function formHtml(
 			return `<span class="form-line form-project-line" title="Filled in by the project"><span class="visually-hidden">Filled in by the project</span></span>`;
 		}
 		if (mode === 'online') {
-			const common = `id="form-${field.name}" name="${field.name}" aria-label="${escapeHtml(field.label)}" maxlength="${maximumAnswerLength[field.kind]}"`;
+			const common = `id="form-${field.name}" name="${field.name}" aria-label="${escapeHtml(field.label)}" maxlength="${maximumAnswerLength[field.kind]}"${field.hint ? ` placeholder="${escapeHtml(field.hint)}"` : ''}`;
 			if (field.kind === 'long') {
 				return `<textarea class="form-area" rows="4" ${common}>${escapeHtml(value)}</textarea>`;
 			}

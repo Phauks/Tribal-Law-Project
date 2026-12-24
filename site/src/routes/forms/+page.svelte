@@ -9,7 +9,7 @@
 	<title>Forms · Tribal Law Project</title>
 	<meta
 		name="description"
-		content="Forms for sharing a story, an interview or a document with the project. Fill one in online or print it."
+		content="Model forms to file in a Tribal court, such as a protection order petition or a small claims complaint, and forms for sharing a story, an interview or a document with the project. Fill one in online or print it."
 	/>
 </svelte:head>
 

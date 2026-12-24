@@ -93,6 +93,17 @@ describe('form catalog', () => {
 		expect(markdown).toContain('Led by Trevor Goldsmith.');
 	});
 
+	it('names a blank that has no question beside it, and lets a birth date be an age', () => {
+		const { fields } = templateMarkdown(['**{{court.name}}**, {{nation.name}}', '', '| | |', '| --- | --- |', '| Date of birth, or age | |', '| Date of birth | |'].join('\n'));
+		expect(fields.map(({ kind, label, hint }) => [kind, label, hint])).toEqual([
+			['text', 'Court', 'Court'],
+			['text', 'Nation', 'Nation'],
+			['text', 'Date of birth, or age', undefined],
+			['date', 'Date of birth', undefined]
+		]);
+		expect(formHtml({ html: '%%F0%%', fields }, 'online')).toContain('placeholder="Court"');
+	});
+
 	it('links sibling forms to their pages and drops links to internal documents', () => {
 		expect(statement.html).toContain('href="/forms/young-contributor-consent"');
 		expect(statement.html).toContain('href="/charter"');

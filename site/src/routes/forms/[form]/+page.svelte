@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { beforeNavigate } from '$app/navigation';
 	import FileDownload from '#lib/components/FileDownload.svelte';
 	import { fileName } from '#lib/checksums.ts';
 	import { fileExtension } from '#lib/downloads.ts';
@@ -60,7 +61,21 @@
 	function printPage() {
 		window.print();
 	}
+
+	/** Answers are typed and not yet sent. They are kept nowhere, so leaving or reloading the page would lose them. */
+	let unsent = $state(false);
+
+	/** Has the browser ask before a reload or a closed tab loses the answers. Sending the form is not leaving it. */
+	function warnBeforeLeaving(event: BeforeUnloadEvent) {
+		if (unsent) event.preventDefault();
+	}
+
+	beforeNavigate((navigation) => {
+		if (unsent && !navigation.willUnload && navigation.to?.url.pathname !== navigation.from?.url.pathname && !window.confirm('Leave this form? What you typed will be lost.')) navigation.cancel();
+	});
 </script>
+
+<svelte:window onbeforeunload={warnBeforeLeaving} />
 
 <svelte:head>
 	<title>{template.title} · Forms · Tribal Law Project</title>
@@ -146,6 +161,7 @@
 			{:else}
 				Fill in the form and print it, or save it as a PDF from the Print window. Nothing you type is sent
 				to us.
+				{#if template.html.includes('[')}Words in brackets, such as [number], are for each court to set. Ask the clerk what they are.{/if}
 			{/if}
 		</p>
 		{#if data.sendable}
@@ -185,7 +201,7 @@
 			</div>
 		{/if}
 
-		<form method="post" action="?/send" novalidate>
+		<form method="post" action="?/send" novalidate oninput={() => (unsent = true)} onsubmit={() => (unsent = false)}>
 			<FormDocument html={formHtml(template, 'online', onlineValues)} mode="online" courtPaper={!data.sendable} />
 
 			{#if data.sendable}

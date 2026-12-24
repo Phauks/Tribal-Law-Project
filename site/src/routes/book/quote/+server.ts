@@ -15,6 +15,9 @@ import type { RequestHandler } from './$types';
 
 export const prerender = false;
 
+/** Whether printed copies can be ordered yet, for the Store and the special order, which show no prices or order form until they can. */
+export const GET: RequestHandler = () => json({ open: orderingState(workerEnvironment()).open }, { headers: { 'cache-control': 'no-store' } });
+
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	const environment = workerEnvironment();
 	const state = orderingState(environment);

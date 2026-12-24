@@ -102,7 +102,8 @@ function lastSentence(text: string): string {
 }
 
 function kindOfBlank(label: string): FormFieldKind {
-	if (/\bdates?\b/i.test(label) || /\bon$/i.test(label)) return 'date';
+	// "Date of birth, or age" takes either, so it cannot ask for a date alone.
+	if ((/\bdates?\b/i.test(label) && !/\bor age\b/i.test(label)) || /\bon$/i.test(label)) return 'date';
 	if (/signature|agreed aloud/i.test(label)) return 'signature';
 	// An account of events needs room for more than one line.
 	if (/^what happened\b/i.test(label)) return 'long';
@@ -148,6 +149,7 @@ function tokenize(segment: Segment, fields: FormField[], fixed: Record<string, s
 		let kind: FormFieldKind;
 		let label: string;
 		let projectOnly = segment.projectOnly;
+		let hint: string | undefined;
 		if (match[0] === '☐') {
 			kind = 'check';
 			const choice = choiceLabel(text.slice(end, next));
@@ -160,6 +162,8 @@ function tokenize(segment: Segment, fields: FormField[], fixed: Record<string, s
 					: (placeholderLabels[placeholder] ??
 						placeholder.replace(/[._]+/g, ' ').replace(/^./, (letter) => letter.toUpperCase()));
 			kind = 'text';
+			// These sit inside a sentence or a line of the form, which does not say what goes in them.
+			hint = label;
 		} else {
 			const previous = position === 0 ? 0 : (matches[position - 1].index ?? 0) + matches[position - 1][0].length;
 			const lead = lastSentence(questionLabel(text.slice(previous, start)));
@@ -174,7 +178,7 @@ function tokenize(segment: Segment, fields: FormField[], fixed: Record<string, s
 			const alone = plainText(text.replace(match[0], '')) === '';
 			kind = alone ? 'long' : kindOfBlank(lead || label);
 		}
-		fields.push({ name: `f${fields.length}`, kind, label, projectOnly });
+		fields.push({ name: `f${fields.length}`, kind, label, projectOnly, ...(hint && !projectOnly ? { hint } : {}) });
 		result += tokenFor(fields.length - 1);
 	}
 	return result + text.slice(last);
