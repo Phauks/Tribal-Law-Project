@@ -5,20 +5,21 @@
  * is durable and retried on its own. Tests run it with steps that simply call
  * through.
  *
- * The cursor is saved only after every item is written, so a run that fails
- * part way asks again from the same place next time; finding an item twice
- * does nothing.
+ * The cursor and the page memory are saved only after every item is written, so
+ * a run that fails part way asks again from the same place next time; finding an
+ * item twice does nothing.
  */
+import { gunzipSync, gzipSync } from 'node:zlib';
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { readSettings, restrictsAnything } from '../../nation-restrictions.ts';
-import { isMissingTable } from '../../problems.ts';
+import { isMissingTable, messageOf } from '../../problems.ts';
 import { report } from '../report.ts';
 import { storeCapture } from './capture.ts';
 import { bucketPageTexts } from './drivers/page.ts';
-import { lookupFor, matchKnown, nationsNamedIn, type KnownIdentifiers, type KnownLookup, type MatchInput } from './known.ts';
-import { ComeBackLater, NotAllowed, politeFetch, type Desks } from './polite-fetch.ts';
+import { matchKnown, nationsNamedIn, type KnownLookup, type MatchInput } from './known.ts';
+import { bodyOf, ComeBackLater, NotAllowed, politeFetch, type Desks } from './polite-fetch.ts';
 import { applyRules } from './rules.ts';
-import { addCandidate, candidateExists, finishRun, pageMemory, readCursor, startRun, writeCursor, type RunCounts } from './store.ts';
+import { addCandidate, candidateExists, finishRun, heldPageMemory, pageMemory, readCursor, startRun, writeCursor, type PageState, type RunCounts } from './store.ts';
 import type { CheckContext, FoundItem, WatcherDefinition } from './watcher.ts';
 
 /** The part of a Workflows step a run uses. */
@@ -33,8 +34,8 @@ export interface RunDependencies {
 	database: D1Database;
 	bucket: R2Bucket;
 	desks: Desks;
-	/** The known-identifiers index (./known.ts). */
-	known(): Promise<KnownIdentifiers>;
+	/** The known-identifiers index with its lookups (./known.ts), which the caller makes once and keeps. */
+	known(): Promise<KnownLookup>;
 	/** Whether a model will look at the middle band (./triage.ts). */
 	modelAvailable: boolean;
 	fetcher?: typeof fetch;
@@ -48,6 +49,15 @@ export interface RunReport extends RunCounts {
 }
 
 const itemsPerStep = 10;
+
+/** What a check found, as its step hands it on. */
+interface Checked {
+	items: FoundItem[];
+	cursor: string | null;
+	more: boolean;
+	pages: [string, PageState][];
+	notes: string[];
+}
 
 /** Nations whose newest choice restricts how the site shows their laws, opinions or agreements (decision record 0056). */
 export async function restrictedNations(database: D1Database): Promise<Set<string>> {
@@ -75,49 +85,51 @@ export function regulationOf(item: FoundItem): MatchInput['regulation'] {
 	return { title, part: typeof part === 'string' && part ? part : section.split('.')[0], section };
 }
 
-function message(problem: unknown): string {
-	return problem instanceof Error ? problem.message : String(problem);
-}
-
 export async function runWatcher(watcher: WatcherDefinition, runIdentifier: string, dependencies: RunDependencies, steps: RunSteps = directSteps): Promise<RunReport> {
 	const now = () => dependencies.now?.() ?? new Date();
-	const { database, bucket } = dependencies;
+	const { database } = dependencies;
 	const counts: RunCounts = { found: 0, newItems: 0, closedByRules: 0, toReview: 0 };
 	await steps.do('start', async () => {
 		await startRun(database, runIdentifier, watcher.identifier, now());
 		return true;
 	});
-
-	let lookup: KnownLookup | null = null;
-	const known = async () => (lookup ??= lookupFor(await dependencies.known())).index;
-	const fetchPolitely = (address: string, options = {}) => politeFetch(dependencies.desks, address, options, dependencies.fetcher);
-
-	let checked: { items: FoundItem[]; cursor: string | null; more: boolean; notes: string[] };
 	try {
-		checked = await steps.do('check', async () => {
-			const notes: string[] = [];
-			const context: CheckContext = {
-				cursor: await readCursor(database, watcher.identifier),
-				now: now(),
-				fetch: fetchPolitely,
-				known,
-				keep: (sourceIdentifier, file) => storeCapture(bucket, database, watcher.identifier, sourceIdentifier, file, now()),
-				pages: pageMemory(database, watcher.identifier),
-				pageTexts: bucketPageTexts(bucket),
-				note: (line) => notes.push(line)
-			};
-			const result = await watcher.check(context);
-			return { items: result.items, cursor: result.cursor, more: result.more ?? false, notes };
-		});
+		return await findAndStore(watcher, runIdentifier, dependencies, steps, counts);
 	} catch (problem) {
-		const later = problem instanceof ComeBackLater;
-		const outcome = later ? 'come-back-later' : 'failed';
+		const outcome = problem instanceof ComeBackLater ? 'come-back-later' : 'failed';
 		await steps.do('finish', async () => {
-			await finishRun(database, runIdentifier, outcome, counts, message(problem), now());
+			await finishRun(database, runIdentifier, outcome, counts, messageOf(problem), now());
 			return true;
 		});
-		return { ...counts, outcome, problem: message(problem), more: false };
+		return { ...counts, outcome, problem: messageOf(problem), more: false };
 	}
+}
+
+/** The run after its row is written: asks the source, stores what it answers, and moves the cursor. */
+async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, dependencies: RunDependencies, steps: RunSteps, counts: RunCounts): Promise<RunReport> {
+	const now = () => dependencies.now?.() ?? new Date();
+	const { database, bucket } = dependencies;
+	const fetchPolitely = (address: string, options = {}) => politeFetch(dependencies.desks, address, options, dependencies.fetcher);
+
+	// Packed, since Workflows keeps at most 1 MiB for a step and a thousand notices with their summaries are more.
+	const packed = await steps.do('check', async () => {
+		const notes: string[] = [];
+		const { pages, held } = heldPageMemory(pageMemory(database, watcher.identifier));
+		const context: CheckContext = {
+			cursor: await readCursor(database, watcher.identifier),
+			now: now(),
+			fetch: fetchPolitely,
+			known: async () => (await dependencies.known()).index,
+			keep: (sourceIdentifier, file) => storeCapture(bucket, database, watcher.identifier, sourceIdentifier, file, now()),
+			pages,
+			pageTexts: bucketPageTexts(bucket),
+			note: (line) => notes.push(line)
+		};
+		const result = await watcher.check(context);
+		const found: Checked = { items: result.items, cursor: result.cursor, more: result.more ?? false, pages: held(), notes };
+		return new Uint8Array(gzipSync(JSON.stringify(found)));
+	});
+	const checked = JSON.parse(gunzipSync(packed).toString('utf8')) as Checked;
 
 	counts.found = checked.items.length;
 	const restricted = await steps.do('restrictions', async () => [...(await restrictedNations(database))]);
@@ -127,16 +139,17 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 		const batch = checked.items.slice(start, start + itemsPerStep);
 		const result = await steps.do(`items-${start}`, async () => {
 			const batchCounts = { newItems: 0, closedByRules: 0, toReview: 0, later: null as string | null };
-			lookup ??= lookupFor(await dependencies.known());
+			const lookup = await dependencies.known();
 			for (const item of batch) {
 				if (await candidateExists(database, watcher.identifier, item.sourceIdentifier)) continue;
 				let capture = item.capture ?? null;
 				let noModelText = item.noModelText ?? false;
 				const federalRegisterNumber = typeof item.facts?.documentNumber === 'string' ? item.facts.documentNumber : null;
 				const regulation = regulationOf(item);
+				const record = typeof item.facts?.record === 'string' ? item.facts.record : null;
 				const nations = nationsNamedIn(lookup, `${item.title} ${item.summary ?? ''}`);
 				const decide = () => {
-					const match = matchKnown(lookup as KnownLookup, { title: item.title, link: item.link ?? item.fileAddress ?? null, federalRegisterNumber, sha256: capture?.sha256 ?? null, regulation });
+					const match = matchKnown(lookup, { title: item.title, link: item.link ?? item.fileAddress ?? null, federalRegisterNumber, sha256: capture?.sha256 ?? null, regulation, record });
 					return { match, ruled: applyRules({ watcher, item: { ...item, noModelText }, match, nations, restrictedNations: restrictedSet, modelAvailable: dependencies.modelAvailable, now: now() }) };
 				};
 				let { match, ruled } = decide();
@@ -144,8 +157,8 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 				if (!capture && item.fileAddress && ruled.status !== 'closed-by-rules') {
 					try {
 						const { response, modelMayRead } = await fetchPolitely(item.fileAddress);
-						if (response.ok) {
-							const bytes = await response.arrayBuffer();
+						const bytes = response.ok ? await bodyOf(response) : null;
+						if (bytes) {
 							capture = await storeCapture(bucket, database, watcher.identifier, item.sourceIdentifier, { bytes, mediaType: response.headers.get('content-type') ?? 'application/octet-stream', address: item.fileAddress, entityTag: response.headers.get('etag'), lastModified: response.headers.get('last-modified') }, now());
 							noModelText ||= !modelMayRead;
 							({ match, ruled } = decide());
@@ -155,7 +168,7 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 					} catch (problem) {
 						// The host asked us to wait: leave this item and the rest for the next run, before the cursor moves.
 						if (problem instanceof ComeBackLater) {
-							batchCounts.later = message(problem);
+							batchCounts.later = messageOf(problem);
 							break;
 						}
 						if (!(problem instanceof NotAllowed)) throw problem;
@@ -173,7 +186,7 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 						feeds: ruled.feeds,
 						nations,
 						// The matched record's title, for the review page, which cannot read the records.
-						facts: { ...(item.facts ?? {}), ...(match.record && lookup?.titles.get(match.record) ? { matchTitle: lookup.titles.get(match.record) } : {}) },
+						facts: { ...(item.facts ?? {}), ...(match.record && lookup.titles.get(match.record) ? { matchTitle: lookup.titles.get(match.record) } : {}) },
 						summary: item.summary?.slice(0, 8000) ?? null,
 						captureKey: capture?.key ?? null,
 						captureSha256: capture?.sha256 ?? null,
@@ -212,6 +225,7 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 	}
 
 	await steps.do('finish', async () => {
+		for (const [address, state] of checked.pages) await pageMemory(database, watcher.identifier).write(address, state);
 		await writeCursor(database, watcher.identifier, checked.cursor, now());
 		await finishRun(database, runIdentifier, 'finished', counts, null, now());
 		for (const line of checked.notes) console.log(`${watcher.identifier}: ${line}`);

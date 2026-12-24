@@ -63,7 +63,7 @@ Each definition must name its documentation, its hosts, its hosting rule and its
 
 ### How a run works
 
-The Worker's cron runs every minute, like the Wayback Worker's, and starts the watchers that are due as Cloudflare Workflows instances, one per watcher run. Each step of a run (ask the source, fetch a file, store it, put it in line for a scan, apply the rules, write the candidates) is a durable step that is retried on its own if it fails, so a slow host does not hold up the rest ([Cloudflare, Workflows](https://developers.cloudflare.com/workflows/)). Every fetch goes through the host's desk, a Durable Object per host that spaces requests (see "Politeness"). What the Worker has done is one JSON object in the bucket at `watch/progress.json`, shown on a read-only progress page and as a "Source watch" row on Service checks, with the same states as the Wayback Worker (running, waiting to retry, idle, paused, not running), and per watcher the last run, the cursor, and counts of candidates found, closed by rules and waiting for review.
+The Worker's cron runs every minute, like the Wayback Worker's, and starts the watchers that are due as Cloudflare Workflows instances, one per watcher run. Each step of a run (ask the source, fetch a file, store it, put it in line for a scan, apply the rules, write the candidates) is a durable step that is retried on its own if it fails, so a slow host does not hold up the rest ([Cloudflare, Workflows](https://developers.cloudflare.com/workflows/)). A run that fails writes its problem in `watch_runs`; when one dies without writing (it never reached its first step, or its Worker was stopped), the minute's cron asks Workflows about it five minutes after it was due, writes the failed run for it and reports the problem. Every fetch goes through the host's desk, a Durable Object per host that spaces requests (see "Politeness"). What the Worker has done is one JSON object in the bucket at `watch/progress.json`, shown on a read-only progress page and as a "Source watch" row on Service checks, with the same states as the Wayback Worker (running, waiting to retry, idle, paused, not running), and per watcher the last run, the cursor, and counts of candidates found, closed by rules and waiting for review.
 
 ### Candidates
 
@@ -92,7 +92,7 @@ Candidates and each watcher's cursor live in the site's D1 database (new tables 
 
 ### Dedupe against the records we have
 
-The Worker cannot read `content/` while it runs, so its own build writes an index of known identifiers and bundles it (`site/watch/make-known-identifiers.ts`); Workers Builds rebuilds the Worker when the records change. The index is about 700 KB compressed, so it is kept out of the website's bundle. It holds:
+The Worker cannot read `content/` while it runs, so its own build writes an index of known identifiers that the Worker carries (`site/watch/make-known-identifiers.ts`); Workers Builds rebuilds the Worker when the records change. On Dec. 24, 2026 the index held 110,289 source records and 177,213 file hashes in 6.9 MB compressed, so it is kept out of the website's bundle. Three limits bear on it: a Worker may be 10 MB compressed, may take one second to start, and may use 128 MB of memory. The Worker carries the index as packed bytes and unpacks it at the first use, not while it starts, and keeps one copy with its lookups, which take about 77 MB. When the records outgrow that, the index has to be looked up by key outside the Worker instead. It holds:
 
 - Federal Register document numbers (`citation.number`, such as "FR Doc. 2022-01789"), volume and page.
 - U.S. Reports volume and page, docket numbers, CourtListener cluster numbers (the `courtlistener` block).
@@ -101,7 +101,7 @@ The Worker cannot read `content/` while it runs, so its own build writes an inde
 - Each document history's identifier and the links of its versions.
 - Nation names and aliases, for the name matcher.
 
-A candidate whose identifier or file hash is already known is closed as "already have it" without a person seeing it. One whose link is known but whose file hash is new is proposed as a new version of that record. One that matches only on normalized title, date and nation is shown as "possibly the same as" with the record linked, for a person to decide.
+A candidate whose identifier or file hash is already known is closed as "already have it" without a person seeing it. One whose link is known but whose file hash is new is proposed as a new version of that record. A record's own link, checked again by the cited-links watcher, always matches that record, so there only a file already held closes the item; a changed file is proposed as a new version, and a dead link goes to a person. One that matches only on normalized title, date and nation is shown as "possibly the same as" with the record linked, for a person to decide.
 
 ### Triage
 
@@ -238,7 +238,7 @@ Collections are the identifiers in the collections registry. Nation page parts a
 
 | Collection or data | Watchers | Notes |
 | --- | --- | --- |
-| Source Documents (`source-copies`) | Every watcher above; `cited-links` | `cited-links` re-checks every source record's original link on a 60-day rotation (about 9,300 records, so about 155 checks a day, estimate): a changed file is a candidate new version, a dead link goes to the Wayback queue and the workspace. |
+| Source Documents (`source-copies`) | Every watcher above; `cited-links` | `cited-links` re-checks every source record's original link on a 60-day rotation (about 97,700 records on Dec. 24, 2026, so about 1,630 checks a day, estimate): a changed file is a candidate new version, a dead link goes to the Wayback queue and the workspace. |
 | Charts (`charts`) and data sets on Data and charts | Derived | Rebuilt from records; the census watcher feeds their inputs. |
 | Glossary Terms (`glossary-terms`) | Not watched | Definitions come only from Black's Law Dictionary, 12th ed. (project rule). Words in newly accepted records that are not in the glossary are listed for a person, from the records, not the internet. |
 | Forms (`forms`) | Not watched | The project's own forms. Nations' court forms are found by `nation-sites` as part of court practice. |

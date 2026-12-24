@@ -265,6 +265,15 @@ export async function finishRun(database: D1Database, identifier: string, outcom
 		.run();
 }
 
+/** A watcher's runs that started between two times and never wrote how they ended. */
+export async function runsStillMarkedRunning(database: D1Database, watcher: string, from: Date, to: Date): Promise<string[]> {
+	const { results } = await database
+		.prepare(`SELECT identifier FROM watch_runs WHERE watcher = ? AND started_at > ? AND started_at <= ? AND outcome = 'running'`)
+		.bind(watcher, from.toISOString(), to.toISOString())
+		.all<{ identifier: string }>();
+	return results.map((row) => row.identifier);
+}
+
 export interface RunSummary {
 	watcher: string;
 	startedAt: string;
@@ -334,6 +343,22 @@ export function pageMemory(database: D1Database, watcher: string): PageMemory {
 				.bind(watcher, address, state.entityTag, state.lastModified, state.sha256, state.captureKey, state.status, state.checkedAt)
 				.run();
 		}
+	};
+}
+
+/**
+ * A page memory that holds its writes for the end of a run. A change is then
+ * forgotten only once its item is stored: a run that fails before that finds
+ * the change again.
+ */
+export function heldPageMemory(memory: PageMemory): { pages: PageMemory; held: () => [string, PageState][] } {
+	const held = new Map<string, PageState>();
+	return {
+		pages: {
+			read: async (address) => held.get(address) ?? (await memory.read(address)),
+			write: async (address, state) => void held.set(address, state)
+		},
+		held: () => [...held]
 	};
 }
 
