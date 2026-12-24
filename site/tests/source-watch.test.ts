@@ -156,6 +156,10 @@ describe('matching against known records', () => {
 	it('normalizes links and Federal Register numbers', () => {
 		expect(normalizeLink('http://WWW.Example.gov/a/#part')).toBe('https://example.gov/a');
 		expect(normalizeFederalRegisterNumber('FR Doc. 2025-00001 Filed')).toBe('2025-00001');
+		// A correction or a republication is its own document.
+		expect(normalizeFederalRegisterNumber('FR Doc. C1-2026-12345')).toBe('C1-2026-12345');
+		expect(normalizeFederalRegisterNumber('R1-2026-05038')).toBe('R1-2026-05038');
+		expect(normalizeFederalRegisterNumber('FR Doc. E8-12345')).toBe('E8-12345');
 		expect(normalizeLink('mailto:someone@example.org')).toBeUndefined();
 	});
 

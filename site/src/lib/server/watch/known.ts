@@ -75,9 +75,9 @@ export function normalizeLink(link: string): string | undefined {
 	return address.href.replace(/\/$/, '');
 }
 
-/** "FR Doc. 2022-01789", "2022-01789" and "E8-12345" read alike. */
+/** "FR Doc. 2022-01789" and "2022-01789" read alike. A correction or republication ("C1-2022-24135", "R1-2026-05038") is its own document. */
 export function normalizeFederalRegisterNumber(text: string): string | undefined {
-	const match = /([A-Z]?\d{1,4}-\d{3,6})/i.exec(text);
+	const match = /((?:[A-Z]\d-)?[A-Z]?\d{1,4}-\d{3,6})/i.exec(text);
 	return match ? match[1].toUpperCase() : undefined;
 }
 
