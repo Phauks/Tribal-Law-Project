@@ -286,6 +286,17 @@
 		border-bottom-color: var(--color-action);
 	}
 
+	/* Windows high contrast draws a transparent border in the text color, which put the line of the section being read under every section. */
+	@media (forced-colors: active) {
+		.section-tab {
+			border-color: Canvas;
+		}
+
+		.section-tab.current {
+			border-bottom-color: Highlight;
+		}
+	}
+
 	.section-name,
 	summary {
 		display: flex;

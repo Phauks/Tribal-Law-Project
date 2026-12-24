@@ -1142,4 +1142,12 @@
 			padding-bottom: 6rem;
 		}
 	}
+
+	/* In a short window, such as one at 400% zoom, the strip and the player would cover most of the transcript, so they scroll away with the page. */
+	@media (max-height: 30rem) {
+		.ap-player,
+		.ap-now-strip {
+			position: static;
+		}
+	}
 </style>

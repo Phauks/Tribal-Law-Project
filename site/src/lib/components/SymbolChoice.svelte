@@ -121,6 +121,16 @@
 		box-shadow: inset 0 -4px 0 var(--color-action-text);
 	}
 
+	/* Windows high contrast removes the background and the shadow that mark the choice, so it takes the system's own selected colors. */
+	@media (forced-colors: active) {
+		.symbol-choice:has(input:checked) {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+			box-shadow: none;
+		}
+	}
+
 	.symbol-choice:has(input:focus-visible) {
 		outline: 3px solid var(--focus-ring);
 		outline-offset: -3px;

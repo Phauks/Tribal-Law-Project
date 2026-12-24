@@ -52,6 +52,8 @@
 
 	export function open(): void {
 		dialog?.showModal();
+		// The browser puts focus on the first button, which with top buttons such as Reset is one that Enter should not press by accident.
+		if (sections.length > 0 && topButtons && current) document.getElementById(`${identifier}-tab-${current}`)?.focus();
 	}
 
 	export function close(): void {
