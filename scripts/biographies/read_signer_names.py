@@ -8,7 +8,7 @@ ocr"). No word list can check a Native name, so this compares independent readin
   the recorded name   GovInfo's text layer, from a 150 dpi scan
   loc layer           the text layer of the Library of Congress's own scan of the same volume, 300 dpi
   gov paddle          PaddleOCR (PP-OCRv6, scripts/law/ocr_vote.py) on GovInfo's scan
-  loc paddle          PaddleOCR on the Library's scan, for pages where the first three do not all agree
+  loc paddle          PaddleOCR on the Library's scan
 
 A name changes only when at least two readings print the same letters and more readings print them than any other
 spelling. Where the readings split evenly, the name stays as recorded and is listed as unsettled for a person to read
@@ -18,8 +18,9 @@ recorded names were right 200 times and the voted ones 210.
 Steps, each resumable, with their files in --work DIR:
   fetch   the treaty scans from the project's bucket and the volumes from the Library of Congress (about 700 MB)
   pages   find each signature page in both scans
-  read    PaddleOCR on GovInfo's pages, then on the Library's pages still in doubt (about 30 minutes on four cores)
+  read    PaddleOCR on both scans' pages (about 30 minutes on four cores)
   vote    write research/reviews/2026-12-23-treaty-signer-names.csv, one row per name that changes or is unsettled
+  sheets  pictures of the doubtful names' lines from both scans, for reading by eye
   score   count the benchmark names each reading and the vote get right
   apply   put the corrected names in the signer list, the biography pages and the treaty texts (texts go to DIR/texts
           for `store`); decisions made by eye are read from research/biographies/2026-12-23/signer-name-hand-checks.json
@@ -78,13 +79,15 @@ def segments(text):
     return [piece for piece in out if piece]
 
 
-def likeness(a, b):
-    return difflib.SequenceMatcher(None, a.lower(), b.lower(), autojunk=False).ratio()
+def likeness(a, b, least=0):
+    """How alike two names are, 0 to 1; 0 when a quick count of shared letters shows they can't reach `least`."""
+    matcher = difflib.SequenceMatcher(None, a.lower(), b.lower(), autojunk=False)
+    return matcher.ratio() if not least or (matcher.real_quick_ratio() >= least and matcher.quick_ratio() >= least) else 0
 
 
 def matched(names, pieces):
     """The piece of a page for each name: the best pairs first, each piece used once, none under 0.7 alike."""
-    pairs = sorted(((likeness(name, piece) - 0.001 * abs(len(name) - len(piece)), n, p) for n, name in enumerate(names) for p, piece in enumerate(pieces)
+    pairs = sorted(((likeness(name, piece, 0.7) - 0.001 * abs(len(name) - len(piece)), n, p) for n, name in enumerate(names) for p, piece in enumerate(pieces)
                     if abs(len(name) - len(piece)) <= max(4, 0.35 * len(name))), reverse=True)
     got, used = {}, set()
     for score, n, p in pairs:
@@ -99,13 +102,12 @@ def matched(names, pieces):
 def decide(recorded, others):
     """(status, name) from the recorded name and what the other readings print in its place."""
     name = tidy(recorded)
-    # A reading that holds the whole name and a word beside it ("or Bold Hunter", "Lah-pa-ta-see-e-ta, the") agrees with
-    # it; one that holds only a part, cut off at a line's end, says nothing of the rest.
-    others = [re.sub(r'^(or|and)\s+(?=\S)', '', reading, flags=re.I) for reading in others]
-    whole = re.findall(r"[a-z0-9']+", plain(name).lower())
-    others = [reading for reading in others if (words := re.findall(r"[a-z0-9']+", plain(reading).lower())) == whole or len(words) >= len(whole) or any(word not in whole for word in words)]
-    others = [name if loose(name) in loose(reading) and loose(name) != loose(reading) else reading for reading in others
-              if loose(reading) == loose(name) or loose(reading) not in loose(name)]
+    # A reading that holds the whole name and more beside it ("or Bold Hunter", "Lah-pa-ta-see-e-ta, the") agrees with
+    # it; one that holds only a part, cut off at a line's end, says nothing of the rest. A letter or two more or less is
+    # a different reading of the name.
+    others = [re.sub(r'^(or|and)(\s+|(?=[A-Z]))', '', reading) for reading in others]
+    others = [name if loose(name) in loose(reading) and len(loose(reading)) - len(loose(name)) > 2 else reading for reading in others
+              if not (loose(reading) in loose(name) and len(loose(name)) - len(loose(reading)) > 2)]
     if not others:
         return 'unchecked', name
     counts = collections.Counter(loose(reading) for reading in [name, *others])
@@ -156,18 +158,23 @@ def treaty_scans():
     return {key: found for key in sorted(wanted) for found in [next((f'{folder}/{keymap.get(key, key)}.pdf' for folder in ('treaties', 'jurisdiction') if f'{folder}/{keymap.get(key, key)}.pdf' in held), None)] if found}
 
 
+def served_rows(scans, rows=None):
+    """The capture index rows of the texts the site serves for these scans."""
+    import capture_index
+    return [row for row in rows or capture_index.read_rows() if row['derived_from'] in scans and row['media_type'] == 'text/plain' and row['redistribution'] == 'yes']
+
+
 def fetch(work):
     import mirror_captures
     store, bucket = mirror_captures.client(), mirror_captures.bucket_name()
     (work / 'scans').mkdir(parents=True, exist_ok=True)
     (work / 'library').mkdir(parents=True, exist_ok=True)
-
-    def one(key):
-        target = work / 'scans' / Path(key).name
-        if not target.exists():
-            store.download_file(bucket, key, str(target))
+    (work / 'served').mkdir(parents=True, exist_ok=True)
+    scans = set(treaty_scans().values())
+    wanted = [(key, work / 'scans' / Path(key).name) for key in scans]
+    wanted += [(row['key'], work / 'served' / (Path(row['derived_from']).stem + '.txt')) for row in served_rows(scans)]
     with ThreadPoolExecutor(12) as pool:
-        list(pool.map(one, treaty_scans().values()))
+        list(pool.map(lambda item: item[1].exists() or store.download_file(bucket, item[0], str(item[1])), wanted))
     for volume in VOLUMES:
         target = work / 'library' / f'{volume}.pdf'
         if not target.exists():
@@ -226,8 +233,12 @@ def paddle(job):
     folder.mkdir(exist_ok=True)
     image = ocr_vote.render(Path(pdf), page, folder)
     found = ocr_vote.paddle_engine()(str(image))
+    from PIL import Image
+    with Image.open(image) as opened:
+        width = opened.size[0]
     image.unlink()
-    save(out, list(found.txts or []))
+    boxes = [[[round(float(part)) for part in point] for point in box] for box in found.boxes] if found.txts else []
+    save(out, {'lines': list(found.txts or []), 'boxes': boxes, 'width': width})
 
 
 def reading_files(work, page):
@@ -241,11 +252,11 @@ def readings(work, page):
     scan, library = reading_files(work, page)
     out = {}
     if scan.exists():
-        out['gov paddle'] = '\n'.join(load(scan))
+        out['gov paddle'] = '\n'.join(load(scan)['lines'])
     if library:
         out['loc layer'] = library_text(work, page['volume'])[page['library_page'] - 1]
         if library.exists():
-            out['loc paddle'] = '\n'.join(load(library))
+            out['loc paddle'] = '\n'.join(load(library)['lines'])
     return out
 
 
@@ -267,12 +278,10 @@ def votes(work, only=None):
 def read(work):
     (work / 'readings').mkdir(exist_ok=True)
     found = load(work / 'pages.json')
-    jobs = [(str(work / 'scans' / Path(page['scan']).name), page['page'], str(reading_files(work, page)[0])) for page in found]
-    with ProcessPoolExecutor(os.cpu_count()) as pool:
-        list(pool.map(paddle, jobs))
-    doubtful = {(row['page']['key'], row['page']['page']) for row in votes(work) if row['status'] != 'confirmed' or len(row['readings']) < 2 or len({loose(name) for name in [row['recorded'], *row['readings'].values()]}) > 1}
-    jobs = sorted({(str(work / 'library' / f"{page['volume']}.pdf"), page['library_page'], str(reading_files(work, page)[1])) for page in found if page['library_page'] and (page['key'], page['page']) in doubtful})
-    print(len(jobs), "of the Library's pages to read")
+    jobs = {(str(work / 'scans' / Path(page['scan']).name), page['page'], str(reading_files(work, page)[0])) for page in found}
+    jobs |= {(str(work / 'library' / f"{page['volume']}.pdf"), page['library_page'], str(reading_files(work, page)[1])) for page in found if page['library_page']}
+    jobs = sorted(job for job in jobs if not Path(job[2]).exists())
+    print(len(jobs), 'pages to read', flush=True)
     with ProcessPoolExecutor(os.cpu_count()) as pool:
         list(pool.map(paddle, jobs))
 
@@ -297,6 +306,51 @@ def vote(work):
     with open(REVIEW, 'w', newline='', encoding='utf-8') as handle:
         csv.writer(handle, lineterminator='\n').writerows([COLUMNS, *sorted(rows, key=lambda row: row[2])])
     print(len(signers), 'signers;', dict(counts))
+
+
+def crop(work, pdf, page, reading, target):
+    """The line of a page image that prints a name, found by PaddleOCR's box for it."""
+    from PIL import Image
+    if not reading.exists():
+        return None
+    found = load(reading)
+    likely = max(zip(found['boxes'], found['lines']), key=lambda line: max((likeness(piece, target) for piece in segments(line[1]) or [line[1]]), default=0), default=None)
+    if not likely:
+        return None
+    image = work / 'images' / f'{Path(pdf).stem}-{page}'
+    if not Path(f'{image}.png').exists():
+        image.parent.mkdir(exist_ok=True)
+        subprocess.run(['pdftoppm', '-r', '300', '-gray', '-png', '-singlefile', '-f', str(page), '-l', str(page), str(pdf), str(image)], check=True)
+    whole = Image.open(f'{image}.png')
+    scale = whole.size[0] / found['width']
+    across, down = [point[0] * scale for point in likely[0]], [point[1] * scale for point in likely[0]]
+    return whole.crop((max(0, int(min(across)) - 15), max(0, int(min(down)) - 6), min(whole.size[0], int(max(across)) + 30, int(min(across)) + 780), int(max(down)) + 8))
+
+
+def sheets(work, statuses=('corrected', 'spacing', 'unsettled'), rows_each=24):
+    """Pictures for reading the doubtful names by eye: a row for each, GovInfo's scan at the left and the Library's at
+    the right, numbered as in sheets/names.json."""
+    from PIL import Image, ImageDraw, ImageFont
+    folder = work / 'sheets'
+    folder.mkdir(exist_ok=True)
+    doubtful = sorted((row for row in votes(work) if row['status'] in statuses), key=lambda row: (statuses.index(row['status']), row['index']))
+    save(folder / 'names.json', [{key: row[key] for key in ('index', 'field', 'status', 'recorded', 'name', 'readings')} | {'key': row['page']['key'], 'statutes_page': row['page']['statutes_page']} for row in doubtful])
+    font = ImageFont.load_default(22)
+    for start in range(0, len(doubtful), rows_each):
+        sheet = Image.new('L', (1660, rows_each * 62), 255)
+        draw = ImageDraw.Draw(sheet)
+        for line, row in enumerate(doubtful[start:start + rows_each]):
+            page, top = row['page'], line * 62
+            scan, library = reading_files(work, page)
+            draw.text((4, top + 14), str(start + line), font=font, fill=0)
+            for left, picture in ((60, crop(work, work / 'scans' / Path(page['scan']).name, page['page'], scan, row['name'])),
+                                  (870, crop(work, work / 'library' / f"{page['volume']}.pdf", page['library_page'], library, row['name']) if library else None)):
+                if picture:
+                    picture.thumbnail((785, 58))
+                    sheet.paste(picture, (left, top))
+            draw.line((0, top + 60, 1660, top + 60), fill=180)
+        sheet.save(folder / f'sheet-{start // rows_each:02d}.png')
+    print(len(doubtful), 'names to read by eye')
 
 
 def score(work):
@@ -418,13 +472,38 @@ def texts(work, changes):
     save(work / 'missed.json', missed)
 
 
+def store(work):
+    """Put the mended texts in the bucket under new keys and move their index rows. The site serves a bucket file only
+    while it matches the index it was built with, so the old files stay as they are."""
+    import capture_index, datetime, hashlib, mirror_captures
+    bucket, today = mirror_captures.bucket_name(), datetime.date.today().isoformat()
+    rows, client = capture_index.read_rows(), mirror_captures.client()
+    mended, moved = {path.stem: path for path in (work / 'texts').glob('*.txt')}, 0
+    for row in served_rows(set(treaty_scans().values()), rows):
+        path = mended.get(Path(row['derived_from']).stem)
+        if not path or 'read_signer_names.py' in row['obtained']:
+            continue
+        if hashlib.sha256((work / 'served' / path.name).read_bytes()).hexdigest() != row['sha256']:
+            print('the served text has changed since fetch, left alone:', row['key'])
+            continue
+        data = path.read_bytes()
+        digest, key = hashlib.sha256(data).hexdigest(), re.sub(r'(\.ocr-\d{4}-\d{2}-\d{2})?\.txt$', f'.ocr-{today}.txt', row['key'])
+        if not mirror_captures.store(client, bucket, key, digest=digest, content_type='text/plain; charset=utf-8', data=data, metadata={'records': row['records'][:1000]}):
+            sys.exit(f'{key} does not match after upload')
+        row.update({'key': key, 'bytes': str(len(data)), 'sha256': digest,
+                    'obtained': f"{row['obtained']}; signers' names and split capitals mended by scripts/biographies/read_signer_names.py, {today}"})
+        moved += 1
+    capture_index.write_rows(rows)
+    print(moved, 'texts stored and their index rows moved')
+
+
 def text_of(work, scan):
     return (work / 'served' / (Path(scan).stem + '.txt')).read_bytes().decode('utf-8')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('step', choices=['fetch', 'pages', 'read', 'vote', 'score', 'apply', 'store'])
+    parser.add_argument('step', choices=['fetch', 'pages', 'read', 'vote', 'sheets', 'score', 'apply', 'store'])
     parser.add_argument('--work', required=True, type=Path)
     arguments = parser.parse_args()
     globals()[arguments.step](arguments.work.resolve())
