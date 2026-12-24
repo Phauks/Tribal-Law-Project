@@ -131,7 +131,7 @@ export interface FundingCard {
  * The initiative's three levels (Trevor, Nov. 24, 2026): a copy for every
  * federally recognized nation, then for every nation recognized by the
  * United States or a state, then for every Native nation the site
- * identifies (every nation page). Copies paid for fill the first level
+ * identifies (every Native nation with a page). Copies paid for fill the first level
  * first, and each later level counts them too, since it includes the ones
  * before it.
  */

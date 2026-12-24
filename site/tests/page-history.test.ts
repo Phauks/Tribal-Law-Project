@@ -282,6 +282,13 @@ describe('recording the changes a build brings', () => {
 		expect(removed).toMatchObject([{ address: '/nations/navajo-nation', change: 'removed', title: undefined, parts: [] }]);
 	});
 
+	it('records no removal for a page whose address now leads to another page', async () => {
+		await recordBuildChanges(database, bucket, build('2026-11-23T04:00:00Z', [glossaryPage('former', 'One.'), glossaryPage('kept', 'One.')]));
+		const merged = { ...build('2026-11-23T06:00:00Z', [glossaryPage('kept', 'One.')]), moved: { '/glossary/former': '/glossary/kept' } };
+		await recordBuildChanges(database, bucket, merged);
+		expect((await listChanges(database, all, directoryOf(merged))).changes).toEqual([]);
+	});
+
 	it('knows when the history of a page with no changes began, so its history is never empty', async () => {
 		const first = build('2026-11-23T00:00:00Z', [nationPage('hopi-tribe', { Contacts: 'a' })]);
 		await recordBuildChanges(database, bucket, first, '2026-11-23T03:49:00Z');

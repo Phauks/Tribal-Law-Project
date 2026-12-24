@@ -320,6 +320,7 @@ export function historyBuild(builtAt = new Date()): HistoryBuild {
 		buildHash: hash(pages.map((page) => [page.address, page.fingerprint])),
 		fingerprintVersion: historyFingerprintVersion,
 		commits,
-		pages
+		pages,
+		moved: Object.fromEntries(nations().flatMap((record) => (record.former_ids ?? []).map((former) => [`/nations/${former}`, `/nations/${record.id}`])))
 	};
 }

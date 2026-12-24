@@ -11,12 +11,15 @@
 
 	let {
 		title,
+		description,
 		html,
 		sourceLink,
 		historyLink,
 		crumbs = []
 	}: {
 		title: string;
+		/** One line for search results and shared links. */
+		description: string;
 		html: string;
 		file: string;
 		sourceLink: string;
@@ -27,6 +30,7 @@
 
 <svelte:head>
 	<title>{title} · Tribal Law Project</title>
+	<meta name="description" content={description} />
 </svelte:head>
 
 <Breadcrumbs trail={crumbs} current={title} />

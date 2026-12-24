@@ -13,6 +13,7 @@
 
 <svelte:head>
 	<title>Source documents · Tribal Law Project</title>
+	<meta name="description" content="This site’s own copies of the documents it cites: federal documents, Tribal court opinions, and Native nations’ constitutions and laws." />
 </svelte:head>
 
 <div class="reading">
@@ -30,6 +31,9 @@
 	{#if data.total === 0}
 		<p>No copies are listed yet.</p>
 	{:else}
+		<p>
+			There are {data.total.toLocaleString('en-US')} copies: {(data.total - data.savedWebPages).toLocaleString('en-US')} documents and {data.savedWebPages.toLocaleString('en-US')} saved web pages. The lists below hold both.
+		</p>
 		<h2>Federal documents</h2>
 		<ul>
 			{#each federal as group (group.slug)}

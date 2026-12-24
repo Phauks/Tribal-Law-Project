@@ -121,6 +121,26 @@ export function withoutRepositoryOnlyText(markdown: string): string {
 	return markdown.replace(repositoryOnly, '');
 }
 
+/** The heading of the license table's column of folders, which tells a reader of the website nothing. */
+const folderColumn = 'Where it lives';
+
+/** The document's text without its tables' column of folders. A comment cannot mark a column repository-only, since the row under the headings may hold only dashes. */
+export function withoutFolderColumn(markdown: string): string {
+	let column = -1;
+	return markdown
+		.split('\n')
+		.map((line) => {
+			if (!line.startsWith('|')) {
+				column = -1;
+				return line;
+			}
+			const cells = line.split('|');
+			if (column === -1) column = cells.findIndex((cell) => cell.trim() === folderColumn);
+			return column === -1 ? line : cells.filter((_cell, index) => index !== column).join('|');
+		})
+		.join('\n');
+}
+
 export interface RenderedDocument {
 	title: string;
 	html: string;
@@ -173,6 +193,11 @@ export function withNumberedBackLinks(html: string): string {
 	);
 }
 
+/** Puts a comma between two notes cited side by side, so notes 1 and 2 do not read as 12. */
+export function withSeparatedNotes(html: string): string {
+	return html.replace(/(data-footnote-ref[^>]*>[^<]*<\/a><\/sup>)(?=<sup><a[^>]*data-footnote-ref)/g, '$1<sup>, </sup>');
+}
+
 /**
  * Wraps each table in a box that scrolls sideways on its own, as essays do
  * (src/lib/essays/render.ts), so a wide table never widens the page. The box
@@ -207,8 +232,8 @@ function renderProjectDocument(document: ProjectDocument): RenderedDocument {
 	}
 	const heading = /^#\s+(.+)$/m.exec(text);
 	const body = heading ? text.slice(0, heading.index) + text.slice(heading.index + heading[0].length) : text;
-	const html = documentRenderer(document.file).parse(withoutRepositoryOnlyText(body), { async: false }) as string;
-	return { title, html: withScrollingTables(withNumberedBackLinks(html)) };
+	const html = documentRenderer(document.file).parse(withoutFolderColumn(withoutRepositoryOnlyText(body)), { async: false }) as string;
+	return { title, html: withScrollingTables(withSeparatedNotes(withNumberedBackLinks(html))) };
 }
 
 /** What a project document's page needs, for the address it is shown at. */

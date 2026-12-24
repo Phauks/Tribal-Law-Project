@@ -5,4 +5,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<ProjectDocumentPage {...data} />
+<ProjectDocumentPage {...data} description="Which license covers each kind of material on this site, and what the licenses do not cover." />

@@ -151,6 +151,8 @@ function changesBetween(
 	}
 	for (const old of stored) {
 		if (current.has(old.address)) continue;
+		// A page whose address now leads to another page has moved, not gone.
+		if (current.has(build.moved?.[old.address] ?? '')) continue;
 		const wording = wordingIsShown(old.kind);
 		changes.push({
 			address: old.address,

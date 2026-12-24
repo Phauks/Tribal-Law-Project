@@ -132,6 +132,7 @@
 	}
 
 	/** A page's own Changes view, or its history here when it is no longer on the site. */
+	/** A page's own list of changes. A nation's page or story that is gone keeps no title and has no such list, so its changes carry no link to one. */
 	function historyLink(address: string): string {
 		return pageChangesLink(address);
 	}
@@ -144,6 +145,7 @@
 
 <svelte:head>
 	<title>{history ? `History of ${data.pageTitle ?? filters.page}` : 'Recent changes'} · Tribal Law Project</title>
+	<meta name="description" content="Every change to a page on this site, newest first." />
 	<link rel="alternate" type="application/atom+xml" title="Recent changes" href={feedLink} />
 	{#if history}<meta name="robots" content="noindex" />{/if}
 </svelte:head>
@@ -310,7 +312,7 @@
 				{#if group.items.length === 1}
 					<li class="change" class:struck={first.textHidden}>
 						<time datetime={first.madeAt}>{timeOfDay(first.madeAt)}</time>
-						<span class="tools">{@render tools(first)} · <a href={historyLink(first.address)}>history</a></span>
+						<span class="tools">{@render tools(first)}{#if first.title} · <a href={historyLink(first.address)}>history</a>{/if}</span>
 						<span class="line">{@render pageName(first)} {@render size(first)} {@render about(first)}</span>
 					</li>
 				{:else if group.key.startsWith('bulk:')}
@@ -328,7 +330,7 @@
 								{#each group.items as change (change.id)}
 									<li class="change sub" class:struck={change.textHidden}>
 										<time datetime={change.madeAt}>{timeOfDay(change.madeAt)}</time>
-										<span class="tools">{@render tools(change)} · <a href={historyLink(change.address)}>history</a></span>
+										<span class="tools">{@render tools(change)}{#if change.title} · <a href={historyLink(change.address)}>history</a>{/if}</span>
 										<span class="line">{@render pageName(change)} {@render size(change)}{#if change.parts?.length} <span class="summary">Changed: {change.parts.join(', ')}.</span>{/if}</span>
 									</li>
 								{/each}
@@ -341,7 +343,7 @@
 						<details>
 							<summary>
 								<time datetime={first.madeAt}>{timeOfDay(first.madeAt)}</time>
-								<span class="tools"><ChevronRight class="opener" size={14} aria-hidden="true" /><a href={historyLink(first.address)}>history</a></span>
+								<span class="tools"><ChevronRight class="opener" size={14} aria-hidden="true" />{#if first.title}<a href={historyLink(first.address)}>history</a>{/if}</span>
 								<span class="line"
 									>{@render pageName(first)}
 									{#if total !== undefined}<span class="size" class:up={total > 0} class:down={total < 0}>{sizeChangeText(total)}<span class="visually-hidden"> bytes</span></span>{/if}
@@ -536,7 +538,7 @@
 		height: 1.25rem;
 		margin: 0;
 		border-radius: 999px;
-		background: var(--color-line);
+		background: var(--color-control-border);
 		cursor: pointer;
 		transition: background var(--motion-duration-short) var(--motion-easing-standard);
 	}
@@ -553,8 +555,9 @@
 		transition: translate var(--motion-duration-short) var(--motion-easing-standard);
 	}
 
+	/* The link color stands out from the switch that is off in both themes; the band is nearly as dark as the page in the dark one. */
 	.switch input:checked {
-		background: var(--color-band);
+		background: var(--color-link);
 	}
 
 	.switch input:checked::after {
