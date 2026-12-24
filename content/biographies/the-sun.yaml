@@ -1,6 +1,6 @@
 key: the-sun
 name: The Sun
-lead: Signed two treaties with the United States for the Fox Tribe or Nation, 1815–1824.
+lead: Signed three treaties with the United States for the Fox Tribe or Nation, 1815–1825.
 living: false
 names:
 - name: Kechaswa
@@ -11,6 +11,10 @@ names:
   note: as the Treaty with the Sauk and Foxes, 1824 prints it
   source: treaty-with-the-sauk-and-foxes-1824
   where: 7 Stat. 230
+- name: Keesis
+  note: as the Treaty with the Sioux, etc., 1825 prints it
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 277
 cases: []
 events:
 - when: Sept. 14, 1815
@@ -21,4 +25,8 @@ events:
   text: Signed the Treaty with the Sauk and Foxes, 1824, for the Foxes.
   source: treaty-with-the-sauk-and-foxes-1824
   where: 7 Stat. 230
-checked: '2026-11-26'
+- when: Aug. 19, 1825
+  text: Signed the Treaty with the Sioux, etc., 1825, for the Foxes.
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 277
+checked: '2026-12-24'

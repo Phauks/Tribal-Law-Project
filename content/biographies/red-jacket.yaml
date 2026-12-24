@@ -1,14 +1,22 @@
 key: red-jacket
 name: Red Jacket
-lead: Signed two treaties with the United States for the Seneca Nation of Indians, 1802.
+lead: Signed three treaties with the United States for the Seneca Nation of Indians, 1794–1802.
 living: false
 names:
 - name: Soo-goo-ya-wau-tau
   note: as the Treaty with the Seneca, 1802 prints it
   source: treaty-with-the-seneca-1802-june-30-7-stat-70
   where: 7 Stat. 72
+- name: Sog-goo-ya-waut-hau
+  note: as the Treaty with the Six Nations, 1794 prints it
+  source: treaty-with-the-six-nations-1794
+  where: 7 Stat. 47
 cases: []
 events:
+- when: Nov. 11, 1794
+  text: Signed the Treaty with the Six Nations, 1794, for the Six Nations.
+  source: treaty-with-the-six-nations-1794
+  where: 7 Stat. 47
 - when: June 30, 1802
   text: Signed the Treaty with the Seneca, 1802, for the Seneca Nation of Indians.
   source: treaty-with-the-seneca-1802-june-30-7-stat-70
@@ -17,4 +25,4 @@ events:
   text: Signed the Treaty with the Seneca, 1802, for the Seneca Nation of Indians.
   source: treaty-with-the-seneca-1802-june-30-7-stat-72
   where: 7 Stat. 73
-checked: '2026-11-24'
+checked: '2026-12-24'

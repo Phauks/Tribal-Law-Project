@@ -32,6 +32,8 @@ interface Cited {
 
 export interface BiographyRecord {
 	key: string;
+	/** Keys whose old addresses redirect to this page: its own before its name was corrected, or a page merged into it. */
+	former_keys?: string[];
 	name: string;
 	lead: string;
 	living: boolean;
@@ -148,6 +150,20 @@ export function checked(file: string, record: BiographyRecord): BiographyRecord 
 }
 
 export const biographyPath = (key: string) => `/biographies/${key}`;
+
+/** The old address of a page whose key changed: it redirects to the page (former_keys). */
+export interface BiographyMoved {
+	movedTo: string;
+}
+
+/** Every key a biography page answers to, with the former ones. */
+export const biographyKeys = (): string[] => biographies().flatMap((person) => [person.key, ...(person.former_keys ?? [])]);
+
+/** The page of a key, or where it moved to. */
+export function biographyPageOrMoved(key: string): BiographyPage | BiographyMoved | null {
+	const moved = biographies().find((person) => person.former_keys?.includes(key));
+	return moved ? { movedTo: biographyPath(moved.key) } : biographyPage(key);
+}
 
 /** The people with a page who appear in a case, for the case's page. */
 export function peopleInCase(caseKey: string): { name: string; link: string; role: string }[] {

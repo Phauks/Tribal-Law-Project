@@ -61,7 +61,7 @@ lists = {name: json.load(open(path)) for name, path in LISTS.items()}
 # 1. The signer lists.
 for r in rows:
     entry = lists[r['list']][int(r['index'])]
-    assert norm(entry['printed']) == norm(r['printed']) and entry['key'] == r['key'], r
+    assert norm(r['printed']) in (norm(entry['printed']), norm(entry.get('first_printed'))) and entry['key'] == r['key'], r
     if r['corrected_group'] == 'NOT A SIGNER':
         entry['ok'] = False  # kept for the record, left out of every count and page
     else:
@@ -82,7 +82,8 @@ for r in rows:
     source = keymap[r['key']]
     old, new = stripped(r['recorded_group']), r['corrected_group']
     new_shown = stripped(new) if new != 'NOT A SIGNER' else None
-    entry_names = {norm(display(r['printed']))} | ({norm(display(r['english']))} if r.get('english') else set())
+    entry = lists[r['list']][int(r['index'])]  # its names may have been corrected since (read_signer_names.py)
+    entry_names = {norm(display(name)) for name in (r['printed'], r.get('english'), entry['printed'], entry['english']) if name}
     prefix = f"Signed the {t['title']}, for the {old}"
     for key, page in pages.items():
         names = {norm(page['name'])} | {norm(n['name']) for n in page.get('names', [])}

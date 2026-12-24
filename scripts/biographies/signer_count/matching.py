@@ -18,9 +18,9 @@ def eng(s):
 
 FAMILIES = {
  'sioux': 'sioux yankton yanktonai yancton oglala ogallalah hunkpapa uncpapa teton santee santie mdewakanton medaywakanton wahpekuta wahpekute wahpeton wahpaton sisseton sissiton brule miniconjou minneconjou kettle arc arcs cuthead dakota sioune',
- 'chippewa': 'chippewa chippeway chipewa ojibwe pillager pembina mississippi superior winnibigoshish saginaw ontonagon flambeau pointe',
- 'pawnee': 'pawnee pawnees', 'osage': 'osage osages', 'sac and fox': 'sac sacs sauk sauks fox foxes', 'ottawa': 'ottawa ottawas ottoway',
- 'potawatomi': 'potawatomi potawatomie pottawatomie potawatamie', 'shoshoni': 'shoshoni shoshone shoshonee goship', 'ute': 'ute utah utes tabeguache muache capote weeminuche yampa uintah',
+ 'chippewa': 'chippewa chippeway chipewa chipaway chipaways ojibwe pillager pembina mississippi superior winnibigoshish saginaw ontonagon flambeau pointe',
+ 'pawnee': 'pawnee pawnees', 'osage': 'osage osages', 'sac and fox': 'sac sacs soc socs sock socks sauk sauks fox foxes', 'ottawa': 'ottawa ottawas ottoway',
+ 'potawatomi': 'potawatomi pattawatima patawattimie putawatimie potawatomie pottawatomie potawatamie', 'shoshoni': 'shoshoni shoshone shoshonee goship', 'ute': 'ute utah utes tabeguache muache capote weeminuche yampa uintah',
  'seneca': 'seneca seneka senecas tonawanda', 'oneida': 'oneida oneidea oneidas', 'miami': 'miami miamis miamies', 'wea': 'wea weas', 'piankashaw': 'piankishaw piankeshaw piankashaw',
  'delaware': 'delaware delawares', 'shawnee': 'shawnee shawanee shawanoe shawnese', 'wyandot': 'wyandot wyandots wyandott', 'kickapoo': 'kickapoo kickapoos',
  'creek': 'creek creeks muscogee muskogee', 'cherokee': 'cherokee cherokees', 'choctaw': 'choctaw choctaws', 'chickasaw': 'chickasaw chickasaws', 'seminole': 'seminole seminoles',

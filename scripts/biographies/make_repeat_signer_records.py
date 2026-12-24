@@ -1,4 +1,5 @@
-"""Write biography records for Native signers of two or more treaties who have no page yet.
+"""Write biography records for Native signers of two or more treaties who have no page yet, and for chiefs who signed one
+treaty and were left out of the first pages because their names had been read wrong (read_signer_names.py).
 
 The first pages (make_treaty_records.py, Nov. 24, 2026) joined signings only
 when the printed name and the first word of the nation matched. This finds the
@@ -21,10 +22,11 @@ from matching import core, phon, eng, fams, tagfam  # noqa: E402
 
 repo = sys.argv[1]
 WINDOW = 30
-CHECKED = '2026-11-26'
+CHECKED = '2026-12-24'
 WORDS = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}
 MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.']
 # Christian names and titles many signers shared, left out as make_treaty_records.py leaves them out.
+LEADER = re.compile(r'chief|head\s*-?\s*man|principal|president|speaker|king|governor|sachem', re.I)  # as make_treaty_records.py has it
 COMMON = set('john william charley charles james george joseph thomas peter jack jim tom sam samuel henry robert david daniel isaac jacob louis louison antoine pierre francis frank paul richard edward billy bill joe captain chief'.split())
 STOP = set('part on behalf the of and band bands tribe tribes nation nations indians indian chiefs chief headmen head men warriors great little upper lower confederated united signers signed for in on by a mississippi river lake said'.split())
 
@@ -44,7 +46,7 @@ def ascii(text):
 
 
 def slug(text):
-    return re.sub(r'[^a-z0-9]+', '-', ascii(text).lower()).strip('-')
+    return re.sub(r'[^a-z0-9]+', '-', ascii(re.sub(r"'s\b", 's', text)).lower()).strip('-')  # "Horse's Back" is horses-back, with either apostrophe
 
 
 def tokens(text):
@@ -53,8 +55,9 @@ def tokens(text):
 
 def display(name):
     name = re.sub(r'\s+', ' ', name.strip(' ,.;:'))
-    if name.isupper() or name.islower():
+    if re.sub(r'\bMc(?=[A-Z])', 'MC', name).isupper() or name.islower():  # "JAMES McDANIEL" is all capitals too
         name = ' '.join(w[:1].upper() + w[1:] for w in name.lower().split(' '))
+        name = re.sub(r'\bMc([a-z])', lambda match: 'Mc' + match.group(1).upper(), name)
     return name
 
 
@@ -69,7 +72,9 @@ def when(date):
 
 
 def nation_ids(treaty_key, printed):
-    want = set(tokens(printed))
+    want = set(tokens(printed)) - {'lac'}  # Fond du Lac is not Lac du Flambeau
+    if {'blackfeet', 'sioux'} <= {*tokens(printed), 'sioux' if 'dakota' in tokens(printed) else ''}:  # the Sihasapa Lakota, not the Blackfeet Tribe of Montana
+        want.discard('blackfeet')
     found = [l['roster_id'] for l in links[treaty_key] if l['confidence'] == 'high' and l['roster_id'] in roster and want & set(tokens(l['signatory_name_in_treaty']))]
     return sorted(set(found))
 
@@ -89,7 +94,18 @@ for r in rows:
     mentions.append(dict(r, i=len(mentions), year=int(t['date_signed'][:4]), fam=(gf & tf) or gf or tf, core=core(r['printed']), phon=phon(r['printed']), eng=eng(r['english']) if r['english'] else None))
 
 
+# Signers known to be other people than the earlier signers of the same name and nation, and the year the earlier one
+# died: Black Fox, principal chief of the Cherokees; the Mdewakanton chief Wabasha (the second of that name); and Keokuk,
+# whose son Moses Keokuk followed him as a chief of the Sac and Fox.
+APART = {('treaty-with-the-western-cherokee-1828-0288', 'Black Fox'): 1811,
+         ('treaty-with-the-sioux-mdewakanton-and-wahpakoota-bands-1851-0591', 'Wa-pa-sha'): 1836,
+         ('treaty-with-the-sauk-and-foxes-1859-0796', 'KE-O-KUK'): 1848,
+         ('treaty-with-the-sauk-and-foxes-1867-0951', 'KEOKUK'): 1848}
+
+
 def compatible(a, b):
+    if any(other['year'] < APART.get((one['key'], one['printed']), 0) for one, other in ((a, b), (b, a))):
+        return False
     return a['key'] != b['key'] and abs(a['year'] - b['year']) <= WINDOW and bool(a['fam'] & b['fam'])
 
 
@@ -163,15 +179,17 @@ def describe(m):
 
 
 def ident(m):
-    return f"{m['key']}|{m['nation']}|{m['printed']}"
+    """How the decisions below name a signer line: by the name first recorded, which read_signer_names.py may since have corrected."""
+    return f"{m['key']}|{m.get('first_nation', m['nation'])}|{m.get('first_printed', m['printed'])}"
 
 
 # Decisions on the review list (Trevor, Nov. 26, 2026: "use best effort for treaty signers"): each pair was read by
 # two AI readers; only a pair both called the same person, at least one with high confidence, is "same".
-decision_file = f"{repo}/research/reviews/2026-11-26-treaty-signer-match-decisions.csv"
+# The pairs that came up once the names were read again on the page images (Dec. 24, 2026) were read the same way, and then
+# checked against the places the signature pages print; that check is the last word (third_reader_reason).
 decisions = {}
-if os.path.exists(decision_file):
-    for row in csv.DictReader(open(decision_file)):
+for decision_file in ('2026-11-26-treaty-signer-match-decisions.csv', '2026-12-24-treaty-signer-match-decisions.csv'):
+    for row in csv.DictReader(open(f"{repo}/research/reviews/{decision_file}")):
         decisions[(row['a'], row['b'])] = row['decision']
 for item in review:
     item['decision'] = decisions.get((ident(item['a']), ident(item['b'])), '')
@@ -201,7 +219,14 @@ for group in groups.values():
         final.extend(parts.values())
     else:
         final.append(group)
-people = [g for g in final if len({m['key'] for m in g}) >= 2 and not any(m['i'] in page_of for m in g) and not all(m['core'] in COMMON for m in g)]
+
+
+def leader_title(group):
+    """The title the treaty prints beside a leader's name, for a signer the list had left out; make_treaty_records.py wrote the other leaders' pages."""
+    return next((m['label'] for m in group if m.get('restored') and LEADER.search(m['label'] or '')), None)
+
+
+people = [g for g in final if (len({m['key'] for m in g}) >= 2 or leader_title(g)) and not any(m['i'] in page_of for m in g) and not all(m['core'] in COMMON for m in g)]
 # A person who already has a page and is found signing more treaties: those signings are added to the page.
 extend = [(next(page_of[m['i']] for m in g if m['i'] in page_of), g) for g in final if len({page_of[m['i']] for m in g if m['i'] in page_of}) == 1 and any(m['i'] not in page_of for m in g)]
 several_pages = [g for g in final if len({page_of[m['i']] for m in g if m['i'] in page_of}) > 1]
@@ -255,7 +280,7 @@ for group in sorted(people, key=lambda g: min(m['year'] for m in g)):
         continue
     taken.add(key)
     names, nations, events = signings(group, name)
-    if len({e['source'] for e in events}) < 2:
+    if len({e['source'] for e in events}) < 2 and not leader_title(group):
         continue
     years = sorted({int(treaties[m['key']]['date_signed'][:4]) for m in group})
     span = f"{years[0]}" if len(years) == 1 else f"{years[0]}–{years[-1]}"
@@ -263,6 +288,8 @@ for group in sorted(people, key=lambda g: min(m['year'] for m in g)):
     # The lead names the first signing's nation as printed when it names a nation, or else the treaty's nations.
     named = next((clean_nation(m['nation']) for m in group if fams(m['nation'])), None)
     lead = f"Signed {WORDS.get(count, count)} treaties with the United States for the {named or ', '.join(treaties[first['key']]['osu_signatory_tags'])}, {span}."
+    if count == 1:
+        lead = f"Signed the {treaties[first['key']]['title']}, for the {named or clean_nation(first['nation'])} as {leader_title(group)}."
     record = {'key': key, 'name': name, 'lead': lead, 'living': False}
     if names:
         record['names'] = names
@@ -318,7 +345,7 @@ for key, group in extend:
             count = len({e['source'] for e in signed})
             record['lead'] = f"Signed {WORDS.get(count, count)} treaties with the United States for the {group_name.group(1)}, {span}" + (f", listed in one as {label.group(1)}" if label else '') + '.'
     record['checked'] = CHECKED
-    order = ['key', 'name', 'lead', 'living', 'names', 'nations', 'cases', 'events']
+    order = ['key', 'former_keys', 'name', 'lead', 'living', 'names', 'nations', 'cases', 'events']
     record = {k: record[k] for k in order + [k for k in record if k not in order] if k in record}
     with open(path, 'w') as handle:
         yaml.safe_dump(record, handle, sort_keys=False, allow_unicode=True, width=10000)
