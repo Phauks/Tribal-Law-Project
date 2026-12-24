@@ -32,8 +32,6 @@ export interface StepCheck {
 export interface TimelineStep {
 	id: string;
 	title: string;
-	/** The project's own name for a checkpoint, such as "Gate 1". */
-	gate?: string;
 	status: StepStatus;
 	/** A recorded date or version, never a forecast. */
 	when?: string;
@@ -59,12 +57,11 @@ export const steps: TimelineStep[] = [
 		status: 'done',
 		when: 'Began Nov. 20, 2026',
 		summary:
-			'Collect what Native nations have published about resolving disputes: their codes, court rules, constitutions and peacemaking programs, and the [legal history](/foundations) behind them. Research goes on alongside every later step.'
+			'Collect what Native nations have published about resolving disputes: their codes, court rules, constitutions and peacemaking programs, and the legal history behind them. Research goes on alongside every later step.'
 	},
 	{
 		id: 'check-the-evidence',
 		title: 'Check the evidence',
-		gate: 'Gate 1',
 		status: 'now',
 		when: 'Began Nov. 21, 2026',
 		summary:
@@ -77,7 +74,7 @@ export const steps: TimelineStep[] = [
 			{
 				label: 'Resolve duplicate records',
 				done: false,
-				note: 'Duplicate provisions removed Nov. 22, 2026; doubled source records and forums recorded under two kinds still to do'
+				note: 'Duplicate provisions removed Nov. 22, 2026; duplicate sources and forums still to do'
 			},
 			{ label: 'Confirm that every record a draft relies on was read from the actual text', done: false }
 		]
@@ -85,7 +82,6 @@ export const steps: TimelineStep[] = [
 	{
 		id: 'settle-the-scope-and-outline',
 		title: 'Settle the scope and outline',
-		gate: 'Gate 2',
 		status: 'next',
 		when: 'Working outline, version 0.5, Nov. 22, 2026',
 		summary:
@@ -125,13 +121,12 @@ export const steps: TimelineStep[] = [
 	{
 		id: 'consult-the-nations',
 		title: 'Consult the nations named',
-		gate: 'Gate 3',
 		status: 'planned',
 		publicReview: true,
 		summary:
 			'Every nation whose law is cited or described is offered the chance, through its own offices, to review what the work says about it before publication.',
 		details:
-			'Each nation’s page shows where its review stands, from “drafted from public sources” to “approved by nation,” as the [charter](/charter) sets out. A nation can also ask at any time to correct, restrict or remove material about it.'
+			'A page about a nation shows whether the nation has taken it up or reviewed it, as the [charter](/charter) sets out. A nation can also ask at any time to correct, restrict or remove material about it.'
 	},
 	{
 		id: 'publish-the-first-edition',

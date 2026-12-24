@@ -9,8 +9,8 @@
  * same two files as a reader of the site gets them, filtered by what nations
  * chose to hide (src/lib/restricted-files.ts), with every name already folded
  * by the same code the device uses (src/lib/site-search.ts, prepare). The
- * query scores names in SQL by the device's rules (nameScore and
- * searchEntries there; documentMatches in src/lib/search-records.ts), so the
+ * query scores names in SQL by the device's rules (matchScore and
+ * searchEntries there; documentScore in src/lib/search-records.ts), so the
  * server and the device give the same answer. tests/search-tables.test.ts
  * checks that they do.
  *
@@ -27,13 +27,13 @@
  * the key with the old rows, and only its last batch sets the key again.
  */
 import type { D1Database, D1PreparedStatement } from '@cloudflare/workers-types/index.ts';
-import { documentResult, panelResult, resultGroups, type PanelAnswer, type PanelResult, type ResultGroup } from '../search-everything.ts';
+import { documentResult, groupsInOrder, panelResult, type PanelAnswer, type PanelResult, type ResultGroup } from '../search-everything.ts';
 import type { SearchRecords } from '../search-records.ts';
-import { foldForSiteSearch, prepare, wordsOf, type SearchEntry, type SearchKind } from '../site-search.ts';
+import { detailScore, foldForSiteSearch, onlyAtWordStart, otherNamePenalty, prepare, setPenalty, wordsOf, type SearchEntry, type SearchKind } from '../site-search.ts';
 import { restrictionStamp, restrictionStampSql, type RestrictionStampRow } from './restriction-stamp.ts';
 import { sha256Hex } from '#lib/hex-digest.ts';
 
-/** Kinds of name, in the order the device tries them, and what each takes off the score. */
+/** Kinds of name, in the order the device tries them. */
 const titleRank = 0;
 const otherNameRank = 1;
 const setRank = 2;
@@ -104,12 +104,11 @@ function* rowParts(listed: SearchEntry[], records: SearchRecords): Generator<{ t
 	const names: Row[] = [];
 	for (const [position, entry] of listed.entries()) {
 		const item = prepare(entry);
-		yield* add('site_search_entries', [position, entry.kind, JSON.stringify(panelResult({ ...entry, score: 0 })), item.everything]);
+		yield* add('site_search_entries', [position, entry.kind, JSON.stringify(panelResult({ ...entry, score: 0 })), item.everything.trim()]);
 		let ordinal = 0;
-		const words = (name: { words: string[] }) => ` ${name.words.join(' ')} `;
-		names.push([position, titleRank, ordinal++, null, item.title.folded, words(item.title)]);
-		for (const name of item.also) names.push([position, otherNameRank, ordinal++, name.name, name.folded, words(name)]);
-		for (const group of item.groups) for (const name of group.names) names.push([position, setRank, ordinal++, group.shown, name.folded, words(name)]);
+		names.push([position, titleRank, ordinal++, null, item.title.folded.trim(), item.title.folded]);
+		for (const name of item.also) names.push([position, otherNameRank, ordinal++, name.name, name.folded.trim(), name.folded]);
+		for (const group of item.groups) for (const name of group.names) names.push([position, setRank, ordinal++, group.shown, name.folded.trim(), name.folded]);
 	}
 	for (const row of names) yield* add('site_search_names', row);
 	for (const [position, row] of records.documents.entries()) {
@@ -185,77 +184,87 @@ export async function fillSearchTables(database: D1Database, key: string, entrie
 	}
 }
 
-/** "Every word is in this text", for SQL, with the words as parameters ?1 to ?n. */
-function containsAll(column: string, count: number): string {
-	return Array.from({ length: count }, (_, index) => `instr(${column}, ?${index + 1}) > 0`).join(' AND ');
+/** "Every word is in this text", for SQL, a short word only where a word starts (onlyAtWordStart), with the words as parameters ?1 to ?n; `column` holds the text between spaces. */
+function containsAll(column: string, words: string[]): string {
+	return words.map((word, index) => `instr(${column}, ${onlyAtWordStart(word) ? "' ' || " : ''}?${index + 1}) > 0`).join(' AND ');
 }
 
-/** "Some word of the name starts with each word", for SQL; `words` holds the name's words between spaces. */
-function wordStarts(count: number): string {
-	return Array.from({ length: count }, (_, index) => `instr(words, ' ' || ?${index + 1}) > 0`).join(' AND ');
+/** The score of the text between spaces in `column`, as matchScore in src/lib/site-search.ts counts it, for text that has every word. */
+function scoreOf(column: string, words: string[]): string {
+	const phrase = `?${words.length + 1}`;
+	const each = (after: string) => words.map((_, index) => `instr(${column}, ' ' || ?${index + 1}${after}) > 0`).join(' AND ');
+	const rest = `substr(${column}, length(${phrase}) + 3)`;
+	const year = '[0-9][0-9][0-9][0-9] ';
+	return `CASE
+		WHEN instr(${column}, ' ' || ${phrase} || ' ') = 1 THEN CASE WHEN ${rest} = '' OR ${rest} GLOB '${year}' OR ${rest} GLOB 'of ${year}' THEN 100 ELSE 80 END
+		WHEN instr(${column}, ' ' || ${phrase} || ' ') > 1 THEN 70
+		WHEN ${each(" || ' '")} THEN 65
+		WHEN instr(${column}, ' ' || ${phrase}) = 1 THEN 62
+		WHEN ${each('')} THEN 60
+		ELSE 25 END`;
 }
 
 /**
  * The panel's answer for the words typed, from the tables: each group's first
- * `perGroup` matches and how many it has, as the device would give them. A
- * name's score follows nameScore; the title counts when it matches, then the
- * best other name, then the best set's name, then the detail line, and ties
- * keep the index's order, as searchEntries does.
+ * `perGroup` matches and how many it has, as the device would give them. An
+ * entry takes the score of the name that matches best, the title before
+ * another name and that before a set's name when two are equal, or the detail
+ * line's when no name matches, and ties keep the index's order, as
+ * searchEntries does.
  */
 export async function querySearchTables(database: D1Database, query: string, perGroup: number): Promise<PanelAnswer> {
 	const search = searchStatements(database, query, perGroup);
 	return search.read(search.statements.length > 0 ? await database.batch<SearchRow>(search.statements) : []);
 }
 
-type SearchRow = { kind?: SearchKind; result: string; rank?: number; shown?: string | null; total: number };
+type SearchRow = { kind?: SearchKind; result: string; rank?: number; shown?: string | null; score: number; total: number };
 
 /** The statements that search the tables for the words typed, and how to read their rows as the panel's answer. */
 function searchStatements(database: D1Database, query: string, perGroup: number): { statements: D1PreparedStatement[]; read: (results: { results: SearchRow[] }[]) => PanelAnswer } {
 	const words = wordsOf(query).slice(0, mostWords);
 	if (words.length === 0) return { statements: [], read: () => ({ total: 0, groups: [] }) };
 	const phrase = words.join(' ');
-	const count = words.length;
-	const phraseParameter = `?${count + 1}`;
-	const limitParameter = `?${count + 2}`;
+	const limitParameter = `?${words.length + 2}`;
 	const entriesSql = `
 		WITH scored AS (
 			SELECT position, rank, ordinal, shown,
-			       CASE WHEN folded = ${phraseParameter} THEN 100
-			            WHEN substr(folded, 1, length(${phraseParameter})) = ${phraseParameter} THEN 80
-			            WHEN ${wordStarts(count)} THEN 60
-			            ELSE 40 END - rank * 10 AS score
-			FROM site_search_names WHERE ${containsAll('folded', count)}
+			       ${scoreOf('words', words)} - CASE rank WHEN ${titleRank} THEN 0 WHEN ${otherNameRank} THEN ${otherNamePenalty} ELSE ${setPenalty} END AS score
+			FROM site_search_names WHERE ${containsAll('words', words)}
 		), best AS (
 			SELECT position, rank, shown, score FROM (
-				SELECT position, rank, shown, score, ROW_NUMBER() OVER (PARTITION BY position ORDER BY rank, score DESC, ordinal) AS pick FROM scored
+				SELECT position, rank, shown, score, ROW_NUMBER() OVER (PARTITION BY position ORDER BY score DESC, rank, ordinal) AS pick FROM scored
 			) WHERE pick = 1
 		), results AS (
 			SELECT entries.position, entries.kind, entries.result, best.rank, best.shown, best.score
 			FROM best JOIN site_search_entries AS entries ON entries.position = best.position
 			UNION ALL
-			SELECT position, kind, result, 3, NULL, 10 FROM site_search_entries
-			WHERE everything <> '' AND ${containsAll('everything', count)} AND position NOT IN (SELECT position FROM best)
+			SELECT position, kind, result, 3, NULL, ${detailScore} FROM site_search_entries
+			WHERE everything <> '' AND ${containsAll("(' ' || everything)", words)} AND position NOT IN (SELECT position FROM best)
 		)
-		SELECT kind, result, rank, shown, total FROM (
-			SELECT kind, result, rank, shown, COUNT(*) OVER (PARTITION BY kind) AS total,
+		SELECT kind, result, rank, shown, score, total FROM (
+			SELECT kind, result, rank, shown, score, COUNT(*) OVER (PARTITION BY kind) AS total,
 			       ROW_NUMBER() OVER (PARTITION BY kind ORDER BY score DESC, position) AS place
 			FROM results
 		) WHERE place <= ${limitParameter} ORDER BY kind, place`;
 	const documentsSql = `
-		SELECT result, total FROM (
-			SELECT result, position, COUNT(*) OVER () AS total FROM site_search_documents WHERE ${containsAll('words', words.length)}
-		) ORDER BY position LIMIT ?${words.length + 1}`;
+		SELECT result, score, total FROM (
+			SELECT result, position, ${scoreOf('text', words)} AS score, COUNT(*) OVER () AS total
+			FROM (SELECT result, position, ' ' || words || ' ' AS text FROM site_search_documents) WHERE ${containsAll('text', words)}
+		) ORDER BY score DESC, position LIMIT ${limitParameter}`;
 	const statements = [
 		database.prepare(entriesSql).bind(...words, phrase, perGroup),
-		database.prepare(documentsSql).bind(...words, perGroup)
+		database.prepare(documentsSql).bind(...words, phrase, perGroup)
 	];
 	return { statements, read: ([entryRows, documentRows]) => panelAnswerFrom(entryRows.results, documentRows.results) };
 }
 
 function panelAnswerFrom(entryRows: SearchRow[], documentRows: SearchRow[]): PanelAnswer {
 	const found = new Map<ResultGroup, { count: number; results: PanelResult[] }>();
+	// Each group's first row is its best.
+	const best: Partial<Record<ResultGroup, number>> = documentRows.length > 0 ? { document: documentRows[0].score } : {};
 	for (const row of entryRows) {
 		const group = row.kind as ResultGroup;
+		best[group] ??= row.score;
 		const result = JSON.parse(row.result) as PanelResult;
 		if (row.rank === otherNameRank && row.shown) result.matchedName = row.shown;
 		if (row.rank === setRank && row.shown) result.matchedGroup = row.shown;
@@ -266,7 +275,7 @@ function panelAnswerFrom(entryRows: SearchRow[], documentRows: SearchRow[]): Pan
 	if (documentRows.length > 0) {
 		found.set('document', { count: documentRows[0].total, results: documentRows.map((row) => JSON.parse(row.result) as PanelResult) });
 	}
-	const groups = resultGroups.flatMap((group) => {
+	const groups = groupsInOrder(best).flatMap((group) => {
 		const list = found.get(group);
 		return list ? [{ group, ...list }] : [];
 	});

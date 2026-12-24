@@ -59,9 +59,36 @@ describe('searchEntries', () => {
 		for (const query of ['E.O. 13175', 'EO 13175']) expect(first(query), query).toBe('/laws/executive-order-13175');
 	});
 
+	it('finds a few letters only where a word starts, and digits anywhere', () => {
+		const list: SearchEntry[] = [
+			{ kind: 'law', title: 'Agricultural leasing', link: '/laws/agricultural' },
+			{ kind: 'nation', title: 'Gila River Indian Community', also: ['GRIC'], link: '/nations/gila-river' },
+			{ kind: 'law', title: 'Self-Determination Act', also: ['Pub. L. No. 93-638'], link: '/laws/self-determination' }
+		];
+		expect(searchEntries(list, 'GRIC').map((result) => result.link)).toEqual(['/nations/gila-river']);
+		expect(searchEntries(list, '638').map((result) => result.link)).toEqual(['/laws/self-determination']);
+		expect(searchEntries(list, 'cultural').map((result) => result.link)).toEqual(['/laws/agricultural']);
+	});
+
+	it('ranks whole names over parts, reads past a first “The” and a year at the end, and takes the best of an entry’s names', () => {
+		const list: SearchEntry[] = [
+			{ kind: 'law', title: 'Regulations for Indian Child Welfare Act proceedings', link: '/regulation' },
+			{ kind: 'law', title: 'Indian Child Welfare Act guidelines', link: '/guidelines' },
+			{ kind: 'law', title: 'Indian Child Welfare Act of 1978', also: ['ICWA'], link: '/act' },
+			{ kind: 'nation', title: 'Jena Band of Choctaw Indians', link: '/jena' },
+			{ kind: 'nation', title: 'The Choctaw Nation of Oklahoma', link: '/choctaw' },
+			{ kind: 'page', title: 'Forms and letters', also: ['Letters'], link: '/letters' }
+		];
+		expect(searchEntries(list, 'indian child welfare act').map((result) => result.link)).toEqual(['/act', '/guidelines', '/regulation']);
+		expect(searchEntries(list, 'choctaw')[0].link).toBe('/choctaw');
+		expect(searchEntries(list, 'the choctaw nation')[0].link).toBe('/choctaw');
+		expect(searchEntries(list, 'letters')[0]).toMatchObject({ link: '/letters', matchedName: 'Letters' });
+	});
+
 	it('does not repeat a citation the result already gives', () => {
-		expect(otherNameToShow({ matchedName: '118 U.S. 375', detail: 'Court case · 118 U.S. 375 (1886)' })).toBeUndefined();
-		expect(otherNameToShow({ matchedName: 'ICWA', detail: 'Statute · 1978' })).toBe('ICWA');
+		expect(otherNameToShow({ title: 'United States v. Kagama', matchedName: '118 U.S. 375', detail: 'Court case · 118 U.S. 375 (1886)' })).toBeUndefined();
+		expect(otherNameToShow({ title: '25 U.S.C. § 1903. Definitions', matchedName: 'Definitions', detail: 'Chapter 21' })).toBeUndefined();
+		expect(otherNameToShow({ title: 'Indian Child Welfare Act of 1978', matchedName: 'ICWA', detail: 'Statute · 1978' })).toBe('ICWA');
 	});
 
 	it('gives the same answers when the same index is searched again', () => {

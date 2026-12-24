@@ -10,7 +10,7 @@
  * court on record may still have one that no source has listed yet, so the
  * filters only ever say what was found, never what a nation lacks.
  */
-import { foldForSiteSearch } from './site-search.ts';
+import { foldForSiteSearch, matchScore, type TypedWords } from './site-search.ts';
 import type { Facet, FacetOption } from './search-filters.ts';
 
 /** A nation as the records file holds it: short codes for each facet. */
@@ -155,11 +155,11 @@ export const documentFacets: Facet<DocumentSearchRow>[] = [
 	{ key: 'document', label: 'Kind of document', options: documentKindOptions, valuesOf: (row) => [row.kind] }
 ];
 
-/** Whether every word typed appears in the document's title, kind, year or nation. */
-export function documentMatches(row: DocumentSearchRow, words: string[]): boolean {
-	const haystack = documentHaystacks.get(row) ?? foldForSiteSearch(`${row.title} ${row.kindLabel} ${row.year ?? ''} ${row.nationName}`);
+/** How well the document's title, kind, year and nation together match the words typed, as a name's score is counted; 0 when a word is missing. */
+export function documentScore(row: DocumentSearchRow, typed: TypedWords): number {
+	const haystack = documentHaystacks.get(row) ?? ` ${foldForSiteSearch(`${row.title} ${row.kindLabel} ${row.year ?? ''} ${row.nationName}`)} `;
 	documentHaystacks.set(row, haystack);
-	return words.every((word) => haystack.includes(word));
+	return matchScore(haystack, typed);
 }
 
 /** Each document's words folded once, so typing does not fold every document again. */

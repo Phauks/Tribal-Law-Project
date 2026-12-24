@@ -4,12 +4,13 @@
  * JSON file built with the site, /search/index.json, so search works without
  * a server and offline once the file is saved. Matching follows the tables'
  * rules (src/lib/tables/table-definition.ts): case and accents are ignored,
- * and every word typed must appear.
+ * and every word typed must appear, a word of one to four letters only where
+ * a word starts, so "GRIC" does not find "agricultural".
  */
 import type { RecognitionBadge } from './recognition-badges.ts';
 import { foldForSearch } from './tables/table-definition.ts';
 
-export type SearchKind = 'nation' | 'law' | 'case' | 'person' | 'story' | 'term' | 'reference' | 'page';
+export type SearchKind = 'nation' | 'law' | 'state-law' | 'case' | 'person' | 'story' | 'term' | 'reference' | 'page';
 
 export interface SearchEntry {
 	kind: SearchKind;
@@ -34,6 +35,7 @@ export interface SearchEntry {
 export const searchKindLabels: Record<SearchKind, string> = {
 	nation: 'Nations and communities',
 	law: 'Federal law',
+	'state-law': 'State law',
 	case: 'Courts and cases',
 	person: 'People',
 	story: 'Stories',
@@ -78,16 +80,34 @@ export function foldForSiteSearch(text: string): string {
 		.trim();
 }
 
+/** A first "the" says nothing about a name, so "The Choctaw Nation of Oklahoma" starts with "Choctaw", typed with it or without. */
+const withoutFirstThe = (folded: string): string => folded.replace(/^the (?=.)/, '');
+
 /** The words typed, folded as names are, in the order typed. */
 export function wordsOf(query: string): string[] {
-	return foldForSiteSearch(query).split(' ').filter(Boolean);
+	return withoutFirstThe(foldForSiteSearch(query)).split(' ').filter(Boolean);
 }
 
-/** A name folded once, with its words, so typing does not fold it again. */
+/** Whether a typed word is looked for only where a word starts. Inside other words, a few letters find mostly accidents: "map" in "roadmap", "Lara" in "Clara". Digits are looked for anywhere, so "638" finds "93-638". */
+export const onlyAtWordStart = (word: string): boolean => /^[a-z]{1,4}$/.test(word);
+
+/** The words typed, as names are searched for them. */
+export interface TypedWords {
+	/** Each word, with a space before it when it counts only where a word starts. */
+	needles: string[];
+	words: string[];
+	phrase: string;
+}
+
+export function typedWords(words: string[]): TypedWords {
+	return { needles: words.map((word) => (onlyAtWordStart(word) ? ` ${word}` : word)), words, phrase: words.join(' ') };
+}
+
+/** A name folded once, so typing does not fold it again. */
 export interface FoldedName {
 	name: string;
+	/** The folded name with a space before and after, so " word " finds a whole word and " word" the start of one. */
 	folded: string;
-	words: string[];
 }
 
 /** An entry with its names folded, made once per index (folding every name on every keystroke made typing lag). */
@@ -96,13 +116,12 @@ export interface PreparedEntry {
 	title: FoldedName;
 	also: FoldedName[];
 	groups: { shown: string; names: FoldedName[] }[];
-	/** The title, other names and detail line folded together; empty when there is no detail line. */
+	/** The title, other names and detail line folded together, with a space before and after; empty when there is no detail line. */
 	everything: string;
 }
 
 function foldName(name: string): FoldedName {
-	const folded = foldForSiteSearch(name);
-	return { name, folded, words: folded.split(' ') };
+	return { name, folded: ` ${withoutFirstThe(foldForSiteSearch(name))} ` };
 }
 
 /** An entry with its names folded: what the search on the device keeps, and what the server's search tables hold (src/lib/server/search-tables.ts). */
@@ -112,7 +131,7 @@ export function prepare(entry: SearchEntry): PreparedEntry {
 		title: foldName(entry.title),
 		also: (entry.also ?? []).map(foldName),
 		groups: (entry.groups ?? []).map((names) => ({ shown: names[0], names: names.map(foldName) })),
-		everything: entry.detail ? foldForSiteSearch(`${entry.title} ${(entry.also ?? []).join(' ')} ${entry.detail}`) : ''
+		everything: entry.detail ? ` ${foldForSiteSearch(`${entry.title} ${(entry.also ?? []).join(' ')} ${entry.detail}`)} ` : ''
 	};
 }
 
@@ -146,62 +165,74 @@ export async function prepareSearchIndex(entries: SearchEntry[]): Promise<void> 
 	preparedIndexes.set(entries, list);
 }
 
-/** How well one name matches: whole name, start of the name, start of a word, or anywhere. */
-function nameScore(name: FoldedName, words: string[], phrase: string): number {
-	const { folded } = name;
-	if (!words.every((word) => folded.includes(word))) return 0;
-	if (folded === phrase) return 100;
-	if (folded.startsWith(phrase)) return 80;
-	if (words.every((word) => name.words.some((nameWord) => nameWord.startsWith(word)))) return 60;
-	return 40;
+/** What an other name, a set's name and the detail line take off, or score. The server's search uses the same numbers (src/lib/server/search-tables.ts). */
+export const otherNamePenalty = 2;
+export const setPenalty = 8;
+export const detailScore = 10;
+
+/**
+ * How well folded text matches the words typed, 0 when a word is missing. From best to least: the whole
+ * name, a year after it aside ("Indian Child Welfare Act" for the act "of 1978"); its first words; the
+ * same words together inside it; all of them as whole words; its first letters, while a word is still
+ * being typed; the start of some word for each; and letters inside words. The server's search scores by
+ * the same rules in SQL (src/lib/server/search-tables.ts), so a change here is a change there.
+ */
+export function matchScore(folded: string, { needles, words, phrase }: TypedWords): number {
+	if (!needles.every((needle) => folded.includes(needle))) return 0;
+	const together = folded.indexOf(` ${phrase} `);
+	if (together === 0) return /^(?:(?:of )?\d{4} )?$/.test(folded.slice(phrase.length + 2)) ? 100 : 80;
+	if (together > 0) return 70;
+	if (words.every((word) => folded.includes(` ${word} `))) return 65;
+	if (folded.startsWith(` ${phrase}`)) return 62;
+	if (words.every((word) => folded.includes(` ${word}`))) return 60;
+	return 25;
 }
 
 /**
- * The entries that match, best first. A title match ranks above a match on
- * another name, which ranks above a match on the name of a set the entry
- * belongs to, which ranks above a match on the detail line alone. Ties keep
- * the index's order, which is alphabetical within each kind. The names are
- * folded the first time an index is searched, so an index must not be
- * changed after it is first searched.
+ * The entries that match, best first. Each takes the score of the name that
+ * matches best: a match on another name counts a little less than one on the
+ * title, and one on the name of a set the entry belongs to less again; a
+ * match on the detail line alone comes last. Ties keep the index's order,
+ * which puts what more readers look for first within each kind
+ * (src/lib/server/search-index.ts). The names are folded the first time an
+ * index is searched, so an index must not be changed after it is first
+ * searched.
  */
 export function searchEntries(entries: SearchEntry[], query: string): SearchResult[] {
 	const words = wordsOf(query);
 	if (words.length === 0) return [];
-	const phrase = words.join(' ');
+	const typed = typedWords(words);
 	const results: SearchResult[] = [];
 	for (const item of prepared(entries)) {
-		let score = nameScore(item.title, words, phrase);
+		let score = matchScore(item.title.folded, typed);
 		let matchedName: string | undefined;
-		if (score === 0) {
-			for (const name of item.also) {
-				const alsoScore = nameScore(name, words, phrase) - 10;
-				if (alsoScore > score) {
-					score = alsoScore;
-					matchedName = name.name;
-				}
-			}
-		}
 		let matchedGroup: string | undefined;
-		if (score <= 0) {
-			for (const group of item.groups) {
-				for (const name of group.names) {
-					const groupScore = nameScore(name, words, phrase) - 20;
-					if (groupScore > score) {
-						score = groupScore;
-						matchedGroup = group.shown;
-					}
+		for (const name of item.also) {
+			const alsoScore = matchScore(name.folded, typed) - otherNamePenalty;
+			if (alsoScore > score) {
+				score = alsoScore;
+				matchedName = name.name;
+			}
+		}
+		for (const group of item.groups) {
+			for (const name of group.names) {
+				const groupScore = matchScore(name.folded, typed) - setPenalty;
+				if (groupScore > score) {
+					score = groupScore;
+					matchedName = undefined;
+					matchedGroup = group.shown;
 				}
 			}
 		}
-		if (score <= 0 && item.everything && words.every((word) => item.everything.includes(word))) score = 10;
+		if (score <= 0 && item.everything && typed.needles.every((needle) => item.everything.includes(needle))) score = detailScore;
 		if (score > 0) results.push({ ...item.entry, matchedName, matchedGroup, score });
 	}
 	return results.sort((first, second) => second.score - first.score);
 }
 
-/** The other name to show beside a result found by one, unless the result's own line already gives it, as it gives a citation. */
-export function otherNameToShow(result: Pick<SearchResult, 'matchedName' | 'detail'>): string | undefined {
-	return result.matchedName && !result.detail?.includes(result.matchedName) ? result.matchedName : undefined;
+/** The other name to show beside a result found by one, unless the result's title or own line already gives it, as the line gives a citation. */
+export function otherNameToShow(result: Pick<SearchResult, 'title' | 'matchedName' | 'detail'>): string | undefined {
+	return result.matchedName && !result.detail?.includes(result.matchedName) && !result.title.includes(result.matchedName) ? result.matchedName : undefined;
 }
 
 let indexRequest: Promise<SearchEntry[]> | undefined;

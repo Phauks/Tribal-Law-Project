@@ -41,7 +41,7 @@
 		type NationSearchRow,
 		type SearchRecords
 	} from '#lib/search-records.ts';
-	import { entryGroups, forEntryGroups, matchEverything, resultGroupLabels, resultGroups, type ResultGroup } from '#lib/search-everything.ts';
+	import { forEntryGroups, matchEverything, resultGroupLabels, resultGroups, type ResultGroup } from '#lib/search-everything.ts';
 	import { extensionOf, fileOf, type SearchFiles } from '#lib/search-selection.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { offerSidebarTools } from '#lib/sidebar-tools.svelte.ts';
@@ -411,12 +411,15 @@
 	}
 
 	const nationRows = $derived(shown('nation', nationList, firstNationsShown).map(nationRow));
+	/** The groups in the order this search lists them (groupsInOrder in src/lib/search-everything.ts). */
+	const listedOrder = $derived(matches?.order ?? resultGroups);
 	const toolKinds = $derived(resultGroups.map((group) => ({ group, label: resultGroupLabels[group], count: totals[group] })));
 	const today = dayOf(new Date());
 </script>
 
 <svelte:head>
 	<title>{trimmed ? `“${trimmed}” · ` : ''}Search · Tribal Law Project</title>
+	<meta name="description" content="Search Native nations, their laws and courts, federal and state law, cases, people, stories and documents." />
 </svelte:head>
 
 {#snippet searchTools(place: string)}
@@ -534,93 +537,95 @@
 			</ul>
 		{/if}
 
-		{#if shows('nation')}
-			<section class="result-group" aria-labelledby="results-nation">
-				<div class="group-head">
-					<button class="fold" type="button" aria-expanded={!folded.nation} aria-controls="results-nation-list" onclick={() => (folded.nation = !folded.nation)}>
-						<span class="fold-mark"><ChevronDown size={24} aria-hidden="true" /></span>
-						<span class="visually-hidden">Fold {resultGroupLabels.nation}</span>
-					</button>
-					<h2 id="results-nation">{resultGroupLabels.nation} <CountBadge count={nationList.length} /></h2>
-				</div>
-				<div id="results-nation-list" hidden={folded.nation}>
-					<DataTable
-						identifier="search-nations-table"
-						label="Table: {resultGroupLabels.nation}"
-						namedAbove
-						columns={nationColumns}
-						rows={nationRows}
-						rowName={['nation', 'nations']}
-						total={nationList.length}
-					>
-						{#snippet cell(row, column)}
-							{#if column.key === 'recognition'}
-								<RecognitionBadges badges={badgesByLink.get(row.cells.name?.href ?? '') ?? []} size="small" />
-							{/if}
-						{/snippet}
-					</DataTable>
-					{#if nationList.length > firstNationsShown && !expanded.nation}
-						<button class="show-all" type="button" onclick={() => (expanded.nation = true)}>
-							Show all {nationList.length.toLocaleString('en-US')} nations and communities
-						</button>
-					{/if}
-				</div>
-			</section>
-		{/if}
-
-		{#each ['document', ...entryGroups] as const as group (group)}
-			{@const items = rows[group]}
-			{#if shows(group)}
-				{@const visible = shown(group, items)}
-				{@const ticked = tickedOf(visible)}
-				<section class="result-group" aria-labelledby="results-{group}">
-					<div class="group-head">
-						<button class="fold" type="button" aria-expanded={!folded[group]} aria-controls="results-{group}-list" onclick={() => (folded[group] = !folded[group])}>
-							<span class="fold-mark"><ChevronDown size={24} aria-hidden="true" /></span>
-							<span class="visually-hidden">Fold {resultGroupLabels[group]}</span>
-						</button>
-						<h2 id="results-{group}">{resultGroupLabels[group]} <CountBadge count={items.length} /></h2>
-						<label class="tick-group no-print">
-							<input
-								type="checkbox"
-								checked={ticked === 'all'}
-								indeterminate={ticked === 'some'}
-								onchange={(event) => tickAll(visible, event.currentTarget.checked)}
-							/>
-							<span>{ticked === 'none' ? 'Select shown' : `${visible.filter((row) => selected.has(row.link)).length} of ${visible.length} shown`}</span>
-						</label>
-					</div>
-					<div id="results-{group}-list" hidden={folded[group]}>
-						<ol class="results">
-							{#each visible as row (`${row.link} ${row.title}`)}
-								{@const isTicked = selected.has(row.link)}
-								<li class:ticked={isTicked}>
-									<input
-										class="tick no-print"
-										type="checkbox"
-										checked={isTicked}
-										aria-label="Select {row.title}"
-										onchange={(event) => tick(row, event.currentTarget.checked)}
-									/>
-									<a href={row.link}>{row.title}</a>
-									{@render tag(row)}
-									{#if row.aside || row.detail}
-										<p class="small muted">
-											{#if row.aside}<span>({row.aside})</span>{/if}
-											{row.detail ?? ''}
-										</p>
-									{/if}
-								</li>
-							{/each}
-						</ol>
-						{#if items.length > firstShown && !expanded[group]}
-							<button class="show-all" type="button" onclick={() => (expanded[group] = true)}>
-								Show all {items.length.toLocaleString('en-US')}
-								{resultGroupLabels[group].toLocaleLowerCase('en-US')} results
+		{#each listedOrder as group (group)}
+			{#if group === 'nation'}
+				{#if shows(group)}
+					<section class="result-group" aria-labelledby="results-nation">
+						<div class="group-head">
+							<button class="fold" type="button" aria-expanded={!folded.nation} aria-controls="results-nation-list" onclick={() => (folded.nation = !folded.nation)}>
+								<span class="fold-mark"><ChevronDown size={24} aria-hidden="true" /></span>
+								<span class="visually-hidden">Fold {resultGroupLabels.nation}</span>
 							</button>
-						{/if}
-					</div>
-				</section>
+							<h2 id="results-nation">{resultGroupLabels.nation} <CountBadge count={nationList.length} /></h2>
+						</div>
+						<div id="results-nation-list" hidden={folded.nation}>
+							<DataTable
+								identifier="search-nations-table"
+								label="Table: {resultGroupLabels.nation}"
+								namedAbove
+								columns={nationColumns}
+								rows={nationRows}
+								rowName={['nation', 'nations']}
+								total={nationList.length}
+							>
+								{#snippet cell(row, column)}
+									{#if column.key === 'recognition'}
+										<RecognitionBadges badges={badgesByLink.get(row.cells.name?.href ?? '') ?? []} size="small" />
+									{/if}
+								{/snippet}
+							</DataTable>
+							{#if nationList.length > firstNationsShown && !expanded.nation}
+								<button class="show-all" type="button" onclick={() => (expanded.nation = true)}>
+									Show all {nationList.length.toLocaleString('en-US')} nations and communities
+								</button>
+							{/if}
+						</div>
+					</section>
+				{/if}
+			{:else}
+				{@const items = rows[group]}
+				{#if shows(group)}
+					{@const visible = shown(group, items)}
+					{@const ticked = tickedOf(visible)}
+					<section class="result-group" aria-labelledby="results-{group}">
+						<div class="group-head">
+							<button class="fold" type="button" aria-expanded={!folded[group]} aria-controls="results-{group}-list" onclick={() => (folded[group] = !folded[group])}>
+								<span class="fold-mark"><ChevronDown size={24} aria-hidden="true" /></span>
+								<span class="visually-hidden">Fold {resultGroupLabels[group]}</span>
+							</button>
+							<h2 id="results-{group}">{resultGroupLabels[group]} <CountBadge count={items.length} /></h2>
+							<label class="tick-group no-print">
+								<input
+									type="checkbox"
+									checked={ticked === 'all'}
+									indeterminate={ticked === 'some'}
+									onchange={(event) => tickAll(visible, event.currentTarget.checked)}
+								/>
+								<span>{ticked === 'none' ? 'Select shown' : `${visible.filter((row) => selected.has(row.link)).length} of ${visible.length} shown`}</span>
+							</label>
+						</div>
+						<div id="results-{group}-list" hidden={folded[group]}>
+							<ol class="results">
+								{#each visible as row (`${row.link} ${row.title}`)}
+									{@const isTicked = selected.has(row.link)}
+									<li class:ticked={isTicked}>
+										<input
+											class="tick no-print"
+											type="checkbox"
+											checked={isTicked}
+											aria-label="Select {row.title}"
+											onchange={(event) => tick(row, event.currentTarget.checked)}
+										/>
+										<a href={row.link}>{row.title}</a>
+										{@render tag(row)}
+										{#if row.aside || row.detail}
+											<p class="small muted">
+												{#if row.aside}<span>({row.aside})</span>{/if}
+												{row.detail ?? ''}
+											</p>
+										{/if}
+									</li>
+								{/each}
+							</ol>
+							{#if items.length > firstShown && !expanded[group]}
+								<button class="show-all" type="button" onclick={() => (expanded[group] = true)}>
+									Show all {items.length.toLocaleString('en-US')}
+									{resultGroupLabels[group].toLocaleLowerCase('en-US')} results
+								</button>
+							{/if}
+						</div>
+					</section>
+				{/if}
 			{/if}
 		{/each}
 

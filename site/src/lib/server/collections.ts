@@ -849,11 +849,11 @@ export const collections: Collection[] = [
 	{ identifier: 'concurrent-resolutions', search: { group: 'law', label: 'Concurrent resolution' }, title: 'Concurrent Resolutions', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['congressional-document'], items: concurrentResolutions },
 
 	// State law
-	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
-	{ identifier: 'state-regulations', search: { group: 'law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
-	{ identifier: 'state-attorney-general-opinions', search: { group: 'law', label: 'State attorney general opinion' }, title: 'State Attorney General Opinions', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateAttorneyGeneralOpinions, breakdown: stateBreakdown },
-	{ identifier: 'state-indian-affairs-reports', search: { group: 'law', label: 'State Indian affairs report' }, title: 'State Indian Affairs Reports', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateIndianAffairsReports, breakdown: stateBreakdown },
-	{ identifier: 'territorial-laws', search: { group: 'law', label: 'Territorial law' }, title: 'Territorial Laws', group: 'State law', detailHeader: 'Territory', sourceKinds: ['territorial-statute'], items: territorialLaws, breakdown: territoryBreakdown },
+	{ identifier: 'state-statutes', search: { group: 'state-law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
+	{ identifier: 'state-regulations', search: { group: 'state-law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
+	{ identifier: 'state-attorney-general-opinions', search: { group: 'state-law', label: 'State attorney general opinion' }, title: 'State Attorney General Opinions', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateAttorneyGeneralOpinions, breakdown: stateBreakdown },
+	{ identifier: 'state-indian-affairs-reports', search: { group: 'state-law', label: 'State Indian affairs report' }, title: 'State Indian Affairs Reports', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateIndianAffairsReports, breakdown: stateBreakdown },
+	{ identifier: 'territorial-laws', search: { group: 'state-law', label: 'Territorial law' }, title: 'Territorial Laws', group: 'State law', detailHeader: 'Territory', sourceKinds: ['territorial-statute'], items: territorialLaws, breakdown: territoryBreakdown },
 
 	// Courts and cases
 	{ identifier: 'supreme-court-cases', search: { group: 'case', label: 'Court case' }, title: 'U.S. Supreme Court Cases', group: 'Courts and cases', items: casesBy(supremeCourt) },
@@ -968,7 +968,7 @@ export const collections: Collection[] = [
 	},
 	{ identifier: 'charts', list: '/nations/data', search: { group: 'reference', label: 'Chart' }, title: 'Charts', group: 'Reference', detailHeader: 'Topic', items: () => dataChartList.map((chart) => ({ title: chart.title, href: dataChartTrail(chart).at(-1)?.href, detail: dataChartTrail(chart).at(-2)?.label })), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'topic', 'topics')}`] },
 	{ identifier: 'glossary-terms', list: '/glossary', search: { group: 'term' }, title: 'Glossary Terms', group: 'Reference', items: () => glossary().map((entry) => ({ title: entry.term, href: `/glossary/${entry.id}` })) },
-	{ identifier: 'forms', list: '/forms', search: { group: 'reference', label: 'Form' }, title: 'Forms', group: 'Reference', items: () => buildFormCatalog().map((form) => ({ title: form.title, href: `/forms/${form.slug}` })) }
+	{ identifier: 'forms', list: '/forms', search: { group: 'page', label: 'Form' }, title: 'Forms', group: 'Reference', items: () => buildFormCatalog().map((form) => ({ title: form.title, href: `/forms/${form.slug}` })) }
 ];
 
 // Each collection browsed with filters opens on its own page (src/lib/browse-identifiers.ts): Trevor, Dec. 18, 2026, "if no page exists, we should create that page".
