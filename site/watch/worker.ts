@@ -21,20 +21,22 @@
  * workspace's Source watch page.
  */
 import type { D1Database, DurableObjectNamespace, R2Bucket } from '@cloudflare/workers-types/index.ts';
-import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep, type WorkflowStepConfig } from 'cloudflare:workers';
+import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from 'cloudflare:workers';
 import { messageOf } from '../src/lib/problems.ts';
 import { report } from '../src/lib/server/report.ts';
 import { reported } from '../src/lib/server/reported.ts';
+import { noteDeadRuns, runIdentifier } from '../src/lib/server/watch/dead-runs.ts';
 import { lookupFor, type KnownIdentifiers, type KnownLookup } from '../src/lib/server/watch/known.ts';
 import { dollars } from '../src/lib/server/watch/model-prices.ts';
 import { checkSample, triageWaiting } from '../src/lib/server/watch/model-triage.ts';
-import { ComeBackLater, NotAllowed, type Desks } from '../src/lib/server/watch/polite-fetch.ts';
+import type { Desks } from '../src/lib/server/watch/polite-fetch.ts';
 import { readWatchProgress, watchState, watchStateWords, writeWatchProgress, type ModelProgress, type WatchProgress, type WatcherProgress } from '../src/lib/server/watch/progress.ts';
-import { runWatcher, type RunDependencies, type RunReport, type RunSteps } from '../src/lib/server/watch/run.ts';
+import { runWatcher, type RunDependencies, type RunReport } from '../src/lib/server/watch/run.ts';
 import { isDue, nextDue } from '../src/lib/server/watch/schedule.ts';
 import { candidateCounts, latestRuns, spendSince } from '../src/lib/server/watch/store.ts';
 import { chooseTriageProvider, chosenModels, type TriageSettings } from '../src/lib/server/watch/triage.ts';
 import { watcherIsOn } from '../src/lib/server/watch/watcher.ts';
+import { workflowSteps } from '../src/lib/server/watch/workflow-steps.ts';
 import { HostDesk } from './host-desk.ts';
 import builtIndex from './known-identifiers.json';
 import { watcherNamed, watchers } from './watchers/index.ts';
@@ -56,8 +58,8 @@ interface RunParameters {
 }
 
 /** The weekly sample check: Mondays at 05:13 UTC. */
-export const sampleSchedule = '13 5 * * 1';
-/** A run still marked running after this long is taken to have died, and the watcher may start again. */
+const sampleSchedule = '13 5 * * 1';
+/** A run still marked running after this long no longer holds its watcher back. */
 const runningLongestMilliseconds = 3_600_000;
 
 /* The host desks ---------------------------------------------------------- */
@@ -99,34 +101,6 @@ function runDependencies(environment: WatchEnvironment): RunDependencies {
 
 /* One run, as a Workflows instance ---------------------------------------- */
 
-type StepResult<Value> = { value: Value } | { later: { host: string; retryAt: number; reason: string } } | { refused: string };
-
-/**
- * Steps backed by Workflows. A host that asks us to wait, or a robots.txt that
- * says no, is not retried by Workflows: it is carried out of the step and
- * thrown again, so the run ends and the next one asks again.
- */
-export function workflowSteps(step: Pick<WorkflowStep, 'do'>): RunSteps {
-	return {
-		async do<Value>(name: string, work: () => Promise<Value>): Promise<Value> {
-			// Workflows types a step's result as serializable; run.ts's steps return plain data, which is.
-			const doStep = step.do.bind(step) as unknown as (name: string, config: WorkflowStepConfig, work: () => Promise<StepResult<Value>>) => Promise<StepResult<Value>>;
-			const result = await doStep(name, { retries: { limit: 2, delay: '30 seconds', backoff: 'exponential' }, timeout: '10 minutes' }, async () => {
-				try {
-					return { value: await work() };
-				} catch (problem) {
-					if (problem instanceof ComeBackLater) return { later: { host: problem.host, retryAt: problem.retryAt, reason: problem.message } };
-					if (problem instanceof NotAllowed) return { refused: problem.message };
-					throw problem;
-				}
-			});
-			if ('later' in result) throw new ComeBackLater(result.later.host, result.later.retryAt, result.later.reason);
-			if ('refused' in result) throw new NotAllowed(result.refused);
-			return result.value;
-		}
-	};
-}
-
 export class WatchRun extends WorkflowEntrypoint<WatchEnvironment, RunParameters> {
 	override async run(event: Readonly<WorkflowEvent<RunParameters>>, step: WorkflowStep): Promise<RunReport | { problem: string }> {
 		const watcher = watcherNamed(event.payload.watcher);
@@ -136,10 +110,6 @@ export class WatchRun extends WorkflowEntrypoint<WatchEnvironment, RunParameters
 }
 
 /* Every minute ------------------------------------------------------------ */
-
-function minuteStamp(date: Date): string {
-	return date.toISOString().slice(0, 16).replace(/[-:T]/g, '');
-}
 
 async function stillRunning(database: D1Database, watcher: string, now: Date): Promise<boolean> {
 	const row = await database
@@ -155,14 +125,22 @@ function noted(problem: unknown, code: string, environment: WatchEnvironment, co
 	return messageOf(problem);
 }
 
-/** Starts each watcher that is due and not still running from last time. */
+/** Notes each watcher's runs that died, and starts each watcher that is due and not still running from last time. */
 async function startDueWatchers(environment: WatchEnvironment, now: Date, counting: Promise<unknown>[]): Promise<string[]> {
 	const problems: string[] = [];
 	for (const watcher of watchers) {
-		if (!watcherIsOn(watcher, environment).on || !isDue(watcher.schedule, now)) continue;
+		if (!watcherIsOn(watcher, environment).on) continue;
+		try {
+			for (const problem of await noteDeadRuns(environment.database, environment.watchRuns, watcher, now)) {
+				problems.push(`${watcher.identifier}: ${noted(new Error(problem), 'radar.run', environment, counting)}`);
+			}
+		} catch (problem) {
+			problems.push(`${watcher.identifier}: ${noted(problem, 'radar.run', environment, counting)}`);
+		}
+		if (!isDue(watcher.schedule, now)) continue;
 		try {
 			if (await stillRunning(environment.database, watcher.identifier, now)) continue;
-			await environment.watchRuns.create({ id: `${watcher.identifier}-${minuteStamp(now)}`, params: { watcher: watcher.identifier } });
+			await environment.watchRuns.create({ id: runIdentifier(watcher.identifier, now), params: { watcher: watcher.identifier } });
 		} catch (problem) {
 			// The same minute's instance already exists when the cron fires twice; anything else is reported.
 			if (!/already exists/i.test(messageOf(problem))) problems.push(`${watcher.identifier}: ${noted(problem, 'radar.start', environment, counting)}`);

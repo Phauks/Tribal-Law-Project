@@ -265,6 +265,15 @@ export async function finishRun(database: D1Database, identifier: string, outcom
 		.run();
 }
 
+/** A watcher's runs that started between two times and never wrote how they ended. */
+export async function runsStillMarkedRunning(database: D1Database, watcher: string, from: Date, to: Date): Promise<string[]> {
+	const { results } = await database
+		.prepare(`SELECT identifier FROM watch_runs WHERE watcher = ? AND started_at > ? AND started_at <= ? AND outcome = 'running'`)
+		.bind(watcher, from.toISOString(), to.toISOString())
+		.all<{ identifier: string }>();
+	return results.map((row) => row.identifier);
+}
+
 export interface RunSummary {
 	watcher: string;
 	startedAt: string;

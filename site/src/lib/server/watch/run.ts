@@ -11,7 +11,7 @@
  */
 import type { D1Database, R2Bucket } from '@cloudflare/workers-types/index.ts';
 import { readSettings, restrictsAnything } from '../../nation-restrictions.ts';
-import { isMissingTable } from '../../problems.ts';
+import { isMissingTable, messageOf } from '../../problems.ts';
 import { report } from '../report.ts';
 import { storeCapture } from './capture.ts';
 import { bucketPageTexts } from './drivers/page.ts';
@@ -75,49 +75,49 @@ export function regulationOf(item: FoundItem): MatchInput['regulation'] {
 	return { title, part: typeof part === 'string' && part ? part : section.split('.')[0], section };
 }
 
-function message(problem: unknown): string {
-	return problem instanceof Error ? problem.message : String(problem);
-}
-
 export async function runWatcher(watcher: WatcherDefinition, runIdentifier: string, dependencies: RunDependencies, steps: RunSteps = directSteps): Promise<RunReport> {
 	const now = () => dependencies.now?.() ?? new Date();
-	const { database, bucket } = dependencies;
+	const { database } = dependencies;
 	const counts: RunCounts = { found: 0, newItems: 0, closedByRules: 0, toReview: 0 };
 	await steps.do('start', async () => {
 		await startRun(database, runIdentifier, watcher.identifier, now());
 		return true;
 	});
+	try {
+		return await findAndStore(watcher, runIdentifier, dependencies, steps, counts);
+	} catch (problem) {
+		const outcome = problem instanceof ComeBackLater ? 'come-back-later' : 'failed';
+		await steps.do('finish', async () => {
+			await finishRun(database, runIdentifier, outcome, counts, messageOf(problem), now());
+			return true;
+		});
+		return { ...counts, outcome, problem: messageOf(problem), more: false };
+	}
+}
 
+/** The run after its row is written: asks the source, stores what it answers, and moves the cursor. */
+async function findAndStore(watcher: WatcherDefinition, runIdentifier: string, dependencies: RunDependencies, steps: RunSteps, counts: RunCounts): Promise<RunReport> {
+	const now = () => dependencies.now?.() ?? new Date();
+	const { database, bucket } = dependencies;
 	let lookup: KnownLookup | null = null;
 	const known = async () => (lookup ??= lookupFor(await dependencies.known())).index;
 	const fetchPolitely = (address: string, options = {}) => politeFetch(dependencies.desks, address, options, dependencies.fetcher);
 
-	let checked: { items: FoundItem[]; cursor: string | null; more: boolean; notes: string[] };
-	try {
-		checked = await steps.do('check', async () => {
-			const notes: string[] = [];
-			const context: CheckContext = {
-				cursor: await readCursor(database, watcher.identifier),
-				now: now(),
-				fetch: fetchPolitely,
-				known,
-				keep: (sourceIdentifier, file) => storeCapture(bucket, database, watcher.identifier, sourceIdentifier, file, now()),
-				pages: pageMemory(database, watcher.identifier),
-				pageTexts: bucketPageTexts(bucket),
-				note: (line) => notes.push(line)
-			};
-			const result = await watcher.check(context);
-			return { items: result.items, cursor: result.cursor, more: result.more ?? false, notes };
-		});
-	} catch (problem) {
-		const later = problem instanceof ComeBackLater;
-		const outcome = later ? 'come-back-later' : 'failed';
-		await steps.do('finish', async () => {
-			await finishRun(database, runIdentifier, outcome, counts, message(problem), now());
-			return true;
-		});
-		return { ...counts, outcome, problem: message(problem), more: false };
-	}
+	const checked = await steps.do('check', async () => {
+		const notes: string[] = [];
+		const context: CheckContext = {
+			cursor: await readCursor(database, watcher.identifier),
+			now: now(),
+			fetch: fetchPolitely,
+			known,
+			keep: (sourceIdentifier, file) => storeCapture(bucket, database, watcher.identifier, sourceIdentifier, file, now()),
+			pages: pageMemory(database, watcher.identifier),
+			pageTexts: bucketPageTexts(bucket),
+			note: (line) => notes.push(line)
+		};
+		const result = await watcher.check(context);
+		return { items: result.items, cursor: result.cursor, more: result.more ?? false, notes };
+	});
 
 	counts.found = checked.items.length;
 	const restricted = await steps.do('restrictions', async () => [...(await restrictedNations(database))]);
@@ -155,7 +155,7 @@ export async function runWatcher(watcher: WatcherDefinition, runIdentifier: stri
 					} catch (problem) {
 						// The host asked us to wait: leave this item and the rest for the next run, before the cursor moves.
 						if (problem instanceof ComeBackLater) {
-							batchCounts.later = message(problem);
+							batchCounts.later = messageOf(problem);
 							break;
 						}
 						if (!(problem instanceof NotAllowed)) throw problem;
