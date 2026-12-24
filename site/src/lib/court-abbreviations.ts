@@ -88,11 +88,16 @@ const stateNames = Object.keys(stateAbbreviations)
 
 type Abbreviate = (...parts: string[]) => string | null | undefined;
 
-/** A district court's place: "D. Mont.", or "N.D. Cal." for a part of a state. */
+/**
+ * A district court's place: "D. Mont.", or "N.D. Cal." for a part of a state.
+ * Single capitals stand together (Indigo Book R10.1.3 and Table T1), so New
+ * Mexico's is "D.N.M." and the Southern District of New York's "S.D.N.Y.".
+ */
 const district = (prefix: string, part: string | undefined, state: string): string | null => {
 	const short = stateAbbreviations[state];
 	if (!short) return null;
-	return part ? `${prefix}${part[0]}.D. ${short}` : `${prefix}D. ${short}`;
+	const space = /^(?:[A-Z]\.)+$/.test(short) ? '' : ' ';
+	return `${prefix}${part ? `${part[0]}.` : ''}D.${space}${short}`;
 };
 
 /** A court named "Court of Appeals of X" or "X Court of Appeals". New York's and Maryland's are the state's highest court. */

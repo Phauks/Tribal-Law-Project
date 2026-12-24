@@ -21,7 +21,7 @@ import { branchLines } from '#lib/governance-branches.ts';
 import { hasConstitution, hasPublishedLaws } from '#lib/server/coverage.ts';
 import { layoutPresenceMap, pointInBox, shapeInBox, shareStateShapes, type BoxLayers, type NationMapData, type PresenceMapLayout } from '#lib/presence-map.ts';
 import { landAreaKindLabels } from '#lib/nations-map-drawing.ts';
-import { readableDate } from '#lib/readable-date.ts';
+import { readableDate, readableSlashDates } from '#lib/readable-date.ts';
 import { documentHeading, documentHistoryView, labelOf, nationDocumentHistories } from '#lib/server/document-history.ts';
 import { nationServices, type ServiceCategory } from '#lib/nation-services.ts';
 import { SourceUses, whereInSource, type CitationMark } from '#lib/server/source-uses.ts';
@@ -452,7 +452,7 @@ function censusGroups(record: NationRecord, sources: SourceUses): FactGroup[] {
 	const counted = areas.filter((area) => area.resident);
 	if (counted.length > 0) {
 		const first = counted[0].resident!;
-		sources.cite(first.source!, { section: label, text: `People living there in ${counted.length} areas`, where: 'usgeo2020.npl, summary level 250, field POP100, as of 2020-04-01' }, citations);
+		sources.cite(first.source!, { section: label, text: `People living there in ${counted.length} areas`, where: 'the list of Native areas, total population, as of Apr. 1, 2020' }, citations);
 	}
 	if (rows.some((row) => !row.counted)) {
 		sources.cite(surveySource, { section: label, text: 'People living there, where the 2020 count is missing', where: 'summary level 250' }, citations);
@@ -486,7 +486,7 @@ function spectrumGroups(record: NationRecord, sources: SourceUses): FactGroup[] 
 	if (licenses.length === 0) return [];
 	const label = licenses.length === 1 ? '2.5 GHz spectrum license' : '2.5 GHz spectrum licenses';
 	// One locator for all the call signs, so neighboring lines share one marker, on the last.
-	const where = `HD.dat and EN.dat, call ${licenses.length === 1 ? 'sign' : 'signs'} ${licenses.map((license) => license.call_sign).join(', ')}`;
+	const where = `the records of licenses and their holders, call ${licenses.length === 1 ? 'sign' : 'signs'} ${licenses.map((license) => license.call_sign).join(', ')}`;
 	const items: FactItem[] = licenses.map((license) => {
 		const citations: CitationMark[] = [];
 		sources.cite(licenseFileSource, { section: label, text: `${license.call_sign}: ${licenseNote(license)}`, where }, citations);
@@ -1019,7 +1019,7 @@ const petitionSection = 'Treaties and federal ties';
 function petitionFacts(record: NationRecord, sources: SourceUses): FactGroup[] {
 	const fact = (record.recognition ?? []).find((entry) => entry.petition_number);
 	if (!fact) return [];
-	const stage = String(fact.petition_stage ?? '').split(/\s*[(;]/)[0].trim();
+	const stage = readableSlashDates(String(fact.petition_stage ?? '').split(/\s*[(;]/)[0].trim());
 	return group('acknowledgment-petition', 'Acknowledgment petition', [
 		cited(sources, petitionSection, fact, { text: `Petition #${String(fact.petition_number).replace(/^0+(?=\d)/, '')}`, detail: stage || undefined })
 	]);

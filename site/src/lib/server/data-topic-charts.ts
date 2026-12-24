@@ -15,6 +15,7 @@ import type { CitationMark } from '../citation-marks.ts';
 import { dataChartNamed, type DataChartIdentifier } from '../data-chart-list.ts';
 import { displayName, stateName } from '../nation-labels.ts';
 import { copyPagePath } from '../public-copies.ts';
+import { readableSlashDates } from '../readable-date.ts';
 import type { TableColumn, TableRow } from '../tables/table-definition.ts';
 import { nations, publicCopyFor, type CitedFact, type NationRecord } from './content.ts';
 import type { ChartRecords, RecordItem } from './data-charts.ts';
@@ -361,7 +362,7 @@ const nationCharts: NationChart[] = [
 				label: entry.label,
 				facts: (record) => {
 					const found = withoutFederalRecord(record);
-					return found?.slug === entry.slug ? found.facts.map((fact) => ({ fact, text: fact.legal_basis || (fact.petition_stage ? `Petition stage: ${String(fact.petition_stage)}` : '') || entry.label })) : [];
+					return found?.slug === entry.slug ? found.facts.map((fact) => ({ fact, text: fact.legal_basis || (fact.petition_stage ? `Petition stage: ${readableSlashDates(String(fact.petition_stage))}` : '') || entry.label })) : [];
 				}
 			}))
 	},

@@ -30,6 +30,13 @@ describe('Federal awards to a nation’s government', () => {
 		expect(agencyRows(agencies).map((row) => row.label)).toEqual(['Agency 0', 'Agency 1', 'Agency 2', 'Agency 3', 'Agency 4', 'Agency 5']);
 	});
 
+	it('says why an amount is below zero', () => {
+		expect(agencyRows([{ agency: 'Department of the Interior', amount: 5000 }, { agency: 'Department of the Treasury', amount: -2000 }])[1]).toEqual({
+			label: 'Treasury',
+			text: '−$2,000 (more taken back than awarded)'
+		});
+	});
+
 	it('adds every agency into the nation’s total', () => {
 		for (const awards of nationAwards().values()) {
 			const sum = awards.agencies.reduce((total, item) => total + item.amount, 0);

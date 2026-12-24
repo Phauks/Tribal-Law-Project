@@ -92,9 +92,11 @@ export function agencyRows(agencies: AgencyAmount[]): { label: string; text: str
 	const counted = agencies.filter((item) => Math.round(item.amount) !== 0);
 	const shown = counted.length <= agenciesShown + 1 ? counted : counted.slice(0, agenciesShown);
 	const rest = counted.slice(shown.length);
-	const rows = shown.map((item) => ({ label: agencyName(item.agency), text: dollars(item.amount) }));
+	// A sum below zero is not a mistake, and the row says why: the agency took back more than it awarded in the year.
+	const text = (amount: number) => (amount < 0 ? `${dollars(amount)} (more taken back than awarded)` : dollars(amount));
+	const rows = shown.map((item) => ({ label: agencyName(item.agency), text: text(item.amount) }));
 	if (rest.length > 0) {
-		rows.push({ label: `${rest.length} other agencies`, text: dollars(rest.reduce((sum, item) => sum + item.amount, 0)) });
+		rows.push({ label: `${rest.length} other agencies`, text: text(rest.reduce((sum, item) => sum + item.amount, 0)) });
 	}
 	return rows;
 }

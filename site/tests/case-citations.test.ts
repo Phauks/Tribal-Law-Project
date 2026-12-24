@@ -10,6 +10,10 @@ describe('case citations', () => {
 		expect(courtAbbreviation('United States Court of Appeals for the Ninth Circuit')).toBe('9th Cir.');
 		expect(courtAbbreviation('U.S. Court of Appeals for the Federal Circuit')).toBe('Fed. Cir.');
 		expect(courtAbbreviation('United States District Court for the District of Nevada')).toBe('D. Nev.');
+		// Single capitals stand together; an abbreviation of several letters stands apart.
+		expect(courtAbbreviation('United States District Court for the District of New Mexico')).toBe('D.N.M.');
+		expect(courtAbbreviation('United States District Court for the Southern District of New York')).toBe('S.D.N.Y.');
+		expect(courtAbbreviation('United States District Court for the Northern District of West Virginia')).toBe('N.D. W. Va.');
 		expect(courtAbbreviation('United States District Court for the District of Columbia')).toBe('D.D.C.');
 		expect(courtAbbreviation('Supreme Court of the United States', { 'container-title': 'U.S.' })).toBe('');
 		expect(courtAbbreviation('Supreme Court of the United States', { 'container-title': 'S. Ct.' })).toBe('Supreme Court of the United States');

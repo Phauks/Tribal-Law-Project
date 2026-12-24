@@ -170,7 +170,7 @@ describe('the map page', () => {
 		expect(keys).toEqual(expect.arrayContaining(['fixture-census-areas', 'fixture-land-area-outlines', 'fixture-public-law-280', 'fixture-federal-list']));
 		expect(page.sources.map((source) => source.number)).toEqual(keys.map((_key, index) => index + 1));
 		const directory = page.sources.find((source) => source.key === 'fixture-directory')!;
-		expect(directory.groups).toContainEqual({ section: 'Which region serves each nation', where: 'as of 2026-11-01', facts: ['the region named in each nation’s entry'] });
+		expect(directory.groups).toContainEqual({ section: 'Which region serves each nation', where: 'as of Nov. 1, 2026', facts: ['the region named in each nation’s entry'] });
 	});
 });
 
