@@ -2,10 +2,12 @@ key: federal-register-93-28724
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Hotel and Motel Fire Safety Act National Master List, 1993; Notice €2719 Hotel and Motel Fire Safety Act National Master List November 1 6 , 1993—Continued Property name PO Box/Rt No
+  title: Hotel and Motel Fire Safety Act National Master List, 1993
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
+  author:
+  - literal: Federal Emergency Management Agency
   number: FR Doc. 93-28724
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-11-29/pdf/FR-1993-11-29.pdf
@@ -43,7 +45,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Hotel and Motel Fire Safety Act National Master List, 1993; Notice €2719 Hotel and Motel Fire Safety Act National Master List November 1 6 , 1993—Continued Property name PO Box/Rt No, 58 Fed. Reg. (Nov. 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-29, pages 231-504 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Hotel and Motel Fire Safety Act National Master List, 1993, 58 Fed. Reg. (Nov. 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-29, pages 231-504 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Opus 5.6 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

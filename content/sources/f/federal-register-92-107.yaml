@@ -2,11 +2,13 @@ key: federal-register-92-107
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Dated: December 19.1991. Joseph G. Schiff, Assistant Secretary fo r Public and Indian Housing. actors by HUD Office'
+  title: Recombinant DNA Advisory Committee; Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 313-316
+  author:
+  - literal: U.S. Department of Health and Human Services, National Institutes of Health
   number: FR Doc. 92-107
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-01-03/pdf/FR-1992-01-03.pdf
@@ -43,7 +45,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Dated: December 19.1991. Joseph G. Schiff, Assistant Secretary fo r Public and Indian Housing. actors by HUD Office, 57 Fed. Reg. 313 (Jan. 3, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-03, pages 149-152 of the scan), kept because it is about Indians or tribes (heading: Assistant Secretary fo r Public and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Recombinant DNA Advisory Committee; Meeting, 57 Fed. Reg. 313 (Jan. 3, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-03, pages 149-152 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

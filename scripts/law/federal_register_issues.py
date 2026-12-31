@@ -802,11 +802,13 @@ def long_date(year: int, month: int, day: int) -> str:
 def records(args) -> None:
     sys.path.insert(0, str(ROOT / "scripts/law"))
     import federal_register_documents as later  # noqa: E402
+    from federal_register_readings import readings  # noqa: E402
     from nation_names import NationNames  # noqa: E402
 
     sys.path.insert(0, str(ROOT / "scripts/captures"))
     import mirror_captures  # noqa: E402
 
+    read_whole = readings()  # their titles come from a reading of the whole document, not from the rules here
     index = mirror_captures.load_index()
     stored = {row["key"]: row for row in index if re.match(r"federal-register/\d{4}/", row["key"])}
     existing = later.existing_records()
@@ -839,7 +841,8 @@ def records(args) -> None:
             skipped += 1
             continue  # a record that already covers the document (a recognition list, say) keeps it
         path = SOURCES / "f" / f"{key}.yaml"
-        if path.exists() and SESSION not in path.read_text(encoding="utf-8"):
+        if path.exists() and (SESSION not in path.read_text(encoding="utf-8")
+                              or f"{document['package'][3:7]}/{document['id']}" in read_whole):
             skipped += 1
             continue
         year, month, day = (int(part) for part in document["package"][3:].split("-"))
