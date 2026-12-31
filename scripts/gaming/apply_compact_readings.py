@@ -30,7 +30,9 @@ import urllib.parse
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "gaming"))
+sys.path[:0] = [str(ROOT / "scripts" / "gaming"), str(ROOT / "scripts")]
+from record_facts import clause_change_gaps, key_date  # noqa: E402
+
 READINGS = ROOT / "research" / "gaming" / "compact-readings"
 SOURCES = ROOT / "content" / "sources"
 FULL_TEXTS = {"original", "replacement", "restatement", "revision"}
@@ -102,6 +104,9 @@ DECISIONS = {
     "nm-pueblo-of-taos-2001-12-20": {"note": "The Department signed the compact on Dec. 7, 2001; its letter is dated Dec. 11."},
     "wa-swinomish-indian-tribal-community-2024-08-22": {"approved": "2024-05-12"},
     "wi-forest-county-potawatomi-community-2003-09-08": {"approved": None},
+    "wa-cowlitz-indian-tribe-2021-01-12": {
+        "approved": None,
+        "note": "Interior's letter approving it is dated Jan. 14, 2021, two days after the Federal Register notice of the approval."},
     # Four compacts of 2020 that a state court held invalid, and those they were said to replace.
     "ok-comanche-nation-2020-06-29": {"status": "unknown", "replaces_nothing": True, "note": STITT.format("2020 OK 64", "treat-v-stitt-2020")},
     "ok-otoe-missouria-tribe-of-indians-2020-06-29": {"status": "unknown", "replaces_nothing": True, "note": STITT.format("2020 OK 64", "treat-v-stitt-2020")},
@@ -344,6 +349,20 @@ def relink(versions):
             if base:
                 version["amends"] = [base["id"]]
             live.append(version)
+        elif version["event"] == "other" and base:
+            live.append(version)  # a letter about the compact goes out of date with it
+
+
+def add_missing_changes(versions):
+    """Say `not-compared` for each clause topic that a version's new links leave with no comparison."""
+    by_id = {version["id"]: version for version in versions}
+    for version in versions:
+        earlier = [*version.get("amends", []), *version.get("supersedes", [])]
+        for topic in clause_change_gaps(version, by_id):
+            holding = [name for name in earlier if any(
+                clause.get("topic") == topic for clause in by_id.get(name, {}).get("clauses") or [])]
+            version.setdefault("changes", []).append({"topic": topic, "compared_with": (holding or earlier)[-1],
+                                                      "change": "not-compared", "verification": "inferred"})
 
 
 ORDER = ("id", "label", "event", "status", "amends", "supersedes", "dates", "approval")
@@ -461,6 +480,9 @@ def main():
                 version["changes"] = [change for change in version["changes"] if change.get("compared_with") in ids]
                 if not version["changes"]:
                     version.pop("changes")
+        if all(key_date(version) for version in record["versions"]):
+            record["versions"].sort(key=key_date)
+        add_missing_changes(record["versions"])
         words = count_words(collections.Counter(version["event"] for version in record["versions"]))
         record["summary"] = re.sub(r"(as of [^:]+: ).*?(\. The order, the kind)", lambda m: m[1] + words + m[2], record["summary"], count=1)
         record["versions"] = [ordered(version) for version in record["versions"]]

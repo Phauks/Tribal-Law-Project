@@ -94,6 +94,15 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
 - id: 2007-amendment
   label: Second amendment (2007)
   event: amendment
@@ -117,6 +126,15 @@ versions:
       Gaming Compact Amdt II.pdf
     sha256: 9d4c74b650029e3025511233bf23e02e84bb530b82fafe6447d6dbf41892847e
     pages: 3
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
 - id: 2015-amendment
   label: Third amendment (2015)
   event: amendment
@@ -151,6 +169,15 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
 - id: 2022-amendment
   label: 2022 amended and restated compact
   event: restatement
@@ -197,6 +224,15 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 2015-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1999-amendment
+    change: not-compared
+    verification: inferred
 - id: 2023-amendment
   label: Fifth amendment (2023)
   event: amendment
@@ -219,5 +255,14 @@ versions:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.09.27_nisqually_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 5ef4506cd861e3247716f292e9deab66b2098bd0dcdfe0649d8046aadcbdba76
     pages: 11
+  changes:
+  - topic: dispute-resolution
+    compared_with: 2022-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2022-amendment
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

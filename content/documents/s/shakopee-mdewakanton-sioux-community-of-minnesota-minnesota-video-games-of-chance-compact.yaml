@@ -64,6 +64,11 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: renegotiation
+    compared_with: 1990-original
+    change: not-compared
+    verification: inferred
 - id: 2021-amendment
   label: Third amendment (2021)
   event: amendment
@@ -94,6 +99,11 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: renegotiation
+    compared_with: 1990-original
+    change: not-compared
+    verification: inferred
 - id: 2022-amendment
   label: Fourth amendment (2022)
   event: amendment
@@ -124,6 +134,11 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: renegotiation
+    compared_with: 1990-original
+    change: not-compared
+    verification: inferred
 - id: 2022-amendment-2
   label: Fifth amendment (2022)
   event: amendment
@@ -154,5 +169,10 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: renegotiation
+    compared_with: 1990-original
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

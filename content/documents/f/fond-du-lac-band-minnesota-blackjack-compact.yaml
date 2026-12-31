@@ -72,5 +72,14 @@ versions:
     - negotiation
     verification: read-in-full
     reviewer: small model, first pass
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

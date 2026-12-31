@@ -79,6 +79,15 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
 - id: 2024-amendment
   label: 2024 amendment
   event: amendment
@@ -112,5 +121,14 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

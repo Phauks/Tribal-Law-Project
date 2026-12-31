@@ -148,6 +148,14 @@ versions:
     compared_with: 1991-replacement
     change: not-compared
     verification: inferred
+  - topic: dispute-resolution
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
 - id: 1998-amendment
   label: Second amendment (1998)
   event: amendment
@@ -174,6 +182,14 @@ versions:
   changes:
   - topic: dispute-resolution
     compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
+  - topic: dispute-resolution
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1993-amendment
     change: not-compared
     verification: inferred
 - id: 2000-restatement
@@ -224,6 +240,14 @@ versions:
     verification: inferred
   - topic: renegotiation
     compared_with: 1991-replacement
+    change: not-compared
+    verification: inferred
+  - topic: dispute-resolution
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1993-amendment
     change: not-compared
     verification: inferred
 - id: 2012-amendment
@@ -337,6 +361,10 @@ versions:
     locator_after: Section 10
     verification: read-in-full
     reviewer: small model, version comparison
+  - topic: renegotiation
+    compared_with: 2012-amendment
+    change: not-compared
+    verification: inferred
 - id: 2021-amendment
   label: 2021 amendment
   event: amendment
@@ -368,6 +396,10 @@ versions:
     compared_with: 2000-restatement
     change: not-compared
     verification: inferred
+  - topic: renegotiation
+    compared_with: 2012-amendment
+    change: not-compared
+    verification: inferred
 - id: 2021-amendment-2
   label: 2021 amendment
   event: amendment
@@ -397,6 +429,10 @@ versions:
     verification: inferred
   - topic: renegotiation
     compared_with: 2000-restatement
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2012-amendment
     change: not-compared
     verification: inferred
 found_in:

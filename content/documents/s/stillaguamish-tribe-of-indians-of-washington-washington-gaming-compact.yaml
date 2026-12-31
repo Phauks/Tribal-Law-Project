@@ -264,6 +264,14 @@ versions:
     locator_after: Amendment items 1-5
     verification: inferred
     reviewer: small model, version comparison
+  - topic: dispute-resolution
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
 - id: 2026-amendment
   label: 2026 amendment
   event: amendment
@@ -319,5 +327,13 @@ versions:
     note: 'Marked hard by the reviewer: This is a memorandum of incorporation, not a compact amendment, and it relies
       on restated-compact Section XVII.G.(2)(d), which is not in the file. The earlier pair is the 2001 compact,
       so the change may reflect the 2021 restatement as well as this memorandum.'
+  - topic: dispute-resolution
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

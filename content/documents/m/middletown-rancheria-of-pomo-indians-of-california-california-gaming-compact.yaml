@@ -73,24 +73,6 @@ versions:
       Gaming Compact.pdf
     sha256: c4fc2f200c9f22a88da140444c85b285750da8f40aaece7188f4112db051bcac
     pages: 144
-- id: 2022-disapproval
-  label: 2022 compact (disapproved)
-  event: disapproval
-  status: disapproved
-  dates:
-    listed: '2022-07-22'
-  approval:
-    authority: secretary-of-the-interior
-    action: disapproved
-    source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22
-    locator: Interior's letter of July 22, 2022
-  source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22
-  confidence: high
-  verification: read-in-full
-  capture:
-    path: research/captures/gaming/compacts/california/508_compliant_2022.07.22_middletown_rancheria_disapproval_letter_tribe.pdf
-    sha256: b880083cc2d401c0cd5e7243ecf262e352b517a311e0c7fb381bed5a1a916601
-    pages: 12
 - id: 2023-extension
   label: 2022 extension
   event: extension
@@ -125,6 +107,24 @@ versions:
     compared_with: 2000-original
     change: not-compared
     verification: inferred
+- id: 2022-disapproval
+  label: 2022 compact (disapproved)
+  event: disapproval
+  status: disapproved
+  dates:
+    listed: '2022-07-22'
+  approval:
+    authority: secretary-of-the-interior
+    action: disapproved
+    source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22
+    locator: Interior's letter of July 22, 2022
+  source: compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22
+  confidence: high
+  verification: read-in-full
+  capture:
+    path: research/captures/gaming/compacts/california/508_compliant_2022.07.22_middletown_rancheria_disapproval_letter_tribe.pdf
+    sha256: b880083cc2d401c0cd5e7243ecf262e352b517a311e0c7fb381bed5a1a916601
+    pages: 12
 - id: 2023-extension-2
   label: Second extension (2023)
   event: extension
