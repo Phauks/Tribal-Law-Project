@@ -572,6 +572,7 @@ def write_item(item, old, new):
     return result
 
 
+FEDERAL_REGISTER = re.compile(r"\d+ Fed\. Reg\. \d+ \([^)]+, \d{4}\)")
 TABLE_EVENTS = {"restatement": "replacement", "revision": "replacement"}
 
 
@@ -598,7 +599,11 @@ def correct_table(found):
         row["amends"] = sources.get((version.get("amends") or [None])[-1])
         row["supersedes"] = sources.get((version.get("supersedes") or [None])[0])
         row["status"] = {"superseded": "superseded", "disapproved": "disapproved"}.get(version["status"], "approved-or-in-effect")
-        row["approval_citation"] = None if version["event"] == "disapproval" else (version.get("approval") or {}).get("locator")
+        locator = (version.get("approval") or {}).get("locator")
+        if version["event"] == "disapproval" or not locator:
+            row["approval_citation"] = None
+        elif FEDERAL_REGISTER.fullmatch(locator):  # the Ak-Chin history also names letters and pages here
+            row["approval_citation"] = locator
         row["published"] = version["dates"].get("published")
     write_table("compact-history-versions", rows, list(rows[0]))
 
