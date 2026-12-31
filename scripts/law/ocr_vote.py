@@ -33,6 +33,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
+from collections import Counter
 from pathlib import Path
 
 from wordfreq import zipf_frequency
@@ -138,6 +140,106 @@ def joined_capitals(text: str) -> str:
     return SPLIT_CAPITAL.sub(join, text)
 
 
+# Capitals inside a word are right only after these beginnings ("McDaniel", "LaFlamme", "O'Neil").
+INNER_CAPITAL = re.compile(r"^(?:Mc|Mac|De|Des|Di|Du|La|Le|Van|Von|Fitz|St|[DOLdol]['’])[A-Z][a-z'’]+$")
+MARK = re.compile(r"\b(?:his|her)\W{0,3}[xX×+]?\W{0,3}\s*mark\b", re.I)
+# A mark set over two lines: "Pollard, his x" and "mark. [L. S.]".
+MARK_WRAPPED = re.compile(r"[,;)]\s*(?:his|her)(?:\s*[xX×+])?$|^(?:[xX×+]\W{0,2}\s*)?mark\b", re.I)
+SEAL = re.compile(r"^\W*(?:l\W{0,3}s|seal)\W*$", re.I)
+WITNESSES = re.compile(r"\W*(?:witness|attest|in (?:the )?presence|(?:signed|sealed|executed|done)\b.*\bpresence)", re.I)
+SIGNER_LINE = re.compile(MARK.pattern + r"|\[?\bse?al\b\.?\]?", re.I)
+
+
+CAPITAL_I = re.compile(r"(?<![\w'’-])l([a-z]{3,})(?![\w-])")
+
+
+def with_capital_i(text: str) -> str:
+    """The text with a small "l" read for a capital "I" put right ("loway", "lndian", "lllinois"): only where the word
+    with "l" is not one, and the word with "I" is common."""
+    def mend(match: re.Match) -> str:
+        with_l, with_i = zipf_frequency("l" + match.group(1), "en"), zipf_frequency("i" + match.group(1), "en")
+        # Short ones are often scraps ("regulat lons"), so only these.
+        known = (with_i >= 3 and with_l < 2.5 and with_i - with_l >= 2 if len(match.group(1)) >= 4
+                 else match.group(1) in ("owa", "nto", "ron", "tem")) or match.group(1) in ("oway", "oways", "owas")
+        return "I" + match.group(1) if known else match.group(0)
+    return CAPITAL_I.sub(mend, text)
+
+
+def uneven(word: str) -> bool:
+    """Whether the word has a capital where none belongs ("WEAsEL", "OwL"), as small capitals come out of a misreading."""
+    return any(re.search(r"[a-z][A-Z]|[A-Z]{2}[a-z]", part) and not INNER_CAPITAL.match(part) for part in re.split(r"[-–]", word))
+
+
+def small_capitals(text: str) -> str:
+    """The text with names printed in small capitals written in capitals throughout. PaddleOCR reads the letters right
+    and their sizes by chance ("Fox HEad", "YouNg OwL"). A word with a capital inside it is written in capitals, and on
+    a signer's line so are the words beside it in the same name."""
+    def capitals(line: str) -> str:
+        line = re.sub(r"[A-Za-z][A-Za-z'’–-]*", lambda word: word.group(0).upper() if uneven(word.group(0)) else word.group(0), line)
+        mark = SIGNER_LINE.search(line)
+        if not mark:
+            return line
+        def name(run: re.Match) -> str:
+            parts = [part for part in re.findall(r"[A-Za-z'’]+", run.group(0)) if len(part) >= 3]
+            return run.group(0).upper() if any(map(str.isupper, parts)) and not all(map(str.isupper, parts)) else run.group(0)
+        return re.sub(r"[^,:;()\[\]]+", name, line[:mark.start()]) + line[mark.start():]
+    return "\n".join(capitals(line) for line in text.split("\n"))
+
+
+def respaced(text: str, others: list[str]) -> str:
+    """The text with the words PaddleOCR runs together set apart where another reading does ("tothe", "BenjaminJ."), and
+    without the accents it reads into specks when another reading has the word plain ("Índians")."""
+    apart, known = {}, set()
+    for other in others:
+        words = TOKEN.findall(other)
+        known.update(words)
+        for size in (2, 3):
+            for start in range(len(words) - size + 1):
+                pieces = words[start:start + size]
+                # A rarer word is taken only where a capital shows it starts ("BlackfeetReservation"): "Hopoie" is no "Hop oie".
+                least = 1 if all(piece[:1].isupper() for piece in pieces) else 3
+                if all(zipf_frequency(plain(piece), "en") >= least or re.fullmatch(r"[A-Z]\.?,?", piece) for piece in pieces):
+                    apart.setdefault("".join(pieces), " ".join(pieces))
+
+    def parted(joined: str) -> str:
+        """A name's English meaning run together ("theflyingcloud"), as common words; as it stands when it is not only those."""
+        def split(rest: str, count: int) -> list[str] | None:
+            if not rest:
+                return []
+            for size in range(len(rest), 1, -1) if count else ():
+                piece = rest[:size]
+                if zipf_frequency(piece, "en") >= (3.5 if size > 3 else 5.5) and (after := split(rest[size:], count - 1)) is not None:
+                    return [piece, *after]
+            return None
+        pieces = split(joined, 4)
+        return " ".join(pieces) if pieces and 1 < len(pieces) else joined
+
+    text = re.sub(r"\b(his|her) ?([xX×]) ?(mark)?\b", lambda found: " ".join(filter(None, found.groups())), text)
+    text = re.sub(r"(?<=[A-Za-z]{2}),(?=[A-Za-z]{2})", ", ", text)
+
+    def word(match: re.Match) -> str:
+        token = match.group(0)
+        if not token.isascii():
+            bare = "".join(mark for mark in unicodedata.normalize("NFD", token) if not unicodedata.combining(mark))
+            token = bare if bare in known else token
+        core = CORE.search(token)
+        if core and "-" not in token and (zipf_frequency(plain(token), "en") < 2.5 or re.search(r"[a-z][A-Z]", token)):
+            if token in apart:
+                return apart[token]
+            if re.fullmatch(r"(?:the|or|that|who)[a-z]{5,}", core.group(0)) and zipf_frequency(core.group(0), "en") < 1.5:
+                return token[:core.start()] + parted(core.group(0)) + token[core.end():]
+        return token
+    # Every engine loses the joined letters of Cœur d'Alene; a page that prints "Coeur" keeps it.
+    return re.sub(r"\b(C)(?:c?ee?|a)?(ur)(?=\s+d['’]\s?al[eé]ne)", lambda found: found[1] + ("Œ" if found[2].isupper() else "œ") + found[2],
+                  TOKEN.sub(word, text), flags=re.I)
+
+
+def signers(page: str) -> tuple[int, int]:
+    """How many marks a page has ("his x mark"), and how many words of four letters or more with uneven capitals."""
+    return (len(MARK.findall(page)),
+            sum(1 for word in re.findall(r"[A-Za-z][A-Za-z'’–-]{3,}", page) if uneven(word)))
+
+
 def page_count(pdf: Path) -> int:
     info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True)
     found = re.search(r"^Pages:\s+(\d+)", info.stdout, re.M)
@@ -212,6 +314,11 @@ def paddle_engine():
     return ENGINE["paddle"]
 
 
+def unzipped(items: list[tuple]) -> tuple[list, list[str]]:
+    """Lines as in_reading_order takes them, from the (left, right, top, bottom, text) it works with."""
+    return [[(left, top), (right, top), (right, bottom), (left, bottom)] for left, right, top, bottom, _ in items], [item[4] for item in items]
+
+
 def in_reading_order(boxes: list, texts: list[str], width: int) -> str:
     """The lines an engine found, as a reader reads them: top to bottom, and a page set in two or more columns
     column by column. A gutter is a band of the page's width that no line crosses within a stretch of the page; a
@@ -220,10 +327,16 @@ def in_reading_order(boxes: list, texts: list[str], width: int) -> str:
     items = []
     for box, text in zip(boxes, texts):
         xs, ys = [point[0] for point in box], [point[1] for point in box]
+        both = re.match(r"(\W*(?:seal|l\W{0,3}s)\W*[\]\)])\s*(\w.*)", text, re.I)
+        if both and MARK.search(text):
+            # The first column's seal and the second column's name found as one: they are parted where the letters say.
+            part = min(xs) + (max(xs) - min(xs)) * (len(both[1]) + 0.5) / len(text)
+            items += [(min(xs), part, min(ys), max(ys), both[1]), (part, max(xs), min(ys), max(ys), both[2])]
+            continue
         items.append((min(xs), max(xs), min(ys), max(ys), text))
     items.sort(key=lambda item: (item[2] + item[3]) / 2)
 
-    def gutters(group: list) -> list[float]:
+    def gutters(group: list, least: int = max(2, width // 400)) -> list[float]:
         if len(group) < 6:
             return []
         cover = [0] * (width // 10 + 2)
@@ -238,7 +351,7 @@ def in_reading_order(boxes: list, texts: list[str], width: int) -> str:
             if cover[index] == 0:
                 run = index if run is None else run
             else:
-                if run is not None and index - run >= max(2, width // 400):
+                if run is not None and index - run >= least:
                     left = sum(1 for item in group if item[1] <= run * 10)
                     right = sum(1 for item in group if item[0] >= index * 10)
                     if left >= 3 and right >= 3:
@@ -259,6 +372,124 @@ def in_reading_order(boxes: list, texts: list[str], width: int) -> str:
         if row:
             out.append("   ".join(text for *_, text in sorted(row)))
         return out
+
+    def beside(seal: tuple) -> tuple | None:
+        """The name a seal ("[L. S.]") stands beside: the nearest line to its left at the same height."""
+        height = (seal[2] + seal[3]) / 2
+        return max((item for item in items if item[2] < height < item[3] and item[0] < seal[0] and not SEAL.match(item[4])),
+                   key=lambda item: item[0], default=None)
+    sealed = {name for item in items if SEAL.match(item[4]) and (name := beside(item))}
+
+    def marks_in(group: list) -> list:
+        return [item for item in group if (mark := MARK.search(item[4])) and mark.start() >= 4 or MARK_WRAPPED.search(item[4])
+                or item in sealed]
+
+    def signer_columns(group: list) -> list[float]:
+        """The gutters between columns of signers, each "Name, his x mark"; none when they stand in one column."""
+        marked = marks_in(group)
+        if len(marked) < 4:
+            return []
+        # Signers' columns are often set close, and the first one's seals ("[L. S.]") stand in the gutter: they belong to it.
+        columns = gutters(marked + [item for item in group if SEAL.match(item[4])], 1)
+        for gutter in list(columns):
+            right = min([other for other in columns if other > gutter], default=width + 1)
+            if sum(gutter <= (item[0] + item[1]) / 2 < right for item in marked) < 2:
+                columns.remove(gutter)
+        if not columns:
+            # No clear gutter, as one long line reaches the next column: the second column shows by its lines' left edges.
+            lefts = sorted(item[0] for item in marked)
+            second = [left for left in lefts if left > lefts[0] + width / 5]
+            near = [left for left in second if left <= second[0] + width / 20]
+            if len(near) >= 2 and len(lefts) - len(second) >= 2 and len(near) >= 0.8 * len(second):
+                columns = [second[0] - 1]
+        crossing = sum(any(min(gutter - item[0], item[1] - gutter) > width / 30 for gutter in columns) for item in marked)
+        return columns if crossing <= 0.15 * len(marked) else []
+
+    def signers_read(group: list, columns: list[float]) -> list[str]:
+        """A stretch of the page with columns of signers, read column by column."""
+        marked = marks_in(group)
+        if not marked or not any((item[0] + item[1]) / 2 > columns[0] for item in marked) or len(marked) < 4:
+            return [line for left_edge, right_edge in zip([0, *columns], [*columns, width + 1])
+                    for line in lines_of([item for item in group if left_edge <= (item[0] + item[1]) / 2 < right_edge])]
+
+        def crosses(item: tuple) -> bool:
+            return any(min(gutter - item[0], item[1] - gutter) > width / 30 for gutter in columns)
+        paired = [one for one in marked if any(abs(one[2] - other[2]) < 2 * (one[3] - one[2]) and
+                                               (one[0] < columns[0]) != (other[0] < columns[0]) for other in marked)]
+        marked = marked[marked.index(paired[0]):] if paired else marked  # an interpreter's mark can stand above the list
+        first, last = group.index(marked[0]), group.index(marked[-1]) + 1
+        top = first
+        while top and marked[0][2] - group[top - 1][3] < 150 and not crosses(group[top - 1]) and not SEAL.match(group[top - 1][4]):
+            top -= 1  # the headings over the columns, up to the commissioners' seals
+            height = group[top][3] - group[top][2]
+            sides = {(item[0] + item[1]) / 2 < columns[0] for item in group[top:first] if abs(item[2] - group[top][2]) < height}
+            if len(sides) == 2:
+                first = top  # a heading over each column; one name over them all, a commissioner's, is read before them
+        while last < len(group) and (group[last][2] + group[last][3]) / 2 <= marked[-1][3]:
+            last += 1  # the seal beside the last mark
+        foot = [item for item in group[last:last + 4] if (item[2] + item[3]) / 2 < marked[-1][3] + 1.2 * (marked[-1][3] - marked[-1][2])]
+        if any(SEAL.search(item[4]) for item in foot) and not any(map(crosses, foot)):
+            last += len(foot)  # the last name's second line, and its seal
+
+        def middle(item: tuple) -> float:
+            """Where the item stands across the page; a seal stands with its name."""
+            name = beside(item) if SEAL.match(item[4]) else None
+            return (name[0] + name[1]) / 2 if name in group else (item[0] + item[1]) / 2
+        lines, stretch = lines_of(group[:first]), []
+        for item in [*group[first:last], None]:
+            if item is None or crosses(item):
+                # Between lines of text, only the stretches with signers on both sides are in columns.
+                split = any((one[0] + one[1]) / 2 > columns[0] for one in stretch if one in marked)
+                for left_edge, right_edge in zip([0, *columns], [*columns, width + 1]) if split else [(0, width + 1)]:
+                    lines.extend(lines_of([one for one in stretch if left_edge <= middle(one) < right_edge]))
+                stretch = []
+                lines.extend([item[4]] if item else [])
+            else:
+                stretch.append(item)
+        return [*lines, *lines_of(group[last:])]
+
+    # Two columns of signers are read column by column, as the names under a heading belong together. A page can hold
+    # several lists, some in one column and some in two, so each stretch between lines of text is looked at alone.
+    if len(marks_in(items)) >= 4:
+        span = max(item[1] for item in items) - min(item[0] for item in items)
+        stretches: list[list] = [[]]
+        for item in items:
+            alone = not any(other is not item and other[2] < (item[2] + item[3]) / 2 < other[3] for other in items)
+            if item[1] - item[0] > 0.6 * span and not MARK.search(item[4]) or alone and WITNESSES.match(item[4]):
+                stretches += [[item], []]
+            else:
+                stretches[-1].append(item)
+        # A list can follow witnesses or a commissioner in the same stretch: the longest run of marks that is in columns.
+        for index, stretch in reversed(list(enumerate(stretches))):
+            marked = marks_in(stretch)
+            if len(marked) >= 5 and not signer_columns(stretch):
+                runs = [(low, high) for low in range(len(marked) - 3) for high in range(low + 4, len(marked) + 1)]
+                for low, high in sorted(runs, key=lambda run: run[0] - run[1]):
+                    start = stretch.index(marked[low]) if low else 0
+                    end = stretch.index(marked[high]) if high < len(marked) else len(stretch)
+                    if signer_columns(stretch[start:end]):
+                        stretches[index:index + 1] = [stretch[:start], stretch[start:end], stretch[end:]]
+                        break
+        found = [signer_columns(stretch) for stretch in stretches]
+        # The witnesses under the signers can stand in two columns too, their titles running on to a second line.
+        for index, stretch in reversed(list(enumerate(stretches))):
+            if not index or not WITNESSES.match(stretches[index - 1][0][4] if stretches[index - 1] else "") or found[index]:
+                continue
+            end = next((place for place in range(1, len(stretch)) if stretch[place][2] - max(item[3] for item in stretch[:place])
+                        > stretch[place][3] - stretch[place][2]), len(stretch))  # the space before the next heading
+            columns = gutters(stretch[:end], 3) if not any(SEAL.search(item[4]) for item in stretch[:end]) else []
+            if len(columns) == 1:
+                stretches[index:index + 1] = [stretch[:end], stretch[end:]]
+                found[index:index + 1] = [columns, []]
+        if any(found):
+            lines, plain = [], []
+            for stretch, columns in zip(stretches, found):
+                if columns:
+                    lines += [*lines_of(plain), *signers_read(stretch, columns)]
+                    plain = []
+                else:
+                    plain += stretch
+            return "\n".join([*lines, *lines_of(plain)])
 
     # Stretches between lines that cross every gutter of the page.
     page_gutters = gutters(items)
@@ -392,6 +623,16 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
         if thick_words >= 2 * max(clear_words, plain_words, 10) and thick_bad / thick_words < 0.35:
             base, other, name = thick, base, "tesseract-thick"
     image.unlink(missing_ok=True)
+    readings = {"base": base, "other": other, "name": name, "second": second, "layer": layer, "language": language,
+                "layer_engine": layer_engine(pdf, page) if layer.strip() else "layer"}
+    return {**settled(**readings), "readings": readings}
+
+
+def settled(base: str, other: str, name: str, second: str, layer: str, language: str, layer_engine: str = "layer") -> dict:
+    """The page's text from its readings, by the vote (read_page() says what each reading is). Kept apart from the
+    reading, which is slow, so that a better vote can be tried on readings already made."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "review"))
+    from word_check import misread as measure
     # PaddleOCR's reading is the base when it holds more well-read words, less its misread ones, counted in any case,
     # than tesseract's (tables with dotted leaders, degraded typewriter pages, speckled scans, sideways pages);
     # tesseract's stays the base on the rest, where it finds lines PaddleOCR skips.
@@ -400,17 +641,30 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
     second_words, second_bad = misread_any_case(second, language) if second.strip() else (0, 0)
     # On a page of names (a treaty's signers), which the word count cannot tell apart, PaddleOCR's is the base when the
     # two are about even: of 210 signers' names on seven Statutes at Large pages it read 206 right, tesseract 158.
-    many_names = sum(name_like(word) for word in TOKEN.findall(second)) >= 8
-    if second.strip() and second_words - 2 * second_bad > (0.95 if many_names else 1) * (base_words - 2 * base_bad):
+    many_names = sum(name_like(word) for word in TOKEN.findall(second)) >= 8 or signers(second)[0] >= 4
+    # Dotted leaders read as letters ("eee ane ocean") pad the word count, so a reading with more plain words of four or
+    # more letters, and a smaller share misread, wins whatever its count.
+    def plain_words(text: str) -> int:
+        return sum(1 for word in map(plain, TOKEN.findall(text)) if len(word) >= 4 and zipf_frequency(word, "en") >= 3)
+    cleaner = second_words and second_bad / second_words < base_bad / max(base_words, 1) and plain_words(second) > plain_words(base)
+    if second.strip() and (cleaner or second_words - 2 * second_bad > (0.9 if many_names else 1) * (base_words - 2 * base_bad)):
         base, second, name = second, base, "paddleocr"
     base_engine = "paddleocr" if name == "paddleocr" else "tesseract"
     others = [(engine, TOKEN.findall(joined_capitals(text))) for engine, text in
-              (("layer", layer), ("tesseract" if name == "paddleocr" else "paddleocr", second), ("tesseract", other)) if text.strip()]
+              ((layer_engine, layer), ("tesseract" if name == "paddleocr" else "paddleocr", second), ("tesseract", other)) if text.strip()]
+    if language == "en":
+        base = with_lost_lines(base, [text for text in (other, second, layer) if text.strip()])
     base_words, base_bad, _ = measure(base, language)
     layer_words, layer_bad, _ = measure(layer, language) if layer.strip() else (0, 0, language)
     foreign = base_bad / max(base_words, 1) > 0.25 and (not layer_words or layer_bad / layer_words > 0.25)
     base = joined_capitals(base)
+    if language == "en":
+        base = respaced(base, [text for text in (layer, second, other) if text.strip()])
     text, changes, unsettled = (base, [], []) if foreign else vote(base, [words for _, words in others], [engine for engine, _ in others], base_engine)
+    if name == "paddleocr":
+        text = small_capitals(text)
+    if language == "en":
+        text = with_capital_i(text)
     words, bad, _ = measure(text, language)
     return {"text": text, "language": language, "words": words, "misread": bad, "changes": changes, "unsettled": unsettled,
             "layer_words": layer_words, "layer_misread": layer_bad, "voted": not foreign, "base": name,
@@ -419,6 +673,13 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
 
 def layer_reading(pdf: Path, page: int) -> str:
     return subprocess.run(["pdftotext", "-f", str(page), "-l", str(page), str(pdf), "-"], capture_output=True, text=True).stdout
+
+
+def layer_engine(pdf: Path, page: int) -> str:
+    """What read the scan's text layer: tesseract, when the layer is in tesseract's own invisible font, as in GovInfo's
+    newer Serial Set scans. Such a layer makes our tesseract's mistakes, so in the vote the two count as one."""
+    fonts = subprocess.run(["pdffonts", "-f", str(page), "-l", str(page), str(pdf)], capture_output=True, text=True).stdout
+    return "tesseract" if "GlyphLessFont" in fonts else "layer"
 
 
 def text_of(path: Path) -> str:
@@ -485,7 +746,12 @@ def vote(base_text: str, others: list[list[str]], engines: list[str] | None = No
             elif not any(is_word(candidate) for candidate in candidates):
                 unsettled.append(token)
         elif alternatives and len(alternatives) == len(maps) >= 2 and len({plain(c) for c in alternatives}) == 1 and is_word(alternatives[0]) and close(token, alternatives[0]):
-            choice = alternatives[0]
+            # Two readings by one engine count as one, as in agreed_name: over PaddleOCR's word they need a much commoner
+            # one, or small capitals read by tesseract turn "The Man Who Sits" into "Tue Man Woo Sits".
+            agreeing = {engine for engine, found in zip(engines, maps) if index in found}
+            commoner = zipf_frequency(plain(alternatives[0]), "en") - zipf_frequency(plain(token), "en")
+            if len(agreeing) >= 2 or commoner >= 1.5:
+                choice = alternatives[0]
         if choice:
             core_old, core_new = CORE.search(token), CORE.search(choice)
             word = core_new.group(0) if core_new else choice
@@ -501,6 +767,58 @@ def vote(base_text: str, others: list[list[str]], engines: list[str] | None = No
         if new != token:
             out_lines[line_number][start:start + len(token)] = list(new)
     return "\n".join("".join(line) for line in out_lines), changes, unsettled
+
+
+def with_lost_lines(base_text: str, others: list[str]) -> str:
+    """The base with the lines of plain English it lost put back from the other readings: PaddleOCR can skip a line, or
+    read one in italics as a few stray letters. A line is put back only when two other readings have it and the base
+    has it nowhere, so a page whose readings go through its columns in another order is left alone."""
+    def common(words: list[str]) -> list[str]:
+        return [word for word in map(plain, words) if len(word) >= 3 and zipf_frequency(word, "en") >= 3.5]
+
+    def pairs(words: list[str]) -> Counter:
+        kept = common(words)
+        return Counter(zip(kept, kept[1:]))
+    known = [pairs(TOKEN.findall(text)) for text in others]
+    for number, other in enumerate(others):
+        tokens = list(TOKEN.finditer(other))
+        placed = list(TOKEN.finditer(base_text))
+        have = pairs([token.group(0) for token in placed])
+        matcher = difflib.SequenceMatcher(None, [plain(token.group(0)) for token in placed], [plain(token.group(0)) for token in tokens], autojunk=False)
+        for tag, a1, a2, b1, b2 in reversed(matcher.get_opcodes()):
+            words = [token.group(0) for token in tokens[b1:b2]]
+            if tag not in ("replace", "insert") or len(common(words)) < 5 or len(common(words)) < 0.5 * len(words) or not 0 < a1 < len(placed):
+                continue
+            if SIGNER_LINE.search(" ".join(words)) or any(word.count("-") >= 2 for word in words):
+                continue  # names are never put in: they are read in another order more often than they are lost
+            lost = pairs(words)
+            passage = other[tokens[b1].start():tokens[b2 - 1].end()]
+            # The stray letters in the line's place go; a note in the margin beside it ("Ratified July 16,") stays.
+            stray, run = [], []
+            for token in [*placed[a1:a2], None]:
+                word = plain(token.group(0)) if token else ""
+                if token and not (len(word) >= 3 and zipf_frequency(word, "en") >= (3.5 if len(word) > 3 else 5)) and not any(letter.isdigit() for letter in token.group(0)):
+                    run.append(token)
+                else:
+                    stray, run = max(stray, run, key=len), []
+            if stray and max(len(token.group(0)) for token in stray) > 5:
+                stray = []
+            if len(stray) < 4 and sum(word[:1].isupper() for word in words) > 0.6 * len(words):
+                continue  # a list of names in another column, unless stray letters show where it was
+            # Lost, and not moved: the base has these pairs of words fewer times than the readings that have the line. Two
+            # readings must have it, or one where the base has only stray letters.
+            holding = [sum(seen[pair] > have[pair] for pair in lost) >= 0.6 * len(lost) for seen in known]
+            if not holding[number] or sum(holding) < (1 if len(stray) >= 4 else 2):
+                continue
+            if len(stray) >= 2:
+                start, end, lead = stray[0].start(), stray[-1].end(), ""
+            else:
+                start, lead = placed[a1 - 1].end(), " "
+                if "\n" in other[tokens[b1 - 1].end():tokens[b1].start()]:
+                    start, lead = (base_text + "\n").index("\n", start), "\n"  # a whole line: after the line it follows
+                end = start
+            base_text = base_text[:start] + lead + passage + base_text[end:]
+    return base_text
 
 
 def misread_share(text: str) -> float:
