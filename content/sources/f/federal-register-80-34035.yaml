@@ -2,11 +2,13 @@ key: federal-register-80-34035
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Endangered Species Permit; Receipt of Application Applicant: Sparks Nuggett, Inc., 1100 Nuggett Ave., Sparks, NV 89431'
+  title: Endangered Species Permit; Receipt of Application
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: '72296'
+  author:
+  - literal: U.S. Fish and Wildlife Service
   number: FR Doc. 80-34035
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-10-31/pdf/FR-1980-10-31.pdf
@@ -42,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Endangered Species Permit; Receipt of Application Applicant: Sparks Nuggett, Inc., 1100 Nuggett Ave., Sparks, NV 89431, 45 Fed. Reg. 72,296 (Oct. 31, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-31, pages 224-224 of the scan), kept because it is about Indians or tribes (heading: captivity in the Indian state of Behar.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Endangered Species Permit; Receipt of Application, 45 Fed. Reg. 72,296 (Oct. 31, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-31, pages 224-224 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
