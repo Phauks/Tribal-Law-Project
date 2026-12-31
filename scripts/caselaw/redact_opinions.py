@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime
+import functools
 import hashlib
 import json
 import re
@@ -44,7 +45,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from caselaw_sources import cap_case_link, cap_volume_zip  # noqa: E402
-from redaction import NAMES_MAP_KEY, Redactor, leftovers, name_words, normalize, unlisted_words, visible_text  # noqa: E402
+from cited_captions import CitedCaptions, cited_case  # noqa: E402
+from redaction import NAMES_MAP_KEY, Redactor, leftovers, name_words, normalize, remaining_words, unlisted_words, visible_text  # noqa: E402
 import tribal_court_opinions as opinions_script  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,14 +63,27 @@ def held_keys() -> list[str]:
     return sorted(k for k, v in overrides.items() if HOLD_RIGHTS in v.get("rights", ""))
 
 
+# Each volume is checked against the publisher's copy once in a run.
+volume_zip = functools.lru_cache(maxsize=None)(cap_volume_zip)
+
+
 def opinion_source(key: str, cache: Path) -> tuple[dict, str, str]:
     """The case JSON, its HTML fragment and its case.law link, from the cached volume zip."""
     _, reporter, volume, file_name = key.split("/")
     stem = file_name.removesuffix(".html")
-    with zipfile.ZipFile(cap_volume_zip(reporter, volume, cache)) as archive:
+    with zipfile.ZipFile(volume_zip(reporter, volume, cache)) as archive:
         case = json.loads(archive.read(f"json/{stem}.json"))
         fragment = archive.read(f"html/{stem}.html").decode("utf-8")
     return case, fragment, cap_case_link(reporter, volume, stem)
+
+
+def cited_captions(names: dict, cache: Path) -> CitedCaptions:
+    """The captions of every opinion in the names map, to replace where other opinions cite it."""
+    found = []
+    for key, entry in sorted(names.items()):
+        if any(person.get("full_name") for person in entry.get("people", [])):
+            found.append(cited_case(key, entry, opinion_source(key, cache)[0]))
+    return CitedCaptions([case for case in found if case], {key: entry["cited_names"] for key, entry in names.items() if entry.get("cited_names")})
 
 
 # ------------------------------------------------------------------ merge
@@ -141,6 +156,7 @@ def check(args) -> None:
     names = json.loads(Path(args.map).read_text(encoding="utf-8"))
     report = {}
     passed = 0
+    cited = cited_captions(names, Path(args.cache))
     for key in held_keys():
         entry = names.get(key)
         if entry is None:
@@ -148,7 +164,7 @@ def check(args) -> None:
             continue
         case, fragment, link = opinion_source(key, Path(args.cache))
         redactor = Redactor(entry)
-        page = opinions_script.opinion_page(case, fragment, key, link, redactor).decode("utf-8")
+        page = opinions_script.opinion_page(case, fragment, key, link, redactor, cited=cited).decode("utf-8")
         text = visible_text(page)
         problems = leftovers(text, entry)
         # A bracket next to a capitalized word can mean a first name of someone who keeps their name was replaced.
@@ -159,6 +175,8 @@ def check(args) -> None:
             "replaced": redactor.count,
             "people": len(entry.get("people", [])),
             "unlisted": unlisted_words(text, entry),
+            "remaining": remaining_words(page, entry),
+            "cited": cited.rewrite(redactor.html(fragment, links=True), key)[1:],
             "adjacent": adjacent[:40],
             "skipped": sorted(set(redactor.skipped))[:40],
             "suspects": suspects(text, entry)[:40],
@@ -191,6 +209,7 @@ def file(args) -> None:
         with REDACTED.open(encoding="utf-8", newline="") as handle:
             done = {row["key"]: row for row in csv.DictReader(handle)}
     today = datetime.date.today().isoformat()
+    cited = cited_captions(names, Path(args.cache))
     filed = 0
     for key in held_keys():
         if wanted is not None and key not in wanted:
@@ -200,7 +219,8 @@ def file(args) -> None:
         entry = names[key]
         case, fragment, link = opinion_source(key, Path(args.cache))
         redactor = Redactor(entry)
-        data = opinions_script.opinion_page(case, fragment, key, link, redactor)
+        data = opinions_script.opinion_page(case, fragment, key, link, redactor, cited=cited)
+        redacted = b'<p class="notice">' in data
         problems = leftovers(visible_text(data.decode("utf-8")), entry)
         if problems:  # checked again on the exact bytes that are filed
             print(f"not filed, still fails: {key}", file=sys.stderr)
@@ -221,13 +241,13 @@ def file(args) -> None:
         overrides.pop(key, None)
         filer.overrides.pop(key, None)
         filer.file(key, data, {"topic": opinions_script.CAPTURE_TOPIC, "title": title[:300], "nations": row["nations"].replace("; ", ";"),
-                               "link": "" if redactor.replacements else link,
+                               "link": "" if redacted else link,
                                "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
                                "rights": opinions_script.OPINION_RIGHTS, "redistribution": "yes"})
         row["name"] = caption
-        if redactor.replacements:
-            row["link"] = ""  # a page with names replaced has no link to the original (decision record 0057)
-        done[key] = {"key": key, "case_id": str(case["id"]), "status": "redacted" if redactor.replacements else "nothing to replace",
+        # A page with names replaced has no link to the original (decision record 0057); a hold cleared the others'.
+        row["link"] = "" if redacted else link
+        done[key] = {"key": key, "case_id": str(case["id"]), "status": "redacted" if redacted else "nothing to replace",
                      "replaced": str(redactor.count), "checked": today}
         filed += 1
     filer.close()
