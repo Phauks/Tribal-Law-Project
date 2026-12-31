@@ -475,7 +475,7 @@ The floor is WCAG 2.2 level AA (project choice). The GOV.UK Design System, whose
 | Criterion | What the design does |
 | --- | --- |
 | 1.4.1 Use of color[^wcag-141] | Color is never the only cue: links underlined, tracks named, pie slices numbered, timeline kinds with icons, map tiles with counts, map categories with shapes and patterns; `bun run check:color-vision` keeps the chart and timeline colors apart for color vision deficiency |
-| 1.4.3 Contrast (minimum)[^wcag-143] | Token pairs above |
+| 1.4.3 Contrast (minimum)[^wcag-143] | Token pairs above; hint text in an empty field takes the `ink-muted` color, not the browser's gray |
 | 1.4.11 Non-text contrast[^wcag-1411] | Control borders and focus rings at 3:1 or more |
 | 1.4.10 Reflow[^wcag-1410] | Every page works at 320 CSS px without sideways scrolling; rails and margin stack under the text; wide tables scroll in their own box |
 | 1.4.13 Content on hover or focus[^wcag-1413] | Glossary cards and link previews can be dismissed, hovered and persist |
