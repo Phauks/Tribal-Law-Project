@@ -297,6 +297,17 @@
   body
 }
 
+// Table text sits ragged, so Typst never divides its words, and one longer than
+// its column runs into the margin. Such a word, and only such a word, may take
+// a hyphen.
+#let long-word = regex("\\p{L}{8,}[.,;:]?")
+#let table-cell(room, body) = {
+  show long-word: word => context {
+    if measure(word).width > room { text(hyphenate: true, word) } else { word }
+  }
+  body
+}
+
 #let law-table(columns, header, long-rows: false, ..rows) = {
   // A row never starts on one page and ends on the next (lead author, Nov. 22,
   // 2026); the header repeats on each page the table runs onto. A table with a
@@ -304,17 +315,25 @@
   set table.cell(breakable: long-rows)
   set text(size: 0.85em)
   set par(justify: false, leading: 0.5em)
-  block(above: 1em, below: 1em, table(
-    columns: (1.25fr,) + (1fr,) * (columns - 1),
-    inset: (x: 4pt, y: 5pt),
-    align: left + top,
-    stroke: (x, y) => (
-      top: if y == 0 { 0.8pt + black } else { 0pt },
-      bottom: if y == 0 { 0.6pt + black } else { 0.3pt + black },
-    ),
-    table.header(..header),
-    ..rows.pos(),
-  ))
+  let shares = (1.25,) + (1,) * (columns - 1)
+  let side-inset = 4pt
+  block(above: 1em, below: 1em, layout(size => {
+    let fit(cells) = cells.enumerate().map(((index, cell)) => {
+      let width = size.width * shares.at(calc.rem(index, columns)) / shares.sum()
+      table-cell(width - side-inset, cell)
+    })
+    table(
+      columns: shares.map(share => share * 1fr),
+      inset: (x: side-inset, y: 5pt),
+      align: left + top,
+      stroke: (x, y) => (
+        top: if y == 0 { 0.8pt + black } else { 0pt },
+        bottom: if y == 0 { 0.6pt + black } else { 0.3pt + black },
+      ),
+      table.header(..fit(header)),
+      ..fit(rows.pos()),
+    )
+  }))
 }
 
 // ---------- Essays
