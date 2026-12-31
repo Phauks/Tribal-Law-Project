@@ -203,18 +203,21 @@ def respaced(text: str, others: list[str]) -> str:
 
     def parted(joined: str) -> str:
         """A name's English meaning run together ("theflyingcloud"), as common words; as it stands when it is not only those."""
-        def split(rest: str, count: int) -> list[str] | None:
+        def split(rest: str, count: int) -> tuple[float, list[str]] | None:
+            """The likeliest words, up to so many, that make up the rest."""
             if not rest:
-                return []
-            for size in range(len(rest), 1, -1) if count else ():
-                piece = rest[:size]
-                if zipf_frequency(piece, "en") >= (3.5 if size > 3 else 5.5) and (after := split(rest[size:], count - 1)) is not None:
-                    return [piece, *after]
-            return None
-        pieces = split(joined, 4)
-        return " ".join(pieces) if pieces and 1 < len(pieces) else joined
+                return 0, []
+            found = []
+            for size in range(2, len(rest) + 1) if count else ():
+                common = zipf_frequency(rest[:size], "en")
+                if common >= (2 if size > 5 else 4 if size > 3 else 5.5) and (after := split(rest[size:], count - 1)) is not None:
+                    found.append((common - 9 + after[0], [rest[:size], *after[1]]))
+            return max(found, default=None)
+        words = split(joined, 4)
+        # "marcher" is rarer than "marc her", and no name ends so: it stays run together.
+        return " ".join(words[1]) if words and words[1][-1] not in ("her", "his", "its") else joined
 
-    text = re.sub(r"\b(his|her) ?([xX×]) ?(mark)?\b", lambda found: " ".join(filter(None, found.groups())), text)
+    text = re.sub(r"\b(his|her) ?([xX×]) ?(?=mark\b)", r"\1 \2 ", text)
     text = re.sub(r"(?<=[A-Za-z]{2}),(?=[A-Za-z]{2})", ", ", text)
 
     def word(match: re.Match) -> str:
