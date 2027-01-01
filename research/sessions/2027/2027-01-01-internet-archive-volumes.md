@@ -30,6 +30,7 @@ queries:
 - Which of the National Archives' photographs of the signed Indian treaties can be had without its catalog, which bars scripts
 - What the Board of Indian Commissioners, the reform associations, the Society of American Indians and the Indian Service published on federal Indian policy from 1869 to 1945
 - Which older books, memorials, court records and agency compilations on Indian law and policy are out of copyright and not yet held
+- Which Bureau of American Ethnology publications bear on the names, languages, towns and governments of nations
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -92,3 +93,11 @@ Thread "Find more materials to collect". The download lists are under `research/
 - **Kept but not served.** The Indian Office's 1922 compilation on peyote describes ceremonies.
 - **Left out.** 19 items, with the reason for each in `selection.csv`: some were already held, and three are unpublished theses. Rex M. Potterf's *Indian Treaties as the Basis for Land Titles* (1931) is only lent by the Internet Archive.
 - **Titles.** They are kept as printed, including words no longer used for Native people.
+
+## Bureau of American Ethnology
+
+- **What was taken.** 24 titles, 10,732 pages, printed between 1881 and 1962: the *Handbook of American Indians North of Mexico* and the *Handbook of American Indian Languages*, each in two parts; John R. Swanton's *The Indian Tribes of North America*; eight bibliographies of language families by James Constantine Pilling; and studies of intertribal organizations, towns and houses, and the nations of Virginia and the Carolinas.
+- **Why these.** They were picked for the names, languages, towns and governments of nations. The Bureau's volumes on ceremonies, sacred songs and burials were not collected.
+- **Kept but not served.** The First, Forty-second and Forty-sixth Annual Reports each mix accounts of government with ceremonies or burials, so they wait for a person to read them.
+- **Left out.** *The Omaha Tribe*, in the Twenty-seventh Annual Report, was left out because it prints sacred material.
+- **Rights.** Works of the United States government have no copyright. Bulletins 149 and 180 also print papers by people outside the government. A search of their text found no copyright notice, which the law then required.
