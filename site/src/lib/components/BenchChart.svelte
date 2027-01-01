@@ -272,7 +272,8 @@
 	{/if}
 	<div class="frame" bind:this={frame}>
 		<!-- Narrow drawings may shrink as far as wide ones, scale for scale, before the frame scrolls. -->
-		<svg bind:this={svg} viewBox="0 0 {width} {height}" width="100%" style:min-width="{(width * 34) / 760}rem" role="group" aria-label="Cases on this site, by date">
+		<!-- SvelteKit cannot read the address of a link inside an SVG when it comes into view, and stops with an error; pointing at it loads its page instead. -->
+		<svg bind:this={svg} data-sveltekit-preload-code="hover" viewBox="0 0 {width} {height}" width="100%" style:min-width="{(width * 34) / 760}rem" role="group" aria-label="Cases on this site, by date">
 			<g aria-hidden="true">
 				{#each ticks as year}
 					<line class="grid" x1={tickX(year)} x2={tickX(year)} y1={tickRow - 4} y2={height - 4} />

@@ -114,10 +114,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 59 U.S. (18 How. 100) 100 (1856). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep059/usrep059100/usrep059100.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1855-020), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [tribal-courts, jurisdiction, government]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Cherokee nation; the Cherokees
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 102). The Cherokee Nation in its country west of Arkansas. The case turned on letters of administration granted by its probate court.
+  not_linked:
+  - named_as: the Choctaws
+    reason: Named only in a comparison (p. 102).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

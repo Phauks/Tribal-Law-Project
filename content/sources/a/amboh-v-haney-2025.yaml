@@ -24,14 +24,30 @@ archives:
 history:
   status: live
   last_checked: '2026-11-27'
+file:
+  storage_key: federal-court-opinions/govinfo/USCOURTS-utd-2_24-cv-00868-0.pdf
+  checksum: 518ca7d9a4826a542396ac8e9684f8b632abf5fee80bf9384c9a967eeab5cba2
+  media_type: application/pdf
+  bytes: 272048
 rights:
   status: no-permission-needed
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
 nations_in_case:
-  checked: '2026-11-27'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: eastern-shoshone-tribe-of-the-wind-river-reservation
+    named_as: Eastern Shoshone Indian Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 3 times; not yet checked.
+  - nation: northern-arapaho-tribe-of-the-wind-river-reservation
+    named_as: Wind River Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 jurisdictions:
 - level: federal
 topics:

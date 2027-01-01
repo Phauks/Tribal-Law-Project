@@ -2,7 +2,7 @@ key: federal-register-66-2473
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FOURTH SECTION APPLICATIONS FOR RELIEF
+  title: Guide to Record Retention Requirements
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '31'
@@ -34,13 +34,36 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- crow-tribe-of-montana
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+- the-osage-nation
+- quapaw-nation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- navajo-nation
+- zuni-tribe-of-the-zuni-reservation
+- hopi-tribe-of-arizona
+topics:
+- mining
+- oil-and-gas
+- business-and-loans
+- employment
+subjects:
+- land
+- trust
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FOURTH SECTION APPLICATIONS FOR RELIEF, 31 Fed. Reg. 3516 (Mar. 8, 1966). Cut from the day''s issue on GovInfo (FR-1966-03-08, pages 38-136 of the scan), kept because it is about Indians or tribes (names Indians or tribes 41 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Guide to Record Retention Requirements, 31 Fed. Reg. 3516 (Mar. 8, 1966). Cut from the day''s issue on GovInfo (FR-1966-03-08, pages 38-136 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

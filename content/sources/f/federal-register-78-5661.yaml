@@ -1,0 +1,63 @@
+key: federal-register-78-5661
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Election of Officers of the Osage Tribe, 25 C.F.R. Part 73
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 8798-8799
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 78-5661
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-03-03/pdf/FR-1978-03-03.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 3
+      - 3
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-03-03/pdf/FR-1978-03-03.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-5669
+- federal-register-78-5772
+file:
+  storage_key: federal-register/1978/78-5661.pdf
+  checksum: 354955fbfd4b678097f93b514ba250bd296177da1b8bbaefd9360467a5826f09
+  media_type: application/pdf
+  bytes: 551379
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- the-osage-nation
+topics:
+- elections
+- tribal-government
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Election of Officers of the Osage Tribe, 25 C.F.R. Part 73, 43 Fed. Reg. 8798 (Mar. 3, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-03, pages 34-35 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-03-03 by script; not compared with the printed page

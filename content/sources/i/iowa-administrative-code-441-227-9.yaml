@@ -22,7 +22,10 @@ citation:
       - 15
 original_link: https://www.legis.iowa.gov/docs/iac/rule/08-20-2025.441.227.9.pdf
 retrieved: '2026-12-15'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219063434/https://www.legis.iowa.gov/docs/iac/rule/08-20-2025.441.227.9.pdf
+  captured: '2026-12-19'
 history:
   status: live
   last_checked: '2026-12-15'
@@ -41,7 +44,7 @@ topics:
 - state-indian-law
 found_in:
 - 2026-12-15-state-rules-sweep
-notes: 'Indigo Book citation: Iowa Admin. Code r. 441-227.9 (2026). History: [ARC 9495C, IAB 8/20/25, effective 10/1/25]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code of {date} (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (no keyword; found in a random reading of other sections); AI reader''s verdict incidental: Area agency must coordinate with Title VI Native American aging programs. Unverified.'
+notes: 'Indigo Book citation: Iowa Admin. Code r. 441-227.9 (2026). History: [ARC 9495C, IAB 8/20/25, effective 10/1/25]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (no keyword; found in a random reading of other sections); AI reader''s verdict incidental: Area agency must coordinate with Title VI Native American aging programs. Unverified.'
 review:
   status: unverified
   by: scripts/law/state_rules/run.py

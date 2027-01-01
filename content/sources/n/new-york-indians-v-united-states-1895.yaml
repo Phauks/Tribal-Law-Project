@@ -32,9 +32,40 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- seneca-nation-of-indians
+- oneida-indian-nation
+- onondaga-nation
+- tuscarora-nation
+- saint-regis-mohawk-tribe
+- cayuga-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Senecas
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 24 times; not yet checked.
+  - nation: oneida-indian-nation
+    named_as: Oneidas
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 18 times; not yet checked.
+  - nation: onondaga-nation
+    named_as: Onondagas
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 13 times; not yet checked.
+  - nation: tuscarora-nation
+    named_as: Tuscaroras
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 13 times; not yet checked.
+  - nation: saint-regis-mohawk-tribe
+    named_as: St. Regis
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 13 times; not yet checked.
+  - nation: cayuga-nation
+    named_as: Cayugas
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 12 times; not yet checked.
 jurisdictions:
 - level: federal
 topics:

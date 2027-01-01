@@ -27,7 +27,7 @@
 
 	const byArea = $derived(new Map(data.areas.map((area) => [area.area, area])));
 	/** The Commission's decisions, a collection of their own. It has no list by nation yet, so the details link to the whole collection with the count of those that name the area's nations. */
-	const decisionsPage = '/stats/indian-claims-commission';
+	const decisionsPage = '/cases/indian-claims-commission';
 
 	let tileMap = $state<ReturnType<typeof TileMap>>();
 	let tileMapReady = $state(false);

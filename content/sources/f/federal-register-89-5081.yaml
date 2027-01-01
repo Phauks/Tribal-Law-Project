@@ -2,11 +2,13 @@ key: federal-register-89-5081
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Th¡3 section of the FEDERAL REGISTER contains notices to the public of the proposed issuance of mies and regulations. The purpose of these notices is to give interested persons an
+  title: Loan and Grant Programs; Servicing and Collections, 7 C.F.R. Part 1951
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '54'
   page: 9216-9229
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 89-5081
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1989-03-06/pdf/FR-1989-03-06.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Th¡3 section of the FEDERAL REGISTER contains notices to the public of the proposed issuance of mies and regulations. The purpose of these notices is to give interested persons an, 54 Fed. Reg. 9216 (Mar. 6, 1989). Cut from the day''s issue on GovInfo (FR-1989-03-06, pages 30-43 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Loan and Grant Programs; Servicing and Collections, 7 C.F.R. Part 1951, 54 Fed. Reg. 9216 (Mar. 6, 1989). Cut from the day''s issue on GovInfo (FR-1989-03-06, pages 30-43 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

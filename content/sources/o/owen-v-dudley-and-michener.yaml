@@ -108,10 +108,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 217 U.S. 488 (1910). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep217/usrep217488/usrep217488.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1909-148), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [dispute-resolution]
+tribes:
+- cherokee-nation
+- eastern-band-of-cherokee-indians
+- united-keetoowah-band-of-cherokee-indians-in-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Eastern Cherokees
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 494), though which nation of today is meant is likely rather than certain. "Eastern Cherokees" here means the Cherokees who lived in the East until the 1835 treaty, and their descendants, wherever they later lived; most were citizens of the Cherokee Nation in the Indian Territory, and the contract was made by the "Eastern Cherokee Council of the Cherokee Nation" (p. 488). They were clients in the claim behind the case, not parties to this one.
+  - nation: eastern-band-of-cherokee-indians
+    named_as: Eastern Cherokees
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 494), though which nation of today is meant is likely rather than certain. "Eastern Cherokees" here means the Cherokees who lived in the East until the 1835 treaty, and their descendants, wherever they later lived; most were citizens of the Cherokee Nation in the Indian Territory, and the contract was made by the "Eastern Cherokee Council of the Cherokee Nation" (p. 488). They were clients in the claim behind the case, not parties to this one.
+  - nation: united-keetoowah-band-of-cherokee-indians-in-oklahoma
+    named_as: Eastern Cherokees
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 494), though which nation of today is meant is likely rather than certain. "Eastern Cherokees" here means the Cherokees who lived in the East until the 1835 treaty, and their descendants, wherever they later lived; most were citizens of the Cherokee Nation in the Indian Territory, and the contract was made by the "Eastern Cherokee Council of the Cherokee Nation" (p. 488). They were clients in the claim behind the case, not parties to this one.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

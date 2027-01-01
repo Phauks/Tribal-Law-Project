@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Keweenaw Bay Indian Community, Michigan
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Keweenaw Bay Indian Community of L'Anse and Ontonagon Bands of Chippewa Indians of the L'Anse Reservation, Michigan
+    source: bia-recognized-entities-2002
+    confidence: high
+    verification: bulk-import
+    as_of: '2002-07-12'
+    locator: 67 Fed. Reg. 46329
+    note: An earlier name, printed in the federal lists from 1988 to 2002.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -557,8 +565,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (4 titles and ordinances on the nation's website)
   link: https://www.kbic-nsn.gov/member-access/
@@ -604,16 +612,18 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-11-30'
     locator: result page 16 (?page=16), row 11
     note: 'Listed as: "Keweenaw Bay Indian Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Keweenaw Bay Indian Community, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_keweenaw_bay_indian_community_tribal_state_gaming_compact.pdf.'
+      column: "Keweenaw Bay Indian Community, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_keweenaw_bay_indian_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-keweenaw-bay-indian-community-michigan-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules
@@ -777,6 +787,19 @@ treaties:
   verification: inferred
   locator: p. 648 (Treaty with the Chippewa, 1854; Kappler header "Sept. 30, 1854. | 10 Stats., 1109. | Ratified Jan. 10, 1855. | Proclaimed Jan. 29, 1855.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty (no longer displayed) does not name the nation, so no second source names it; the relation rests on the treaty''s text and the history of the nation''s people. Lake Superior Chippewa bands (Wisconsin, Michigan, Minnesota) signed jointly; modern band attribution follows the nation''s name ("Lake Superior Chippewa"). The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Chippewa, 1826
+  signed: '1826-08-05'
+  statutes_at_large: 7 Stat. 290
+  kappler:
+    volume: 2
+    page: 268
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-chippewa-1826-0268
+  signatory: Chippewa Tribe of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 268 (Treaty with the Chippewa, 1826; Kappler header "Aug. 5, 1826. | 7 Stat., 290. | Proclamation, Feb. 7, 1827.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: St. Mary''s (Sault Ste. Marie), La Pointe (Bad River and Red Cliff), Ontonagon (Keweenaw Bay and Lac Vieux Desert), Fond du Lac, Sandy Lake (Mille Lacs), Snake River and River St. Croix (St. Croix and Mille Lacs), Ottoway L., which is Ottawa Lake or Lac Courte Oreilles, Lac du Flambeau, and Vermillion Lake and Rainy Lake (Bois Forte). The match of band to nation is general knowledge. No person has checked the match.'
 land_establishment:
 - land_area: L'Anse and Vieux Desert tracts, Michigan
   method: treaty

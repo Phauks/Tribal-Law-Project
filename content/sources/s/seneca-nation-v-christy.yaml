@@ -109,13 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 162 U.S. 283 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep162/usrep162283/usrep162283.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-176), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction]
+tribes:
+- seneca-nation-of-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Seneca Nation of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 284). The Nation sued to recover land taken from the Cattaraugus reservation, under a New York law of 1845 for the Senecas of the Cattaraugus and Allegany reservations (pp. 286-287). That settles which of today's Seneca nations this is.
   not_linked:
-  - named_as: Seneca Nation
-    reason: More than one of today's nations shares this name (seneca-cayuga-nation, seneca-nation-of-indians, tonawanda-band-of-seneca); which the case concerns has not been checked.
+  - named_as: Six Nations
+    reason: Named only as the parties to the treaty of November 11, 1794.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

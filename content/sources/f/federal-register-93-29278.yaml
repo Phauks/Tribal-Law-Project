@@ -2,11 +2,13 @@ key: federal-register-93-29278
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Program; Solicitation Notice for Fiscal Year (FY) 1994 Environmental Justice Grants to Community Groups Important Pre-Application Information Pre-applications must be postmarked
+  title: Environmental Equity Grants Program; Solicitation Notice for Fiscal Year 1994 Environmental Justice Grants to Community Groups
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 6-63962
+  author:
+  - literal: U.S. Environmental Protection Agency, Office of Environmental Equity
   number: FR Doc. 93-29278
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-12-03/pdf/FR-1993-12-03.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Program; Solicitation Notice for Fiscal Year (FY) 1994 Environmental Justice Grants to Community Groups Important Pre-Application Information Pre-applications must be postmarked, 58 Fed. Reg. 6 (Dec. 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-03, pages 81-88 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Environmental Equity Grants Program; Solicitation Notice for Fiscal Year 1994 Environmental Justice Grants to Community Groups, 58 Fed. Reg. 6 (Dec. 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-03, pages 81-88 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

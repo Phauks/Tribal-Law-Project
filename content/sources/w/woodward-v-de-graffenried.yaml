@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 238 U.S. 284 (1915). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep238/usrep238284/usrep238284.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1914-169), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, family]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Muskogee or Creek Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 293). The allottee was a Creek Freedwoman enrolled on the Freedmen Roll.
+  not_linked:
+  - named_as: Five Civilized Tribes
+    reason: The Cherokee, Chickasaw, Choctaw and Seminole Nations appear only as background to the Curtis Act and its history.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

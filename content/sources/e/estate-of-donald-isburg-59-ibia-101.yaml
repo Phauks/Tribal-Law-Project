@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Crow Creek Allotment
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 6 times; not yet checked.
 access:
   open: true
   pull_from:

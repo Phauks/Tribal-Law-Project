@@ -122,16 +122,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 324 U.S. 335 (1945). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep324/usrep324335/usrep324335.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1944-046), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [treaties, land]
 tribes:
 - northwestern-band-of-the-shoshone-nation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- shoshone-paiute-tribes-of-the-duck-valley-reservation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: northwestern-band-of-the-shoshone-nation
     named_as: Northwestern Bands of Shoshone Indians
     role: party
     historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 336). The bands of the 1863 Box Elder treaty sued as petitioners. Today's Northwestern Band of the Shoshone Nation carries their name; many families of these bands joined other reservations.
+  - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+    named_as: Northwestern Shoshones on the Fort Hall Reservation
+    role: party
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 345), though which nation of today is meant is likely rather than certain. Footnote 7: several of the treaty bands, including Pocatello''s, moved to Fort Hall. The opinion does not say that the Fort Hall Tribes themselves sued.'
+  - nation: shoshone-paiute-tribes-of-the-duck-valley-reservation
+    named_as: Northwestern Shoshones removed to the Duck Valley Reservation
+    role: party
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 346), though which nation of today is meant is likely rather than certain. Footnote 7: about 300 people were moved to Duck Valley in 1879. The opinion does not say that the Duck Valley Tribes themselves sued.'
+  not_linked:
+  - named_as: Eastern Shoshones
+    reason: Their own treaties of 1863 and 1868 are compared, and a small Northwestern band is said to have gone to Wind River, but their claim was not before the Court.
+  - named_as: Western Shoshones, Shoshonee-Goship Bands and Mixed Bands of Shoshone and Bannock
+    reason: Their 1863 treaties are compared with the one at issue; they were not parties.
+  - named_as: Cherokees
+    reason: Named only in discussing Worcester v. Georgia.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

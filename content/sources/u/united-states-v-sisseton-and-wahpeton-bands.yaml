@@ -110,19 +110,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 208 U.S. 561 (1908). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep208/usrep208561/usrep208561.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1907-099), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [treaties]
 tribes:
 - sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
-    named_as: Wahpeton Bands
+    named_as: Sisseton and Wahpeton Bands of Sioux Indians
     role: party
     historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
-  not_linked:
-  - named_as: Wahpeton Bands of Sioux Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+    note: Matched by an AI reader who read the whole case (p. 562), though which nation of today is meant is likely rather than certain. The bands of the 1851 treaty. The 1867 treaty the Court discusses (p. 567) set aside reservations for them; the opinion does not name those reservations. The Sisseton-Wahpeton Oyate is the direct successor; linking the Spirit Lake Tribe, the other reservation under the 1867 treaty, rests on outside history. Some descendants also live at Upper Sioux and Fort Peck, which are not linked here.
+  - nation: spirit-lake-tribe
+    named_as: Sisseton and Wahpeton Bands of Sioux Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 562), though which nation of today is meant is likely rather than certain. The bands of the 1851 treaty. The 1867 treaty the Court discusses (p. 567) set aside reservations for them; the opinion does not name those reservations. The Sisseton-Wahpeton Oyate is the direct successor; linking the Spirit Lake Tribe, the other reservation under the 1867 treaty, rests on outside history. Some descendants also live at Upper Sioux and Fort Peck, which are not linked here.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

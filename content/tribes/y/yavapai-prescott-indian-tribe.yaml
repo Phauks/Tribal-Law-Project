@@ -13,6 +13,14 @@ names:
     locator: About YPIT, heading
     note: 'Page heading: "Yavapai – pronounced yav • uh • pie". Undated page on the nation''s own website;
       as_of is the access date.'
+  former:
+  - name: Yavapai-Prescott Tribe of the Yavapai Reservation, Arizona
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4640
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -458,7 +466,7 @@ gaming:
   compacts:
   - state: AZ
     status: approved
-    approved: '2003-08-21'
+    approved: '2003-08-11'
     federal_register_citation: 68 FR 50548
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -468,11 +476,12 @@ gaming:
     note: 'Listed as: "Yavapai-Prescott Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Yavapai-Prescott Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2003.08.21_yavapai-prescott_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/08/21/03-21464/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 11, 2003. (source compact-az-yavapai-prescott-indian-tribe-2003)'
   - state: AZ
     status: approved
-    approved: '2022-07-26'
+    approved: '2022-07-13'
     federal_register_citation: 87 FR 44421
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -482,8 +491,9 @@ gaming:
     note: 'Listed as: "Yavapai-Prescott Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Yavapai-Prescott Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.07.26_yavapai_prescott_indian_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/07/26/2022-16024/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-arizona.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on July 13, 2022. (source compact-az-yavapai-prescott-indian-tribe-2022-07-26)'
   - state: AZ
     status: approved
     approved: '1993-08-11'
@@ -493,7 +503,8 @@ gaming:
     as_of: '1993-08-11'
     locator: result page 3 (?page=3), row 13
     note: 'Listed as: "Yavapai-Prescott Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Yavapai-Prescott Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.08.18_yavapai-apache_nation_tribal_state_gaming_compact_2.pdf.'
+      column: "Yavapai-Prescott Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.08.18_yavapai-apache_nation_tribal_state_gaming_compact_2.pdf.
+      What the document shows: The Interior Department approved it on Aug. 11, 1993. (source compact-az-yavapai-prescott-indian-tribe-1993-08-11)'
   - state: AZ
     status: approved
     approved: '2003-08-11'

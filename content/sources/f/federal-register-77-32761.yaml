@@ -2,11 +2,13 @@ key: federal-register-77-32761
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Administration on Aging Regulations, Reorganization and Republication, 45 C.F.R. Parts 1320 to 1326
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 59210-59241
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Administration on Aging
   number: FR Doc. 77-32761
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-11-15/pdf/FR-1977-11-15.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+- appropriations-and-grants
+- information-collection
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 42 Fed. Reg. 59,210 (Nov. 15, 1977). Cut from the day''s issue on GovInfo (FR-1977-11-15, pages 150-181 of the scan), kept because it is about Indians or tribes (names Indians or tribes 29 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Administration on Aging Regulations, Reorganization and Republication, 45 C.F.R. Parts 1320 to 1326, 42 Fed. Reg. 59,210 (Nov. 15, 1977). Cut from the day''s issue on GovInfo (FR-1977-11-15, pages 150-181 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

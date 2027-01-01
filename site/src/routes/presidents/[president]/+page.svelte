@@ -6,7 +6,7 @@
 	and other things they signed on their pages as well";
 	design/president-pages/mockup/A-*.png, approved the same day). The
 	portrait and key facts beside the opening, then a section each for the
-	executive orders and proclamations the President signed, the treaties they
+	executive orders, proclamations, and memoranda the President signed, the treaties they
 	proclaimed, the Acts of Congress that became law in the term, the Justices
 	they appointed, the Supreme Court cases decided in the term and, for a
 	President who appointed Justices, the cases those Justices heard. The side
@@ -141,9 +141,9 @@
 </svelte:head>
 
 <InfoPage title={data.name} lead={data.summary} picture={data.portrait} glance={data.glance} sources={data.sources} trail={[{ label: 'U.S. Presidents', href: '/stats/presidents' }]}>
-	<Collapsible class="president-section" heading="Executive orders and proclamations" identifier="orders-heading" count={data.orders.length || undefined}>
+	<Collapsible class="president-section" heading="Executive orders, proclamations, and memoranda" identifier="orders-heading" count={data.orders.length || undefined}>
 		{#if data.orders.length > 0}
-			<DataTable identifier="orders-{data.key}" label="Table: executive orders and proclamations signed by {data.name}" columns={orderColumns} rows={orderRows} rowName={['order', 'orders']} download="{data.key}-orders" />
+			<DataTable identifier="orders-{data.key}" label="Table: executive orders, proclamations, and memoranda signed by {data.name}" columns={orderColumns} rows={orderRows} rowName={['document', 'documents']} download="{data.key}-orders" />
 			{#if data.ordersLink}<p class="small section-foot"><a href={data.ordersLink}>Open in Executive Orders</a></p>{/if}
 		{:else}
 			<p>None Identified</p>

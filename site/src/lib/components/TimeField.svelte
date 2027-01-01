@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The site's one time field (DESIGN.md, section 6, "Date fields"). A reader types the time any common way ("8", "8am", "8:30 pm", "20:30", "noon"); leaving the box writes it back as "8:30 PM". The form sends "20:30" from a hidden field under `name`, the value a browser's own time box sends, so server code does not change. Without scripts the field is the browser's own time box.
-	import { onMount } from 'svelte';
+	import { flushSync, onMount } from 'svelte';
 	import { readTypedTime, spokenTime } from '#lib/date-entry.ts';
 
 	let {
@@ -63,6 +63,14 @@
 		if (value) text = displayTime(value);
 	}
 
+	/** Enter sends the form without leaving the box, so what was typed is read first; a form does not go with words that are not a time. */
+	function enter(event: KeyboardEvent): void {
+		if (event.key !== 'Enter') return;
+		leave();
+		flushSync();
+		if (problem) event.preventDefault();
+	}
+
 	/** "8:00 AM" in the box; "noon" and "midnight" are written as times there, so the box always shows a clock time. */
 	function displayTime(time: string): string {
 		const [hour, minute] = time.split(':').map(Number);
@@ -86,6 +94,7 @@
 			bind:value={text}
 			oninput={() => problem && read()}
 			onblur={leave}
+			onkeydown={enter}
 			{required}
 			aria-label={label}
 			aria-describedby={[describedby, problem ? problemIdentifier : ''].filter(Boolean).join(' ') || undefined}

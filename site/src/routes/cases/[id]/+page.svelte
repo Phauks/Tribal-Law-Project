@@ -4,13 +4,15 @@
 	mockup on Nov. 24, 2026, design/case-pages/). A record page: the case's
 	facts in Key facts, its box's parts as sections, then its opinions (each
 	to read in full where the site serves its text, CaseOpinions.svelte), the
-	parties and nations, where to read it, and where this site cites it.
+	parties and nations, where to read it, the Tribal court opinions that cite
+	it, and where this site cites it.
 	Every section folds (Collapsible.svelte).
 -->
 <script lang="ts">
 	import Clock from '@lucide/svelte/icons/clock';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import CaseOpinions from '#lib/components/CaseOpinions.svelte';
+	import CitedByTribalCourts from '#lib/components/CitedByTribalCourts.svelte';
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import GlancePanel from '#lib/components/GlancePanel.svelte';
 	import ImpactAccounts from '#lib/components/ImpactAccounts.svelte';
@@ -22,6 +24,7 @@
 	import TopicBadges from '#lib/components/TopicBadges.svelte';
 	import { glancePanelMinimum } from '#lib/info-page.ts';
 	import { copyPagePath } from '#lib/public-copies.ts';
+	import { nameWithCitation } from '#lib/name-with-citation.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -41,8 +44,8 @@
 </script>
 
 <svelte:head>
-	<title>{data.name} · Cases · Tribal Law Project</title>
-	<meta name="description" content="{data.name}, {data.citation}: what the court decided, its opinions, the nations it names and where to read it." />
+	<title>{nameWithCitation(data.name, data.citation)} · Cases · Tribal Law Project</title>
+	<meta name="description" content="{nameWithCitation(data.name, data.citation)}: what the court decided, its opinions, the nations it names and where to read it." />
 </svelte:head>
 
 <Breadcrumbs {trail} current={data.name} />
@@ -117,8 +120,8 @@
 		<!-- One opinion, and no copy of the case's own: its text is the case's Text (design/document-text/, B2). -->
 		<DocumentText file={data.opinionFile} identifier="case-text" name={data.name} italic citation={data.citation} firstPage={data.firstPage} />
 	{:else if data.text || !data.opinionFile}
-		<!-- The case's own copy, such as an agency decision's PDF; "None Identified" without one. -->
-		<DocumentText file={data.text} identifier="case-text" name={data.name} italic citation={data.citation} firstPage={data.firstPage} />
+		<!-- The case's own copy, such as an agency decision's PDF; the whole volume of the reports when that is the copy kept; "None Identified" without one. -->
+		<DocumentText file={data.text} identifier="case-text" name={data.name} italic citation={data.citation} firstPage={data.firstPage} fallback={data.volumeCopy ? volume : undefined} />
 	{/if}
 
 	{#if data.readingHtml}
@@ -127,6 +130,8 @@
 			<p class="case-reading">{@html data.readingHtml}</p>
 		</Collapsible>
 	{/if}
+
+	{#if data.citedByTribalCourts}<CitedByTribalCourts list={data.citedByTribalCourts} />{/if}
 
 	{#if citedCount > 0}
 		<Collapsible heading="On this site" identifier="on-this-site" count={citedCount}>
@@ -167,6 +172,14 @@
 
 	{#snippet sources()}<SourceList sources={data.sources} />{/snippet}
 </RecordPage>
+
+{#snippet volume()}
+	{#if data.volumeCopy}
+		<p>
+			This opinion{#if data.firstPage}{' '}starts at page {data.firstPage} of{:else}{' '}is in{/if} volume {data.reference?.volume} of the United States Reports. <a href={data.volumeCopy.link}>Read our copy of the whole volume</a>{#if data.volumeCopy.pages}{' '}(PDF, {data.volumeCopy.pages.toLocaleString('en-US')} pages){/if}.
+		</p>
+	{/if}
+{/snippet}
 
 {#snippet glance()}
 	<GlancePanel facts={data.facts.length}>

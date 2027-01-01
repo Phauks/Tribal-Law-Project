@@ -2,7 +2,7 @@ key: public-law-88-194
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act to donate to the Devils Lake Sioux Tribe of the Fort Totten Indian Reservation, N. Dak., approximately 275.74 acres of federally owned land
+  title: An Act to donate to the Devils Lake Sioux Tribe of the Fort Totten Indian Reservation, North Dakota, approximately two hundred seventy-five and seventy-four one-hundredths acres of federally owned land
   container-title: United States Statutes at Large
   volume: '77'
   page: '347'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-77/STATUTE-77-Pg347-2
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216134549/https://www.govinfo.gov/app/details/STATUTE-77/STATUTE-77-Pg347-2
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-77/STATUTE-77-Pg347-2.pdf
   checksum: 44da9ef4be17ac13cfaeae85b806c13cf4b2721324d75b87fe5cfaf3129fb43c
@@ -33,6 +36,8 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- spirit-lake-tribe
 jurisdictions:
 - level: federal
 topics:

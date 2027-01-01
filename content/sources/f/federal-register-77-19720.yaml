@@ -2,11 +2,13 @@ key: federal-register-77-19720
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PROTECTION
+  title: Round II of the Local Public Works Capital Development and Investment Program, Amendment of Regulations, 13 C.F.R. Part 317
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 35802-35824
+  author:
+  - literal: U.S. Department of Commerce, Economic Development Administration
   number: FR Doc. 77-19720
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-07-11/pdf/FR-1977-07-11.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PROTECTION, 42 Fed. Reg. 35,802 (July 11, 1977). Cut from the day''s issue on GovInfo (FR-1977-07-11, pages 170-192 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Round II of the Local Public Works Capital Development and Investment Program, Amendment of Regulations, 13 C.F.R. Part 317, 42 Fed. Reg. 35,802 (July 11, 1977). Cut from the day''s issue on GovInfo (FR-1977-07-11, pages 170-192 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- land-cessions
+- treaty-making
+- appropriations
 access:
   open: true
   pull_from:
@@ -56,3 +59,10 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1509-Senate_27_3_Document_85_Serial_415.PDF
+  captured: '2026-12-14'

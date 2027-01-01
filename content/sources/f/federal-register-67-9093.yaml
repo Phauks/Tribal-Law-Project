@@ -1,0 +1,58 @@
+key: federal-register-67-9093
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Grants for Construction of Treatment Works, Part 601
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: 11329-11333
+  author:
+  - literal: U.S. Department of the Interior, Federal Water Pollution Control Administration
+  number: FR Doc. 67-9093
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-08-04/pdf/FR-1967-08-04.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 8
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-08-04/pdf/FR-1967-08-04.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1967/67-9093.pdf
+  checksum: 1ee27246bc337002a62ba4117474da6b82f90912d5bdeb9267f2686c74f25adb
+  media_type: application/pdf
+  bytes: 1094206
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- water-and-irrigation
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Grants for Construction of Treatment Works, Part 601, 32 Fed. Reg. 11,329 (Aug. 4, 1967). Cut from the day''s issue on GovInfo (FR-1967-08-04, pages 20-25 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-08-04 by script; not compared with the printed page

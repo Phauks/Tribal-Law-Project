@@ -1,0 +1,59 @@
+key: federal-register-76-9773
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Register of Historic Places, Additions, Deletions, and Corrections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 14553-14559
+  author:
+  - literal: U.S. Department of the Interior, National Park Service
+  number: FR Doc. 76-9773
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-04-06/pdf/FR-1976-04-06.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 4
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-04-06/pdf/FR-1976-04-06.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1976/76-9773.pdf
+  checksum: 42a8f498bc6e4a57c4ce2fe1b386e45bb609dfa4f251f2a02db151c07ce000fa
+  media_type: application/pdf
+  bytes: 1660503
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hopi-tribe-of-arizona
+topics:
+- historic-preservation
+subjects:
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Register of Historic Places, Additions, Deletions, and Corrections, 41 Fed. Reg. 14,553 (Apr. 6, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-06, pages 61-67 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-04-06 by script; not compared with the printed page

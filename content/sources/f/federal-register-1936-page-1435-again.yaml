@@ -1,0 +1,60 @@
+key: federal-register-1936-page-1435-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Order Fixing Operation and Maintenance Charges, Wapato Irrigation Project, Washington
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '1'
+  page: 1435-1436
+  author:
+  - literal: U.S. Department of the Interior
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1936-08-28/pdf/FR-1936-08-28.pdf
+  issued:
+    date-parts:
+    - - 1936
+      - 8
+      - 28
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1936-08-28/pdf/FR-1936-08-28.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-1936-page-1434-again
+- federal-register-1936-page-1434-again2
+file:
+  storage_key: federal-register/1936/page-1435-again.pdf
+  checksum: e57c47c64487989c3e4583535136cb6c57f725e8ce0ffcc3e451757c4355dfe3
+  media_type: application/pdf
+  bytes: 401113
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Order Fixing Operation and Maintenance Charges, Wapato Irrigation Project, Washington, 1 Fed. Reg. 1435 (Aug. 28, 1936). Cut from the day''s issue on GovInfo (FR-1936-08-28, pages 5-6 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1936-08-28 by script; not compared with the printed page

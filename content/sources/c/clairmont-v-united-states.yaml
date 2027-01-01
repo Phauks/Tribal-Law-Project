@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 225 U.S. 551 (1912). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep225/usrep225551/usrep225551.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-088), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+    named_as: confederated tribes of the Flathead, Kootenay and Upper Pend d'Oreilles Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 555). The case turned on their 1882 agreement giving up a railroad strip across the Flathead Reservation.
+  not_linked:
+  - named_as: Nez Perce
+    reason: Named only in the discussion of Dick v. United States.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

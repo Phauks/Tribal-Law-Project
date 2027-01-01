@@ -2,7 +2,7 @@ key: federal-register-79-12398
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Recommended Guidelines for State Courts—Indian Child Custody Proceedings
+  title: 'Recommended Guidelines for State Courts: Indian Child Custody Proceedings'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
@@ -26,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1979-04-23/pdf/FR-1979-04-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-79-12454
-- federal-register-79-12489
 file:
   storage_key: federal-register/1979/79-12398.pdf
   checksum: b969191941bc0981d6179846d1b22c54a6b238cc138967b11c07eafb6e079a44
@@ -39,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- child-welfare
+- courts
+subjects:
+- family
+- tribal-courts
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Recommended Guidelines for State Courts—Indian Child Custody Proceedings, 44 Fed. Reg. 23,999 (Apr. 23, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-23, pages 183-186 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Recommended Guidelines for State Courts: Indian Child Custody Proceedings, 44 Fed. Reg. 23,999 (Apr. 23, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-23, pages 183-186 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -193,10 +193,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 556 U.S. 163 (2009). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/556bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2008-037), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- native-hawaiian-community
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: native-hawaiian-community
+    named_as: native Hawaiians; Native Hawaiian people
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 170). Native Hawaiians are not a tribe. The case is about their unresolved claims to former crown and government lands. The Office of Hawaiian Affairs, a party, is an office of the State of Hawaii created by its constitution (art. XII, secs. 4-6), not a government of the Native Hawaiian people, so the role is subject, not party.
+  not_linked:
+  - named_as: Office of Hawaiian Affairs
+    reason: A State of Hawaii agency under the state constitution, not a nation; its connection is carried by the Native Hawaiian community link.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

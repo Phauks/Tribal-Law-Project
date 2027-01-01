@@ -215,10 +215,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 570 U.S. 1 (2013). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/570bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2012-064), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [government, citizenship]
+tribes:
+- hopi-tribe-of-arizona
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: hopi-tribe-of-arizona
+    named_as: Inter Tribal Council of Arizona, Inc., et al.
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 7), though which nation of today is meant is likely rather than certain. The Supreme Court's opinion does not name the Hopi Tribe. The Ninth Circuit's en banc opinion under review, Gonzalez v. Arizona, 677 F.3d 383 (2012), lists the Hopi Tribe in its caption as a plaintiff-appellant and says (note 2) that the Inter Tribal Council's group of plaintiffs 'included the Hopi Tribe'; the 'et al.' in the caption covers it.
+  not_linked:
+  - named_as: Inter Tribal Council of Arizona, Inc.
+    reason: The lead respondent is a nonprofit organization of Arizona Tribes, not a nation, and the opinion does not name the Tribes that belong to it.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

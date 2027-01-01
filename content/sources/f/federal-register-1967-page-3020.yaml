@@ -1,0 +1,56 @@
+key: federal-register-1967-page-3020
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Partial Revocation of Public Land Order No. 2198, New Mexico
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: 3020-3021
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-02-17/pdf/FR-1967-02-17.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 2
+      - 17
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-02-17/pdf/FR-1967-02-17.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1967/page-3020.pdf
+  checksum: ef2aef51e338ef55e49f4eb660bc8a8bea8208a127df2bfde8fcab99292f7bb5
+  media_type: application/pdf
+  bytes: 340138
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Partial Revocation of Public Land Order No. 2198, New Mexico, 32 Fed. Reg. 3020 (Feb. 17, 1967). Cut from the day''s issue on GovInfo (FR-1967-02-17, pages 30-31 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-02-17 by script; not compared with the printed page

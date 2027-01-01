@@ -1,0 +1,64 @@
+key: federal-register-77-10197
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Transfer of Submarginal Lands, Fort Totten Indian Reservation, North Dakota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '18312'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 77-10197
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-04-06/pdf/FR-1977-04-06.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 4
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-04-06/pdf/FR-1977-04-06.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-77-10134
+- federal-register-77-10158
+file:
+  storage_key: federal-register/1977/77-10197.pdf
+  checksum: 8e7d4e36d8f1f6022533c0ea27e9df392dc8bf88c6952e0a1a1a8234f64e1d85
+  media_type: application/pdf
+  bytes: 364311
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- spirit-lake-tribe
+topics:
+- reservations
+- land-withdrawals
+subjects:
+- land
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Transfer of Submarginal Lands, Fort Totten Indian Reservation, North Dakota, 42 Fed. Reg. 18,312 (Apr. 6, 1977). Cut from the day''s issue on GovInfo (FR-1977-04-06, pages 55-56 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-04-06 by script; not compared with the printed page

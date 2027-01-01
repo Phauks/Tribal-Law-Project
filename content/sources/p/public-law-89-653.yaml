@@ -2,7 +2,7 @@ key: public-law-89-653
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act authorizing the Secretary of Health, Education, and Welfare to make certain grants to the Menominee Indian people of Menominee County, Wis., and for other purposes
+  title: An Act authorizing the Secretary of Health, Education, and Welfare to make certain grants to the Menominee Indian people of Menominee County, Wisconsin, and for other purposes
   container-title: United States Statutes at Large
   volume: '80'
   page: '903'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-80/STATUTE-80-Pg903
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216135828/https://www.govinfo.gov/app/details/STATUTE-80/STATUTE-80-Pg903
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-80/STATUTE-80-Pg903.pdf
   checksum: 0bbd17d7544ba2a0ea367f40785fb9afb2b2e3263679d2cea1cd4607dc506bab
@@ -33,6 +36,8 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- menominee-indian-tribe-of-wisconsin
 jurisdictions:
 - level: federal
 topics:

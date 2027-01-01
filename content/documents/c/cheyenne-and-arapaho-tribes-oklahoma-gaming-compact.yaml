@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2005-03-16'
     listed: '2005-04-08'
     published: '2005-04-08'
   approval:
@@ -51,6 +52,7 @@ versions:
       its Governor, may request renegotiation of subsections A and E of Part 11.
     verification: read-in-full
     reviewer: small model, first pass
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2013-disapproval
   label: 2013 compact (disapproved)
   event: disapproval
@@ -60,9 +62,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ok-cheyenne-and-arapaho-tribes-2013-08-01
+    locator: Interior's letter of Aug. 1, 2013
   source: compact-ok-cheyenne-and-arapaho-tribes-2013-08-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2013.08.01.Cheyenne and Arapaho Tribes Disapproval
       Letter.pdf
@@ -77,9 +81,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ok-cheyenne-and-arapaho-tribes-2013-11-06
+    locator: Interior's letter of Nov. 6, 2013
   source: compact-ok-cheyenne-and-arapaho-tribes-2013-11-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2013.11.06 Cheyenne and Arapaho Tribes Arapaho
       Disapproval letter.pdf
@@ -92,6 +98,7 @@ versions:
   amends:
   - 2005-original
   dates:
+    approved: '2018-09-27'
     listed: '2018-11-02'
     published: '2018-11-02'
   approval:
@@ -101,7 +108,7 @@ versions:
     locator: 83 Fed. Reg. 55199 (Nov. 2, 2018)
   source: compact-ok-cheyenne-and-arapaho-tribes-2018-11-02
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.11.02 Cheyenne and Arapaho 2018 compact
       amendment.pdf

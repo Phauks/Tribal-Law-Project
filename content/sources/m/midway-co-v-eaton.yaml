@@ -112,10 +112,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 183 U.S. 602 (1902). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep183/usrep183602/usrep183602.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1901-142), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Sioux half-breeds
+    reason: The scrip was issued under an act of July 17, 1854, to people of mixed Sioux descent in exchange for their rights in a Minnesota reservation. The quoted words are the statute's. The opinion does not say which Dakota community the holder belonged to, and no Tribe's rights were at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

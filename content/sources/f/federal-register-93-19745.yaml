@@ -2,11 +2,13 @@ key: federal-register-93-19745
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Cost Principles for State and Local Governments: Notice OFFICE OFM ANAGEM ENT AND BUDGET Cost Principles for State and Local'
+  title: Cost Principles for State and Local Governments
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 44210-44234
+  author:
+  - literal: Office of Management and Budget
   number: FR Doc. 93-19745
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-08-19/pdf/FR-1993-08-19.pdf
@@ -36,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- tribal-government
+subjects:
+- government
+- taxation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Cost Principles for State and Local Governments: Notice OFFICE OFM ANAGEM ENT AND BUDGET Cost Principles for State and Local, 58 Fed. Reg. 44,210 (Aug. 19, 1993). Cut from the day''s issue on GovInfo (FR-1993-08-19, pages 120-144 of the scan), kept because it is about Indians or tribes (names Indians or tribes 56 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Cost Principles for State and Local Governments, 58 Fed. Reg. 44,210 (Aug. 19, 1993). Cut from the day''s issue on GovInfo (FR-1993-08-19, pages 120-144 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

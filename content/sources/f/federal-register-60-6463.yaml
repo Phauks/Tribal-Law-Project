@@ -2,13 +2,13 @@ key: federal-register-60-6463
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 3-75— DELEGATIONS OF AUTHORITY Subpart B— Delegatees and Specific Limitations Division of Indian Health , Bureau of
+  title: Delegations of Authority, Division of Indian Health, Bureau of Medical Services, 41 C.F.R. Part 3-75
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '25'
   page: 6687-6688
   author:
-  - literal: Indian Health Service
+  - literal: U.S. Department of Health, Education, and Welfare, Public Health Service
   number: FR Doc. 60-6463
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1960-07-15/pdf/FR-1960-07-15.pdf
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 3-75— DELEGATIONS OF AUTHORITY Subpart B— Delegatees and Specific Limitations Division of Indian Health , Bureau of, 25 Fed. Reg. 6687 (July 15, 1960). Cut from the day''s issue on GovInfo (FR-1960-07-15, pages 21-22 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (divisionofindianhealth). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegations of Authority, Division of Indian Health, Bureau of Medical Services, 41 C.F.R. Part 3-75, 25 Fed. Reg. 6687 (July 15, 1960). Cut from the day''s issue on GovInfo (FR-1960-07-15, pages 21-22 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

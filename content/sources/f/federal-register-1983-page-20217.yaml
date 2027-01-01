@@ -1,0 +1,59 @@
+key: federal-register-1983-page-20217
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Emergency Jobs Bill; Additional Appropriation for Rural Water and Waste Disposal Grants, 7 C.F.R. Part 1942
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 20217-20221
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-05-05/pdf/FR-1983-05-05.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 5
+      - 5
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-05-05/pdf/FR-1983-05-05.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-83-11981
+- federal-register-83-11992
+- federal-register-83-9110-1983-05-05
+file:
+  storage_key: federal-register/1983/page-20217.pdf
+  checksum: 6aa4b179cb790550d04a4573b2a871c285db293dd8cbf68cde007ff33ba62479
+  media_type: application/pdf
+  bytes: 901885
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- water-and-irrigation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Emergency Jobs Bill; Additional Appropriation for Rural Water and Waste Disposal Grants, 7 C.F.R. Part 1942, 48 Fed. Reg. 20,217 (May 5, 1983). Cut from the day''s issue on GovInfo (FR-1983-05-05, pages 9-13 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-05-05 by script; not compared with the printed page

@@ -2,11 +2,13 @@ key: federal-register-76-22476
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Feed Grain Donations for the Crow Creek1 and Lower Brule Indian Lands in South Dakota and the Lake Traverse Indian Lands in South Dakota and North Dakota
+  title: Feed Grain Donations for Crow Creek, Lower Brule and Lake Traverse Indian Lands
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: '32460'
+  author:
+  - literal: U.S. Department of Agriculture, Office of the Secretary
   number: FR Doc. 76-22476
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-08-03/pdf/FR-1976-08-03.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+topics:
+- grazing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Feed Grain Donations for the Crow Creek1 and Lower Brule Indian Lands in South Dakota and the Lake Traverse Indian Lands in South Dakota and North Dakota, 41 Fed. Reg. 32,460 (Aug. 3, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-03, pages 70-70 of the scan), kept because it is about Indians or tribes (heading: and Lower Brule Indian Lands in South). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for Crow Creek, Lower Brule and Lake Traverse Indian Lands, 41 Fed. Reg. 32,460 (Aug. 3, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-03, pages 70-70 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

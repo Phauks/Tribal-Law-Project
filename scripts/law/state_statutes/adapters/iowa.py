@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://www.legis.iowa.gov'
 YEAR = 2026
@@ -22,6 +22,43 @@ GONE = re.compile(r'^(?:Repealed|Transferred|Reserved|Expired|Rescinded|Omitted|
 def text_of(fragment: str) -> str:
     fragment = re.sub(r'<xhtml:span class="em-dash"\s*/>', ' — ', fragment)
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
+
+
+# The titles' names, as the Legislature's code page lists them (legis.iowa.gov/law/iowaCode, read Dec. 18, 2026).
+TITLE_NAMES = {
+    'I': 'State Sovereignty and Management', 'II': 'Elections and Official Duties', 'III': 'Public Services and Regulation',
+    'IV': 'Public Health', 'V': 'Agriculture', 'VI': 'Human Services', 'VII': 'Education, History, and Culture', 'VIII': 'Transportation',
+    'IX': 'Local Government', 'X': 'Financial Resources', 'XI': 'Natural Resources', 'XII': 'Business Entities', 'XIII': 'Commerce',
+    'XIV': 'Property', 'XV': 'Judicial Branch and Judicial Procedures', 'XVI': 'Criminal Law and Procedure',
+}
+LEVEL = re.compile(r'<slim:Level class="code(Subchapter|Article|Part|Subpart)"[^>]*><slim:Heading class="heading"><xhtml:span class="identifier">([^<]*)</xhtml:span>'
+                   r'(?:<xhtml:span class="headnote">(.*?)</xhtml:span>)?')
+RANK = {'Subchapter': 1, 'Article': 1, 'Part': 2, 'Subpart': 3}
+# How the code prints each kind of paragraph's identifier: "1.", "a.", "(1)", "(a)", "(i)".
+BARE = {'subsection', 'letteredPara'}
+IDENTIFIER = re.compile(r'<xhtml:div class="([a-zA-Z]+)"><xhtml:div class="heading"><xhtml:span class="identifier">([^<]*)</xhtml:span></xhtml:div>')
+
+
+def name_case(text: str) -> str:
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+
+
+def lines_of(fragment: str) -> list[str]:
+    """The section's paragraphs as printed: each identifier ("1.", "a.", "(1)") leads the paragraph after it, and a run of them
+    with no words between ("1. a.") leads the first paragraph that has words."""
+    fragment = re.sub(r'<xhtml:span class="em-dash"\s*/>', ' — ', fragment)
+    fragment = IDENTIFIER.sub(lambda m: f'<xhtml:div class="{m.group(1)}">\x01{m.group(2)}.' if m.group(1) in BARE
+                              else f'<xhtml:div class="{m.group(1)}">\x01({m.group(2)})', fragment)
+    out, waiting = [], ''
+    for line in paragraphs(fragment.replace('xhtml:', '')):
+        if re.fullmatch(r'(?:\x01\S+\s*)+', line):
+            waiting += line.replace('\x01', '') + ' '
+            continue
+        out.append(clean(waiting + line.replace('\x01', '')))
+        waiting = ''
+    return out
 
 
 def chapter_key(chapter: str) -> tuple:
@@ -48,6 +85,11 @@ class Iowa(State):
                    'Ottumwa', 'Muscatine', 'Decorah', 'Oskaloosa', 'Cherokee', 'Missouri River')
     WORKERS = 6
 
+    REFERENCE = (r'\bsections? (\d+[A-Z]?\.\d+[A-Z]?)\b', SITE + '/docs/code/{number}.pdf')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
         listing = raw / 'chapters.txt'
@@ -73,9 +115,17 @@ class Iowa(State):
             name = re.search(r'<slim:Heading class="heading"><xhtml:span class="identifier">[^<]*</xhtml:span><xhtml:span class="headnote">(.*?)</xhtml:span></slim:Heading>', body, re.S)
             chapter_name = text_of(name.group(1)) if name else ''
             subchapter = ''
-            for match in re.finditer(r'<slim:Level class="codeSubchapter"[^>]*><slim:Heading class="heading">(.*?)</slim:Heading>|<slim:Section class="codeSection" id="sec([^"]+)">(.*?)</slim:Section>', body, re.S):
+            top = [['Title', title, TITLE_NAMES.get(title, '')], ['Chapter', chapter, name_case(chapter_name)]]
+            below: list[tuple[int, list[str]]] = []
+            for match in re.finditer(r'<slim:Level class="codeSubchapter"[^>]*><slim:Heading class="heading">(.*?)</slim:Heading>|<slim:Section class="codeSection" id="sec([^"]+)">(.*?)</slim:Section>|<slim:Level class="code(?:Article|Part|Subpart)"', body, re.S):
+                level = LEVEL.match(body, match.start())
+                if level:
+                    rank = RANK[level.group(1)]
+                    below = [each for each in below if each[0] < rank] + [(rank, [level.group(1), level.group(2), name_case(text_of(level.group(3) or ''))])]
                 if match.group(1) is not None:
                     subchapter = text_of(match.group(1))
+                    continue
+                if match.group(2) is None:
                     continue
                 number, inner = match.group(2), match.group(3)
                 head = re.match(r'\s*<xhtml:div class="heading"><xhtml:span class="identifier">[^<]*</xhtml:span>(?:<xhtml:span class="headnote"\s*/>|<xhtml:span class="headnote">(.*?)</xhtml:span>)?</xhtml:div>', inner, re.S)
@@ -87,6 +137,7 @@ class Iowa(State):
                 history = '; '.join(text_of(item) for item in items)
                 rest = rest[:start] if start >= 0 else rest
                 text = text_of(rest)
+                lines = lines_of(rest)
                 status = 'live'
                 if GONE.match(text) and len(text) < 300:
                     status = 'reserved' if text.lower().startswith('reserved') else 'repealed'
@@ -100,7 +151,8 @@ class Iowa(State):
                     year = int(law.group(1)) if len(law.group(1)) == 4 else 1900 + int(law.group(1))
                 yield Section(number=number, heading=heading, text=text, url=f'{SITE}/docs/code/{number}.pdf', title=chapter,
                               title_name=' / '.join(part for part in (f'Title {title}', f'Chapter {chapter}: {chapter_name.title()}', subchapter) if part),
-                              history=history, status=status, act=f'{year}-{law.group(2)}' if law else '', enacted=[year] if year else None)
+                              history=history, status=status, act=f'{year}-{law.group(2)}' if law else '', enacted=[year] if year else None,
+                              lines=lines, path=top + [list(level) for _, level in below])
 
 
 ADAPTER = Iowa()

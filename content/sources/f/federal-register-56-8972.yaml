@@ -2,11 +2,13 @@ key: federal-register-56-8972
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: General Rules of Procedure, 25 C.F.R. Part 503
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '21'
   page: 8483-8492
+  author:
+  - literal: Indian Claims Commission
   number: FR Doc. 56-8972
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1956-11-06/pdf/FR-1956-11-06.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1956-11-06/pdf/FR-1956-11-06.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-56-8988
 file:
   storage_key: federal-register/1956/56-8972.pdf
   checksum: ed2956c64f8e69d469ef2f9e6f7c9ce7275f3dd92df93f52aa9de8859a9d4aff
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- claims
+subjects:
+- treaties
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 21 Fed. Reg. 8483 (Nov. 6, 1956). Cut from the day''s issue on GovInfo (FR-1956-11-06, pages 5-14 of the scan), kept because it is about Indians or tribes (names Indians or tribes 39 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: General Rules of Procedure, 25 C.F.R. Part 503, 21 Fed. Reg. 8483 (Nov. 6, 1956). Cut from the day''s issue on GovInfo (FR-1956-11-06, pages 5-14 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

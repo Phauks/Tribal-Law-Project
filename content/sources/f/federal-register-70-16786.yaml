@@ -2,13 +2,13 @@ key: federal-register-70-16786
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Delegation of Authority With Respect to Specific Legislation
+  title: Delegation of Authority to Commissioner of Indian Affairs With Respect to Specific Legislation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '35'
   page: '18989'
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 70-16786
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1970-12-15/pdf/FR-1970-12-15.pdf
@@ -36,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- citizen-potawatomi-nation
+- confederated-tribes-and-bands-of-the-yakama-nation
+topics:
+- judgment-funds
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Delegation of Authority With Respect to Specific Legislation, 35 Fed. Reg. 18,989 (Dec. 15, 1970). Cut from the day''s issue on GovInfo (FR-1970-12-15, pages 45-45 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (commissionerofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority to Commissioner of Indian Affairs With Respect to Specific Legislation, 35 Fed. Reg. 18,989 (Dec. 15, 1970). Cut from the day''s issue on GovInfo (FR-1970-12-15, pages 45-45 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

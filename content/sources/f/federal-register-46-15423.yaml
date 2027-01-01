@@ -1,0 +1,61 @@
+key: federal-register-46-15423
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Organization and Procedure, 30 C.F.R. Part 200
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '11'
+  page: '212'
+  author:
+  - literal: U.S. Department of the Interior, Geological Survey
+  number: FR Doc. 46-15423
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1946-09-11/pdf/FR-1946-09-11.pdf
+  issued:
+    date-parts:
+    - - 1946
+      - 9
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1946-09-11/pdf/FR-1946-09-11.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-46-15419
+- federal-register-46-15425
+file:
+  storage_key: federal-register/1946/46-15423.pdf
+  checksum: 364e9f445a190fe0b81afd50beb5a06cff38409645470fded75c0c9bf55f8959
+  media_type: application/pdf
+  bytes: 5250512
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- oil-and-gas
+- mining
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Organization and Procedure, 30 C.F.R. Part 200, 11 Fed. Reg. 212 (Sept. 11, 1946). Cut from the day''s issue on GovInfo (FR-1946-09-11, pages 340-343 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1946-09-11 by script; not compared with the printed page

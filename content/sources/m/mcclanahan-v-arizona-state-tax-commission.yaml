@@ -156,11 +156,17 @@ notes: >-
 tribes:
 - navajo-nation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: navajo-nation
-    named_as: Navajo Reservation
+    named_as: Navajo Nation
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 165). The opinion rests on the 1868 treaty with the Navajo Nation (pp. 173-175).
+  not_linked:
+  - named_as: Blackfoot Indian Tribe
+    reason: Named only in the discussion of the earlier Kennerly case (p. 180).
+  - named_as: Cherokee nation and Shawnees
+    reason: Named only in quotations from earlier cases (pp. 168-169).
 case_box:
   background: |-
     McClanahan, an enrolled Navajo citizen, lived on the Arizona part of the Navajo Reservation and earned all of her 1967 income there. Arizona withheld $16.20 in state income tax from her wages. She sued for a refund on behalf of herself and others in her position, and the Arizona courts dismissed the case [@mcclanahan-v-arizona-state-tax-commission, pp. 165-166].

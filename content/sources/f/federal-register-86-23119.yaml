@@ -1,0 +1,59 @@
+key: federal-register-86-23119
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Advisory Committee on Native American Veterans; Rescheduling Meeting
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: '36630'
+  author:
+  - literal: Veterans Administration
+  number: FR Doc. 86-23119
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-10-14/pdf/FR-1986-10-14.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 10
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-10-14/pdf/FR-1986-10-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-86-23072
+- federal-register-86-23073
+- federal-register-86-23081
+file:
+  storage_key: federal-register/1986/86-23119.pdf
+  checksum: 6f3dec416ae13d811f06023e1c35008d404c4fdaaecfc652089e3592f3dee0bd
+  media_type: application/pdf
+  bytes: 138799
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Advisory Committee on Native American Veterans; Rescheduling Meeting, 51 Fed. Reg. 36,630 (Oct. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-10-14, pages 106-106 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-10-14 by script; not compared with the printed page

@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from ERIC, the Education Department''s library (gao.gov refuses scripts) only: GAO-24-106844'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261220045222/https://eric.ed.gov/?id=ED652033
+  captured: '2026-12-20'

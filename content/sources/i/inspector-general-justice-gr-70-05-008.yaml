@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.justice.gov only: GR-70-05-008'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260628025513/https://oig.justice.gov/reports/st-regis-mohawk-tribal-police-department-new-york
+  captured: '2026-06-28'

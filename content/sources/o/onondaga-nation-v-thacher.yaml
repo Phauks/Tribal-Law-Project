@@ -110,15 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 189 U.S. 306 (1903). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep189/usrep189306/usrep189306.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1902-125), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [jurisdiction, culture]
 tribes:
 - onondaga-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: onondaga-nation
     named_as: Onondaga Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 306). The Nation itself was the plaintiff and brought the case to the Supreme Court.
+  not_linked:
+  - named_as: Ho-de-no-sau-nee, the league of the Five and later Six Nations (Mohawk, Onondaga, Seneca, Oneida, Cayuga and Tuscarora)
+    reason: The wampum belts were said to belong to this confederacy, but it was not a party and has no nation record of its own. Of its nations only the Onondaga sued as a nation. One Seneca and one Cayuga person joined as individuals.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -2,11 +2,13 @@ key: federal-register-79-32579
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Circular A-102; Uniform Administrative Requirements for Grants-in-Aid to State and Local Governments OFFICE OF MANAGEMENT AND BUDGET
+  title: Circular A-102; Uniform Administrative Requirements for Grants-in-Aid to State and Local Governments
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 60956-60960
+  author:
+  - literal: Executive Office of the President, Office of Management and Budget
   number: FR Doc. 79-32579
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-10-22/pdf/FR-1979-10-22.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Circular A-102; Uniform Administrative Requirements for Grants-in-Aid to State and Local Governments OFFICE OF MANAGEMENT AND BUDGET, 44 Fed. Reg. 60,956 (Oct. 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-10-22, pages 226-230 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Circular A-102; Uniform Administrative Requirements for Grants-in-Aid to State and Local Governments, 44 Fed. Reg. 60,956 (Oct. 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-10-22, pages 226-230 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

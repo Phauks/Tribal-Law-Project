@@ -1,0 +1,60 @@
+key: federal-register-1983-page-32344
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Underground Injection Control Program Approval, Wyoming, 40 C.F.R. Part 145
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 32344-32345
+  author:
+  - literal: U.S. Environmental Protection Agency
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-07-15/pdf/FR-1983-07-15.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 7
+      - 15
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-07-15/pdf/FR-1983-07-15.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-83-19048
+- federal-register-83-19074
+- federal-register-83-19131
+file:
+  storage_key: federal-register/1983/page-32344.pdf
+  checksum: ae20621ee6e3a0a1367016b8ef05faade358782d0d3a9f96fa9c8ec905152dd4
+  media_type: application/pdf
+  bytes: 382550
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- water-and-irrigation
+subjects:
+- jurisdiction
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Underground Injection Control Program Approval, Wyoming, 40 C.F.R. Part 145, 48 Fed. Reg. 32,344 (July 15, 1983). Cut from the day''s issue on GovInfo (FR-1983-07-15, pages 30-31 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-07-15 by script; not compared with the printed page

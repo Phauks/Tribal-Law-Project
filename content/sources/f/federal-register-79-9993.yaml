@@ -1,0 +1,60 @@
+key: federal-register-79-9993
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection, Correction
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '24938'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 79-9993
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-04-27/pdf/FR-1979-04-27.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 4
+      - 27
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-04-27/pdf/FR-1979-04-27.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-79-13063
+- federal-register-79-13072
+file:
+  storage_key: federal-register/1979/79-9993.pdf
+  checksum: 775a67c93e0ebebf4cb2ccf20af78102b52a2c9ecc0da61083ce2802608c3743
+  media_type: application/pdf
+  bytes: 311156
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection, Correction, 44 Fed. Reg. 24,938 (Apr. 27, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-27, pages 122-122 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-04-27 by script; not compared with the printed page

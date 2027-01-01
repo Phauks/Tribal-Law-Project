@@ -2,11 +2,13 @@ key: federal-register-87-6608
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Semiannual Agenda of Regulations
+  title: Semiannual Regulatory Agenda
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 14359-14402
+  author:
+  - literal: U.S. Department of Housing and Urban Development
   number: FR Doc. 87-6608
   URL: https://www.govinfo.gov/content/pkg/FR-1987-04-27/pdf/FR-1987-04-27.pdf
   issued:
@@ -39,13 +41,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- agency-organization
+- housing
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Semiannual Agenda of Regulations, 52 Fed. Reg. 14,359 (Apr. 27, 1987). Cut from the day''s issue on GovInfo (FR-1987-04-27, pages 345-388 of the scan), kept because it is about Indians or tribes (names Indians or tribes 61 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Regulatory Agenda, 52 Fed. Reg. 14,359 (Apr. 27, 1987). Cut from the day''s issue on GovInfo (FR-1987-04-27, pages 345-388 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

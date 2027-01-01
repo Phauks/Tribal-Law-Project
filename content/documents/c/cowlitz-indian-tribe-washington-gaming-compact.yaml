@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2014-07-31'
     listed: '2014-08-07'
     published: '2014-08-07'
   approval:
@@ -54,12 +55,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2015-amendment
-  label: 2015 amendment
+  label: First amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2014-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -69,7 +71,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-cowlitz-indian-tribe-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2015.06.04_cowlitz_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: c38a8e9576022dfea077a1b65a579ac317391d8e6b09ab76ffec368624f36fc2
@@ -109,7 +111,7 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Second amendment (2021)
   event: amendment
   status: in-effect
   amends:
@@ -124,7 +126,7 @@ versions:
     locator: 86 Fed. Reg. 2448 (Jan. 12, 2021)
   source: compact-wa-cowlitz-indian-tribe-2021-01-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.01.12_cowlitz_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 28ece60b15aaad9c08cbc33db954a68f17ae18a01a8dee3390143431e5f748a1
@@ -164,13 +166,16 @@ versions:
     note: 'Marked hard by the reviewer: The Section X(B)(2) amendment concerns the forum for civil disputes under
       the Gaming Code, not the State-Tribe dispute process. Its quoted text is therefore shown as a later quote
       for context only.'
+  note: Interior's letter approving it is dated Jan. 14, 2021, two days after the Federal Register notice of the
+    approval.
 - id: 2021-amendment-2
-  label: 2021 amendment
+  label: Third amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 2014-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -180,7 +185,7 @@ versions:
     locator: 86 Fed. Reg. 49049 (Sept. 1, 2021)
   source: compact-wa-cowlitz-indian-tribe-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_cowlitz_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 5d729d41004248b1bb3363e83d4c26aa2ce2aa8c7a60cd4a30b0887e3e6d9a4d
@@ -222,12 +227,13 @@ versions:
       and the amended numbered paragraphs. The Appendix S emergency modification language refers to its own Section
       5.3.3 and is not a State-Tribe dispute process.'
 - id: 2023-amendment
-  label: 2023 amendment
+  label: Fourth amendment (2023)
   event: amendment
   status: in-effect
   amends:
   - 2014-original
   dates:
+    approved: '2023-09-18'
     listed: '2023-09-27'
     published: '2023-09-27'
   approval:
@@ -237,7 +243,7 @@ versions:
     locator: 88 Fed. Reg. 66499 (Sept. 27, 2023)
   source: compact-wa-cowlitz-indian-tribe-2023-09-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.09.27_cowlitz_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: e50298622dd3688de634a226631dee72f51d42556d4ea83722c504d9f65c64be
@@ -268,7 +274,7 @@ versions:
       stops partway through its text, so any dispute or renegotiation terms inside Appendix G cannot be checked.
       The DOI approval letter for the Fourth Amendment is in the excerpt.'
 - id: 2024-amendment
-  label: 2024 amendment
+  label: Fifth amendment (2024)
   event: amendment
   status: in-effect
   amends:
@@ -283,7 +289,7 @@ versions:
     locator: 89 Fed. Reg. 68638 (Aug. 27, 2024)
   source: compact-wa-cowlitz-indian-tribe-2024-08-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.08.27_cowlitz_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: a3cb0ccf2f0c4a5a376491f11954c83131d74da14e43abba94e50e62871a0904

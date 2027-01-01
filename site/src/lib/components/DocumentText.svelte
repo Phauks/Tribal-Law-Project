@@ -11,8 +11,9 @@
 	- Its header names the file: its format by extension, its pages and size,
 	  the date the copy was made and how far its words can be trusted, then
 	  icon buttons to find in the document, open the file in a new tab,
-	  download it (the original byte for byte, or the reading version as .md
-	  or .html) and ask for it to be removed or redacted.
+	  download it (the original byte for byte, the scan beside the text as a
+	  PDF, or the reading version as .md or .html) and ask for it to be
+	  removed or redacted.
 	- Its toolbar, where it applies: View (Text, Scan or Both, when a scan of
 	  the same document is kept), Lines (As printed or Flowing, when the copy
 	  keeps the printed lines; Flowing on phones) and Text size.
@@ -51,7 +52,7 @@
 	import CopyHash from './CopyHash.svelte';
 	import PdfViewer from './PdfViewer.svelte';
 	import { pinpointCitation, pageSpan, type DocumentFile, type ReadingAnswer } from '#lib/document-text.ts';
-	import { readingText } from '#lib/reading-text.ts';
+	import { linkReferences, markSubsections, readingText, type SectionReferences } from '#lib/reading-text.ts';
 	import { linkSigners } from '#lib/text-links.ts';
 
 	interface Props {
@@ -81,9 +82,13 @@
 		fallback?: Snippet;
 		/** A body of the page's own inside the card, such as a case's opinions. */
 		children?: Snippet;
+		/** A statute's text: its subsections step in as the code prints them (src/lib/reading-text.ts, markSubsections). */
+		subsections?: boolean;
+		/** A state statute's references to other sections of its code, linked (linkReferences). */
+		references?: SectionReferences;
 	}
 
-	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children }: Props = $props();
+	let { file, heading = 'Text', identifier = 'text', count, name, italic = false, citation, firstPage, signers = [], citeOnly = false, original, fallback, children, subsections = false, references }: Props = $props();
 
 	/** A text longer than this many words shows its first part, with a button for the rest. */
 	const longText = 600;
@@ -107,10 +112,15 @@
 	let hitAt = $state(0);
 	let findBox = $state<HTMLInputElement>();
 	let pdfPages = $state(0);
+	let pdfViewer = $state<PdfViewer>();
+	/** A PDF's matches, by page and place on it, and how many of its pages have been looked at. */
+	let pdfHits = $state<{ page: number; place: number }[]>([]);
+	let pagesSearched = $state(0);
+	let searching = $state(false);
 	let cite = $state<{ top: number; left: number; quote: string; first?: string; last?: string; link: string; open: boolean; copied: boolean }>();
 
 	const isText = $derived(file?.shown === 'text' || file?.shown === 'page');
-	const html = $derived(reading ? linkSigners(reading.html, signers) : '');
+	const html = $derived(reading ? (subsections ? linkReferences(markSubsections(linkSigners(reading.html, signers)), references) : linkSigners(reading.html, signers)) : '');
 	const clipped = $derived(Boolean(reading && reading.words > longText && !wholeShown));
 	const pagesLabel = $derived(file?.pages ?? (pdfPages || undefined));
 	const toolbar = $derived(Boolean(file && !children && isText && (file.scan || reading?.printedLines)) || Boolean(file && (isText || children)));
@@ -205,12 +215,82 @@
 	const highlightName = 'document-find';
 	const currentName = 'document-find-current';
 
+	// Counts each search, so an older one still reading a PDF stops when the reader types on or closes the box.
+	let searchNumber = 0;
+	/** The words are looked for in the PDF itself: the pages not on screen are not in the page's text. */
+	const findsInPdf = $derived(file?.shown === 'pdf' && !children);
+	const hitCount = $derived(findsInPdf ? pdfHits.length : hits.length);
+	const findStatus = $derived.by(() => {
+		if (!query.trim()) return '';
+		const place = hitCount === 0 ? 'No matches' : `${(hitAt + 1).toLocaleString('en-US')} of ${hitCount.toLocaleString('en-US')}`;
+		return searching ? `${hitCount === 0 ? 'No matches yet' : place}, searched ${pagesSearched.toLocaleString('en-US')} of ${pdfPages.toLocaleString('en-US')} pages` : place;
+	});
+
+	/** Looks through the PDF page by page, showing the first match as soon as it is found. */
+	async function searchPdf() {
+		const mine = ++searchNumber;
+		const term = query;
+		pdfHits = [];
+		pagesSearched = 0;
+		hitAt = 0;
+		markPdf();
+		searching = Boolean(term.trim());
+		if (!searching) return;
+		// A moment for the reader to finish typing.
+		await new Promise((resolve) => setTimeout(resolve, 250));
+		// The file may still be opening.
+		while (pdfPages === 0 && mine === searchNumber && !failed) await new Promise((resolve) => setTimeout(resolve, 200));
+		for (let number = 1; number <= pdfPages; number++) {
+			if (mine !== searchNumber || !pdfViewer) return;
+			let found = 0;
+			try {
+				found = await pdfViewer.countOnPage(number, term);
+			} catch {
+				// expected: a page whose words cannot be read, as with no connection, has no matches to show.
+			}
+			if (mine !== searchNumber) return;
+			const first = pdfHits.length === 0 && found > 0;
+			if (found > 0) pdfHits = [...pdfHits, ...Array.from({ length: found }, (_, place) => ({ page: number, place }))];
+			pagesSearched = number;
+			if (first) void showPdfHit();
+		}
+		searching = false;
+	}
+
+	/** Marks the matches on the pages drawn so far; the current one stands out. */
+	function markPdf(current?: Range) {
+		const highlights = (globalThis as { CSS?: { highlights?: Map<string, unknown> } }).CSS?.highlights;
+		const Painter = (globalThis as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+		if (!highlights || !Painter) return;
+		highlights.set(highlightName, new Painter(...(findOpen && query.trim() ? (pdfViewer?.drawnMatches(query) ?? []) : [])));
+		if (current) highlights.set(currentName, new Painter(current));
+		else if (!query.trim() || pdfHits.length === 0) highlights.delete(currentName);
+	}
+
+	async function showPdfHit() {
+		const mine = searchNumber;
+		const hit = pdfHits[hitAt];
+		if (!hit) return;
+		const range = await pdfViewer?.showMatch(hit.page, query, hit.place);
+		// The reader has typed on or stepped past it.
+		if (!range || mine !== searchNumber || pdfHits[hitAt] !== hit) return;
+		markPdf(range);
+		if (!('highlights' in CSS)) {
+			const selection = getSelection();
+			selection?.removeAllRanges();
+			selection?.addRange(range);
+		}
+		range.startContainer.parentElement?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+	}
+
 	function textRanges(term: string): Range[] {
 		if (!body || term.trim().length === 0) return [];
 		const wanted = term.toLocaleLowerCase('en-US');
 		const found: Range[] = [];
 		const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
 		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			// "Loading page 5…" on a sheet not drawn yet is the viewer's word, not the document's.
+			if (node.parentElement?.closest('.pdf-page-waiting')) continue;
 			const text = (node.nodeValue ?? '').toLocaleLowerCase('en-US');
 			let at = text.indexOf(wanted);
 			while (at >= 0) {
@@ -242,6 +322,7 @@
 	}
 
 	async function search() {
+		if (findsInPdf) return searchPdf();
 		// A match beyond the first part shows the whole text.
 		if (clipped && query.trim()) {
 			wholeShown = true;
@@ -253,9 +334,10 @@
 	}
 
 	function step(by: number) {
-		if (hits.length === 0) return;
-		hitAt = (hitAt + by + hits.length) % hits.length;
-		paint();
+		if (hitCount === 0) return;
+		hitAt = (hitAt + by + hitCount) % hitCount;
+		if (findsInPdf) void showPdfHit();
+		else paint();
 	}
 
 	function clearFind() {
@@ -263,6 +345,9 @@
 		highlights?.delete(highlightName);
 		highlights?.delete(currentName);
 		hits = [];
+		searchNumber++;
+		searching = false;
+		pdfHits = [];
 	}
 
 	async function toggleFind() {
@@ -271,13 +356,14 @@
 			void load();
 			await tick();
 			findBox?.focus();
+			if (findsInPdf && query.trim()) void search();
 		} else clearFind();
 	}
 
 	function findKeys(event: KeyboardEvent) {
 		if (event.key === 'Enter') {
 			event.preventDefault();
-			if (hits.length === 0) void search();
+			if (hitCount === 0 && !searching) void search();
 			else step(event.shiftKey ? -1 : 1);
 		} else if (event.key === 'Escape') {
 			event.preventDefault();
@@ -412,9 +498,11 @@
 					<span class="format" title="The file’s format">{file.extension}</span>
 					<span>{#if pagesLabel}{pagesLabel.toLocaleString('en-US')} {pagesLabel === 1 ? 'page' : 'pages'}{' · '}{/if}{file.size}</span>
 					{#if file.captured}<span class="captured">Copy made {file.captured}</span>{/if}
+					{#if file.trust.kind !== 'extract' && file.trust.kind !== 'pdf-text'}
 					<span class="review-badge trust" class:review-badge-verified={file.trust.verified} title={file.trust.detail}
 						>{#if file.trust.verified}<BadgeCheck size={14} strokeWidth={2} aria-hidden="true" />{:else}<Clock size={14} strokeWidth={2} aria-hidden="true" />{/if}{file.trust.label}<span class="visually-hidden">: {file.trust.detail}</span></span
 					>
+					{/if}
 				</span>
 				<span class="card-tools no-print">
 					<button type="button" class="card-tool" class:on={findOpen} aria-pressed={findOpen} aria-label="Find in this document" title="Find in this document" onclick={toggleFind}><Search size={18} strokeWidth={2} aria-hidden="true" /></button>
@@ -424,10 +512,45 @@
 						{#if menuOpen}
 							<span class="download-menu" role="group" aria-label="Download">
 								<span class="menu-group">The copy we keep</span>
-								<a class="menu-row menu-original" href={file.file} download={file.name}>
-									<span class="format">{file.extension}</span>
-									<span>Original file, {file.size}<small>Exactly as published, byte for byte. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
-								</a>
+								{#if file.madeFrom}
+									<!-- A PDF made from a Word or Excel file: the file itself, only when it passed every check (scripts/captures/office_copies.py). -->
+									{#if file.madeFrom.file}
+										<a class="menu-row menu-original" href={file.madeFrom.file} download={file.madeFrom.name}>
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file, {file.madeFrom.size}<small>Exactly as published, byte for byte. Checked for macros, embedded files and viruses. SHA&#8209;256 <span class="hash-start">{file.madeFrom.sha256.slice(0, 12)}…</span></small></span>
+										</a>
+									{:else}
+										<span class="menu-row menu-kept">
+											<span class="format">{file.madeFrom.extension}</span>
+											<span>Original file not offered<small>Kept private because {file.madeFrom.keptPrivate}. The PDF below shows its words.</small></span>
+										</span>
+									{/if}
+									<span class="menu-group">Our reading version</span>
+									<a class="menu-row" href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										<span>PDF made from the original, {file.size}<small>Made with no network, so nothing in the file could load. SHA&#8209;256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+									</a>
+								{:else}
+									<!-- A text taken from the scan's words is ours, so the scan is the file as published. -->
+									<a class="menu-row" class:menu-original={!file.fromScan} href={file.file} download={file.name}>
+										<span class="format">{file.extension}</span>
+										{#if file.fromScan}
+											<span>Text from the scan, {file.size}<small>Taken by computer from the scan’s words, not checked word for word. SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{:else}
+											<span>Original file, {file.size}<small>{file.trust.kind === 'extract' ? 'The section’s words as the official site prints them, without its notes.' : file.trust.kind === 'pdf-text' ? 'Taken by computer from the words in the PDF.' : file.trust.kind === 'ocr' && file.extension === '.txt' ? 'Taken by computer from the scan’s words, not checked word for word.' : 'Exactly as published, byte for byte.'} SHA-256 <span class="hash-start">{file.sha256.slice(0, 12)}…</span></small></span>
+										{/if}
+									</a>
+									{#if file.scan}
+										<a class="menu-row" class:menu-original={file.fromScan} href={file.scan.file} download={file.scan.name}>
+											<span class="format">.pdf</span>
+											{#if file.fromScan}
+												<span>Original file{#if file.scan.size}, {file.scan.size}{/if}<small>The scan, exactly as published, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{:else}
+												<span>Scan{#if file.scan.pages}, {file.scan.pages.toLocaleString('en-US')} {file.scan.pages === 1 ? 'page' : 'pages'}{/if}{#if file.scan.size}, {file.scan.size}{/if}<small>The printed pages shown beside the text, byte for byte.{#if file.scan.sha256} SHA-256 <span class="hash-start">{file.scan.sha256.slice(0, 12)}…</span>{/if}</small></span>
+											{/if}
+										</a>
+									{/if}
+								{/if}
 								{#if file.reading}
 									<span class="menu-group">Our reading version</span>
 									<a class="menu-row" href="{file.reading.path}.md" download="{file.reading.name}.md">
@@ -450,9 +573,9 @@
 				<div class="find-bar no-print" role="search">
 					<label class="visually-hidden" for="{identifier}-find">Find in this document</label>
 					<input id="{identifier}-find" type="search" placeholder="Find in this document" bind:this={findBox} bind:value={query} oninput={() => void search()} onkeydown={findKeys} />
-					<span class="find-count" aria-live="polite">{query.trim() ? (hits.length === 0 ? 'No matches' : `${hitAt + 1} of ${hits.length.toLocaleString('en-US')}`) : ''}</span>
-					<button type="button" class="card-tool" aria-label="Previous match" title="Previous match" disabled={hits.length === 0} onclick={() => step(-1)}><ChevronUp size={18} strokeWidth={2} aria-hidden="true" /></button>
-					<button type="button" class="card-tool" aria-label="Next match" title="Next match" disabled={hits.length === 0} onclick={() => step(1)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" /></button>
+					<span class="find-count" aria-live="polite">{findStatus}</span>
+					<button type="button" class="card-tool" aria-label="Previous match" title="Previous match" disabled={hitCount === 0} onclick={() => step(-1)}><ChevronUp size={18} strokeWidth={2} aria-hidden="true" /></button>
+					<button type="button" class="card-tool" aria-label="Next match" title="Next match" disabled={hitCount === 0} onclick={() => step(1)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" /></button>
 					<button
 						type="button"
 						class="card-tool"
@@ -507,7 +630,7 @@
 						</div>
 					{/if}
 				{:else if file.shown === 'pdf'}
-					<PdfViewer file={file.file} title={file.title} name={file.name} onpages={(count) => (pdfPages = count)} />
+					<PdfViewer bind:this={pdfViewer} file={file.file} title={file.title} name={file.name} onpages={(count) => (pdfPages = count)} onwords={() => findOpen && query.trim() && markPdf()} />
 					<p class="print-only">This copy is at {file.file} on this site{#if file.publishedAt}, and was published at {file.publishedAt.link}{/if}.</p>
 				{:else if file.shown === 'image'}
 					<p class="image-holder image-backing"><img src={file.file} alt={file.title} /></p>
@@ -520,7 +643,7 @@
 								<div class="reading-text" class:flowing={lines === 'flowing'} class:clipped>{@html html}</div>
 								{#if clipped}
 									<p class="show-whole no-print">
-										<button type="button" class="button-quiet" onclick={() => (wholeShown = true)}><ChevronDown size={16} strokeWidth={2} aria-hidden="true" />Show the whole text</button>
+										<button type="button" class="show-more-button" onclick={() => (wholeShown = true)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" />Show all {reading.words.toLocaleString('en-US')} words</button>
 									</p>
 								{/if}
 							{:else if failed}
@@ -560,7 +683,7 @@
 				{#if file.publishedAt}<span>Published at <a href={file.publishedAt.link} rel="noopener noreferrer">{file.publishedAt.host}</a></span>{/if}
 				{#if file.captured}<span class="foot-captured">Copy made {file.captured}</span>{/if}
 				<span class="foot-hash">SHA-256 <CopyHash sha256={file.sha256} label="this document" /></span>
-				<span><a href={file.verify}>Verify File</a></span>
+				<span class="foot-verify"><a href={file.verify}>Verify File</a></span>
 			</p>
 		</div>
 	{/if}
@@ -692,6 +815,19 @@
 	.menu-row:hover,
 	.menu-original {
 		background: var(--color-surface);
+	}
+
+	/* A Word or Excel original kept private: a note, not a link. */
+	.menu-kept,
+	.menu-kept:hover {
+		background: none;
+		color: var(--color-ink-muted);
+	}
+
+	/* The format tag keeps its extension on one line, however long the words beside it. */
+	.menu-row .format {
+		flex: none;
+		white-space: nowrap;
 	}
 
 	.menu-row small {
@@ -844,11 +980,47 @@
 	.reading-text.clipped {
 		max-height: 58rem;
 		overflow: hidden;
-		mask-image: linear-gradient(to bottom, currentColor 85%, transparent);
+		mask-image: linear-gradient(to bottom, currentColor 70%, transparent);
 	}
 
 	.reading-text :global(p) {
 		margin: 0 0 var(--space-3);
+	}
+
+	/* A statute's subsections step in by depth (markSubsections); its heading and history line read as in the code. */
+	.reading-text :global(p.subsection) {
+		margin-left: calc(var(--subsection-step, 1.75em) * var(--depth, 1));
+	}
+
+	.reading-text :global(p.subsection[data-depth='1']) {
+		--depth: 1;
+	}
+
+	.reading-text :global(p.subsection[data-depth='2']) {
+		--depth: 2;
+	}
+
+	.reading-text :global(p.subsection[data-depth='3']) {
+		--depth: 3;
+	}
+
+	.reading-text :global(p.subsection[data-depth='4']) {
+		--depth: 4;
+	}
+
+	.reading-text :global(p.subsection[data-depth='5']),
+	.reading-text :global(p.subsection[data-depth='6']) {
+		--depth: 5;
+	}
+
+	.reading-text :global(p.section-head) {
+		font-weight: var(--font-weight-bold, 700);
+	}
+
+	.reading-text :global(p.section-history) {
+		margin-top: 1em;
+		color: var(--color-ink-muted);
+		font-size: 0.92em;
 	}
 
 	.reading-text :global(h3),
@@ -1014,13 +1186,6 @@
 		margin: var(--space-2) 0 0;
 	}
 
-	.show-whole button {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-		border-radius: 999px;
-	}
-
 	.image-holder {
 		margin: 0;
 		text-align: center;
@@ -1048,6 +1213,13 @@
 
 	.foot-hash {
 		overflow-wrap: anywhere;
+	}
+
+	/* At least 24 px tall, the smallest target WCAG 2.5.8 allows. */
+	.foot-verify a {
+		display: inline-block;
+		min-height: 1.5rem;
+		line-height: 1.5rem;
 	}
 
 	.cite-pop {

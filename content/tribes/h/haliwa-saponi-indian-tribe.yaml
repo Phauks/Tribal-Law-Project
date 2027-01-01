@@ -133,6 +133,14 @@ population:
   verification: read-in-full
   as_of: '2026'
   note: 'Source: ''At 3,800 members''.'
+- count: 3719
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Haliwa-Saponi Indian Tribe', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: physical-address
   value: 39021 NC Hwy 561, Hollister, NC 27844

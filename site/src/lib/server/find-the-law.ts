@@ -39,6 +39,7 @@ import {
 	type NationRecord,
 	type SourceRecord
 } from './content.ts';
+import { isFederallyRecognized } from './recognition-status.ts';
 import { documentHeading, documentHistoryView, nationDocumentHistories } from './document-history.ts';
 import { SourceUses } from './source-uses.ts';
 import { caseCitation, issuedDate, lawCitation } from './timeline.ts';
@@ -166,7 +167,7 @@ const agreementKinds: Record<string, string> = {
 };
 
 /**
- * The federal laws drawn on every nation's timeline, with their subjects (a
+ * The federal laws drawn on every federally recognized nation's timeline, with their subjects (a
  * project choice, approved with the mockup on Nov. 24, 2026).
  */
 const everyNationLaws: Record<string, LawSubject[]> = {
@@ -305,10 +306,10 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects
 		});
 	});
-	for (const ordinance of record.gaming?.ordinances ?? []) {
+	for (const [index, ordinance] of (record.gaming?.ordinances ?? []).entries()) {
 		const approved = typeof ordinance.approved === 'string' ? ordinance.approved : undefined;
 		items.push({
-			key: `ordinance-${approved ?? items.length}`,
+			key: `ordinance-${index}`,
 			part: 'tribal',
 			kind: 'Gaming ordinance',
 			title: 'Gaming ordinance',
@@ -439,9 +440,9 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects: ['land']
 		});
 	});
-	for (const opinion of record.gaming?.indian_lands_opinions ?? []) {
+	for (const [index, opinion] of (record.gaming?.indian_lands_opinions ?? []).entries()) {
 		items.push({
-			key: `lands-opinion-${opinion.date}-${opinion.parcel}`,
+			key: `lands-opinion-${index}`,
 			part: 'federal',
 			kind: 'Indian lands opinion',
 			title: opinion.parcel,
@@ -451,9 +452,9 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects: ['gaming', 'land']
 		});
 	}
-	for (const action of record.gaming?.enforcement_actions ?? []) {
+	for (const [index, action] of (record.gaming?.enforcement_actions ?? []).entries()) {
 		items.push({
-			key: `enforcement-${action.tracking_number}`,
+			key: `enforcement-${index}`,
 			part: 'federal',
 			kind: 'Gaming enforcement action',
 			title: capitalized(action.kinds.map(humanize).join(' and ').toLocaleLowerCase('en-US')),
@@ -477,7 +478,8 @@ export function nationLaw(record: NationRecord): NationLaw {
 			subjects: source.kind === 'executive-order' ? ['land'] : ['government']
 		});
 	}
-	for (const [key, subjects] of Object.entries(everyNationLaws)) {
+	// These acts reach federally recognized nations, so no other community's page says they apply to it.
+	for (const [key, subjects] of isFederallyRecognized(record) ? Object.entries(everyNationLaws) : []) {
 		const source = records.get(key);
 		if (!source || source.tribes?.includes(record.id)) continue;
 		const title = lawNames[key];

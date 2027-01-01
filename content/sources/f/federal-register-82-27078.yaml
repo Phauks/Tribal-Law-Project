@@ -2,11 +2,13 @@ key: federal-register-82-27078
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sunshine Act Meetings 552b(e)(3). CONTENTS Item s
+  title: Community Development Block Grants, 24 C.F.R. Part 570
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 43824-43933
+  author:
+  - literal: U.S. Department of Housing and Urban Development
   number: FR Doc. 82-27078
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-10-04/pdf/FR-1982-10-04.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1982-10-04/pdf/FR-1982-10-04.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-82-27193
 file:
   storage_key: federal-register/1982/82-27078.pdf
   checksum: 23b834bc4245d4465b9850e19a394eafdb471b32e0b9f80595b4063b13d1cb4e
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
+- reservations
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CONTENTS Item s, 47 Fed. Reg. 43,824 (Oct. 4, 1982). Cut from the day''s issue on GovInfo (FR-1982-10-04, pages 172-267 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Development Block Grants, 24 C.F.R. Part 570, 47 Fed. Reg. 43,824 (Oct. 4, 1982). Cut from the day''s issue on GovInfo (FR-1982-10-04, pages 172-267 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

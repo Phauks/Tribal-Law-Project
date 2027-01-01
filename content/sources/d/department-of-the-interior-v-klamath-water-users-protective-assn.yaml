@@ -203,10 +203,34 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 532 U.S. 1 (2001). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep532/usrep532001/usrep532001.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2000-029), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, environment, government]
+tribes:
+- klamath-tribes
+- yurok-tribe-of-the-yurok-reservation
+- hoopa-valley-tribe
+- karuk-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: klamath-tribes
+    named_as: Klamath Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 5). The opinion says both "Klamath Tribe" and "Klamath Tribes"; the Tribes also filed a friend-of-the-court brief (p. 4 note). Six of the seven disputed documents were theirs (p. 6).
+  - nation: yurok-tribe-of-the-yurok-reservation
+    named_as: Yurok Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 5). A Bureau official gave the seventh disputed document to lawyers for the Klamath and Yurok Tribes (p. 6).
+  - nation: hoopa-valley-tribe
+    named_as: Hoopa Valley Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 5), though which nation of today is meant is likely rather than certain. One of the four Basin Tribes whose communications with the Interior Department were requested.
+  - nation: karuk-tribe
+    named_as: Karuk Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 5), though which nation of today is meant is likely rather than certain. One of the four Basin Tribes whose communications with the Interior Department were requested.
+  not_linked:
+  - named_as: Campo Band of Mission Indians
+    reason: Named only as the filer of a friend-of-the-court brief (p. 4 note).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

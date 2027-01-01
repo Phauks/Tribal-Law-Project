@@ -120,15 +120,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 329 U.S. 40 (1946). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep329/usrep329040/usrep329040.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1946-004), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- confederated-tribes-of-siletz-indians-of-oregon
+- coquille-indian-tribe
+- confederated-tribes-of-the-grand-ronde-community-of-oregon
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-siletz-indians-of-oregon
+    named_as: Tillamooks, Coquilles, Too-too-to-neys and Chetcos
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 42). All four were moved to, or confined on, the Coast or Siletz Reservation (329 U.S. at 43). Their people are today among the Confederated Tribes of Siletz Indians.
+  - nation: coquille-indian-tribe
+    named_as: Coquilles
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 42), though which nation of today is meant is likely rather than certain. The Coquille plaintiffs are ancestors of today's Coquille Indian Tribe as well as of Siletz families. The opinion does not trace the succession.
+  - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+    named_as: Tillamooks
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 42), though which nation of today is meant is likely rather than certain. Tillamook people are today in both the Siletz and the Grand Ronde confederations. The opinion speaks only of the Coast or Siletz Reservation for them.
   not_linked:
-  - named_as: Alcea Band of Tillamooks
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
-  - named_as: Alcea Band
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: The other seven plaintiff tribes
+    reason: Footnote 2 says that they failed to state a case; the opinion does not name them.
+  - named_as: Coos Bay, Lower Umpqua and Siuslaw Tribes
+    reason: The 1935 Act left them out; their earlier case is only discussed.
+  - named_as: Tolowa Dee-ni' Nation
+    reason: Chetco and Tututni people may have descendants there, but the opinion does not settle it.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

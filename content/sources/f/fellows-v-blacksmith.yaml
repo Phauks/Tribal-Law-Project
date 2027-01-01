@@ -112,10 +112,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 60 U.S. (19 How. 366) 366 (1857). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep060/usrep060366/usrep060366.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1856-056), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- tonawanda-band-of-seneca
+- seneca-nation-of-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: tonawanda-band-of-seneca
+    named_as: the Tonawanda band of the Seneca Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 367). John Blacksmith, whose estate defended the judgment, was a citizen of the Tonawanda Band living on its reservation. One of his administrators was Ely S. Parker.
+  - nation: seneca-nation-of-indians
+    named_as: the Seneca Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 368). The Tonawanda Band was then counted as part of the Seneca Nation. The treaties of 1838 and 1842 were made in the name of the Seneca Nation.
+  not_linked:
+  - named_as: the New York Indians; the Six Nations; the Onondagas and Cayugas; the Tuscaroras; the St. Regis Indians
+    reason: Named only as other parties to the 1794 and 1838 treaties; the case is about a Seneca reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

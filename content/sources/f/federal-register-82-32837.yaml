@@ -1,0 +1,55 @@
+key: federal-register-82-32837
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Reexamination of Family Income for the Public Housing and Section 8 Housing Assistance Payments Programs
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 54293-54296
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Housing, Federal Housing Commissioner
+  number: FR Doc. 82-32837
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-12-02/pdf/FR-1982-12-02.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 12
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-12-02/pdf/FR-1982-12-02.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1982/82-32837.pdf
+  checksum: 657a2443453669b29861ac7f231dcfa795ef0de59aa09e39aa8f8797b4b824d8
+  media_type: application/pdf
+  bytes: 1161212
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Reexamination of Family Income for the Public Housing and Section 8 Housing Assistance Payments Programs, 47 Fed. Reg. 54,293 (Dec. 2, 1982). Cut from the day''s issue on GovInfo (FR-1982-12-02, pages 31-34 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-12-02 by script; not compared with the printed page

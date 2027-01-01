@@ -2,7 +2,7 @@ key: federal-register-51-7494
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 130— Operation and Maintenance Charges SAN CARLOS INDIAN IRRIGATION PROJECT, ARIZONA
+  title: San Carlos Indian Irrigation Project, Arizona, Operation and Maintenance Charges (Joint Works), 25 C.F.R. Part 130
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '16'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1951-06-30/pdf/FR-1951-06-30.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-51-7508
 file:
   storage_key: federal-register/1951/51-7494.pdf
   checksum: 8a10453d99b8933611d6089a9a7f5fdd597fd562fb0c0123dc14cdbec581b707
@@ -38,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 130— Operation and Maintenance Charges SAN CARLOS INDIAN IRRIGATION PROJECT, ARIZONA, 16 Fed. Reg. 6370 (June 30, 1951). Cut from the day''s issue on GovInfo (FR-1951-06-30, pages 38-38 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: San Carlos Indian Irrigation Project, Arizona, Operation and Maintenance Charges (Joint Works), 25 C.F.R. Part 130, 16 Fed. Reg. 6370 (June 30, 1951). Cut from the day''s issue on GovInfo (FR-1951-06-30, pages 38-38 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

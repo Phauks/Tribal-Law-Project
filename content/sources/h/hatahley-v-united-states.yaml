@@ -167,6 +167,11 @@ argument_timing:
     checksum: c5a627cc1177034f62491d7aaee41cb9e2dd99c1e224390db2d885c5b662a186
     media_type: application/json
     bytes: 64913
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep351/usrep351173/usrep351173.pdf
+  checksum: 12a1d7c2216844648541ab56bc56a6114197a43200441fad69835f1d636b77f7
+  media_type: application/pdf
+  bytes: 315521
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -175,10 +180,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 351 U.S. 173 (1956). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep351/usrep351173/usrep351173.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1955-079), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction]
+tribes:
+- navajo-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: navajo-nation
+    named_as: Navajo Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 174). The petitioners are Navajo people living on public land in San Juan County, Utah, just north of the reservation. The Navajo Nation itself was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

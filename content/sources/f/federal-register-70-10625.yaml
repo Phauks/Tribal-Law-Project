@@ -1,0 +1,62 @@
+key: federal-register-70-10625
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Restoration of Lands to Tribal Ownership, Blackfeet Tribes of Blackfeet Reservation, Mont.
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '35'
+  page: 12962-12963
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  number: FR Doc. 70-10625
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1970-08-14/pdf/FR-1970-08-14.pdf
+  issued:
+    date-parts:
+    - - 1970
+      - 8
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1970-08-14/pdf/FR-1970-08-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-70-10726
+file:
+  storage_key: federal-register/1970/70-10625.pdf
+  checksum: be23e5922917a73aadb2baec25d97b5f34b48d3d4a449378d6f787ada06148fc
+  media_type: application/pdf
+  bytes: 601365
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+topics:
+- land-withdrawals
+- reservations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Restoration of Lands to Tribal Ownership, Blackfeet Tribes of Blackfeet Reservation, Mont., 35 Fed. Reg. 12,962 (Aug. 14, 1970). Cut from the day''s issue on GovInfo (FR-1970-08-14, pages 82-83 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1970-08-14 by script; not compared with the printed page

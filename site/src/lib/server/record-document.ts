@@ -7,7 +7,7 @@
  */
 import { documentFile, publisherName, type DocumentFile } from '../document-text.ts';
 import { escapeHtml } from '../escape-html.ts';
-import { linkForMatching, type PublicCopy } from '../public-copies.ts';
+import { copyPagePath, linkForMatching, mediaLabel, type PublicCopy } from '../public-copies.ts';
 import { officialReportLinks, type ReadingLinks } from '../reading-links.ts';
 import { publicCopies, publicCopyFor, publicCopyWithDigest, scanTextCopies, storedStatuteText, type SourceRecord } from './content.ts';
 import { copyFileNames } from './copy-lists.ts';
@@ -43,6 +43,11 @@ function textOfScan(key: string): PublicCopy | undefined {
 	return scanTexts.get(key);
 }
 
+/** What the card needs of a scan beside the text: for the Scan view, and to offer the PDF in the download menu under its readable name. */
+function scanDetails(scan: PublicCopy): Pick<PublicCopy, 'key' | 'pages' | 'bytes' | 'sha256'> & { name?: string } {
+	return { key: scan.key, pages: scan.pages, bytes: scan.bytes, sha256: scan.sha256, name: copyFileNames().get(scan.key) };
+}
+
 /**
  * The card's copy: the first of the record's copies, except that a text of
  * the document comes before its PDF, which the card shows beside the text
@@ -65,7 +70,7 @@ export function recordDocument(record: SourceRecord, title: string, copy: Public
 	const page = scan ? /#page=(\d{1,5})$/.exec([record.original_link, record.citation.URL].find((link) => link && publicCopyFor(link)?.key === scan?.key) ?? '')?.[1] : undefined;
 	return documentFile({ ...shown, name: copyFileNames().get(shown.key) }, {
 		title,
-		...(scan ? { scan: { key: scan.key, pages: scan.pages, ...(page ? { page: Number(page) } : {}) } } : {}),
+		...(scan ? { scan: { ...scanDetails(scan), ...(page ? { page: Number(page) } : {}) } } : {}),
 		...(/^usc-25-/.test(record.key) ? { codeTitle: '25' } : {})
 	});
 }
@@ -84,7 +89,7 @@ export function codeSectionDocument(slug: string, edition: number, title: string
 	if (!shown) return undefined;
 	return documentFile({ ...shown, name: copyFileNames().get(shown.key) }, {
 		title,
-		...(text && scan ? { scan: { key: scan.key, pages: scan.pages } } : {}),
+		...(text && scan ? { scan: scanDetails(scan) } : {}),
 		codeTitle: '25'
 	});
 }
@@ -93,6 +98,26 @@ export function codeSectionDocument(slug: string, edition: number, title: string
 export function originalLink(record: SourceRecord): string | undefined {
 	const link = record.original_link ?? record.citation.URL;
 	return link && /^https?:\/\//.test(link) ? link : undefined;
+}
+
+let originals: Map<string, PublicCopy[]> | undefined;
+
+/**
+ * The National Archives' photographs of a treaty's signed original (scripts/law/internet_archive_volumes.py), one line
+ * each for "Where to read it", since the Text card shows the printed treaty. None for a treaty whose own copy they are.
+ */
+export function signedOriginalLines(record: SourceRecord): string[] {
+	if (!originals) {
+		originals = new Map();
+		for (const copy of publicCopies()) {
+			if (copy.topic !== 'ratified-treaty-originals') continue;
+			for (const key of copy.records) originals.set(key, [...(originals.get(key) ?? []), copy]);
+		}
+	}
+	const stored = (record as SourceRecord & { file?: { checksum?: string } }).file?.checksum;
+	return (originals.get(record.key) ?? [])
+		.filter((copy) => copy.sha256 !== stored)
+		.map((copy) => `<a href="${escapeHtml(copyPagePath(copy))}">Photographs of the signed original</a> (${mediaLabel(copy.mediaType)}${copy.pages ? `, ${copy.pages} pages` : ''})`);
 }
 
 /**

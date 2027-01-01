@@ -2,11 +2,13 @@ key: federal-register-91-14829
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Aid to Families with Dependent Children At-Risk Child Care Program; Proposed Rule HUMAN SERVICES Family Support Administration
+  title: Aid to Families with Dependent Children At-Risk Child Care Program; Proposed Rule, 45 CFR Parts 255 and 257
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 29052-9
+  author:
+  - literal: U.S. Department of Health and Human Services, Family Support Administration
   number: FR Doc. 91-14829
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-06-25/pdf/FR-1991-06-25.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- employment
+- child-welfare
+- taxation
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Aid to Families with Dependent Children At-Risk Child Care Program; Proposed Rule HUMAN SERVICES Family Support Administration, 56 Fed. Reg. 29,052 (June 25, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-25, pages 248-265 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Aid to Families with Dependent Children At-Risk Child Care Program; Proposed Rule, 45 CFR Parts 255 and 257, 56 Fed. Reg. 29,052 (June 25, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-25, pages 248-265 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

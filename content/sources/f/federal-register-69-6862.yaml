@@ -2,11 +2,13 @@ key: federal-register-69-6862
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ginning with such date. the amendments to §§ 238.3(b) and 8:45 ajn.] Programs 270.110 Assurances from applicant. Sec. 270.111 Standards
+  title: Juvenile Delinquency and Youth Development Programs and Activities, 45 C.F.R. Part 270
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '34'
   page: 9962-9984
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Social and Rehabilitation Service
   number: FR Doc. 69-6862
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1969-06-28/pdf/FR-1969-06-28.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- child-welfare
+subjects:
+- criminal
+- family
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ginning with such date. the amendments to §§ 238.3(b) and 8:45 ajn.] Programs 270.110 Assurances from applicant. Sec. 270.111 Standards, 34 Fed. Reg. 9962 (June 28, 1969). Cut from the day''s issue on GovInfo (FR-1969-06-28, pages 6-28 of the scan), kept because it is about Indians or tribes (names Indians or tribes 22 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Juvenile Delinquency and Youth Development Programs and Activities, 45 C.F.R. Part 270, 34 Fed. Reg. 9962 (June 28, 1969). Cut from the day''s issue on GovInfo (FR-1969-06-28, pages 6-28 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

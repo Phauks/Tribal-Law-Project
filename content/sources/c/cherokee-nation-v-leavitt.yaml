@@ -233,18 +233,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 543 U.S. 631 (2005). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/543bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2004-025), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [government]
 tribes:
 - cherokee-nation
+- shoshone-paiute-tribes-of-the-duck-valley-reservation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
-    named_as: Cherokee Nation
+    named_as: Cherokee Nation (Cherokee Nation of Oklahoma)
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 635). A party in both consolidated cases. "Cherokee Nation of Oklahoma", which the record left unlinked, is the same government under its name at the time.
+  - nation: shoshone-paiute-tribes-of-the-duck-valley-reservation
+    named_as: Shoshone-Paiute Tribes of the Duck Valley Reservation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 635). Co-petitioner in the first case. The opinion says only "Shoshone-Paiute"; the full name is in the record's own check of the Supreme Court Database caption, and counsel is listed for the "Shoshone-Paiute Tribes".
   not_linked:
-  - named_as: Cherokee Nation of Oklahoma
-    reason: More than one of today's nations shares this name (amonsoquath-tribe-of-cherokee, arkansas-cherokee, arkansas-white-river-cherokee, cherokee-choctaw-nation-of-st-francis-and-black-rivers, cherokee-indians-of-georgia-inc, cherokee-indians-of-hoke-county-inc and 42 more); which the case concerns has not been checked.
+  - named_as: Alamo Navajo School Board, Inc. and Miccosukee Corp.
+    reason: Named only as parties in an earlier Board of Contract Appeals decision (p. 645).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 70 U.S. (3 Wall. 407) 407 (1866). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep070/usrep070407/usrep070407.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1865-048), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, government]
+tribes:
+- saginaw-chippewa-indian-tribe-of-michigan
+- winnebago-tribe-of-nebraska
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: saginaw-chippewa-indian-tribe-of-michigan
+    named_as: the Chippewas of Saginaw; the said Chippewa Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 409). The people of the 1855 treaty living in Isabella County, Michigan, today the Saginaw Chippewa Indian Tribe. Otibsko was one of its people.
+  - nation: winnebago-tribe-of-nebraska
+    named_as: the Winnebago tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 415), though which nation of today is meant is likely rather than certain. The Winnebago then under a federal agent in Minnesota, who were moved west in 1863 and are today the Winnebago Tribe of Nebraska. The Ho-Chunk Nation of Wisconsin descends from those who stayed in or went back to Wisconsin. The opinion does not go into this history.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

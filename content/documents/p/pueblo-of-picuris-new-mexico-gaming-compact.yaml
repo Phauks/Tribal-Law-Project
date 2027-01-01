@@ -10,14 +10,14 @@ jurisdictions:
   note: Class III gaming compact for Pueblo of Picuris, New Mexico and the State of New Mexico under 25 U.S.C. §
     2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Pueblo of Picuris, New Mexico
-  and the State of New Mexico as of Nov. 21, 2026: 1 original and 1 amendment. The order, the kind of each event
+  and the State of New Mexico as of Nov. 21, 2026: 1 original and 1 replacement. The order, the kind of each event
   and which version is in effect are inferred from the list (project analysis); clause summaries and comparisons
   are a small model''s reading of excerpts.'
 versions:
 - id: 1997-original
   label: 1997 compact
   event: original
-  status: in-effect
+  status: superseded
   dates:
     listed: '1997-11-05'
     published: '1997-11-05'
@@ -54,12 +54,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2007-amendment
-  label: 2007 amendment
-  event: amendment
+  label: 2007 compact
+  event: replacement
   status: in-effect
-  amends:
+  supersedes:
   - 1997-original
   dates:
+    approved: '2007-06-18'
     listed: '2007-07-05'
     published: '2007-07-05'
   approval:
@@ -69,7 +70,7 @@ versions:
     locator: 72 Fed. Reg. 36717 (July 5, 2007)
   source: compact-nm-pueblo-of-picuris-2007-07-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_2007.07.05_pueblo_of_picuris_tribal_state_gaming_compact.pdf
     sha256: 881a71922cffd2f23c1bb1d067ab92717cbc9d91021676a5b84be05583a79a84

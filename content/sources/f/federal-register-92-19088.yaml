@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '57'
   page: 35796-35804
+  author:
+  - literal: U.S. Department of Energy, Bonneville Power Administration
   number: FR Doc. 92-19088
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-08-11/pdf/FR-1992-08-11.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+topics:
+- fisheries
+- water-and-irrigation
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Final Environmental Impact Statement; 1992 Columbia River Salmon Flow Measures Options Analysis, 57 Fed. Reg. 35,796 (Aug. 11, 1992). Cut from the day''s issue on GovInfo (FR-1992-08-11, pages 60-68 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Final Environmental Impact Statement; 1992 Columbia River Salmon Flow Measures Options Analysis, 57 Fed. Reg. 35,796 (Aug. 11, 1992). Cut from the day''s issue on GovInfo (FR-1992-08-11, pages 60-68 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

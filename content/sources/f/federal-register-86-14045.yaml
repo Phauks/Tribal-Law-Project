@@ -2,7 +2,7 @@ key: federal-register-86-14045
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Extension of Expiration Date for Grazing Permits Issued to Navajo Indians Living on Lands Partitioned to the Hopi Tribe
+  title: Extension of Expiration Date for Grazing Permits Issued to Navajo Indians Living on Lands Partitioned to the Hopi Tribe, 25 C.F.R. Part 168
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
@@ -41,14 +41,21 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
+- navajo-nation
 - hopi-tribe-of-arizona
+topics:
+- grazing
+- reservations
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Extension of Expiration Date for Grazing Permits Issued to Navajo Indians Living on Lands Partitioned to the Hopi Tribe, 51 Fed. Reg. 23,052 (June 25, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-25, pages 28-28 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Extension of Expiration Date for Grazing Permits Issued to Navajo Indians Living on Lands Partitioned to the Hopi Tribe, 25 C.F.R. Part 168, 51 Fed. Reg. 23,052 (June 25, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-25, pages 28-28 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,13 +2,13 @@ key: federal-register-92-28331
 kind: federal-register-notice
 citation:
   type: legislation
-  title: BRUNO CODE 4 1 6 0 -0 1 -F Indian Health Service Tribal Management Program for American Indians/Alaska Natives; Grants Application Announcement
+  title: Tribal Management Program for American Indians/Alaska Natives; Grants Application Announcement
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 54986-54991
   author:
-  - literal: Indian Health Service
+  - literal: U.S. Department of Health and Human Services, Indian Health Service
   number: FR Doc. 92-28331
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-11-23/pdf/FR-1992-11-23.pdf
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- tribal-government
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: BRUNO CODE 4 1 6 0 -0 1 -F Indian Health Service Tribal Management Program for American Indians/Alaska Natives; Grants Application Announcement, 57 Fed. Reg. 54,986 (Nov. 23, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-23, pages 98-103 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Tribal Management Program for American Indians/Alaska Natives; Grants Application Announcement, 57 Fed. Reg. 54,986 (Nov. 23, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-23, pages 98-103 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

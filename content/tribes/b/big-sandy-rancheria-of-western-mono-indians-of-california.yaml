@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Big Sandy Rancheria of Western Mono Indians of California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Big Sandy Rancheria of Mono Indians of California
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4637
+    note: An earlier name, printed in the federal lists from 1983 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)
@@ -206,17 +214,17 @@ gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '1998-10-22'
+    approved: '1998-10-09'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-10-22'
     locator: result page 4 (?page=4), row 17
     note: 'Listed as: "Big Sandy Rancheria of Western Mono Indians Tribal State Gaming Compact" (Approve);
-      list''s Tribe column: "Big Sandy Rancheria of Western Mono Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.22_big_sandy_rancheria_of_western_mono_indians_tribal_state_gaming_compact.pdf.'
+      list''s Tribe column: "Big Sandy Rancheria of Western Mono Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.22_big_sandy_rancheria_of_western_mono_indians_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Oct. 9, 1998. (source compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-1998-10-22)'
   - state: CA
     status: disapproved
-    approved: '2024-11-15'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -224,11 +232,11 @@ gaming:
     locator: result page 4 (?page=4), row 18
     note: 'Listed as: "Big Sandy Rancheria of Western Mono Indians Tribal State Gaming Compact" (Disapproved);
       list''s Tribe column: "Big Sandy Rancheria of Western Mono Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.11.15_big_sandy_racheria_tribal_state_gaming_compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Nov. 15, 2024. (source compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2024-11-15)'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -240,10 +248,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2022-06-30)'
   - state: CA
-    status: approved
-    approved: '2023-12-22'
+    status: expired
     federal_register_citation: 88 FR 88640
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -255,25 +263,25 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2023/12/22/2023-28198/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2023-12-22)'
   - state: CA
     status: deemed-approved
-    approved: '2025-09-22'
     federal_register_citation: 90 FR 45407
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2025-09-22'
     locator: result page 4 (?page=4), row 21
-    note: 'Listed as: "Big Sandy Rancheria of Western Mono Indians Tribal State Gaming Compact" (Deemed
-      Approved); list''s Tribe column: "Big Sandy Rancheria of Western Mono Indians of California". Document:
-      https://www.bia.gov/sites/default/files/media_document/1_big_sandy_rancheria_gaming_compact_2025_compressed.pdf.
+    note: 'Listed as: "Big Sandy Rancheria of Western Mono Indians Tribal State Gaming Compact" (Deemed Approved);
+      list''s Tribe column: "Big Sandy Rancheria of Western Mono Indians of California". Document: https://www.bia.gov/sites/default/files/media_document/1_big_sandy_rancheria_gaming_compact_2025_compressed.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2025/09/22/2025-18304/indian-gaming-approval-by-operation-of-law-of-the-tribal-state-compact-between-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-big-sandy-rancheria-of-western-mono-indi-2025)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -283,8 +291,9 @@ gaming:
     note: 'Listed as: "Big Sandy Rancheria of Western Mono Indians Tribal State Gaming Compact" (Approve);
       list''s Tribe column: "Big Sandy Rancheria of Western Mono Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_big_sandy_rancheria_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2000-05-16)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -380,8 +389,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -414,11 +422,11 @@ sensitivity:
   restricted: false
 governing_documents:
 - kind: constitution
-  title: BIg Sandy Rancheria Constitution
+  title: Constitution of the Big Sandy Band of Western Mono Indians
   link: https://www.bigsandyrancheria.com/_files/ugd/b4d4b0_eaa45994b46446f78f5c3a9796db70b7.pdf
   source: big-sandy-rancheria-of-western-mono-indians-of-california-big-sandy-rancheria-constitution-98823b76
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).

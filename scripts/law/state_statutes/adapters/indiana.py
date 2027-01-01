@@ -63,8 +63,13 @@ class Indiana(State):
     WORKERS = 1
     PAUSE = 2.0
 
+    REFERENCE = (r'\bIC (\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+(?:\.\d+)?-\d+(?:\.\d+)?)\b', '')
+
     def short_citation(self, number: str) -> str:
         return f'{self.CODE_SHORT} § {number}'
+
+    def printed_label(self, number: str) -> str:
+        return f'IC {number}'
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -93,6 +98,7 @@ class Indiana(State):
                 continue
             page = path.read_text(errors='replace')
             names = {'title': '', 'article': '', 'chapter': ''}
+            levels: dict[str, list[str]] = {}
             heads = list(HEAD.finditer(page))
             for i, match in enumerate(heads):
                 kind, number = match.group(1), match.group(2)
@@ -100,6 +106,10 @@ class Indiana(State):
                 name = text_of(description.group(1)) if description else ''
                 if kind != 'section':
                     names[kind] = f'{number}: {name_case(name)}'
+                    order_of = ('title', 'article', 'chapter')
+                    for lower in order_of[order_of.index(kind):]:
+                        levels.pop(lower, None)
+                    levels[kind] = [kind.title(), number.split('-')[-1], re.sub(r'^(?:TITLE|ARTICLE|CHAPTER|Title|Article|Chapter)\s+[0-9.]+\.?\s*', '', name_case(name)).rstrip('.').strip()]
                     if kind == 'title':
                         names['article'] = names['chapter'] = ''
                     elif kind == 'article':
@@ -128,6 +138,7 @@ class Indiana(State):
                 if number in seen:
                     # A section printed in two versions (one before and one after an amendment takes effect): judge both.
                     seen[number].text = clean(f'{seen[number].text} [Other version:] {text}')
+                    seen[number].lines = seen[number].lines + ['[Other version:]'] + parts
                     continue
                 law = LAW.search(history)
                 act, enacted = '', None
@@ -137,7 +148,8 @@ class Indiana(State):
                 status = 'repealed' if re.match(r'^\s*\[?(?:Repealed|Expired)\]?\.?\s*(?:[(\[].*)?$', name, re.I) or not text else 'live'
                 seen[number] = Section(number=number, heading=name.rstrip('.').strip(), text=text,
                                        url=f'{SITE}/laws/{YEAR}/ic/titles/{title}#{number}', title=article, title_name=title_name,
-                                       history=history, status=status, act=act, enacted=enacted)
+                                       history=history, status=status, act=act, enacted=enacted, lines=parts,
+                                       path=[list(levels[kind]) for kind in ('title', 'article', 'chapter') if kind in levels])
                 order.append(number)
         for number in order:
             yield seen[number]

@@ -2,7 +2,7 @@ key: public-law-86-330
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act to authorize the use of funds arising from a judgment in favor of the Kiowa, Comanche, and Apache Tribes of Indians of Oklahoma., and for other purposes
+  title: An Act to authorize the use of funds arising from a judgment in favor of the Kiowa, Comanche, and Apache Tribes of Indians of Oklahoma, and for other purposes
   container-title: United States Statutes at Large
   volume: '73'
   page: '598'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-73/STATUTE-73-Pg598-3
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216132115/https://www.govinfo.gov/app/details/STATUTE-73/STATUTE-73-Pg598-3
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-73/STATUTE-73-Pg598-3.pdf
   checksum: 17a01d07c0c8e049624021ac0d08313389793fd8b38322fc9a8e8975460d11d9
@@ -33,6 +36,9 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- kiowa-tribe
+- comanche-nation
 jurisdictions:
 - level: federal
 topics:

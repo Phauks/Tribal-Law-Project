@@ -111,15 +111,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 202 U.S. 101 (1906). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep202/usrep202101/usrep202101.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1905-103), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [treaties, trust, government]
 tribes:
 - cherokee-nation
+- eastern-band-of-cherokee-indians
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 120).
+  - nation: eastern-band-of-cherokee-indians
+    named_as: Eastern band of Cherokee Indians of North Carolina
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 132). Sued as the "Eastern and Emigrant Cherokees" and among the "Eastern Cherokees". Those names also covered descendants of emigrants who were citizens of the Cherokee Nation.
+  not_linked:
+  - named_as: Old Settlers or Western Cherokees
+    reason: The Cherokees who moved west before 1835 and their descendants; the Court held they had no interest in this fund, and they were citizens of the Cherokee Nation, not a separate nation.
+  - named_as: Choctaw, Chickasaw, Creek and Seminole nations
+    reason: Named only in a quoted 1906 resolution continuing their governments.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

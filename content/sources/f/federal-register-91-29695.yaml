@@ -2,7 +2,7 @@ key: federal-register-91-29695
 kind: federal-register-notice
 citation:
   type: legislation
-  title: «Pga ag fcW liB FMM .IlIM B Bureau of Indian Affairs Fort Hall Irrigation Project, Idaho
+  title: Fort Hall Irrigation Project, Idaho; Proposed Operation and Maintenance Rates
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1991-12-12/pdf/FR-1991-12-12.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-91-29774
 file:
   storage_key: federal-register/1991/91-29695.pdf
   checksum: 7d7a8867953c6d6e1f08252e7fa4fb6ac1241da11460eb514523565e92f17279
@@ -38,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: «Pga ag fcW liB FMM .IlIM B Bureau of Indian Affairs Fort Hall Irrigation Project, Idaho, 56 Fed. Reg. 64,797 (Dec. 12, 1991). Cut from the day''s issue on GovInfo (FR-1991-12-12, pages 105-106 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fort Hall Irrigation Project, Idaho; Proposed Operation and Maintenance Rates, 56 Fed. Reg. 64,797 (Dec. 12, 1991). Cut from the day''s issue on GovInfo (FR-1991-12-12, pages 105-106 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

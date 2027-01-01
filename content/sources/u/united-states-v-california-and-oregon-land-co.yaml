@@ -120,10 +120,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 192 U.S. 355 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep192/usrep192355/usrep192355.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-212), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- klamath-tribes
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: klamath-tribes
+    named_as: Klamath Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 356). The United States sued on behalf of the Indians of the reservation (p. 358).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

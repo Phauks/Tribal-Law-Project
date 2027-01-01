@@ -2,7 +2,7 @@ key: federal-register-62-747
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 221— OPERATION AND MAINTENANCE CHARGES Crow Indian Irrigation Project, Montana
+  title: Operation and Maintenance Charges, Crow Indian Irrigation Project, Montana, Nondistrict Lands, 25 C.F.R. Part 221
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '27'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1962-01-24/pdf/FR-1962-01-24.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-62-780
 file:
   storage_key: federal-register/1962/62-747.pdf
   checksum: 98f0930a2eb37e4704a5598b16b5a8f6165700e8c922e122b1cd8cd23b99dc58
@@ -38,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 221— OPERATION AND MAINTENANCE CHARGES Crow Indian Irrigation Project, Montana, 27 Fed. Reg. 694 (Jan. 24, 1962). Cut from the day''s issue on GovInfo (FR-1962-01-24, pages 8-8 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Operation and Maintenance Charges, Crow Indian Irrigation Project, Montana, Nondistrict Lands, 25 C.F.R. Part 221, 27 Fed. Reg. 694 (Jan. 24, 1962). Cut from the day''s issue on GovInfo (FR-1962-01-24, pages 8-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

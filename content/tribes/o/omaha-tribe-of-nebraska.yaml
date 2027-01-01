@@ -567,23 +567,23 @@ governing_documents:
   locator: page of the nation's website that lists them
   note: The page links 4 files of this kind, each kept as its own record (found by script, Unverified).
 - kind: court-rules
-  title: Title 2 Rules of Civil Procedure
+  title: Title 2, Rules of Civil Procedure
   link: https://www.omahatribe.com/wp-content/uploads/2024/05/Title-2-Rules-of-Civil-Procedure.pdf
   source: omaha-tribe-of-nebraska-title-2-rules-of-civil-procedure-7dfed467
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Title 3. Rules of Criminal Procedure
+  title: Title 3, Rules of Criminal Procedure
   link: https://www.omahatribe.com/wp-content/uploads/2024/05/Title-3.-Rules-of-Criminal-Procedure.pdf
   source: omaha-tribe-of-nebraska-title-3-rules-of-criminal-procedure-a44b8e15
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -652,17 +652,18 @@ gaming:
   compacts:
   - state: IA
     status: approved
-    approved: '1992-02-28'
+    approved: '1992-02-24'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-02-28'
     locator: result page 14 (?page=14), row 5
     note: 'Listed as: "Omaha Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Omaha Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.02.28_omaha_tribe_tribal_state_gaming_compact.pdf.'
+      "Omaha Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.02.28_omaha_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Feb. 24, 1992. (source compact-ia-omaha-tribe-of-nebraska-1992-02-28)'
   - state: IA
     status: approved
-    approved: '2007-03-19'
+    approved: '2007-01-19'
     federal_register_citation: 72 FR 12813
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -671,35 +672,39 @@ gaming:
     locator: result page 14 (?page=14), row 6
     note: 'Listed as: "Omaha Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Omaha Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.03.19_omaha_tribe_tribal_state_gaming_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2007/03/19/E7-4904/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2007/03/19/E7-4904/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 19, 2007. (source compact-ia-omaha-tribe-of-nebraska-2007)'
   - state: IA
     status: approved
-    approved: '1999-02-08'
+    approved: '1999-01-27'
     federal_register_citation: 64 FR 6112
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-02-08'
     locator: result page 14 (?page=14), row 7
-    note: 'Listed as: "Omaha Tribe of Nebraska, Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Omaha Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.02.08_omaha_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/02/08/99-2912/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Omaha Tribe of Nebraska, Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Omaha Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.02.08_omaha_tribe_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1999/02/08/99-2912/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 27, 1999. (source compact-ia-omaha-tribe-of-nebraska-1999-02-08)'
   - state: NE
     status: approved
-    approved: '1991-01-08'
+    approved: '1990-12-31'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-01-08'
     locator: result page 21 (?page=21), row 24
-    note: 'Listed as: "Omaha Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Omaha
-      Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.01.08_omaha_tribe_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Omaha Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Omaha Tribe
+      of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.01.08_omaha_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Dec. 31, 1990. (source compact-ne-omaha-tribe-of-nebraska-1991)'
   - state: IA
     status: approved
+    approved: '2007-01-19'
     dispute_resolution_summary: For a non-material breach the parties meet and confer within 15 days of
       written notice, the complaining party may then make a written demand, a refused demand goes to mediation
       under American Arbitration Association commercial mediation rules, and issues left in the mediator's
@@ -717,7 +722,7 @@ gaming:
       Gaming list (2007-03-19).
   - state: NE
     status: approved
-    approved: '1991-01-08'
+    approved: '1990-12-31'
     dispute_resolution_summary: After written notice the parties meet within 7 days to negotiate, and
       if the dispute is unresolved within 30 days they may elect a binding or non-binding non-judicial
       process such as arbitration before three attorney arbitrators experienced in Indian gaming, mediation,
@@ -820,26 +825,22 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Nebraska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Nebraska. Applies to the nation''s Indian country
-    within Nebraska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Nebraska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Nebraska. Applies to the nation''s Indian country within Nebraska; the statute itself does not identify which lands are Indian country. Criminal jurisdiction over the Omaha Reservation in Thurston County, except motor vehicle offenses on public roads, was returned to the United States in 1970 (see the retrocession fact).'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Nebraska"
-  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: public-law-280
   value: retroceded
-  detail: Interior accepted retrocession, effective October 25, 1970, of jurisdiction exercised by Nebraska
-    over offenses committed by or against Indians on the Omaha Indian Reservation, except offenses involving
-    the operation of motor vehicles on public roads or highways. Nebraska is a mandatory state; civil
-    jurisdiction not covered by this notice. (35 FR 16598)
+  detail: Interior accepted retrocession, effective October 25, 1970, of jurisdiction exercised by Nebraska over offenses committed by or against Indians on the Omaha Indian Reservation in Thurston County, Nebraska, except offenses involving the operation of motor vehicles on public roads or highways. Nebraska is a mandatory state; civil jurisdiction is not covered by this notice. (35 FR 16598)
   source: federal-register-1970-omaha-retrocession
   confidence: high
-  verification: inferred
+  verification: read-in-full
   as_of: '1970-10-25'
+  locator: 35 FR at 16598
+  note: The Eighth Circuit upheld this retrocession (Omaha Tribe v. Village of Walthill, 460 F.2d 1327 (8th Cir. 1972), as described in montana-legislative-services-division-public-law-280-2024, p. 3).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -852,6 +853,14 @@ jurisdiction:
     prints its table as page images, so nation names were read from images and matched to the roster.
     Row re-read on 2026-11-22 from the page image (the govinfo PDF has no text layer for the table); verification
     level unchanged because the name was not matched word for word in machine-read text.'
+- topic: public-law-280
+  value: not-assumed
+  detail: Iowa took Public Law 280 jurisdiction only over the Sac and Fox settlement in Tama County, and only for civil matters (Iowa Code § 1.12), so it has none over this nation's Indian country in Iowa.
+  source: iowa-code-1-12
+  confidence: medium
+  verification: inferred
+  locator: Iowa Code § 1.12
+  note: Inferred from the statute's limit to one settlement. Nation placed in Iowa by the Census Bureau's land areas.
 jurisdiction_agreements:
 - kind: tax-agreement
   other_party: Nebraska Department of Revenue

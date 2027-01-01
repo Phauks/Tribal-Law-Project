@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-03-04'
     listed: '1992-03-10'
   approval:
     authority: secretary-of-the-interior
@@ -48,6 +49,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1998-08-07'
     listed: '1998-08-21'
     published: '1998-08-21'
   approval:
@@ -57,7 +59,7 @@ versions:
     locator: 63 Fed. Reg. 44921 (Aug. 21, 1998)
   source: compact-wi-st-croix-chippewa-indians-of-wisconsin-1998-08-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1998.08.21 St Croix Gaming Tribal State Gaming
       Compact.pdf
@@ -89,12 +91,13 @@ versions:
       and creates Sections XV.I and XXXII to XXXIV. The file cuts off partway through the Section XXXIV text, and
       the earlier amendment clause (Section XXX) is cited but not shown.'
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Second amendment (2003)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2003-09-09'
     listed: '2003-09-16'
     published: '2003-09-16'
   approval:
@@ -104,7 +107,7 @@ versions:
     locator: 68 Fed. Reg. 54243 (Sept. 16, 2003)
   source: compact-wi-st-croix-chippewa-indians-of-wisconsin-2003-09-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant  2003.09.16 St Croix Deemed Approved Tribal
       State Gaming Compact.pdf
@@ -141,12 +144,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2022-amendment
-  label: 2022 amendment
+  label: Third amendment (2022)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2022-04-20'
     listed: '2022-04-25'
     published: '2022-04-25'
   approval:
@@ -156,7 +160,7 @@ versions:
     locator: 87 Fed. Reg. 24339 (Apr. 25, 2022)
   source: compact-wi-st-croix-chippewa-indians-of-wisconsin-2022-04-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2022.04.25_st._croix_chippewa_indians_tribal_state_gamign_compact.pdf
     sha256: 5133f747ec37d65802ae3c0a1dc7220b0e7f29f07e41988f0ab99ff47bb39539

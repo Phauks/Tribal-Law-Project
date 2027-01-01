@@ -1,0 +1,57 @@
+key: federal-register-39-4067
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Reservation Proclaimed, Del Norte and Humboldt Counties, California
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '4'
+  page: '4475'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 39-4067
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1939-11-04/pdf/FR-1939-11-04.pdf
+  issued:
+    date-parts:
+    - - 1939
+      - 11
+      - 4
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1939-11-04/pdf/FR-1939-11-04.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1939/39-4067.pdf
+  checksum: 2b5b20c563d80a8711148296b358044ac8b5bfc4c2afef69b423b876edd64b9c
+  media_type: application/pdf
+  bytes: 319223
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- reservations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Reservation Proclaimed, Del Norte and Humboldt Counties, California, 4 Fed. Reg. 4475 (Nov. 4, 1939). Cut from the day''s issue on GovInfo (FR-1939-11-04, pages 3-3 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1939-11-04 by script; not compared with the printed page

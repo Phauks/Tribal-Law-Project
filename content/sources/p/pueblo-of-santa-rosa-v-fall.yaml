@@ -109,13 +109,17 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 273 U.S. 315 (1927). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep273/usrep273315/usrep273315.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1926-156), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, government, jurisdiction]
+tribes:
+- tohono-oodham-nation-of-arizona
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Pueblo of Santa Rosa
-    reason: More than one of today's nations shares this name (santa-rosa-band-of-cahuilla-indians, santa-rosa-indian-community-of-the-santa-rosa-rancheria); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: tohono-oodham-nation-of-arizona
+    named_as: Pueblo of Santa Rosa
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 318), though which nation of today is meant is likely rather than certain. Santa Rosa is a village community in Arizona whose people are today part of the Tohono O'odham Nation. The opinion itself does not name the Tohono O'odham (Papago); it says only that the villages and land were in Arizona. The suit was brought in the Pueblo's name without its authority.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

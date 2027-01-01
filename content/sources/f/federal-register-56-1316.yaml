@@ -2,13 +2,13 @@ key: federal-register-56-1316
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part A ssista nce ofC reditor by
+  title: Operation and Maintenance Charges, Walker River Indian Irrigation Project, Nevada
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '21'
   page: 1176-1177
   author:
-  - literal: U.S. Department of the Army Proposed Rule Making
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 56-1316
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1956-02-21/pdf/FR-1956-02-21.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part A ssista nce ofC reditor by, 21 Fed. Reg. 1176 (Feb. 21, 1956). Cut from the day''s issue on GovInfo (FR-1956-02-21, pages 14-15 of the scan), kept because it is about Indians or tribes (heading: 513— DEPARTMENT OF THE INTERIOR ownership or Indian-owned lands under). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Operation and Maintenance Charges, Walker River Indian Irrigation Project, Nevada, 21 Fed. Reg. 1176 (Feb. 21, 1956). Cut from the day''s issue on GovInfo (FR-1956-02-21, pages 14-15 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -51,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1956-02-21 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216003018/https://www.govinfo.gov/content/pkg/FR-1956-02-21/pdf/FR-1956-02-21.pdf
+  captured: '2026-12-16'

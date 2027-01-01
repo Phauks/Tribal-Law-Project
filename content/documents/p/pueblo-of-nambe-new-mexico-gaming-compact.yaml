@@ -9,15 +9,16 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Pueblo of Nambe, New Mexico and the State of New Mexico under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Pueblo of Nambe, New Mexico
-  and the State of New Mexico as of Nov. 21, 2026: 1 original, 2 amendments and 2 replacements. The order, the kind
-  of each event and which version is in effect are inferred from the list (project analysis); clause summaries and
-  comparisons are a small model''s reading of excerpts.'
+  and the State of New Mexico as of Nov. 21, 2026: 1 original, 1 other document and 3 replacements. The order, the
+  kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
+  and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1995-original
   label: 1995 compact
   event: original
   status: superseded
   dates:
+    approved: '1995-04-24'
     listed: '1995-05-15'
     published: '1995-05-15'
   approval:
@@ -52,11 +53,9 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1997-amendment
-  label: 1997 amendment
-  event: amendment
+  label: 1997 letter
+  event: other
   status: superseded
-  amends:
-  - 1995-original
   dates:
     listed: '1997-11-05'
     published: '1997-11-05'
@@ -67,7 +66,7 @@ versions:
     locator: 62 Fed. Reg. 59878 (Nov. 5, 1997)
   source: compact-nm-pueblo-of-nambe-1997-11-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_1997.11.05_pueblo_of_nambe_tribal_state_gaming_compact.pdf
     sha256: b7ef26880d020964030e87454cedaca05ab26569026e138def9be39f10779b51
@@ -89,6 +88,7 @@ versions:
   - 1995-original
   - 1997-amendment
   dates:
+    approved: '2002-01-25'
     listed: '2002-02-08'
     published: '2002-02-08'
   approval:
@@ -131,12 +131,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
-  event: amendment
+  label: 2007 compact
+  event: replacement
   status: superseded
-  amends:
+  supersedes:
   - 2002-replacement
   dates:
+    approved: '2007-06-18'
     listed: '2007-07-05'
     published: '2007-07-05'
   approval:
@@ -146,7 +147,7 @@ versions:
     locator: 72 Fed. Reg. 36717 (July 5, 2007)
   source: compact-nm-pueblo-of-nambe-2007-07-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_2007.07.05_pueblo_of_nambe_tribal_state_gaming_compact.pdf
     sha256: 3d1ca62d6cadc3f6ceae45c0b2d1be1d0bb941a6b260eaa3d3bf0b391b808364
@@ -178,7 +179,6 @@ versions:
   event: replacement
   status: in-effect
   supersedes:
-  - 2002-replacement
   - 2007-amendment
   dates:
     listed: '2015-12-29'
@@ -228,6 +228,14 @@ versions:
     reviewer: larger model, second pass on the full text
   - topic: renegotiation
     compared_with: 2002-replacement
+    change: not-compared
+    verification: inferred
+  - topic: dispute-resolution
+    compared_with: 2007-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2007-amendment
     change: not-compared
     verification: inferred
 found_in:

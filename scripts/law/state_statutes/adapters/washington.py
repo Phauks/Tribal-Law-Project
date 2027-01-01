@@ -10,11 +10,19 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SHARE = 'https://lawfilesext.leg.wa.gov/law/RCW/'
 PAGE = 'https://app.leg.wa.gov/RCW/default.aspx?cite={}'
 LAW = re.compile(r'(\d{4})(?: (?:\d+\w* )?(?:ex\.|sp\.) ?s\.)? c (\d+)', re.I)
+
+
+def name_case(text: str) -> str:
+    if text != text.upper():
+        return text.strip()
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.strip().rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
 class Washington(State):
@@ -78,6 +86,7 @@ class Washington(State):
                 history_match = re.search(r'<div style="margin-top:15pt;margin-bottom:0pt;">\s*\[(.*?)\]\s*</div>', body, re.S)
                 text_part = body[:history_match.start()] if history_match else body.split('<h3>NOTES:</h3>')[0]
                 text = clean(html.unescape(re.sub(r'<[^>]+>', ' ', text_part)))
+                lines = [line for line in paragraphs(text_part) if line]
                 history = clean(html.unescape(re.sub(r'<[^>]+>', ' ', history_match.group(1)))) if history_match else ''
                 laws = LAW.findall(history)
                 first = laws[-1] if laws else None
@@ -87,7 +96,13 @@ class Washington(State):
                 yield Section(number=number, heading=heading, text=text, url=PAGE.format(number), title=chapter,
                               title_name=f'Chapter {chapter} RCW: {name.title()}' if name else f'Chapter {chapter} RCW',
                               history=f'[{history}]' if history else '', status=status,
-                              act=f'{first[0]}-{first[1]}' if first else '', enacted=[int(first[0])] if first else None)
+                              act=f'{first[0]}-{first[1]}' if first else '', enacted=[int(first[0])] if first else None,
+                              lines=lines, path=[['Title', chapter.split('.')[0], ''], ['Chapter', chapter, name_case(name)]])
+
+    REFERENCE = (r'\bRCW (\d+[A-Z]?\.\d+[A-Z]?\.\d+)\b', PAGE.replace('{}', '{number}') if '{}' in PAGE else '')
+
+    def printed_label(self, number: str) -> str:
+        return f'RCW {number}'
 
     def short_citation(self, number: str) -> str:
         return f'Wash. Rev. Code § {number}'

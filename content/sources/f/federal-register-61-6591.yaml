@@ -1,0 +1,57 @@
+key: federal-register-61-6591
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Order Granting Continuance, Arizona Power Authority, Project No. 2248
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '6317'
+  author:
+  - literal: Federal Power Commission
+  number: FR Doc. 61-6591
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-07-14/pdf/FR-1961-07-14.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 7
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-07-14/pdf/FR-1961-07-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-61-6593
+file:
+  storage_key: federal-register/1961/61-6591.pdf
+  checksum: 685f8d305fb14b147a687a2735390302aae0858a104a563c17de7587bd3e3748
+  media_type: application/pdf
+  bytes: 1082569
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- navajo-nation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Order Granting Continuance, Arizona Power Authority, Project No. 2248, 26 Fed. Reg. 6317 (July 14, 1961). Cut from the day''s issue on GovInfo (FR-1961-07-14, pages 29-29 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-07-14 by script; not compared with the printed page

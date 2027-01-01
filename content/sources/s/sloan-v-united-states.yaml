@@ -110,10 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 193 U.S. 614 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep193/usrep193614/usrep193614.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-156), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction, citizenship]
+tribes:
+- omaha-tribe-of-nebraska
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: omaha-tribe-of-nebraska
+    named_as: Omaha tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 615).
+  not_linked:
+  - named_as: Ioways, Ottoes, and the Yanckton and Santie bands of Sioux
+    reason: Named only in the quoted text of the 1830 treaty; their rights were not at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

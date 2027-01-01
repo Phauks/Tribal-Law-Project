@@ -335,7 +335,6 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2014-01-17'
     federal_register_citation: 79 FR 3241
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -343,11 +342,12 @@ gaming:
     as_of: '2014-01-17'
     locator: result page 7 (?page=7), row 10
     note: 'Listed as: "Fort Independence Indian Community of Paiute Indians of the Fort Independence Reservation
-      Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column: "Fort Independence Indian
-      Community of Paiute Indians of the Fort Independence Reservation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2014.01.17_fort_independence_indian_community_of_the_paiute_indians_tribal_state_gaming_compact.pdf.
+      Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column: "Fort Independence Indian Community
+      of Paiute Indians of the Fort Independence Reservation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2014.01.17_fort_independence_indian_community_of_the_paiute_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2014/01/17/2014-00898/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-fort-independence-indian-community-of-paiute-indians-of-the-fort-independence-reservation-2014-01-17)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -410,8 +410,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

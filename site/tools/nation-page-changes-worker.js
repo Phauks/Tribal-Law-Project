@@ -21,7 +21,7 @@
 // nor are the sitemap's lists as built, which the sitemap is written from,
 // nor the Worker's private data files.
 
-const nationPage = /^\/nations\/(?!(?:coverage|data|federal-offices|federal-programs|law|letter|map|recourse|state|timeline)$)([a-z0-9-]+)(?:\/opinions)?$/;
+const nationPage = /^\/nations\/(?!(?:approved-laws|codes|compacts|constitutions|coverage|data|document-histories|federal-offices|federal-programs|historic-laws|law|letter|map|oklahoma-agreements|recourse|state|timeline)$)([a-z0-9-]+)(?:\/opinions)?$/;
 const restrictableList = /^\/nations\/[a-z0-9-]+\/restrictable\.json$/;
 // The sitemap's pages as built (src/routes/sitemaps/built), which the Worker
 // reads to write the sitemap less what nations hid since (src/lib/sitemap.ts).
@@ -30,8 +30,10 @@ const builtSitemap = /^\/sitemaps\/built\//;
 // of every copy it serves, which names copies nations chose to hide. Only
 // the Worker reads them, through its ASSETS binding. The parts of the built
 // files too large to serve whole are kept there too, and go out only joined
-// at the file's own address (tools/split-large-files.mjs).
-const privateData = /^\/page-data\/private\//;
+// at the file's own address (tools/split-large-files.mjs). The built data of
+// the case pages and the browsed collections names copies nations may have
+// hidden since too, and their pages leave those out as they are drawn.
+const privateData = /^\/page-data\/(?:private|cases|collections)\//;
 
 /** Files the site filters (src/routes/restricted-files, restrictedFiles). */
 export const filteredFiles = [
@@ -51,7 +53,7 @@ export const filteredFiles = [
 /** Pages the site draws again when something on them is restricted (src/lib/restricted-pages.ts, restrictedPageViews), and the data a move within the site asks for. */
 export const filteredPages = [
 	/^\/nations\/timeline(\/__data\.json)?$/,
-	/^\/nations\/(?!(?:coverage|data|federal-offices|federal-programs|law|letter|map|recourse|state|timeline)(?:\/|$))[a-z0-9-]+(\/opinions)?(\/__data\.json)?$/,
+	/^\/nations\/(?!(?:approved-laws|codes|compacts|constitutions|coverage|data|document-histories|federal-offices|federal-programs|historic-laws|law|letter|map|oklahoma-agreements|recourse|state|timeline)(?:\/|$))[a-z0-9-]+(\/opinions)?(\/__data\.json)?$/,
 	/^\/copies\/list\/[a-z0-9-]+(\/__data\.json)?$/,
 	/^\/nations\/data\/(?!(?:build|tables)\/)[a-z0-9-]+\/(?!sources(?:\/|$))[^/]+?(\/__data\.json)?$/,
 	/^\/stats\/[a-z0-9-]+(\/__data\.json)?$/,

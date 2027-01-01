@@ -199,10 +199,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 412 U.S. 205 (1973). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep412/usrep412205/usrep412205.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1972-126), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Crow Creek Sioux Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 207). The petitioner was a citizen of the Tribe. The Tribe was not a party.
+  not_linked:
+  - named_as: Brule Sioux
+    reason: Named only in the account of the 1883 Crow Dog case (p. 209).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

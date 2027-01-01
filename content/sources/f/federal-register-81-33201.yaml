@@ -2,7 +2,7 @@ key: federal-register-81-33201
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Grow/Shell Coal Lease, Crow Indian Reservation, Mont; Availability of Environmental Impact Statement
+  title: Crow/Shell Coal Lease, Crow Indian Reservation, Montana; Availability of Environmental Impact Statement
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
@@ -24,9 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1981-11-18/pdf/FR-1981-11-18.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-81-33243
-- federal-register-81-33445
 file:
   storage_key: federal-register/1981/81-33201.pdf
   checksum: af72a7ea460d8eefe3584ccaea5042fa9a25a7cdd0deaeab0407c5114def5a1e
@@ -41,13 +38,19 @@ jurisdictions:
 - level: federal
 tribes:
 - crow-tribe-of-montana
+topics:
+- mining
+- environmental-review
+subjects:
+- land
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Grow/Shell Coal Lease, Crow Indian Reservation, Mont; Availability of Environmental Impact Statement, 46 Fed. Reg. 56,659 (Nov. 18, 1981). Cut from the day''s issue on GovInfo (FR-1981-11-18, pages 71-72 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Crow/Shell Coal Lease, Crow Indian Reservation, Montana; Availability of Environmental Impact Statement, 46 Fed. Reg. 56,659 (Nov. 18, 1981). Cut from the day''s issue on GovInfo (FR-1981-11-18, pages 71-72 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

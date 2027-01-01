@@ -2,7 +2,7 @@ key: federal-register-51-12839
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 10881 Part 62-— Sale op Timber Products and Use opF orest Land sfor Nonforest
+  title: Sale of Timber Products and Use of Forest Lands for Nonforest Purposes, Menominee Indian Reservation, 25 C.F.R. Part 62
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '16'
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- menominee-indian-tribe-of-wisconsin
+topics:
+- timber
+- land-sales-and-leases
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 10881 Part 62-— Sale op Timber Products and Use opF orest Land sfor Nonforest, 16 Fed. Reg. 10,881 (Oct. 26, 1951). Cut from the day''s issue on GovInfo (FR-1951-10-26, pages 7-8 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Sale of Timber Products and Use of Forest Lands for Nonforest Purposes, Menominee Indian Reservation, 25 C.F.R. Part 62, 16 Fed. Reg. 10,881 (Oct. 26, 1951). Cut from the day''s issue on GovInfo (FR-1951-10-26, pages 7-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

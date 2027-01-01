@@ -2,13 +2,13 @@ key: federal-register-55-2013
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 17— List of A reas NATIONAL WILDLIFE REFUGES
+  title: Proposed Operation and Maintenance Charges for Irrigation Units, Including Monse Pumping Unit
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
   page: '1439'
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 55-2013
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1955-03-10/pdf/FR-1955-03-10.pdf
@@ -39,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 17— List of A reas NATIONAL WILDLIFE REFUGES, 20 Fed. Reg. 1439 (Mar. 10, 1955). Cut from the day''s issue on GovInfo (FR-1955-03-10, pages 13-13 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proposed Operation and Maintenance Charges for Irrigation Units, Including Monse Pumping Unit, 20 Fed. Reg. 1439 (Mar. 10, 1955). Cut from the day''s issue on GovInfo (FR-1955-03-10, pages 13-13 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

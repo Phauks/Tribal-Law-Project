@@ -411,22 +411,21 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2018-12-27'
     federal_register_citation: 83 FR 66741
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-12-27'
     locator: result page 11 (?page=11), row 3
-    note: 'Listed as: "San Pasqual Band of Diegueno Mission Indians Tribal State Gaming Compact" (Deemed
-      Approved); list''s Tribe column: "San Pasqual Band of Diegueno Mission Indians of California". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.12.27_san_pasqual_band_of_mission_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "San Pasqual Band of Diegueno Mission Indians Tribal State Gaming Compact" (Deemed Approved);
+      list''s Tribe column: "San Pasqual Band of Diegueno Mission Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.12.27_san_pasqual_band_of_mission_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/12/27/2018-28135/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-san-pasqual-band-of-diegueno-mission-indians-of-california-2018-12-27)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -436,8 +435,9 @@ gaming:
     note: 'Listed as: "San Pasqual Band of Diegueno Mission Indians Tribal State Gaming Compact" (Approve);
       list''s Tribe column: "San Pasqual Band of Diegueno Mission Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20San%20Pasqual%20Band%20of%20Diegueno%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-san-pasqual-band-of-diegueno-mission-indians-of-california-2000-05-16)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -506,8 +506,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

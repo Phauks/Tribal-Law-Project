@@ -2,11 +2,13 @@ key: federal-register-52-801
 kind: federal-register-notice
 citation:
   type: legislation
-  title: un its in the Little Big Horn watershed; for non-Indian, non-irrigation district lands, under private ditches
+  title: Irrigation Charges for Units in the Little Big Horn Watershed; Heading Not Shown in Text
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '17'
   page: '660'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 52-801
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1952-01-22/pdf/FR-1952-01-22.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: un its in the Little Big Horn watershed; for non-Indian, non-irrigation district lands, under private ditches, 17 Fed. Reg. 660 (Jan. 22, 1952). Cut from the day''s issue on GovInfo (FR-1952-01-22, pages 30-30 of the scan), kept because it is about Indians or tribes (heading: shed; for non-Indian, non-irrigation). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Irrigation Charges for Units in the Little Big Horn Watershed; Heading Not Shown in Text, 17 Fed. Reg. 660 (Jan. 22, 1952). Cut from the day''s issue on GovInfo (FR-1952-01-22, pages 30-30 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-10-08'
     listed: '1998-10-22'
     published: '1998-10-22'
   approval:
@@ -60,6 +61,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -179,12 +181,13 @@ versions:
       Section 9.6 arbitration binds the parties to the chosen regulatory proposal and includes a sovereign immunity
       waiver for the arbitration. The excerpts under the dispute heading include unrelated safety and employee text.'
 - id: 2016-amendment
-  label: 2016 amendment
+  label: First amendment (2016)
   event: amendment
   status: in-effect
   amends:
   - 2015-replacement
   dates:
+    approved: '2016-10-21'
     listed: '2016-10-31'
     published: '2016-10-31'
   approval:
@@ -194,7 +197,7 @@ versions:
     locator: 81 Fed. Reg. 75428 (Oct. 31, 2016)
   source: compact-ca-jackson-band-of-miwuk-indians-2016-10-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2016.10.31 Jackson Band of Miwuk Indians Gaming
       Compact.pdf

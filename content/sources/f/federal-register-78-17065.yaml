@@ -1,0 +1,55 @@
+key: federal-register-78-17065
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Colorado River Storage Project, Proposed Allocation of Peaking Power
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 93-96
+  author:
+  - literal: U.S. Department of Energy, Western Area Power Administration
+  number: FR Doc. 78-17065
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-06-22/pdf/FR-1978-06-22.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 6
+      - 22
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-06-22/pdf/FR-1978-06-22.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1978/78-17065.pdf
+  checksum: c25ba7b12812dc037c909398aeb8e15ea10104ed44408df634c096cb7fb006d3
+  media_type: application/pdf
+  bytes: 1048348
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- ak-chin-indian-community
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Colorado River Storage Project, Proposed Allocation of Peaking Power, 43 Fed. Reg. 93 (June 22, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-22, pages 117-120 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-06-22 by script; not compared with the printed page

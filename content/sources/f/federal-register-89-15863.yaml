@@ -1,0 +1,60 @@
+key: federal-register-89-15863
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Proposed Information Collection Requests
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 28461-28462
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 89-15863
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-07-06/pdf/FR-1989-07-06.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 7
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-07-06/pdf/FR-1989-07-06.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-89-15747
+- federal-register-89-15808
+- federal-register-89-15843
+file:
+  storage_key: federal-register/1989/89-15863.pdf
+  checksum: 5ee04bae1c4af35a0e18eef7fd26b04fda2fd1c0e4a2040fb321660bc008c55d
+  media_type: application/pdf
+  bytes: 543809
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- information-collection
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Proposed Information Collection Requests, 54 Fed. Reg. 28,461 (July 6, 1989). Cut from the day''s issue on GovInfo (FR-1989-07-06, pages 63-64 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-07-06 by script; not compared with the printed page

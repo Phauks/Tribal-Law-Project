@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1993-07-30'
     listed: '1993-08-18'
   approval:
     authority: secretary-of-the-interior
@@ -57,6 +58,7 @@ versions:
   supersedes:
   - 1993-original
   dates:
+    approved: '2003-01-24'
     listed: '2003-02-05'
     published: '2003-02-05'
   approval:
@@ -121,6 +123,7 @@ versions:
   amends:
   - 2003-replacement
   dates:
+    approved: '2009-02-23'
     listed: '2009-03-25'
     published: '2009-03-25'
   approval:
@@ -130,7 +133,7 @@ versions:
     locator: 74 Fed. Reg. 12889 (Mar. 25, 2009)
   source: compact-az-tohono-oodham-nation-of-arizona-2009-03-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2009.03.25_tohono_oodham_nation_tribal_state_gaming_compact.pdf
     sha256: 5bbaa878ba4f58c389af9bfcc46b80ad084626cb9239ff0e57a0f93a4417eb24
@@ -178,6 +181,7 @@ versions:
   amends:
   - 2003-replacement
   dates:
+    approved: '2017-07-07'
     listed: '2017-07-17'
     published: '2017-07-17'
   approval:
@@ -187,7 +191,7 @@ versions:
     locator: 82 Fed. Reg. 32720 (July 17, 2017)
   source: compact-az-tohono-oodham-nation-of-arizona-2017-07-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2017.07.17_tohono_o_odham_nation_tribal_state_gaming_compact.pdf
     sha256: 1e877d64a32a07163e9ffac90dc47ffdb01c821e6990634b95a2507d03bd96f7
@@ -229,6 +233,7 @@ versions:
   - 2009-amendment
   - 2017-amendment
   dates:
+    approved: '2021-05-21'
     listed: '2021-05-24'
     published: '2021-05-24'
   approval:
@@ -293,6 +298,7 @@ versions:
   amends:
   - 2021-restatement
   dates:
+    approved: '2022-06-09'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -302,7 +308,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-az-tohono-oodham-nation-of-arizona-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2022.06.14_tohono_o_odham_nation_tribal_state_gaming_compact_0.pdf
     sha256: 3960f39b9ab93b4309eb2d1fe0d05e043e8a519cad49e668b9ebdef19302ea23

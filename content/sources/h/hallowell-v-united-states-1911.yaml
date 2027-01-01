@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 221 U.S. 317 (1911). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep221/usrep221317/usrep221317.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1910-141), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- omaha-tribe-of-nebraska
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: omaha-tribe-of-nebraska
+    named_as: Omaha Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 318).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

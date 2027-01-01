@@ -24,6 +24,15 @@ export interface Account {
 export const codeLifetimeMinutes = { email: 15, invitation: 7 * 24 * 60, operator: 60 } as const;
 export type CodeOrigin = keyof typeof codeLifetimeMinutes;
 
+/**
+ * The cookie that ties a password chosen on Create an account to the browser
+ * it was chosen in. It holds the identifier of the code's row, which is
+ * random and is sent nowhere else, and lasts as long as the code. Anyone can
+ * type someone else's address on Create an account, so the password is given
+ * to the account only when the code or link is used in this same browser.
+ */
+export const newAccountCookie = '__Host-new-account';
+
 /** Wrong codes allowed before a code stops working. Six digits and five tries: 1 in 200,000. */
 export const maximumWrongAttempts = 5;
 
@@ -244,22 +253,63 @@ async function passwordGate(database: D1Database, email: string): Promise<Passwo
 async function recordWrongPassword(database: D1Database, email: string): Promise<PasswordGate> {
 	const address = cleanEmail(email);
 	const time = new Date();
+	const count = await countFailure(database, address, time);
+	if (count >= failuresBeforeOff) return { state: 'off' };
+	if (count % failuresBeforePause !== 0) return { state: 'open' };
+	return { state: 'paused', until: await pauseAfter(database, address, count, time) };
+}
+
+/** Adds one to the count of failures in a row kept under this name, and returns it. */
+async function countFailure(database: D1Database, name: string, time: Date): Promise<number> {
 	const row = await database
 		.prepare(
 			`INSERT INTO password_failures (email, consecutive, last_failed_at) VALUES (?, 1, ?)
 			 ON CONFLICT (email) DO UPDATE SET consecutive = consecutive + 1, last_failed_at = excluded.last_failed_at
 			 RETURNING consecutive`
 		)
-		.bind(address, time.toISOString())
+		.bind(name, time.toISOString())
 		.first<{ consecutive: number }>();
-	const count = row?.consecutive ?? 1;
-	if (count >= failuresBeforeOff) return { state: 'off' };
-	if (count % failuresBeforePause !== 0) return { state: 'open' };
+	return row?.consecutive ?? 1;
+}
+
+/** Pauses tries for this name, twice as long after each ten failures, and returns when the pause ends. */
+async function pauseAfter(database: D1Database, name: string, count: number, time: Date): Promise<string> {
 	const pauses = count / failuresBeforePause;
 	const pauseMinutes = Math.min(firstPauseMinutes * 2 ** (pauses - 1), longestPauseMinutes);
 	const until = new Date(time.getTime() + minutes(pauseMinutes)).toISOString();
-	await database.prepare('UPDATE password_failures SET paused_until = ? WHERE email = ?').bind(until, address).run();
-	return { state: 'paused', until };
+	await database.prepare('UPDATE password_failures SET paused_until = ? WHERE email = ?').bind(until, name).run();
+	return until;
+}
+
+/* Wrong codes at the second step ---------------------------------------- */
+
+/**
+ * Wrong second-step codes in a row are counted for the account as well as for
+ * each sign-in (src/lib/server/two-step.ts), so signing in again does not
+ * start the count over. They are kept in the same table as wrong passwords,
+ * under a name no address can have, with the same pauses, but the second step
+ * is never switched off: only its owner's app or backup codes can open it.
+ */
+const secondStepKey = (accountIdentifier: string) => `two-step:${accountIdentifier}`;
+
+/** When the second step may be tried again, or undefined when it may be tried now. */
+export async function secondStepPausedUntil(database: D1Database, accountIdentifier: string, time = Date.now()): Promise<string | undefined> {
+	const row = await database
+		.prepare('SELECT paused_until AS pausedUntil FROM password_failures WHERE email = ?')
+		.bind(secondStepKey(accountIdentifier))
+		.first<{ pausedUntil: string | null }>();
+	return row?.pausedUntil && Date.parse(row.pausedUntil) > time ? row.pausedUntil : undefined;
+}
+
+/** Counts a wrong second-step code for an account, and pauses the second step after every ten. */
+export async function recordWrongSecondStep(database: D1Database, accountIdentifier: string, time = Date.now()): Promise<void> {
+	const count = await countFailure(database, secondStepKey(accountIdentifier), new Date(time));
+	if (count % failuresBeforePause === 0) await pauseAfter(database, secondStepKey(accountIdentifier), count, new Date(time));
+}
+
+/** Clears the count after a right second-step code. */
+export async function clearWrongSecondSteps(database: D1Database, accountIdentifier: string): Promise<void> {
+	await database.prepare('DELETE FROM password_failures WHERE email = ?').bind(secondStepKey(accountIdentifier)).run();
 }
 
 /** Clears the count after a right password. */
@@ -326,6 +376,8 @@ export interface IssuedCode {
 	/** The token for the link /sign-in/link?token=… */
 	linkToken: string;
 	expiresAt: string;
+	/** The code's own row, for the browser that asked for it (newAccountCookie). */
+	identifier: string;
 }
 
 /** A password chosen on Create an account, hashed, waiting for the code that confirms the address. */
@@ -352,20 +404,32 @@ function toWaitingPassword(row: WaitingPasswordRow): WaitingPassword | undefined
 }
 
 /**
- * The password still waiting with the newest code for an address, if that code
- * was sent by Create an account and has not run out. "Send a new code" on the
- * confirm step keeps it, so the new code still makes the account with it.
+ * The password waiting with a code, for the browser it was chosen in. In any
+ * other browser it is left out, and `passwordLeftOut` says so, so the person
+ * can be asked to choose one there.
  */
-export async function waitingPasswordFor(database: D1Database, email: string): Promise<WaitingPassword | undefined> {
+function chosenPassword(row: { identifier: string } & WaitingPasswordRow, chosenHere: string | undefined): { newPassword?: WaitingPassword; passwordLeftOut?: true } {
+	const newPassword = toWaitingPassword(row);
+	if (!newPassword) return {};
+	return chosenHere && sameHash(chosenHere, row.identifier) ? { newPassword } : { passwordLeftOut: true };
+}
+
+/**
+ * The password still waiting with the newest code for an address, if that code
+ * was sent by Create an account in this browser (newAccountCookie) and has not
+ * run out. "Send a new code" on the confirm step keeps it, so the new code
+ * still makes the account with it.
+ */
+export async function waitingPasswordFor(database: D1Database, email: string, chosenHere: string | undefined): Promise<WaitingPassword | undefined> {
 	const row = await database
 		.prepare(
-			`SELECT expires_at AS expiresAt, ${waitingPasswordColumns}
+			`SELECT identifier, expires_at AS expiresAt, ${waitingPasswordColumns}
 			 FROM sign_in_codes WHERE email = ? AND origin = 'email' ORDER BY created_at DESC LIMIT 1`
 		)
 		.bind(cleanEmail(email))
-		.first<{ expiresAt: string } & WaitingPasswordRow>();
+		.first<{ identifier: string; expiresAt: string } & WaitingPasswordRow>();
 	if (!row || row.expiresAt < now()) return undefined;
-	return toWaitingPassword(row);
+	return chosenPassword(row, chosenHere).newPassword;
 }
 
 /** Hashes a password chosen on Create an account, to keep with its code until the code is used. */
@@ -388,6 +452,7 @@ export async function issueCode(
 	newPassword?: WaitingPassword
 ): Promise<IssuedCode> {
 	const address = cleanEmail(email);
+	const identifier = newIdentifier();
 	const code = origin === 'email' ? randomCode() : undefined;
 	const linkToken = randomToken();
 	const created = new Date();
@@ -403,7 +468,7 @@ export async function issueCode(
 				 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 			)
 			.bind(
-				newIdentifier(),
+				identifier,
 				address,
 				code ? await sha256Hex(`${address.toLocaleLowerCase('en-US')}:${code}`) : null,
 				await sha256Hex(linkToken),
@@ -417,39 +482,46 @@ export async function issueCode(
 				newPassword?.keyed ? 1 : 0
 			)
 	]);
-	return { code, linkToken, expiresAt };
+	return { code, linkToken, expiresAt, identifier };
 }
 
 export type CodeResult =
-	| { outcome: 'accepted'; email: string; newPassword?: WaitingPassword }
+	| { outcome: 'accepted'; email: string; newPassword?: WaitingPassword; passwordLeftOut?: true }
 	| { outcome: 'wrong' | 'expired' | 'too-many' };
 
-/** Checks a six-digit code typed for an address. A right code works once. */
-export async function useCode(database: D1Database, email: string, code: string): Promise<CodeResult> {
+/**
+ * Checks a six-digit code typed for an address. A right code works once.
+ * `chosenHere` is this browser's newAccountCookie, which decides whether a
+ * password chosen on Create an account comes with it.
+ */
+export async function useCode(database: D1Database, email: string, code: string, chosenHere?: string): Promise<CodeResult> {
 	const address = cleanEmail(email);
 	const row = await database
 		.prepare(
-			`SELECT identifier, code_hash AS codeHash, wrong_attempts AS wrongAttempts, expires_at AS expiresAt, ${waitingPasswordColumns}
+			`SELECT identifier, code_hash AS codeHash, expires_at AS expiresAt, ${waitingPasswordColumns}
 			 FROM sign_in_codes WHERE email = ? AND origin = 'email' ORDER BY created_at DESC LIMIT 1`
 		)
 		.bind(address)
-		.first<{ identifier: string; codeHash: string; wrongAttempts: number; expiresAt: string } & WaitingPasswordRow>();
+		.first<{ identifier: string; codeHash: string; expiresAt: string } & WaitingPasswordRow>();
 	if (!row || row.expiresAt < now()) return { outcome: 'expired' };
-	if (row.wrongAttempts >= maximumWrongAttempts) return { outcome: 'too-many' };
+	// The try is counted before the code is checked, so tries sent at the same
+	// moment cannot share one count.
+	const counted = await database
+		.prepare(
+			`UPDATE sign_in_codes SET wrong_attempts = wrong_attempts + 1
+			 WHERE identifier = ? AND wrong_attempts < ? RETURNING wrong_attempts AS attempts`
+		)
+		.bind(row.identifier, maximumWrongAttempts)
+		.first<{ attempts: number }>();
+	if (!counted) return { outcome: 'too-many' };
 	const typed = code.replace(/\s+/g, '');
 	const hash = await sha256Hex(`${address.toLocaleLowerCase('en-US')}:${typed}`);
-	if (!sameHash(hash, row.codeHash)) {
-		await database
-			.prepare('UPDATE sign_in_codes SET wrong_attempts = wrong_attempts + 1 WHERE identifier = ?')
-			.bind(row.identifier)
-			.run();
-		return { outcome: row.wrongAttempts + 1 >= maximumWrongAttempts ? 'too-many' : 'wrong' };
-	}
+	if (!sameHash(hash, row.codeHash)) return { outcome: counted.attempts >= maximumWrongAttempts ? 'too-many' : 'wrong' };
 	// Deleting the row is what makes the code single-use: if two requests race,
 	// only the one whose delete removes the row signs in.
 	const { meta } = await database.prepare('DELETE FROM sign_in_codes WHERE identifier = ?').bind(row.identifier).run();
 	if (meta.changes !== 1) return { outcome: 'expired' };
-	return { outcome: 'accepted', email: address, newPassword: toWaitingPassword(row) };
+	return { outcome: 'accepted', email: address, ...chosenPassword(row, chosenHere) };
 }
 
 /**
@@ -469,10 +541,10 @@ export async function adoptWaitingPassword(database: D1Database, accountIdentifi
 	return meta.changes === 1;
 }
 
-export type LinkResult = { outcome: 'accepted'; email: string; origin: CodeOrigin; newPassword?: WaitingPassword } | { outcome: 'expired' };
+export type LinkResult = { outcome: 'accepted'; email: string; origin: CodeOrigin; newPassword?: WaitingPassword; passwordLeftOut?: true } | { outcome: 'expired' };
 
-/** The address a sign-in link was made for, if it still works. A link works once. */
-export async function useLink(database: D1Database, token: string): Promise<LinkResult> {
+/** The address a sign-in link was made for, if it still works. A link works once. `chosenHere` is as for useCode. */
+export async function useLink(database: D1Database, token: string, chosenHere?: string): Promise<LinkResult> {
 	if (!token || token.length > 100) return { outcome: 'expired' };
 	const row = await database
 		.prepare(
@@ -484,7 +556,7 @@ export async function useLink(database: D1Database, token: string): Promise<Link
 	if (!row || row.expiresAt < now()) return { outcome: 'expired' };
 	const { meta } = await database.prepare('DELETE FROM sign_in_codes WHERE identifier = ?').bind(row.identifier).run();
 	if (meta.changes !== 1) return { outcome: 'expired' };
-	return { outcome: 'accepted', email: row.email, origin: row.origin, newPassword: toWaitingPassword(row) };
+	return { outcome: 'accepted', email: row.email, origin: row.origin, ...chosenPassword(row, chosenHere) };
 }
 
 /** Whether a link token still works, without using it up (for the confirmation page). */

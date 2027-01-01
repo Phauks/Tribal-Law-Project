@@ -675,8 +675,8 @@ dispute_resolution: {}
 gaming:
   compacts:
   - state: NV
-    status: approved
-    approved: '2004-07-16'
+    status: deemed-approved
+    approved: '2004-05-06'
     federal_register_citation: 69 FR 42764
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -684,14 +684,16 @@ gaming:
     as_of: '2004-07-16'
     locator: result page 25 (?page=25), row 15
     note: 'Listed as: "Washoe Tribe of Nevada & California Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Washoe Tribe of Nevada & California (Carson Colony, Dresslerville Colony, Woodfords
-      Community, Stewart Community, & Washoe Ranches)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2004.07.16_washoe_tribe_tribal_state_gaming_compact.pdf.
+      Tribe column: "Washoe Tribe of Nevada & California (Carson Colony, Dresslerville Colony, Woodfords Community,
+      Stewart Community, & Washoe Ranches)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2004.07.16_washoe_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2004/07/16/04-16199/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)), as of May 6, 2004. Its
+      letter saying so is dated Sept. 28, 2004. (source compact-nv-washoe-tribe-of-nevada-and-california-2004-07-16)'
   - state: NV
     status: approved
-    approved: '2018-01-18'
+    approved: '2017-12-27'
     federal_register_citation: 83 FR 2667
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -699,14 +701,15 @@ gaming:
     as_of: '2018-01-18'
     locator: result page 25 (?page=25), row 16
     note: 'Listed as: "Washoe Tribe of Nevada & California Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Washoe Tribe of Nevada & California (Carson Colony, Dresslerville Colony, Woodfords
-      Community, Stewart Community, & Washoe Ranches)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.01.18%20Washoe%20Tribal%20State%20Compact.pdf.
+      Tribe column: "Washoe Tribe of Nevada & California (Carson Colony, Dresslerville Colony, Woodfords Community,
+      Stewart Community, & Washoe Ranches)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.01.18%20Washoe%20Tribal%20State%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/01/18/2018-00793/indian-gaming-approval-of-an-amendment-to-a-tribal-state-class-iii-gaming-compact-in-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 27, 2017. (source compact-nv-washoe-tribe-of-nevada-and-california-2018)'
   - state: NV
     status: approved
-    approved: '2018-01-18'
+    approved: '2017-12-27'
     dispute_resolution_summary: A party alleging substantial default gives written notice with 90 days
       to cure, the parties then meet within 30 days, and unresolved disputes may be brought in federal
       court with venue in Washoe County for declaratory or injunctive relief only under a limited waiver
@@ -751,8 +754,7 @@ jurisdiction:
   verification: bulk-import
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by state named in the nation's official name
-    in the 2026 list (multi-state nation), so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by state named in the nation's official name in the 2026 list (multi-state nation), so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: public-law-280
   value: retroceded
   detail: Interior accepted Nevada's offer to retrocede all civil and criminal jurisdiction acquired under
@@ -762,6 +764,7 @@ jurisdiction:
   confidence: medium
   verification: read-in-full
   as_of: '1975-07-01'
+  locator: 40 FR at 27501
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

@@ -6,6 +6,7 @@
 
 <svelte:head>
 	<title>Changelog · Tribal Law Project</title>
+	<meta name="description" content="What changed in each version of the content, the website and the print edition." />
 </svelte:head>
 
 <div class="reading">

@@ -2,11 +2,13 @@ key: federal-register-80-38496
 kind: federal-register-notice
 citation:
   type: legislation
-  title: V o l. 4 5 , N o . 2 4 1 / Friday , December Cancellation of Probate Fees
+  title: Cancellation of Probate Fees
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: '81890'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 80-38496
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-12-12/pdf/FR-1980-12-12.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-12/pdf/FR-1980-12-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-80-38591
-- federal-register-80-38612
 file:
   storage_key: federal-register/1980/80-38496.pdf
   checksum: aad055a8b2cc5104b2f61350c7bf9a58068022c0f19d1a7fb58e3256a514a50f
@@ -37,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: V o l. 4 5 , N o . 2 4 1 / Friday , December Cancellation of Probate Fees, 45 Fed. Reg. 81,890 (Dec. 12, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-12, pages 176-176 of the scan), kept because it is about Indians or tribes (heading: fees on Indian trust and restricted). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Cancellation of Probate Fees, 45 Fed. Reg. 81,890 (Dec. 12, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-12, pages 176-176 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

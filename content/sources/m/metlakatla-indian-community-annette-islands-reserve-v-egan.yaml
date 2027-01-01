@@ -222,15 +222,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 369 U.S. 45 (1962). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep369/usrep369045/usrep369045.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1961-041), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [environment, land, jurisdiction]
 tribes:
 - metlakatla-indian-community-annette-island-reserve
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: metlakatla-indian-community-annette-island-reserve
     named_as: Metlakatla Indian Community
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 46).
+  not_linked:
+  - named_as: Kake and Angoon (other Indians involved in the companion case)
+    reason: Their appeal was decided the same day in a separate opinion, Organized Village of Kake v. Egan, 369 U.S. 60.
+  - named_as: Tribes named in the list of reservation statutes and treaties (p. 52)
+    reason: Named only as examples of how other reservations were set apart.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

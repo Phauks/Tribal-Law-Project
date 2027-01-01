@@ -60,7 +60,7 @@
 {#if followable}
 	<button
 		bind:this={button}
-		class="icon-button needs-scripts"
+		class="icon-button masthead-button needs-scripts"
 		type="button"
 		aria-pressed={answer?.signedIn ? pressed : undefined}
 		aria-label="Follow this page"
@@ -68,7 +68,8 @@
 		disabled={busy}
 		onclick={toggle}
 	>
-		{#if pressed}<BellRing size={24} />{:else}<Bell size={24} />{/if}
+		{#if pressed}<BellRing size={20} strokeWidth={1.75} />{:else}<Bell size={20} strokeWidth={1.75} />{/if}
+		<span class="masthead-button-name" aria-hidden="true">Follow this page</span>
 	</button>
 	<span class="visually-hidden" role="status">{message}</span>
 

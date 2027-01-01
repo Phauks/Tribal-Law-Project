@@ -108,10 +108,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 94 U.S. 614 (1877). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep094/usrep094614/usrep094614.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1876-213), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, government]
+tribes:
+- pueblo-of-taos
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pueblo-of-taos
+    named_as: pueblo of Taos
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 615). The penalty was sought for settling on Taos land; the Pueblo is not a party.
+  not_linked:
+  - named_as: Senecas or Oneidas of New York
+    reason: Named only as examples of peoples the 1834 act would not reach.
+  - named_as: Apaches, Comanches, Navajoes
+    reason: Named only in contrast to the Pueblo people; no land or right of theirs was at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

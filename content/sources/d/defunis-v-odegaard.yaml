@@ -170,6 +170,11 @@ argument_timing:
     checksum: 96a8a826962efee3b245c62f94e2e63bda4175a9a819e8b4cf97124d5096dfc5
     media_type: application/json
     bytes: 87486
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep416/usrep416312/usrep416312.pdf
+  checksum: b4a92f266064dd65dbf3fbb24add418c48fa83f8e1ad46ddf020b394d4da68e1
+  media_type: application/pdf
+  bytes: 1230384
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -178,10 +183,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 416 U.S. 312 (1974). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep416/usrep416312/usrep416312.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1973-092), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Yakimas, Muckleshoot Tribe, Nez Perce
+    reason: Named only in Justice Douglas's dissent (pp. 334-335) as examples of Native cultures and leaders. The case is about law school admissions, not about any nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

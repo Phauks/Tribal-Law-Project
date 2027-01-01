@@ -1,0 +1,57 @@
+key: federal-register-58-8602
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Donation of Food Commodities for Use in United States, 7 C.F.R. Part 503
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '23'
+  page: 7982-7986
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Marketing Service
+  number: FR Doc. 58-8602
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1958-10-16/pdf/FR-1958-10-16.pdf
+  issued:
+    date-parts:
+    - - 1958
+      - 10
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1958-10-16/pdf/FR-1958-10-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-58-8603
+file:
+  storage_key: federal-register/1958/58-8602.pdf
+  checksum: 725cb7aa4f4d0225c4ac3b0e4f0906a654ba17ad7ed9a80e11d11dbd8e0b5bae
+  media_type: application/pdf
+  bytes: 1219412
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Donation of Food Commodities for Use in United States, 7 C.F.R. Part 503, 23 Fed. Reg. 7982 (Oct. 16, 1958). Cut from the day''s issue on GovInfo (FR-1958-10-16, pages 3-8 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1958-10-16 by script; not compared with the printed page

@@ -1,0 +1,60 @@
+key: federal-register-1959-page-394-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Roadless and Wild Areas on Indian Reservations, Exclusion of Black River Area, 25 C.F.R. Part 163
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: 394-395
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-01-16/pdf/FR-1959-01-16.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 1
+      - 16
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-01-16/pdf/FR-1959-01-16.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-59-403
+file:
+  storage_key: federal-register/1959/page-394-again.pdf
+  checksum: 2e54cdebd07c3dbc017e4ba171bfae412407ec270f0f9b0f5c3c9517e62707dd
+  media_type: application/pdf
+  bytes: 534155
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- roads-and-rights-of-way
+- environmental-review
+subjects:
+- environment
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Roadless and Wild Areas on Indian Reservations, Exclusion of Black River Area, 25 C.F.R. Part 163, 24 Fed. Reg. 394 (Jan. 16, 1959). Cut from the day''s issue on GovInfo (FR-1959-01-16, pages 12-13 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-01-16 by script; not compared with the printed page

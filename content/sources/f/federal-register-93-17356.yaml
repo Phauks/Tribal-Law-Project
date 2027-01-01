@@ -2,11 +2,13 @@ key: federal-register-93-17356
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Animal and Plant Health Inspection Service
+  title: Nondiscrimination on the Basis of Age in Programs or Activities Receiving Federal Financial Assistance, 34 C.F.R. Part 110
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 40189-40235
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 93-17356
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-07-27/pdf/FR-1993-07-27.pdf
@@ -36,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Animal and Plant Health Inspection Service, 58 Fed. Reg. 40,189 (July 27, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-27, pages 169-215 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Nondiscrimination on the Basis of Age in Programs or Activities Receiving Federal Financial Assistance, 34 C.F.R. Part 110, 58 Fed. Reg. 40,189 (July 27, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-27, pages 169-215 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

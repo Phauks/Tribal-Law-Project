@@ -37,7 +37,7 @@ NCAI: "By the new millennium, tribal governments made substantial gains in self-
 ## Sovereign Immunity
 
 ::: analysis Sovereign immunity cases (1991 to 2023)
-From 1991 to 2023 the Supreme Court repeatedly held that a nation is immune from suit unless Congress or the nation waives immunity, including for commercial conduct, and that an arbitration clause can be such a waiver.
+From 1991 to 2023 the Supreme Court repeatedly held that a nation is immune from suit unless Congress authorizes the suit or the nation waives immunity, including for commercial conduct, and that an arbitration clause can be such a waiver.
 :::
 
 :::: case oklahoma-tax-commission-v-citizen-band-potawatomi-indian-tribe
@@ -119,10 +119,10 @@ From 1991 to 2023 the Supreme Court repeatedly held that a nation is immune from
 :::: case teague-v-bad-river-band-2003
 ::::
 
-**Enforcement under federal law today.** Federal statutes require full faith and credit for Tribal orders in three areas: child custody (the Indian Child Welfare Act), protection orders and child support [@indian-child-welfare-act-1978; @usc-18-2265; @usc-28-1738b].
+**Enforcement under federal law today.** Federal statutes require full faith and credit for Tribal orders in named areas. The best known are Indian child custody proceedings under the Indian Child Welfare Act, protection orders and child support [@usc-25-1911, (d); @usc-18-2265, (a); @usc-28-1738b, (a)]. Others cover Tribal court judgments on forest trespass and agricultural trespass (25 U.S.C. §§ 3106(c), 3713(c)). In Maine, the Passamaquoddy Tribe, the Penobscot Nation and the State must give full faith and credit to each other's judicial proceedings [@public-law-96-420].
 
 ::: analysis Full faith and credit for Tribal orders
-Outside those three areas, recognition depends on comity and on state rules.
+Outside those areas, recognition depends on comity and on state rules.
 :::
 
 ## Children and Families

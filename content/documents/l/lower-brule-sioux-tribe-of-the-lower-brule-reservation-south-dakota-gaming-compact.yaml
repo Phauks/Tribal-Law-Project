@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1991-09-04'
     listed: '1991-09-17'
   approval:
     authority: secretary-of-the-interior
@@ -46,7 +47,7 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
 - id: 1992-amendment
-  label: 1992 amendment
+  label: Amendment I (1992)
   event: amendment
   status: superseded
   amends:
@@ -58,7 +59,7 @@ versions:
     action: approved
   source: compact-sd-lower-brule-sioux-tribe-of-the-lower-brule-reservation-1992-04-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 1992.04.14 Lower Brule Sioux Tribe Tribal
       State Gaming Compact.pdf
@@ -81,6 +82,7 @@ versions:
   - 1991-original
   - 1992-amendment
   dates:
+    approved: '2001-01-03'
     listed: '2001-01-17'
     published: '2001-01-17'
   approval:
@@ -126,6 +128,7 @@ versions:
   amends:
   - 2001-replacement
   dates:
+    approved: '2002-05-01'
     listed: '2002-05-31'
     published: '2002-05-31'
   approval:
@@ -135,7 +138,7 @@ versions:
     locator: 67 Fed. Reg. 38144 (May 31, 2002)
   source: compact-sd-lower-brule-sioux-tribe-of-the-lower-brule-reservation-2002-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2002.05.31 Lower Brule Sioux Tribe Tribal
       State Gaming Compact.pdf

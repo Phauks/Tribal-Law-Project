@@ -47,3 +47,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216150019/https://pojoaque.org/wp-content/uploads/2026/11/2026-11-13-POP-LOC_fINAL.pdf
+  captured: '2026-12-16'

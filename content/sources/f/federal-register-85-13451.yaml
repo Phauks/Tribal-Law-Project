@@ -2,11 +2,13 @@ key: federal-register-85-13451
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 50 ÇFR Part 20 Migratory Bird Hun tin g ; Supplemental Proposals for Migratory Gam eB ird Hunting Regula tio n s
+  title: Supplemental Proposals for Migratory Game Bird Hunting Regulations, 50 C.F.R. Part 20
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 23459-23470
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 85-13451
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1985-06-04/pdf/FR-1985-06-04.pdf
@@ -34,13 +36,30 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- navajo-nation
+- penobscot-nation
+- minnesota-chippewa-tribe
+- grand-portage-band
+- leech-lake-band
+- mille-lacs-band
+- white-earth-band
+topics:
+- hunting-and-wildlife
+- reservations
+subjects:
+- jurisdiction
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 50 ÇFR Part 20 Migratory Bird Hun tin g ; Supplemental Proposals for Migratory Gam eB ird Hunting Regula tio n s, 50 Fed. Reg. 23,459 (June 4, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-04, pages 75-86 of the scan), kept because it is about Indians or tribes (names Indians or tribes 113 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Supplemental Proposals for Migratory Game Bird Hunting Regulations, 50 C.F.R. Part 20, 50 Fed. Reg. 23,459 (June 4, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-04, pages 75-86 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

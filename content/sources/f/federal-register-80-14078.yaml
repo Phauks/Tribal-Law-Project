@@ -2,7 +2,7 @@ key: federal-register-80-14078
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Community Development Block Grants for Indian Tribes and Alaska Natives
+  title: Community Development Block Grants for Indian Tribes and Alaska Natives, 24 C.F.R. Part 571
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
@@ -30,7 +30,6 @@ shares_link_with:
 - federal-register-80-14256
 - federal-register-80-14273
 - federal-register-80-14288
-- federal-register-80-14439
 file:
   storage_key: federal-register/1980/80-14078.pdf
   checksum: fedc5d2a65f619597418180e401b756bd924840a1418394359b17eb9b9b70ad1
@@ -43,13 +42,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Community Development Block Grants for Indian Tribes and Alaska Natives, 45 Fed. Reg. 30,455 (May 8, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-08, pages 49-50 of the scan), kept because it is about Indians or tribes (heading: for Indian Tribes and Alaska Natives). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Development Block Grants for Indian Tribes and Alaska Natives, 24 C.F.R. Part 571, 45 Fed. Reg. 30,455 (May 8, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-08, pages 49-50 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-84-6324
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Environmental Protection Regulations for Domestic Licensing and Related Regulatory Functions and Related Conforming Amendments; Final Rule NUCLEAR REGULATORY
+  title: Environmental Protection Regulations for Domestic Licensing and Related Regulatory Functions and Related Conforming Amendments, 10 C.F.R. Part 51
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 9349-2
+  author:
+  - literal: U.S. Nuclear Regulatory Commission
   number: FR Doc. 84-6324
   URL: https://www.govinfo.gov/content/pkg/FR-1984-03-12/pdf/FR-1984-03-12.pdf
   issued:
@@ -33,13 +35,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- tribal-government
+- reservations
+subjects:
+- environment
+- government
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Protection Regulations for Domestic Licensing and Related Regulatory Functions and Related Conforming Amendments; Final Rule NUCLEAR REGULATORY, 49 Fed. Reg. 9349 (Mar. 12, 1984). Cut from the day''s issue on GovInfo (FR-1984-03-12, pages 195-252 of the scan), kept because it is about Indians or tribes (names Indians or tribes 36 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Environmental Protection Regulations for Domestic Licensing and Related Regulatory Functions and Related Conforming Amendments, 10 C.F.R. Part 51, 49 Fed. Reg. 9349 (Mar. 12, 1984). Cut from the day''s issue on GovInfo (FR-1984-03-12, pages 195-252 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

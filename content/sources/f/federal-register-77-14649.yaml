@@ -2,11 +2,13 @@ key: federal-register-77-14649
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ALASKA Alaska Native Claims Selection OnD ecem ber 17, 1974, Knik atn u , Inc
+  title: Alaska Native Claims Selection
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 26473-26475
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 77-14649
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-05-24/pdf/FR-1977-05-24.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-77-14751
 - federal-register-77-14846
-- federal-register-77-14991
 file:
   storage_key: federal-register/1977/77-14649.pdf
   checksum: 974f812799ac8ce4b30c29d0126f88eb4296952615fe39cd8275a39c0dc7ac4b
@@ -38,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ALASKA Alaska Native Claims Selection OnD ecem ber 17, 1974, Knik atn u , Inc, 42 Fed. Reg. 26,473 (May 24, 1977). Cut from the day''s issue on GovInfo (FR-1977-05-24, pages 79-81 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 42 Fed. Reg. 26,473 (May 24, 1977). Cut from the day''s issue on GovInfo (FR-1977-05-24, pages 79-81 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -8,7 +8,7 @@ citation:
   volume: '50'
   page: 17365-17382
   author:
-  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 85-6368
   URL: https://www.govinfo.gov/content/pkg/FR-1985-04-29/pdf/FR-1985-04-29.pdf
   issued:
@@ -41,13 +41,41 @@ jurisdictions:
 - level: federal
 tribes:
 - the-osage-nation
+- pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- pribilof-islands-aleut-communities-of-st-paul-and-st-george-islands
+- rincon-band-of-luiseno-indians
+- san-pasqual-band-of-diegueno-mission-indians-of-california
+- grand-river-band-of-ottawa-indians
+- eastern-band-of-cherokee-indians
+- navajo-nation
+- hopi-tribe-of-arizona
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-seminole-nation-of-oklahoma
+topics:
+- education
+- judgment-funds
+- law-enforcement
+- land-sales-and-leases
+subjects:
+- land
+- trust
+- criminal
+- family
+- tribal-courts
+- government
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Current and Projected Rulemakings, 50 Fed. Reg. 17,365 (Apr. 29, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-29, pages 393-410 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Current and Projected Rulemakings, 50 Fed. Reg. 17,365 (Apr. 29, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-29, pages 393-410 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-78-28742
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 201— TUESDAY, OCTOBER 17, 1978 \
+  title: Special Supplemental Food Programs for Women, Infants, and Children (WIC), Program and Administrative Funding Formulas
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 47758-47764
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
   number: FR Doc. 78-28742
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-10-17/pdf/FR-1978-10-17.pdf
@@ -24,8 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1978-10-17/pdf/FR-1978-10-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-78-29122
-- federal-register-78-29221
-- federal-register-78-29251
 file:
   storage_key: federal-register/1978/78-28742.pdf
   checksum: f82c6cfcaae19c7505a82bbfb0bdb668aeddcee7f1f21e9ac85d44beacb84760
@@ -38,13 +38,35 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- seneca-nation-of-indians
+- seminole-tribe-of-florida
+- mississippi-band-of-choctaw-indians
+- eastern-band-of-cherokee-indians
+- pueblo-of-acoma
+- pueblo-of-isleta
+- santo-domingo-pueblo
+- the-choctaw-nation-of-oklahoma
+- cherokee-nation
+- the-chickasaw-nation
+- tonkawa-tribe-of-indians-of-oklahoma
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- ute-mountain-ute-tribe
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+topics:
+- appropriations-and-grants
+- health
+- statistics
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 201— TUESDAY, OCTOBER 17, 1978 \, 43 Fed. Reg. 47,758 (Oct. 17, 1978). Cut from the day''s issue on GovInfo (FR-1978-10-17, pages 62-68 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Special Supplemental Food Programs for Women, Infants, and Children (WIC), Program and Administrative Funding Formulas, 43 Fed. Reg. 47,758 (Oct. 17, 1978). Cut from the day''s issue on GovInfo (FR-1978-10-17, pages 62-68 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

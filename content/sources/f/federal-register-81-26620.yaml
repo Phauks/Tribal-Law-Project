@@ -2,11 +2,13 @@ key: federal-register-81-26620
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Notice to Lessees and Operators of Onshore Federal and Indian Oil and Gas Leases; Removal of Crude Oil by Means Other Than an Approved Lease Automatic Custody Transfer System
+  title: Removal of Crude Oil From Federal and Indian Leases by Means Other Than an Approved Lease Automatic Custody Transfer System
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: '45695'
+  author:
+  - literal: U.S. Department of the Interior, Geological Survey
   number: FR Doc. 81-26620
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-09-14/pdf/FR-1981-09-14.pdf
@@ -38,13 +40,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- oil-and-gas
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Notice to Lessees and Operators of Onshore Federal and Indian Oil and Gas Leases; Removal of Crude Oil by Means Other Than an Approved Lease Automatic Custody Transfer System, 46 Fed. Reg. 45,695 (Sept. 14, 1981). Cut from the day''s issue on GovInfo (FR-1981-09-14, pages 111-111 of the scan), kept because it is about Indians or tribes (heading: Onshore Federal and Indian Oil and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Removal of Crude Oil From Federal and Indian Leases by Means Other Than an Approved Lease Automatic Custody Transfer System, 46 Fed. Reg. 45,695 (Sept. 14, 1981). Cut from the day''s issue on GovInfo (FR-1981-09-14, pages 111-111 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

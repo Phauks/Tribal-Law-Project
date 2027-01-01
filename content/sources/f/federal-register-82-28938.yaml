@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1982-10-21/pdf/FR-1982-10-21.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-82-29009
 file:
   storage_key: federal-register/1982/82-28938.pdf
   checksum: c289c5123a4758fb73f14b645533cc80bdbc959963243bb5b6565a44f70feaed
@@ -38,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- spirit-lake-tribe
+topics:
+- reservations
+- land-sales-and-leases
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Devils Lake Sioux Tribe; Fort Totten Indian Reservation, North Dakota; Transfer of Federally Owned Lands, 47 Fed. Reg. 46,888 (Oct. 21, 1982). Cut from the day''s issue on GovInfo (FR-1982-10-21, pages 60-61 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Devils Lake Sioux Tribe; Fort Totten Indian Reservation, North Dakota; Transfer of Federally Owned Lands, 47 Fed. Reg. 46,888 (Oct. 21, 1982). Cut from the day''s issue on GovInfo (FR-1982-10-21, pages 60-61 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

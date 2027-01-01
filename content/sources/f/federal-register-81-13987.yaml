@@ -1,0 +1,63 @@
+key: federal-register-81-13987
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska; Withdrawal of Lands for Selection by Arctic Slope Regional Corporation, 43 CFR Public Land Order 5860
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 25619-25620
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 81-13987
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-05-08/pdf/FR-1981-05-08.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 5
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-05-08/pdf/FR-1981-05-08.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-81-13543
+- federal-register-81-13868
+- federal-register-81-13961
+- federal-register-81-13988
+file:
+  storage_key: federal-register/1981/81-13987.pdf
+  checksum: 5a7fa68a39ae940b8686e0806bc15a335bb5f07df7ebabbfa770cf5f27fad321
+  media_type: application/pdf
+  bytes: 372912
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska; Withdrawal of Lands for Selection by Arctic Slope Regional Corporation, 43 CFR Public Land Order 5860, 46 Fed. Reg. 25,619 (May 8, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-08, pages 33-34 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-05-08 by script; not compared with the printed page

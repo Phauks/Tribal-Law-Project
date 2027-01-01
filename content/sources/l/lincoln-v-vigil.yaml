@@ -160,10 +160,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 508 U.S. 182 (1993). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep508/usrep508182/usrep508182.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1992-076), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, government]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Navajo and Hopi Reservations
+    reason: The program that ended also served children there, but the opinion does not say which nations the children who sued belong to, and no nation or reservation is at issue (pp. 186, 188).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

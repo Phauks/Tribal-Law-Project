@@ -10,6 +10,13 @@ names:
     as_of: '2026-01-30'
     locator: 91 Fed. Reg. 4105
     note: Listed in the notice as a previous name.
+  - name: San Manual Band of Serrano Mission Indians of the San Manual Reservation
+    source: bia-recognized-entities-2021-01-29
+    confidence: high
+    verification: bulk-import
+    as_of: '2021-01-29'
+    locator: 86 Fed. Reg. 7557
+    note: An earlier name, printed in the federal lists from 1980 to 2021.
   self_designation:
   - name: Yuhaaviatam
     language_tag: ser
@@ -286,7 +293,6 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2008-01-18'
     federal_register_citation: 73 FR 3480
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -294,14 +300,16 @@ gaming:
     as_of: '2008-01-18'
     locator: result page 10 (?page=10), row 24
     note: 'Listed as: "San Manuel Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of
-      Mission Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.01.18_san_manuel_band_of_mission_indians_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2008/01/18/E8-894/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      list''s Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of Mission
+      Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.01.18_san_manuel_band_of_mission_indians_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2008/01/18/E8-894/indian-gaming. Name
+      matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). (source compact-ca-yuhaaviatam-of-san-manuel-nation-2008-01-18)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -309,14 +317,14 @@ gaming:
     as_of: '2000-05-16'
     locator: result page 10 (?page=10), row 25
     note: 'Listed as: "San Manuel Band of Mission Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of Mission
-      Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20San%20Manuel%20Band%20of%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
+      Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of Mission Indians,
+      California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20San%20Manuel%20Band%20of%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on May 5, 2000. (source compact-ca-yuhaaviatam-of-san-manuel-nation-2000-05-16)'
   - state: CA
     status: deemed-approved
-    approved: '2018-01-22'
     federal_register_citation: 83 FR 3015
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -324,14 +332,15 @@ gaming:
     as_of: '2018-01-22'
     locator: result page 11 (?page=11), row 1
     note: 'Listed as: "San Manuel Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of
-      Mission Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.01.22_san_manuel_band_and_state_of_california_tribal_state_compact.pdf.
+      list''s Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of Mission
+      Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.01.22_san_manuel_band_and_state_of_california_tribal_state_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/01/22/2018-01058/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). Its letter saying so is dated Dec. 15, 2017. (source compact-ca-yuhaaviatam-of-san-manuel-nation-2018-01-22)'
   - state: CA
     status: deemed-approved
-    approved: '2017-04-10'
     federal_register_citation: 82 FR 17277
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -339,11 +348,13 @@ gaming:
     as_of: '2017-04-10'
     locator: result page 11 (?page=11), row 2
     note: 'Listed as: "San Manuel Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of
-      Mission Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2017.04.10_san_manuel_band_of_mission_indians_tribal_state_gaming_compact.pdf.
+      list''s Tribe column: "Yuhaaviatam of San Manuel Nation (previously listed as San Manuel Band of Mission
+      Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2017.04.10_san_manuel_band_of_mission_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2017/04/10/2017-07190/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-california.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). (source compact-ca-yuhaaviatam-of-san-manuel-nation-2017-04-10)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -477,8 +488,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

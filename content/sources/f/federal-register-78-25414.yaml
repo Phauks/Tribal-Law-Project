@@ -2,11 +2,13 @@ key: federal-register-78-25414
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PAPAGO TRIBAL UTILITY AUTH ORITY AND AR IZO N A ELECTRIC POW ER COO PERATIVE, IN C v. ARIZONA PUBLIC SERVICE C O . Notice o f Certification o f Proposed Stipulation and Settlement
+  title: Papago Tribal Utility Authority and Arizona Electric Power Cooperative v. Arizona Public Service Co., Notice of Certification of Proposed Stipulation and Settlement
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: '40303'
+  author:
+  - literal: Federal Power Commission
   number: FR Doc. 78-25414
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-09-11/pdf/FR-1978-09-11.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- taxation
+subjects:
+- taxation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PAPAGO TRIBAL UTILITY AUTH ORITY AND AR IZO N A ELECTRIC POW ER COO PERATIVE, IN C v. ARIZONA PUBLIC SERVICE C O . Notice o f Certification o f Proposed Stipulation and Settlement, 43 Fed. Reg. 40,303 (Sept. 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-11, pages 117-117 of the scan), kept because it is about Indians or tribes (heading: P A P A G O TRIBAL UTILITY AUTH ORITY A N D). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Papago Tribal Utility Authority and Arizona Electric Power Cooperative v. Arizona Public Service Co., Notice of Certification of Proposed Stipulation and Settlement, 43 Fed. Reg. 40,303 (Sept. 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-11, pages 117-117 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

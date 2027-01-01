@@ -2,11 +2,13 @@ key: federal-register-93-563
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Shelter Plus Care Program; Final Rule URBAN D EV ELO PM EN TO ffice of the A ssistan t Secretary for Com m unity Planning and
+  title: Shelter Plus Care Program, 24 C.F.R. Part 582
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 13882-13902
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Community Planning and Development
   number: FR Doc. 93-563
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1993-03-15/pdf/FR-1993-03-15.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-93-5689
 - federal-register-93-5690
-- federal-register-93-5799
 file:
   storage_key: federal-register/1993/93-563.pdf
   checksum: 7587d87a13f1e24fe456d243d18b1dee48f5dbef958186d9833c5f3ef580fdfd
@@ -38,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Shelter Plus Care Program; Final Rule URBAN D EV ELO PM EN TO ffice of the A ssistan t Secretary for Com m unity Planning and, 58 Fed. Reg. 13,882 (Mar. 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-15, pages 196-216 of the scan), kept because it is about Indians or tribes (names Indians or tribes 36 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Shelter Plus Care Program, 24 C.F.R. Part 582, 58 Fed. Reg. 13,882 (Mar. 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-15, pages 196-216 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

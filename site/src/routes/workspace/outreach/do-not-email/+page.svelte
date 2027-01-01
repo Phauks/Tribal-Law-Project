@@ -29,7 +29,7 @@
 {#snippet liftCell(row: TableRow)}
 	<form method="post" action="?/lift">
 		<input type="hidden" name="email" value={row.key} />
-		<button class="button-quiet small" type="submit">Take off the list</button>
+		<button class="button button-quiet small" type="submit">Take off the list</button>
 	</form>
 {/snippet}
 
@@ -51,7 +51,7 @@
 <form method="post" action="?/suppress" class="inline-form">
 	<div class="field"><label for="suppress-email">Add an address</label><input id="suppress-email" name="email" type="email" required /></div>
 	<div class="field"><label for="suppress-note">Why <span class="small muted">(optional)</span></label><input type="text" id="suppress-note" name="note" /></div>
-	<button class="button-quiet" type="submit">Add</button>
+	<button class="button button-quiet" type="submit">Add</button>
 </form>
 
 {#if data.suppressions.length === 0}
@@ -78,5 +78,8 @@
 		gap: var(--space-3);
 		align-items: end;
 		margin-bottom: var(--space-4);
+	}
+	.inline-form .field {
+		margin: 0;
 	}
 </style>

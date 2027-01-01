@@ -14,6 +14,7 @@
  * - the caption and the nations the case names, each linked to its page;
  * - where to read it, the same list a citation's book icon opens
  *   (reading-links.ts), shown open;
+ * - the Tribal court opinions that cite it, by nation (cited-by-tribal-courts.ts);
  * - the essays, nation pages and Court page on this site that cite it.
  *
  * A case with no box shows only what its record holds; a section with
@@ -32,7 +33,7 @@ import { courtPath } from './supreme-courts.ts';
 import { decidedDay, justiceLinkFor } from './supreme-court-people.ts';
 import { savedCopyFor, savedCopyLink } from './markdown.ts';
 import { publicCopyByKey, recordDocument, whereToRead } from './record-document.ts';
-import { documentFile, type DocumentFile } from '../document-text.ts';
+import { documentFile, isOpinionCopy, wholeVolume, type DocumentFile } from '../document-text.ts';
 import { displayName } from '../nation-labels.ts';
 import { officialReportLinks, whereToReadHtml } from '../reading-links.ts';
 import { copyPagePath, type PublicCopy } from '../public-copies.ts';
@@ -41,6 +42,8 @@ import { opinionTextsOf } from './case-opinion-texts.ts';
 import type { SourceEntry } from './source-uses.ts';
 import { peopleInCase } from './biographies.ts';
 import { accountsOf, type AccountEntry } from './impact-accounts.ts';
+import type { CitedByTribalCourts } from '../cited-by-tribal-courts.ts';
+import { citedByTribalCourts } from './cited-by-tribal-courts.ts';
 import { courtName, courtPagePath, isSupremeCourt } from '../court-pages.ts';
 import type { Stub } from '../stubs.ts';
 import type { CitedRecord } from '../citation-styles.ts';
@@ -111,8 +114,10 @@ export interface CasePage {
 	/** "Where to read it", open, in its groups: On this site, Other websites and Further reading (reading-links.ts). */
 	readingHtml: string;
 	readingCount: number;
-	/** The decision's text as this site keeps it, in the Text card (DocumentText.svelte), when the record has a stored copy of its own (an agency decision's PDF). */
+	/** The decision's text as this site keeps it, in the Text card (DocumentText.svelte): the record's stored copy (an agency decision's PDF), else a saved copy that holds this opinion alone (the Supreme Court's own PDF of a recent one). */
 	text?: DocumentFile;
+	/** The saved copy of the whole volume of the United States Reports the opinion is in, which Text points to when the site keeps no copy of the opinion alone. */
+	volumeCopy?: { link: string; pages?: number };
 	/**
 	 * The copy that holds the opinions' text, for the card around them. A case
 	 * with one opinion and no stored copy of its own shows that copy as its
@@ -124,6 +129,8 @@ export interface CasePage {
 	opinionAsText?: boolean;
 	/** The page the case starts on in its reporter, for a passage's pinpoint citation. */
 	firstPage?: string;
+	/** The Tribal court opinions that cite the case, by nation; left out when there are none. */
+	citedByTribalCourts?: CitedByTribalCourts;
 	essays: CaseMention[];
 	nationPages: { name: string; link: string }[];
 	court?: { name: string; link: string };
@@ -370,21 +377,23 @@ export function essaysCiting(key: string, title: string): CaseMention[] {
 }
 
 
-/** The record's own stored copy (its `file` block), for the page's Text card; a copy of a whole reporter volume is left to Where to read it. */
-function textOf(record: SourceRecord, name: string): CasePage['text'] {
+/** The record's own stored copy (its `file` block), for the page's Text card; else, with no opinions to show, a saved copy of this opinion alone. A copy of a whole reporter volume is left to Where to read it. */
+function textOf(record: SourceRecord, name: string, hasOpinions: boolean): CasePage['text'] {
 	const stored = (record as SourceRecord & { file?: { checksum?: string } }).file?.checksum;
-	const copy = stored ? savedCopyFor(record) : undefined;
-	return copy && copy.sha256 === stored ? recordDocument(record, name, copy) : undefined;
+	const copy = savedCopyFor(record);
+	if (!copy) return undefined;
+	return (stored && copy.sha256 === stored) || (!hasOpinions && isOpinionCopy(copy)) ? recordDocument(record, name, copy) : undefined;
 }
 
 /** The court, reporter, volume, first page and date of a case's citation, for the Cite panel. */
 function citedParts(record: SourceRecord): CitedRecord['reference'] {
-	const { volume, page, issued } = record.citation;
+	const { volume, page, number, issued } = record.citation;
 	return {
 		authority: caseCourtName(record),
 		'container-title': record.citation['container-title'],
 		volume: volume === undefined ? undefined : String(volume),
 		page: page === undefined ? undefined : String(page),
+		number: number === undefined ? undefined : String(number),
 		issued: issued?.['date-parts'] ? { 'date-parts': issued['date-parts'] } : undefined
 	};
 }
@@ -409,8 +418,8 @@ export function casePage(key: string): CasePage {
 	const name = record.citation.title;
 	const box = boxSections(key, name, record.case_box);
 	const { nations, shared } = caseNations(record);
-	const text = textOf(record, name);
 	const opinionCopy = opinionTextsOf(key)[0]?.copy;
+	const text = textOf(record, name, Boolean(opinionCopy));
 	const opinionPublic = publicCopyByKey(opinionCopy);
 	// The opinions' text with the official report's scan beside it (Trevor, Nov. 28, 2026: "cases should use universal text component we built").
 	const reportScan = opinionPublic ? reportScanOf(record) : undefined;
@@ -418,7 +427,8 @@ export function casePage(key: string): CasePage {
 	const opinionList = caseOpinions(record);
 	const opinionAsText = Boolean(opinionFile && !text && opinionList.filter((opinion) => opinion.position !== undefined).length === 1);
 	// A saved copy no card shows, such as a whole volume of the reports, keeps its line under the publisher.
-	const savedKey = savedCopyFor(record)?.key;
+	const saved = savedCopyFor(record);
+	const savedKey = saved?.key;
 	const argued = argumentDays(record);
 	const recordings = otherRecordings(record, argued);
 	const where = whereToRead(record, [
@@ -430,6 +440,7 @@ export function casePage(key: string): CasePage {
 	const decider = caseCourtName(record);
 	const deciderLink = decider && !isSupremeCourt(decider) ? courtPagePath(decider) : undefined;
 	const accounts = accountsOf({ record: key });
+	const citedBy = citedByTribalCourts(key);
 	return {
 		key,
 		name,
@@ -444,7 +455,8 @@ export function casePage(key: string): CasePage {
 		opinionCopy,
 		...(opinionFile ? { opinionFile } : {}),
 		...(opinionAsText ? { opinionAsText } : {}),
-		...(record.citation.page ? { firstPage: String(record.citation.page).replace(/\D.*$/, '') } : {}),
+		// The Court's own PDF of one opinion is numbered from 1, so its pages are not the report's and give no pinpoint page.
+		...(record.citation.page && !text?.key.startsWith('supremecourt.gov/') ? { firstPage: String(record.citation.page).replace(/\D.*$/, '') } : {}),
 		nations,
 		people: peopleInCase(key),
 		nationNote: shared,
@@ -452,6 +464,8 @@ export function casePage(key: string): CasePage {
 		readingHtml: whereToReadHtml(where.readingLinks, where.first),
 		readingCount: where.count,
 		text,
+		...(saved && !text && !opinionCopy && wholeVolume.test(saved.key) ? { volumeCopy: { link: copyPagePath(saved), ...(saved.pages ? { pages: saved.pages } : {}) } } : {}),
+		...(citedBy ? { citedByTribalCourts: citedBy } : {}),
 		essays: essaysCiting(key, name),
 		nationPages: nations.filter((nation) => nationNamesAndKinds().has(nation.id)).map((nation) => ({ name: nation.name, link: `/nations/${nation.id}` })),
 		court: bench && courtLink ? { name: bench.court, link: courtLink } : undefined,

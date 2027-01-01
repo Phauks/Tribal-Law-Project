@@ -2,7 +2,7 @@ key: public-law-84-717
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act to provide for settlement in part of certain claims of the Uintah and White River Bands of Ute Indians in Court of Claims case No. 47568, through restoration of subsurface rights in certain lands formerly a part of the Uintah Indian Reservation
+  title: An Act to provide for settlement in part of certain claims of the Uintah and White River Bands of Ute Indians in Court of Claims case numbered 47568, through restoration of subsurface rights in certain lands formerly a part of the Uintah Indian Reservation
   container-title: United States Statutes at Large
   volume: '70'
   page: '546'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-70/STATUTE-70-Pg546
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216130215/https://www.govinfo.gov/app/details/STATUTE-70/STATUTE-70-Pg546
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-70/STATUTE-70-Pg546.pdf
   checksum: e242f65f2f69fb92477795bd04a13403c44c70d677e3c45d53d6f59f91a43ced
@@ -33,6 +36,8 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
 jurisdictions:
 - level: federal
 topics:

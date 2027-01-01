@@ -1,0 +1,63 @@
+key: federal-register-83-16734
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Rescission of Regulations Involving Consultation with State and Local Governments, 7 CFR Parts 225, 227, 235, 246, 247, 250, and 253
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 29122-29124
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
+  number: FR Doc. 83-16734
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-06-24/pdf/FR-1983-06-24.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 6
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-06-24/pdf/FR-1983-06-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-83-16716
+- federal-register-83-17111
+- federal-register-83-17113
+- federal-register-83-18650
+file:
+  storage_key: federal-register/1983/83-16734.pdf
+  checksum: bef22666d5380740b22616d0c31bea1d11debe1a9d52aa4269c3025f5a4fba32
+  media_type: application/pdf
+  bytes: 436840
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+- appropriations-and-grants
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Rescission of Regulations Involving Consultation with State and Local Governments, 7 CFR Parts 225, 227, 235, 246, 247, 250, and 253, 48 Fed. Reg. 29,122 (June 24, 1983). Cut from the day''s issue on GovInfo (FR-1983-06-24, pages 164-166 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-06-24 by script; not compared with the printed page

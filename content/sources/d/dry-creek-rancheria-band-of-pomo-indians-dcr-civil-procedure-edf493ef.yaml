@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (opening text); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216001031/https://drycreekrancheria.com/wp-content/uploads/2025/06/2-DCR-Civil-Procedure-Certified-Copy.pdf
+  captured: '2026-12-16'

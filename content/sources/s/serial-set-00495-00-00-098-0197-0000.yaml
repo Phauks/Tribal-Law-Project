@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- liquor
+- trade-and-traders
 access:
   open: true
   pull_from:
@@ -62,3 +64,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705152911/https://www.govinfo.gov/app/details/SERIALSET-00495_00_00-098-0197-0000
   captured: '2026-07-05'
+subjects:
+- government

@@ -2,11 +2,13 @@ key: federal-register-85-22887
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LEGAL SERVICES CORPORATION Announcement of Availability of Funds for the Provision of Legal Services to Unserved Low-Income Members of Federally Recognized Native American
+  title: Announcement of Availability of Funds for the Provision of Legal Services to Unserved Low-Income Members of Federally Recognized Native American Tribes
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 38905-38906
+  author:
+  - literal: Legal Services Corporation
   number: FR Doc. 85-22887
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1985-09-25/pdf/FR-1985-09-25.pdf
@@ -36,13 +38,44 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cocopah-tribe-of-arizona
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- havasupai-tribe-of-the-havasupai-reservation
+- kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation
+- quechan-tribe-of-the-fort-yuma-indian-reservation
+- yavapai-apache-nation-of-the-camp-verde-indian-reservation
+- miccosukee-tribe-of-indians
+- seminole-tribe-of-florida
+- the-seminole-nation-of-oklahoma
+- sac-and-fox-nation
+- sac-and-fox-tribe-of-the-mississippi-in-iowa
+- kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
+- kickapoo-tribe-of-oklahoma
+- coushatta-tribe-of-louisiana
+- bois-forte-band
+- fond-du-lac-band
+- grand-portage-band
+- lower-sioux-indian-community-in-the-state-of-minnesota
+- mille-lacs-band
+- prairie-island-indian-community-in-the-state-of-minnesota
+- upper-sioux-community
+- oneida-indian-nation
+- oneida-nation
+- onondaga-nation
+- seneca-nation-of-indians
+- saint-regis-mohawk-tribe
+- tonawanda-band-of-seneca
+- tuscarora-nation
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LEGAL SERVICES CORPORATION Announcement of Availability of Funds for the Provision of Legal Services to Unserved Low-Income Members of Federally Recognized Native American, 50 Fed. Reg. 38,905 (Sept. 25, 1985). Cut from the day''s issue on GovInfo (FR-1985-09-25, pages 137-138 of the scan), kept because it is about Indians or tribes (heading: Federally Recognized Native American). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Announcement of Availability of Funds for the Provision of Legal Services to Unserved Low-Income Members of Federally Recognized Native American Tribes, 50 Fed. Reg. 38,905 (Sept. 25, 1985). Cut from the day''s issue on GovInfo (FR-1985-09-25, pages 137-138 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

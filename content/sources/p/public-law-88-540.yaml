@@ -2,7 +2,7 @@ key: public-law-88-540
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act to amend the act entitled ""An Act to authorize the purchase, sale, and exchange of certain Indian lands on the Yakima Indian Reservation, and for other purposes,"" approved July 28, 1955
+  title: An Act to amend the act entitled "An Act to authorize the purchase, sale, and exchange of certain Indian lands on the Yakima Indian Reservation, and for other purposes," approved July 28, 1955
   container-title: United States Statutes at Large
   volume: '78'
   page: '747'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-78/STATUTE-78-Pg747
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216135232/https://www.govinfo.gov/app/details/STATUTE-78/STATUTE-78-Pg747
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-78/STATUTE-78-Pg747.pdf
   checksum: 59421ab547ef094f0d14e8fdba4447375f39dafb9b714c78642341e5c0e2f362
@@ -33,6 +36,8 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 jurisdictions:
 - level: federal
 topics:

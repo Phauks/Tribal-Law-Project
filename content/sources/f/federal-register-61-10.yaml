@@ -1,0 +1,59 @@
+key: federal-register-61-10
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Application for Preliminary Permit, Proposed Water Power Project No. 2285, Montana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '15'
+  author:
+  - literal: Federal Power Commission
+  number: FR Doc. 61-10
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-01-04/pdf/FR-1961-01-04.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 1
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-01-04/pdf/FR-1961-01-04.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1961/61-10.pdf
+  checksum: 7341ba713f0afd39697cb159b5921a669406791f6055fbe31de7d471fd371c6a
+  media_type: application/pdf
+  bytes: 1189340
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+topics:
+- water-and-irrigation
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Application for Preliminary Permit, Proposed Water Power Project No. 2285, Montana, 26 Fed. Reg. 15 (Jan. 4, 1961). Cut from the day''s issue on GovInfo (FR-1961-01-04, pages 15-15 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-01-04 by script; not compared with the printed page

@@ -20,6 +20,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -120,7 +121,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2018-amendment
-  label: 2018 amendment
+  label: First amendment (2018)
   event: amendment
   status: in-effect
   amends:
@@ -135,7 +136,7 @@ versions:
     locator: 83 Fed. Reg. 66741 (Dec. 27, 2018)
   source: compact-ca-santa-ynez-band-of-chumash-mission-indians-of-the-santa-ynez-reservation-2018-12-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2018.12.27_santa_ynez_band_of_mission_indians_tribal_state_gaming_compact.pdf
     sha256: 72514851a85fb196db57f5daa4c5ed028f83f9a948920524e59015e3ef0981e5

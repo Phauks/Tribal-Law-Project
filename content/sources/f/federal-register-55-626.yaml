@@ -2,7 +2,7 @@ key: federal-register-55-626
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 130— Operation and Maintenanc eC harges FLATHEAD INDIAN IRRIGATION PROJECT, MONTANA
+  title: Flathead Indian Irrigation Project, Montana; Operation and Maintenance Charges
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 130— Operation and Maintenanc eC harges FLATHEAD INDIAN IRRIGATION PROJECT, MONTANA, 20 Fed. Reg. 5582 (Aug. 4, 1955). Cut from the day''s issue on GovInfo (FR-1955-08-04, pages 12-13 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Flathead Indian Irrigation Project, Montana; Operation and Maintenance Charges, 20 Fed. Reg. 5582 (Aug. 4, 1955). Cut from the day''s issue on GovInfo (FR-1955-08-04, pages 12-13 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -51,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1955-08-04 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250329154629/https://www.govinfo.gov/content/pkg/FR-1955-08-04/pdf/FR-1955-08-04.pdf
+  captured: '2025-03-29'

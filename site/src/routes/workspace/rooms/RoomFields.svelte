@@ -1,6 +1,8 @@
 <script lang="ts">
 	// The fields of a room of its own in the workspace (src/routes/workspace/rooms/room-form.ts).
+	import DateField from '#lib/components/DateField.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
+	import TimeField from '#lib/components/TimeField.svelte';
 	import { eventTimeZones } from '#lib/event-calendar.ts';
 	import {
 		longestRoomHours,
@@ -83,11 +85,11 @@
 	<div class="pair">
 		<div class="field">
 			<label for="start-date">Starts on</label>
-			<input type="date" id="start-date" name="start-date" required value={values.startDate} aria-invalid={bad('startDate')} />
+			<DateField id="start-date" name="start-date" hint="" required value={values.startDate} invalid={invalid === 'startDate'} describedby={invalid === 'startDate' && problem ? 'startDate-error' : undefined} />
 		</div>
 		<div class="field">
 			<label for="start-time">at</label>
-			<input type="time" id="start-time" name="start-time" required value={values.startTime} aria-invalid={bad('startDate')} />
+			<TimeField id="start-time" name="start-time" required value={values.startTime} invalid={invalid === 'startDate'} />
 		</div>
 	</div>
 	<div class="field">
@@ -128,8 +130,6 @@
 		margin-top: 0.3em;
 	}
 
-	input[type='date'],
-	input[type='time'],
 	input[type='number'] {
 		display: block;
 		box-sizing: border-box;

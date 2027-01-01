@@ -174,10 +174,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 470 U.S. 39 (1985). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep470/usrep470039/usrep470039.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1984-031), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Western Shoshone
+    reason: The award was made to the Western Shoshone as an identifiable group, not to one government, and several of today's nations are Western Shoshone (among them the Te-Moak Tribe, the Ely, Duckwater and Yomba Shoshone Tribes and the Timbisha Shoshone Tribe). The opinion does not say which are included, so the project should decide whether to link all of them as successors.
+  - named_as: Shoshone Tribe
+    reason: The opinion uses this name for those who brought the 1951 claim, which covered land in six States; it is shared by several nations (p. 41).
+  - named_as: Temoak Band of Western Shoshone Indians
+    reason: Appears only in the title of the 1979 Court of Claims decision that affirmed the award (p. 42), so its role is not explained. It corresponds to the Te-Moak Tribe of Western Shoshone Indians of Nevada.
+  - named_as: autonomous band of the Western Shoshone
+    reason: The sisters are called members of an autonomous band that the opinion does not name (p. 43).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

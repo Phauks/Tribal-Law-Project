@@ -206,14 +206,14 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Code'' as: "At Federal Register
     . Liquor control ordinance. (2007)".'
 - kind: court-rules
-  title: Rules of Civil Procedure
+  title: Chapter 1, Court Rules of Civil Procedure
   link: https://bvtribe.com/documents/BVR%20Tribal%20Court%20Rules%20of%20Civil%20Procedure.pdf
   source: buena-vista-rancheria-of-me-wuk-indians-of-california-rules-of-civil-procedure-74822959
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Buena Vista Rancheria Tribal Court Ordinance
   link: https://bvtribe.com/documents/doc.pdf
@@ -224,42 +224,42 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Court Ordinance Resolution
+  title: Establishment of the Buena Vista Rancheria Tribal Court and Retention of Initial Tribal Court Judge
   link: https://bvtribe.com/documents/Signed%20Court%20reso%20MDD%202021.pdf
   source: buena-vista-rancheria-of-me-wuk-indians-of-california-court-ordinance-resolution-1f47d8a3
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Tort Claims Ordinance
+  title: Gaming Facility Tort Claims Ordinance
   link: https://bvtribe.com/documents/Buena%20Vista%20Rancheria%20Tort%20Claims%20Ordinance.pdf
   source: buena-vista-rancheria-of-me-wuk-indians-of-california-tort-claims-ordinance-f40d73f3
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 5 (?page=5), row 7
-    note: 'Listed as: "Buena Vista Rancheria of Me-Wuk Indians Tribal State Gaming Compact" (Approve);
-      list''s Tribe column: "Buena Vista Rancheria of Me-Wuk Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_buena_vista_rancheria_of_me-wuk_indians_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Buena Vista Rancheria of Me-Wuk Indians Tribal State Gaming Compact" (Approve); list''s
+      Tribe column: "Buena Vista Rancheria of Me-Wuk Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_buena_vista_rancheria_of_me-wuk_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-buena-vista-rancheria-of-me-wuk-indians-of-california-2000-05-16)'
   - state: CA
     status: deemed-approved
-    approved: '2004-12-20'
     federal_register_citation: 69 FR 76004
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -269,11 +269,11 @@ gaming:
     note: 'Listed as: "Buena Vista Rancheria of Me-Wuk Indians Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Buena Vista Rancheria of Me-Wuk Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2004.12.20_buena_vista_rancheria_of_me-wuk_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2004/12/20/04-27713/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-buena-vista-rancheria-of-me-wuk-indians-of-california-2004-12-20)'
   - state: CA
     status: deemed-approved
-    approved: '2016-12-05'
     federal_register_citation: 81 FR 87585
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -283,8 +283,9 @@ gaming:
     note: 'Listed as: "Buena Vista Rancheria of Me-Wuk Indians Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Buena Vista Rancheria of Me-Wuk Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_comp_liant_2016.12.05_buena_vista_rancheria_of_me-wuk_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/12/05/2016-29076/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-buena-vista-rancheria-of-me-wuk-indians-of-california-2016-12-05)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -372,8 +373,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

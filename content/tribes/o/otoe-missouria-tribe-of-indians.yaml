@@ -554,24 +554,24 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.omtribe.org/who-we-are-government-constitution)
     returned HTTP 404, so it is not recorded.'
-- kind: constitution
-  title: » Read Library Bylaws
+- kind: law-code
+  title: Bylaws of the Library Committee
   link: https://www.omtribe.org/wp-content/uploads/librarybylaws.pdf
   source: otoe-missouria-tribe-of-indians-read-library-bylaws-aa5707ee
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: OMCFSRC Ordinances
+  title: Tribal Consumer Financial Services Ordinance
   link: https://www.omtribe.org/wp-content/uploads/approved_ordinance_2018_pdf.pdf
   source: otoe-missouria-tribe-of-indians-omcfsrc-ordinances-a101e30b
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: court-of-indian-offenses
   name: Southern Plains CFR Court (Court of Indian Offenses)
@@ -596,7 +596,6 @@ gaming:
   compacts:
   - state: OK
     status: deemed-approved
-    approved: '2020-06-29'
     federal_register_citation: 85 FR 38919
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -607,11 +606,13 @@ gaming:
       "Kiowa Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202020.06.29%20Otoe%20Missouria%20Tribe%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2020/06/29/2020-13886/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-oklahoma.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)).
+      (source compact-ok-otoe-missouria-tribe-of-indians-2020-06-29)'
   - state: OK
     status: approved
-    approved: '2018-08-27'
+    approved: '2018-08-10'
     federal_register_citation: 83 FR 43704
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -622,11 +623,12 @@ gaming:
       "Kiowa Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.27%20Otoe%20Missouria%202018%20Compact%20Amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/27/2018-18424/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it on Aug. 10, 2018. (source compact-ok-otoe-missouria-tribe-of-indians-2018-08-27)'
   - state: OK
     status: approved
-    approved: '1997-03-11'
+    approved: '1997-02-21'
     federal_register_citation: 62 FR 11219
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -635,13 +637,13 @@ gaming:
     locator: result page 28 (?page=28), row 15
     note: 'Listed as: "Otoe-Missouria Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Kiowa Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1997.03.11_otoe-missouria_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1997/03/11/97-5885/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1997/03/11/97-5885/indian-gaming. The
+      Tribe column and the compact title disagree; the nation named in the title was used. Name matched to
+      roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it on Feb. 21, 1997. (source compact-ok-otoe-missouria-tribe-of-indians-1997-03-11)'
   - state: OK
-    status: approved
-    approved: '2005-06-23'
+    status: deemed-approved
     federal_register_citation: 70 FR 36407
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -652,8 +654,10 @@ gaming:
       "Kiowa Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.06.23%20Otoe%20Missouria%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2005/06/23/05-12400/indian-gaming.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)).
+      (source compact-ok-otoe-missouria-tribe-of-indians-2005-06-23)'
   - state: OK
     status: deemed-approved
     dispute_resolution_summary: The Tribe and the State must first mediate with a mutually agreeable mediator

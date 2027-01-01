@@ -1,0 +1,60 @@
+key: federal-register-89-9719
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Coal Product Valuation Regulations; Notice of Meeting and Request for Comments
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 16105-16106
+  author:
+  - literal: U.S. Department of the Interior, Minerals Management Service
+  number: FR Doc. 89-9719
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-04-21/pdf/FR-1989-04-21.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 4
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-04-21/pdf/FR-1989-04-21.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-89-9595
+file:
+  storage_key: federal-register/1989/89-9719.pdf
+  checksum: a488f78ba1765ad81d7df09548937d8cbd147bde27101fd15276e016a8657663
+  media_type: application/pdf
+  bytes: 567340
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- mining
+- taxation
+subjects:
+- taxation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Coal Product Valuation Regulations; Notice of Meeting and Request for Comments, 54 Fed. Reg. 16,105 (Apr. 21, 1989). Cut from the day''s issue on GovInfo (FR-1989-04-21, pages 19-20 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-04-21 by script; not compared with the printed page

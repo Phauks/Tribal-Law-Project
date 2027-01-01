@@ -2,13 +2,13 @@ key: federal-register-91-23523
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Fish and Wildlife Service Migratory Bird Hunting: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Late Season; Final Rule'
+  title: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Late Season, 50 C.F.R. Part 20
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 49624-49632
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 91-23523
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-09-30/pdf/FR-1991-09-30.pdf
@@ -36,13 +36,30 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- jicarilla-apache-nation
+- navajo-nation
+- oneida-nation
+- penobscot-nation
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- tulalip-tribes-of-washington
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- yankton-sioux-tribe-of-south-dakota
+topics:
+- hunting-and-wildlife
+subjects:
+- jurisdiction
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fish and Wildlife Service Migratory Bird Hunting: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Late Season; Final Rule, 56 Fed. Reg. 49,624 (Sept. 30, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-30, pages 248-256 of the scan), kept because it is about Indians or tribes (heading: Indian Reservations and Ceded Lands for). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Late Season, 50 C.F.R. Part 20, 56 Fed. Reg. 49,624 (Sept. 30, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-30, pages 248-256 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -101,6 +101,11 @@ reading_links:
     access: subscription
     link: https://advance.lexis.com/api/search?q=153%20U.S.%2048
     unchecked: true
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep153/usrep153048/usrep153048.pdf
+  checksum: 5554e09947c3f894ae7b5dfcd3b4a37b9ea056c076d3c2116274320e47f8054f
+  media_type: application/pdf
+  bytes: 613163
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -109,10 +114,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 153 U.S. 48 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep153/usrep153048/usrep153048.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1893-213), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Indians (Cherokee Outlet)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 54), though which nation of today is meant is likely rather than certain. The Court held that the Nation's Outlet was outside Oklahoma Territory and still Indian country in November 1890. The opinion speaks of the Cherokee Indians' land and does not discuss the Nation as a government; the Nation is not a party.
+  not_linked:
+  - named_as: Kansas, Tonkawa, Ponca, Otoe and Missouri, Osage, Iowa, Kickapoo, and Sac and Fox
+    reason: Their lands are named only in the court order and indictment that describe the area attached to Logan County.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216004618/https://cms3.revize.com/revize/fonddulac/Documents/Government/Ordinance/01-18CededTerritoryConservationCommitteeBylaws2018.04.17.pdf?t=202312261413060
+  captured: '2026-12-16'

@@ -529,23 +529,23 @@ governing_documents:
   as_of: '1936'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
 - kind: constitution
-  title: Download the Consitiution
+  title: Constitution of the Lower Sioux Indian Community in Minnesota
   link: https://lowersioux.com/download/17360/
   source: lower-sioux-indian-community-in-the-state-of-minnesota-download-the-consitiution-0c2a2e7d
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
   title: First Amendment Assemblies
   link: https://lowersioux.com/download/18695/?tmstv=1797177661
   source: lower-sioux-indian-community-in-the-state-of-minnesota-first-amendment-assemblies-38c74f6c
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: Rules of Civil Procedure
   link: https://lowersioux.com/wp-content/uploads/dlm_uploads/2024/01/Rules-of-Civil-Procedure.pdf
@@ -553,8 +553,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: Appellate Rules
   link: https://lowersioux.com/wp-content/uploads/dlm_uploads/2024/01/Appellate-Rules.pdf
@@ -562,8 +562,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -586,7 +586,7 @@ gaming:
   compacts:
   - state: MN
     status: approved
-    approved: '2023-10-04'
+    approved: '2023-09-29'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
@@ -595,10 +595,11 @@ gaming:
     note: 'Listed as: "Lower Sioux Indian Community Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Lower Sioux Indian Community in the State of Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.10.04_lower_sioux_indian_community_amendment_blackjack.pdf.
       Federal Register link: https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=Lower+Sioux+Indian+Community+compact.
-      Name matched to roster by spelling variant.'
+      Name matched to roster by spelling variant. What the document shows: The Interior Department approved
+      it on Sept. 29, 2023. (source compact-mn-lower-sioux-indian-community-in-the-state-of-minnesota-2023-10-04)'
   - state: MN
     status: approved
-    approved: '2023-10-04'
+    approved: '2023-09-29'
     federal_register_citation: 88 FR 68663
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -608,11 +609,11 @@ gaming:
     note: 'Listed as: "Lower Sioux Indian Community Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Lower Sioux Indian Community in the State of Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.08.16_lower_sioux_indian_community_amendment_blackjack.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/10/04/2023-22029/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-between-lower-sioux-indian.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Sept. 29, 2023. (source compact-mn-lower-sioux-indian-community-in-the-state-of-minnesota-2023-10-04-10)'
   - state: MN
     status: deemed-approved
-    approved: '2025-12-15'
     federal_register_citation: 90 FR 58049
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -622,11 +623,12 @@ gaming:
     note: 'Listed as: "Lower Sioux Indian Community Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Lower Sioux Indian Community in the State of Minnesota". Document: https://www.bia.gov/sites/default/files/media_document/2025.12.03_lower_sioux_indian_community_compact_amendment_blackjack.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2025/12/15/2025-22802/indian-gaming-approval-by-operation-of-law-of-the-addendum-to-tribal-state-compact-for-control-of.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). Its letter saying so is dated Dec. 3, 2025. (source compact-mn-lower-sioux-indian-community-in-the-state-of-minnesota-2025-12-15)'
   - state: MN
     status: approved
-    approved: '1990-04-02'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
@@ -634,10 +636,11 @@ gaming:
     locator: result page 17 (?page=17), row 23
     note: 'Listed as: "Lower Sioux Indian Community Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Lower Sioux Indian Community in the State of Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1990.04.02_lower_sioux_indian_community_tribal_state_gaming_compct.pdf.
-      Name matched to roster by spelling variant.'
+      Name matched to roster by spelling variant. What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-mn-lower-sioux-indian-community-in-the-state-of-minnesota-1990-04-02)'
   - state: MN
     status: approved
-    approved: '1991-10-03'
+    approved: '1991-09-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
@@ -645,9 +648,10 @@ gaming:
     locator: result page 17 (?page=17), row 24
     note: 'Listed as: "Lower Sioux Indian Community Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Lower Sioux Indian Community in the State of Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_lower_sioux_indian_community_tribal_state_gaming_comapct_blackjack.pdf.
-      Name matched to roster by spelling variant.'
+      Name matched to roster by spelling variant. What the document shows: The Interior Department approved
+      it on Sept. 25, 1991. (source compact-mn-lower-sioux-indian-community-in-the-state-of-minnesota-1991-10-03)'
   - state: MN
-    status: deemed-approved
+    status: approved
     dispute_resolution_summary: The video games of chance compact has no general arbitration or mediation
       clause; when the State designates a machine as non-compliant, the nation may accept the finding,
       submit the device to an independent gaming test laboratory, or contest the finding in federal district
@@ -731,16 +735,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian
-    country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation matched to Minnesota by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Minnesota by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -860,6 +861,19 @@ treaties:
   verification: inferred
   locator: p. 998 (Treaty with the Sioux-Brule, Oglala, Miniconjou, Yanktonai, Hunkpapa, Blackfeet, Cuthead, Two Kettle, Sans Arcs, and Santee-and Arapaho, 1868; Kappler header "Apr. 29, 1868. | 15 Stats., 635. | Ratified, Feb. 16, 1869. | Proclaimed, Feb. 24, 1869.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty (no longer displayed) does not name the nation, so no second source names it; the relation rests on the treaty''s text and the history of the nation''s people. Fort Laramie Treaty 1868 (Great Sioux Reservation); band-to-nation attribution from historical band names. The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Sioux tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: Wabasha, Little Crow, Red Wing, Shakopee and Black Dog (Mdewakanton), "Wappitong" and "Supetong" (Wahpeton), "Sussitong" (Sisseton, with Sleepy Eyes) and "Wappacoota" (Wahpekute). The nations listed are the present homes of those four Dakota divisions, Fort Peck through its Sisseton and Wahpeton people; the match of band to nation is general knowledge. No person has checked the match.'
 memberships:
 - organization: Midwest Alliance of Sovereign Tribes
   source: midwest-alliance-of-sovereign-tribes-member-tribes

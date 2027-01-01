@@ -1,0 +1,53 @@
+key: federal-register-52-12949
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Electric Power System, San Carlos Irrigation Project, Arizona, 25 C.F.R. Part 133
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '17'
+  page: 11142-11144
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 52-12949
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1952-12-09/pdf/FR-1952-12-09.pdf
+  issued:
+    date-parts:
+    - - 1952
+      - 12
+      - 9
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1952-12-09/pdf/FR-1952-12-09.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1952/52-12949.pdf
+  checksum: aee4d3a1fea9118b2be8cc4c6d24121777b2b726e779ad956020354aa140a871
+  media_type: application/pdf
+  bytes: 643395
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Electric Power System, San Carlos Irrigation Project, Arizona, 25 C.F.R. Part 133, 17 Fed. Reg. 11,142 (Dec. 9, 1952). Cut from the day''s issue on GovInfo (FR-1952-12-09, pages 6-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1952-12-09 by script; not compared with the printed page

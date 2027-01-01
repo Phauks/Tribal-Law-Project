@@ -2,7 +2,7 @@ key: federal-register-92-14319
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Final Determination That the Miami Nation of Indians of the State of Indiana, Inc. Does Not Exist as an Indian Tribe; Notice Bureau of Indian Affairs
+  title: Final Determination That the Miami Nation of Indians of the State of Indiana Does Not Exist as an Indian Tribe
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
@@ -43,13 +43,17 @@ jurisdictions:
 tribes:
 - miami-nation-of-indians-of-the-state-of-indiana-inc
 - miami-tribe-of-oklahoma
+topics:
+- recognition
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Final Determination That the Miami Nation of Indians of the State of Indiana, Inc. Does Not Exist as an Indian Tribe; Notice Bureau of Indian Affairs, 57 Fed. Reg. 27,309 (June 18, 1992). Cut from the day''s issue on GovInfo (FR-1992-06-18, pages 179-183 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Final Determination That the Miami Nation of Indians of the State of Indiana Does Not Exist as an Indian Tribe, 57 Fed. Reg. 27,309 (June 18, 1992). Cut from the day''s issue on GovInfo (FR-1992-06-18, pages 179-183 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

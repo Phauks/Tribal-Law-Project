@@ -981,27 +981,49 @@ tribes:
 - quinault-indian-nation
 - morongo-band-of-mission-indians
 - navajo-nation
+- ysleta-del-sur-pueblo
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
+    note: Matched by an AI reader who read the whole case. Named petitioner in No. 21-377. The father in one of the three custody cases was also its citizen (p. 268).
   - nation: oneida-nation
     named_as: Oneida Nation
     role: party
+    note: 'Matched by an AI reader who read the whole case (p. 271). The opinion does not print this name; the report''s caption for No. 21-377 says only "Cherokee Nation et al. v. Brackeen et al." (p. 255 n.*) and p. 271 says "[s]everal Indian Tribes intervened." The petition in No. 21-377 names the four petitioners: "Cherokee Nation; Oneida Nation; Quinault Indian Nation; Morongo Band of Mission Indians." This is the Oneida Nation in Wisconsin.'
   - nation: quinault-indian-nation
     named_as: Quinault Indian Nation
     role: party
+    note: 'Matched by an AI reader who read the whole case (p. 271). The opinion does not print this name; the report''s caption for No. 21-377 says only "Cherokee Nation et al. v. Brackeen et al." (p. 255 n.*) and p. 271 says "[s]everal Indian Tribes intervened." The petition in No. 21-377 names the four petitioners: "Cherokee Nation; Oneida Nation; Quinault Indian Nation; Morongo Band of Mission Indians."'
   - nation: morongo-band-of-mission-indians
     named_as: Morongo Band of Mission Indians
     role: party
+    note: 'Matched by an AI reader who read the whole case (p. 271). The opinion does not print this name; the report''s caption for No. 21-377 says only "Cherokee Nation et al. v. Brackeen et al." (p. 255 n.*) and p. 271 says "[s]everal Indian Tribes intervened." The petition in No. 21-377 names the four petitioners: "Cherokee Nation; Oneida Nation; Quinault Indian Nation; Morongo Band of Mission Indians."'
   - nation: navajo-nation
     named_as: Navajo Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 268-269). A party as well as the nation whose placement rights were at stake. The No. 21-377 petition says "Navajo Nation also intervened as a defendant on appeal"; the Nation filed the brief in opposition in Nos. 21-378 and 21-380 and signed the Brief for Tribal Defendants. The record lists its role as subject.
+  - nation: ysleta-del-sur-pueblo
+    named_as: Ysleta del Sur Pueblo Tribe
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 270). Not in the record's list. The Pueblo intervened in the second of the three state custody cases and sought a placement on its reservation in El Paso, Texas, before withdrawing. Not a party here.
+  - nation: white-earth-band
+    named_as: White Earth Band of Ojibwe Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 270). Not in the record's list. The Band intervened in the third of the three state custody cases, in Minnesota. Not a party here.
+  not_linked:
+  - named_as: Mississippi Band of Choctaw Indians
+    reason: The Court only quotes its Chief's testimony to Congress in favor of the Act and cites another case that bears its name (pp. 265, 267); this case is not about the Band.
+  - named_as: Seneca Nation, Creeks, Cherokees and Five Nations of the founding period
+    reason: They appear only in the concurring and dissenting opinions' history of early federal Indian policy.
+  - named_as: 497 Indian Tribes
+    reason: They filed a friend-of-the-court brief, and the report does not name them one by one (p. 264 note).
 case_box:
   background: |-
-    The Indian Child Welfare Act sets federal standards for removing Indian children from their families and preferences for placing them with extended family, other members of their Tribe or other Indian families. The Brackeens fostered A.L.M., a child eligible for Navajo and Cherokee citizenship, and sought to adopt him, while the Navajo Nation proposed a Navajo family in New Mexico. The Brackeens, other foster and adoptive parents, a birth mother and Texas sued the United States, arguing that the Act exceeded Congress's power, commandeered the States and discriminated by race [@haaland-v-brackeen, pp. 264-271].
+    The Indian Child Welfare Act sets federal standards for removing Indian children from their families and preferences for placing them with extended family, other members of their Tribe or other Indian families. The Brackeens fostered a child eligible for Navajo and Cherokee citizenship and sought to adopt the child, while the Navajo Nation proposed a Navajo family in New Mexico. The Brackeens, other foster and adoptive parents, a birth mother and Texas sued the United States, arguing that the Act exceeded Congress's power, commandeered the States and discriminated by race [@haaland-v-brackeen, pp. 264-271].
   question: |-
     Is the Indian Child Welfare Act within Congress's power and consistent with the anticommandeering principle and equal protection?
   holding: |-
@@ -1016,7 +1038,7 @@ case_box:
   reading:
     title: "*Haaland v. Brackeen* (2023)"
     text: |-
-      Upholds the Indian Child Welfare Act, including the role of Tribal courts and Tribal placement preferences.
+      Leaves the Indian Child Welfare Act in force, including the role of Tribal courts. The Court did not decide whether the placement preferences satisfy equal protection.
   later_cases:
     checked: 2026-11-20
     source: westlaw/haaland-v-brackeen-2023-westlaw.pdf
