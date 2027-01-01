@@ -2,11 +2,13 @@ key: federal-register-76-18317
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Pubi ic Health Service HEALTH RESOURCES ADMINISTRATION; NURSING STUDENT LOANS
+  title: 'Nursing Student Loans: List of Shortage Areas Designated for Repayment for Service as a Registered Nurse'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 26166-26171
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Public Health Service, Health Resources Administration
   number: FR Doc. 76-18317
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1976-06-24/pdf/FR-1976-06-24.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Pubi ic Health Service HEALTH RESOURCES ADMINISTRATION; NURSING STUDENT LOANS, 41 Fed. Reg. 26,166 (June 24, 1976). Cut from the day''s issue on GovInfo (FR-1976-06-24, pages 170-175 of the scan), kept because it is about Indians or tribes (names Indians or tribes 102 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Nursing Student Loans: List of Shortage Areas Designated for Repayment for Service as a Registered Nurse, 41 Fed. Reg. 26,166 (June 24, 1976). Cut from the day''s issue on GovInfo (FR-1976-06-24, pages 170-175 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

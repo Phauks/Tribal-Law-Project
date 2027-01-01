@@ -2,11 +2,13 @@ key: federal-register-81-1687
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Food and Nutrition Service Food Stamp Program, 1980 Amendments to the Food Stamp Act of 1977; Policy interpretations, Miscellaneous Technical Amendments
+  title: Food Stamp Program; 1980 Amendments to the Food Stamp Act of 1977; Policy Interpretations, Miscellaneous Technical Amendments, 7 C.F.R. Parts 271, 272, 273, 274, 278
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 4639-4658
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
   number: FR Doc. 81-1687
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-01-16/pdf/FR-1981-01-16.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
+- mescalero-apache-tribe-of-the-mescalero-reservation
+topics:
+- judgment-funds
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Food and Nutrition Service Food Stamp Program, 1980 Amendments to the Food Stamp Act of 1977; Policy interpretations, Miscellaneous Technical Amendments, 46 Fed. Reg. 4639 (Jan. 16, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-16, pages 857-876 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Food Stamp Program; 1980 Amendments to the Food Stamp Act of 1977; Policy Interpretations, Miscellaneous Technical Amendments, 7 C.F.R. Parts 271, 272, 273, 274, 278, 46 Fed. Reg. 4639 (Jan. 16, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-16, pages 857-876 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

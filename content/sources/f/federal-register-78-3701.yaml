@@ -2,7 +2,7 @@ key: federal-register-78-3701
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LAW AND ORDER ON INDIAN RESERVATIONS Courts of Indian Offenses
+  title: 'Law and Order on Indian Reservations: Courts of Indian Offenses, 25 C.F.R. Part 11'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
@@ -36,13 +36,45 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- omaha-tribe-of-nebraska
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- flandreau-santee-sioux-tribe-of-south-dakota
+- yankton-sioux-tribe-of-south-dakota
+- menominee-indian-tribe-of-wisconsin
+- saginaw-chippewa-indian-tribe-of-michigan
+- cocopah-tribe-of-arizona
+- fort-mojave-indian-tribe
+- yavapai-prescott-indian-tribe
+- duckwater-shoshone-tribe
+- paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+- reno-sparks-indian-colony
+- te-moak-tribe-of-western-shoshone-indians-of-nevada
+- walker-river-paiute-tribe-of-the-walker-river-reservation
+- washoe-tribe-of-nevada-and-california
+- winnemucca-indian-colony-of-nevada
+- nez-perce-tribe
+- kootenai-tribe-of-idaho
+- nooksack-indian-tribe
+- mississippi-band-of-choctaw-indians
+- navajo-nation
+- hopi-tribe-of-arizona
+- coeur-dalene-tribe
+topics:
+- courts
+- reservations
+- law-enforcement
+subjects:
+- tribal-courts
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LAW AND ORDER ON INDIAN RESERVATIONS Courts of Indian Offenses, 43 Fed. Reg. 5528 (Feb. 9, 1978). Cut from the day''s issue on GovInfo (FR-1978-02-09, pages 44-44 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Law and Order on Indian Reservations: Courts of Indian Offenses, 25 C.F.R. Part 11, 43 Fed. Reg. 5528 (Feb. 9, 1978). Cut from the day''s issue on GovInfo (FR-1978-02-09, pages 44-44 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-77-35640
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Serial No. Date of decision A-056419................... October 14, 1963, as modified A-067745................... February 3, 1967.................. A-056420................... March 20,1964, as amended... A-056372................... October 31, 1963
+  title: Alaska Native Claims Selection
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 63224-63229
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 77-35640
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-12-15/pdf/FR-1977-12-15.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Serial No. Date of decision A-056419................... October 14, 1963, as modified A-067745................... February 3, 1967.................. A-056420................... March 20,1964, as amended... A-056372................... October 31, 1963, 42 Fed. Reg. 63,224 (Dec. 15, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-15, pages 72-77 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 42 Fed. Reg. 63,224 (Dec. 15, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-15, pages 72-77 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-43-6866
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Cities Service Company , ex al . NOTICE OF HEARING
+  title: Notice of Hearing, Cities Service Company, et al.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '8'
   page: '5786'
+  author:
+  - literal: Securities and Exchange Commission
   number: FR Doc. 43-6866
   URL: https://www.govinfo.gov/content/pkg/FR-1943-05-04/pdf/FR-1943-05-04.pdf
   issued:
@@ -39,7 +41,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Cities Service Company , ex al . NOTICE OF HEARING, 8 Fed. Reg. 5786 (May 4, 1943). Cut from the day''s issue on GovInfo (FR-1943-05-04, pages 94-94 of the scan), kept because it is about Indians or tribes (heading: ice Oil Company (Delaware}, and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Hearing, Cities Service Company, et al., 8 Fed. Reg. 5786 (May 4, 1943). Cut from the day''s issue on GovInfo (FR-1943-05-04, pages 94-94 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

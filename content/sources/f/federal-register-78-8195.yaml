@@ -2,11 +2,13 @@ key: federal-register-78-8195
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CHEYENNE RIVER SIOUX INDIAN TR IBE IN SOUTH DAKOTA Feed Gra inD ona tion s
+  title: Feed Grain Donations for Cheyenne River Sioux Indian Tribe in South Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: '13596'
+  author:
+  - literal: U.S. Department of Agriculture, Office of the Secretary
   number: FR Doc. 78-8195
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-03-31/pdf/FR-1978-03-31.pdf
@@ -38,13 +40,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+topics:
+- grazing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CHEYENNE RIVER SIOUX INDIAN TR IBE IN SOUTH DAKOTA Feed Gra inD ona tion s, 43 Fed. Reg. 13,596 (Mar. 31, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-31, pages 120-120 of the scan), kept because it is about Indians or tribes (heading: River Sioux Indian Tribe in South). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for Cheyenne River Sioux Indian Tribe in South Dakota, 43 Fed. Reg. 13,596 (Mar. 31, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-31, pages 120-120 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

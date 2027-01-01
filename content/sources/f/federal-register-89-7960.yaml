@@ -2,13 +2,13 @@ key: federal-register-89-7960
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Abandoned Shipwreck Act Guidelines; Proposed Guidelines; Notice National Park Service Abandoned Shipwreck Act Guidelines
+  title: Abandoned Shipwreck Act Guidelines; Proposed Guidelines
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '54'
   page: 13640-13658
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 89-7960
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1989-04-04/pdf/FR-1989-04-04.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- historic-preservation
+subjects:
+- land
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Abandoned Shipwreck Act Guidelines; Proposed Guidelines; Notice National Park Service Abandoned Shipwreck Act Guidelines, 54 Fed. Reg. 13,640 (Apr. 4, 1989). Cut from the day''s issue on GovInfo (FR-1989-04-04, pages 146-164 of the scan), kept because it is about Indians or tribes (names Indians or tribes 23 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Abandoned Shipwreck Act Guidelines; Proposed Guidelines, 54 Fed. Reg. 13,640 (Apr. 4, 1989). Cut from the day''s issue on GovInfo (FR-1989-04-04, pages 146-164 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

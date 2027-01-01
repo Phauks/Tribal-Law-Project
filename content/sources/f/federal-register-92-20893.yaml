@@ -2,13 +2,13 @@ key: federal-register-92-20893
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Fish and Wildlife Service Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Early Season; Rule
+  title: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Early Season, 50 C.F.R. Part 20
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 40029-40036
   author:
-  - literal: U.S. Department of the Interior_____________
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 92-20893
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-09-01/pdf/FR-1992-09-01.pdf
@@ -38,13 +38,32 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- bay-mills-indian-community
+- oneida-nation
+- navajo-nation
+- penobscot-nation
+- tulalip-tribes-of-washington
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- mille-lacs-band
+- klamath-tribes
+- hoopa-valley-tribe
+- seminole-tribe-of-florida
+topics:
+- hunting-and-wildlife
+- reservations
+- tribal-government
+subjects:
+- jurisdiction
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fish and Wildlife Service Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Early Season; Rule, 57 Fed. Reg. 40,029 (Sept. 1, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-01, pages 441-448 of the scan), kept because it is about Indians or tribes (heading: Certain Federal Indian Reservations and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Migratory Bird Hunting Regulations on Certain Federal Indian Reservations and Ceded Lands for the 1992-93 Early Season, 50 C.F.R. Part 20, 57 Fed. Reg. 40,029 (Sept. 1, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-01, pages 441-448 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

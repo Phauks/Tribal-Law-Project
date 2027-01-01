@@ -2,11 +2,13 @@ key: federal-register-73-5472
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Qualifications for Enrollment and Deadline for Filing Applications, 25 C.F.R. Part 41
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: 7464-7465
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 73-5472
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1973-03-22/pdf/FR-1973-03-22.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+topics:
+- enrollment
+- judgment-funds
+subjects:
+- citizenship
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 38 Fed. Reg. 7464 (Mar. 22, 1973). Cut from the day''s issue on GovInfo (FR-1973-03-22, pages 24-25 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Qualifications for Enrollment and Deadline for Filing Applications, 25 C.F.R. Part 41, 38 Fed. Reg. 7464 (Mar. 22, 1973). Cut from the day''s issue on GovInfo (FR-1973-03-22, pages 24-25 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,13 +2,13 @@ key: federal-register-86-4617
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Secretary, for Community Planning and Development; and Office of the Assistant Secretary for Public and Indian Housing 221y231, 232, 241, 242, 511, 571, and
+  title: Announcement of Effective Dates for Recently Published Final and Interim Rules
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: '7439'
   author:
-  - literal: U.S. Department of Housing and Urban Developing
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Housing-Federal Housing Commissioner; Office of the Assistant Secretary for Community Planning and Development; Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 86-4617
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1986-03-04/pdf/FR-1986-03-04.pdf
@@ -38,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Secretary, for Community Planning and Development; and Office of the Assistant Secretary for Public and Indian Housing 221y231, 232, 241, 242, 511, 571, and, 51 Fed. Reg. 7439 (Mar. 4, 1986). Cut from the day''s issue on GovInfo (FR-1986-03-04, pages 27-27 of the scan), kept because it is about Indians or tribes (heading: Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Announcement of Effective Dates for Recently Published Final and Interim Rules, 51 Fed. Reg. 7439 (Mar. 4, 1986). Cut from the day''s issue on GovInfo (FR-1986-03-04, pages 27-27 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

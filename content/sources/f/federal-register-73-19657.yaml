@@ -2,11 +2,13 @@ key: federal-register-73-19657
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 252— TRADERS ON NAVAJO, ZUN I, AN D HOPI RESERVATIONS Trade With Government Employees
+  title: Trade With Government Employees, Navajo, Zuni, and Hopi Reservations, 25 C.F.R. Part 252
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: '25988'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 73-19657
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1973-09-17/pdf/FR-1973-09-17.pdf
@@ -36,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- zuni-tribe-of-the-zuni-reservation
+- hopi-tribe-of-arizona
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 252— TRADERS ON NAVAJO, ZUN I, AN D HOPI RESERVATIONS Trade With Government Employees, 38 Fed. Reg. 25,988 (Sept. 17, 1973). Cut from the day''s issue on GovInfo (FR-1973-09-17, pages 92-92 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Trade With Government Employees, Navajo, Zuni, and Hopi Reservations, 25 C.F.R. Part 252, 38 Fed. Reg. 25,988 (Sept. 17, 1973). Cut from the day''s issue on GovInfo (FR-1973-09-17, pages 92-92 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

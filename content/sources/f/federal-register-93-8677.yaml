@@ -2,7 +2,7 @@ key: federal-register-93-8677
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Alcohol Beverage Ordinance of the Yankton Sioux Tribe; Notice Bureau of Indian Affairs Alcohol Beverage Ordinance of the Yankton Sioux Tribe
+  title: Alcohol Beverage Ordinance of the Yankton Sioux Tribe
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
@@ -38,13 +38,22 @@ jurisdictions:
 - level: federal
 tribes:
 - yankton-sioux-tribe-of-south-dakota
+topics:
+- liquor
+- law-enforcement
+- courts
+- taxation
+subjects:
+- jurisdiction
+- criminal
+- tribal-courts
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Alcohol Beverage Ordinance of the Yankton Sioux Tribe; Notice Bureau of Indian Affairs Alcohol Beverage Ordinance of the Yankton Sioux Tribe, 58 Fed. Reg. 19,518 (Apr. 14, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-14, pages 208-213 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alcohol Beverage Ordinance of the Yankton Sioux Tribe, 58 Fed. Reg. 19,518 (Apr. 14, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-14, pages 208-213 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

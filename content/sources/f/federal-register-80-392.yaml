@@ -2,13 +2,13 @@ key: federal-register-80-392
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmospheric Administration Fish and Wildlife Coordination Act; Draft Environmental Statement
+  title: Fish and Wildlife Coordination Act; Notice of Proposed Rulemaking and Availability of Draft Environmental Statement, 50 CFR Part 410
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 83410-83422
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary; U.S. Department of Commerce, National Oceanic and Atmospheric Administration
   number: FR Doc. 80-392
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-12-18/pdf/FR-1980-12-18.pdf
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
+- environmental-review
+- water-and-irrigation
+- fisheries
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Fish and Wildlife Coordination Act; Draft Environmental Statement, 45 Fed. Reg. 83,410 (Dec. 18, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-18, pages 216-228 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fish and Wildlife Coordination Act; Notice of Proposed Rulemaking and Availability of Draft Environmental Statement, 50 CFR Part 410, 45 Fed. Reg. 83,410 (Dec. 18, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-18, pages 216-228 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

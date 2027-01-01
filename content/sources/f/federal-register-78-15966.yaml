@@ -2,11 +2,13 @@ key: federal-register-78-15966
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FEDERAL PROTECTION AGENCY PART 171— FEDERAL CERTIFICATION OF PESTICIDE APPLICATORS IN
+  title: Federal Certification of Pesticide Applicators in States or on Indian Reservations Without an Approved State or Tribal Plan, 40 C.F.R. Part 171
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 24834-24838
+  author:
+  - literal: U.S. Environmental Protection Agency, Office of Pesticide Programs
   number: FR Doc. 78-15966
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-06-08/pdf/FR-1978-06-08.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- reservations
+subjects:
+- environment
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FEDERAL PROTECTION AGENCY PART 171— FEDERAL CERTIFICATION OF PESTICIDE APPLICATORS IN, 43 Fed. Reg. 24,834 (June 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-08, pages 26-30 of the scan), kept because it is about Indians or tribes (heading: STATES OR O N INDIAN RESERVA­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Federal Certification of Pesticide Applicators in States or on Indian Reservations Without an Approved State or Tribal Plan, 40 C.F.R. Part 171, 43 Fed. Reg. 24,834 (June 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-08, pages 26-30 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

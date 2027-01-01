@@ -2,11 +2,13 @@ key: federal-register-76-8416
 kind: federal-register-notice
 citation:
   type: legislation
-  title: OF HEALTH, EDUCATION, AND W ELFARE Public Health Service H EA LTH SYSTEM S
+  title: Health Systems Agencies, Designation and Funding, 42 CFR Part 122
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 12785-12834
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Public Health Service
   number: FR Doc. 76-8416
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
@@ -39,13 +41,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- appropriations-and-grants
+- agency-organization
+- meetings
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: OF HEALTH, EDUCATION, AND W ELFARE Public Health Service H EA LTH SYSTEM S, 41 Fed. Reg. 12,785 (Mar. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-26, pages 161-186 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Health Systems Agencies, Designation and Funding, 42 CFR Part 122, 41 Fed. Reg. 12,785 (Mar. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-26, pages 161-186 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

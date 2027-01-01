@@ -2,7 +2,7 @@ key: federal-register-68-139
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Delegation of Authority To Dedicate Certain Streets, Alleys, and Strips of
+  title: Delegation of Authority to Dedicate Certain Streets, Alleys, and Strips of Land on Agua Caliente Indian Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '33'
@@ -39,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+topics:
+- roads-and-rights-of-way
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Delegation of Authority To Dedicate Certain Streets, Alleys, and Strips of, 33 Fed. Reg. 154 (Jan. 5, 1968). Cut from the day''s issue on GovInfo (FR-1968-01-05, pages 24-24 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority to Dedicate Certain Streets, Alleys, and Strips of Land on Agua Caliente Indian Reservation, 33 Fed. Reg. 154 (Jan. 5, 1968). Cut from the day''s issue on GovInfo (FR-1968-01-05, pages 24-24 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

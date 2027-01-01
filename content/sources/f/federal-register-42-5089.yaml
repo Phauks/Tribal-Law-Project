@@ -2,11 +2,13 @@ key: federal-register-42-5089
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Cities Service Com pan y , et . al
+  title: Order Extending Time for Filing of Answers and Continuing Date for Hearing, Cities Service Company, et al.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '7'
   page: '4192'
+  author:
+  - literal: Securities and Exchange Commission
   number: FR Doc. 42-5089
   URL: https://www.govinfo.gov/content/pkg/FR-1942-06-02/pdf/FR-1942-06-02.pdf
   issued:
@@ -39,7 +41,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Cities Service Com pan y , et . al, 7 Fed. Reg. 4192 (June 2, 1942). Cut from the day''s issue on GovInfo (FR-1942-06-02, pages 66-66 of the scan), kept because it is about Indians or tribes (heading: ice Oil Company (Delaware), and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Order Extending Time for Filing of Answers and Continuing Date for Hearing, Cities Service Company, et al., 7 Fed. Reg. 4192 (June 2, 1942). Cut from the day''s issue on GovInfo (FR-1942-06-02, pages 66-66 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

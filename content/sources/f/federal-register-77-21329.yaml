@@ -2,11 +2,13 @@ key: federal-register-77-21329
 kind: federal-register-notice
 citation:
   type: legislation
-  title: cember 1,1977, are hereby suspended and the use thereof deferred until Decem­ 200. Rocky Mountain Power Co., Project By pleading of June 28, 1971, and by
+  title: Montana Power Co., Order Providing for Hearing
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 37861-37864
+  author:
+  - literal: Federal Power Commission
   number: FR Doc. 77-21329
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-07-25/pdf/FR-1977-07-25.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+topics:
+- land-sales-and-leases
+- water-and-irrigation
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: cember 1,1977, are hereby suspended and the use thereof deferred until Decem­ 200. Rocky Mountain Power Co., Project By pleading of June 28, 1971, and by, 42 Fed. Reg. 37,861 (July 25, 1977). Cut from the day''s issue on GovInfo (FR-1977-07-25, pages 79-82 of the scan), kept because it is about Indians or tribes (heading: ber 2,1977, when they shall become e le c ­ No. 5, 10th Ann. Rpt. 112, 222 (1930). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Montana Power Co., Order Providing for Hearing, 42 Fed. Reg. 37,861 (July 25, 1977). Cut from the day''s issue on GovInfo (FR-1977-07-25, pages 79-82 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

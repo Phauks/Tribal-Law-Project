@@ -2,11 +2,13 @@ key: federal-register-76-5625
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 2 7 , 1976 HEALTH, EDUCATION, AND W ELFARE Education Office
+  title: 'Community Development Block Grants: Applications and Criteria for Discretionary Grants, 24 C.F.R. Part 570'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 8578-8616
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of Assistant Secretary for Community Planning and Development
   number: FR Doc. 76-5625
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-02-27/pdf/FR-1976-02-27.pdf
@@ -37,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 2 7 , 1976 HEALTH, EDUCATION, AND W ELFARE Education Office, 41 Fed. Reg. 8578 (Feb. 27, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-27, pages 118-132 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Development Block Grants: Applications and Criteria for Discretionary Grants, 24 C.F.R. Part 570, 41 Fed. Reg. 8578 (Feb. 27, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-27, pages 118-132 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

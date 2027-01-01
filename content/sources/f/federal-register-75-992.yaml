@@ -2,11 +2,13 @@ key: federal-register-75-992
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Walker River and Yomba Indian Lands in Nevada, Sandia and San Felipe Indian Lands in New Mexico, and Ute Mountain Indian Lands In Colorado, New Mexico and Utah
+  title: Feed Grain Donations for Walker River, Yomba, Sandia, San Felipe and Ute Mountain Indian Lands
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 2457-2458
+  author:
+  - literal: U.S. Department of Agriculture
   number: FR Doc. 75-992
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-01-13/pdf/FR-1975-01-13.pdf
@@ -34,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- walker-river-paiute-tribe-of-the-walker-river-reservation
+- yomba-shoshone-tribe-of-the-yomba-reservation
+- pueblo-of-sandia
+- pueblo-of-san-felipe
+- ute-mountain-ute-tribe
+topics:
+- grazing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Walker River and Yomba Indian Lands in Nevada, Sandia and San Felipe Indian Lands in New Mexico, and Ute Mountain Indian Lands In Colorado, New Mexico and Utah, 40 Fed. Reg. 2457 (Jan. 13, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-13, pages 57-58 of the scan), kept because it is about Indians or tribes (heading: Walker River and Yomba Indian Lands in). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for Walker River, Yomba, Sandia, San Felipe and Ute Mountain Indian Lands, 40 Fed. Reg. 2457 (Jan. 13, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-13, pages 57-58 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

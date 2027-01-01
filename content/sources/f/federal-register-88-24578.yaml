@@ -2,11 +2,13 @@ key: federal-register-88-24578
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Closing of Public Comment Period; Crow Tribe Abandoned Mine Land Reciamation Plan; Abandoned Mine Land Reclamation Program
+  title: Crow Tribe Abandoned Mine Land Reclamation Plan; Closing of Public Comment Period, 30 CFR Part 951
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 42975-42977
+  author:
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
   number: FR Doc. 88-24578
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-10-25/pdf/FR-1988-10-25.pdf
@@ -38,13 +40,17 @@ jurisdictions:
 - level: federal
 tribes:
 - crow-tribe-of-montana
+topics:
+- mining
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Closing of Public Comment Period; Crow Tribe Abandoned Mine Land Reciamation Plan; Abandoned Mine Land Reclamation Program, 53 Fed. Reg. 42,975 (Oct. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-25, pages 53-55 of the scan), kept because it is about Indians or tribes (heading: Crow Tribe Abandoned Mine Land). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Crow Tribe Abandoned Mine Land Reclamation Plan; Closing of Public Comment Period, 30 CFR Part 951, 53 Fed. Reg. 42,975 (Oct. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-25, pages 53-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-76-31605
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sec. 3, lot 3 (40.52), lot 4 (40.39), S ^ N W % , swy i; Sec. 4, E%SEi,4, E % N W % S E i4, E & W & W ^ IDAHO SE^4; Sec. 5, lot 3 (41.09), lot 4 (41.30), S>4NW%
+  title: Transfer of Jurisdiction of Acquired Indian Lands, Idaho
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 47526-47527
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 76-31605
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-10-29/pdf/FR-1976-10-29.pdf
@@ -37,13 +39,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+topics:
+- land-withdrawals
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sec. 3, lot 3 (40.52), lot 4 (40.39), S ^ N W % , swy i; Sec. 4, E%SEi,4, E % N W % S E i4, E & W & W ^ IDAHO SE^4; Sec. 5, lot 3 (41.09), lot 4 (41.30), S>4NW%, 41 Fed. Reg. 47,526 (Oct. 29, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-29, pages 134-135 of the scan), kept because it is about Indians or tribes (heading: Transfer of Jurisdiction of Acquired Indian S W 14 ;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Transfer of Jurisdiction of Acquired Indian Lands, Idaho, 41 Fed. Reg. 47,526 (Oct. 29, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-29, pages 134-135 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

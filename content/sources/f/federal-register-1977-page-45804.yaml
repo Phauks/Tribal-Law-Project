@@ -2,11 +2,13 @@ key: federal-register-1977-page-45804
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Uniform Administrative Requirements for Grants-in-Aid to State and Local Governments, OMB Circular A-102 (Revised)
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 45804-45894
+  author:
+  - literal: Executive Office of the President, Office of Management and Budget
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-09-12/pdf/FR-1977-09-12.pdf
   issued:
@@ -33,13 +35,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- information-collection
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 42 Fed. Reg. 45,804 (Sept. 12, 1977). Cut from the day''s issue on GovInfo (FR-1977-09-12, pages 158-248 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Uniform Administrative Requirements for Grants-in-Aid to State and Local Governments, OMB Circular A-102 (Revised), 42 Fed. Reg. 45,804 (Sept. 12, 1977). Cut from the day''s issue on GovInfo (FR-1977-09-12, pages 158-248 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

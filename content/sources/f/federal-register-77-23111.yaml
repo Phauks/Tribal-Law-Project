@@ -2,11 +2,13 @@ key: federal-register-77-23111
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 231— UTILIZATION, DISPOSITION, AND ACQUISITION OF FEDERAL REAL PROPERTY Real Property Management
+  title: Montana; Redesignation of Northern Cheyenne Indian Reservation for Prevention of Significant Deterioration, 40 C.F.R. Part 52
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 40694-40697
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 77-23111
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-08-11/pdf/FR-1977-08-11.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- crow-tribe-of-montana
+topics:
+- environmental-review
+- tribal-government
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 231— UTILIZATION, DISPOSITION, AND ACQUISITION OF FEDERAL REAL PROPERTY Real Property Management, 42 Fed. Reg. 40,694 (Aug. 11, 1977). Cut from the day''s issue on GovInfo (FR-1977-08-11, pages 28-31 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Montana; Redesignation of Northern Cheyenne Indian Reservation for Prevention of Significant Deterioration, 40 C.F.R. Part 52, 42 Fed. Reg. 40,694 (Aug. 11, 1977). Cut from the day''s issue on GovInfo (FR-1977-08-11, pages 28-31 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

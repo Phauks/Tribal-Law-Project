@@ -2,11 +2,13 @@ key: federal-register-86-5773-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: '946. INDIAN HOUSING PROGRAM-- REVISED PROGRAM REGULATIONS (P-2-86; FR-2208) Legal Authority: 25 USC 450e(b) CFR Citation: 24 CFR 905'
+  title: Public and Indian Housing Unified Agenda Entries, Including the Indian Housing Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 14074-14077
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of Public and Indian Housing
   number: FR Doc. 86-5773
   URL: https://www.govinfo.gov/content/pkg/FR-1986-04-21/pdf/FR-1986-04-21.pdf
   issued:
@@ -35,13 +37,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 946. INDIAN HOUSING PROGRAM-- REVISED PROGRAM REGULATIONS (P-2-86; FR-2208) Legal Authority: 25 USC 450e(b) CFR Citation: 24 CFR 905, 51 Fed. Reg. 14,074 (Apr. 21, 1986). Cut from the day''s issue on GovInfo (FR-1986-04-21, pages 428-431 of the scan), kept because it is about Indians or tribes (heading: 946. INDIAN HOUSING PROGRAM--). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public and Indian Housing Unified Agenda Entries, Including the Indian Housing Program, 51 Fed. Reg. 14,074 (Apr. 21, 1986). Cut from the day''s issue on GovInfo (FR-1986-04-21, pages 428-431 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-74-8002
 kind: federal-register-notice
 citation:
   type: legislation
-  title: cause under the administrative procedesignate those Indian reservations;, Indure provisions of 5 U.S.C. 553, that furdian trust land areas, and restricted ther notice and other public procedure PART 33— SPORT FISHING Indian-owned land areas, including
+  title: Grant and Loan Program, 13 C.F.R. Parts 301 and 302
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '39'
   page: '12859'
+  author:
+  - literal: U.S. Department of Commerce, Economic Development Administration
   number: FR Doc. 74-8002
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1974-04-09/pdf/FR-1974-04-09.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
+- appropriations-and-grants
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: cause under the administrative procedesignate those Indian reservations;, Indure provisions of 5 U.S.C. 553, that furdian trust land areas, and restricted ther notice and other public procedure PART 33— SPORT FISHING Indian-owned land areas, including, 39 Fed. Reg. 12,859 (Apr. 9, 1974). Cut from the day''s issue on GovInfo (FR-1974-04-09, pages 11-11 of the scan), kept because it is about Indians or tribes (heading: cause under the administrative proce­ designate those Indian reservations;, In­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Grant and Loan Program, 13 C.F.R. Parts 301 and 302, 39 Fed. Reg. 12,859 (Apr. 9, 1974). Cut from the day''s issue on GovInfo (FR-1974-04-09, pages 11-11 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

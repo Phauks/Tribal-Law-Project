@@ -2,11 +2,13 @@ key: federal-register-48-5323
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 242— Osage Roll , Certific a tes of Competency , and Osage Lands STJBPART A— PREPARATION OF ROLL AND ISSUANCE OF CERTIFICATES OF COMPETENCY Sec
+  title: Osage Roll, Certificates of Competency, and Osage Lands, 25 C.F.R. Part 242
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '13'
   page: 3229-3231
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 48-5323
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1948-06-15/pdf/FR-1948-06-15.pdf
@@ -36,13 +38,20 @@ jurisdictions:
 - level: federal
 tribes:
 - the-osage-nation
+topics:
+- enrollment
+- allotment
+- land-sales-and-leases
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 242— Osage Roll , Certific a tes of Competency , and Osage Lands STJBPART A— PREPARATION OF ROLL AND ISSUANCE OF CERTIFICATES OF COMPETENCY Sec, 13 Fed. Reg. 3229 (June 15, 1948). Cut from the day''s issue on GovInfo (FR-1948-06-15, pages 5-7 of the scan), kept because it is about Indians or tribes (names Indians or tribes 45 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Osage Roll, Certificates of Competency, and Osage Lands, 25 C.F.R. Part 242, 13 Fed. Reg. 3229 (June 15, 1948). Cut from the day''s issue on GovInfo (FR-1948-06-15, pages 5-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

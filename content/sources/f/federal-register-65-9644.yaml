@@ -2,7 +2,7 @@ key: federal-register-65-9644
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 120— LAND RECORDS AND TITLE DOCUMENTS Maintenance
+  title: Maintenance of Land Records and Title Documents, 25 C.F.R. Part 120
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '30'
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 120— LAND RECORDS AND TITLE DOCUMENTS Maintenance, 30 Fed. Reg. 11,676 (Sept. 11, 1965). Cut from the day''s issue on GovInfo (FR-1965-09-11, pages 12-12 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Maintenance of Land Records and Title Documents, 25 C.F.R. Part 120, 30 Fed. Reg. 11,676 (Sept. 11, 1965). Cut from the day''s issue on GovInfo (FR-1965-09-11, pages 12-12 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

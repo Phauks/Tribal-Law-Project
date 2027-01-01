@@ -2,11 +2,13 @@ key: federal-register-75-10696
 kind: federal-register-notice
 citation:
   type: legislation
-  title: gress having adopted a resolution disap­ A pril 18, 1975. proving it, the plan became effective on - Plats o f survey o f lands described March 3, 1975, as provided by section 5 [Colorado 228] below accepted on November 14,1974, will of the 1973 Act, supra. WESTERN SLOPE GAS GO
+  title: Plan for the Use and Distribution of Lummi Tribe of Indians Judgment Funds Awarded in Docket 110
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: '18011'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 75-10696
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-04-24/pdf/FR-1975-04-24.pdf
@@ -37,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- lummi-tribe-of-the-lummi-reservation
+topics:
+- judgment-funds
+- claims
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: gress having adopted a resolution disap­ A pril 18, 1975. proving it, the plan became effective on - Plats o f survey o f lands described March 3, 1975, as provided by section 5 [Colorado 228] below accepted on November 14,1974, will of the 1973 Act, supra. WESTERN SLOPE GAS GO, 40 Fed. Reg. 18,011 (Apr. 24, 1975). Cut from the day''s issue on GovInfo (FR-1975-04-24, pages 45-45 of the scan), kept because it is about Indians or tribes (heading: Tribe of Indians in Docket 110 before the G ila and S alt R iver M eridian , A r). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Lummi Tribe of Indians Judgment Funds Awarded in Docket 110, 40 Fed. Reg. 18,011 (Apr. 24, 1975). Cut from the day''s issue on GovInfo (FR-1975-04-24, pages 45-45 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -8,7 +8,7 @@ citation:
   volume: '48'
   page: '56862'
   author:
-  - literal: U.S. Department of Th E Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary, Presidential Commission on Indian Reservation Economies
   number: FR Doc. 83-34155
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-12-23/pdf/FR-1983-12-23.pdf
@@ -38,13 +38,24 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- ak-chin-indian-community
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+- crow-tribe-of-montana
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+topics:
+- meetings
+- tribal-government
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Presidential Commission on Indian Reservation Economies; Public Hearings and Site Visits, 48 Fed. Reg. 56,862 (Dec. 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-23, pages 140-140 of the scan), kept because it is about Indians or tribes (heading: Presidential Commission on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Presidential Commission on Indian Reservation Economies; Public Hearings and Site Visits, 48 Fed. Reg. 56,862 (Dec. 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-23, pages 140-140 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

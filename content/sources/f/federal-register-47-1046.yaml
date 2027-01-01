@@ -2,11 +2,13 @@ key: federal-register-47-1046
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Kiowa , Comanche and A pache Lands , Oklahoma ORDER OF RESTORATION Whereas, the act of Congress approved June 18, 1934 (48 Stat. 984) provides in
+  title: Order of Restoration, Kiowa, Comanche and Apache Lands, Oklahoma
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '12'
   page: '849'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 47-1046
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1947-02-05/pdf/FR-1947-02-05.pdf
@@ -36,13 +38,19 @@ jurisdictions:
 - level: federal
 tribes:
 - apache-tribe-of-oklahoma
+- comanche-nation
+- kiowa-tribe
+topics:
+- reservations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Kiowa , Comanche and A pache Lands , Oklahoma ORDER OF RESTORATION Whereas, the act of Congress approved June 18, 1934 (48 Stat. 984) provides in, 12 Fed. Reg. 849 (Feb. 5, 1947). Cut from the day''s issue on GovInfo (FR-1947-02-05, pages 27-27 of the scan), kept because it is about Indians or tribes (heading: authorized to restore to tribal ownership). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Order of Restoration, Kiowa, Comanche and Apache Lands, Oklahoma, 12 Fed. Reg. 849 (Feb. 5, 1947). Cut from the day''s issue on GovInfo (FR-1947-02-05, pages 27-27 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
