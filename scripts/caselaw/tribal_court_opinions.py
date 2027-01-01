@@ -11,7 +11,9 @@ without restriction in March 2024), and writes:
   tags and where the private copy is.
 - research/tribal-court-opinions/cites-to-records.csv: each time an opinion
   cites a case that has a source record in content/sources/, for "cited by
-  tribal courts" lists.
+  tribal courts" lists. A citation that would show a name the privacy review
+  replaced in that opinion is left out; without --names-map, so is every new
+  citation by an opinion with names replaced.
 - research/tribal-court-opinions/counts.json: totals by nation, court and topic.
   The courts, dates and docket numbers that a full reading found wrong are
   corrected in all three files from research/tribal-court-opinions/readings/corrections.csv
@@ -39,6 +41,7 @@ Caselaw Access Project updates a volume or a reporter is added to the settings.
 Run from the repository root:
 
     python3 scripts/caselaw/tribal_court_opinions.py --cache ~/caselaw-cache \
+        [--names-map /mnt/project-files/research/tribal-court-opinions/private-redaction/names-map.json] \
         [--private /mnt/project-files/research/tribal-court-opinions] \
         [--file-captures --captures /mnt/project-files/research/captures]
 """
@@ -63,7 +66,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from caselaw_sources import cap_case_link, cap_volume_zip, cap_volumes, record_citations  # noqa: E402
-from redaction import Redactor  # noqa: E402
+from redaction import Redactor, generated_variants, load_map, people_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "research" / "tribal-court-opinions"
@@ -162,14 +165,54 @@ def capture_title(row: dict) -> str:
 
 
 def record_index() -> dict[str, str]:
-    """'volume reporter page' -> source record key, for every case record."""
-    index = {}
+    """'volume reporter page' -> source record key, for every case record. A case's own citation wins over one that
+    another record only mentions in its notes or title."""
+    index: dict[str, str] = {}
+    mentioned: list[tuple[str, str]] = []
     for path in SOURCES.rglob("*.yaml"):
         record = yaml.safe_load(path.read_text(encoding="utf-8"))
         if record and str(record.get("kind", "")).endswith("case"):
+            own = record_citations({"citation": {**(record.get("citation") or {}), "title": ""}})
             for cite in record_citations(record):
-                index.setdefault(" ".join(cite), record["key"])
+                if cite in own:
+                    index.setdefault(" ".join(cite), record["key"])
+                else:
+                    mentioned.append((" ".join(cite), record["key"]))
+    for cite, key in mentioned:
+        index.setdefault(cite, key)
     return index
+
+
+def names_hidden_person(record: str, entry: dict) -> bool:
+    """True when a cited case's record key holds a name that the opinion citing it has replaced. That opinion hides
+    the citation too, so listing it here would undo the privacy review (decision record 0057)."""
+    words = f"-{record}-"
+    for person in people_of(entry):
+        for form in {person.full_name, *person.variants, *generated_variants(person)}:
+            slug = re.sub(r"[^a-z0-9]+", "-", form.lower()).strip("-")
+            if len(slug) > 2 and f"-{slug}-" in words:
+                return True
+    return False
+
+
+def current_names_map(path: Path) -> dict:
+    """The names map, refused when it is older than the privacy review: every opinion with a name replaced must be in it."""
+    names_map = load_map(path)
+    with (FOLDER / "redacted.csv").open(encoding="utf-8", newline="") as handle:
+        missing = [row["key"] for row in csv.DictReader(handle)
+                   if row["status"] == "redacted" and row["replaced"] != "0" and row["key"] not in names_map]
+    if missing:
+        sys.exit(f"{path} lacks {len(missing)} opinions whose names are replaced; use the newest names map")
+    return names_map
+
+
+def listed_citations() -> set[tuple[str, str, str]]:
+    """The citations already in cites-to-records.csv, as (case id, citation, record)."""
+    path = FOLDER / "cites-to-records.csv"
+    if not path.exists():
+        return set()
+    with path.open(encoding="utf-8", newline="") as handle:
+        return {(row["case_id"], row["cites"], row["record"]) for row in csv.DictReader(handle)}
 
 
 def filed_captures() -> dict[str, str]:
@@ -377,6 +420,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", required=True, type=Path, help="folder for the downloaded volume zips (outside the repository)")
     parser.add_argument("--private", type=Path, help="folder for snippets.json (outside the repository)")
+    parser.add_argument("--names-map", type=Path, help="the private names map (redaction.py), needed to list new citations by opinions with names replaced")
     parser.add_argument("--file-captures", action="store_true", help="file each zip in the private R2 captures")
     parser.add_argument("--captures", type=Path, help="the research/captures folder, needed with --file-captures")
     arguments = parser.parse_args()
@@ -385,6 +429,9 @@ def main() -> int:
 
     settings = load_settings()
     corrections = load_corrections()
+    names_map = current_names_map(arguments.names_map) if arguments.names_map else None
+    listed = listed_citations()
+    unlisted = 0
     records = record_index()
     filed = filed_captures()
     pages = None
@@ -460,6 +507,16 @@ def main() -> int:
                         if key:
                             seen[(cited["cite"], key)] += 1
                     for (cite, key), times in sorted(seen.items()):
+                        if (str(case["id"]), cite, key) not in listed and name == HELD_NAME:
+                            unlisted += 1
+                            continue
+                        if copy_key in replaced:
+                            # An opinion missing from the map hides only the captions of other Tribal opinions it cites.
+                            hidden = (names_hidden_person(key, names_map.get(copy_key, {})) if names_map is not None
+                                      else (str(case["id"]), cite, key) not in listed)
+                            if hidden:
+                                unlisted += 1
+                                continue
                         cites.append({"case_id": case["id"], "citation": row["citation"],
                                       "decision_date": row["decision_date"], "nations": row["nations"],
                                       "cites": cite, "record": key, "times": times})
@@ -489,6 +546,8 @@ def main() -> int:
         (arguments.private / "snippets.json").write_text(json.dumps(snippets, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(opinions)} opinions from {len(by_nation)} nations; {len(cites)} citations of {len(counts['records_cited'])} case records",
           file=sys.stderr)
+    if unlisted:
+        print(f"{unlisted} citations left out to protect privacy" + ("" if names_map is not None else "; --names-map checks them by name"), file=sys.stderr)
     if unmapped:
         print("courts with no nation (add a rule to sources.yaml): " + ", ".join(unmapped), file=sys.stderr)
     return 0
