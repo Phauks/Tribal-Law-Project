@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Correct the courts, dates and docket numbers in the Tribal court opinions index.
+"""Correct the case names, courts, dates and docket numbers in the Tribal court opinions index.
 
 Makes the corrections marked "yes" in the made column of
 research/tribal-court-opinions/readings/corrections.csv, which a full reading
 of the opinions found. It changes, with no download:
 
-- research/tribal-court-opinions/opinions.csv: the court, date or docket number.
+- research/tribal-court-opinions/opinions.csv: the case name, court, date or docket number.
 - research/tribal-court-opinions/cites-to-records.csv: the dates, to match.
 - research/tribal-court-opinions/counts.json: the totals by court and the dates covered.
-- research/capture-index/: the court and year in each corrected opinion's title.
+- research/capture-index/: the name, court and year in each corrected opinion's title.
 
-It never changes a case name, and an opinion held for the privacy review is
-left as it is. Running it twice changes nothing more.
+A case name is corrected only after someone has checked that the opinion names
+no child or protected person. An opinion held for the privacy review is left
+as it is. Running it twice changes nothing more.
 scripts/caselaw/tribal_court_opinions.py makes the same corrections when it
 rebuilds the index.
 

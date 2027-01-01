@@ -5,7 +5,7 @@ An index of the tribal court opinions in the Caselaw Access Project's free files
 ## What is here
 
 - `sources.yaml`: the settings. The reporters to read, which Native nation each court belongs to, and the topic patterns. Edit this file, not the script, to add a reporter, a court or a topic.
-- `opinions.csv`: one row per tribal court opinion with its citation, court, date, nations, docket number, length and topic tags. It also has the key of the opinion's page in the bucket (`copy_key`), the key of its volume's private copy (`volume_key`) and, unless its page has names replaced, a link to the case on static.case.law. Federal and state decisions that the reporters reprint are left out. 209 courts, dates and docket numbers differ from the Caselaw Access Project's, because a full reading found them wrong there (`readings/corrections.csv`).
+- `opinions.csv`: one row per tribal court opinion with its citation, court, date, nations, docket number, length and topic tags. It also has the key of the opinion's page in the bucket (`copy_key`), the key of its volume's private copy (`volume_key`) and, unless its page has names replaced, a link to the case on static.case.law. Federal and state decisions that the reporters reprint are left out. 216 case names, courts, dates and docket numbers differ from the Caselaw Access Project's, because a full reading found them wrong there (`readings/corrections.csv`).
 - `cites-to-records.csv`: each time one of these opinions cites a case that has a source record in `content/sources/`. It is the data for "cited by tribal courts" lists. Look up a case name by `case_id` in `opinions.csv`, the one place names are kept. A citation is left out when the cited case's own name would show a name that the privacy review replaced in the opinion. The file was last rebuilt on Jan. 1, 2027: 902 citations of 302 case records.
 - `readings/`: what a full reading of the opinions found: holdings, topics, how each court used custom, the authorities relied on, and corrections to `opinions.csv` ([details](readings/README.md)).
 - `counts.json`: totals by nation, court and topic, the cases cited most, and any court with no nation yet.
@@ -18,7 +18,7 @@ The first run (Nov. 23, 2026) found 2,368 opinions from courts serving 24 Native
 
 The Caselaw Access Project files 17 opinions of the Grand Ronde Court of Appeals under the Navajo Nation. The settings match courts by name, so they are counted for Grand Ronde.
 
-An opinion's saved page still prints the court and date the Caselaw Access Project gives. The website shows the corrected ones above the text.
+An opinion's saved page still prints the case name, court and date the Caselaw Access Project gives. The website shows the corrected ones above the text.
 
 Topic tags mean the words appear in an opinion, not that the opinion is about the topic. Read the opinion before relying on a tag.
 
