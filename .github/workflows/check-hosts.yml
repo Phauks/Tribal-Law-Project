@@ -1,17 +1,38 @@
-name: Check whether blocked hosts answer a runner
+name: List Library of Congress items
 on:
   push:
     branches: [claude/project-thread-oq5e7w]
     paths: [.github/workflows/check-hosts.yml]
 permissions: {}
 jobs:
-  check:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Ask each host for one page
+      - name: List the early editions of title 25 and the Native newspapers
         run: |
-          for address in https://downloads.regulations.gov/robots.txt https://downloads.regulations.gov/BIA-2008-0005-0020/attachment_1.pdf https://www.gao.gov/robots.txt https://www.gao.gov/products/gao-19-22 https://www.loc.gov/robots.txt "https://www.loc.gov/collections/code-of-federal-regulations/?fo=json&c=1" https://www.oas.org/robots.txt https://www.oas.org/en/iachr/reports/pdfs/self-determination-en.pdf; do
-            curl -sSL -m 30 -o body -w "%{http_code} %{content_type} %{size_download} $address\n" "$address" || true
-            head -c 300 body | tr '\n' ' '; echo; sleep 6
-          done
+          cat > list.py <<'P'
+          import json, time, urllib.parse, urllib.request
+          def ask(path, **query):
+              address = "https://www.loc.gov" + path + "?" + urllib.parse.urlencode(query | {"fo": "json"})
+              time.sleep(7)
+              try:
+                  return json.load(urllib.request.urlopen(address, timeout=60))
+              except Exception as error:
+                  print("FAILED", address, error); return {}
+          for words in ("Indians Title 25", "25 CFR Indians"):
+              page = 1
+              while page <= 6:
+                  found = ask("/collections/code-of-federal-regulations/", q=words, c=100, sp=page)
+                  for r in found.get("results", []):
+                      print("CFR", json.dumps({"id": r.get("id"), "title": r.get("title"), "date": r.get("date"), "files": [x.get("pdf") or x.get("url") for x in r.get("resources", [])]}))
+                  print("PAGES", words, page, found.get("pagination", {}).get("of"), found.get("pagination", {}).get("total"))
+                  if not found.get("pagination", {}).get("next"): break
+                  page += 1
+          for words in ("Cherokee", "Choctaw", "Indian Territory tribal newspaper", "Ethnic press Indians of North America"):
+              found = ask("/collections/directory-of-us-newspapers-in-american-libraries/", q=words, c=100)
+              for r in found.get("results", []):
+                  print("PAPER", json.dumps({"id": r.get("id"), "title": r.get("title"), "date": r.get("dates") or r.get("date"), "digitized": r.get("digitized"), "count": r.get("number_of_issues") or r.get("segments_count")}))
+              print("PAGES", words, found.get("pagination", {}).get("of"))
+          P
+          python3 list.py
