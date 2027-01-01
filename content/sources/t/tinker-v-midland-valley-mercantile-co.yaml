@@ -105,10 +105,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 231 U.S. 681 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep231/usrep231681/usrep231681.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-274), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 682). The case applied a 1906 law on credit given by traders on the Osage Reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

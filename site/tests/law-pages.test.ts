@@ -2,8 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { presidentOn } from '#lib/president-terms.ts';
 import { sources } from '#lib/server/content.ts';
 import { nationsCiting, orderNumber, orderPresident } from '#lib/server/law-facts.ts';
+import { lawPage, type LawPage } from '#lib/server/law-pages.ts';
 import { isLawRecord, recordName } from '#lib/server/law-records.ts';
 import { formatSource } from '#lib/server/markdown.ts';
+import { signedOriginalLines } from '#lib/server/record-document.ts';
 import { mediaLabel, servedMediaTypes } from '#lib/public-copies.ts';
 
 vi.mock('virtual:source-citations', () => ({ sourceCitations: {} }));
@@ -49,6 +51,13 @@ describe('An executive order’s page', () => {
 	it('takes the President its record names over the one its date gives, where the record’s date is off', () => {
 		// The database dates Exec. Order No. 8358 to 1925 from a date in its text; Franklin D. Roosevelt signed it in 1940.
 		expect(orderPresident(sources().get('executive-order-8358')!)?.key).toBe('franklin-d-roosevelt');
+	});
+});
+
+describe('A treaty’s page', () => {
+	it('links the photographs of its signed original, and not when they are its own copy', () => {
+		expect(signedOriginalLines(sources().get('treaty-with-the-creeks-1790')!)).toEqual([expect.stringMatching(/^<a href="\/[^"]+">Photographs of the signed original<\/a> \(PDF, \d+ pages\)$/)]);
+		expect(signedOriginalLines(sources().get('treaty-with-the-five-nations-1722')!)).toEqual([]);
 	});
 });
 
@@ -135,14 +144,17 @@ describe('A state statute section’s page', () => {
 		expect(recordName(tribalCourts).name).toBe('Okla. Stat. tit. 12, § 728');
 	});
 
-	it('gives its state, its label and its Indigo Book citation, and links the official text', async () => {
+	it('gives its citation, its place in the code and its label, and links the official text', async () => {
 		const { lawPage } = await import('#lib/server/law-pages.ts');
 		const page = lawPage(tribalCourts);
 		if ('movedTo' in page) throw new Error('A state statute is not a Title 25 section.');
 		expect(page.citation).toBe('Okla. Stat. tit. 12, § 728 (2026)');
-		expect(page.fullTitle).toBe('Standards for recognizing records and proceedings of tribal courts - Reciprocity');
-		const glance = Object.fromEntries(page.glance.map((group) => [group.label, group.items.map((item) => item.text).join('; ')]));
-		expect(glance).toMatchObject({ Type: 'State statute', State: 'Oklahoma', 'Indian law': 'Core', Enacted: 'Sept. 1, 1992' });
+		// Oklahoma's code is outlined (content/law/state-codes/ok.json): the page reads like a Title 25 section, its trail and "In …"
+		// line saying where Key facts said it.
+		expect(page.name).toBe('§ 728. Standards for recognizing records and proceedings of tribal courts - Reciprocity');
+		expect(page.trail?.map((crumb) => crumb.label)).toEqual(['State law', 'Statutes', 'Oklahoma Statutes', 'Title 12']);
+		expect(page.statute?.placed.map((level) => level.label)).toEqual(['Title 12. Civil Procedure']);
+		expect(page.statute?.relevance).toBe('core');
 		expect(page.readingHtml).toContain('href="https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os12.pdf#page=160"');
 	});
 });
@@ -169,6 +181,31 @@ describe('A state statute’s stored text (decision record 0068)', () => {
 		expect(publicCopyFor(sharedPage)).toBeUndefined();
 		expect(storedStatuteText(licensePlates)?.links).toEqual([sharedPage]);
 		expect(publicCopyFor(sources().get(rhodeIsland)?.original_link)?.key).toBe(`state-statutes/ri/${rhodeIsland}.txt`);
+	});
+});
+
+describe('A Federal Register notice’s stored file', () => {
+	// Every notice cut from one day's issue links the whole issue.
+	it('is found by its record’s own file, never by the address it shares with the rest of the issue', async () => {
+		const { publicCopyFor, publicCopyWithDigest } = await import('#lib/server/content.ts');
+		const { savedCopyFor } = await import('#lib/server/markdown.ts');
+		const wrong: string[] = [];
+		let served = 0;
+		let withheld = 0;
+		for (const record of sources().values()) {
+			const file = (record as typeof record & { file?: { checksum?: string; storage_key?: string } }).file;
+			if (!file?.checksum || !file.storage_key?.startsWith('federal-register/')) continue;
+			const own = publicCopyWithDigest(file.checksum);
+			if (own) served += 1;
+			else withheld += 1;
+			const shown = savedCopyFor(record);
+			if (shown?.sha256 !== own?.sha256) wrong.push(record.key);
+			const linked = publicCopyFor(record.original_link);
+			if (linked?.topic === 'federal-register' && linked.sha256 !== file.checksum) wrong.push(`${record.key} (by its link)`);
+		}
+		expect(wrong).toEqual([]);
+		expect(served).toBeGreaterThan(5000);
+		expect(withheld).toBeGreaterThan(0);
 	});
 });
 
@@ -253,5 +290,15 @@ describe('A congressional document’s page and a law’s legislative history', 
 		if ('movedTo' in page) throw new Error('A public law is not a Title 25 section.');
 		const history = page.legislativeHistory;
 		expect(history).toContainEqual({ name: 'S. Rep. No. 100-157', link: '/laws/senate-report-100-157', detail: 'Senate report, 1987' });
+	});
+});
+
+describe('A notice that names many nations', () => {
+	it('keeps every nation, with the first eight before "Show all"', () => {
+		const key = 'federal-register-2025-22899';
+		const nations = (lawPage(key) as LawPage).glance.find((group) => group.field === 'nations');
+		expect(nations?.items).toHaveLength(sources().get(key)!.tribes!.length);
+		expect(nations?.items.at(-1)?.link).toBe('/nations/tuscarora-nation');
+		expect(nations?.shown).toBe(8);
 	});
 });

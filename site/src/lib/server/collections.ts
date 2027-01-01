@@ -28,18 +28,22 @@ import { courts as namedCourts } from './courts.ts';
 import { heldBackOpinionCount, tribalCourtOpinions } from './tribal-court-opinions.ts';
 import { storySummaries } from './stories.ts';
 import { buildFormCatalog } from './form-catalog.ts';
+import { courtName, isSupremeCourt } from '../court-pages.ts';
 import { copyPagePath, copyPreference, isSavedWebPage, mediaLabel, type PublicCopy } from '../public-copies.ts';
 import { isNativeNation, recognitionStatus } from './recognition-status.ts';
 import type { Holding } from '../holding.ts';
 import { dataChartList, dataChartTrail } from '../data-chart-list.ts';
 import { landCessions, royceSheets } from './land-cessions.ts';
+import { nationsListingTreaty } from './law-facts.ts';
 import { historicMapScans } from './historic-map-scans.ts';
 import type { ResultGroup } from '../search-everything.ts';
 import { allSections } from './title-25-sections.ts';
-import { isLawRecord, recordPageLink } from './law-records.ts';
+import { isLawRecord, knownName, recordPageLink } from './law-records.ts';
+import { savedCopyFor } from './markdown.ts';
 import { nationsInPrograms, programSummaries } from './federal-programs.ts';
 import { federalProgramPage } from '../federal-programs.ts';
 import { familyPath, languageFamilies, languages } from './languages.ts';
+import { browsePaths, type BrowseIdentifier } from '../browse-identifiers.ts';
 
 /** The headings the collections are grouped under, in page order. */
 export const collectionGroups = ['Native nations', 'Federal law', 'State law', 'Courts and cases', 'People', 'Reference'] as const;
@@ -137,8 +141,8 @@ const distinct = (values: (string | undefined)[]) => new Set(values.filter(Boole
 function nationBreakdown(): string[] {
 	const statuses = nations()
 		.filter(isNativeNation)
-		.map((record) => recognitionStatus(record) ?? 'Not recognized');
-	return ['Federally recognized', 'State recognized only', 'Not recognized'].flatMap((status) => {
+		.map((record) => recognitionStatus(record) ?? 'Not federally or state recognized');
+	return ['Federally recognized', 'State recognized only', 'Not federally or state recognized'].flatMap((status) => {
 		const count = statuses.filter((candidate) => candidate === status).length;
 		return count ? [`${count.toLocaleString('en-US')} ${status.toLowerCase()}`] : [];
 	});
@@ -186,11 +190,18 @@ function copiesIndexed() {
 	return copyIndexes;
 }
 
-/** The copies of a source record: those that name it, and the one of the address it cites. */
+/**
+ * The copies of a source record: those that name it, and the one of the
+ * address it cites, else the copy its own page shows (savedCopyFor), which
+ * can be found by the official report or the file's SHA-256 alone. Without
+ * that, 2,697 of 2,900 statutes counted as having no copy while their pages
+ * showed one.
+ */
 function copiesOfRecord(record: SourceRecord, linked: PublicCopy | undefined): PublicCopy[] {
 	const copies = new Map((copiesIndexed().byRecord.get(record.key) ?? []).map((copy) => [copy.key, copy]));
 	if (linked) copies.set(linked.key, linked);
-	return [...copies.values()];
+	const shown = copies.size === 0 ? savedCopyFor(record) : undefined;
+	return shown ? [shown] : [...copies.values()];
 }
 
 /** Every copy that names a nation. */
@@ -303,9 +314,30 @@ function sourcesOfKind(kinds: string[], detail?: (record: SourceRecord) => strin
 			.map((record) => sourceItem(record, detail?.(record)));
 }
 
-/** Treaties and the agreements ratified like them, cited as treaties whatever their kind. */
+/**
+ * Treaties and the agreements ratified like them, cited as treaties whatever
+ * their kind, each with its nations: the ones its record names, and the ones
+ * whose own pages list it. Few records name any, so the list's Nation filter
+ * had 14 of 695.
+ */
 function treaties(): CollectionItem[] {
-	return [...sources().values()].filter((record) => typeOf(record) === 'treaty').map((record) => sourceItem(record, tribesOf(record)));
+	const name = nationNameOf();
+	return [...sources().values()]
+		.filter((record) => typeOf(record) === 'treaty')
+		.map((record) => sourceItem(record, [...new Set([...(record.tribes ?? []), ...nationsListingTreaty(record)])].map(name).join('; ') || undefined));
+}
+
+/**
+ * Acts of Congress, each with the name it is known by before its official
+ * title, so the list and its find box have "Public Law 280" as well as "An
+ * Act To confer jurisdiction on the States of California, Minnesota ...".
+ */
+function statutes(): CollectionItem[] {
+	return sourcesOfKind(['federal-statute'])().map((item) => {
+		const record = item.key ? sources().get(item.key) : undefined;
+		const known = record && knownName(record);
+		return known && !item.title.toLocaleLowerCase('en-US').includes(known.toLocaleLowerCase('en-US')) ? { ...item, title: `${known}: ${item.title}` } : item;
+	});
 }
 
 /**
@@ -331,12 +363,73 @@ function stateLaw(kind: string, keep: (record: SourceRecord) => boolean = () => 
 			const state = [...new Set(states)].join('; ');
 			const relevance = record.state_law?.relevance;
 			const item = sourceItem(record, relevance ? `${state} (${relevance})` : state || undefined);
-			return short && record.citation.title ? { ...item, title: `${short}: ${record.citation.title}` } : item;
+			return short && record.citation.title && record.citation.title !== short ? { ...item, title: `${short}: ${record.citation.title}` } : item;
 		});
 }
 
+/** The territory a territorial statute is the law of, from the code it is printed in (scripts/law/territories_laws.py) or, for an Act, its title or address. */
+const territoryOfCode: [RegExp, string][] = [
+	[/American Samoa/, 'American Samoa'],
+	[/Guam/, 'Guam'],
+	[/Northern Mariana|Commonwealth Code/, 'Northern Mariana Islands'],
+	[/Puerto Rico/, 'Puerto Rico'],
+	[/Virgin Islands/, 'U.S. Virgin Islands']
+];
+
+/** The laws of the U.S. territories on their Indigenous peoples, customs and lands (corpus gap 22, Dec. 15, 2026), each with its territory. */
+function territorialLaws(): CollectionItem[] {
+	return [...sources().values()]
+		.filter((record) => kindOf(record) === 'territorial-statute')
+		.map((record) => {
+			const code = (record.citation as { 'container-title'?: string })['container-title'] ?? '';
+			const short = (record.citation as { 'container-title-short'?: string })['container-title-short'];
+			const section = (record.citation as { section?: string }).section;
+			// Puerto Rico's Acts are cited by number, not by a code, so their title or address names the territory.
+			const named = `${code} ${record.citation.title ?? ''} ${record.citation.URL ?? ''}`.replace(/\.pr\.gov\b/, ' Puerto Rico');
+			const item = sourceItem(record, territoryOfCode.find(([pattern]) => pattern.test(named))?.[1]);
+			return short && section && record.citation.title ? { ...item, title: `${short} § ${section}: ${record.citation.title}` } : item;
+		});
+}
+
+/** An argument_audio entry of a case record, as far as the counts read it. */
+interface StoredRecording {
+	source?: string;
+	date?: string;
+	file?: { storage_key?: string };
+}
+
+/**
+ * One row for each argument recording a case page offers (case-arguments.ts): the case it is in, the day it was argued and
+ * who recorded it. A reel of a whole day's sitting is counted once for each case it holds, as each case page offers it.
+ * Stored but uncounted until Dec. 18, 2026.
+ */
+function argumentRecordings(court: 'supreme' | 'appeals'): () => CollectionItem[] {
+	return () =>
+		[...sources().values()].flatMap((record) => {
+			if (typeOf(record) !== 'legal_case' || !record.citation.title) return [];
+			const entries = ((record as SourceRecord & { argument_audio?: StoredRecording[] }).argument_audio ?? []).filter((entry) => entry.file?.storage_key);
+			return entries
+				.filter((entry) => (entry.file!.storage_key!.startsWith('supreme-court-audio/') ? 'supreme' : 'appeals') === court)
+				.map((entry) => ({
+					title: record.citation.title!,
+					href: `/cases/${record.key}`,
+					year: entry.date ? Number(entry.date.slice(0, 4)) : undefined,
+					detail: (entry.source ?? '').replace(/^United States Court of Appeals for the /, '').replace(/^Supreme Court of the United States$/, 'Supreme Court'),
+					key: record.key
+				}));
+		});
+}
+
+const recordingBreakdown = (items: CollectionItem[]) => [
+	`for ${counted(distinct(items.map((item) => item.key)), 'case', 'cases')}`,
+	...tally(items.map((item) => item.detail ?? 'Unknown'), (source, count) => `${count.toLocaleString('en-US')} from the ${source}`)
+];
+
+const territoryBreakdown = (items: CollectionItem[]) => tally(items.map((item) => item.detail ?? 'without a territory'), (territory, count) => `${count.toLocaleString('en-US')} ${territory}`);
+
 const stateOpinionTopic = 'state-court-indian-law';
-const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(stateOpinionTopic);
+/** A state court's opinion: one the scripts found, or one added by hand that names its court. */
+const isStateOpinion = (record: SourceRecord) => (record.topics ?? []).includes(stateOpinionTopic) || (record.kind === 'state-case' && Boolean(record.citation.authority));
 
 /** State court opinions found by scripts/caselaw/state_court_opinions.py, less those held for a privacy review. */
 const stateCourtOpinions = () =>
@@ -352,7 +445,10 @@ function heldBackStateOpinions(): number {
 }
 
 const federalOpinionTopic = 'federal-court-indian-law';
-const isFederalOpinion = (record: SourceRecord) => (record.topics ?? []).includes(federalOpinionTopic);
+/** A lower federal court's opinion: one the scripts found, or one added by hand that names a federal court ("9th Cir.", "U.S. District Court, W.D. Oklahoma"). */
+const isFederalOpinion = (record: SourceRecord) =>
+	(record.topics ?? []).includes(federalOpinionTopic) ||
+	(record.kind === 'federal-case' && !isSupremeCourt(record.citation.authority ?? '') && courtName(record.citation.authority ?? '').startsWith('United States '));
 
 /** Lower federal court opinions found by scripts/caselaw/state_court_opinions.py --courts federal, less those held for a privacy review. */
 const federalCourtOpinions = () =>
@@ -596,7 +692,7 @@ function repatriationNotices(): CollectionItem[] {
 export const collections: Collection[] = [
 	// Native nations
 	{
-		identifier: 'native-nations', search: { group: 'nation' },
+		identifier: 'native-nations', list: '/nations/directory', search: { group: 'nation' },
 		title: 'Native Nations',
 		group: 'Native nations',
 		detailHeader: 'States',
@@ -648,7 +744,11 @@ export const collections: Collection[] = [
 		group: 'Native nations',
 		detailHeader: 'Nation',
 		sourceKinds: ['intergovernmental-agreement'],
-		items: () => oklahomaAgreements().map((record) => sourceItem(record, tribesOf(record)))
+		// A filing with no copy on this site has no link: the register gives no page of its own to a filing.
+		items: () => oklahomaAgreements().map((record) => {
+			const item = sourceItem(record, tribesOf(record));
+			return item.href?.startsWith('/copies/') ? item : { ...item, href: undefined };
+		})
 	},
 	{
 		identifier: 'approved-nation-laws',
@@ -669,7 +769,7 @@ export const collections: Collection[] = [
 		items: historicNationLaws
 	},
 	{
-		identifier: 'stories', search: { group: 'story' },
+		identifier: 'stories', list: '/stories', search: { group: 'story' },
 		title: 'Stories',
 		group: 'Native nations',
 		detailHeader: 'Nation',
@@ -696,12 +796,12 @@ export const collections: Collection[] = [
 
 	// Federal law
 	{ identifier: 'treaties', search: { group: 'law', label: 'Treaty' }, title: 'Treaties and Agreements', group: 'Federal law', detailHeader: 'Nation', items: treaties },
-	{ identifier: 'federal-statutes', search: { group: 'law', label: 'Statute' }, title: 'Statutes', group: 'Federal law', sourceKinds: ['federal-statute'], items: sourcesOfKind(['federal-statute']) },
+	{ identifier: 'federal-statutes', search: { group: 'law', label: 'Statute' }, title: 'Statutes', group: 'Federal law', sourceKinds: ['federal-statute'], items: statutes },
 	{ identifier: 'federal-regulations', search: { group: 'law', label: 'Regulation' }, title: 'Regulations', group: 'Federal law', sourceKinds: ['federal-regulation'], items: sourcesOfKind(['federal-regulation']) },
 	// Each section in force of Title 25 of the Code and of 25 C.F.R., listed on its chapter's or part's page (title-25-sections.ts).
-	{ identifier: 'united-states-code-sections', search: { group: 'law', label: 'U.S. Code section' }, title: 'U.S. Code Sections (Title 25)', group: 'Federal law', detailHeader: 'Chapter', items: () => allSections('code'), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'chapter', 'chapters')}`] },
+	{ identifier: 'united-states-code-sections', list: '/laws/usc-25', search: { group: 'law', label: 'U.S. Code section' }, title: 'U.S. Code Sections (Title 25)', group: 'Federal law', detailHeader: 'Chapter', items: () => allSections('code'), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'chapter', 'chapters')}`] },
 	{ identifier: 'regulation-sections', search: { group: 'law', label: 'Regulation section' }, title: 'Regulation Sections (25 C.F.R.)', group: 'Federal law', detailHeader: 'Part', items: () => allSections('regulations'), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'part', 'parts')}`] },
-	{ identifier: 'executive-orders', search: { group: 'law', label: 'Executive order' }, title: 'Executive Orders', group: 'Federal law', sourceKinds: ['executive-order'], items: sourcesOfKind(['executive-order']) },
+	{ identifier: 'executive-orders', list: '/laws/executive-orders', search: { group: 'law', label: 'Executive order' }, title: 'Executive Orders', group: 'Federal law', sourceKinds: ['executive-order'], items: sourcesOfKind(['executive-order']) },
 	{ identifier: 'federal-register-notices', search: { group: 'law', label: 'Federal Register notice' }, title: 'Federal Register Notices', group: 'Federal law', sourceKinds: ['federal-register-notice'], items: sourcesOfKind(['federal-register-notice']) },
 	{
 		identifier: 'repatriation-notices',
@@ -732,7 +832,7 @@ export const collections: Collection[] = [
 	{ identifier: 'congressional-research-service-reports', search: { group: 'law', label: 'Congressional Research Service product' }, title: 'Congressional Research Service Reports', group: 'Federal law', detailHeader: 'Kind', sourceKinds: ['congressional-document'], items: congressionalDocuments((genre) => genre.startsWith('CRS')) },
 	// Royce's land cessions (1899), each opening on the Map page at its year (historic maps, 2026-11-26).
 	{
-		identifier: 'land-cessions',
+		identifier: 'land-cessions', list: '/nations/land-cessions',
 		search: { group: 'law', label: 'Land cession' },
 		title: 'Land Cessions',
 		group: 'Federal law',
@@ -749,10 +849,11 @@ export const collections: Collection[] = [
 	{ identifier: 'concurrent-resolutions', search: { group: 'law', label: 'Concurrent resolution' }, title: 'Concurrent Resolutions', group: 'Federal law', detailHeader: 'Number', sourceKinds: ['congressional-document'], items: concurrentResolutions },
 
 	// State law
-	{ identifier: 'state-statutes', search: { group: 'law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
-	{ identifier: 'state-regulations', search: { group: 'law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
-	{ identifier: 'state-attorney-general-opinions', search: { group: 'law', label: 'State attorney general opinion' }, title: 'State Attorney General Opinions', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateAttorneyGeneralOpinions, breakdown: stateBreakdown },
-	{ identifier: 'state-indian-affairs-reports', search: { group: 'law', label: 'State Indian affairs report' }, title: 'State Indian Affairs Reports', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateIndianAffairsReports, breakdown: stateBreakdown },
+	{ identifier: 'state-statutes', search: { group: 'state-law', label: 'State statute' }, title: 'State Statutes', group: 'State law', detailHeader: 'State', sourceKinds: ['state-statute'], items: stateStatutes, breakdown: stateBreakdown },
+	{ identifier: 'state-regulations', search: { group: 'state-law', label: 'State regulation' }, title: 'State Regulations', group: 'State law', detailHeader: 'State', sourceKinds: ['state-regulation'], items: stateRegulations, breakdown: stateBreakdown },
+	{ identifier: 'state-attorney-general-opinions', search: { group: 'state-law', label: 'State attorney general opinion' }, title: 'State Attorney General Opinions', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateAttorneyGeneralOpinions, breakdown: stateBreakdown },
+	{ identifier: 'state-indian-affairs-reports', search: { group: 'state-law', label: 'State Indian affairs report' }, title: 'State Indian Affairs Reports', group: 'State law', detailHeader: 'State', sourceKinds: ['state-agency-document'], items: stateIndianAffairsReports, breakdown: stateBreakdown },
+	{ identifier: 'territorial-laws', search: { group: 'state-law', label: 'Territorial law' }, title: 'Territorial Laws', group: 'State law', detailHeader: 'Territory', sourceKinds: ['territorial-statute'], items: territorialLaws, breakdown: territoryBreakdown },
 
 	// Courts and cases
 	{ identifier: 'supreme-court-cases', search: { group: 'case', label: 'Court case' }, title: 'U.S. Supreme Court Cases', group: 'Courts and cases', items: casesBy(supremeCourt) },
@@ -803,7 +904,7 @@ export const collections: Collection[] = [
 		heldBackReason: 'held back for a privacy review'
 	},
 	{
-		identifier: 'supreme-courts', search: { group: 'case', label: 'U.S. Supreme Court' },
+		identifier: 'supreme-courts', list: '/supreme-court', search: { group: 'case', label: 'U.S. Supreme Court' },
 		title: 'U.S. Supreme Courts',
 		group: 'Courts and cases',
 		detailHeader: 'Years',
@@ -815,9 +916,12 @@ export const collections: Collection[] = [
 		}
 	},
 	{ identifier: 'courts', search: { group: 'case', label: 'Court' }, title: 'Courts', group: 'Courts and cases', detailHeader: 'Kind', list: '/courts', items: () => namedCourts().map((court) => ({ title: court.name, href: `/courts/${court.key}`, detail: court.kind })), breakdown: (items) => tally(items.map((item) => item.detail ?? 'Court'), (kind, count) => counted(count, kind === 'Court' ? 'other court' : kind.toLowerCase(), kind === 'Court' ? 'other courts' : `${kind.toLowerCase()}s`)) },
+	// Last in the group, so site search keeps naming each case by its court's collection, not by its recording.
+	{ identifier: 'supreme-court-recordings', search: { group: 'case', label: 'Argument recording' }, title: 'U.S. Supreme Court Argument Recordings', group: 'Courts and cases', detailHeader: 'Recorded by', items: argumentRecordings('supreme'), breakdown: recordingBreakdown },
+	{ identifier: 'appeals-court-recordings', search: { group: 'case', label: 'Argument recording' }, title: 'Courts of Appeals Argument Recordings', group: 'Courts and cases', detailHeader: 'Court', items: argumentRecordings('appeals'), breakdown: recordingBreakdown },
 
 	// People
-	{ identifier: 'biographies', search: { group: 'person', label: 'Biography' }, title: 'Biographies', group: 'People', items: () => biographies().map((person) => ({ title: person.name, href: biographyPath(person.key) })) },
+	{ identifier: 'biographies', list: '/biographies', search: { group: 'person', label: 'Biography' }, title: 'Biographies', group: 'People', items: () => biographies().map((person) => ({ title: person.name, href: biographyPath(person.key) })) },
 	{
 		identifier: 'justices', search: { group: 'person', label: 'U.S. Supreme Court Justice' },
 		title: 'U.S. Supreme Court Justices',
@@ -851,9 +955,10 @@ export const collections: Collection[] = [
 		identifier: 'historic-maps', search: { group: 'reference', label: 'Historic map' },
 		title: 'Historic Maps',
 		group: 'Reference',
+		// Each map opens its own page, with its citation, size and SHA-256 around the scan, not the bare JPEG (Trevor, Dec. 18, 2026: "all files should get there own page").
 		items: () => [
-			...[...royceSheets().values()].map((sheet) => ({ title: `Royce’s map: ${sheet.name}`, href: sheet.image, year: 1899 })),
-			...historicMapScans().map((map) => ({ title: map.title, href: map.images[0].image, year: map.year ?? undefined }))
+			...[...royceSheets().values()].map((sheet) => ({ title: `Royce’s map: ${sheet.name}`, href: sheet.page, year: 1899 })),
+			...historicMapScans().map((map) => ({ title: map.title, href: map.images[0].page, year: map.year ?? undefined }))
 		],
 		breakdown: () => [counted(royceSheets().size, 'sheet', 'sheets') + ' of Royce’s 1899 atlas', counted(historicMapScans().length, 'other map', 'other maps')],
 		years: () => {
@@ -861,17 +966,20 @@ export const collections: Collection[] = [
 			return `${Math.min(...years)}–${Math.max(...years)}`;
 		}
 	},
-	{ identifier: 'charts', search: { group: 'reference', label: 'Chart' }, title: 'Charts', group: 'Reference', detailHeader: 'Topic', items: () => dataChartList.map((chart) => ({ title: chart.title, href: dataChartTrail(chart).at(-1)?.href, detail: dataChartTrail(chart).at(-2)?.label })), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'topic', 'topics')}`] },
-	{ identifier: 'glossary-terms', search: { group: 'term' }, title: 'Glossary Terms', group: 'Reference', items: () => glossary().map((entry) => ({ title: entry.term, href: `/glossary/${entry.id}` })) },
-	{ identifier: 'forms', search: { group: 'reference', label: 'Form' }, title: 'Forms', group: 'Reference', items: () => buildFormCatalog().map((form) => ({ title: form.title, href: `/forms/${form.slug}` })) }
+	{ identifier: 'charts', list: '/nations/data', search: { group: 'reference', label: 'Chart' }, title: 'Charts', group: 'Reference', detailHeader: 'Topic', items: () => dataChartList.map((chart) => ({ title: chart.title, href: dataChartTrail(chart).at(-1)?.href, detail: dataChartTrail(chart).at(-2)?.label })), breakdown: (items) => [`in ${counted(distinct(items.map((item) => item.detail)), 'topic', 'topics')}`] },
+	{ identifier: 'glossary-terms', list: '/glossary', search: { group: 'term' }, title: 'Glossary Terms', group: 'Reference', items: () => glossary().map((entry) => ({ title: entry.term, href: `/glossary/${entry.id}` })) },
+	{ identifier: 'forms', list: '/forms', search: { group: 'page', label: 'Form' }, title: 'Forms', group: 'Reference', items: () => buildFormCatalog().map((form) => ({ title: form.title, href: `/forms/${form.slug}` })) }
 ];
+
+// Each collection browsed with filters opens on its own page (src/lib/browse-identifiers.ts): Trevor, Dec. 18, 2026, "if no page exists, we should create that page".
+for (const collection of collections) collection.list ??= browsePaths[collection.identifier as BrowseIdentifier];
 
 /**
  * Source record kinds that are counted only within Source documents, not as a
  * collection of their own. A kind in neither this list nor any collection's
  * sourceKinds fails tests/collections.test.ts, so a new data set is not missed.
  */
-export const kindsCountedOnlyAsSources = ['web-page', 'other', 'journal-article', 'report', 'book', 'book-chapter', 'journal', 'dataset', 'territorial-statute', 'uniform-act', 'model-law', 'court-rule', 'federal-case', 'state-case', 'territorial-case', 'tribal-case'];
+export const kindsCountedOnlyAsSources = ['web-page', 'other', 'journal-article', 'report', 'book', 'book-chapter', 'journal', 'dataset', 'uniform-act', 'model-law', 'court-rule', 'federal-case', 'state-case', 'territorial-case', 'tribal-case'];
 
 export interface CollectionCount {
 	identifier: string;

@@ -2,11 +2,13 @@ key: federal-register-85-6321
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Runaway and Homeless Youth Program; Availability of Financial Assistance 11100 Federal Reg iste r HUMAN SERVICES Office of Human Development
+  title: Runaway and Homeless Youth Program; Availability of Financial Assistance
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 11097-11126
+  author:
+  - literal: U.S. Department of Health and Human Services, Office of Human Development Services
   number: FR Doc. 85-6321
   URL: https://www.govinfo.gov/content/pkg/FR-1985-03-19/pdf/FR-1985-03-19.pdf
   issued:
@@ -26,7 +28,6 @@ shares_link_with:
 - federal-register-85-6494
 - federal-register-85-6516
 - federal-register-85-6522
-- federal-register-85-6551
 file:
   storage_key: federal-register/1985/85-6321.pdf
   checksum: 8c17e13b966a42a83e0431cbcf5408a62c463920d4b7ea3f0e9fb02126476943
@@ -39,13 +40,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- child-welfare
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Runaway and Homeless Youth Program; Availability of Financial Assistance 11100 Federal Reg iste r HUMAN SERVICES Office of Human Development, 50 Fed. Reg. 11,097 (Mar. 19, 1985). Cut from the day''s issue on GovInfo (FR-1985-03-19, pages 179-208 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Runaway and Homeless Youth Program; Availability of Financial Assistance, 50 Fed. Reg. 11,097 (Mar. 19, 1985). Cut from the day''s issue on GovInfo (FR-1985-03-19, pages 179-208 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -385,7 +385,6 @@ gaming:
   compacts:
   - state: OK
     status: deemed-approved
-    approved: '2020-09-08'
     federal_register_citation: 85 FR 55472
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -396,11 +395,13 @@ gaming:
       column: "Eastern Shawnee Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202020.09.08%20Kialegee%20Tribal%20Town%20State%20of%20Oklahoma%20Gaming%20Compact_1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2020/09/08/2020-19707/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-oklahoma.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)).
+      (source compact-ok-kialegee-tribal-town-2020-09-08)'
   - state: OK
     status: approved
-    approved: '2011-07-19'
+    approved: '2011-07-08'
     federal_register_citation: 76 FR 42722
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -411,8 +412,9 @@ gaming:
       "Eastern Shawnee Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.07.09%20Kialegee%20Tribal%20Town%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2011/07/19/2011-18079/indian-gaming.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it on July 8, 2011. (source compact-ok-kialegee-tribal-town-2011-07-19)'
   - state: OK
     status: deemed-approved
     dispute_resolution_summary: The parties must first mediate with a mutually agreed mediator unless

@@ -2,7 +2,7 @@ key: federal-register-78-12774
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CHEMEHUEVI INDIAN RESERVATION, CALIF. Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants
+  title: 'Chemehuevi Indian Reservation, California: Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
@@ -24,9 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1978-05-11/pdf/FR-1978-05-11.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-78-12775
-- federal-register-78-12865
 file:
   storage_key: federal-register/1978/78-12774.pdf
   checksum: 3cf3f01947ee46e70d2f32192aa5e1ef36260224e09d7e396f9e88f206c03307
@@ -41,13 +38,17 @@ jurisdictions:
 - level: federal
 tribes:
 - chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+topics:
+- liquor
+subjects:
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CHEMEHUEVI INDIAN RESERVATION, CALIF. Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants, 43 Fed. Reg. 20,279 (May 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-11, pages 77-78 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Chemehuevi Indian Reservation, California: Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants, 43 Fed. Reg. 20,279 (May 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-11, pages 77-78 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

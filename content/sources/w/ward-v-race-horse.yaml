@@ -114,10 +114,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 163 U.S. 504 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep163/usrep163504/usrep163504.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-261), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction]
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+    named_as: Bannock tribe of Indians (Fort Hall Indian Reservation)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 505). Race Horse was a Bannock living with the tribe at Fort Hall, and the case decides the tribe's treaty hunting right. The tribe is not a party. The headnote (p. 504) and the dissent (p. 517) place the reservation in Wyoming; the statement of facts (p. 506) places it in Idaho.
+  not_linked:
+  - named_as: Eastern band of Shoshonees
+    reason: The other party to the same treaty. The case was brought by a Bannock and the Court speaks only of the Bannock right, though article 4 covers both.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

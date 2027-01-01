@@ -79,7 +79,8 @@
 
 	// ---- Where the reader is ----
 	const family = $derived(page.data.family as PageFamily | undefined);
-	const currentSection = $derived(navigationSectionOf(path));
+	// A page can name its section where its address would place it in another (see SectionBar).
+	const currentSection = $derived(navigationSections.find((section) => section.key === (page.data.navigationSection as string | undefined)) ?? navigationSectionOf(path));
 	// The Workspace, for people with access to it, and the Account pages, as places of their own, for the phone Menu sheet.
 	const access = new WorkspaceAccess();
 	const workspace = $derived(workspaceSection(access.pages));
@@ -94,8 +95,11 @@
 	const outlineOfHeadings = $derived(outlineItems.every((item) => item.link.startsWith('#')));
 	const outlineLabel = $derived(outlineOfHeadings ? 'On This Page' : 'Contents');
 
+	// ---- A page's own tools, such as the search page's filters (src/lib/sidebar-tools.svelte.ts) ----
+	const tools = $derived(sidebarTools.current);
+
 	// Whether the wide column has anything to show. The home page never has a column.
-	const columnEmpty = $derived(path === '/' || !(family || outlineItems.length > 0 || followedPage || editing?.work));
+	const columnEmpty = $derived(path === '/' || !(family || outlineItems.length > 0 || followedPage || editing?.work || tools));
 
 	// What the phone strip names beside "Menu".
 	const localTitle = $derived(
@@ -104,6 +108,17 @@
 			publishedOutline?.title ??
 			(path === '/' ? 'Home' : (pageTitle ?? ''))
 	);
+
+	// On a phone the strip also names the section being read, once the reader is into the page (design/visitor-review, long-page-new-phone.png).
+	let scrolledInto = $state(false);
+	const labelOf = (items: OutlineItem[], id: string): string | undefined => {
+		for (const item of items) {
+			const label = item.link === `#${id}` ? item.label : labelOf(item.children ?? [], id);
+			if (label) return label;
+		}
+		return undefined;
+	};
+	const sectionRead = $derived(scrolledInto && sidebar.activeHeading ? labelOf(outlineItems, sidebar.activeHeading) : undefined);
 
 	// ---- The headings ----
 	function isCurrentHeading(_item: OutlineItem): boolean {
@@ -149,10 +164,18 @@
 	let wideColumn: HTMLElement | undefined = $state();
 
 	// On wide screens the column scrolls on its own, separately from the page
-	// (Trevor, Nov. 22, 2026). It stays in view as the page scrolls, and its
-	// height follows the part of the window it can use: below the masthead
-	// and the section bar at the top of the page and above the footer at the
-	// end. Without scripts it is one window tall.
+	// (Trevor, Nov. 22, 2026). It stays in view as the page scrolls, and at
+	// the top of the page its height is the part of the window below the
+	// masthead and the section bar, so its last links are in view. Without
+	// scripts it is one window tall.
+	//
+	// Its height never follows the footer. The browser moves the page as it
+	// scrolls before any script runs, so a column made shorter by script as
+	// the footer came into view was first pushed up by the footer, then
+	// pulled back down a moment later, and it shook at the end of every page
+	// (Trevor, Dec. 18, 2026). At the end of a page the column now keeps its
+	// height and the footer carries it up the screen, as the browser alone
+	// does it.
 	$effect(() => {
 		const column = wideSidebar?.parentElement;
 		const element = wideSidebar;
@@ -160,10 +183,10 @@
 		let frame = 0;
 		const fit = () => {
 			frame = 0;
-			const area = column.getBoundingClientRect();
-			const top = Math.max(0, area.top);
-			const bottom = Math.min(window.innerHeight, area.bottom);
-			element.style.height = `${Math.max(bottom - top, 0)}px`;
+			// Below the masthead when it stays at the top of the screen for editing (SiteHeader.svelte).
+			const stuck = Number.parseFloat(getComputedStyle(element).top) || 0;
+			const top = Math.max(stuck, column.getBoundingClientRect().top);
+			element.style.height = `${Math.max(window.innerHeight - top, 0)}px`;
 		};
 		const schedule = () => {
 			if (!frame) frame = requestAnimationFrame(fit);
@@ -214,9 +237,6 @@
 			nav.scrollBy({ top: shift, behavior: reduce ? 'auto' : 'smooth' });
 		});
 	});
-
-	// ---- A page's own tools, such as the search page's filters (src/lib/sidebar-tools.svelte.ts) ----
-	const tools = $derived(sidebarTools.current);
 
 	// ---- The phone sheets ----
 	let menuSheet: HTMLDetailsElement | undefined = $state();
@@ -327,6 +347,7 @@
 </div>
 
 <svelte:window
+	onscroll={() => (scrolledInto = window.scrollY > 200)}
 	onkeydown={(event) => {
 		toggleFromKey(event);
 		closeOnEscape(event);
@@ -356,7 +377,11 @@
 	{#if family || outlineItems.length > 0}
 		<details class="sheet local-sheet" bind:this={localSheet} ontoggle={() => opened(localSheet)}>
 			<summary>
-				<span class="sheet-word where">{localTitle}</span>
+				{#if sectionRead && sectionRead !== localTitle}
+					<span class="sheet-word where"><span class="where-page">{localTitle}</span><span class="visually-hidden">, </span><span class="where-section">{sectionRead}</span></span>
+				{:else}
+					<span class="sheet-word where">{localTitle}</span>
+				{/if}
 				<ChevronDown size={20} aria-hidden="true" class="when-shut" />
 				<X size={24} aria-hidden="true" class="when-open" />
 				<span class="visually-hidden when-open">Close</span>
@@ -664,6 +689,20 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	/* The page above, small, and the section being read under it, in the strip's own height. */
+	.where-page,
+	.where-section {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		line-height: 1.25;
+	}
+
+	.where-page {
+		font-size: 0.75rem;
+		font-weight: var(--font-weight-regular);
 	}
 
 	.where.plain {

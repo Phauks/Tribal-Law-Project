@@ -162,10 +162,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 490 U.S. 163 (1989). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep490/usrep490163/usrep490163.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1988-076), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, jurisdiction, land]
+tribes:
+- jicarilla-apache-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: jicarilla-apache-nation
+    named_as: Jicarilla Apache Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 193). The Tribe took part as a friend of the court (p. 170). The taxed wells were on its reservation under leases it issued.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

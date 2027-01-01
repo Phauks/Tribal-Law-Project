@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://gc.nh.gov/rsa/html'
 TITLE_LINK = re.compile(r'href="[^"]*NHTOC-([IVXLC]+(?:-[A-Z])?)\.htm"[^>]*>(.*?)</a>', re.S | re.I)
@@ -71,9 +71,20 @@ class NewHampshire(State):
             listing.write_text(json.dumps(rows, indent=1))
             print(f'NH: {len(titles)} titles, {len(rows)} chapters')
         chapters = json.loads(listing.read_text())
+        # The site slows and then refuses a long run (half the chapters failed on GitHub, Dec. 19, 2026): the chapters that hold the
+        # project's records come first, since their pages need the whole chapter, and the rest only fill in the side column.
+        from texts import records_by_state
+        keys = [record['key'] for record in records_by_state().get('NH', [])]
+        ours = lambda row: any(key.startswith(f"{self.KEY_PREFIX}-{row['chapter'].lower()}-") for key in keys)
+        chapters = sorted(chapters, key=lambda row: not ours(row))
         failed = self.download_all((f"{SITE}/{row['title']}/{row['chapter']}/{row['chapter']}-mrg.htm", raw / 'chapters' / f"{row['chapter']}.htm")
                                    for row in chapters)
         print(f'NH: {len(chapters)} chapters, {len(failed)} failed', *failed[:20])
+
+    REFERENCE = (r'\bRSA (\d+[A-Z]?(?:-[A-Z])?:\d+[0-9A-Za-z.-]*?)(?=[,;.)]?(?:\s|$))', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def parse(self, raw: Path) -> Iterator[Section]:
         seen, done = set(), set()
@@ -83,7 +94,8 @@ class NewHampshire(State):
             done.add(row['chapter'])
             path = raw / 'chapters' / f"{row['chapter']}.htm"
             title_name = f"Title {row['title']}: {name_case(row['title_name'])} / Chapter {row['chapter']}: {name_case(row['name'])}"
-            common = dict(title=f"{row['title']}/{row['chapter']}", title_name=title_name)
+            common = dict(title=f"{row['title']}/{row['chapter']}", title_name=title_name,
+                          path=[['Title', row['title'], name_case(row['title_name'])], ['Chapter', row['chapter'], name_case(row['name'])]])
             if not path.exists():
                 # A chapter repealed whole has no merged page; its contents line says so.
                 continue
@@ -104,6 +116,7 @@ class NewHampshire(State):
                 url = f"{SITE}/{row['title']}/{chapter}/{chapter}-{section}.htm"
                 body = re.search(r'<codesect>(.*?)</codesect>', part, re.S)
                 text = text_of(body.group(1)) if body else ''
+                lines = [line for line in paragraphs(body.group(1)) if line] if body else []
                 note = re.search(r'<sourcenote>(.*?)</sourcenote>', part, re.S)
                 history = re.sub(r'^Source\.\s*', '', text_of(note.group(1))) if note else ''
                 # A run of repealed sections prints as one: "3:7-a to 3:7-c Repealed by 1977, 224:2" or "72:16, 72:17 Repealed by 1970, 5:8".
@@ -112,7 +125,7 @@ class NewHampshire(State):
                 if GONE.match(heading) or not text:
                     status = 'reserved' if heading.lower().startswith('reserved') else 'repealed'
                 law = LAW.match(history)
-                yield Section(number=number, heading=heading.rstrip('.').strip(), text=text, url=url, history=history, status=status,
+                yield Section(number=number, heading=heading.rstrip('.').strip(), text=text, url=url, history=history, status=status, lines=lines,
                               act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None, **common)
 
 

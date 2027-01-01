@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 235 U.S. 422 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep235/usrep235422/usrep235422.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1914-047), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, family]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation in the Indian Territory
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 423).
+  not_linked:
+  - named_as: Seminole
+    reason: The father was an enrolled Seminole citizen, but the case concerns only Creek land and the Creek agreements.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Santa Rosa Band of Cahuilla Indians, California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Santa Rosa Band of Cahuilla Mission Indians of the Santa Rosa Reservation
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4639
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -281,8 +289,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

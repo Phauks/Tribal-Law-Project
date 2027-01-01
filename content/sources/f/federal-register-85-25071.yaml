@@ -2,7 +2,7 @@ key: federal-register-85-25071
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Law and Order on Indian Reservatio n s
+  title: 'Proposed Rule: Law and Order on Indian Reservations, 25 CFR Part 11'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
@@ -39,13 +39,52 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- flandreau-santee-sioux-tribe-of-south-dakota
+- yankton-sioux-tribe-of-south-dakota
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- red-lake-band-of-chippewa-indians
+- cocopah-tribe-of-arizona
+- kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation
+- paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+- confederated-tribes-of-the-goshute-reservation
+- lovelock-paiute-tribe-of-the-lovelock-indian-colony
+- te-moak-tribe-of-western-shoshone-indians-of-nevada
+- yomba-shoshone-tribe-of-the-yomba-reservation
+- duckwater-shoshone-tribe
+- kootenai-tribe-of-idaho
+- shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation
+- eastern-band-of-cherokee-indians
+- mississippi-band-of-choctaw-indians
+- hoopa-valley-tribe
+- yurok-tribe-of-the-yurok-reservation
+- coushatta-tribe-of-louisiana
+- crow-tribe-of-montana
+- menominee-indian-tribe-of-wisconsin
+- hopi-tribe-of-arizona
+- omaha-tribe-of-nebraska
+- the-osage-nation
+topics:
+- courts
+- law-enforcement
+- child-welfare
+- tribal-government
+subjects:
+- jurisdiction
+- criminal
+- tribal-courts
+- sovereign-immunity
+- family
+- government
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Law and Order on Indian Reservatio n s, 50 Fed. Reg. 43,235 (Oct. 24, 1985). Cut from the day''s issue on GovInfo (FR-1985-10-24, pages 129-150 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proposed Rule: Law and Order on Indian Reservations, 25 CFR Part 11, 50 Fed. Reg. 43,235 (Oct. 24, 1985). Cut from the day''s issue on GovInfo (FR-1985-10-24, pages 129-150 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

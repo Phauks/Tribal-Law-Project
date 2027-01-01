@@ -446,23 +446,23 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Civil Jurisdiction and Procedure
+  title: Chapter 81, Civil Jurisdiction and Procedure
   link: https://www.saulttribe.com/government/tribal-code/download-files/download-file?path=chaptr81.pdf
   source: sault-ste-marie-tribe-of-chippewa-indians-civil-jurisdiction-and-procedure-432ed98e
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Court Rules.adopted.2.25.15 final.pdf
+  title: Tribal Court Rules of Court
   link: https://www.saulttribe.com/government/tribal-court/download-files/download-file?path=Court%2BRules.adopted.2.25.15%2Bfinal.pdf
   source: sault-ste-marie-tribe-of-chippewa-indians-court-rules-adopted-2-25-15-final-pdf-913364ad
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: Adopted Court Rules 02-25-15.pdf
   link: https://www.saulttribe.com/images/Court_Rules.adopted.2.25.15_final.pdf
@@ -573,16 +573,18 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-11-30'
     locator: result page 16 (?page=16), row 25
     note: 'Listed as: "Sault Ste. Marie Tribe of Chippewa Indians Tribal State Gaming Compact" (Approve);
-      list''s Tribe column: "Sault Ste. Marie Tribe of Chippewa Indians, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_sault_ste_marie_tribe_of_chippewa_indians_tribal_state_gaming_compact.pdf.'
+      list''s Tribe column: "Sault Ste. Marie Tribe of Chippewa Indians, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_sault_ste_marie_tribe_of_chippewa_indians_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-sault-ste-marie-tribe-of-chippewa-indian-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules
@@ -910,6 +912,32 @@ treaties:
   verification: inferred
   locator: p. 732 (Treaty with the Chippewa of Sault Ste. Marie, 1855; Kappler header "Aug. 2, 1855. | 11 Stat. 631. | Ratified Apr. 15, 1856. | Proclaimed Apr. 24, 1856.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. The page is the treaty's first page as the Oklahoma State University database's address gives it.
+- title: Treaty with the Ottawa and Chippewa, 1820
+  signed: '1820-07-06'
+  statutes_at_large: 7 Stat. 207
+  kappler:
+    volume: 2
+    page: 188
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-ottawa-and-chippewa-1820-0188
+  signatory: Chippewa nation
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 188 (Treaty with the Ottawa and Chippewa, 1820; Kappler header "July 6, 1820. | 7 Stat., 207. | Proclamation, Mar. 8, 1821.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Four Chippewa chiefs signed at Mackinac; the Mackinac and St. Ignace bands are part of the Sault Ste. Marie Tribe. No person has checked the match.
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Chippewa tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list names Sault Ste. Marie, La Pointe (now Red Cliff and Bad River), Fond du Lac, Sandy Lake and Mille Lac (Mille Lacs Band), Leech Lake and Upper Red Cedar Lake (Leech Lake Band), St. Croix, Rice Lake and Lac Courte Oreilles, Lac du Flambeau and Red Lake. White Earth was formed later from several of these bands. No person has checked the match.
 memberships:
 - organization: Midwest Alliance of Sovereign Tribes
   source: midwest-alliance-of-sovereign-tribes-member-tribes

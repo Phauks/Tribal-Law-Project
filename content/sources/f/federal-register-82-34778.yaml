@@ -2,13 +2,13 @@ key: federal-register-82-34778
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Definition of Income, Income Limits, Rent and Reexamination of Family Income for the Public Housing and
+  title: Definition of Income, Income Limits, Rent and Reexamination of Family Income for the Public Housing and Section 8 Housing Assistance Payments Programs, 24 CFR Part 813
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 57954-57972
   author:
-  - literal: U.S. Department of Housing and Urban Development
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Housing-Federal Housing Commissioner
   number: FR Doc. 82-34778
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-12-29/pdf/FR-1982-12-29.pdf
@@ -26,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1982-12-29/pdf/FR-1982-12-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-82-35192
-- federal-register-82-36200
 file:
   storage_key: federal-register/1982/82-34778.pdf
   checksum: 27a325be7c41681c4839707a00f5a123d0ef08d27e6c366e3934208e63da8534
@@ -39,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- grand-river-band-of-ottawa-indians
+topics:
+- housing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Definition of Income, Income Limits, Rent and Reexamination of Family Income for the Public Housing and, 47 Fed. Reg. 57,954 (Dec. 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-12-29, pages 56-74 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Definition of Income, Income Limits, Rent and Reexamination of Family Income for the Public Housing and Section 8 Housing Assistance Payments Programs, 24 CFR Part 813, 47 Fed. Reg. 57,954 (Dec. 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-12-29, pages 56-74 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

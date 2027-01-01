@@ -193,15 +193,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 537 U.S. 488 (2003). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep537/usrep537488/usrep537488.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2002-025), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [trust, environment]
 tribes:
 - navajo-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: navajo-nation
     named_as: Navajo Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 493). The respondent; the case concerns a coal lease on its reservation. The script's match is right.
+  not_linked:
+  - named_as: Hopi Tribe
+    reason: Named only in a footnote about a different lease in a former joint use area that was not at issue (p. 498 n. 5).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

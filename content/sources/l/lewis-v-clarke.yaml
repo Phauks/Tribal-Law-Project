@@ -194,11 +194,15 @@ notes: >-
 tribes:
 - mohegan-tribe-of-indians-of-connecticut
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: mohegan-tribe-of-indians-of-connecticut
-    named_as: Mohegan Tribe
+    named_as: Mohegan Tribe of Indians of Connecticut
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 158). Neither the Tribe nor its Gaming Authority was sued. The defendant, William Clarke, was an employee of the Mohegan Tribal Gaming Authority, 'an arm of the Tribe' (p. 159), and claimed the Tribe's immunity.
+  not_linked:
+  - named_as: Lenni Lenape
+    reason: Named only in the Mohegan Tribe's early history (p. 158).
 case_box:
   background: |-
     Mohegan law requires the Mohegan Tribal Gaming Authority to indemnify its employees for claims of negligence on the job [@lewis-v-clarke, p. 159]. William Clarke, a limousine driver for the Gaming Authority, was driving on Interstate 95 in Norwalk, Connecticut, when his limousine collided with a car carrying Brian and Michelle Lewis. The Lewises sued Clarke personally in state court, and Clarke argued that the Tribe's immunity covered him [@lewis-v-clarke, pp. 159-160].
@@ -210,7 +214,7 @@ case_box:
   - text: "[I]n a suit brought against a tribal employee in his individual capacity, the employee, not the tribe, is the real party in interest and the tribe's sovereign immunity is not implicated."
     pinpoint: "p. 158"
   - text: "We hold that an indemnification provision cannot, as a matter of law, extend sovereign immunity to individual employees who would otherwise not fall under its protective cloak."
-    pinpoint: "p. 164-165"
+    pinpoint: "pp. 164-165"
   topics:
   - "Dispute resolution and arbitration"
   - "Sovereign immunity"

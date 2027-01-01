@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '57'
   page: 54098-54100
+  author:
+  - literal: Indian Health Service, U.S. Department of Health and Human Services
   number: FR Doc. 92-27598
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-11-16/pdf/FR-1992-11-16.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-92-27599
 - federal-register-92-27646
-- federal-register-92-27693
 file:
   storage_key: federal-register/1992/92-27598.pdf
   checksum: e46e842c84f31b9062d54d9bceaca5b11912b91f18ce4bdec52e7a32e2b317b1
@@ -40,13 +41,15 @@ jurisdictions:
 - level: federal
 tribes:
 - grand-traverse-band-of-ottawa-and-chippewa-indians
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Redesignation of Contract Health Service Delivery Area, 57 Fed. Reg. 54,098 (Nov. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-16, pages 126-128 of the scan), kept because it is about Indians or tribes (names Indians or tribes 22 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Redesignation of Contract Health Service Delivery Area, 57 Fed. Reg. 54,098 (Nov. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-16, pages 126-128 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

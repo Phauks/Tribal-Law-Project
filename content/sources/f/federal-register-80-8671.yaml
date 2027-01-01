@@ -1,0 +1,64 @@
+key: federal-register-80-8671
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Archaeological Resources Protection Act of 1979; Public Hearings Prior to Publication of Proposed Rulemaking
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 17621-17622
+  author:
+  - literal: U.S. Department of the Interior, Heritage Conservation and Recreation Service
+  number: FR Doc. 80-8671
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-03-19/pdf/FR-1980-03-19.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 3
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-19/pdf/FR-1980-03-19.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-6325
+- federal-register-80-8061
+- federal-register-80-8328
+- federal-register-80-8374
+file:
+  storage_key: federal-register/1980/80-8671.pdf
+  checksum: 794ff5700ab74ee4218cb11a4406d52e8ab93b410928605b2038a8ac358f5696
+  media_type: application/pdf
+  bytes: 570284
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- historic-preservation
+- graves-and-remains
+subjects:
+- culture
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Archaeological Resources Protection Act of 1979; Public Hearings Prior to Publication of Proposed Rulemaking, 45 Fed. Reg. 17,621 (Mar. 19, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-19, pages 65-66 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-03-19 by script; not compared with the printed page

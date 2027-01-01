@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- big-sandy-rancheria-of-western-mono-indians-of-california
+- table-mountain-rancheria
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: big-sandy-rancheria-of-western-mono-indians-of-california
+    named_as: Big Sandy Rancheria Band
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: table-mountain-rancheria
+    named_as: Table Mountain Rancheria
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 15 times; not yet checked.
 access:
   open: true
   pull_from:

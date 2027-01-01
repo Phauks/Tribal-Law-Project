@@ -30,7 +30,7 @@ How to read an entry:
 - [@wilkins-american-indian-sovereignty-and-the-supreme-court-1997]. Wilkins's critical reading of the Supreme Court's sovereignty cases.
 - [@pommersheim-broken-landscape-2009]. Frank Pommersheim's constitutional history of the field.
 - [@williams-american-indian-in-western-legal-thought-1990]. Robert A. Williams Jr. on the European legal ideas behind the discovery doctrine.
-- [@barsh-henderson-the-road-1980]. Russel Lawrence Barsh and James Youngblood Henderson's early theory of treaty federalism.
+- [@barsh-henderson-the-road-1980]. Russel Lawrence Barsh and James Youngblood Henderson's argument for treaty federalism.
 
 ## Treaties
 

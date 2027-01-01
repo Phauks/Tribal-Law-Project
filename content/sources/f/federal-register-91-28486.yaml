@@ -2,11 +2,13 @@ key: federal-register-91-28486
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Shoshone-Bannock Tribes, Notice of Approval of Shoshone-Bannock Tribal Certification Plan
+  title: Shoshone-Bannock Tribes; Notice of Approval of Shoshone-Bannock Tribal Certification Plan
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: '60106'
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 91-28486
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-11-27/pdf/FR-1991-11-27.pdf
@@ -36,13 +38,15 @@ jurisdictions:
 - level: federal
 tribes:
 - shoshone-bannock-tribes-of-the-fort-hall-reservation
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Shoshone-Bannock Tribes, Notice of Approval of Shoshone-Bannock Tribal Certification Plan, 56 Fed. Reg. 60,106 (Nov. 27, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-27, pages 70-70 of the scan), kept because it is about Indians or tribes (heading: Shoshone-Bannock Tribes, Notice of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Shoshone-Bannock Tribes; Notice of Approval of Shoshone-Bannock Tribal Certification Plan, 56 Fed. Reg. 60,106 (Nov. 27, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-27, pages 70-70 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -51,3 +55,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1991-11-27 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216003722/https://www.govinfo.gov/content/pkg/FR-1991-11-27/pdf/FR-1991-11-27.pdf
+  captured: '2026-12-16'

@@ -2,11 +2,13 @@ key: federal-register-75-32250
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 8 The Board also takes note of the unusual procedural history of this case. Cf. Campbell and Sheftall, FCC 65-481, 5 R R 2d 491 (1965), wherein a waiver was granted under someanalogous circumstances
+  title: 'Notice of Proposed Rulemaking: School Assistance in Federally Affected Areas, 45 C.F.R. Part 115'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 57005-57058
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 75-32250
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-12-05/pdf/FR-1975-12-05.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 8 The Board also takes note of the unusual procedural history of this case. Cf. Campbell and Sheftall, FCC 65-481, 5 R R 2d 491 (1965), wherein a waiver was granted under someanalogous circumstances, 40 Fed. Reg. 57,005 (Dec. 5, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-05, pages 131-150 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Proposed Rulemaking: School Assistance in Federally Affected Areas, 45 C.F.R. Part 115, 40 Fed. Reg. 57,005 (Dec. 5, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-05, pages 131-150 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

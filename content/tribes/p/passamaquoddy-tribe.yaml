@@ -131,6 +131,22 @@ population:
   note: People in the United States who reported 'Passamaquoddy Tribe' (race code 6081) alone or in combination
     with other tribes or races in the 2020 Census; self-identification, not enrollment. Includes noise
     added for disclosure avoidance. Census label exact name match.
+- count: 1364
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Passamaquoddy Tribe', PDF page 5, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation. The table has two rows for the nation; this one is Indian Township (the nation's own count for that reservation is the same number).
+- count: 2014
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Pleasant Point', PDF page 5, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation. The table has two rows for the nation; this one is Pleasant Point (Sipayik).
 contacts:
 - kind: website
   value: https://www.passamaquoddy.com/
@@ -158,6 +174,70 @@ contacts:
   verification: title-only
   as_of: '2026-11-22'
   note: The nation's own website links this page as "Contact Us". Its title is "Contact Us - Sipayik Tribal Government". Found by scripts/tribes/find_contacts.py.
+- kind: physical-address
+  value: Tribal Office 8 Kennebsis, Princeton, ME 04668
+  label: Indian Township tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Indian Township
+- kind: mailing-address
+  value: P.O. Box 301, Princeton, ME 04668
+  label: Indian Township tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Indian Township
+- kind: phone
+  value: (207) 796-2301
+  label: Indian Township tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Indian Township
+- kind: fax
+  value: (207) 796-2420
+  label: Indian Township tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Indian Township
+- kind: physical-address
+  value: 22 Bayview Dr, Perry, ME 04667
+  label: Pleasant Point (Sipayik) tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Pleasant Point
+- kind: mailing-address
+  value: P.O. Box 343, Perry, ME 04667
+  label: Pleasant Point (Sipayik) tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Pleasant Point
+- kind: phone
+  value: (207) 853-2600
+  label: Pleasant Point (Sipayik) tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Pleasant Point
+- kind: fax
+  value: (207) 853-6039
+  label: Pleasant Point (Sipayik) tribal office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Passamaquoddy Tribe - Pleasant Point
 federal_administration:
   bureau_of_indian_affairs_region: Eastern
   bureau_of_indian_affairs_agency: Eastern Regional Office

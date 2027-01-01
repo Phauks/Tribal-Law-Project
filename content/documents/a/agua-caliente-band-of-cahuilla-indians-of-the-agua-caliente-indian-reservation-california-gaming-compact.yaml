@@ -20,6 +20,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -57,12 +58,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2007-amendment
-  label: 2007 amendment
+  label: First amendment (2007)
   event: amendment
   status: superseded
   amends:
   - 2000-original
   dates:
+    approved: '2007-10-22'
     listed: '2007-12-19'
     published: '2007-12-19'
   approval:
@@ -72,7 +74,7 @@ versions:
     locator: 72 Fed. Reg. 71939 (Dec. 19, 2007)
   source: compact-ca-agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation-2007-12-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2007.12.19_agua_caliente_band_of_cahuilla_indians_tribal_state_gaming_compact.pdf
     sha256: 72625944088d349ce9b9fa8b120a341bf35062a30a9ce8f43f5e6c0bd085a33c

@@ -90,7 +90,7 @@
 		if (!file) return;
 		const data = file.size > readerDataSizeLimit ? undefined : parseReaderData(await file.text());
 		if (!data) {
-			importProblem = 'That file is not a data file exported from this site. Choose a file whose name starts with model-tribal-adr-code-data.';
+			importProblem = 'That file is not a data file exported from this site. Choose a file whose name starts with tribal-law-project-data, or with model-tribal-adr-code-data if you exported it before December 2026.';
 			return;
 		}
 		importing = data;

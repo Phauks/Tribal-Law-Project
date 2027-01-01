@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2007-03-29'
     listed: '2007-04-30'
     published: '2007-04-30'
   approval:
@@ -46,12 +47,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 2008-amendment
-  label: 2008 amendment
+  label: First amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 2007-original
   dates:
+    approved: '2008-10-08'
     listed: '2008-10-24'
     published: '2008-10-24'
   approval:
@@ -61,7 +63,7 @@ versions:
     locator: 73 Fed. Reg. 63503 (Oct. 24, 2008)
   source: compact-wa-spokane-tribe-of-the-spokane-reservation-2008-10-24
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2008.10.24_spokane_tribe_tribal_state_gaming_compact.pdf
     sha256: 1f122e6cfc6b7e17a0a75e142f7b225bc3484bd334000947ee1434da0bda7006
@@ -105,12 +107,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Second amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2007-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -120,7 +123,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-spokane-tribe-of-the-spokane-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Spokane Tribe Tribal State Gaming
       Compact.pdf
@@ -151,12 +154,13 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass on the full text
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Third amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 2007-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -166,7 +170,7 @@ versions:
     locator: 86 Fed. Reg. 49046 (Sept. 1, 2021)
   source: compact-wa-spokane-tribe-of-the-spokane-reservation-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_spokane_tribe_tribal_state_gaming_compact.pdf
     sha256: d05edf1798ee99903b5353da7cdaa7c3597a17b53b1fb25a83fdb99370db1fda
@@ -189,12 +193,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-amendment
-  label: 2023 amendment
+  label: Fourth amendment (2023)
   event: amendment
   status: in-effect
   amends:
   - 2007-original
   dates:
+    approved: '2023-10-26'
     listed: '2023-11-01'
     published: '2023-11-01'
   approval:
@@ -204,7 +209,7 @@ versions:
     locator: 88 Fed. Reg. 75016 (Nov. 1, 2023)
   source: compact-wa-spokane-tribe-of-the-spokane-reservation-2023-11-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.11.01_spokane_tribe_tribal_state_gaming_compact.pdf
     sha256: 089ec5d9a1e7a8639d6c4f6a9c3a45e183b763ec2811e0ad73d834b2caec70b7

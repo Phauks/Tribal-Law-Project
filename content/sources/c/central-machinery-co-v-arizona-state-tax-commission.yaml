@@ -166,10 +166,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 448 U.S. 160 (1980). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep448/usrep448160/usrep448160.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1979-144), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, jurisdiction]
+tribes:
+- gila-river-indian-community-of-the-gila-river-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: gila-river-indian-community-of-the-gila-river-indian-reservation
+    named_as: Gila River Indian Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 161). Not a party. The taxed sale was to the Tribe's own farm business on its reservation, and any refund was to go to that business (p. 162 n. 2). The Tribe's name today is the Gila River Indian Community.
+  not_linked:
+  - named_as: White Mountain Apache Tribe
+    reason: Discussed only because Justice Powell's opinion also covers White Mountain Apache Tribe v. Bracker, the companion case (pp. 170-175).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

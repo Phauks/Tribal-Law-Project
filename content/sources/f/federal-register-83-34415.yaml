@@ -2,11 +2,13 @@ key: federal-register-83-34415
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Keweenaw Bay Indian Community; Plan for Use and Distribution of Keweenaw Bay Indian Community Judgment Funds in Docket 18-Cand 18-T
+  title: Keweenaw Bay Indian Community; Plan for Use and Distribution of Judgment Funds in Dockets 18-C and 18-T
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 57372-57373
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 83-34415
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-12-29/pdf/FR-1983-12-29.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1983-12-29/pdf/FR-1983-12-29.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-83-34443
 file:
   storage_key: federal-register/1983/83-34415.pdf
   checksum: 30ea646011d5ff13a447e42817617f2eae27ff8fda46c1df252d45aa462c4229
@@ -38,13 +38,19 @@ jurisdictions:
 - level: federal
 tribes:
 - keweenaw-bay-indian-community
+topics:
+- judgment-funds
+- tribal-government
+subjects:
+- government
+- taxation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Keweenaw Bay Indian Community; Plan for Use and Distribution of Keweenaw Bay Indian Community Judgment Funds in Docket 18-Cand 18-T, 48 Fed. Reg. 57,372 (Dec. 29, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-29, pages 122-123 of the scan), kept because it is about Indians or tribes (heading: Keweenaw Bay Indian Community;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Keweenaw Bay Indian Community; Plan for Use and Distribution of Judgment Funds in Dockets 18-C and 18-T, 48 Fed. Reg. 57,372 (Dec. 29, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-29, pages 122-123 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

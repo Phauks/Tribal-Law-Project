@@ -10,8 +10,8 @@ jurisdictions:
   note: Class III gaming compact for Assiniboine and Sioux Tribes of the Fort Peck Indian Reservation, Montana and
     the State of Montana under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Assiniboine and Sioux Tribes
-  of the Fort Peck Indian Reservation, Montana and the State of Montana as of Nov. 21, 2026: 1 original, 6 amendments,
-  4 extensions and 2 replacements. The order, the kind of each event and which version is in effect are inferred
+  of the Fort Peck Indian Reservation, Montana and the State of Montana as of Nov. 21, 2026: 1 original, 4 amendments,
+  6 extensions and 2 replacements. The order, the kind of each event and which version is in effect are inferred
   from the list (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1992-original
@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1992-06-24'
     listed: '1992-07-01'
   approval:
     authority: secretary-of-the-interior
@@ -46,19 +47,20 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass, whole document
 - id: 1992-amendment
-  label: 1992 amendment
+  label: First amendment (1992)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1992-09-01'
     listed: '1992-09-08'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-1992-09-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_1992.09.08_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: ce60955a3e25496b0fc07b0312e8e34caf19eeb54a7caa9477c33b71615e62ce
@@ -91,19 +93,20 @@ versions:
       the amendment''s own statement of what it adds. The amendment was approved June 24, 1992 per the Interior
       letter and is listed as 1992-09-08 in the Federal Register notice dated September 8, 1992.'
 - id: 1992-amendment-2
-  label: 1992 amendment
+  label: Second amendment (1992)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1992-11-10'
     listed: '1992-11-18'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-1992-11-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_1992.11.18_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: 31ed5dc917521e1488f0ed6a601719f432c2953e50ec29a4d231fa52803c63d7
@@ -138,19 +141,20 @@ versions:
       September 1, 1992. The Federal Register notice gives the amendment''s approval date as November 18, 1992,
       which is the listed date.'
 - id: 1993-amendment
-  label: 1993 amendment
+  label: Third amendment (1993)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1993-04-07'
     listed: '1993-04-14'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-1993-04-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_1993.04.14_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: ed50f4405b0daf66fdde5bc9fc80e84fe379ed2adf7e41c8a7f25db483a59f44
@@ -191,12 +195,13 @@ versions:
       be checked. The Interior letter says the amendment was received February 23, 1993. The listed date is 1993-04-14,
       the Federal Register notice date.'
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Fourth amendment (1998)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1998-10-02'
     listed: '1998-10-19'
     published: '1998-10-19'
   approval:
@@ -206,7 +211,7 @@ versions:
     locator: 63 Fed. Reg. 55887 (Oct. 19, 1998)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-1998-10-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_1998.10.19_assiniboine_and_sioux_tribes_tribal_state_gaming_compact_0.pdf
     sha256: 0ac3a4a805f3222c891a9cddf734d7a77c7fc6024de7502a412188192f3bcd84
@@ -255,6 +260,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2002-05-29'
     listed: '2002-06-11'
     published: '2002-06-11'
   approval:
@@ -264,7 +270,7 @@ versions:
     locator: 67 Fed. Reg. 40003 (June 11, 2002)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-2002-06-11
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2002.06.11_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: fa62191e3b9e857d9f62416e62efe8439405fcb7af5f7050c2d9576dd135676d
@@ -285,6 +291,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2002-07-30'
     listed: '2002-08-09'
     published: '2002-08-09'
   approval:
@@ -294,7 +301,7 @@ versions:
     locator: 67 Fed. Reg. 51867 (Aug. 9, 2002)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-2002-08-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2002.08.09_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: 93564f2a6b2d7dd72fbcf03811f4068dc6c4d6afa2201b89a7b57579cede3d2a
@@ -315,6 +322,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2002-11-13'
     listed: '2002-12-09'
     published: '2002-12-09'
   approval:
@@ -324,7 +332,7 @@ versions:
     locator: 67 Fed. Reg. 72967 (Dec. 9, 2002)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-2002-12-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2002.12.09_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: 33ade190e7a88ef77b01340b3f58ae045f61613d423d8c3ec8d426cc5659ae80
@@ -339,12 +347,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2003-amendment
-  label: 2003 amendment
-  event: amendment
+  label: 2003 extension
+  event: extension
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '2003-02-12'
     listed: '2003-02-27'
     published: '2003-02-27'
   approval:
@@ -354,7 +363,7 @@ versions:
     locator: 68 Fed. Reg. 9095 (Feb. 27, 2003)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-2003-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2003.02.27_assiniboine_and_sioux_tribes_triba_l_state_gaming_compact.pdf
     sha256: c38c00ec2c3f1505129da2c9cdd9447d5538a949643ea99fb8d683a4b15f93d0
@@ -383,8 +392,8 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2003-amendment-2
-  label: 2003 amendment
-  event: amendment
+  label: 2003 extension
+  event: extension
   status: superseded
   amends:
   - 1992-original
@@ -393,12 +402,12 @@ versions:
     published: '2003-09-25'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-03-24298
     locator: 68 Fed. Reg. 55411 (Sept. 25, 2003)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-2003-09-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2003.09.25_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: 5eaa0b046832ad84b9f9aeeb0d59c0915c26a36774356f13565a9f8522468fa0
@@ -435,6 +444,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2004-06-22'
     listed: '2004-07-06'
     published: '2004-07-06'
   approval:
@@ -444,7 +454,7 @@ versions:
     locator: 69 Fed. Reg. 40646 (July 6, 2004)
   source: compact-mt-assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation-2004-07-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2004.07.06_assiniboine_and_sioux_tribes_tribal_state_gaming_compact.pdf
     sha256: 8d8cd4a625f3e9b4dbd78984e602962a8e5fa0c2d1a8c1a7e624da8d45a718d4
@@ -475,6 +485,7 @@ versions:
   - 2003-amendment-2
   - 2004-extension
   dates:
+    approved: '2012-12-20'
     listed: '2012-12-28'
     published: '2012-12-28'
   approval:
@@ -519,6 +530,7 @@ versions:
   supersedes:
   - 2012-replacement
   dates:
+    approved: '2024-01-23'
     listed: '2024-01-29'
     published: '2024-01-29'
   approval:

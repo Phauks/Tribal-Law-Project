@@ -37,6 +37,8 @@ rights:
   basis: us-government-work
   basis_note: A document of the United States Congress, not subject to copyright (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- crow-tribe-of-montana
 jurisdictions:
 - level: federal
 topics:
@@ -56,3 +58,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's package summary was read, not the document
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260705151017/https://www.govinfo.gov/app/details/SERIALSET-05260_00_00-002-0445-0001
+  captured: '2026-07-05'

@@ -29,6 +29,7 @@
 
 <svelte:head>
 	<title>{name} · Bureau of Indian Affairs · Tribal Law Project</title>
+	<meta name="description" content="{name} of the Bureau of Indian Affairs: its agencies, how to reach them and the Native nations they serve." />
 </svelte:head>
 
 {#snippet nationList(rows: NationIndexRow[])}

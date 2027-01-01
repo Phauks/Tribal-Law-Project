@@ -1,0 +1,59 @@
+key: federal-register-1991-page-22355
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Payment Program for Shorn Wool, Wool on Unshorn Lambs and Mohair (1991-1995), 7 CFR Part 1468
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 22355-22364
+  author:
+  - literal: U.S. Department of Agriculture, Commodity Credit Corporation
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-15/pdf/FR-1991-05-15.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 15
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-15/pdf/FR-1991-05-15.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-91-11108
+- federal-register-91-11109
+- federal-register-91-11381
+- federal-register-91-11479
+file:
+  storage_key: federal-register/1991/page-22355.pdf
+  checksum: 928fc601739850f55af93e780aa7b35e73fa5e4b3cb5260d52ed5fed7821c944
+  media_type: application/pdf
+  bytes: 1242729
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Payment Program for Shorn Wool, Wool on Unshorn Lambs and Mohair (1991-1995), 7 CFR Part 1468, 56 Fed. Reg. 22,355 (May 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-15, pages 71-80 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-15 by script; not compared with the printed page

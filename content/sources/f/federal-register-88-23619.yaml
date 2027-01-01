@@ -2,11 +2,13 @@ key: federal-register-88-23619
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part HI Housing and Urban Development Office o f the Secretary 812, 850, 880, 881, 882, 883, 884, 886
+  title: Restriction on Use of Assisted Housing by Aliens; Proposed Rule
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 41035-41081
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
   number: FR Doc. 88-23619
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-10-19/pdf/FR-1988-10-19.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1988-10-19/pdf/FR-1988-10-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-88-24004
-- federal-register-88-24196
 file:
   storage_key: federal-register/1988/88-23619.pdf
   checksum: 27717133d923f4e35582922934d88a7bf0bfb9065edd7958e5af521ef5dfc94d
@@ -37,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+subjects:
+- citizenship
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part HI Housing and Urban Development Office o f the Secretary 812, 850, 880, 881, 882, 883, 884, 886, 53 Fed. Reg. 41,035 (Oct. 19, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-19, pages 169-215 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Restriction on Use of Assisted Housing by Aliens; Proposed Rule, 53 Fed. Reg. 41,035 (Oct. 19, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-19, pages 169-215 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

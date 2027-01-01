@@ -110,13 +110,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 148 U.S. 691 (1893). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep148/usrep148691/usrep148691.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1892-183), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, trust]
+tribes:
+- pokagon-band-of-potawatomi-indians
+- nottawaseppi-huron-band-of-the-potawatomi
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pokagon-band-of-potawatomi-indians
+    named_as: Pottawatomie Indians of Michigan and Indiana
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 704), though which nation of today is meant is likely rather than certain. The claimants are the Potawatomi who stayed in Michigan and Indiana after the 1833 treaty, and appealed in both cases. The treaty names the villages of To-pe-ne-bee and Pokagon and the Notawasepe reservation (pp. 700-701), which point to these two bands; that they are the governments of those people today is general knowledge and needs a check. The opinion says that the petitioners then had no Tribal organization (p. 705).
+  - nation: nottawaseppi-huron-band-of-the-potawatomi
+    named_as: Pottawatomie Indians of Michigan and Indiana
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 704), though which nation of today is meant is likely rather than certain. The claimants are the Potawatomi who stayed in Michigan and Indiana after the 1833 treaty, and appealed in both cases. The treaty names the villages of To-pe-ne-bee and Pokagon and the Notawasepe reservation (pp. 700-701), which point to these two bands; that they are the governments of those people today is general knowledge and needs a check. The opinion says that the petitioners then had no Tribal organization (p. 705).
   not_linked:
-  - named_as: Pottawatomie Indians of Michigan
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Potawatomi who removed west of the Mississippi
+    reason: Counted only to work out the shares; they are not parties.
+  - named_as: Chippewa and Ottawa
+    reason: Named only as co-signers of the treaties with the "United Nation".
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

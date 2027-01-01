@@ -2,10 +2,10 @@ key: kiowa-tribe-kl-cy-2026-0xx-first-amendment-to-the-general-taxa-7bc5dd38
 kind: tribal-code
 citation:
   type: legislation
-  title: KL-CY-2026-0XX First Amendment to the General Taxation Act of the Kiowa Tribe sponsor-Cole DeLaune 10.22.2026
-    (2).pdf
+  title: First Amendment to the General Revenue and Taxation Act of the Government of the Kiowa Tribe
   author:
   - literal: Kiowa Tribe
+  genre: Amendment
   URL: https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20First%20Amendment%20to%20the%20General%20Taxation%20Act%20of%20the%20Kiowa%20Tribe%20%20%20%20sponsor-Cole%20DeLaune%20%2010.22.2026%20%282%29.pdf
   accessed:
     date-parts:
@@ -31,21 +31,33 @@ jurisdictions:
 - level: tribal
 topics:
 - nation-website-documents
+- taxation
+subjects:
+- taxation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-nation-sites
+- 2027-01-01-nation-laws-reading
 notes: 'Found on the nation''s own website: the page https://www.kiowatribe.org/legislative links to it as "KL-CY-2026-0XX
   First Amendment to the General Taxation Act of the Kiowa Tribe sponsor-Cole DeLaune 10.22.2026 (2).pdf". Generated
-  by scripts/law/nation_site_documents.py; the kind (statute) and title were taken from the link and the document''s
-  opening text by script, and nobody has read the document against the record yet (Unverified).'
+  by scripts/law/nation_site_documents.py; an AI reader read the whole document, and its title and kind were taken
+  from the text and checked against it by script. No person has checked them (Unverified). The adoption lines of
+  this copy are blank, so it does not show whether or when it was adopted.'
 review:
   status: unverified
   by: scripts/law/nation_site_documents.py
   date: '2026-12-14'
   checks:
+  - check: title-page
+    result: settled
+    detail: Title and kind taken from the whole text by an AI reader and checked against it by script, Jan. 1, 2027
   - check: listing
     result: missing
-    detail: Kind and title read by script (link text or file name); the document was not read
+    detail: Kind and title read by script (link text or file name)
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216023921/https://www.kiowatribe.org/sites/default/files/inline-files/KL-CY-2026-0XX%20First%20Amendment%20to%20the%20General%20Taxation%20Act%20of%20the%20Kiowa%20Tribe%20%20%20%20sponsor-Cole%20DeLaune%20%2010.22.2026%20%282%29.pdf
+  captured: '2026-12-16'

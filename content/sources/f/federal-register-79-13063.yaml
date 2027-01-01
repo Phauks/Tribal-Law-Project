@@ -1,0 +1,57 @@
+key: federal-register-79-13063
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Housing Homeownership Opportunities Projects, 24 C.F.R. Part 868
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 25139-25146
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of Assistant Secretary for Housing-Federal Housing Commissioner
+  number: FR Doc. 79-13063
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-04-27/pdf/FR-1979-04-27.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 4
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-04-27/pdf/FR-1979-04-27.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-13072
+file:
+  storage_key: federal-register/1979/79-13063.pdf
+  checksum: dcd748c8c6415a4fbf918cffc035f07ed7b2a1e60d199a7986ad0cbc6b2d96f7
+  media_type: application/pdf
+  bytes: 1680066
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Housing Homeownership Opportunities Projects, 24 C.F.R. Part 868, 44 Fed. Reg. 25,139 (Apr. 27, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-27, pages 299-306 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-04-27 by script; not compared with the printed page

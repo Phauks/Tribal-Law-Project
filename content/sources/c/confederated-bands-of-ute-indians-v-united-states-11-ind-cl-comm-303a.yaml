@@ -34,9 +34,28 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- ute-mountain-ute-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by the script from the caption; not yet checked.
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by the script from the caption; not yet checked.
+  - nation: ute-mountain-ute-tribe
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by the script from the caption; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +73,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/752'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d327_v11_p303a.pdf
+  captured: '2026-11-27'

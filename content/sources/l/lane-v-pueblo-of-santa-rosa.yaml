@@ -109,13 +109,20 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 249 U.S. 110 (1919). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep249/usrep249110/usrep249110.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1918-177), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction]
+tribes:
+- tohono-oodham-nation-of-arizona
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: tohono-oodham-nation-of-arizona
+    named_as: Pueblo of Santa Rosa
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 111), though which nation of today is meant is likely rather than certain. The opinion says only 'Pueblo Indians' of southern Arizona and never says Papago. The village of Santa Rosa is known to be a Papago village, now in the Tohono O'odham Nation; confirm against the 1927 decision in the same suit, Pueblo of Santa Rosa v. Fall.
   not_linked:
-  - named_as: Pueblo of Santa Rosa
-    reason: More than one of today's nations shares this name (santa-rosa-band-of-cahuilla-indians, santa-rosa-indian-community-of-the-santa-rosa-rancheria); which the case concerns has not been checked.
+  - named_as: Cherokee Nation
+    reason: Named only in discussing Cherokee Nation v. Georgia.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

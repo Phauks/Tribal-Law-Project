@@ -688,7 +688,6 @@ gaming:
   compacts:
   - state: FL
     status: deemed-approved
-    approved: '2021-08-11'
     federal_register_citation: 86 FR 44037
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -698,11 +697,12 @@ gaming:
     note: 'Listed as: "Seminole Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Seminole Tribe of Florida". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.08.11%20Seminole%20Tribe%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/08/11/2021-17055/indian-gaming-approval-by-operation-of-law-of-tribal-state-class-iii-gaming-compact-in-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 6, 2021. (source compact-fl-seminole-tribe-of-florida-2021)'
   - state: FL
     status: deemed-approved
-    approved: '2008-01-07'
     federal_register_citation: 73 FR 1229
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -712,11 +712,12 @@ gaming:
     note: 'Listed as: "Seminole Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Seminole Tribe of Florida". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.01.07_seminole_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2008/01/07/E7-25628/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-fl-seminole-tribe-of-florida-2008-01-07)'
   - state: FL
     status: approved
-    approved: '2010-07-06'
+    approved: '2010-06-24'
     federal_register_citation: 75 FR 38833
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -726,11 +727,11 @@ gaming:
     note: 'Listed as: "Seminole Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Seminole
       Tribe of Florida". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2010.07.06_seminole_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2010/07/06/2010-16213/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 24, 2010. (source compact-fl-seminole-tribe-of-florida-2010-07-06)'
   - state: FL
     status: deemed-approved
-    approved: '2021-08-11'
     dispute_resolution_summary: A party gives written notice and representatives meet within 30 days;
       either party may then call for mediation under American Arbitration Association commercial mediation
       procedures (limited to 60 days unless extended), and if the dispute remains either party may sue
@@ -904,7 +905,7 @@ jurisdiction:
   confidence: high
   verification: read-in-full
   locator: Pub. L. 100-228 § 6(d)(1), 101 Stat. at 1559-60
-  note: 'Quote is the first part of the clause; it continues "shall continue in full force and effect on such lands unless the United States accepts a retrocession." 25 U.S.C. § 1772d is "omitted" from the Code. The Miccosukee Tribe and Poarch Band: no similar statute found (not researched in depth).'
+  note: Quote is the first part of the clause; it continues "shall continue in full force and effect on such lands unless the United States accepts a retrocession." 25 U.S.C. § 1772d is "omitted" from the Code. Congress wrote the same rule for land transferred to the Miccosukee Tribe (public-law-97-399, § 8(b)).
 - topic: hearth-act-leasing-regulations
   value: approved
   detail: The Secretary of the Interior approved the leasing regulations (Business) of the Seminole Tribe of Florida, as the Bureau of Indian Affairs' list names it, under the HEARTH Act, 25 U.S.C. § 415(h), on Jan. 8, 2015, so the nation can lease its trust land for those purposes under its own regulations without the Bureau of Indian Affairs approving each lease.

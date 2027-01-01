@@ -1,0 +1,61 @@
+key: federal-register-77-15316
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Community Emergency Drought Relief Program, 13 C.F.R. Part 318
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 27443-27449
+  author:
+  - literal: U.S. Department of Commerce, Economic Development Administration
+  number: FR Doc. 77-15316
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-05-27/pdf/FR-1977-05-27.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 5
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-05-27/pdf/FR-1977-05-27.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-77-15087
+- federal-register-77-15266
+- federal-register-77-15311
+- federal-register-77-16237
+file:
+  storage_key: federal-register/1977/77-15316.pdf
+  checksum: aa9a4a3b507d2682a39d7571c96b9d03e8e4ac6c7093193a1846840c03b9cdb6
+  media_type: application/pdf
+  bytes: 1329702
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- water-and-irrigation
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Community Emergency Drought Relief Program, 13 C.F.R. Part 318, 42 Fed. Reg. 27,443 (May 27, 1977). Cut from the day''s issue on GovInfo (FR-1977-05-27, pages 214-223 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-05-27 by script; not compared with the printed page

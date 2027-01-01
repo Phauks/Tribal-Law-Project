@@ -2,11 +2,13 @@ key: federal-register-93-30999
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Foreign-Trade Zones Board Foreign-Trade Zone 59—Lincoln
+  title: 'Title IV-B and Title IV-E of the Social Security Act: Data Collection for Foster Care and Adoption, 45 CFR Parts 1355, 1356 and 1357'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 67908-3
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Children and Families
   number: FR Doc. 93-30999
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-12-22/pdf/FR-1993-12-22.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1993-12-22/pdf/FR-1993-12-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-93-31141
-- federal-register-93-31271
 - federal-register-93-31273
 file:
   storage_key: federal-register/1993/93-30999.pdf
@@ -38,13 +39,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- child-welfare
+- statistics
+- appropriations-and-grants
+- information-collection
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Foreign-Trade Zones Board Foreign-Trade Zone 59—Lincoln, 58 Fed. Reg. 67,908 (Dec. 22, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-22, pages 294-324 of the scan), kept because it is about Indians or tribes (names Indians or tribes 28 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Title IV-B and Title IV-E of the Social Security Act: Data Collection for Foster Care and Adoption, 45 CFR Parts 1355, 1356 and 1357, 58 Fed. Reg. 67,908 (Dec. 22, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-22, pages 294-324 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

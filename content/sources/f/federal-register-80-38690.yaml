@@ -2,13 +2,13 @@ key: federal-register-80-38690
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmospheric Administration * Trawl Fisheries and Herring-Gillnet Fishery of the Eastern Bering Sea and Northeast Pacific; Preliminary Fishery
+  title: Feed Grain Donations for the Northern Cheyenne Indian Tribe in Montana
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 82681-82683
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
   number: FR Doc. 80-38690
   URL: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
   issued:
@@ -42,13 +42,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+topics:
+- grazing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration * Trawl Fisheries and Herring-Gillnet Fishery of the Eastern Bering Sea and Northeast Pacific; Preliminary Fishery, 45 Fed. Reg. 82,681 (Dec. 16, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-16, pages 71-73 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Northern Cheyenne Indian Tribe in Montana, 45 Fed. Reg. 82,681 (Dec. 16, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-16, pages 71-73 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

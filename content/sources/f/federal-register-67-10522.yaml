@@ -2,13 +2,13 @@ key: federal-register-67-10522
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CIVIL SERVICE COMMISSION NURSE, DIVISION OF INDIAN HEALTH
+  title: Notice of Adjustment of Minimum Rates and Rate Ranges, Nurse, Division of Indian Health
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '32'
   page: '12868'
   author:
-  - literal: Indian Health Service
+  - literal: U.S. Civil Service Commission
   number: FR Doc. 67-10522
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1967-09-08/pdf/FR-1967-09-08.pdf
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CIVIL SERVICE COMMISSION NURSE, DIVISION OF INDIAN HEALTH, 32 Fed. Reg. 12,868 (Sept. 8, 1967). Cut from the day''s issue on GovInfo (FR-1967-09-08, pages 42-42 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (divisionofindianhealth). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Adjustment of Minimum Rates and Rate Ranges, Nurse, Division of Indian Health, 32 Fed. Reg. 12,868 (Sept. 8, 1967). Cut from the day''s issue on GovInfo (FR-1967-09-08, pages 42-42 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

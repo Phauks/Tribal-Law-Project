@@ -192,15 +192,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 402 U.S. 159 (1971). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep402/usrep402159/usrep402159.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1970-093), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- ute-mountain-ute-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Southern Ute Tribe Or Band of Indians
-    reason: More than one of today's nations shares this name (american-indian-council-of-mariposa-county, cherokee-nation-west-of-missouri-and-arkansas, san-juan-southern-paiute-tribe-of-arizona, southern-cherokee-indian-tribe, southern-cherokee-nation-of-kentucky, southern-cherokee-treaty-tribe and 4 more); which the case concerns has not been checked.
-  - named_as: Southern Ute Tribe
-    reason: More than one of today's nations shares this name (american-indian-council-of-mariposa-county, cherokee-nation-west-of-missouri-and-arkansas, san-juan-southern-paiute-tribe-of-arizona, southern-cherokee-indian-tribe, southern-cherokee-nation-of-kentucky, southern-cherokee-treaty-tribe and 4 more); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Southern Ute Tribe or Band of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 159).
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: White River Utes and the Uncompahgre Utes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 161-162), though which nation of today is meant is likely rather than certain. With the Southern Utes, these bands made up the Confederated Bands whose 1880 cession and 1950 settlement the Court read. Both moved to Utah before 1882.
+  - nation: ute-mountain-ute-tribe
+    named_as: Weeminuche Utes, now the Ute Mountain Utes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 178), though which nation of today is meant is likely rather than certain. Named only in the dissent. The band was part of the Southern Utes of the 1880 and 1895 Acts, and the majority describes its western reservation without naming it (p. 171).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

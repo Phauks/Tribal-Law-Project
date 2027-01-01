@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Saint Regis Mohawk Tribe
   official_source: bia-recognized-entities-2026
+  former:
+  - name: St. Regis Band of Mohawk Indians of New York
+    source: bia-recognized-entities-2021-01-29
+    confidence: high
+    verification: bulk-import
+    as_of: '2021-01-29'
+    locator: 86 Fed. Reg. 7556
+    note: An earlier name, printed in the federal lists from 1979 to 2021.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -564,32 +572,32 @@ gaming:
   compacts:
   - state: NY
     status: deemed-approved
-    approved: '1999-08-13'
     federal_register_citation: 64 FR 44234
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-08-13'
     locator: result page 25 (?page=25), row 19
-    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20compliant%201999.08.13%20Saint%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20compliant%201999.08.13%20Saint%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/08/13/99-20931/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ny-saint-regis-mohawk-tribe-1999-08-13)'
   - state: NY
     status: deemed-approved
-    approved: '2005-03-07'
     federal_register_citation: 70 FR 11027
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-03-07'
     locator: result page 25 (?page=25), row 20
-    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.03.07%20St%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/03/07/05-4365/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.03.07%20St%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2005/03/07/05-4365/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ny-saint-regis-mohawk-tribe-2005-03-07)'
   - state: NY
     status: approved
     approved: '1993-12-04'
@@ -598,25 +606,26 @@ gaming:
     verification: bulk-import
     as_of: '1993-12-04'
     locator: result page 25 (?page=25), row 21
-    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.12.13_saint_regis_mohawk_tribe_tribal_state_gaming_compact_0.pdf.'
+    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.12.13_saint_regis_mohawk_tribe_tribal_state_gaming_compact_0.pdf.
+      What the document shows: The Interior Department approved it on Dec. 4, 1993. (source compact-ny-saint-regis-mohawk-tribe-1993-12-04)'
   - state: NY
     status: approved
-    approved: '1995-01-30'
+    approved: '1995-01-19'
     federal_register_citation: 60 FR 5814
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-01-30'
     locator: result page 25 (?page=25), row 22
-    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.01.30%20Saint%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/01/30/95-2193/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.01.30%20Saint%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1995/01/30/95-2193/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 19, 1995. (source compact-ny-saint-regis-mohawk-tribe-1995-01-30)'
   - state: NY
     status: disapproved
-    approved: '2000-07-26'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -624,11 +633,11 @@ gaming:
     locator: result page 25 (?page=25), row 23
     note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe
       column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.07.26%20St%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact%20Disapproval%20Letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated July 26, 2000. (source compact-ny-saint-regis-mohawk-tribe-2000-07-26)'
   - state: NY
     status: disapproved
-    approved: '2000-12-07'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -636,10 +645,12 @@ gaming:
     locator: result page 25 (?page=25), row 24
     note: 'Listed as: "Saint Regis Mohawk Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe
       column: "Saint Regis Mohawk Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.12.07%20St%20Regis%20Mohawk%20Tribe%20Tribal%20State%20Gaming%20Compact%20Disapproval%20letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Dec. 7, 2000. (source compact-ny-saint-regis-mohawk-tribe-2000-12-07)'
   - state: NY
-    status: deemed-approved
+    status: approved
+    approved: '1993-12-04'
     dispute_resolution_summary: After written notice the parties meet within 5 days, and if the dispute
       is not resolved within 30 days it is decided by arbitration under American Arbitration Association
       rules before an arbitrator chosen from an agreed list (or three arbitrators if the parties disagree),

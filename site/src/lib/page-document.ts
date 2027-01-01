@@ -76,6 +76,8 @@ const skippedSelector = [
 	'.no-print',
 	'.visually-hidden',
 	'.needs-scripts',
+	// A table row's other cells in one line, shown only on a phone, where those columns are folded away.
+	'.case-phone',
 	// A source's own number and its links back to where it is cited; the list numbers it instead.
 	'.source-backlinks'
 ].join(',');
@@ -113,6 +115,14 @@ function sameLook(a: Run, b: Run): boolean {
 	return !a.lineBreak && !b.lineBreak && !!a.bold === !!b.bold && !!a.italic === !!b.italic && !!a.code === !!b.code && a.link === b.link;
 }
 
+/** Running text without the dot that would set its first badge apart from words before it. */
+function withoutLeadingDot(runs: Run[]): Run[] {
+	const [first, ...rest] = runs;
+	if (!first || !/^·/.test(first.text)) return runs;
+	const text = first.text.replace(/^·\s*/, '');
+	return text ? [{ ...first, text }, ...rest] : rest;
+}
+
 /**
  * Collapses spaces, joins runs that look the same, and trims the ends, as a browser shows the
  * text.
@@ -146,8 +156,14 @@ class Reader {
 
 	runs(node: Node, look: Look = {}): Run[] {
 		if (node.nodeType === 3) return [{ ...look, text: node.textContent ?? '' }];
-		if (!isElement(node) || node.matches(skippedSelector)) return [];
+		if (!isElement(node)) return [];
 		const inner = (next: Look = look) => Array.from(node.childNodes).flatMap((child) => this.runs(child, next));
+		// A column heading that sorts its table and a hash that copies itself are buttons, but their words are the page's text.
+		if (node.matches('.sort-button, .copy-hash-button')) return inner();
+		if (node.matches(skippedSelector)) return [];
+		// A count reads "References (322)", and a badge stands apart from the words before it.
+		if (node.matches('.count-badge')) return [{ ...look, text: ` (${tidyRuns(inner({})).map((run) => run.text).join('')})` }];
+		if (node.matches('.review-badge')) return [{ ...look, text: ' · ' }, ...inner()];
 		switch (node.nodeName) {
 			case 'BR':
 				return [{ text: '', lineBreak: true }];
@@ -183,7 +199,7 @@ class Reader {
 	}
 
 	private line(node: Element): Run[] {
-		return tidyRuns(Array.from(node.childNodes).flatMap((child) => this.runs(child)));
+		return withoutLeadingDot(tidyRuns(Array.from(node.childNodes).flatMap((child) => this.runs(child))));
 	}
 
 	blocks(node: Node): Block[] {
@@ -242,7 +258,7 @@ class Reader {
 		const out: Block[] = [];
 		let pending: Run[] = [];
 		const flush = () => {
-			const runs = tidyRuns(pending);
+			const runs = withoutLeadingDot(tidyRuns(pending));
 			if (runs.length > 0) out.push({ type: 'paragraph', runs });
 			pending = [];
 		};

@@ -110,10 +110,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 224 U.S. 413 (1912). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep224/usrep224413/usrep224413.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-217), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 426). Called both "Cherokee tribe of Indians" and "Cherokee Nation". The United States sued to protect land allotted to Cherokee citizens.
+  not_linked:
+  - named_as: Choctaw, Chickasaw, Creek and Seminole tribes
+    reason: Named because the 1906 act and the allotment policy also covered them; all the sales in this suit were by Cherokee allottees.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

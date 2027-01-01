@@ -49,6 +49,13 @@ states:
   locator: tab20_aiannh20_county20_natl.txt rows for GEOID_AIANNH_20 1125
   note: 'Census area with land in this state: Fond du Lac Reservation and Off-Reservation Trust Land (code
     1125). Area matched to the nation by name.'
+- state: MN
+  presence: government-office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
 census_areas:
 - geographic_identifier: '1125'
   name: Fond du Lac Reservation and Off-Reservation Trust Land
@@ -75,6 +82,14 @@ population:
     the nation''s citizens. Component reservation of the Minnesota Chippewa Tribe (the 2026 list names
     six component reservations: Bois Forte (Nett Lake), Fond du Lac, Grand Portage, Leech Lake, Mille
     Lacs, White Earth).'
+- count: 3902
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'Fond Du Lac Band, Minnesota Chippewa Tribe', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: website
   value: https://www.fdlband.org/
@@ -92,6 +107,38 @@ contacts:
   verification: title-only
   as_of: '2026-11-22'
   note: The nation's own website links this page as "Contact Us". Its title is "Fond du Lac Band - Contact Us - Directory". Found by scripts/tribes/find_contacts.py.
+- kind: physical-address
+  value: Fond du Lac Center 1720 Big Lake Road, Cloquet, MN 55720
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
+- kind: mailing-address
+  value: 1720 Big Lake Road, Cloquet, MN 55720
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
+- kind: phone
+  value: (218) 879-4593
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
+- kind: fax
+  value: (218) 879-4146
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
 official_images:
 - kind: logo
   alternative_text: navigation logo
@@ -140,12 +187,9 @@ federal_administration:
   bureau_of_indian_affairs_agency: Minnesota Agency
   source: bia-tribal-leaders-directory-2026
   confidence: high
-  verification: inferred
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake);
-    Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The Tribal Leaders Directory lists only the Minnesota Chippewa Tribe; the region and agency are
-    taken from its entry.
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Minnesota Chippewa Tribe, Minnesota (Fond du Lac Band)
 indian_health_service:
 - area: Bemidji
   source: indian-health-service-bemidji-healthcare-facilities
@@ -242,14 +286,6 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
-- aspect: head-of-government
-  value: President
-  source: bia-tribal-leaders-directory-2026
-  confidence: high
-  verification: bulk-import
-  as_of: '2026-11-20'
-  locator: 'Minnesota Chippewa Tribe, Minnesota (Six component reservations: Bois Forte Band (Nett Lake); Fond du Lac Band; Grand Portage Band; Leech Lake Band; Mille Lacs Band; White Earth Band)'
-  note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded.
 - aspect: head-of-government-selection
   value: Elected
   quote: All are elected to four-year terms on a staggered basis
@@ -298,24 +334,24 @@ governing_documents:
   as_of: '2022'
   locator: Minnesota section, entry 'Fond du Lac Band of Lake Superior Chippewa'
   note: 'Component reservation of the Minnesota Chippewa Tribe: Fond du Lac Band. Title is the link text in the directory; link not re-checked and may be out of date. The link did not load for the full link review; an archived copy of the page is at https://web.archive.org/web/20240416020043/https://fdlrez.com/government/fdlordinances.htm (found 2026-11-23; see research/reviews/2026-11-22-governing-documents-full.md, section on the other document searches).'
-- kind: constitution
-  title: 'Resolution #1399/16'
+- kind: law-code
+  title: Resolution No. 1399/16, Licensing of Chemical Health Professionals
   link: https://www.fdlband.org/Documents/Government/03-16ChemicalLicensingOrdinance.pdf?t=202312261413090
   source: fond-du-lac-band-resolution-1399-16-f278f607
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: MCT Ordinance Implementing Constitutional Petition and Censure Processes
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Ordinance Implementing Constitutional Petition and Censure Processes
   link: https://www.fdlband.org/Documents/Government/Ordinance%20Implementing%20Constitutional%20Petition%20and%20Censure%20Processes.pdf?t=202312261413080
   source: fond-du-lac-band-mct-ordinance-implementing-constitutional-petition-e8837a6b
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -340,7 +376,7 @@ gaming:
   compacts:
   - state: MN
     status: approved
-    approved: '2024-10-17'
+    approved: '2024-10-10'
     federal_register_citation: 89 FR 83698
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -352,7 +388,8 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2024/10/17/2024-23989/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-between-the-fond-du-lac-band-of-lake.
       Name matched to roster by spelling variant. Compact is with the Fond du Lac Band, a component reservation
       of the Minnesota Chippewa Tribe; the roster lists only the Minnesota Chippewa Tribe. Federal Register
-      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Oct. 10, 2024. (source compact-mn-fond-du-lac-band-2024-10-17)'
   ordinances:
   - approved: '1993-09-23'
     link: https://www.nigc.gov?wpdmdl=9799&ind=9828
@@ -401,13 +438,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. Cited jointly with us-code-title-28-section-1360. Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
+  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280). Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
 - topic: public-law-280
   value: mandatory-state
   detail: 'Wisconsin is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Wisconsin. Applies to the nation''s Indian country within Wisconsin; the statute itself does not identify which lands are Indian country.'
@@ -416,7 +453,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Wisconsin"
-  note: Statute is primary; nation placed in Wisconsin by the Census Bureau's land areas, so confidence is medium. Cited jointly with us-code-title-28-section-1360. Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
+  note: Statute is primary; nation placed in Wisconsin by the Census Bureau's land areas, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280). Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -426,15 +463,6 @@ jurisdiction:
   as_of: '2026-05-26'
   locator: 91 FR 30694 (Tribe column of the designated agent table)
   note: 'Listed as: Minnesota Chippewa Tribe - Fond du Lac Band. Carried over on 2026-11-23 from the Minnesota Chippewa Tribe record, where the six bands'' rows were first recorded; row read from the page image (the govinfo PDF has no text layer for the table).'
-- topic: indian-child-welfare-act
-  value: designated-agent-listed
-  detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
-  source: federal-register-2026-indian-child-welfare-act-designated-tribal-agents
-  confidence: medium
-  verification: inferred
-  as_of: '2026-05-26'
-  locator: 91 FR 30694 (Tribe column of the designated agent table)
-  note: 'Listed as: Minnesota Chippewa Tribe - Fond du Lac Band. Added on 2026-11-23: the second data gap review found this band''s own row in the notice (page image p-027; the govinfo PDF has no text layer for the table), and the Minnesota Chippewa Tribe profile already lists the six band rows (research/reviews/2026-11-22-second-gap-review.md). Verification is inferred because the name was read from a page image, not matched in machine-read text.'
 - topic: hearth-act-leasing-regulations
   value: approved
   detail: The Secretary of the Interior approved the leasing regulations (Agricultural, Business, Residential, Wind and Solar Resource) of the Minnesota Chippewa Tribe, Fond Du Lac Band, as the Bureau of Indian Affairs' list names it, under the HEARTH Act, 25 U.S.C. § 415(h), on Mar. 6, 2019, so the nation can lease its trust land for those purposes under its own regulations without the Bureau of Indian Affairs approving each lease.
@@ -540,6 +568,32 @@ treaties:
   verification: inferred
   locator: p. 648 (Treaty with the Chippewa, 1854; Kappler header "Sept. 30, 1854. | 10 Stats., 1109. | Ratified Jan. 10, 1855. | Proclaimed Jan. 29, 1855.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty (no longer displayed) does not name the nation, so no second source names it; the relation rests on the treaty''s text and the history of the nation''s people. Lake Superior Chippewa bands (Wisconsin, Michigan, Minnesota) signed jointly; modern band attribution follows the nation''s name ("Lake Superior Chippewa"). The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Chippewa, 1826
+  signed: '1826-08-05'
+  statutes_at_large: 7 Stat. 290
+  kappler:
+    volume: 2
+    page: 268
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-chippewa-1826-0268
+  signatory: Chippewa Tribe of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 268 (Treaty with the Chippewa, 1826; Kappler header "Aug. 5, 1826. | 7 Stat., 290. | Proclamation, Feb. 7, 1827.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: St. Mary''s (Sault Ste. Marie), La Pointe (Bad River and Red Cliff), Ontonagon (Keweenaw Bay and Lac Vieux Desert), Fond du Lac, Sandy Lake (Mille Lacs), Snake River and River St. Croix (St. Croix and Mille Lacs), Ottoway L., which is Ottawa Lake or Lac Courte Oreilles, Lac du Flambeau, and Vermillion Lake and Rainy Lake (Bois Forte). The match of band to nation is general knowledge. No person has checked the match.'
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Chippewa tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list names Sault Ste. Marie, La Pointe (now Red Cliff and Bad River), Fond du Lac, Sandy Lake and Mille Lac (Mille Lacs Band), Leech Lake and Upper Red Cedar Lake (Leech Lake Band), St. Croix, Rice Lake and Lac Courte Oreilles, Lac du Flambeau and Red Lake. White Earth was formed later from several of these bands. No person has checked the match.
 land_establishment:
 - land_area: Fond du Lac tract, Minnesota
   method: treaty

@@ -300,10 +300,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 420 U.S. 194 (1975). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep420/usrep420194/usrep420194.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1974-044), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, jurisdiction]
+tribes:
+- confederated-tribes-of-the-colville-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-the-colville-reservation
+    named_as: Colville Confederated Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 196). The case construes the Tribes' 1891 cession agreement. The husband was an enrolled citizen (p. 195 n. 1). The Tribes were not a party.
+  not_linked:
+  - named_as: Colville, Columbia, San Poil, Okanogan, Nez Perce, Lake, Spokane, Coeur d'Alene
+    reason: Listed as peoples who formed the Confederated Tribes of the Colville Reservation (p. 195 n. 1). The rights at issue belong to the Confederated Tribes, so the Nez Perce Tribe, Spokane Tribe and Coeur d'Alene Tribe of today are not linked.
+  - named_as: Choctaw and Chickasaw
+    reason: Named only in the dissent's account of the earlier case Choate v. Trapp (pp. 214-215).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

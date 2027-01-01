@@ -216,18 +216,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 544 U.S. 197 (2005). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/544bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2004-034), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [land, taxation, treaties]
 tribes:
 - oneida-indian-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: oneida-indian-nation
-    named_as: Oneida Indian Nation
+    named_as: Oneida Indian Nation of New York
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 203). The respondent, landowner and claimant. The opinion settles which nation it means, so the record's not_linked entry for this name should be dropped.
   not_linked:
-  - named_as: Oneida Indian Nation of New York
-    reason: More than one of today's nations shares this name (oneida-indian-nation, oneida-nation); which the case concerns has not been checked.
+  - named_as: Oneida Indian Nation / Oneida Nation (the nation of the 1788 and 1794 treaties)
+    reason: The Court describes today's New York nation as "a direct descendant" of it (p. 203) and also describes the Wisconsin Oneidas' removal from it; the 1788 to 1838 history is shared with the Oneida Nation in Wisconsin, but only the New York nation's claim was before the Court.
+  - named_as: Wisconsin Oneidas
+    reason: Named as co-plaintiffs in earlier claims (pp. 206-208), not in this case.
+  - named_as: Seneca-Cayuga Tribe of Oklahoma; Cayuga Indian Nation of New York
+    reason: Named only for similar lawsuits in a footnote (p. 220 n. 13).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

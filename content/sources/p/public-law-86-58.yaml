@@ -2,7 +2,7 @@ key: public-law-86-58
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act to set aside and reserve Memaloose Island, Columbia River, Oreg., for use of the Dalles Dam project and transfer certain property to the Yakima Tribe of Indians in exchange therefore
+  title: An Act to set aside and reserve Memaloose Island, Columbia River, Oregon, for use of the Dalles Dam project and transfer certain property to the Yakima Tribe of Indians in exchange therefor
   container-title: United States Statutes at Large
   volume: '73'
   page: '90'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-73/STATUTE-73-Pg90-2
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216132618/https://www.govinfo.gov/app/details/STATUTE-73/STATUTE-73-Pg90-2
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-73/STATUTE-73-Pg90-2.pdf
   checksum: 3503985b13606edbc4209ab7751be123e174a973079e146d930b86c0827d1b45
@@ -33,6 +36,8 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 jurisdictions:
 - level: federal
 topics:

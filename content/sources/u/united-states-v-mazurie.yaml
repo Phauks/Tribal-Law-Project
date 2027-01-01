@@ -185,10 +185,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 419 U.S. 544 (1975). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep419/usrep419544/usrep419544.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1974-026), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, government, criminal]
+tribes:
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: eastern-shoshone-tribe-of-the-wind-river-reservation
+    named_as: Shoshone and Arapahoe Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 546). The two nations share the Wind River Reservation in Wyoming, and the opinion calls them jointly the Wind River Tribes. Their 1971 liquor ordinance was at issue. They were not parties, and filed an amicus brief.
+  - nation: northern-arapaho-tribe-of-the-wind-river-reservation
+    named_as: Shoshone and Arapahoe Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 546). The two nations share the Wind River Reservation in Wyoming, and the opinion calls them jointly the Wind River Tribes. Their 1971 liquor ordinance was at issue. They were not parties, and filed an amicus brief.
+  not_linked:
+  - named_as: Yankton Sioux
+    reason: Named only in describing an earlier case, Perrin v. United States (p. 554).
+  - named_as: Navajos
+    reason: Named only in a quotation from Williams v. Lee (p. 558).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -36,6 +36,7 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- boundaries-and-surveys
 access:
   open: true
   pull_from:
@@ -56,3 +57,9 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1002-Senate_23_2_Document_33_Serial_267.PDF
+  captured: '2026-12-14'

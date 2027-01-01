@@ -110,10 +110,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 243 U.S. 464 (1917). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep243/usrep243464/usrep243464.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1916-135), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- kiowa-tribe
+- comanche-nation
+- apache-tribe-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: kiowa-tribe
+    named_as: Kiowa, Comanche and Apache Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 466). The Apache named here are the people of the Kiowa, Comanche and Apache Reservation in Oklahoma, today the Apache Tribe of Oklahoma.
+  - nation: comanche-nation
+    named_as: Kiowa, Comanche and Apache Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 466). The Apache named here are the people of the Kiowa, Comanche and Apache Reservation in Oklahoma, today the Apache Tribe of Oklahoma.
+  - nation: apache-tribe-of-oklahoma
+    named_as: Kiowa, Comanche and Apache Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 466). The Apache named here are the people of the Kiowa, Comanche and Apache Reservation in Oklahoma, today the Apache Tribe of Oklahoma.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -84,7 +84,26 @@ def parentheticals(text):
     return found
 
 
+# Parentheses that are part of the name itself. The others in the list hold
+# earlier names, component bands and reservations, or cross-references, and are
+# read separately.
+PART_OF_THE_NAME = {
+    "Creek", "Wichita, Keechi, Waco, & Tawakonie", "Verona Tract", "Aquinnah", "St. Mary's", "Klukwan",
+    "Haines", "Golovin", "Russian Mission, Kuskokwim", "Cordova",
+}
+
+
+def official_name(listed):
+    """The listed name without earlier names, component lists and cross-references."""
+    listed = listed.replace("’", "'").replace("--", "—")
+    for part in parentheticals(listed):
+        if part not in PART_OF_THE_NAME:
+            listed = listed.replace(f"({part})", "")
+    return re.sub(r"\s+(,|$)", r"\1", re.sub(r"\s+", " ", listed)).strip()
+
+
 def slug(text):
+    text = re.sub("[\u2013\u2014]", "-", text)
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     text = text.lower().replace("&", " and ").replace("'", "").replace("’", "")
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
@@ -172,20 +191,20 @@ def main(list_path, directory_path, out_path):
         # Cross-references ("X (See Y)") point to another entry; Lumbee's "(See ...)" is a note.
         if "(See " in listed and not listed.startswith("Lumbee"):
             continue
-        official = strip_parentheses(listed)
+        official = official_name(listed)
         if official == "PuliklaTribe of Yurok People":
             official = "Pulikla Tribe of Yurok People"
             notes.append("govinfo prints 'PuliklaTribe' without a space; treated as a typesetting artifact.")
         records.append({"id": make_id(official), "official": official, "listed": listed,
                         "group": entry["group"], "page": entry["page"],
-                        "parens": parentheticals(listed)})
+                        "parens": [part for part in parentheticals(listed) if part not in PART_OF_THE_NAME]})
 
     # The Capitan Grande entry names two groups that act as separate governments.
     capitan = next(r for r in records if r["official"].startswith("Capitan Grande"))
     for group_name, group_id in [
-        ("Barona Group of Capitan Grande Band of Mission Indians of the Barona Reservation",
+        ("Barona Group of Capitan Grande Band of Mission Indians of the Barona Reservation, California",
          "barona-group-of-capitan-grande-band-of-mission-indians"),
-        ("Viejas (Baron Long) Group of Capitan Grande Band of Mission Indians of the Viejas Reservation",
+        ("Viejas (Baron Long) Group of Capitan Grande Band of Mission Indians of the Viejas Reservation, California",
          "viejas-baron-long-group-of-capitan-grande-band-of-mission-indians"),
     ]:
         records.append({"id": group_id, "official": group_name, "listed": group_name,

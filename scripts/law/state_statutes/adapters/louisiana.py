@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import name_case, Section, clean
 
 SITE = 'https://legis.la.gov/Legis/'
 STATUTES = 75   # the Revised Statutes' folder
@@ -75,6 +75,14 @@ class Louisiana(State):
         rows = json.loads(listing.read_text())
         failed = self.download_all((f"{SITE}Law.aspx?d={row['doc']}", raw / 'docs' / f"{row['doc']}.html") for row in rows if self.number(row['label']))
         print(f'LA: {len(rows)} rows, {len(failed)} failed', *failed[:10])
+
+    REFERENCE = (r'\bR\.S\. (\d+[A-Z]?:\d+[0-9A-Za-z.]*?)(?=[.,;:)]?(?:\s|$)|\()', '')
+
+    def section_label(self, number: str) -> str:
+        return 'Art. ' + number[5:] if number.startswith('art. ') else f'§ {number}'
+
+    def printed_label(self, number: str) -> str:
+        return number[0].upper() + number[1:] if number.startswith('art. ') else f'§{number}'
 
     @staticmethod
     def number(label: str) -> str:
@@ -140,10 +148,36 @@ class Louisiana(State):
             if heads:
                 current[row['folder']] = heads if re.match(r'^(?:TITLE|Title) ', heads[0]) or row['folder'] not in current else self.carry(current[row['folder']], heads)
             chapter = ' / '.join(current.get(row['folder'], []))
+            levels = self.levels_of(current.get(row['folder'], []))
+            if number.startswith('art. '):
+                levels = [['Code', '', "Children's Code"]] + levels
+            elif not levels or levels[0][0] != 'Title':
+                levels = [['Title', number.split(':')[0], '']] + levels
+            if levels[0][0] == 'Title' and not levels[0][2]:
+                # "TITLE 18" over "LOUISIANA ELECTION CODE", or no name line at all (Title 33): the site's list of titles names it.
+                levels[0][2] = re.sub(r'^TITLE [0-9A-Z]+:\s*0?', '', row['folder_name'])
             title = number.split(':')[0] if ':' in number else 'ChC'
             yield Section(number=number, heading=heading, text=text, url=f"{SITE}Law.aspx?d={row['doc']}", title=title,
                           title_name=chapter or row['folder_name'], history=history_text, status=status,
-                          act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                          act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                          lines=list(body), path=levels)
+
+    @staticmethod
+    def levels_of(heads: list[str]) -> list[list[str]]:
+        """[["Title", "46", "Public Welfare and Assistance"], ["Chapter", "1", ...]] from the printed heading lines, where a kind and
+        number ("CHAPTER 1.") can be followed by its name on the same line or the next."""
+        out: list[list[str]] = []
+        for head in heads:
+            found = re.match(r'^(TITLE|CHAPTER|PART|SUBPART|SUBSUBPART|SUBTITLE)\s+([0-9A-Z][0-9A-Za-z.\-]*?)\.?(?:\s+(.*))?$', head.strip(), re.I)
+            if found:
+                out.append([found.group(1).title(), found.group(2), found.group(3) or ''])
+            elif re.match(r'^(?:CODE |\d+\.\s|Section \d|NOTE:|See,? )', head.strip(), re.I):
+                # The Civil Code ancillaries' "CODE BOOK I--OF PERSONS" and numbered divisions ("1. GAMBLING") name no outline level.
+                continue
+            elif out:
+                # A long name wraps onto the next heading line ("LOUISIANA UNMARKED HUMAN" / "BURIAL SITES PRESERVATION ACT").
+                out[-1][2] = f'{out[-1][2]} {head.strip()}'.strip()
+        return [[kind, number, name_case(re.sub(r'\s+', ' ', name))] for kind, number, name in out]
 
 
 ADAPTER = Louisiana()

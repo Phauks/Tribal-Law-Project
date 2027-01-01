@@ -12,6 +12,14 @@ names:
     note: 'Homepage: ''In the tribe’s own ancient language, it is called Schitsu’umsh, meaning “Those
       who were found here” or “The discovered people”.'''
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Coeur D'Alene Tribe of the Coeur D'Alene Reservation, Idaho
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4637
+    note: An earlier name, printed in the federal lists from 1981 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)
@@ -232,18 +240,6 @@ federal_programs:
   locator: Assistance Listing 93.210, recipient 'COEUR D'ALENE TRIBAL HEALTH AUTHORITY' (UEI KSNKJDS7WQM3), Oct. 1, 2024 to Sept. 30, 2025
   note: The list's name was matched to this nation by a person or AI review; the list names 'COEUR D'ALENE TRIBAL HEALTH AUTHORITY'.
 governance:
-- aspect: form
-  value: Approved by Acting Commissioner of Indian Affairs
-  quote: Affairs, is herewith approved.
-  source: university-of-oklahoma-indian-reorganization-act-coeurcons
-  confidence: medium
-  verification: read-in-full
-  as_of: '1947-06-05'
-  locator: Approval
-  document_version:
-    document: coeur-dalene-tribe-constitution
-    version: 1947-text
-  note: Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect.
 - aspect: governing-body
   value: Tribal Council
   quote: Tribal Council is made up of seven elected Council Members including Chairman, Vice-Chairman, and Secretary/Treasurer.
@@ -474,7 +470,7 @@ gaming:
   compacts:
   - state: ID
     status: approved
-    approved: '2003-01-08'
+    approved: '2002-12-19'
     federal_register_citation: 68 FR 1068
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -483,22 +479,25 @@ gaming:
     locator: result page 14 (?page=14), row 15
     note: 'Listed as: "Coeur d''Alene Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Coeur D''Alene Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2003.01.08._coeur_d_alene_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2003/01/08/03-338/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2003/01/08/03-338/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 19, 2002. (source compact-id-coeur-dalene-tribe-2003-01-08)'
   - state: ID
     status: approved
-    approved: '1993-02-12'
+    approved: 1993-02
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-02-12'
     locator: result page 14 (?page=14), row 16
     note: 'Listed as: "Coeur d''Alene Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Coeur D''Alene Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.02.12_coeur_d_alene_tribe_tribal_state_gaming_comapct.pdf.'
+      "Coeur D''Alene Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.02.12_coeur_d_alene_tribe_tribal_state_gaming_comapct.pdf.
+      What the document shows: The Interior Department approved it in Feb. 1993; the day is not readable in
+      the document. (source compact-id-coeur-dalene-tribe-1993)'
   - state: ID
     status: approved
-    approved: '1993-02-12'
+    approved: 1993-02
     dispute_resolution_summary: After written notice the parties meet within 10 working days, and if the
       dispute is not resolved within 60 days either party may pursue binding arbitration before a three-member
       panel selected by the American Arbitration Association, with no judicial review of the decision

@@ -2,11 +2,13 @@ key: federal-register-82-20565
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Wichita Tribe; Plan for the Use and Distribution of Wichita Tribe Judgment Funds in Docket 375 Before the United States Court of Claims
+  title: Wichita Tribe; Plan for the Use and Distribution of Judgment Funds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: '32796'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 82-20565
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-07-29/pdf/FR-1982-07-29.pdf
@@ -38,13 +40,15 @@ jurisdictions:
 - level: federal
 tribes:
 - wichita-and-affiliated-tribes
+topics:
+- judgment-funds
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Wichita Tribe; Plan for the Use and Distribution of Wichita Tribe Judgment Funds in Docket 375 Before the United States Court of Claims, 47 Fed. Reg. 32,796 (July 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-29, pages 112-112 of the scan), kept because it is about Indians or tribes (heading: Wichita Tribe; Plan for the Use and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Wichita Tribe; Plan for the Use and Distribution of Judgment Funds, 47 Fed. Reg. 32,796 (July 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-29, pages 112-112 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '47'
   page: 20199-20202
+  author:
+  - literal: U.S. Department of Health and Human Services, Office of Human Development Services, Administration for Native Americans
   number: FR Doc. 82-12668
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-05-11/pdf/FR-1982-05-11.pdf
@@ -25,9 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-82-12669
 - federal-register-82-12671
-- federal-register-82-12758
-- federal-register-82-12787-again
-- federal-register-82-12907
 file:
   storage_key: federal-register/1982/82-12668.pdf
   checksum: 73835cd78fc19111e1f8d7cc1c06ffbba74ed23f7ba610e7cdd9db4c5f77697e
@@ -40,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Availability of FY 1982 Financial Assistance for Native American Projects, 47 Fed. Reg. 20,199 (May 11, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-11, pages 103-106 of the scan), kept because it is about Indians or tribes (heading: Assistance for Native American). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Availability of FY 1982 Financial Assistance for Native American Projects, 47 Fed. Reg. 20,199 (May 11, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-11, pages 103-106 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

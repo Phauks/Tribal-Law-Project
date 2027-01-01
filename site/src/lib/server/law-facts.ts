@@ -6,6 +6,7 @@
  */
 import { displayName } from '../nation-labels.ts';
 import { presidentOn, presidentTerms, type PresidentTerm } from '../president-terms.ts';
+import { readableDate } from '../readable-date.ts';
 import { nations, type SourceRecord } from './content.ts';
 
 export interface LawNation {
@@ -103,3 +104,72 @@ export function nationsCiting(key: string): LawNation[] {
 	return citingNations.get(key) ?? [];
 }
 
+
+/**
+ * The Statutes at Large page a treaty's record cites: "15 Stat. 667" in its
+ * citation, its title, or the citation its notes give. A record that names
+ * two pages names none for sure.
+ */
+export function treatyPageKey(record: SourceRecord): string | undefined {
+	const { citation } = record;
+	const notes = (record as SourceRecord & { notes?: string }).notes ?? '';
+	const written = `${citation['container-title'] ?? ''} ${citation.number ?? ''} ${citation.title ?? ''} ${notes}`;
+	const pages = new Set([...written.matchAll(/\b(\d{1,3}) Stat\. (\d{1,4})\b/g)].map(([, volume, page]) => `stat:${Number(volume)}:${Number(page)}`));
+	return pages.size === 1 ? [...pages][0] : undefined;
+}
+
+let treatyNations: Map<string, string[]> | undefined;
+
+/** A treaty's name in its address in the Tribal Treaties Database, without the page number that ends it: "treaty-with-the-navaho-1849-0583". */
+const nameInAddress = (link: string) => `key:${link.replace(/\/+$/, '').split('/').at(-1)!.replace(/-\d+$/, '')}`;
+
+/**
+ * The nations whose own pages list a treaty, by id. A nation's list gives each
+ * treaty's address in the Oklahoma State University Tribal Treaties Database,
+ * which many of the treaties' records cite; the records that cite the
+ * Statutes at Large instead are matched by the name in that address, which is
+ * the record's own key.
+ */
+export function nationsListingTreaty(record: SourceRecord): string[] {
+	if (!treatyNations) {
+		treatyNations = new Map();
+		for (const nation of nations()) {
+			if ((nation as { example?: boolean }).example) continue;
+			for (const treaty of nation.treaties ?? []) {
+				const link = treaty.kappler?.link;
+				if (!link) continue;
+				for (const known of [link, nameInAddress(link)]) {
+					const listed = treatyNations.get(known) ?? [];
+					if (!listed.includes(nation.id)) treatyNations.set(known, [...listed, nation.id]);
+				}
+			}
+		}
+	}
+	return (record.original_link && treatyNations.get(record.original_link)) || (record.citation.URL && treatyNations.get(record.citation.URL)) || treatyNations.get(`key:${record.key}`) || [];
+}
+
+/** A dated or worded fact, as Key facts lists it. */
+export interface TreatyFact {
+	field: 'ratified' | 'proclaimed';
+	label: string;
+	items: { text: string }[];
+}
+
+/**
+ * Whether a treaty was ratified and when it was proclaimed, as far as the
+ * records say: the dates in Kappler's headers (content/law/treaty-proclamations.yaml),
+ * else what the treaty's own record notes of the Tribal Treaties Database and
+ * of Kappler's list of ratified treaties. A treaty never ratified looked just
+ * like one in force. Nothing is said where the records say nothing.
+ */
+export function treatyStatus(notes: string | undefined, dates?: { ratified?: string; proclaimed?: string }): TreatyFact[] {
+	const facts: TreatyFact[] = [];
+	const ratified = dates?.ratified && readableDate(dates.ratified);
+	const proclaimed = dates?.proclaimed && readableDate(dates.proclaimed);
+	if (ratified) facts.push({ field: 'ratified', label: 'Ratified', items: [{ text: ratified }] });
+	if (proclaimed) facts.push({ field: 'proclaimed', label: 'Proclaimed', items: [{ text: proclaimed }] });
+	if (facts.length > 0) return facts;
+	if (/^Agreement, marked not ratified in the database\b/.test(notes ?? '')) return [{ field: 'ratified', label: 'Ratified', items: [{ text: 'Not ratified, by the Oklahoma State University Tribal Treaties Database' }] }];
+	if (/^Unratified treaty or related paper, not in Kappler's list of ratified treaties\b/.test(notes ?? '')) return [{ field: 'ratified', label: 'Ratified', items: [{ text: 'Not in Kappler’s list of ratified treaties' }] }];
+	return [];
+}

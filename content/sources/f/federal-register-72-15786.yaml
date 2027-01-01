@@ -2,11 +2,13 @@ key: federal-register-72-15786
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ALASKA Amendment of Public Land Orders No. 5174, No. 5179, No. 5180, and No. 5186
+  title: Public Land Order 5255, Amendment of Public Land Orders 5174, 5179, 5180, and 5186, Alaska
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: 18915-18916
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 72-15786
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1972-09-16/pdf/FR-1972-09-16.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- native-village-of-tyonek
+- eklutna-native-village
+topics:
+- land-withdrawals
+- alaska-native-corporations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ALASKA Amendment of Public Land Orders No. 5174, No. 5179, No. 5180, and No. 5186, 37 Fed. Reg. 18,915 (Sept. 16, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-16, pages 33-34 of the scan), kept because it is about Indians or tribes (heading: the Alaska Native Claims Settlement Act). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Land Order 5255, Amendment of Public Land Orders 5174, 5179, 5180, and 5186, Alaska, 37 Fed. Reg. 18,915 (Sept. 16, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-16, pages 33-34 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

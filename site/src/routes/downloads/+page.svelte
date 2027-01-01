@@ -124,6 +124,7 @@
 
 <svelte:head>
 	<title>Data sets · Tribal Law Project</title>
+	<meta name="description" content="The data, maps and documents behind this site, to download." />
 </svelte:head>
 
 <div class="reading">

@@ -1,0 +1,83 @@
+key: federal-register-1936-page-687-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: General Forest Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '1'
+  page: 687-692
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1936-06-13/pdf/FR-1936-06-13.pdf
+  issued:
+    date-parts:
+    - - 1936
+      - 6
+      - 13
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1936-06-13/pdf/FR-1936-06-13.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1936/page-687-again.pdf
+  checksum: 2874846b63bd4e8da26cbe95e71e984fdad39929cbadccf5e972549a6747000a
+  media_type: application/pdf
+  bytes: 2363866
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+- confederated-tribes-of-the-colville-reservation
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+- three-affiliated-tribes-of-the-fort-berthold-reservation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- jicarilla-apache-nation
+- klamath-tribes
+- lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
+- menominee-indian-tribe-of-wisconsin
+- nez-perce-tribe
+- oglala-sioux-tribe
+- quinault-indian-nation
+- red-lake-band-of-chippewa-indians
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- spokane-tribe-of-the-spokane-reservation
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- confederated-tribes-and-bands-of-the-yakama-nation
+topics:
+- timber
+subjects:
+- land
+- trust
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: General Forest Regulations, 1 Fed. Reg. 687 (June 13, 1936). Cut from the day''s issue on GovInfo (FR-1936-06-13, pages 1-6 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1936-06-13 by script; not compared with the printed page

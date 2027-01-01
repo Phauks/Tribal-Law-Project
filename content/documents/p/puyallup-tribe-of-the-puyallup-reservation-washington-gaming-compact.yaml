@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Puyallup Tribe of the Puyallup Reservation and the State of Washington under
     25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Puyallup Tribe of the Puyallup
-  Reservation and the State of Washington as of Nov. 21, 2026: 1 original and 8 amendments. The order, the kind
-  of each event and which version is in effect are inferred from the list (project analysis); clause summaries and
-  comparisons are a small model''s reading of excerpts.'
+  Reservation and the State of Washington as of Nov. 21, 2026: 1 original, 7 amendments and 1 restatement. The order,
+  the kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
+  and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1996-original
   label: 1996 compact
   event: original
-  status: in-effect
+  status: superseded
   dates:
+    approved: '1996-07-12'
     listed: '1996-07-23'
     published: '1996-07-23'
   approval:
@@ -53,12 +54,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1999-amendment
-  label: 1999 amendment
+  label: First amendment (1999)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -68,7 +70,7 @@ versions:
     locator: 64 Fed. Reg. 4459 (Jan. 28, 1999)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Puyallup Tribe Tribal State Gaming
       Compact_0.pdf
@@ -116,12 +118,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2002-amendment
-  label: 2002 amendment
+  label: Second amendment (2002)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '2002-06-19'
     listed: '2002-07-12'
     published: '2002-07-12'
   approval:
@@ -131,7 +134,7 @@ versions:
     locator: 67 Fed. Reg. 46368 (July 12, 2002)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2002-07-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant  2002.07.12 Puyallup Tribe Tribal State Gaming
       Compact.pdf
@@ -166,10 +169,11 @@ versions:
 - id: 2004-amendment
   label: 2004 amendment
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '2004-08-20'
     listed: '2004-10-14'
     published: '2004-10-14'
   approval:
@@ -179,7 +183,7 @@ versions:
     locator: 69 Fed. Reg. 61036 (Oct. 14, 2004)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2004-10-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2004.10.14 Puyallup Tribe Tribal State Gaming
       Compact.pdf
@@ -213,12 +217,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2004-amendment-2
-  label: 2004 amendment
+  label: Third amendment (2004)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '2004-12-21'
     listed: '2004-12-29'
     published: '2004-12-29'
   approval:
@@ -228,7 +233,7 @@ versions:
     locator: 69 Fed. Reg. 78045 (Dec. 29, 2004)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2004-12-29
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2004.12.29 Puyallup Tribe Tribal State Gaming
       Compact.pdf
@@ -244,12 +249,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fourth amendment (2007)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -259,7 +265,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_puyallup_tribe_tribal_state_gaming_compact_0.pdf
     sha256: ef3d521b5dabc3d9d70e1e96453232eaf8f67ea763b93b282a6c670cc7f2d925
@@ -295,12 +301,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2018-amendment
-  label: 2018 amendment
+  label: Fifth amendment (2018)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '2017-12-22'
     listed: '2018-01-17'
     published: '2018-01-17'
   approval:
@@ -310,7 +317,7 @@ versions:
     locator: 83 Fed. Reg. 2462 (Jan. 17, 2018)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2018-01-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant .2018.01.17 Puyallup Tribe Fifth Amendment
       to the Tribal State Gaming Compact_0.pdf
@@ -361,12 +368,13 @@ versions:
       renegotiation excerpt appears to contain the whole amendment, and the earlier XII and XV excerpts are the
       1996 compact text.'
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Sixth amendment (2021)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1996-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -376,7 +384,7 @@ versions:
     locator: 86 Fed. Reg. 49053 (Sept. 1, 2021)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_puyallup_tribe_tribal_state_gmign_compact.pdf
     sha256: bd61c4889d896005577ca4b2a4bdb79f094cc5be3834807a23fb90845f35a40f
@@ -391,11 +399,18 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2026-amendment
-  label: 2026 amendment
-  event: amendment
+  label: 2026 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 1996-original
+  - 1999-amendment
+  - 2002-amendment
+  - 2004-amendment
+  - 2004-amendment-2
+  - 2007-amendment
+  - 2018-amendment
+  - 2021-amendment
   dates:
     listed: '2026-01-26'
     published: '2026-01-26'
@@ -406,7 +421,7 @@ versions:
     locator: 91 Fed. Reg. 3213 (Jan. 26, 2026)
   source: compact-wa-puyallup-tribe-of-the-puyallup-reservation-2026-01-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/puyallup_tribal_state_compact_seventh_amendment.pdf
     sha256: 71f06f1d7bf103bd2a0407d9046ac5b0cea2f88e04a74a73b24a977d48404939

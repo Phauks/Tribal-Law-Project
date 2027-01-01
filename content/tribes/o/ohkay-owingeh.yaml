@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Ohkay Owingeh, New Mexico
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Pueblo of San Juan
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -277,7 +285,6 @@ gaming:
   compacts:
   - state: NM
     status: deemed-approved
-    approved: '2015-08-13'
     federal_register_citation: 80 FR 48559
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -287,11 +294,13 @@ gaming:
     note: 'Listed as: "Ohkay Owingeh Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Ohkay Owingeh, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2015.08.13_ohkay_owingeh_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/08/13/2015-19972/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 6, 2015. (source compact-nm-ohkay-owingeh-new-mexico-2015)'
   - state: NM
     status: approved
-    approved: '2007-07-05'
+    approved: '2007-06-18'
     federal_register_citation: 72 FR 36717
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -301,11 +310,12 @@ gaming:
     note: 'Listed as: "Ohkay Owingeh Tribal State Gaming Compact" (Approve); list''s Tribe column: "Ohkay
       Owingeh, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.07.05_ohkay_owingeh_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/07/05/E7-12904/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 18, 2007. (source compact-nm-ohkay-owingeh-2007-07-05)'
   - state: NM
     status: approved
-    approved: '2001-12-14'
+    approved: '2001-11-21'
     federal_register_citation: 66 FR 64856
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -315,11 +325,12 @@ gaming:
     note: 'Listed as: "Ohkay Owingeh Tribal State Gaming Compact" (Approve); list''s Tribe column: "Ohkay
       Owingeh, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2001.12.14_ohkay_owingeh_san_juan_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2001/12/14/01-30908/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 21, 2001. (source compact-nm-ohkay-owingeh-2001-12-14)'
   - state: NM
     status: approved
-    approved: '1995-03-22'
+    approved: '1995-03-15'
     federal_register_citation: 60 FR 15194
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -328,12 +339,12 @@ gaming:
     locator: result page 22 (?page=22), row 13
     note: 'Listed as: "Ohkay Owingeh Tribal State Gaming Compact" (Approve); list''s Tribe column: "Ohkay
       Owingeh, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.03.22_ohkay_owingeh_san_juan_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/03/22/95-6966/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1995/03/22/95-6966/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 15, 1995. (source compact-nm-ohkay-owingeh-1995-03-22)'
   - state: NM
     status: deemed-approved
-    approved: '1997-10-15'
     federal_register_citation: 62 FR 53650
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -343,8 +354,10 @@ gaming:
     note: 'Listed as: "Ohkay Owingeh Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Ohkay Owingeh, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1997.10.01_ohkay_owingeh_deemed_approved_letter.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1997/10/15/97-27292/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Oct. 1997. (source compact-nm-ohkay-owingeh-1997-10-15)'
   - state: NM
     status: deemed-approved
     dispute_resolution_summary: Within two years of a discovered violation a party serves written notice,

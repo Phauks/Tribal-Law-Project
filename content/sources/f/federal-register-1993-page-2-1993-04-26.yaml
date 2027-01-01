@@ -2,11 +2,13 @@ key: federal-register-1993-page-2-1993-04-26
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Indexes to the Unified Agenda of Federal Regulations, Including Entries That May Affect Small Entities
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 2-25544
+  author:
+  - literal: Regulatory Information Service Center
   URL: https://www.govinfo.gov/content/pkg/FR-1993-04-26/pdf/FR-1993-04-26.pdf
   issued:
     date-parts:
@@ -28,7 +30,6 @@ shares_link_with:
 - federal-register-93-7454
 - federal-register-93-7921
 - federal-register-93-9590
-- federal-register-93-9657
 - federal-register-93-9658
 file:
   storage_key: federal-register/1993/page-2-1993-04-26.pdf
@@ -42,13 +43,25 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- the-osage-nation
+topics:
+- housing
+- water-and-irrigation
+- tribal-government
+- oil-and-gas
+subjects:
+- environment
+- government
+- land
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 58 Fed. Reg. 2 (Apr. 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-26, pages 1609-1710 of the scan), kept because it is about Indians or tribes (names Indians or tribes 69 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indexes to the Unified Agenda of Federal Regulations, Including Entries That May Affect Small Entities, 58 Fed. Reg. 2 (Apr. 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-26, pages 1609-1710 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -57,3 +70,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1993-04-26 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216002654/https://www.govinfo.gov/content/pkg/FR-1993-04-26/pdf/FR-1993-04-26.pdf
+  captured: '2026-12-16'

@@ -2,11 +2,13 @@ key: federal-register-84-4134
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Arizona; Partial Revocation of Reclamation Withdrawals
+  title: Partial Revocation of Reclamation Withdrawals, Arizona, Public Land Order 6517
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 5755-5757
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 84-4134
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1984-02-15/pdf/FR-1984-02-15.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- hualapai-indian-tribe-of-the-hualapai-indian-reservation
+topics:
+- land-withdrawals
+- reservations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Arizona; Partial Revocation of Reclamation Withdrawals, 49 Fed. Reg. 5755 (Feb. 15, 1984). Cut from the day''s issue on GovInfo (FR-1984-02-15, pages 41-43 of the scan), kept because it is about Indians or tribes (names Indians or tribes 49 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Partial Revocation of Reclamation Withdrawals, Arizona, Public Land Order 6517, 49 Fed. Reg. 5755 (Feb. 15, 1984). Cut from the day''s issue on GovInfo (FR-1984-02-15, pages 41-43 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

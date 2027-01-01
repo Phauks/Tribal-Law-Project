@@ -2,11 +2,13 @@ key: federal-register-81-2695
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Agricultural Stabilization and Conservation Service Feed Grain Donations for Devils Lake Sioux Tribe of Fort Totten Reservation and the Chippewa Tribe of Turtle
+  title: Feed Grain Donations for the Devils Lake Sioux Tribe of the Fort Totten Reservation and the Chippewa Tribe of the Turtle Mountain Reservation in North Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 8607-8608
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
   number: FR Doc. 81-2695
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-01-27/pdf/FR-1981-01-27.pdf
@@ -37,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- spirit-lake-tribe
+topics:
+- grazing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Agricultural Stabilization and Conservation Service Feed Grain Donations for Devils Lake Sioux Tribe of Fort Totten Reservation and the Chippewa Tribe of Turtle, 46 Fed. Reg. 8607 (Jan. 27, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-27, pages 187-188 of the scan), kept because it is about Indians or tribes (heading: Sioux Tribe of Fort Totten Reservation). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Devils Lake Sioux Tribe of the Fort Totten Reservation and the Chippewa Tribe of the Turtle Mountain Reservation in North Dakota, 46 Fed. Reg. 8607 (Jan. 27, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-27, pages 187-188 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

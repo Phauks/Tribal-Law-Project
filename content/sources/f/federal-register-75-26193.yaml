@@ -2,11 +2,13 @@ key: federal-register-75-26193
 kind: federal-register-notice
 citation:
   type: legislation
-  title: There are no sun visors. Modification and Redelegation of Authority testing would cost approximately $8,000. Standard No. 208, Occupant Crash Office of the Secretary
+  title: Assistant Regional Administrator for Indian Programs, Region IX, San Francisco, Redelegation of Authority
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: '45217'
+  author:
+  - literal: U.S. Department of Housing and Urban Development
   number: FR Doc. 75-26193
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-10-01/pdf/FR-1975-10-01.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: There are no sun visors. Modification and Redelegation of Authority testing would cost approximately $8,000. Standard No. 208, Occupant Crash Office of the Secretary, 40 Fed. Reg. 45,217 (Oct. 1, 1975). Cut from the day''s issue on GovInfo (FR-1975-10-01, pages 71-71 of the scan), kept because it is about Indians or tribes (heading: certain Indian reservations and Indian Standard No. 214, Side Door Strength—). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Assistant Regional Administrator for Indian Programs, Region IX, San Francisco, Redelegation of Authority, 40 Fed. Reg. 45,217 (Oct. 1, 1975). Cut from the day''s issue on GovInfo (FR-1975-10-01, pages 71-71 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

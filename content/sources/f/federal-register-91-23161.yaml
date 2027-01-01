@@ -1,0 +1,62 @@
+key: federal-register-91-23161
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Proposed Comprehensive Plan for Fiscal Year 1992
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 48992-49003
+  author:
+  - literal: U.S. Department of Justice, Office of Justice Programs, Office of Juvenile Justice and Delinquency Prevention
+  number: FR Doc. 91-23161
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-09-26/pdf/FR-1991-09-26.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 9
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-09-26/pdf/FR-1991-09-26.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-23044
+- federal-register-91-23183
+file:
+  storage_key: federal-register/1991/91-23161.pdf
+  checksum: cc990bdc6606c9b72fd7b16f0245e7a076afb77134b9ef60802ae5df3997ce0e
+  media_type: application/pdf
+  bytes: 1239326
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- law-enforcement
+- child-welfare
+subjects:
+- criminal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Proposed Comprehensive Plan for Fiscal Year 1992, 56 Fed. Reg. 48,992 (Sept. 26, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-26, pages 280-291 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-09-26 by script; not compared with the printed page

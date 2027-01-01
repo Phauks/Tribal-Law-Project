@@ -2,11 +2,13 @@ key: federal-register-93-4253
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Radio Broadcasting Services; Cheyenne* WY
+  title: Feed Grain Donations; Three Affiliated Tribes of the Fort Berthold Indian Reservation of North Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 11206-11207
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service, Commodity Credit Corporation
   number: FR Doc. 93-4253
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1993-02-24/pdf/FR-1993-02-24.pdf
@@ -36,13 +38,15 @@ jurisdictions:
 - level: federal
 tribes:
 - three-affiliated-tribes-of-the-fort-berthold-reservation
+topics:
+- grazing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Radio Broadcasting Services; Cheyenne* WY, 58 Fed. Reg. 11,206 (Feb. 24, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-24, pages 32-33 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations; Three Affiliated Tribes of the Fort Berthold Indian Reservation of North Dakota, 58 Fed. Reg. 11,206 (Feb. 24, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-24, pages 32-33 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

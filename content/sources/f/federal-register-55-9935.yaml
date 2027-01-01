@@ -2,11 +2,13 @@ key: federal-register-55-9935
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 329— Payment of Deposits and I nterest Thereon by I nsured Non - Member Banks miscellaneous amendments Correction
+  title: Issuance of Patents in Fee, Certificates of Competency, Sale of Certain Indian Lands, and Reinvestment of Proceeds, 25 C.F.R. Part 241
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
   page: 9174-9175
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 55-9935
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1955-12-10/pdf/FR-1955-12-10.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- allotment
+- land-sales-and-leases
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 329— Payment of Deposits and I nterest Thereon by I nsured Non - Member Banks miscellaneous amendments Correction, 20 Fed. Reg. 9174 (Dec. 10, 1955). Cut from the day''s issue on GovInfo (FR-1955-12-10, pages 4-5 of the scan), kept because it is about Indians or tribes (heading: TITLE 25—^INDIANS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Issuance of Patents in Fee, Certificates of Competency, Sale of Certain Indian Lands, and Reinvestment of Proceeds, 25 C.F.R. Part 241, 20 Fed. Reg. 9174 (Dec. 10, 1955). Cut from the day''s issue on GovInfo (FR-1955-12-10, pages 4-5 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

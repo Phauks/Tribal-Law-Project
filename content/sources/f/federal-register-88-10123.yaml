@@ -2,13 +2,13 @@ key: federal-register-88-10123
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Onshore Oil and Gas Production Accounting, Transfer o f Responsibility
+  title: Onshore Oil and Gas Production Accounting, Transfer of Responsibility, 30 C.F.R. Parts 210 and 216; 43 C.F.R. Part 3160
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 16408-16413
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Minerals Management Service, and Bureau of Land Management
   number: FR Doc. 88-10123
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-05-09/pdf/FR-1988-05-09.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- oil-and-gas
+- information-collection
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Onshore Oil and Gas Production Accounting, Transfer o f Responsibility, 53 Fed. Reg. 16,408 (May 9, 1988). Cut from the day''s issue on GovInfo (FR-1988-05-09, pages 38-43 of the scan), kept because it is about Indians or tribes (names Indians or tribes 38 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Onshore Oil and Gas Production Accounting, Transfer of Responsibility, 30 C.F.R. Parts 210 and 216; 43 C.F.R. Part 3160, 53 Fed. Reg. 16,408 (May 9, 1988). Cut from the day''s issue on GovInfo (FR-1988-05-09, pages 38-43 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

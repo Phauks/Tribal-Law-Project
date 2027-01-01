@@ -2,13 +2,13 @@ key: federal-register-79-37
 kind: federal-register-notice
 citation:
   type: legislation
-  title: MIXING COM 4 1 10-08-M Bureau of Land Management Alaska Native Claims Selection
+  title: Alaska Native Claims Selection
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 69372-69374
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 79-37
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1979-12-03/pdf/FR-1979-12-03.pdf
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1979-12-03/pdf/FR-1979-12-03.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-79-37131
 file:
   storage_key: federal-register/1979/79-37.pdf
   checksum: f5b801c41753cc2c6d98c2e733e602f65875ace16738c1186e4e5a0934865650
@@ -38,13 +36,24 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- chickaloon-native-village
+- native-village-of-tyonek
+- seldovia-village-tribe
+- ninilchik-village
+- knik-tribe
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: MIXING COM 4 1 10-08-M Bureau of Land Management Alaska Native Claims Selection, 44 Fed. Reg. 69,372 (Dec. 3, 1979). Cut from the day''s issue on GovInfo (FR-1979-12-03, pages 110-112 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 44 Fed. Reg. 69,372 (Dec. 3, 1979). Cut from the day''s issue on GovInfo (FR-1979-12-03, pages 110-112 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

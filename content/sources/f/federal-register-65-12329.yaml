@@ -1,0 +1,61 @@
+key: federal-register-65-12329
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Delegation of Authority Regarding Disposition of Judgment Funds of Klamath and Modoc Tribes and Yahooskin Band of Snake Indians
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '30'
+  page: '14335'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  number: FR Doc. 65-12329
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1965-11-16/pdf/FR-1965-11-16.pdf
+  issued:
+    date-parts:
+    - - 1965
+      - 11
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1965-11-16/pdf/FR-1965-11-16.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1965/65-12329.pdf
+  checksum: ac1f878e321c525377ee399d64a55e6f62ffc3419da5b91b4afbea3e03891497
+  media_type: application/pdf
+  bytes: 393662
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- klamath-tribes
+- modoc-nation
+topics:
+- judgment-funds
+- agency-organization
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Delegation of Authority Regarding Disposition of Judgment Funds of Klamath and Modoc Tribes and Yahooskin Band of Snake Indians, 30 Fed. Reg. 14,335 (Nov. 16, 1965). Cut from the day''s issue on GovInfo (FR-1965-11-16, pages 40-41 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1965-11-16 by script; not compared with the printed page

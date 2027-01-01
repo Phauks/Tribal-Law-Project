@@ -1,0 +1,60 @@
+key: federal-register-74-2579
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Comprehensive Planning Assistance, 24 CFR Part 600
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 3962-3966
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Community Planning and Development
+  number: FR Doc. 74-2579
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-01-31/pdf/FR-1974-01-31.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 1
+      - 31
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-01-31/pdf/FR-1974-01-31.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-74-2536
+- federal-register-74-2537
+- federal-register-74-2594
+- federal-register-74-2596
+file:
+  storage_key: federal-register/1974/74-2579.pdf
+  checksum: e27bc6753eda688c0edc2cc7c2f51ddcb30f90f57db43ec2e8948a68ed354ecb
+  media_type: application/pdf
+  bytes: 1938734
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Comprehensive Planning Assistance, 24 CFR Part 600, 39 Fed. Reg. 3962 (Jan. 31, 1974). Cut from the day''s issue on GovInfo (FR-1974-01-31, pages 44-48 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-01-31 by script; not compared with the printed page

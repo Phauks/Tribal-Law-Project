@@ -212,16 +212,16 @@ gaming:
   compacts:
   - state: LA
     status: disapproved
-    approved: '2002-03-07'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2002-03-07'
     locator: result page 15 (?page=15), row 21
-    note: 'Listed as: "Jena Band of Choctaw Indians Tribal State Gaming Compact" (Disapproved); list''s
-      Tribe column: "Jena Band of Choctaw Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.03.07_jena_band_of_choctaw_indians_disapproval_letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Jena Band of Choctaw Indians Tribal State Gaming Compact" (Disapproved); list''s Tribe
+      column: "Jena Band of Choctaw Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.03.07_jena_band_of_choctaw_indians_disapproval_letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Mar. 7, 2002. (source compact-la-jena-band-of-choctaw-indians-2002-03-07)'
   ordinances:
   - approved: '2001-03-13'
     link: https://www.nigc.gov?wpdmdl=9985&ind=10015
@@ -309,6 +309,124 @@ nearby_state_courts:
   verification: inferred
   locator: District Courts by county or district
   note: LaSalle Parish holds 14% of the land of Jena Band of Choctaw Reservation (Census GEOID 1690), from the Census Bureau's 2020 area-to-county relationship file (census-2020-tribal-area-to-county-relationship-file). The court is the state's trial court of general jurisdiction for the county; the state page lists those courts, and a district court may sit for several counties.
+treaties:
+- title: Treaty with the Choctaw, 1786
+  signed: '1786-01-03'
+  statutes_at_large: 7 Stat. 21
+  kappler:
+    volume: 2
+    page: 11
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1786-0011
+  signatory: all the Choctaw nation
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 11 (Treaty with the Choctaw, 1786; Kappler header "Jan. 3, 1786. | 7 Stat., 21.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. A nation-wide treaty made before removal; the Choctaw Nation of Oklahoma, the Mississippi Band and the Jena Band all descend from it. No person has checked the match.
+- title: Treaty with the Choctaw, 1801
+  signed: '1801-12-17'
+  statutes_at_large: 7 Stat. 66
+  kappler:
+    volume: 2
+    page: 56
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1801-0056
+  signatory: Chactaw nation of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 56 (Treaty with the Choctaw, 1801; Kappler header "Dec. 17, 1801. | 7 Stat. 66. | Ratified April 30, 1802. | Proclaimed May 4, 1802.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. No person has checked the match.
+- title: Treaty with the Choctaw, 1802
+  signed: '1802-10-17'
+  statutes_at_large: 7 Stat. 73
+  kappler:
+    volume: 2
+    page: 63
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1802-0063
+  signatory: Choctaw nation
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 63 (Treaty with the Choctaw, 1802; Kappler header "Oct. 17, 1802. | 7 Stat., 73. | Ratified June 20, 1803. | Proclaimed Jan. 20, 1803.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Signed for the lower towns and Chickasawhay, the upper towns, and the six towns. No person has checked the match.
+- title: Treaty with the Choctaw, 1803
+  signed: '1803-08-31'
+  statutes_at_large: 7 Stat. 80
+  kappler:
+    volume: 2
+    page: 69
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1803-0069
+  signatory: Choctaw nation
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 69 (Treaty with the Choctaw, 1803; Kappler header "Aug. 31, 1803. | 7 Stat., 80. | Proclamation, Dec. 26, 1803.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. No person has checked the match.
+- title: Treaty with the Choctaw, 1805
+  signed: '1805-11-16'
+  statutes_at_large: 7 Stat. 98
+  kappler:
+    volume: 2
+    page: 87
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1805-0087
+  signatory: Chaktaw Nation of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 87 (Treaty with the Choctaw, 1805; Kappler header "Nov. 16, 1805. | 7 Stat., 98. | Proclamation, Feb. 25, 1808.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Signed by the three Great Medal Mingoes, Pukshunnubbee, Mingo Hoomastubbee and Pooshamattaha. No person has checked the match.
+- title: Treaty with the Choctaw, 1816
+  signed: '1816-10-24'
+  statutes_at_large: 7 Stat. 152
+  kappler:
+    volume: 2
+    page: 137
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1816-0137
+  signatory: Chactaw nation of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 137 (Treaty with the Choctaw, 1816; Kappler header "Oct. 24, 1816. | 7 Stat., 152. | Proclamation, Dec. 30, 1816.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. No person has checked the match.
+- title: Treaty with the Choctaw, 1820
+  signed: '1820-10-18'
+  statutes_at_large: 7 Stat. 210
+  kappler:
+    volume: 2
+    page: 191
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1820-0191
+  signatory: Choctaw nation of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 191 (Treaty with the Choctaw, 1820; Kappler header "Oct. 18, 1820. | 7 Stat., 210. | Proclamation, Jan. 8, 1821.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Signed by the three Medal Mingoes, Pukshunnubbee, Pushmataha and Mushulatubbee. No person has checked the match.
+- title: Treaty with the Choctaw, 1825
+  signed: '1825-01-20'
+  statutes_at_large: 7 Stat. 234
+  kappler:
+    volume: 2
+    page: 211
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1825-0211
+  signatory: Choctaw Nation of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 211 (Treaty with the Choctaw, 1825; Kappler header "Jan. 20, 1825. | 7 Stat., 234. | Proclamation, Feb. 19, 1825.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. No person has checked the match.
+- title: Treaty with the Choctaw, 1830
+  signed: '1830-09-27'
+  statutes_at_large: 7 Stat. 333
+  kappler:
+    volume: 2
+    page: 310
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-choctaw-1830-0310
+  signatory: Choctaw Nation of Red People
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 310 (Treaty with the Choctaw, 1830; Kappler header "Sept. 27, 1830. | 7 Stat., 333. | Proclamation, Feb. 24, 1831.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Greenwood Leflore, Mushulatubbee and Nitakechi signed first. Choctaws who stayed under Article XIV are among the ancestors of the Mississippi Band. No person has checked the match.
 memberships:
 - organization: United South and Eastern Tribes
   source: united-south-and-eastern-tribes-member-tribal-nations

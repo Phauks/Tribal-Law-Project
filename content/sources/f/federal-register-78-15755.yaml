@@ -2,11 +2,13 @@ key: federal-register-78-15755
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CONTENTS Item Civil Rights Commission........... 1 Federal Communications Commission............................. 2, 3, 4
+  title: Evidence, Subpart H of 20 CFR Part 404, Federal Old-Age, Survivors and Disability Insurance
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 24788-24799
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Social Security Administration
   number: FR Doc. 78-15755
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-06-07/pdf/FR-1978-06-07.pdf
@@ -34,15 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
-tribes:
-- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CONTENTS Item Civil Rights Commission........... 1 Federal Communications Commission............................. 2, 3, 4, 43 Fed. Reg. 24,788 (June 7, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-07, pages 142-153 of the scan), kept because it is about Indians or tribes (heading: Indian Claims Commission..... 7). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Evidence, Subpart H of 20 CFR Part 404, Federal Old-Age, Survivors and Disability Insurance, 43 Fed. Reg. 24,788 (June 7, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-07, pages 142-153 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

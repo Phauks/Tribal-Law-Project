@@ -2,11 +2,13 @@ key: federal-register-72-21366
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Subpart A — Gen eral Provision s 213101 Definitions. 911102 identification of positions In Schedule A, B, or C. Subpart B— [Reserved ]
+  title: Excepted Service, 5 C.F.R. Part 213
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: 26392-26415
+  author:
+  - literal: U.S. Civil Service Commission
   number: FR Doc. 72-21366
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1972-12-12/pdf/FR-1972-12-12.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Subpart A — Gen eral Provision s 213101 Definitions. 911102 identification of positions In Schedule A, B, or C. Subpart B— [Reserved ], 37 Fed. Reg. 26,392 (Dec. 12, 1972). Cut from the day''s issue on GovInfo (FR-1972-12-12, pages 12-35 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Excepted Service, 5 C.F.R. Part 213, 37 Fed. Reg. 26,392 (Dec. 12, 1972). Cut from the day''s issue on GovInfo (FR-1972-12-12, pages 12-35 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

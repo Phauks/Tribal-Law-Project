@@ -175,11 +175,21 @@ notes: >-
 tribes:
 - navajo-nation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: navajo-nation
     named_as: Navajo Nation
-    role: subject
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 648). The respondents (Shirley and others) are the members of the Navajo Tax Commission, a Navajo Nation agency; the tax is the Nation's own.
+  not_linked:
+  - named_as: Crow Tribe
+    reason: Named only in describing the earlier case Montana v. United States (pp. 650-651).
+  - named_as: Three Affiliated Tribes
+    reason: Named only in describing the earlier case Strate v. A-1 Contractors (pp. 651-656).
+  - named_as: Yakima Nation
+    reason: Named only in describing the earlier case Brendale (p. 658).
+  - named_as: Jicarilla Apache Tribe
+    reason: Named only in describing the earlier case Merrion (pp. 652-653).
 case_box:
   background: |-
     In 1916 Hubert Richardson built the Cameron Trading Post near Cameron, Arizona, on land that is now non-Indian fee land within the Navajo Reservation; Atkinson Trading Company now owns it and runs a hotel there. In 1992 the Navajo Nation enacted an 8 percent hotel occupancy tax on hotel rooms within the reservation, paid by guests and collected by owners. Atkinson challenged the tax as applied to its nonmember guests [@atkinson-trading-company-v-shirley, pp. 647-648].
@@ -188,7 +198,7 @@ case_box:
   holding: |-
     No. The Court held that *Montana*'s general rule governs Tribal taxation of nonmember activity on non-Indian fee land, that the guests' receipt of Tribal services did not create a consensual relationship, and that the second *Montana* exception did not apply.
   quotes:
-  - text: "An Indian tribe's sovereign power to tax-whatever its derivation-reaches no further than tribal land."
+  - text: "An Indian tribe's sovereign power to tax—whatever its derivation—reaches no further than tribal land."
     pinpoint: "p. 653"
   - text: "[A] nonmember's actual or potential receipt of tribal police, fire, and medical services does not create the requisite connection."
     pinpoint: "p. 655"

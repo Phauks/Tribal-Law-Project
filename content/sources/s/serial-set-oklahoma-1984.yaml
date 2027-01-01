@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- appropriations
+- depredations
+- removal
+- war-and-military
 access:
   open: true
   pull_from:
@@ -56,3 +61,15 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government
+tribes:
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- cherokee-nation
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1984-Senate_32_1_Miscellaneous_33_Serial_629.pdf
+  captured: '2026-12-14'

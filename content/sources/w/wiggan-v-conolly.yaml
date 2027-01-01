@@ -105,10 +105,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 163 U.S. 56 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep163/usrep163056/usrep163056.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-218), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- ottawa-tribe-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: ottawa-tribe-of-oklahoma
+    named_as: Ottawa Indians of the United Bands of Blanchard's Fork and of Roche de Boeuf
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 60). The case decides whether the Tribe's government went on after 1867 and what its treaties of 1862 and 1867 meant. The opinion says that those who did not become citizens were to go on as a tribe in the Indian Territory; that this is today the Ottawa Tribe of Oklahoma is general knowledge and needs a check. The Tribe is not a party.
+  not_linked:
+  - named_as: Shawnees
+    reason: Named only as the sellers of the new Ottawa land in the Indian Territory.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

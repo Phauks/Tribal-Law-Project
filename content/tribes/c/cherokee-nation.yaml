@@ -666,15 +666,6 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.cherokee.org/Portals/AttorneyGeneral/Users/213/13/213/Word%20Searchable%20Full%20Code.pdf?ver=2015-10-22-083614-130)
     returned HTTP 404, so it is not recorded.'
-- kind: constitution
-  title: Estimated Cost of Constitutional Convention Special Election
-  link: https://www.cherokee.gov/media/4x4p4cfz/memo-estimated-cost-of-constitutional-convention-special-election-final.pdf
-  source: cherokee-nation-estimated-cost-of-constitutional-convention-specia-e2ae2e10
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: corporate-charter
   title: Advising Intent to Terminate ᏧᎾᏕᎶᏆᏍᏗ Public School Charter
   link: https://www.cherokee.gov/media/houfbgjw/memoadminmemoimmersioncharterchfinal20260506.pdf
@@ -814,7 +805,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2010-10-05'
+    approved: '2010-07-20'
     federal_register_citation: 75 FR 61511
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -824,11 +815,12 @@ gaming:
     note: 'Listed as: "Cherokee Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Cherokee
       Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2010.10.05_cherokee_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2010/10/05/2010-25005/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on July 20, 2010. (source compact-ok-cherokee-nation-2010-10-05)'
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -838,11 +830,12 @@ gaming:
     note: 'Listed as: "Cherokee Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Cherokee
       Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Cherokee%20%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 9, 2018. (source compact-ok-cherokee-nation-2018-08-17)'
   - state: OK
     status: approved
-    approved: '2005-01-27'
+    approved: '2004-12-28'
     federal_register_citation: 70 FR 3942
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -851,12 +844,13 @@ gaming:
     locator: result page 26 (?page=26), row 10
     note: 'Listed as: "Cherokee Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Cherokee
       Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.01.27%20Cherokee%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/01/27/05-1468/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/01/27/05-1468/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 28, 2004. (source compact-ok-cherokee-nation-2005)'
   - state: OK
     status: approved
-    approved: '2005-01-27'
+    approved: '2004-12-28'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30 days, and either party may then refer the dispute to arbitration under American Arbitration Association rules before a single arbitrator, with de novo review of the award available in federal district court under limited waivers of immunity.
     dispute_resolution_locator: Part 12 (Dispute Resolution)
     source: compact-ok-cherokee-nation-2005
@@ -1776,6 +1770,19 @@ treaties:
   verification: inferred
   locator: p. 439 (Treaty with the Cherokee, 1835; Kappler header "Dec. 29, 1835. | 7 Stat., 478. | Proclamation, May 23, 1836.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. The page is the treaty's first page as the Oklahoma State University database's address gives it.
+- title: Treaty with the Cherokee, 1846
+  signed: '1846-08-06'
+  statutes_at_large: 9 Stat. 871
+  kappler:
+    volume: 2
+    page: 561
+    link: https://www.govinfo.gov/content/pkg/SERIALSET-04624_00_00-001-0319-0002/pdf/SERIALSET-04624_00_00-001-0319-0002.pdf#page=561
+  signatory: Cherokee
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 561 (Treaty with the Cherokee, 1846; Kappler header "Aug. 6, 1846. | 9 Stat., 871. | Ratified Aug. 8, 1846. | Proclaimed Aug. 17, 1846.")
+  note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source.
 - title: Treaty with the Cherokee, 1866
   signed: '1866-07-19'
   statutes_at_large: 14 Stat. 799

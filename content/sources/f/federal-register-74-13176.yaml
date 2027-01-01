@@ -1,0 +1,58 @@
+key: federal-register-74-13176
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Senior Community Service Employment Program, 29 C.F.R. Part 89
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 20447-20463
+  author:
+  - literal: U.S. Department of Labor, Office of the Secretary
+  number: FR Doc. 74-13176
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-06-10/pdf/FR-1974-06-10.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 6
+      - 10
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-06-10/pdf/FR-1974-06-10.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-74-13149
+file:
+  storage_key: federal-register/1974/74-13176.pdf
+  checksum: c242165ddd0c0646b7c2c2f7ac5d93f6a431b4957886688dbb6d2a77e17de70a
+  media_type: application/pdf
+  bytes: 4464744
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Senior Community Service Employment Program, 29 C.F.R. Part 89, 39 Fed. Reg. 20,447 (June 10, 1974). Cut from the day''s issue on GovInfo (FR-1974-06-10, pages 91-107 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-06-10 by script; not compared with the printed page

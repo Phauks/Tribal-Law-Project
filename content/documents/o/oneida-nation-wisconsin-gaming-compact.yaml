@@ -9,15 +9,16 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Oneida Nation and the State of Wisconsin under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Oneida Nation and the State
-  of Wisconsin as of Nov. 21, 2026: 1 original and 5 amendments. The order, the kind of each event and which version
-  is in effect are inferred from the list (project analysis); clause summaries and comparisons are a small model''s
-  reading of excerpts.'
+  of Wisconsin as of Nov. 21, 2026: 1 original, 4 amendments and 1 other document. The order, the kind of each event
+  and which version is in effect are inferred from the list (project analysis); clause summaries and comparisons
+  are a small model''s reading of excerpts.'
 versions:
 - id: 1992-original
   label: 1992 compact
   event: original
   status: in-effect
   dates:
+    approved: '1992-01-24'
     listed: '1992-01-30'
   approval:
     authority: secretary-of-the-interior
@@ -54,6 +55,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1998-08-07'
     listed: '1998-08-21'
     published: '1998-08-21'
   approval:
@@ -63,7 +65,7 @@ versions:
     locator: 63 Fed. Reg. 44920 (Aug. 21, 1998)
   source: compact-wi-oneida-nation-1998-08-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1998.08.21 Oneida Nation Compact.pdf
     sha256: 81fbb81405983e5e026fd9dc8de660c7a45e8a7cfaa43d4ec631b7a1585f85f4
@@ -108,7 +110,7 @@ versions:
       The 1998 renewal of the term runs under Section XXV.B and sets the term from November 8, 1998 to November
       8, 2003.'
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Second amendment (2003)
   event: amendment
   status: in-effect
   amends:
@@ -123,7 +125,7 @@ versions:
     locator: 68 Fed. Reg. 43366 (July 22, 2003)
   source: compact-wi-oneida-nation-2003-07-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.07.22 Oneida Nation Gaming Compact_0.pdf
     sha256: 1729939df1c2e7fe3bd50f6d491646d975e3ca3d0ed535ec534af3da89bd79aa
@@ -175,12 +177,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Third amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2021-08-16'
     listed: '2021-08-20'
     published: '2021-08-20'
   approval:
@@ -190,7 +193,7 @@ versions:
     locator: 86 Fed. Reg. 46866 (Aug. 20, 2021)
   source: compact-wi-oneida-nation-2021-08-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2021.08.20 Oneida Gaming Compact.pdf
     sha256: 621d49ba49c03aef530643350cd833305a15c330011dfc58d2c646bcf7b06c07
@@ -224,7 +227,7 @@ versions:
       XXXI, so the 1991 amendment article is now Article XXXI, and the amended MICS procedure is in the amendment''s
       text, not the compact''s own numbering. The 1992 earlier excerpt is the 1991 compact.'
 - id: 2025-amendment
-  label: 2025 amendment
+  label: Fourth amendment (2025)
   event: amendment
   status: in-effect
   amends:
@@ -239,7 +242,7 @@ versions:
     locator: 90 Fed. Reg. 27874 (June 30, 2025)
   source: compact-wi-oneida-nation-2025-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_4th_amendment.pdf
     sha256: 800ac21d5e3524d3f724304496a351ef77706f13465eb1f71a70a3d405f6b878
@@ -273,11 +276,9 @@ versions:
       The 1992 earlier excerpt is the 1991 compact; the later recitals describe the compact''s text as amended in
       1998, 2003 and 2021.'
 - id: 2025-amendment-2
-  label: 2025 amendment
-  event: amendment
+  label: 2025 letter
+  event: other
   status: in-effect
-  amends:
-  - 1992-original
   dates:
     listed: '2025-06-30'
     published: '2025-06-30'
@@ -288,7 +289,7 @@ versions:
     locator: 90 Fed. Reg. 27874 (June 30, 2025)
   source: compact-wi-oneida-nation-2025-06-30-2
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no profile cites this list row; no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/wisconsin/2025.06.25_aprov_by_operation_of_law_letter_to_tribe.pdf

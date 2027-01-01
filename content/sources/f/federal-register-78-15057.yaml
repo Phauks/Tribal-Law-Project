@@ -2,13 +2,13 @@ key: federal-register-78-15057
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Feed Grain Donations for the Kaibab-Paiute Indian Tribe in Arizona
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 23619-23620
   author:
-  - literal: U.S. Department of Agriculture
+  - literal: U.S. Department of Agriculture, Office of the Secretary
   number: FR Doc. 78-15057
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-05-31/pdf/FR-1978-05-31.pdf
@@ -37,14 +37,17 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- paiute-indian-tribe-of-utah
+- kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation
+topics:
+- grazing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 43 Fed. Reg. 23,619 (May 31, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-31, pages 85-86 of the scan), kept because it is about Indians or tribes (heading: KAIBAB-PAIUTE INDIAN TRIBE IN AR IZO NA). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Kaibab-Paiute Indian Tribe in Arizona, 43 Fed. Reg. 23,619 (May 31, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-31, pages 85-86 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

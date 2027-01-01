@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1992-08-04'
     listed: '1992-08-10'
   approval:
     authority: secretary-of-the-interior
@@ -53,6 +54,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1999-01-22'
     listed: '1999-02-01'
     published: '1999-02-01'
   approval:
@@ -62,7 +64,7 @@ versions:
     locator: 64 Fed. Reg. 4890 (Feb. 1, 1999)
   source: compact-wi-forest-county-potawatomi-community-1999-02-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1999.02.01 Forest County Potawatomi Compact
       Amendment_0.pdf
@@ -115,7 +117,7 @@ versions:
     locator: 68 Fed. Reg. 24754 (May 8, 2003)
   source: compact-wi-forest-county-potawatomi-community-2003-05-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.05.08 Forest County Potawatomi Gaming Compact.pdf
     sha256: 2f0c1b9449edbc0183b618077d31e8c0bea44bdaf6b9df6cac298ca56f0d7c50
@@ -182,7 +184,7 @@ versions:
     locator: 68 Fed. Reg. 52953 (Sept. 8, 2003)
   source: compact-wi-forest-county-potawatomi-community-2003-09-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.09.08.Forest County Potawatomi.DEEMED APPROVED.09082003.pdf
     sha256: c81d2620bb1602b3c5ba4648b6ede82d4c4dd89ec88141b3e29ecca40535b3c0
@@ -308,9 +310,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-wi-forest-county-potawatomi-community-2015-01-09
+    locator: Interior's letter of Jan. 9, 2015
   source: compact-wi-forest-county-potawatomi-community-2015-01-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2015.01.09 Forest County Potawatomi Tribal State
       Gaming Compact Amendment and Disapproval Letter.pdf
@@ -332,7 +336,7 @@ versions:
     locator: 84 Fed. Reg. 15630 (Apr. 16, 2019)
   source: compact-wi-forest-county-potawatomi-community-2019-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 04.16.2019 Forest County Potawatomi Community
       Compact Amendment.1.pdf
@@ -370,6 +374,7 @@ versions:
   amends:
   - 2006-replacement
   dates:
+    approved: '2022-03-31'
     listed: '2022-04-12'
     published: '2022-04-12'
   approval:
@@ -379,7 +384,7 @@ versions:
     locator: 87 Fed. Reg. 21667 (Apr. 12, 2022)
   source: compact-wi-forest-county-potawatomi-community-2022-04-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2022.04.12_forest_county_potawatomi_tribal_state_gaming_compact.pdf
     sha256: 71cdd4bfc63425d68ae789be0f8ecbd21751914b27243edf09b879d50e0a9377
@@ -432,15 +437,14 @@ versions:
   status: disapproved
   dates:
     listed: '2025-04-17'
-    published: '2025-04-17'
   approval:
     authority: secretary-of-the-interior
     action: disapproved
-    source: federal-register-2025-06606
-    locator: 90 Fed. Reg. 16171 (Apr. 17, 2025)
+    source: compact-wi-forest-county-potawatomi-community-2025-04-17
+    locator: Interior's letter of Apr. 17, 2025
   source: compact-wi-forest-county-potawatomi-community-2025-04-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2025.04.17_forest_county_potawatomi_community_tribal_state_gaming_compact.pdf
     sha256: 5da83f6cc943ac7e99679bac94506d66923fee102d2dc3783318aedab6f8f176

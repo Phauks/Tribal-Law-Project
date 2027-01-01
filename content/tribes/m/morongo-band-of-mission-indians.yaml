@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Morongo Band of Mission Indians, California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Morongo Band of Cahuilla Mission Indians of the Morongo Reservation
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -289,14 +297,6 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
-- aspect: other
-  value: 17 government departments
-  quote: Tribal Members elect a seven-member Tribal Council, and the Tribe is organized across 17 government departments supporting the community and reservation services
-  source: morongonation-home-page
-  confidence: high
-  verification: read-in-full
-  as_of: '2026-11-23'
-  note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: law-code
   title: Tribal code
@@ -330,46 +330,50 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2007-12-19'
+    approved: '2007-10-22'
     federal_register_citation: 72 FR 71939
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-12-19'
     locator: result page 8 (?page=8), row 22
-    note: 'Listed as: "Morongo Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Morongo Band of Mission Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.12.19_morongo_band_of_mission_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Morongo Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved); list''s
+      Tribe column: "Morongo Band of Mission Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.12.19_morongo_band_of_mission_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/12/19/E7-24566/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)), as of Oct. 22, 2007. (source
+      compact-ca-morongo-band-of-mission-indians-2007-12-19)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 8 (?page=8), row 23
-    note: 'Listed as: "Morongo Band of Mission Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Morongo Band of Mission Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20compliant%202000.05.16%20Morongo%20Band%20of%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact%20Packet.pdf.
+    note: 'Listed as: "Morongo Band of Mission Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Morongo Band of Mission Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20compliant%202000.05.16%20Morongo%20Band%20of%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact%20Packet.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-morongo-band-of-mission-indians-2000-05-16)'
   - state: CA
     status: deemed-approved
-    approved: '2018-01-22'
     federal_register_citation: 83 FR 3015
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-01-22'
     locator: result page 8 (?page=8), row 24
-    note: 'Listed as: "Morongo Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Morongo Band of Mission Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.01.22_morongo_band_of_mission_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Morongo Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved); list''s
+      Tribe column: "Morongo Band of Mission Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.01.22_morongo_band_of_mission_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/01/22/2018-01058/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Dec. 15, 2017. (source compact-ca-morongo-band-of-mission-indians-2018-01-22)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: After written notice and a written response within 15 days, the parties
@@ -428,8 +432,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

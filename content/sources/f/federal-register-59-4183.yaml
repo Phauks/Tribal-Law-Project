@@ -1,0 +1,64 @@
+key: federal-register-59-4183
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Filing of Plats of Survey and Order Providing for Opening of Public Lands, Minnesota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: 4035-4036
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 59-4183
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-05-19/pdf/FR-1959-05-19.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 5
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-05-19/pdf/FR-1959-05-19.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-59-4177
+- federal-register-59-4178
+- federal-register-59-4179
+- federal-register-59-4180
+file:
+  storage_key: federal-register/1959/59-4183.pdf
+  checksum: efaefb5773dda1e88f7bc8a1c5e0b2206208ccf223431e40b33515a6c26f9546
+  media_type: application/pdf
+  bytes: 646583
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- bois-forte-band
+topics:
+- land-sales-and-leases
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Filing of Plats of Survey and Order Providing for Opening of Public Lands, Minnesota, 24 Fed. Reg. 4035 (May 19, 1959). Cut from the day''s issue on GovInfo (FR-1959-05-19, pages 19-20 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-05-19 by script; not compared with the printed page

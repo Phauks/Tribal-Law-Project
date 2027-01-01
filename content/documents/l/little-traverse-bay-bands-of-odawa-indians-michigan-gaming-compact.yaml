@@ -23,7 +23,7 @@ versions:
     published: '1999-02-18'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-99-4005
     locator: 64 Fed. Reg. 8111 (Feb. 18, 1999)
   source: compact-mi-little-traverse-bay-bands-of-odawa-india-1999
@@ -70,7 +70,7 @@ versions:
     locator: 68 Fed. Reg. 68944 (Dec. 10, 2003)
   source: compact-mi-little-traverse-bay-bands-of-odawa-indians-2003-12-10
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/michigan/508_compliant_2003.12.10_little_traverse_bay_bands_of_odawa_indians_tribal_state_gaming_compact.pdf
     sha256: b7944569a186db84f5da78ee5a18ac4fd3ada645f4703246adfc5695f78756a3
@@ -103,7 +103,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Second amendment (2008)
   event: amendment
   status: in-effect
   amends:
@@ -118,7 +118,7 @@ versions:
     locator: 73 Fed. Reg. 21361 (Apr. 21, 2008)
   source: compact-mi-little-traverse-bay-bands-of-odawa-indians-2008-04-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/michigan/508_compliant_2008.04.21_little_traverse_bay_bands_tribal_state_gaming_compact.pdf
     sha256: 5788cf5900b298747d95f91f55d31f0bd1814fc75ddd2180196e73870063005f

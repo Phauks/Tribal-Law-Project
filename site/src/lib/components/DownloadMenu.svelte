@@ -39,6 +39,7 @@
 	import { onMount } from 'svelte';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { closeWhenLeft } from '#lib/close-when-left.ts';
+	import { withArticle } from '#lib/word-forms.ts';
 
 	let { onpdf }: { onpdf: () => void } = $props();
 
@@ -162,8 +163,9 @@
 
 
 {#if !scripted}
-<a class="icon-button download-button" href="/downloads" aria-label="Data sets" title="Data sets">
-	<Download size={24} />
+<a class="icon-button masthead-button download-button" href="/downloads" aria-label="Data sets" title="Data sets">
+	<Download size={20} strokeWidth={1.75} />
+	<span class="masthead-button-name" aria-hidden="true">Data sets</span>
 </a>
 {:else}
 <!-- Escape and leaving the menu close it from anywhere inside; the button and links are the controls. -->
@@ -171,7 +173,7 @@
 <div class="download" {@attach closeWhenLeft(() => open, () => (open = false))} {onkeydown}>
 	<button
 		bind:this={button}
-		class="icon-button download-button"
+		class="icon-button masthead-button download-button"
 		type="button"
 		aria-expanded={open}
 		aria-controls="download-choices"
@@ -179,7 +181,8 @@
 		title="Download"
 		onclick={toggle}
 	>
-		<Download size={24} />
+		<Download size={20} strokeWidth={1.75} />
+		<span class="masthead-button-name" aria-hidden="true">Download</span>
 	</button>
 	<div class="download-panel" id="download-choices" hidden={!open} bind:this={panel}>
 		<p class="group-heading" id="download-this-page">This page</p>
@@ -192,7 +195,7 @@
 					<span class="formats">
 						<button type="button" class="format" onclick={savePdf} aria-label="Save this page as a PDF file, .pdf" title="PDF: pick what to include, then choose Save as PDF in the print window">.pdf</button>
 						{#each pageFormats as format (format.id)}
-							<button type="button" class="format" onclick={() => savePage(format)} aria-label="Save this page as a {format.format} file, .{format.extension}" title="{format.format}: {format.description}">.{format.extension}</button>
+							<button type="button" class="format" onclick={() => savePage(format)} aria-label="Save this page as {withArticle(format.format)} file, .{format.extension}" title="{format.format}: {format.description}">.{format.extension}</button>
 						{/each}
 					</span>
 					</span>
@@ -237,7 +240,7 @@
 					<Download size={20} strokeWidth={1.75} />
 					<span class="choice">
 						<span class="choice-name">All downloads</span>
-						<span class="choice-hint">The book and the data behind the site</span>
+						<span class="choice-hint">The data, maps and documents behind the site</span>
 					</span>
 				</a>
 			</li>
@@ -429,7 +432,7 @@
 	}
 
 	/*
-	 * Phones: the button is inside the More panel, so the list opens across
+	 * Phones: the button is inside the More menu, so the list opens across
 	 * the screen just under the masthead rather than under the button.
 	 */
 	@media (max-width: 40rem) {

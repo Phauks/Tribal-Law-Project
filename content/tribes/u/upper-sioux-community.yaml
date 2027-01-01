@@ -281,7 +281,7 @@ governance:
   locator: Upper Sioux Community, Minnesota
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
 - aspect: head-of-government-selection
-  value: Elected by the voters from the 1977 election
+  value: Elected by the voters
   quote: Beginning with the 1977 election the voters shall elect a Chairman, a
   source: constitution-upper-sioux-community-1995-text
   confidence: medium
@@ -432,32 +432,32 @@ governing_documents:
     website : Winds of Change; Constitutional Reform and the Upper Sioux Community, prepared by Kyle E.
     Scherer & Gideon A. Valkin. 1996 constitution and draft 2004 constitution provided in appendices.".'
 - kind: law-code
-  title: Drug Parphernilia
+  title: Drug Paraphernalia Ordinance
   link: https://www.unitedstatesbd.com/images/unitedstatesbdcom/bizcategories/4960/files/Drug%20Paraphernlia%20ORDINANCE%20-10_19_10.pdf
   source: upper-sioux-community-drug-parphernilia-7a3e67ac
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Recreational Land Use
+  title: Recreational Land Use Ordinance
   link: https://www.unitedstatesbd.com/images/unitedstatesbdcom/bizcategories/4960/files/recreational%20land%20use%20ordinance.pdf
   source: upper-sioux-community-recreational-land-use-24c59d68
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: USC Traffic
+  title: Traffic Ordinance
   link: https://www.unitedstatesbd.com/images/unitedstatesbdcom/bizcategories/4960/files/USC%20Traffic%20Ordinance%2015-2007.pdf
   source: upper-sioux-community-usc-traffic-02d0b45e
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -486,37 +486,40 @@ gaming:
   compacts:
   - state: MN
     status: approved
-    approved: '1991-04-30'
+    approved: '1991-04-12'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-04-30'
     locator: result page 18 (?page=18), row 18
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.04.30_upper_sioux_community_tribal_state_gaming_compact.pdf.'
+      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.04.30_upper_sioux_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Apr. 12, 1991. (source compact-mn-upper-sioux-community-1991-04-30)'
   - state: MN
     status: approved
-    approved: '1991-10-03'
+    approved: '1991-09-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-10-03'
     locator: result page 18 (?page=18), row 19
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_upper_sioux_community_tribal_state_gaming_compact.pdf.'
+      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_upper_sioux_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Sept. 25, 1991. (source compact-mn-upper-sioux-community-1991-10-03)'
   - state: MN
     status: approved
-    approved: '1990-11-26'
+    approved: '1990-11-16'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1990-11-26'
     locator: result page 18 (?page=18), row 20
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1990.11.26_upper_sioux_community_tribal_state_gaming_compact.pdf.'
+      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1990.11.26_upper_sioux_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 16, 1990. (source compact-mn-upper-sioux-community-1990-11-26)'
   - state: MN
     status: approved
-    approved: '2024-09-05'
+    approved: '2024-08-30'
     federal_register_citation: 89 FR 72419
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -526,10 +529,12 @@ gaming:
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.09.05_upper_sioux_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/09/05/2024-19946/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-between-the-upper-sioux-community.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 30, 2024. (source compact-mn-upper-sioux-community-2024-09-05)'
   - state: MN
     status: approved
+    approved: '1990-11-16'
     dispute_resolution_summary: The video games of chance compact has no general arbitration or mediation
       clause; when the State designates a machine as non-compliant, the nation may accept the finding,
       submit the device to an independent gaming test laboratory, or contest the finding in federal district
@@ -585,16 +590,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian
-    country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation matched to Minnesota by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Minnesota by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -713,6 +715,19 @@ treaties:
   verification: inferred
   locator: p. 956 (Treaty with the Sioux-Sisseton and Wahpeton Bands, 1867; Kappler header "Feb. 19, 1867. | 15 Stat., 505. | Ratified April 15, | 1867. | Proclaimed May 2, | 1867.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty (no longer displayed) does not name the nation, so no second source names it; the relation rests on the treaty''s text and the history of the nation''s people. Sisseton/Wahpeton remaining in Minnesota to Upper Sioux Community. The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Sioux tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: Wabasha, Little Crow, Red Wing, Shakopee and Black Dog (Mdewakanton), "Wappitong" and "Supetong" (Wahpeton), "Sussitong" (Sisseton, with Sleepy Eyes) and "Wappacoota" (Wahpekute). The nations listed are the present homes of those four Dakota divisions, Fort Peck through its Sisseton and Wahpeton people; the match of band to nation is general knowledge. No person has checked the match.'
 memberships:
 - organization: Midwest Alliance of Sovereign Tribes
   source: midwest-alliance-of-sovereign-tribes-member-tribes

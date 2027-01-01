@@ -217,6 +217,25 @@ describe('setting up and using two-step sign-in', () => {
 		expect(await sessionAccount(database, started.token)).toBeUndefined();
 	});
 
+	it('pauses the second step for the account after ten wrong codes in a row, over any number of sign-ins', async () => {
+		const database = testDatabase();
+		const time = Date.now();
+		const { account, backupCodes } = await setUp(database, 'many@example.org', time);
+		const signIn = async () => (await sessionAccount(database, (await startSession(database, account.identifier, 'password', { secondStep: 'waiting' })).token))!.tokenHash;
+		for (let round = 0; round < 2; round += 1) {
+			const hash = await signIn();
+			for (let attempt = 0; attempt < wrongSecondStepsAllowed; attempt += 1) await trySecondStep(database, account.identifier, hash, 'zzzzz-zzzzz', key, time);
+		}
+		const hash = await signIn();
+		expect(await trySecondStep(database, account.identifier, hash, backupCodes[0], key, time)).toEqual({
+			outcome: 'paused',
+			until: new Date(time + 15 * 60_000).toISOString()
+		});
+		// After the pause a right code works, and clears the count.
+		expect((await trySecondStep(database, account.identifier, hash, backupCodes[0], key, time + 16 * 60_000)).outcome).toBe('accepted');
+		expect(await database.prepare('SELECT COUNT(*) AS count FROM password_failures').first<{ count: number }>()).toEqual({ count: 0 });
+	});
+
 	it('turns off and deletes the backup codes', async () => {
 		const database = testDatabase();
 		const { account } = await setUp(database, 'off@example.org', Date.now());

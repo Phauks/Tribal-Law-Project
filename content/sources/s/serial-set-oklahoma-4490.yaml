@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- liquor
+- alaska
+- courts-and-crime
+- territorial-government
+- appropriations
 access:
   open: true
   pull_from:
@@ -56,3 +61,11 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- jurisdiction
+- government
+- taxation
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/4490-House_47_2_Executive_75_Serial_2110.PDF
+  captured: '2026-12-14'

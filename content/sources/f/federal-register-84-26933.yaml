@@ -2,13 +2,13 @@ key: federal-register-84-26933
 kind: federal-register-notice
 citation:
   type: legislation
-  title: BR-LING CODE 4 8 3 0 -0 1 -M Minerals Management Service Implementation of the Provisions of Subsections 205 (c) and (d) of Title II of the Federal Oil and Gas Royalty
+  title: Implementation of the Provisions of Subsections 205 (c) and (d) of Title II of the Federal Oil and Gas Royalty Management Act of 1982
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 40024-40028
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Minerals Management Service
   number: FR Doc. 84-26933
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1984-10-12/pdf/FR-1984-10-12.pdf
@@ -40,13 +40,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- oil-and-gas
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: BR-LING CODE 4 8 3 0 -0 1 -M Minerals Management Service Implementation of the Provisions of Subsections 205 (c) and (d) of Title II of the Federal Oil and Gas Royalty, 49 Fed. Reg. 40,024 (Oct. 12, 1984). Cut from the day''s issue on GovInfo (FR-1984-10-12, pages 38-42 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Implementation of the Provisions of Subsections 205 (c) and (d) of Title II of the Federal Oil and Gas Royalty Management Act of 1982, 49 Fed. Reg. 40,024 (Oct. 12, 1984). Cut from the day''s issue on GovInfo (FR-1984-10-12, pages 38-42 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -186,6 +186,30 @@ federal_programs:
   as_of: '2026'
   locator: CA, row 'Blue Lake Rancheria' (Blue Lake)
 governance:
+- aspect: form
+  value: Constitution under the Indian Reorganization Act of June 18, 1934 and the Hardwick judgment, approved March 7, 1994, replacing the 1989 constitution
+  quote: Constitution shall supersede the Constitution of the Blue Lake Rancheria adopted February 2, 1989
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Preamble
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body
+  value: Blue Lake Rancheria Business Council
+  quote: The governing body of the Blue Lake Rancheria shall be a council known as the Blue Lake Rancheria Business Council.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article V, Section 4
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Tribal Council
   quote: Sets of Tribal Laws, called Ordinances, are drafted and approved by the Tribal Council.
@@ -194,6 +218,30 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: Pages use both ''Tribal Council'' and ''Tribal Business Council'' for the governing body, and no constitution text is among the saved pages.'
+- aspect: governing-body-size
+  value: 5 members
+  quote: The business council shall consist of a chairperson, vice-chairperson, secretary/treasurer, and two (2) other council person elected by secret ballot by the general council.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VI, Section 1
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: governing-body-selection
+  value: Elected by secret ballot by the general council
+  quote: elected by secret ballot by the general council.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VI, Section 1
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
   value: Elected
   quote: is an elected member of the Blue Lake Rancheria’s Tribal business council
@@ -202,6 +250,42 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: Pages use both ''Tribal Council'' and ''Tribal Business Council'' for the governing body, and no constitution text is among the saved pages.'
+- aspect: governing-body-term
+  value: 2 years, staggered
+  quote: All council members shall hold office for a two (2) year term.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VII, Section 1
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: general-council
+  value: All enrolled citizens 18 or older who live on the rancheria; holds reserved powers, including electing officers and selling land; meets once a year in October
+  quote: All duly enrolled tribal members eighteen (18) years of age or older and who are residents on the Blue Lake Rancheria shall be members of the general council
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article V, Sections 1 to 3
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: head-of-government
+  value: Chairperson
+  quote: 'The chairperson shall exercise the following powers as the chief executive officer of the tribe:'
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VIII, Section 1
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Chairperson
   source: bia-tribal-leaders-directory-2026
@@ -210,6 +294,66 @@ governance:
   as_of: '2026-11-20'
   locator: Blue Lake Rancheria, California
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded.
+- aspect: head-of-government-selection
+  value: Chosen by the business council from among its members
+  quote: the business council shall select from among its members a chairperson, vice-chairperson and a secretary/treasurer
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VII, Section 4
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice-chairperson; secretary/treasurer
+  quote: a chairperson, vice-chairperson, secretary/treasurer
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VI, Section 1
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: elections
+  value: Every year on the last Saturday of December
+  quote: Elections shall be held each year on the last Saturday of December.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VII, Section 4
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: '18'
+  quote: All duly enrolled tribal members eighteen (18) years of age or older
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article V, Section 1
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judiciary
+  value: The business council may establish Tribal courts and administrative tribunals and set how judges are selected
+  quote: To establish tribal courts and administrative tribunals from time to time as may be required, and provide for the court or courts jurisdiction, procedures and a method for the selection of judges;
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article V, Section 6(n)
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: judiciary
   value: Tribal Court
   quote: The Blue Lake Rancheria (BLR) Tribal Court is an independent judiciary, organized subject to U.S. Code of Federal Regulations (vol. 25).
@@ -234,6 +378,42 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: Pages use both ''Tribal Council'' and ''Tribal Business Council'' for the governing body, and no constitution text is among the saved pages.'
+- aspect: amendment
+  value: Majority vote in an election called by the Secretary of the Interior in which at least 51 percent of those entitled to vote take part
+  quote: This constitution may be amended by a majority vote of the qualified voters of the tribe voting in an election called for that purpose by the Secretary of the Interior
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article IX
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: secretarial-approval
+  value: Required for amendments so long as federal law requires it
+  quote: no amendment shall become effective until approved by the Secretary of the Interior so long as such approval is required by Federal law.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article IX
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: recall-and-removal
+  value: Expulsion by majority vote of the business council for neglect of duty or gross misconduct; recall election on a petition of 30 percent of the qualified voters
+  quote: The business council may by majority vote expel any member for neglect of duty or gross misconduct.
+  source: constitution-blue-lake-rancheria-2001-text
+  confidence: high
+  verification: read-in-full
+  as_of: '2001'
+  locator: Article VII, Sections 3 and 7(c)
+  document_version:
+    document: blue-lake-rancheria-constitution
+    version: 2001-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: law-code
   title: BLR Ordinances
@@ -307,14 +487,14 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Rules of Evidence 294.2 KB
+  title: Rules of Evidence for the Tribal Court
   link: https://www.bluelakerancheria-nsn.gov/wp-content/uploads/2024/09/RULES-OF-EVIDENCE.pdf
   source: blue-lake-rancheria-rules-of-evidence-294-2-kb-fc3ec302
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (79 titles and ordinances on the nation's website)
   link: https://www.bluelakerancheria-nsn.gov/departments/Tribal-court/
@@ -374,8 +554,7 @@ gaming:
       Status value is outside the contract enum because the list records a disapproval or secretarial
       procedures rather than an approved compact.'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -387,21 +566,23 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-blue-lake-rancheria-2022-06-30)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 5 (?page=5), row 6
-    note: 'Listed as: "Blue Lake Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Blue Lake Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_blue_lake_rancheria_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Blue Lake Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column: "Blue
+      Lake Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_blue_lake_rancheria_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-blue-lake-rancheria-2000-05-16)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior
@@ -480,8 +661,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

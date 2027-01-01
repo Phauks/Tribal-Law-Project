@@ -18,7 +18,7 @@
 	"main": "worker.ts",
 	"compatibility_date": "2026-11-20",
 	"compatibility_flags": ["nodejs_compat"],
-	// Writes known-identifiers.json, which worker.ts bundles; run from site/.
+	// Writes known-identifiers.bin, which worker.ts imports as bytes; run from site/.
 	"build": {
 		"command": "cd .. && bun run watch:index"
 	},

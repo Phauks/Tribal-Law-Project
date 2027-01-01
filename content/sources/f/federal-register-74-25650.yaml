@@ -1,0 +1,58 @@
+key: federal-register-74-25650
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: San Carlos Indian Irrigation Project, Arizona, Revision and Rates, 25 CFR Part 233
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 38898-38901
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 74-25650
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-11-04/pdf/FR-1974-11-04.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 11
+      - 4
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-11-04/pdf/FR-1974-11-04.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-74-25618
+file:
+  storage_key: federal-register/1974/74-25650.pdf
+  checksum: 6ff9b46f082c44c5733d916a3e99e36e9e0d959f96b85c2d2e844f9ff11379cd
+  media_type: application/pdf
+  bytes: 1218722
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: San Carlos Indian Irrigation Project, Arizona, Revision and Rates, 25 CFR Part 233, 39 Fed. Reg. 38,898 (Nov. 4, 1974). Cut from the day''s issue on GovInfo (FR-1974-11-04, pages 18-21 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-11-04 by script; not compared with the printed page

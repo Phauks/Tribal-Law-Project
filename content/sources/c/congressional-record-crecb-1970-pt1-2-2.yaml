@@ -61,3 +61,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's search and MODS record were read, not the debate
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217100924/https://www.govinfo.gov/app/details/GPO-CRECB-1970-pt1/GPO-CRECB-1970-pt1-2-2
+  captured: '2026-12-17'

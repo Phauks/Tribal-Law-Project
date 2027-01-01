@@ -8,8 +8,10 @@ import { typstVersion } from "../pipeline/compile.mjs";
 
 const skip = typstVersion() ? false : "Typst is not installed";
 
-test("the specimen builds and passes Lulu's checks at two sizes", { skip }, () => {
-  for (const trim of ["us-trade", "digest"]) {
+// The pocket book has the narrowest table columns, so a long word added to a
+// table shows up there first.
+test("the specimen builds and passes Lulu's checks at three sizes", { skip }, () => {
+  for (const trim of ["us-trade", "digest", "pocket-book"]) {
     const { report } = build({ specimen: true, trim, name: `test-${trim}` });
     assert.equal(report.checks.failures.length, 0);
     assert.equal(report.checks.all_fonts_embedded, true);

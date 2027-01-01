@@ -2,11 +2,13 @@ key: federal-register-77-15854
 kind: federal-register-notice
 citation:
   type: legislation
-  title: United States for patriotic, fraternal or benevolent purposes, and which has, as an establishment for th at purpose in this GILA RIVER INDIAN COMMUNITY, ARIZ. state
+  title: Ordinance Licensing and Regulating the Sale and Consumption of Spirituous Liquor on the Gila River Indian Reservation, Arizona
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 28937-28941
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 77-15854
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-06-06/pdf/FR-1977-06-06.pdf
@@ -36,13 +38,21 @@ jurisdictions:
 - level: federal
 tribes:
 - gila-river-indian-community-of-the-gila-river-indian-reservation
+topics:
+- liquor
+- law-enforcement
+- courts
+subjects:
+- jurisdiction
+- criminal
+- tribal-courts
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: United States for patriotic, fraternal or benevolent purposes, and which has, as an establishment for th at purpose in this GILA RIVER INDIAN COMMUNITY, ARIZ. state, 42 Fed. Reg. 28,937 (June 6, 1977). Cut from the day''s issue on GovInfo (FR-1977-06-06, pages 77-81 of the scan), kept because it is about Indians or tribes (heading: GILA RIVER INDIAN COMMUNITY, ARIZ.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ordinance Licensing and Regulating the Sale and Consumption of Spirituous Liquor on the Gila River Indian Reservation, Arizona, 42 Fed. Reg. 28,937 (June 6, 1977). Cut from the day''s issue on GovInfo (FR-1977-06-06, pages 77-81 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

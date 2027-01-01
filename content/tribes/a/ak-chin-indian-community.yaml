@@ -3,6 +3,21 @@ entity_type: native-nation
 names:
   official: Ak-Chin Indian Community
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Ak Chin Indian Community of Papago Indians of the Maricopa, Ak Chin Reservation, Arizona
+    source: bia-recognized-entities-1997
+    confidence: high
+    verification: bulk-import
+    as_of: '1997-10-23'
+    locator: 62 Fed. Reg. 55271
+    note: An earlier name, printed in the federal lists from 1981 to 1997.
+  - name: Ak Chin Indian Community of the Maricopa (Ak Chin) Indian Reservation, Arizona
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4637
+    note: An earlier name, printed in the federal lists from 1998 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)

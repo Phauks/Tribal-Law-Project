@@ -1,7 +1,7 @@
 id: fort-sill-chiricahua-warm-springs-apache-tribe
 entity_type: native-nation
 names:
-  official: Fort Sill--Chiricahua--Warm Springs--Apache Tribe
+  official: Fort Sill—Chiricahua—Warm Springs—Apache Tribe
   former:
   - name: Fort Sill Apache Tribe of Oklahoma
     source: bia-recognized-entities-2026
@@ -555,7 +555,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2007-04-02'
+    approved: '2005-04-06'
     federal_register_citation: 72 FR 15720
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -563,15 +563,16 @@ gaming:
     as_of: '2007-04-02'
     locator: result page 27 (?page=27), row 15
     note: 'Listed as: "Fort Sill Apache Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Fort Sill—Chiricahua—Warm Springs—Apache Tribe (previously listed as Fort Sill Apache Tribe of
-      Oklahoma)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.04.02_fort_sill_apache_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2007/04/02/E7-5955/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      "Fort Sill—Chiricahua—Warm Springs—Apache Tribe (previously listed as Fort Sill Apache Tribe of Oklahoma)".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.04.02_fort_sill_apache_tribe_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2007/04/02/E7-5955/indian-gaming. The
+      Tribe column and the compact title disagree; the nation named in the title was used. Name matched to
+      roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it on Apr. 6, 2005. (source compact-ok-fort-sill-chiricahua-warm-springs-apache-2007)'
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-06'
     federal_register_citation: 83 FR 41102
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -579,14 +580,16 @@ gaming:
     as_of: '2018-08-17'
     locator: result page 27 (?page=27), row 16
     note: 'Listed as: "Fort Sill Apache Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Fort Sill—Chiricahua—Warm Springs—Apache Tribe (previously listed as Fort Sill Apache Tribe of
-      Oklahoma)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Fort%20Sill%20Compact%20amendment.pdf.
+      "Fort Sill—Chiricahua—Warm Springs—Apache Tribe (previously listed as Fort Sill Apache Tribe of Oklahoma)".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Fort%20Sill%20Compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17728/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it on Aug. 6, 2018. (source compact-ok-fort-sill-chiricahua-warm-springs-apache-tribe-2018-08-17)'
   - state: OK
     status: approved
+    approved: '2005-04-06'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district
@@ -737,6 +740,15 @@ jurisdiction:
   as_of: '2017-07-18'
   locator: Answer, second and third paragraphs (the lists of mandatory and optional states)
   note: Inferred from the state's absence from both lists. Nation placed in New Mexico by the Census Bureau's land areas.
+- topic: public-law-280
+  value: not-a-public-law-280-state
+  detail: Oklahoma is not one of the states that Public Law 280 required to take jurisdiction or that chose to take it, so the state has no Public Law 280 jurisdiction over the nation's Indian country in Oklahoma. Other federal laws can still give a state some jurisdiction.
+  source: bia-faq-public-law-280
+  confidence: medium
+  verification: inferred
+  as_of: '2017-07-18'
+  locator: Answer, second and third paragraphs (the lists of mandatory and optional states)
+  note: Inferred from the state's absence from both lists. Nation placed in Oklahoma by its office state in the BIA Tribal Leaders Directory, so confidence is medium.
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Oklahoma Department of Human Services

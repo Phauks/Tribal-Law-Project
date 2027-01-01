@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 SITE = 'https://legislature.mi.gov'
 GONE = re.compile(r'^(?:Repealed|Transferred|Expired|Reserved|Renumbered|Obsolete|Omitted|Superseded|Compiler)\b', re.I)
@@ -19,6 +19,12 @@ LAW = re.compile(r'^(?:Add\. )?(\d{4}),')
 
 def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' '))
+
+
+def title_case(text: str) -> str:
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
 class Michigan(State):
@@ -54,6 +60,13 @@ class Michigan(State):
         return {name: text_of(label) for name, label in
                 re.findall(r'objectName=(mcl-chap[0-9A-Za-z]+)">\s*Chapter [^<]*</a>\s*</td>\s*<td[^>]*>(.*?)</td>', page, re.S)}
 
+    # A chapter of the Compiled Laws holds whole acts, each with its own sections: the side column lists the act.
+    UNIT = ('Act', 'Executive Reorganization Order')
+    REFERENCE = (r'\bMCL (\d+[a-z]*\.\d+[a-z]*(?:\.\d+[a-z]*)?)\b', SITE + '/Laws/MCL?objectName=mcl-{number}')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def parse(self, raw: Path) -> Iterator[Section]:
         names = self.chapter_names(raw)
         chapters = [name for name in dict.fromkeys(re.findall(r'objectName=(mcl-chap[0-9A-Za-z]+)"', (raw / 'index.html').read_text(errors='replace'))) if name != 'mcl-chap1']
@@ -66,6 +79,9 @@ class Michigan(State):
             chapter = name.removeprefix('mcl-chap')
             chapter_name = f"Chapter {chapter}. {names.get(name, '').title()}".strip()
             act_name, act_key = '', ''
+            act_level: list[str] = []
+            division: list[str] = []
+            chapter_level = ['Chapter', chapter, title_case(names.get(name, ''))]
             # Walk the act headings and the sections in page order: each piece runs to the next act heading or section.
             for piece in re.split(r'(?=<div class="statuteHeading"|<div class="sectionWrapper">)', page):
                 if piece.startswith('<div class="statuteHeading"'):
@@ -74,9 +90,17 @@ class Michigan(State):
                     act_name = ' / '.join(part for part in parts if part)
                     found = re.search(r'Act (\d+) of (\d{4})', act_name)
                     act_key = f'{found.group(2)}-{found.group(1)}' if found else act_name
+                    popular = next((part for part in parts if part and not re.match(r'^Act \d+ of \d{4}$', part)), '')
+                    order = re.search(r'E\.R\.O\. No\. (\S+)', act_name)
+                    act_level = (['Act', f'{found.group(1)} of {found.group(2)}', title_case(popular)] if found else
+                                 ['Executive Reorganization Order', order.group(1), ''] if order else ['Act', '', title_case(act_name)])
+                    division = self.division_after(piece) or []
                     continue
                 if not piece.startswith('<div class="sectionWrapper">'):
+                    division = self.division_after(piece) or division
                     continue
+                path_here = [list(chapter_level)] + ([list(act_level)] if act_level else []) + ([list(division)] if division else [])
+                division = self.division_after(piece) or division
                 body = re.split(r'<div class="divisionWrapper"|<div class="divisionHeading"', piece)[0]
                 head = re.search(r'<h1 class="h4"[^>]*>(.*?)</h1>', body, re.S)
                 if not head:
@@ -96,11 +120,22 @@ class Michigan(State):
                 rest = re.sub(r'<div class="editorials[^"]*"[^>]*>.*?</div>', ' ', rest, flags=re.S)
                 text = text_of(rest)
                 text = re.sub(r'^Sec\. [0-9a-z.]+\.\s*', '', text)
+                lines = [line for line in paragraphs(re.split(r'<div class="editorials', rest)[0]) if line]
                 status = 'repealed' if GONE.match(heading) or (not text and GONE.match(line.split(' ', 1)[-1])) else ('live' if text else 'reserved')
                 law = LAW.match(history)
                 yield Section(number=number, heading=heading, text=text, history=history, status=status,
                               url=f'{SITE}/Laws/MCL?objectName=mcl-{number}', title=chapter, title_name=f'{chapter_name} / {act_name}',
-                              act=act_key, enacted=[int(law.group(1))] if law else None)
+                              act=act_key, enacted=[int(law.group(1))] if law else None, lines=lines, path=path_here)
+
+    @staticmethod
+    def division_after(piece: str) -> list[str] | None:
+        """The last division heading in a piece of the page ("Chapter I" / "DEFINITIONS"), which the sections after it are in."""
+        found = re.findall(r'<div class="divisionHeading"[^>]*>\s*<h1[^>]*>(.*?)</h1>\s*(?:<h2[^>]*>(.*?)</h2>)?', piece, re.S)
+        if not found:
+            return None
+        label, name = text_of(found[-1][0]), text_of(found[-1][1])
+        match = re.match(r'^(Chapter|Part|Article|Subchapter|Subpart|Division|Title)\s+(\S+)$', label, re.I)
+        return [match.group(1).title(), match.group(2), title_case(name)] if match else ['Part', '', title_case(label + (' ' + name if name else ''))]
 
 
 ADAPTER = Michigan()

@@ -2,11 +2,13 @@ key: federal-register-81-30819
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sunshine Act Meetings 552b(e)(3). CON TEN TS Items Civil Aeronautics Board........................... 1
+  title: Semiannual Agenda of Rules Scheduled for Review or Development
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 53829-53914
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 81-30819
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-10-30/pdf/FR-1981-10-30.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1981-10-30/pdf/FR-1981-10-30.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-81-31534-again
 file:
   storage_key: federal-register/1981/81-30819.pdf
   checksum: f09b704102ab125fe292d8bfdc86720879611f7227248ffcf612e23b7ee5e478
@@ -36,13 +36,49 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- yurok-tribe-of-the-yurok-reservation
+- hoopa-valley-tribe
+- eastern-band-of-cherokee-indians
+- menominee-indian-tribe-of-wisconsin
+- confederated-tribes-of-siletz-indians-of-oregon
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- the-osage-nation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- cherokee-nation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- torres-martinez-desert-cahuilla-indians
+- navajo-nation
+- hopi-tribe-of-arizona
+- zuni-tribe-of-the-zuni-reservation
+- crow-tribe-of-montana
+- red-lake-band-of-chippewa-indians
+- pribilof-islands-aleut-communities-of-st-paul-and-st-george-islands
+- metlakatla-indian-community-annette-island-reserve
+- native-village-of-karluk
+- miccosukee-tribe-of-indians
+- seminole-tribe-of-florida
+- the-seminole-nation-of-oklahoma
+topics:
+- mining
+- oil-and-gas
+- education
+- enrollment
+subjects:
+- land
+- trust
+- environment
+- government
+- criminal
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CON TEN TS Items Civil Aeronautics Board........................... 1, 46 Fed. Reg. 53,829 (Oct. 30, 1981). Cut from the day''s issue on GovInfo (FR-1981-10-30, pages 193-242 of the scan), kept because it is about Indians or tribes (names Indians or tribes 193 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Agenda of Rules Scheduled for Review or Development, 46 Fed. Reg. 53,829 (Oct. 30, 1981). Cut from the day''s issue on GovInfo (FR-1981-10-30, pages 193-242 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

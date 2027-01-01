@@ -2,11 +2,13 @@ key: federal-register-90-21349
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Filed S - l O - 9 0 ; 3:Q0 p m ) well as further matters which may be added to the agenda by mutual agreement
+  title: Curation of Federally-Owned and Administered Archeological Collections, 36 C.F.R. Part 79
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 37667-37672
+  author:
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 90-21349
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1990-09-12/pdf/FR-1990-09-12.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- historic-preservation
+subjects:
+- culture
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Filed S - l O - 9 0 ; 3:Q0 p m ) well as further matters which may be added to the agenda by mutual agreement, 55 Fed. Reg. 37,667 (Sept. 12, 1990). Cut from the day''s issue on GovInfo (FR-1990-09-12, pages 223-228 of the scan), kept because it is about Indians or tribes (names Indians or tribes 30 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Curation of Federally-Owned and Administered Archeological Collections, 36 C.F.R. Part 79, 55 Fed. Reg. 37,667 (Sept. 12, 1990). Cut from the day''s issue on GovInfo (FR-1990-09-12, pages 223-228 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

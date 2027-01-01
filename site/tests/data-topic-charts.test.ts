@@ -5,8 +5,8 @@
  * page that lists exactly what the bar counts, in a stable order.
  */
 import { describe, expect, it } from 'vitest';
-import { nationName, topicChartRecords, topicCharts, webLink } from '#lib/server/data-topic-charts.ts';
-import { nations } from '#lib/server/content.ts';
+import { governingDocumentsOn, nationName, topicChartRecords, topicCharts, webLink } from '#lib/server/data-topic-charts.ts';
+import { documentHistories, nations } from '#lib/server/content.ts';
 import { SourceUses } from '#lib/server/source-uses.ts';
 
 const charts = topicCharts();
@@ -42,6 +42,14 @@ describe('the topic charts', () => {
 			expect(chart.title, chart.identifier).not.toBe('');
 			expect(chart.bars.length, chart.identifier).toBeGreaterThan(0);
 		}
+	});
+
+	it('counts the constitutions that have a history of their own', () => {
+		const withHistory = new Set(documentHistories().filter((history) => history.kind === 'constitution').flatMap((history) => history.nations ?? []));
+		const counted = chartNamed('governing-documents-by-kind').bars.find((bar) => bar.label === 'Constitution')!.value;
+		expect(counted).toBeGreaterThanOrEqual(withHistory.size);
+		const birchCreek = nations().find((nation) => nation.id === 'birch-creek-tribe')!;
+		expect(governingDocumentsOn(birchCreek).map((document) => document.text)).toContain('1999 constitution');
 	});
 
 	it('leaves out empty bars, and gives each bar its own page under the chart', () => {

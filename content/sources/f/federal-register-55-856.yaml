@@ -2,7 +2,7 @@ key: federal-register-55-856
 kind: federal-register-notice
 citation:
   type: legislation
-  title: '{Muskogee Area Office Redelegation Order 1] Part 2— Authority of Superintendents , Part 86. School Superintendent , and Officers PL . F , SODa ul ickinger uperintendents and there signated CA FO'
+  title: Redelegation of Authority to Commit Insane Indians to State Hospitals
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1955-01-29/pdf/FR-1955-01-29.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-55-866
 file:
   storage_key: federal-register/1955/55-856.pdf
   checksum: 7ffa857fcacdd65057ca7357c1c71621255170291fe59a9deba424c5d5c7f1e1
@@ -38,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: {Muskogee Area Office Redelegation Order 1] Part 2— Authority of Superintendents , Part 86. School Superintendent , and Officers PL . F , SODa ul ickinger uperintendents and there signated CA FO, 20 Fed. Reg. 657 (Jan. 29, 1955). Cut from the day''s issue on GovInfo (FR-1955-01-29, pages 23-23 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Redelegation of Authority to Commit Insane Indians to State Hospitals, 20 Fed. Reg. 657 (Jan. 29, 1955). Cut from the day''s issue on GovInfo (FR-1955-01-29, pages 23-23 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

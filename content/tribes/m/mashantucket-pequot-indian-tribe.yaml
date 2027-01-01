@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Mashantucket Pequot Indian Tribe
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Mashantucket Pequot Tribe of Connecticut
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1983 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -722,7 +730,7 @@ jurisdiction:
   confidence: high
   verification: read-in-full
   locator: Pub. L. 98-134 § 6, 97 Stat. at 855
-  note: The statute's sentence continues "to the maximum extent provided in title IV of such Act." 25 U.S.C. § 1755 is "omitted" from the Code. The text layer of this page prints "title the research V of s u c h Act" so the research stopped the quote earlier.
+  note: 25 U.S.C. § 1755 is omitted from the Code; the text is the Statutes at Large section. Title IV of the 1968 act is codified at 25 U.S.C. §§ 1321-1326.
 - topic: environmental-treatment-as-a-state
   value: clean-air-act-implementation-plan
   detail: EPA has approved the nation for treatment in a similar manner as a state for tribal implementation plan (Clean Air Act § 110).

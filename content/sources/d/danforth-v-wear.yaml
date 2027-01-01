@@ -98,6 +98,11 @@ reading_links:
     access: subscription
     link: https://advance.lexis.com/api/search?q=22%20U.S.%20673
     unchecked: true
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep022/usrep022673/usrep022673.pdf
+  checksum: 69c2f1bd706488589144e43167d565d5363fb5294d7f05567dbfd44b9acebe29
+  media_type: application/pdf
+  bytes: 242953
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -106,10 +111,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 22 U.S. (9 Wheat. 673) 673 (1824). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep022/usrep022673/usrep022673.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1824-019), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: the Indian title / the Indian boundary
+    reason: The report says only that part of the 100,000-acre grant lay within "the Indian boundary" in what became Tennessee; it never names the nation. The case came from West Tennessee, so the land could have been Cherokee or Chickasaw.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

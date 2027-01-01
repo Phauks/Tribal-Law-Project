@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '47'
   page: '6925'
+  author:
+  - literal: Federal Energy Regulatory Commission
   number: FR Doc. 82-4185
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-02-17/pdf/FR-1982-02-17.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1982-02-17/pdf/FR-1982-02-17.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-82-4242
 file:
   storage_key: federal-register/1982/82-4185.pdf
   checksum: 9079636ac07f8a93b27663a9223e4c8dcc6b90cf962aaa31a789cf8f8be2f3b8
@@ -36,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-colville-reservation
+topics:
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Colville Confederated Tribes; Application for Preliminary Permit, 47 Fed. Reg. 6925 (Feb. 17, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-17, pages 121-121 of the scan), kept because it is about Indians or tribes (heading: Colville Confederated Tribes;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Colville Confederated Tribes; Application for Preliminary Permit, 47 Fed. Reg. 6925 (Feb. 17, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-17, pages 121-121 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

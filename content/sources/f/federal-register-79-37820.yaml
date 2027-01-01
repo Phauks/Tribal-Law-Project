@@ -1,0 +1,61 @@
+key: federal-register-79-37820
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Determinations by Jurisdictional Agencies Under the Natural Gas Policy Act of 1978
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 70908-70917
+  author:
+  - literal: Federal Energy Regulatory Commission
+  number: FR Doc. 79-37820
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-12-10/pdf/FR-1979-12-10.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 12
+      - 10
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-12-10/pdf/FR-1979-12-10.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-79-34700-1979-12-10
+file:
+  storage_key: federal-register/1979/79-37820.pdf
+  checksum: 3bc9c56a0b993e88395a1b97e84bcccb264166d90b38ecda37d0cf4aae009383
+  media_type: application/pdf
+  bytes: 2160233
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- jicarilla-apache-nation
+- navajo-nation
+topics:
+- oil-and-gas
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Determinations by Jurisdictional Agencies Under the Natural Gas Policy Act of 1978, 44 Fed. Reg. 70,908 (Dec. 10, 1979). Cut from the day''s issue on GovInfo (FR-1979-12-10, pages 216-225 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-12-10 by script; not compared with the printed page

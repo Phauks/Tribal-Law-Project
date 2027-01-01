@@ -2,11 +2,13 @@ key: federal-register-58-2890
 kind: federal-register-notice
 citation:
   type: legislation
-  title: RULE MAKING (b) “ Minor” means an individual who' has not reached his majority as defined by the laws of the state of his domicile
+  title: Individual Indian Money Accounts, 25 C.F.R. Part 104
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '23'
   page: 2610-2611
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 58-2890
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1958-04-19/pdf/FR-1958-04-19.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- trust
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: RULE MAKING (b) “ Minor” means an individual who'' has not reached his majority as defined by the laws of the state of his domicile, 23 Fed. Reg. 2610 (Apr. 19, 1958). Cut from the day''s issue on GovInfo (FR-1958-04-19, pages 32-33 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Individual Indian Money Accounts, 25 C.F.R. Part 104, 23 Fed. Reg. 2610 (Apr. 19, 1958). Cut from the day''s issue on GovInfo (FR-1958-04-19, pages 32-33 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

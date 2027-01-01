@@ -2,13 +2,13 @@ key: federal-register-88-16902
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Native American Programs; Assistance to Native Hawaiians and Native American Pacific Islanders
+  title: Native American Programs; Assistance to Native Hawaiians and Native American Pacific Islanders; Interim Final Rule Correction, 45 CFR Part 1336
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: '28223'
   author:
-  - literal: U.S. Department of Health and Human Services
+  - literal: U.S. Department of Health and Human Services, Administration for Native Americans
   number: FR Doc. 88-16902
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-07-27/pdf/FR-1988-07-27.pdf
@@ -38,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Native American Programs; Assistance to Native Hawaiians and Native American Pacific Islanders, 53 Fed. Reg. 28,223 (July 27, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-27, pages 55-55 of the scan), kept because it is about Indians or tribes (heading: Native American Programs; Assistance). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Native American Programs; Assistance to Native Hawaiians and Native American Pacific Islanders; Interim Final Rule Correction, 45 CFR Part 1336, 53 Fed. Reg. 28,223 (July 27, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-27, pages 55-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

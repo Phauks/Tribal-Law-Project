@@ -59,7 +59,7 @@ describe('dataCharts (repository data)', () => {
 		'supreme-court-cases-by-vote',
 		'tribal-opinions-by-decade',
 		'opinions-on-dispute-resolution-by-decade',
-		// Federal, state only, not recognized: the order Trevor named them in (Nov. 27, 2026).
+		// Federal, state only, not federally or state recognized: the order Trevor named them in (Nov. 27, 2026).
 		'nations-by-recognition-status'
 	]);
 

@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- dry-creek-rancheria-band-of-pomo-indians
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: dry-creek-rancheria-band-of-pomo-indians
+    named_as: Dry Creek Rancheria
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 3 times; not yet checked.
 access:
   open: true
   pull_from:

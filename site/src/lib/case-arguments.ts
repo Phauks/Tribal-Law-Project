@@ -91,6 +91,36 @@ export function clock(seconds: number): string {
 	return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`;
 }
 
+/** A name under the argument player's time bar, as drawn: where it starts and ends, in pixels from the bar's left edge. */
+export interface TrackLabel {
+	left: number;
+	right: number;
+	/** Gives way to the name after it: "Earlier cases that day" matters less than the first advocate. */
+	yields?: boolean;
+}
+
+/**
+ * Which names under the time bar have room, read left to right. Two that
+ * start close together, such as a short argument and its rebuttal, printed
+ * over each other; the later one is left off, since its argument is still
+ * marked on the bar and listed under Counsel.
+ */
+export function labelsWithRoom(labels: TrackLabel[], gap = 8): boolean[] {
+	const shown = labels.map(() => true);
+	let last = -1;
+	for (const [index, label] of labels.entries()) {
+		if (last >= 0 && label.left < labels[last].right + gap) {
+			if (!labels[last].yields) {
+				shown[index] = false;
+				continue;
+			}
+			shown[last] = false;
+		}
+		last = index;
+	}
+	return shown;
+}
+
 /** Two initials for a person with no picture, first and last name: "Matthew D. McGill" is MM, "D. John Sauer" is DS. */
 export function initials(name: string): string {
 	return name

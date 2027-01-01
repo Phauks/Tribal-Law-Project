@@ -8,6 +8,7 @@
 	and where this site cites it.
 -->
 <script lang="ts">
+	import CitingCases from '#lib/components/CitingCases.svelte';
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import ImpactAccounts from '#lib/components/ImpactAccounts.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
@@ -19,18 +20,28 @@
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import CodeContents from '#lib/components/code/CodeContents.svelte';
 	import CodePager from '#lib/components/code/CodePager.svelte';
+	import StatusTag from '#lib/components/code/StatusTag.svelte';
+	import { nameWithCitation } from '#lib/name-with-citation.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	// An order's trail runs through its collection and the list it was found in, and ends with its number (mockup C2-order).
+	// A law's trail runs through its collection (design/visitor-review); an order's also through the list it was found in, and ends with its number (mockup C2-order).
 	const browsed = $derived(data.browsed);
 	const trail = $derived(
 		browsed
-			? [{ label: browsed.section.label, href: browsed.section.href }, { label: browsed.collection.crumb, href: browsed.collection.path }, ...(browsed.place.focus ? [browsed.place.focus] : [])]
-			: (data.trail ?? [data.kind === 'state-statute' || data.kind === 'state-regulation' || data.kind === 'state-agency-document' ? { label: 'Library', href: '/library' } : { label: 'Federal law', href: '/laws' }])
+			? [{ label: browsed.section.label, href: browsed.section.href }, { label: browsed.collection.crumb, href: browsed.collection.path }, ...(browsed.place?.focus ? [browsed.place.focus] : [])]
+			: (data.trail ?? [data.kind === 'state-statute' || data.kind === 'state-regulation' || data.kind === 'state-agency-document' ? { label: 'State law', href: '/state-law' } : { label: 'Federal law', href: '/laws' }])
 	);
-	const crumb = $derived(browsed ? (/No\. [\w-]+/.exec(data.citation)?.[0] ?? data.name) : data.chapter ? data.name.split('.')[0] : undefined);
+	const crumb = $derived(browsed && data.kind === 'executive-order' ? (/No\. [\w-]+/.exec(data.citation)?.[0] ?? data.name) : data.statute ? data.statute.crumb : data.chapter ? data.name.split('.')[0] : undefined);
+	const relevanceLabels = { core: 'Core', incidental: 'Incidental' } as const;
+
+	const related = $derived(
+		data.essays.length + data.nations.length + data.treatySigners.length + data.enacted.length + data.legislativeHistory.length + (data.otherTreaties?.total ?? 0) + (data.citingCases?.total ?? 0) + data.cessions.length
+	);
+
+	// A date fits beside the place in the list on a phone; a report's number or a title does not.
+	const longPager = $derived([browsed?.place?.previous, browsed?.place?.next].some((neighbor) => (neighbor?.label.length ?? 0) > 16));
 
 	/** Past this many, the nation pages wait behind a summary line. */
 	const longList = 12;
@@ -56,8 +67,8 @@
 {/snippet}
 
 <svelte:head>
-	<title>{data.name} · Laws · Tribal Law Project</title>
-	<meta name="description" content="{data.name}, {data.citation}: what it did, the accounts of its impact and where to read it." />
+	<title>{nameWithCitation(data.name, data.citation)} · Laws · Tribal Law Project</title>
+	<meta name="description" content="{nameWithCitation(data.name, data.citation)}: what it did, the accounts of its impact and where to read it." />
 </svelte:head>
 
 <!-- The land a treaty ceded, drawn under Key facts (Trevor, 2026-11-26, historic maps mockup 7). Key facts' Land ceded row says the same in words. -->
@@ -77,7 +88,58 @@
 	{/if}
 {/snippet}
 
-<InfoPage title={data.name} lead={data.citation} glance={data.glance} panels={data.landCeded ? cededMap : undefined} sources={data.sources} {trail} {crumb} pager={browsed ? pager : undefined} status={data.stub ? stubStatus : undefined}>
+{#if data.statute}
+	<!-- A state statute placed in its code (src/lib/server/state-codes.ts; design/state-statute-outline, approved Dec. 18, 2026): the layout of a Title 25 section's page. -->
+	{@const statute = data.statute}
+	<InfoPage title={data.name} sources={data.sources} {trail} {crumb}>
+		<p class="section-lead">
+			<span>{data.citation}</span>
+			<StatusTag status={statute.status} />
+			{#if statute.relevance}<span class="relevance-tag relevance-{statute.relevance}">Indian law: {relevanceLabels[statute.relevance]}</span>{/if}
+		</p>
+		<p class="placed muted">In {#each statute.placed as level, index (level.link)}{#if index > 0}{' › '}{/if}<a href={level.link}>{level.label}</a>{/each}</p>
+
+		<CodePager previous={statute.previous} next={statute.next} look="line" />
+
+		<RecordBoxSections sections={data.boxSections} />
+		<ImpactAccounts accounts={data.accounts} />
+
+		<DocumentText file={data.text} identifier="law-text" name={data.name} citation={data.citation} subsections references={data.statute.references} />
+
+		{#if data.readingHtml}
+			<Collapsible heading="Where to read it" identifier="where-to-read" count={data.readingCount}>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from the law's own record -->
+				<p class="law-reading">{@html data.readingHtml}</p>
+			</Collapsible>
+		{/if}
+
+		{#if data.essays.length + data.nations.length > 0}
+			<Collapsible heading="On this site" identifier="on-this-site" count={data.essays.length + data.nations.length}>
+				<dl class="summary-list">
+					{#if data.nations.length > 0}
+						<div>
+							<dt>Nation pages</dt>
+							<dd>{@render nationList()}</dd>
+						</div>
+					{/if}
+					{#if data.essays.length > 0}
+						<div>
+							<dt>Essays</dt>
+							<dd>
+								{#each data.essays as essay (essay.link)}
+									<p><a href={essay.link}>{essay.title}</a>{#if essay.where}<span class="muted">&nbsp;› {essay.where}</span>{/if}</p>
+								{/each}
+							</dd>
+						</div>
+					{/if}
+				</dl>
+			</Collapsible>
+		{/if}
+
+		<CodePager previous={statute.previous} next={statute.next} />
+	</InfoPage>
+{:else}
+<InfoPage title={data.name} lead={data.citation} glance={data.glance} panels={data.landCeded ? cededMap : undefined} sources={data.sources} {trail} {crumb} pager={browsed?.place ? pager : undefined} status={data.stub ? stubStatus : undefined}>
 	{#if data.fullTitle}<p class="full-title muted">{data.fullTitle}</p>{/if}
 
 	{#if data.chapter}
@@ -100,35 +162,9 @@
 	<!-- The copy of the text this site keeps, in the one card every document page shows (DocumentText.svelte); "None Identified" without one. -->
 	<DocumentText file={data.text} identifier="law-text" name={data.name} citation={data.citation} signers={data.signers} />
 
-	{#if data.readingHtml}
-		<Collapsible heading="Where to read it" identifier="where-to-read" count={data.readingCount}>
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from the law's own record -->
-			<p class="law-reading">{@html data.readingHtml}</p>
-		</Collapsible>
-	{/if}
-
-	{#if data.sections}
-		<Collapsible heading="Sections" identifier="sections" count={data.sections.inForce.length}>
-			<dl class="summary-list section-list">
-				{#each data.sections.inForce as section (section.anchor)}
-					{@render sectionRow(section)}
-				{/each}
-			</dl>
-			{#if data.sections.notInForce.length > 0}
-				<details class="sections-gone">
-					<summary>{data.sections.notInForce.length.toLocaleString('en-US')} repealed, transferred or omitted</summary>
-					<dl class="summary-list section-list">
-						{#each data.sections.notInForce as section (section.anchor)}
-							{@render sectionRow(section)}
-						{/each}
-					</dl>
-				</details>
-			{/if}
-		</Collapsible>
-	{/if}
-
-	{#if data.essays.length + data.nations.length + data.treatySigners.length + data.enacted.length + data.legislativeHistory.length > 0}
-		<Collapsible heading="On this site" identifier="on-this-site" count={data.essays.length + data.nations.length + data.treatySigners.length + data.enacted.length + data.legislativeHistory.length}>
+	<!-- What else this site has on the law, right after its text (design/visitor-review). -->
+	{#if related > 0}
+		<Collapsible heading="On this site" identifier="on-this-site" count={related}>
 			<dl class="summary-list">
 				{#if data.enacted.length > 0}
 					<div>
@@ -170,12 +206,24 @@
 						</dd>
 					</div>
 				{/if}
-				{#if data.essays.length > 0}
+				{#if data.otherTreaties}
 					<div>
-						<dt>Essays</dt>
+						<dt>Other treaties</dt>
 						<dd>
-							{#each data.essays as essay (essay.link)}
-								<p><a href={essay.link}>{essay.title}</a>{#if essay.where}<span class="muted">&nbsp;› {essay.where}</span>{/if}</p>
+							{#each data.otherTreaties.treaties as treaty (treaty.link)}
+								<p><a href={treaty.link}>{treaty.name}</a></p>
+							{/each}
+							{#if data.otherTreaties.list}<p><a href={data.otherTreaties.list}>{(data.otherTreaties.total - data.otherTreaties.treaties.length).toLocaleString('en-US')} more</a></p>{/if}
+						</dd>
+					</div>
+				{/if}
+				{#if data.citingCases}<CitingCases citing={data.citingCases} />{/if}
+				{#if data.cessions.length > 0}
+					<div>
+						<dt>Land ceded</dt>
+						<dd>
+							{#each data.cessions as cession (cession.link)}
+								<p><a href={cession.link}>{cession.name}</a></p>
 							{/each}
 						</dd>
 					</div>
@@ -190,20 +238,58 @@
 						</dd>
 					</div>
 				{/if}
+				{#if data.essays.length > 0}
+					<div>
+						<dt>Essays</dt>
+						<dd>
+							{#each data.essays as essay (essay.link)}
+								<p><a href={essay.link}>{essay.title}</a>{#if essay.where}<span class="muted">&nbsp;› {essay.where}</span>{/if}</p>
+							{/each}
+						</dd>
+					</div>
+				{/if}
 			</dl>
+		</Collapsible>
+	{/if}
+
+	{#if data.readingHtml}
+		<Collapsible heading="Where to read it" identifier="where-to-read" count={data.readingCount}>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from the law's own record -->
+			<p class="law-reading">{@html data.readingHtml}</p>
+		</Collapsible>
+	{/if}
+
+	{#if data.sections}
+		<Collapsible heading="Sections" identifier="sections" count={data.sections.inForce.length}>
+			<dl class="summary-list section-list">
+				{#each data.sections.inForce as section (section.anchor)}
+					{@render sectionRow(section)}
+				{/each}
+			</dl>
+			{#if data.sections.notInForce.length > 0}
+				<details class="sections-gone">
+					<summary>{data.sections.notInForce.length.toLocaleString('en-US')} repealed, transferred or omitted</summary>
+					<dl class="summary-list section-list">
+						{#each data.sections.notInForce as section (section.anchor)}
+							{@render sectionRow(section)}
+						{/each}
+					</dl>
+				</details>
+			{/if}
 		</Collapsible>
 	{/if}
 
 	{#if data.chapter}<CodePager previous={data.chapter.previous} next={data.chapter.next} />{/if}
 </InfoPage>
+{/if}
 
-<!-- The orders before and after this one in its list, and its place there (mockup C2-order). -->
+<!-- The laws before and after this one in its list, and its place there (mockup C2-order; design/visitor-review). -->
 {#snippet pager()}
-	{#if browsed}
-		<nav class="pager no-print" aria-label="{browsed.place.label}: previous and next">
-			<span class="pager-side">{#if browsed.place.previous}<a href={browsed.place.previous.href} rel="prev"><ChevronLeft size={16} aria-hidden="true" /><span class="visually-hidden">Previous: </span>{browsed.place.previous.label}</a>{/if}</span>
+	{#if browsed?.place}
+		<nav class="pager no-print" class:long={longPager} aria-label="{browsed.place.label}: previous and next">
+			<span class="pager-side">{#if browsed.place.previous}<a href={browsed.place.previous.href} rel="prev"><ChevronLeft size={16} aria-hidden="true" /><span><span class="visually-hidden">Previous: </span>{browsed.place.previous.label}</span></a>{/if}</span>
 			<span class="pager-place">{browsed.place.position.toLocaleString('en-US')} of {browsed.place.total.toLocaleString('en-US')} · {browsed.place.label}</span>
-			<span class="pager-side next">{#if browsed.place.next}<a href={browsed.place.next.href} rel="next"><span class="visually-hidden">Next: </span>{browsed.place.next.label}<ChevronRight size={16} aria-hidden="true" /></a>{/if}</span>
+			<span class="pager-side next">{#if browsed.place.next}<a href={browsed.place.next.href} rel="next"><span><span class="visually-hidden">Next: </span>{browsed.place.next.label}</span><ChevronRight size={16} aria-hidden="true" /></a>{/if}</span>
 		</nav>
 	{/if}
 {/snippet}
@@ -223,6 +309,41 @@
 
 	.full-title {
 		margin-top: 0;
+	}
+
+	/* A state statute's lead: its citation, status and how it bears on Native nations (as a Title 25 section's page leads). */
+	.section-lead {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.75rem;
+		margin: 0.25rem 0 0.35rem;
+		color: var(--color-ink-muted);
+		font-size: 1.1rem;
+	}
+
+	.relevance-tag {
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid var(--color-control-border);
+		border-radius: 999px;
+		padding: 0.05rem 0.45rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.relevance-core {
+		border-color: var(--color-action);
+		color: var(--color-action);
+	}
+
+	.placed {
+		margin: 0 0 0.75rem;
+	}
+
+	.placed a {
+		color: inherit;
 	}
 
 	.chapter-counts {
@@ -270,6 +391,32 @@
 		align-items: center;
 		gap: var(--space-1);
 		white-space: nowrap;
+	}
+
+	/* A neighbor of the same date is named by its number or title, which wraps, and on a phone sits under the place. */
+	.pager.long {
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	}
+
+	.pager.long a {
+		white-space: normal;
+	}
+
+	@media (max-width: 40rem) {
+		.pager.long {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: start;
+			row-gap: var(--space-2);
+		}
+
+		.pager.long .pager-place {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+	}
+
+	.pager :global(svg) {
+		flex: none;
 	}
 
 	.pager-place {

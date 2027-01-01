@@ -2,6 +2,7 @@
 	// Order a printed copy (docs/book-orders.md). The page is built ahead of time; prices and orders go to the
 	// Worker (/book/quote, /book/order), which answers only once ordering is
 	// open. Until then the reader sees an estimate from Lulu's calculator.
+	import { onMount } from 'svelte';
 	import {
 		bindingChoices,
 		bookSizes,
@@ -23,6 +24,7 @@
 	import type { GiftChoice } from '#lib/checkout-gift.ts';
 	import CheckoutGift from '#lib/components/CheckoutGift.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
+	import { notYetAvailable, orderingIsOpen } from '#lib/store.ts';
 
 	/** Until the first edition exists, estimates use this page count. */
 	const estimatePages = 300;
@@ -48,6 +50,11 @@
 	let problem = $state('');
 	let closedReason = $state('');
 	let busy = $state(false);
+
+	// Say so before the reader fills in an address, not after.
+	onMount(async () => {
+		if (!(await orderingIsOpen())) closedReason = notYetAvailable;
+	});
 
 	const estimate = $derived(estimatedPrintCost(choice, estimatePages));
 	const bookstore = $derived(soldInBookstores(choice));
@@ -102,14 +109,13 @@
 
 <svelte:head>
 	<title>Order a printed copy · Tribal Law Project</title>
+	<meta name="description" content="Order a printed copy of the book, with a choice of size, binding, paper and ink." />
 </svelte:head>
 
 <div class="reading">
 	<h1>Order a printed copy</h1>
 	<p class="lead">
-		Everything in the book is free on this website. If you want it on paper, Lulu prints a copy when you
-		order it and mails it to you. You pay what Lulu charges for printing, shipping and tax, plus the card
-		fee.
+		If you want the book on paper, Lulu prints a copy when you order it and mails it to you. You pay what Lulu charges for printing, shipping and tax, plus the card fee.
 	</p>
 
 	{#if closedReason}
@@ -176,7 +182,7 @@
 			<div class="field"><label for="ship-country">Country (two letters)</label><input id="ship-country" class="short" type="text" autocomplete="country" maxlength="2" bind:value={address.countryCode} /></div>
 			<div class="field"><label for="ship-state">State or province</label><input id="ship-state" class="short" type="text" autocomplete="address-level1" bind:value={address.stateCode} /></div>
 			<div class="field"><label for="ship-postcode">Postal code</label><input id="ship-postcode" class="short" type="text" autocomplete="postal-code" bind:value={address.postcode} /></div>
-			<p><button class="button button-quiet" type="button" onclick={getPrice} disabled={busy}>See prices and shipping speeds</button></p>
+			<p><button class="button button-quiet" type="button" onclick={getPrice} disabled={busy || !!closedReason}>See prices and shipping speeds</button></p>
 
 			{#if quote}
 				<fieldset class="speeds">

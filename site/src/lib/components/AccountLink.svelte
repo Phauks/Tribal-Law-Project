@@ -25,7 +25,7 @@
 	// account, so people can sign in without leaving the page they are
 	// reading; signing in brings them back to it (Trevor, Nov. 23, 2026). The
 	// panel is a native popover, so it sits above everything, closes with
-	// Escape or a click outside, and on phones covers the More panel it was
+	// Escape or a click outside, and on phones covers the More menu it was
 	// opened from. Without scripts, and on the sign-in pages themselves, the
 	// button stays a link to /sign-in.
 	import { onMount, tick } from 'svelte';
@@ -199,7 +199,7 @@
 	<div class="account" {@attach closeWhenLeft(() => open, () => (open = false))} onkeydown={closeOnEscape}>
 		<button
 			bind:this={button}
-			class="icon-button account-button"
+			class="icon-button masthead-button account-button"
 			type="button"
 			aria-expanded={open}
 			aria-controls="account-links"
@@ -207,7 +207,8 @@
 			title="Your account"
 			onclick={() => (open = !open)}
 		>
-			<UserRound size={24} />
+			<UserRound size={20} strokeWidth={1.75} />
+			<span class="masthead-button-name" aria-hidden="true">Your account</span>
 		</button>
 		<div id="account-links" class="account-menu" hidden={!open}>
 			<div class="sheet-head">
@@ -254,7 +255,7 @@
 {:else if mounted && !onSignInPage}
 	<button
 		bind:this={signInButton}
-		class="account-link"
+		class="masthead-button account-link"
 		type="button"
 		popovertarget="sign-in-panel"
 		onpointerenter={askForOptions}
@@ -291,7 +292,7 @@
 		{/if}
 	</div>
 {:else}
-	<a class="account-link" href="/sign-in" data-sveltekit-reload>
+	<a class="masthead-button account-link" href="/sign-in" data-sveltekit-reload>
 		<LogIn size={20} strokeWidth={1.75} />
 		Sign in
 	</a>
@@ -304,7 +305,7 @@
 		gap: var(--space-2);
 		min-height: var(--layout-target-minimum);
 		padding: 0 var(--space-3);
-		border: 1px solid var(--color-band-text);
+		border: 0;
 		border-radius: var(--radius-control);
 		color: var(--color-band-text);
 		font-weight: var(--font-weight-semibold);
@@ -382,7 +383,7 @@
 		color: var(--color-ink-muted);
 	}
 
-	/* Phones: under the one-row masthead, across the screen, over the More panel. */
+	/* Phones: under the one-row masthead, across the screen, over the More menu. */
 	@media (max-width: 40rem) {
 		.sign-in-panel {
 			inset: 3.5rem var(--space-2) auto;
@@ -391,10 +392,9 @@
 		}
 	}
 
+	/* The same faint fill as the icon buttons beside it. */
 	.account-link:hover {
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.18em;
+		background: color-mix(in srgb, currentColor 14%, transparent);
 	}
 
 	.account {

@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Turtle Mountain Band of Chippewa Indians of North Dakota and the State of North
     Dakota under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Turtle Mountain Band of Chippewa
-  Indians of North Dakota and the State of North Dakota as of Nov. 21, 2026: 1 original, 2 amendments and 2 replacements.
-  The order, the kind of each event and which version is in effect are inferred from the list (project analysis);
-  clause summaries and comparisons are a small model''s reading of excerpts.'
+  Indians of North Dakota and the State of North Dakota as of Nov. 21, 2026: 1 original, 1 amendment, 2 replacements
+  and 1 restatement. The order, the kind of each event and which version is in effect are inferred from the list
+  (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1992-original
   label: 1992 compact
   event: original
   status: superseded
   dates:
+    approved: '1992-11-27'
     listed: '1992-12-03'
   approval:
     authority: secretary-of-the-interior
@@ -53,13 +54,14 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1993-07-14'
     listed: '1993-07-29'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-nd-turtle-mountain-band-of-chippewa-indians-of-north-dakota-1993-07-29
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_1993.07.29_turtle_mountain_band_of_chippewa_indians_tribal_state_gaming_compact.pdf
     sha256: 6331755ffcd44db70f116b2c531b5d6dfcc427c8dac66af160765482e2bc6d78
@@ -94,6 +96,7 @@ versions:
   - 1992-original
   - 1993-amendment
   dates:
+    approved: '1999-10-25'
     listed: '1999-11-12'
     published: '1999-11-12'
   approval:
@@ -152,10 +155,11 @@ versions:
 - id: 2013-replacement
   label: 2013 compact
   event: replacement
-  status: in-effect
+  status: superseded
   supersedes:
   - 1999-replacement
   dates:
+    approved: '2013-03-11'
     listed: '2013-03-21'
     published: '2013-03-21'
   approval:
@@ -209,12 +213,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2022-amendment
-  label: 2022 amendment
-  event: amendment
+  label: 2022 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2013-replacement
   dates:
+    approved: '2022-12-13'
     listed: '2022-12-19'
     published: '2022-12-19'
   approval:
@@ -224,7 +229,7 @@ versions:
     locator: 87 Fed. Reg. 77633 (Dec. 19, 2022)
   source: compact-nd-turtle-mountain-band-of-chippewa-indians-of-north-dakota-2022-12-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_2022.12.19_turtle_mountain_band_of_chippewa_tribal_state_gaming_compact.pdf
     sha256: c934e38bd7e19374cbb9325521092788471eb904a5ff012a16636c9fcdf9e189

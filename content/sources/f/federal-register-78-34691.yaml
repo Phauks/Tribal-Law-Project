@@ -2,11 +2,13 @@ key: federal-register-78-34691
 kind: federal-register-notice
 citation:
   type: legislation
-  title: DECISION -N O TIC E Correction
+  title: Proposed Planning, Programming, and Budgeting Regulations, Subpart 1601 (Planning), 43 C.F.R. Part 1600
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 58701-58774
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 78-34691
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-12-15/pdf/FR-1978-12-15.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1978-12-15/pdf/FR-1978-12-15.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-78-34913
 file:
   storage_key: federal-register/1978/78-34691.pdf
   checksum: 6be3607389772dfa305fdfe9820063f6c0deebed691e1da59d5696dc597cf1ce
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- tribal-government
+subjects:
+- land
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: DECISION -N O TIC E Correction, 43 Fed. Reg. 58,701 (Dec. 15, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-15, pages 179-242 of the scan), kept because it is about Indians or tribes (names Indians or tribes 255 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proposed Planning, Programming, and Budgeting Regulations, Subpart 1601 (Planning), 43 C.F.R. Part 1600, 43 Fed. Reg. 58,701 (Dec. 15, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-15, pages 179-242 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -51,3 +57,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1978-12-15 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250207014505/https://www.govinfo.gov/content/pkg/FR-1978-12-15/pdf/FR-1978-12-15.pdf
+  captured: '2025-02-07'

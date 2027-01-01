@@ -562,14 +562,14 @@ governing_documents:
   as_of: '1937'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
 - kind: court-rules
-  title: Probate Procedural Court Rules-Estates
+  title: Court Procedural Rules, Probate of Estates
   link: https://www.sagchip.org/tribalcourt/CourtRules/Procedural%20Rules%20Probate%20of%20Estates-5%20pages.pdf
   source: saginaw-chippewa-indian-tribe-of-michigan-probate-procedural-court-rules-estates-fcce70ca
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (64 titles and ordinances on the nation's website)
   link: https://www.sagchip.org/tribalcourt/ordinances.htm
@@ -623,16 +623,18 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-11-30'
     locator: result page 16 (?page=16), row 24
     note: 'Listed as: "Saginaw Chippewa Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Saginaw Chippewa Indian Tribe of Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_saginaw_chippewa_indian_tribe_tribal_state_gaming_compact.pdf.'
+      column: "Saginaw Chippewa Indian Tribe of Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_saginaw_chippewa_indian_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-saginaw-chippewa-indian-tribe-of-michiga-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules
@@ -846,6 +848,45 @@ treaties:
   verification: inferred
   locator: p. 868 (Treaty with the Chippewa of Saginaw, Swan Creek, and Black River, 1864; Kappler header "Oct. 18, 1864. | 14 Stats., 637. | Ratified May 22, 1866. | Proclaimed Aug. 16, 1866.")
   note: The nation is one successor of the party the treaty names; band-level attribution was not determined. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Saginaw Chippewa Indian Tribe includes the Swan Creek and Black River bands (Isabella Reservation, 1855/1864 treaties) The page is the treaty's first page as the Oklahoma State University database's address gives it.
+- title: Treaty with the Wyandot, etc., 1805
+  signed: '1805-07-04'
+  statutes_at_large: 7 Stat. 87
+  kappler:
+    volume: 2
+    page: 77
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-wyandot-etc-1805-0077
+  signatory: Chipawa
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 77 (Treaty with the Wyandot, etc., 1805; Kappler header "July 4, 1805. | 7 Stat., 87. | Proclamation, Apr. 24, 1806.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. No band is named, but signers such as Little Bear, Big Cloud and Tonguish signed again for the Chippewa at Detroit in 1807, where the reserves lay near Lake St. Clair and the Detroit River. The Swan Creek and Black River bands of that country are part of the Saginaw Chippewa Indian Tribe. No person has checked the match.
+- title: Treaty with the Wyandot, etc., 1815
+  signed: '1815-09-08'
+  statutes_at_large: 7 Stat. 131
+  kappler:
+    volume: 2
+    page: 117
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-wyandot-etc-1815-0117
+  signatory: Chippewa
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 117 (Treaty with the Wyandot, etc., 1815; Kappler header "Sept. 8, 1815. | 7 Stat., 131. | Ratified Dec. 26, 1815.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The treaty covers tribes living in Ohio, Indiana and Michigan Territory. No band is named; signers such as Big Cloud belong to the Lake St. Clair and Saginaw country. No person has checked the match.
+- title: Treaty with the Wyandot, etc., 1817
+  signed: '1817-09-29'
+  statutes_at_large: 7 Stat. 160
+  kappler:
+    volume: 2
+    page: 145
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-wyandot-etc-1817-0145
+  signatory: Chippeway
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 145 (Treaty with the Wyandot, etc., 1817; Kappler header "Sept. 29, 1817. | 7 Stat., 160. | Proclamation, Jan. 4, 1819. | Supplementary treaty, post, p. 162.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. No band is named; the annuity was to be paid at Detroit, and the Chippewa of that country are part of the Saginaw Chippewa Indian Tribe. No person has checked the match.
 memberships:
 - organization: Midwest Alliance of Sovereign Tribes
   source: midwest-alliance-of-sovereign-tribes-member-tribes

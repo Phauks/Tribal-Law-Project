@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 224 U.S. 640 (1912). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep224/usrep224640/usrep224640.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-238), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, land]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 641). The Cherokee Nation also filed a brief as a friend of the court.
+  not_linked:
+  - named_as: Chickasaw legislature
+    reason: Named only because it too had asked Congress to enroll newborn children.
+  - named_as: Choctaw, Chickasaw and Creek tribes
+    reason: Named only in the quoted text of the 1906 act.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

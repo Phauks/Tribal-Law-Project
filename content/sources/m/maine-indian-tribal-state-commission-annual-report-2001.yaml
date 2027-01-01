@@ -45,3 +45,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219080624/https://cdn.prod.website-files.com/62ad0eddf1d2a26a6dd9e04e/632a978bdbe986be1306f389_2001-%2BYear%2Bin%2BReview.pdf
+  captured: '2026-12-19'

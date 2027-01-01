@@ -219,15 +219,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 563 U.S. 307 (2011). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/563bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2010-041), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [trust, jurisdiction]
 tribes:
 - tohono-oodham-nation-of-arizona
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: tohono-oodham-nation-of-arizona
     named_as: Tohono O'odham Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 309). Respondent; it filed both lawsuits.
+  not_linked:
+  - named_as: Klamath and Modoc Tribes; Eastern Shawnee Tribe of Oklahoma
+    reason: Named only in the titles of cited cases (p. 324 n. 5).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

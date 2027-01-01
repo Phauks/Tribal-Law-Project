@@ -32,9 +32,28 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- ute-mountain-ute-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by the script from the caption; not yet checked.
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by the script from the caption; not yet checked.
+  - nation: ute-mountain-ute-tribe
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by the script from the caption; not yet checked.
 jurisdictions:
 - level: federal
 topics:

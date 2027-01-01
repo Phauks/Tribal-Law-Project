@@ -110,6 +110,10 @@ class Wisconsin(State):
                    'Oneida Street', 'Stockbridge, town of', 'town of Stockbridge', 'village of Stockbridge', 'Lac du Flambeau, town of',
                    'town of Lac du Flambeau', 'Bad River watershed', 'Red Cliff, town of', 'Indian Creek', 'Indian Lake')
     WORKERS = 4
+    REFERENCE = (r'\bs(?:s)?\. (\d+\.\d+[a-z]?)\b', SITE + '/document/statutes/{number}')
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -149,6 +153,12 @@ class Wisconsin(State):
                 name = ' '.join(part.strip() for part in lines[index + 1:index + 3] if part.strip() and part.strip() == part.strip().upper()
                                 and not ENTRY.match(part.strip()) and 'SUBCHAPTER' not in part)
                 break
+        if not name:
+            # A long name can straddle the page's two columns: read it from the page as printed, before the columns are taken apart.
+            printed = text.split('\f', 1)[0].split('\n')
+            at = next((index for index, line in enumerate(printed) if re.fullmatch(rf'\s*CHAPTER {re.escape(chapter.upper())}\s*', line)), None)
+            if at is not None:
+                name = next((line.strip() for line in printed[at + 1:at + 3] if line.strip() and line.strip() == line.strip().upper()), '')
         title_name = f'Chapter {chapter}' + (f', {title_case(name)}' if name else '')
         # Every section's number and catchline are printed first in the chapter's contents and again where the section starts. The contents
         # can run in two columns beside the first sections, so a number's first printing is taken for its contents line and any later
@@ -212,20 +222,60 @@ class Wisconsin(State):
                     continue
                 body.append(line)
             body = [line for line in body if line is not None]
+            # A section with no history line runs on to the next subchapter's heading: leave the heading out.
+            while body and (not body[-1].strip() or capitals(body[-1])):
+                body.pop()
             full = join(body)
             heading = contents[number].rstrip('.').strip()
             # Take the number and catchline off the front of the text, word by word.
             pattern = r'\s*-?\s*'.join(re.escape(char) for char in re.sub(r'\s+', '', f'{number}{contents[number]}'))
             match = re.match(pattern, full)
             section_text = full[match.end():].strip() if match else full[len(number):].strip()
+            # Paragraphs as printed: each subsection's first line is indented, its later lines sit at the column's margin.
+            blocks: list[list[str]] = []
+            for line in body:
+                if not line.strip():
+                    continue
+                if not blocks or line.startswith('  '):
+                    blocks.append([line])
+                else:
+                    blocks[-1].append(line)
+            paragraphs = [join(block) for block in blocks]
+            if paragraphs:
+                first = re.match(pattern, paragraphs[0])
+                paragraphs[0] = paragraphs[0][first.end():].strip() if first else paragraphs[0][len(number):].strip()
+            paragraphs = [paragraph for paragraph in paragraphs if paragraph]
             best = chosen.get(number)
             if best is None or (bool(history), len(section_text)) > (bool(best[2]), len(best[1])):
-                chosen[number] = (index, section_text, join(history))
-        for number, (index, section_text, history) in sorted(chosen.items(), key=lambda item: item[1][0]):
+                chosen[number] = (index, section_text, join(history), paragraphs)
+        # The subchapters' headings where the text prints them: "SUBCHAPTER I" over its name in capitals.
+        divisions = []
+        for index, line in enumerate(lines):
+            found = re.fullmatch(r'\s*SUBCHAPTER ([IVXLC]+)\s*', line)
+            if found and index not in listed:
+                following = [lines[k].strip() for k in range(index + 1, min(index + 6, len(lines))) if lines[k].strip()]
+                called = ' '.join(part for part in following[:2] if capitals(part) and not part.startswith('SUBCHAPTER'))
+                divisions.append((index, ['Subchapter', found.group(1), title_case(called)]))
+        # The first subchapter's heading in the text is printed beside the contents and goes out with them: the sections before the next
+        # heading are in the first subchapter the contents name.
+        first_division = None
+        for index in sorted(listed):
+            found = re.fullmatch(r'SUBCHAPTER ([IVXLC]+)', lines[index].strip())
+            if found:
+                following = [lines[k].strip() for k in range(index + 1, min(index + 6, len(lines))) if lines[k].strip()]
+                called = ' '.join(part for part in following[:2] if capitals(part) and not part.startswith('SUBCHAPTER') and not ENTRY.match(part))
+                first_division = ['Subchapter', found.group(1), title_case(called)]
+                break
+        if divisions and divisions[0][1][1] == (first_division or [''] * 2)[1]:
+            first_division = None
+        outline = ['Chapter', chapter, title_case(name)] if name else ['Chapter', chapter, '']
+        for number, (index, section_text, history, paragraphs) in sorted(chosen.items(), key=lambda item: item[1][0]):
+            division = next((level for at, level in reversed(divisions) if at < index), first_division)
             heading = contents[number].rstrip('.').strip()
             status = 'repealed' if re.match(r'^(?:\[?Repealed|Renumbered)', section_text) and len(section_text) < 300 else 'live'
             yield Section(number=number, heading=heading, text=section_text, url=f'{SITE}/document/statutes/{number}', title=chapter,
-                          title_name=title_name, history=history, status=status)
+                          title_name=title_name, history=history, status=status, lines=paragraphs,
+                          path=[outline] + ([division] if division else []))
 
 
 ADAPTER = Wisconsin()

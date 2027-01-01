@@ -101,6 +101,11 @@ reading_links:
     access: subscription
     link: https://advance.lexis.com/api/search?q=161%20U.S.%2072
     unchecked: true
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep161/usrep161072/usrep161072.pdf
+  checksum: 135e896a8b00f4ba29c817979a358f0e55200e8425b58d07eecde8539d610730
+  media_type: application/pdf
+  bytes: 479494
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -111,10 +116,15 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 161 U.S. 72 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep161/usrep161072/usrep161072.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-113), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Comanche and Kiowa
+    reason: The earlier depredation judgment was entered against the United States and the two tribes, but this case is only about the attorney's fee and decides nothing about them.
+  - named_as: Western Cherokees
+    reason: Named only in the account of Kendall v. United States.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

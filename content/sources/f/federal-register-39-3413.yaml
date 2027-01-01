@@ -1,0 +1,62 @@
+key: federal-register-39-3413
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Modification and Order Establishing Grazing District No. 7 in the State of New Mexico
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '4'
+  page: '3965'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 39-3413
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1939-09-19/pdf/FR-1939-09-19.pdf
+  issued:
+    date-parts:
+    - - 1939
+      - 9
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1939-09-19/pdf/FR-1939-09-19.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-39-3412
+file:
+  storage_key: federal-register/1939/39-3413.pdf
+  checksum: 01cada79ab80ad4ada52597b15ab5f62b91e7f2519f98e61a619b6127b9defb2
+  media_type: application/pdf
+  bytes: 325158
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- navajo-nation
+topics:
+- grazing
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Modification and Order Establishing Grazing District No. 7 in the State of New Mexico, 4 Fed. Reg. 3965 (Sept. 19, 1939). Cut from the day''s issue on GovInfo (FR-1939-09-19, pages 11-11 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1939-09-19 by script; not compared with the printed page

@@ -18,6 +18,13 @@ names:
     as_of: '1994'
     note: 'Homepage: ''were first recorded as the Wisconsin Winnebago Tribe. This name was given to them
       by early European explorers. In 1994 . . . the nation reclaimed their original name: Ho-Chunk''.'
+  - name: Wisconsin Winnebago Indian Tribe of Wisconsin
+    source: bia-recognized-entities-1993
+    confidence: high
+    verification: bulk-import
+    as_of: '1993-10-21'
+    locator: 58 Fed. Reg. 54368
+    note: An earlier name, printed in the federal lists from 1980 to 1993.
   official_source: bia-recognized-entities-2026
 recognition:
 - type: federal
@@ -755,7 +762,6 @@ gaming:
   compacts:
   - state: WI
     status: deemed-approved
-    approved: '2025-01-08'
     federal_register_citation: 90 FR 1539
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -765,11 +771,12 @@ gaming:
     note: 'Listed as: "Ho-Chunk Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Ho-Chunk Nation of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2025.01.08_ho-chunk_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2025/01/08/2025-00121/indian-gaming-approval-by-operation-of-law-tribal-state-class-iii-gaming-compact-amendment-between.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Jan. 7, 2025. (source compact-wi-ho-chunk-nation-of-wisconsin-2025-01-08)'
   - state: WI
     status: deemed-approved
-    approved: '2003-07-03'
     federal_register_citation: 68 FR 39964
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -779,21 +786,24 @@ gaming:
     note: 'Listed as: "Ho-Chunk Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Ho-Chunk Nation of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.07.03%20Ho%20Chunk%20Nation%20Gaming%20Compact.DEEMED%20APPROVED.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/07/03/03-16824/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 15, 2003. (source compact-wi-ho-chunk-nation-of-wisconsin-2003-07-03)'
   - state: WI
     status: approved
-    approved: '1992-08-05'
+    approved: '1992-07-30'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-08-05'
     locator: result page 45 (?page=45), row 19
     note: 'Listed as: "Ho-Chunk Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Ho-Chunk
-      Nation of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.08.05%20Wisconsin%20Winnebago%20Tribe%20Gaming%20Compact%201992.pdf.'
+      Nation of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.08.05%20Wisconsin%20Winnebago%20Tribe%20Gaming%20Compact%201992.pdf.
+      What the document shows: The Interior Department approved it on July 30, 1992. (source compact-wi-ho-chunk-nation-of-wisconsin-1992-08-05)'
   - state: WI
     status: approved
-    approved: '2008-12-12'
+    approved: '2008-11-05'
     federal_register_citation: 73 FR 75764
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -803,11 +813,12 @@ gaming:
     note: 'Listed as: "Ho-Chunk Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Ho-Chunk
       Nation of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.12.12_ho_chunk_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2008/12/12/E8-29420/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 5, 2008. (source compact-wi-ho-chunk-nation-of-wisconsin-2008-12-12)'
   - state: WI
     status: approved
-    approved: '1999-02-01'
+    approved: '1999-01-22'
     federal_register_citation: 64 FR 4890
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -816,9 +827,10 @@ gaming:
     locator: result page 45 (?page=45), row 21
     note: 'Listed as: "Ho-Chunk Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Ho-Chunk
       Nation of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.02.01%20Ho%20Chunk%20Nation%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/02/01/99-2278/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1999/02/01/99-2278/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 22, 1999. (source compact-wi-ho-chunk-nation-of-wisconsin-1999-02-01)'
   - state: WI
     status: deemed-approved
     dispute_resolution_summary: After a written notice of violation the parties meet and confer, and a
@@ -928,8 +940,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Wisconsin"
-  note: Statute is primary; nation matched to Wisconsin by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Wisconsin by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -944,13 +955,13 @@ jurisdiction:
     level unchanged because the name was not matched word for word in machine-read text.'
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
+  detail: 'Minnesota is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Minnesota except the Red Lake Reservation. Applies to the nation''s Indian country within Minnesota; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Minnesota"
-  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. Cited jointly with us-code-title-28-section-1360. Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
+  note: Statute is primary; nation placed in Minnesota by the Census Bureau's land areas, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280). Added on 2026-11-23 where the profile had no fact for this state (for example a band split out of a combined record).
 - topic: hearth-act-leasing-regulations
   value: approved
   detail: The Secretary of the Interior approved the leasing regulations (Residential) of the Ho-Chunk Nation of Wisconsin, as the Bureau of Indian Affairs' list names it, under the HEARTH Act, 25 U.S.C. § 415(h), on Oct. 26, 2023, so the nation can lease its trust land for those purposes under its own regulations without the Bureau of Indian Affairs approving each lease.

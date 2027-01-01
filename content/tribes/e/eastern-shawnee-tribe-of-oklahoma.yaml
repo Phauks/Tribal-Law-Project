@@ -652,7 +652,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -662,11 +662,12 @@ gaming:
     note: 'Listed as: "Eastern Shawnee Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Eastern Shawnee Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Eastern%20Shawnee%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 9, 2018. (source compact-ok-eastern-shawnee-tribe-of-oklahoma-2018-08-17)'
   - state: OK
     status: approved
-    approved: '2002-02-08'
+    approved: '2002-01-24'
     federal_register_citation: 67 FR 6049
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -675,12 +676,12 @@ gaming:
     locator: result page 27 (?page=27), row 13
     note: 'Listed as: "Eastern Shawnee Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Eastern Shawnee Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.02.08%20Eastern%20Shawnee%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2002/02/08/02-3039/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2002/02/08/02-3039/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 24, 2002. (source compact-ok-eastern-shawnee-tribe-of-oklahoma-2002-02-08)'
   - state: OK
     status: deemed-approved
-    approved: '2005-02-09'
     federal_register_citation: 70 FR 6903
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -689,11 +690,13 @@ gaming:
     locator: result page 27 (?page=27), row 14
     note: 'Listed as: "Eastern Shawnee Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
       column: "Eastern Shawnee Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.02.09_eastern_shawnee_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/02/09/05-2462/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/02/09/05-2462/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Jan.
+      6, 2006. (source compact-ok-eastern-shawnee-tribe-of-oklahoma-2005)'
   - state: OK
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district
@@ -1142,6 +1145,19 @@ treaties:
   verification: inferred
   locator: p. 960 (Treaty with the Seneca, Mixed Seneca and Shawnee, Quapaw, etc., 1867; Kappler header "Feb. 23, 1867. | 15 Stats., 513. | Ratified June 18, 1868. | Proclaimed Oct. 14, 1868.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty names the nation; the list is in the page''s source but is no longer displayed while the database reviews it. Mixed Seneca and Shawnee became the Eastern Shawnee Tribe. The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Wyandot, etc., 1817
+  signed: '1817-09-29'
+  statutes_at_large: 7 Stat. 160
+  kappler:
+    volume: 2
+    page: 145
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-wyandot-etc-1817-0145
+  signatory: Shawanese at Lewistown
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 145 (Treaty with the Wyandot, etc., 1817; Kappler header "Sept. 29, 1817. | 7 Stat., 160. | Proclamation, Jan. 4, 1819. | Supplementary treaty, post, p. 162.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation. The Lewistown Shawnee are the ancestors of the Eastern Shawnee Tribe. No person has checked the match.
 review:
   status: drafted-from-public-sources
   last_verified: '2026-11-21'

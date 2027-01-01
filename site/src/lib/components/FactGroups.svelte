@@ -9,7 +9,11 @@
 	// fact's label. A value's legal basis or note sits on its own line under
 	// it, in smaller type. A link to another website shows the external-link
 	// icon (nation page review, Nov. 22, 2026); it opens in a new tab
-	// (src/lib/new-tab-links.ts).
+	// (src/lib/new-tab-links.ts). A long list of plain values, such as the 53
+	// nations of a repatriation notice, can show its first few and a button for
+	// the rest (`shown`); paper and a page without scripts have them all.
+	import { tick } from 'svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import { imageViewerAttributes } from '#lib/image-viewer.ts';
 	import type { CitationMark } from '#lib/citation-marks.ts';
@@ -53,6 +57,8 @@
 		wide?: boolean;
 		/** Values shown as a small table, such as a nation's Census areas; any items follow it. */
 		table?: FactTable;
+		/** How many of a long list's values show before "Show all". Without it, every value shows. */
+		shown?: number;
 	}
 
 	/**
@@ -62,6 +68,28 @@
 	 * Census figures moved out of Key facts; design/nation-data-display/).
 	 */
 	let { groups, beside = false }: { groups: FactGroup[]; beside?: boolean } = $props();
+
+	// The lists a reader asked to see in full, of the facts they were asked for in.
+	// Raw, because plain $state would wrap the facts and they would never equal the page's own.
+	let opened = $state.raw<{ groups: FactGroup[]; fields: string[] }>();
+
+	/** How many values show before the button, or undefined when all do. A button never stands for a single value. */
+	function cutAt(group: FactGroup): number | undefined {
+		if (!group.shown || group.items.length <= group.shown + 1) return undefined;
+		return opened?.groups === groups && opened.fields.includes(group.field) ? undefined : group.shown;
+	}
+
+	async function showAll(event: MouseEvent, field: string, from: number) {
+		const list = (event.currentTarget as HTMLElement).closest('dd');
+		opened = { groups, fields: [...(opened?.groups === groups ? opened.fields : []), field] };
+		// The button is gone, so the keyboard goes on from the first value it showed.
+		await tick();
+		const first = list?.querySelectorAll<HTMLElement>('.stacked-list > li')[from];
+		if (!first) return;
+		// The line, not its link: focus on a link opens its preview, which would cover the values just shown.
+		first.tabIndex = -1;
+		first.focus();
+	}
 
 	const outside = (link: string) => /^https?:\/\//i.test(link);
 	// The icon and the markers after it never wrap apart: a browser may break
@@ -215,11 +243,17 @@
 					</ul>
 					{@render labelRows(items.slice(first), group.wide)}
 				{:else}
+					{@const cut = cutAt(group)}
 					<ul class="stacked-list">
 						{#each items as item, index (index)}
-							<li>{@render fact(item)}</li>
+							<li class:after-button={cut !== undefined && index >= cut}>{@render fact(item)}</li>
 						{/each}
 					</ul>
+					{#if cut !== undefined}
+						<p class="show-rest no-print needs-scripts">
+							<button type="button" class="show-more-button" onclick={(event) => showAll(event, group.field, cut)}><ChevronDown size={18} strokeWidth={2} aria-hidden="true" />Show all {items.length.toLocaleString('en-US')}<span class="visually-hidden">{' '}{group.label.toLocaleLowerCase('en-US')}</span></button>
+						</p>
+					{/if}
 				{/if}
 			</dd>
 		</div>
@@ -263,6 +297,17 @@
 	/* Branches stacked above their label rows: the gap between stacked lines. */
 	.stacked-list.lead-value {
 		margin-bottom: var(--space-2);
+	}
+
+	.show-rest {
+		margin: var(--space-3) 0 0;
+	}
+
+	/* The values the button stands for. Without scripts there is no button, and paper has no use for one, so both keep them all. */
+	@media screen {
+		:global(:root[data-scripts='on']) .after-button {
+			display: none;
+		}
 	}
 
 	.link-tail {

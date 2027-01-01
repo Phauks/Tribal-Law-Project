@@ -10,6 +10,20 @@ describe('the removals', () => {
 		for (const journey of journeys) if (journey.arrow !== 'not carried out') expect(journey.arrows.length > 0 || journey.origin !== undefined).toBe(true);
 	});
 
+	it('names every stop of a journey, and who ordered each stage', () => {
+		const byId = new Map(removalJourneys().map((journey) => [journey.id, journey]));
+		// The Long Walk is the exile at Bosque Redondo, not only the return home in 1868.
+		expect(byId.get('navajo-long-walk')!.to).toMatch(/^Bosque Redondo .*\(1863 to 1866\); Navajo Reservation.*\(1868\)$/);
+		expect(byId.get('navajo-long-walk')!.orderedBy.map((order) => order.citation)).toEqual(['Army orders', '15 Stat. 667']);
+		expect(byId.get('nez-perce-exile')!.to).toContain('Quapaw Agency');
+		expect(byId.get('nez-perce-exile')!.to).toContain('Lapwai and the Colville Reservation');
+		expect(byId.get('northern-cheyenne-removal')!.to).toContain('Darlington Agency');
+		for (const journey of byId.values()) {
+			expect(journey.orderedBy.length, journey.id).toBeGreaterThan(0);
+			for (const stop of journey.stops) expect(stop.description).not.toMatch(/see [a-z]+-\d/);
+		}
+	});
+
 	it('gives every journey page a dated, cited record', () => {
 		for (const journey of removalJourneys()) {
 			const page = removalJourneyPage(journey.id);

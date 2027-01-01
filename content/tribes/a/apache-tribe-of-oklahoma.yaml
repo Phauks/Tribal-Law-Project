@@ -243,18 +243,6 @@ governance:
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: The constitution is a linked PDF whose text is not among the saved pages, and the Business Committee page lists officers with names.'
 - aspect: governing-body-size
-  value: All members 18 and older
-  quote: The tribal council shall consist of all members of the
-  source: constitution-apache-tribe-of-oklahoma-1987-text-2
-  confidence: medium
-  verification: read-in-full
-  as_of: '1987-06-20'
-  locator: Article III
-  document_version:
-    document: apache-tribe-of-oklahoma-constitution
-    version: 1987-text-2
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Extract skips Articles X to XIII (text runs from Article IX to Article XIV) and ends with the amendment certificate; several passages are OCR-garbled.'
-- aspect: governing-body-size
   value: 5 members on the Business Committee
   quote: provided in Article IV and two (2) members.
   source: constitution-apache-tribe-of-oklahoma-1987-text-2
@@ -479,7 +467,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2005-06-23'
+    approved: '2005-05-26'
     federal_register_citation: 70 FR 36407
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -489,10 +477,12 @@ gaming:
     note: 'Listed as: "Apache Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Apache
       Tribe of Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.06.23%20Apache%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2005/06/23/05-12395/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 26, 2005. (source compact-ok-apache-tribe-of-oklahoma-2005)'
   - state: OK
     status: approved
+    approved: '2005-05-26'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

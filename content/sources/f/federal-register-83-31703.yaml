@@ -2,13 +2,13 @@ key: federal-register-83-31703
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: 'Indian Housing: Extension of Comment Period on Notice of Inquiry, 24 CFR Part 805'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: '53578'
   author:
-  - literal: U.S. Department of Housing and Urban Development
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Housing-Federal Housing Commissioner
   number: FR Doc. 83-31703
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1983-11-28/pdf/FR-1983-11-28.pdf
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 48 Fed. Reg. 53,578 (Nov. 28, 1983). Cut from the day''s issue on GovInfo (FR-1983-11-28, pages 186-186 of the scan), kept because it is about Indians or tribes (heading: Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Housing: Extension of Comment Period on Notice of Inquiry, 24 CFR Part 805, 48 Fed. Reg. 53,578 (Nov. 28, 1983). Cut from the day''s issue on GovInfo (FR-1983-11-28, pages 186-186 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -1,0 +1,61 @@
+key: federal-register-87-20034
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Information Collection: Adult Education Application Form, 25 CFR Part 46'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 32967-32968
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 87-20034
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-09-01/pdf/FR-1987-09-01.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 9
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-09-01/pdf/FR-1987-09-01.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-20023
+- federal-register-87-2003
+- federal-register-87-20032
+- federal-register-87-20033
+file:
+  storage_key: federal-register/1987/87-20034.pdf
+  checksum: 5af24ae1662021c4a92ac23f0877476d2787f0c794921e16f6063e7897c49951
+  media_type: application/pdf
+  bytes: 551596
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- information-collection
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Collection: Adult Education Application Form, 25 CFR Part 46, 52 Fed. Reg. 32,967 (Sept. 1, 1987). Cut from the day''s issue on GovInfo (FR-1987-09-01, pages 69-70 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-09-01 by script; not compared with the printed page

@@ -2,11 +2,13 @@ key: federal-register-59-920
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Application of Federal Indian Liquor Laws
+  title: Application of Federal Indian Liquor Laws, Menominee Indian Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '24'
   page: '818'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 59-920
   URL: https://www.govinfo.gov/content/pkg/FR-1959-02-04/pdf/FR-1959-02-04.pdf
   issued:
@@ -33,13 +35,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- menominee-indian-tribe-of-wisconsin
+topics:
+- liquor
+subjects:
+- criminal
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Application of Federal Indian Liquor Laws, 24 Fed. Reg. 818 (Feb. 4, 1959). Cut from the day''s issue on GovInfo (FR-1959-02-04, pages 66-66 of the scan), kept because it is about Indians or tribes (heading: MENOMINEE INDIAN RESERVATION). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Application of Federal Indian Liquor Laws, Menominee Indian Reservation, 24 Fed. Reg. 818 (Feb. 4, 1959). Cut from the day''s issue on GovInfo (FR-1959-02-04, pages 66-66 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,7 +2,7 @@ key: federal-register-89-29260
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Notice of Final Determination That the San Juan Southern Paiute Tribe Exists as an Indian Tribe
+  title: Final Determination That the San Juan Southern Paiute Tribe Exists as an Indian Tribe
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '54'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-15/pdf/FR-1989-12-15.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-89-29267
 file:
   storage_key: federal-register/1989/89-29260.pdf
   checksum: 2d2b9eb2e007191f70e6cfb4c640402fc850cf182ac31b30bf5473f5524dd023
@@ -40,13 +38,19 @@ jurisdictions:
 - level: federal
 tribes:
 - san-juan-southern-paiute-tribe-of-arizona
+- navajo-nation
+topics:
+- recognition
+- tribal-government
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Notice of Final Determination That the San Juan Southern Paiute Tribe Exists as an Indian Tribe, 54 Fed. Reg. 51,502 (Dec. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-15, pages 164-167 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Final Determination That the San Juan Southern Paiute Tribe Exists as an Indian Tribe, 54 Fed. Reg. 51,502 (Dec. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-15, pages 164-167 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

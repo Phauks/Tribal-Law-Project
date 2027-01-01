@@ -2,13 +2,13 @@ key: federal-register-82-12603
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmospheric Administration Taking o f Bowhead Whales by Indians, Aleuts* or Eskimos fo r Subsistence Purposes
+  title: Taking of Bowhead Whales by Indians, Aleuts, or Eskimos for Subsistence Purposes, 50 CFR Part 230
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: '20137'
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
   number: FR Doc. 82-12603
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-05-11/pdf/FR-1982-05-11.pdf
@@ -28,9 +28,6 @@ shares_link_with:
 - federal-register-82-12668
 - federal-register-82-12669
 - federal-register-82-12671
-- federal-register-82-12758
-- federal-register-82-12787-again
-- federal-register-82-12907
 file:
   storage_key: federal-register/1982/82-12603.pdf
   checksum: d0e1dc9e32fc5db3a1261453ead12f15ba3e230e53cc554a49235343c93a32fe
@@ -43,13 +40,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Taking o f Bowhead Whales by Indians, Aleuts* or Eskimos fo r Subsistence Purposes, 47 Fed. Reg. 20,137 (May 11, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-11, pages 41-41 of the scan), kept because it is about Indians or tribes (heading: Taking o f Bowhead Whales by Indians,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Taking of Bowhead Whales by Indians, Aleuts, or Eskimos for Subsistence Purposes, 50 CFR Part 230, 47 Fed. Reg. 20,137 (May 11, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-11, pages 41-41 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

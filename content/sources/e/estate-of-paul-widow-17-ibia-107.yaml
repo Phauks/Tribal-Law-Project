@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Lower Brule Allottee
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 8 times; not yet checked.
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Cheyenne River Allottee
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 5 times; not yet checked.
 access:
   open: true
   pull_from:

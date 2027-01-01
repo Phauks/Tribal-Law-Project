@@ -2,11 +2,13 @@ key: federal-register-78-25735
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 153— ANTIDUM PING
+  title: Offenses Committed on the Menominee Reservation, 25 C.F.R. Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 40804-40806
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 78-25735
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-09-13/pdf/FR-1978-09-13.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- menominee-indian-tribe-of-wisconsin
+topics:
+- law-enforcement
+- courts
+subjects:
+- criminal
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 153— ANTIDUM PING, 43 Fed. Reg. 40,804 (Sept. 13, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-13, pages 18-20 of the scan), kept because it is about Indians or tribes (names Indians or tribes 43 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Offenses Committed on the Menominee Reservation, 25 C.F.R. Part 11, 43 Fed. Reg. 40,804 (Sept. 13, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-13, pages 18-20 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

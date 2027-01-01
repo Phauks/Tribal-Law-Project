@@ -2,7 +2,7 @@ key: federal-register-39-4321
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 276— LICENSED INDIAN TRADERS
+  title: Licensed Indian Traders, Section 276.5 Government Employees Not to Trade With Indians, 25 C.F.R. Part 276
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '4'
@@ -35,13 +35,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 276— LICENSED INDIAN TRADERS, 4 Fed. Reg. 4670 (Nov. 23, 1939). Cut from the day''s issue on GovInfo (FR-1939-11-23, pages 4-4 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Licensed Indian Traders, Section 276.5 Government Employees Not to Trade With Indians, 25 C.F.R. Part 276, 4 Fed. Reg. 4670 (Nov. 23, 1939). Cut from the day''s issue on GovInfo (FR-1939-11-23, pages 4-4 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -50,3 +54,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1939-11-23 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216002713/https://www.govinfo.gov/content/pkg/FR-1939-11-23/pdf/FR-1939-11-23.pdf
+  captured: '2026-12-16'

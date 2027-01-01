@@ -2,13 +2,13 @@ key: federal-register-92-1438
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Public and Indian Housing Drug Elimination Program—-F Y 1991 Announcement of Funding Awards
+  title: Public and Indian Housing Drug Elimination Program, FY 1991, Announcement of Funding Awards
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 2565-2571
   author:
-  - literal: U.S. Department of Housing and Urban Development
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 92-1438
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-01-22/pdf/FR-1992-01-22.pdf
@@ -24,9 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1992-01-22/pdf/FR-1992-01-22.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-92-1469
-- federal-register-92-1743
 file:
   storage_key: federal-register/1992/92-1438.pdf
   checksum: 01348d437231af3d8842be408d1eb3728ff4cbad75e769152691cb7117798a4f
@@ -39,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- law-enforcement
+- housing
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Public and Indian Housing Drug Elimination Program—-F Y 1991 Announcement of Funding Awards, 57 Fed. Reg. 2565 (Jan. 22, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-22, pages 145-151 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public and Indian Housing Drug Elimination Program, FY 1991, Announcement of Funding Awards, 57 Fed. Reg. 2565 (Jan. 22, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-22, pages 145-151 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

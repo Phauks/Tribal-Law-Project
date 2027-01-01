@@ -2,11 +2,13 @@ key: federal-register-70-1211
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 8:49 a jn .] FEDERAL REGISTER VOLUM E 35 • NUMBER 23 National Park Service
+  title: National Register of Historic Places, 1970 Revision
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '35'
   page: 2473-2496
+  author:
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 70-1211
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1970-02-03/pdf/FR-1970-02-03.pdf
@@ -34,13 +36,37 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- hopi-tribe-of-arizona
+- tohono-oodham-nation-of-arizona
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+- zuni-tribe-of-the-zuni-reservation
+- pueblo-of-santa-clara
+- pueblo-of-taos
+- ohkay-owingeh
+- pueblo-of-acoma
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- oglala-sioux-tribe
+- nez-perce-tribe
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- pawnee-nation-of-oklahoma
+topics:
+- historic-preservation
+- appropriations-and-grants
+subjects:
+- culture
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 8:49 a jn .] FEDERAL REGISTER VOLUM E 35 • NUMBER 23 National Park Service, 35 Fed. Reg. 2473 (Feb. 3, 1970). Cut from the day''s issue on GovInfo (FR-1970-02-03, pages 97-120 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Register of Historic Places, 1970 Revision, 35 Fed. Reg. 2473 (Feb. 3, 1970). Cut from the day''s issue on GovInfo (FR-1970-02-03, pages 97-120 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

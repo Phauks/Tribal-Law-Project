@@ -2,11 +2,13 @@ key: federal-register-81-1077
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Projects; Final Regulations and Proposed Rulemaking 373,374,375,378,379, and 395 Vocational Rehabilitation Service
+  title: Vocational Rehabilitation Service Projects; Final Regulations with Invitation to Comment, 34 C.F.R. Parts 362, 369, 370, 371, 372, 373, 374, 375, 378, 379, 395
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 5414-5435
+  author:
+  - literal: U.S. Department of Education, Vocational Rehabilitation Service
   number: FR Doc. 81-1077
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-01-19/pdf/FR-1981-01-19.pdf
@@ -41,13 +43,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Projects; Final Regulations and Proposed Rulemaking 373,374,375,378,379, and 395 Vocational Rehabilitation Service, 46 Fed. Reg. 5414 (Jan. 19, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-19, pages 766-787 of the scan), kept because it is about Indians or tribes (names Indians or tribes 61 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Vocational Rehabilitation Service Projects; Final Regulations with Invitation to Comment, 34 C.F.R. Parts 362, 369, 370, 371, 372, 373, 374, 375, 378, 379, 395, 46 Fed. Reg. 5414 (Jan. 19, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-19, pages 766-787 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

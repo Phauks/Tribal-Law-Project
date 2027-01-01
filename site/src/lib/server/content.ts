@@ -17,7 +17,8 @@ import type { StoryRecord } from '../story-visibility.ts';
 import { imageMayBeShown, type OfficialImageRecord, type ServableImage } from '../official-images.ts';
 import { parseCsv } from '../csv.ts';
 import { readCaptureIndex } from './capture-index.ts';
-import { copiesByLink, copyPreference, linkForMatching, servedMediaTypes, type PublicCopy } from '../public-copies.ts';
+import { copiesByLink, copyPreference, isOfficeFile, linkForMatching, servedMediaTypes, type OfficeOriginal, type PublicCopy } from '../public-copies.ts';
+import { copyTitle } from '../readable-file-names.ts';
 import type { RecordBox } from '../essays/record-boxes.ts';
 import { applyRecordText, type RecordTextWords } from '../record-text.ts';
 
@@ -666,8 +667,11 @@ function indexedCopies(): PublicCopy[] {
 					row.redistribution === 'yes' &&
 					!neverServedTopics.has(row.key.split('/')[0]) &&
 					!neverServedTopics.has(row.topic) &&
-					// A text taken from a served scan is kept apart (scanTextCopies); the other extracts are private working copies.
-					(!row.derived_from || (row.media_type === 'text/plain' && servableKey.test(row.derived_from))) &&
+					// A text taken from a served scan is kept apart (scanTextCopies), and a PDF made from a checked Word or Excel
+					// file stands for that file (officeOriginalOf); the other extracts are private working copies.
+					(!row.derived_from ||
+						(row.media_type === 'text/plain' && servableKey.test(row.derived_from)) ||
+						(row.media_type === 'application/pdf' && officeChecks().has(row.derived_from))) &&
 					servedMediaTypes.has(row.media_type) &&
 					/^[0-9a-f]{64}$/.test(row.sha256) &&
 					servableKey.test(row.key) &&
@@ -680,7 +684,7 @@ function indexedCopies(): PublicCopy[] {
 				bytes: Number(row.bytes),
 				links: row.link.split(/\s+/).filter((link) => linkForMatching(link)),
 				captured: row.captured.slice(0, 10),
-				title: row.title || row.key,
+				title: copyTitle(row.title, row.key, row.link.split(/\s+/)),
 				topic: row.topic || row.key.split('/')[0],
 				nations: row.nations.split(';').filter(Boolean),
 				rights: row.rights,
@@ -730,7 +734,7 @@ const opinionTopics = new Set(['state-court-opinions', 'caselaw-access-project',
 export function copyMoves(): Record<string, string> {
 	const rows = captureIndexRows();
 	if (!rows.length) return {};
-	const served = copiesByLink(withoutSharedStatuteLinks(publicCopies()));
+	const served = copiesByLink(withoutSharedLinks(publicCopies()));
 	const moves: Record<string, string> = {};
 	for (const row of rows) {
 		if (row.media_type !== 'text/html' || row.derived_from || opinionTopics.has(row.topic)) continue;
@@ -783,8 +787,69 @@ export function redactedOpinionKeys(): Set<string> {
  * the indexed copies, without those of material the site does not publish.
  */
 export function publicCopies(): PublicCopy[] {
-	publicCopyCache ??= indexedCopies().filter((copy) => !copy.derivedFrom && !isWithheld(copy));
+	publicCopyCache ??= indexedCopies()
+		.filter((copy) => (!copy.derivedFrom || isOfficeRendering(copy)) && !isWithheld(copy))
+		.map((copy) => (isOfficeRendering(copy) ? withOfficeOriginal(copy) : copy))
+		.filter((copy) => !isOfficeRendering(copy) || copy.madeFrom);
 	return publicCopyCache;
+}
+
+/** What scripts/captures/office_copies.py found in each Word and Excel file, by key: the file's SHA-256, its verdict and why. */
+type OfficeCheck = { sha256: string; verdict: string; findings: string };
+let officeCheckCache: Map<string, OfficeCheck> | undefined;
+let officeRowCache: Map<string, Record<string, string>> | undefined;
+
+/** The Word and Excel files' checks (research/office-copies/checks.csv). Empty when the file is missing. */
+export function officeChecks(): Map<string, OfficeCheck> {
+	if (officeCheckCache) return officeCheckCache;
+	const file = 'research/office-copies/checks.csv';
+	officeCheckCache = existsSync(path.join(repositoryRoot, file))
+		? new Map(parseCsv(readText(file)).map((row) => [row.key, { sha256: row.sha256, verdict: row.verdict, findings: row.findings }]))
+		: new Map();
+	return officeCheckCache;
+}
+
+/** A PDF made from a Word or Excel file the checks list. */
+const isOfficeRendering = (copy: PublicCopy) => copy.mediaType === 'application/pdf' && !!copy.derivedFrom && officeChecks().has(copy.derivedFrom);
+
+/** Why a checked file is kept private, in a few plain words, from its findings. */
+function keptPrivateBecause(findings: string): string {
+	if (/macros/.test(findings)) return 'it holds a macro';
+	if (/ActiveX/.test(findings)) return 'it holds ActiveX controls';
+	if (/embedded objects/.test(findings)) return 'it has other files embedded in it';
+	if (/outside links|other workbooks/.test(findings)) return 'it links to a file elsewhere that Word or Excel would open';
+	if (/fields/.test(findings)) return 'it has fields that fetch or run something when opened';
+	return 'it did not pass the site’s file checks';
+}
+
+/**
+ * A PDF made from a Word or Excel file, with that file's details. The original
+ * is offered only when its check found nothing and its row is the same file;
+ * a refused file or one still waiting for the malware scanner gets no PDF here.
+ */
+function withOfficeOriginal(copy: PublicCopy): PublicCopy {
+	const key = copy.derivedFrom as string;
+	const check = officeChecks().get(key);
+	officeRowCache ??= new Map(captureIndexRows().flatMap((candidate) => (isOfficeFile(candidate.media_type) ? [[candidate.key, candidate] as const] : [])));
+	const row = officeRowCache.get(key);
+	if (!check || !row || !isOfficeFile(row.media_type) || check.sha256 !== row.sha256) return { ...copy, madeFrom: undefined };
+	if (check.verdict !== 'original' && check.verdict !== 'pdf-only') return { ...copy, madeFrom: undefined };
+	const original: OfficeOriginal = {
+		key,
+		mediaType: row.media_type,
+		bytes: Number(row.bytes),
+		sha256: row.sha256,
+		...(check.verdict === 'original' && row.redistribution === 'yes' && servableKey.test(key) ? {} : { keptPrivate: keptPrivateBecause(check.findings) })
+	};
+	return { ...copy, madeFrom: original };
+}
+
+/**
+ * The Word and Excel originals the Worker may serve, as attachments only: those
+ * whose PDF the site serves and that passed every check.
+ */
+export function officeOriginals(): (OfficeOriginal & { links: string[]; madeInto: string })[] {
+	return publicCopies().flatMap((copy) => (copy.madeFrom && !copy.madeFrom.keptPrivate ? [{ ...copy.madeFrom, links: copy.links, madeInto: copy.key }] : []));
 }
 
 let scanTextCache: PublicCopy[] | undefined;
@@ -822,7 +887,7 @@ export function publicCopyFor(link: string | undefined): PublicCopy | undefined 
 	if (!matching) return undefined;
 	// Matched before withheld copies are taken out, so a page that cites no
 	// copy never has to read every nation record to find that out.
-	publicCopyLinks ??= copiesByLink(withoutSharedStatuteLinks(indexedCopies()));
+	publicCopyLinks ??= copiesByLink(withoutSharedLinks(indexedCopies()));
 	const copy = publicCopyLinks.get(matching);
 	return copy && !isWithheld(copy) ? copy : undefined;
 }
@@ -830,22 +895,48 @@ export function publicCopyFor(link: string | undefined): PublicCopy | undefined 
 /** The folder of the bucket that holds the stored texts of state statutes, one per record (scripts/law/state_statutes/texts.py). */
 const statuteTexts = 'state-statutes';
 
+/** The topics whose files can share one address with other documents: state statutes, and Federal Register notices cut from one day's issue. */
+const sharedAddressTopics = new Set([statuteTexts, 'federal-register']);
+
+let sharedLinkCache: Set<string> | undefined;
+
 /**
- * The copies, with each state statute text's links taken off where another
- * stored statute text has the same address. Many sections of a state's code
- * are linked at one page, such as an Oregon chapter page or a Colorado
- * title's PDF, or at one page with a different anchor for each, such as
- * Alaska's statutes page; a link to that page is not any one section's text,
- * so each section's record finds its text by its key instead
- * (storedStatuteText).
+ * The addresses that more than one stored document of sharedAddressTopics has.
+ * Withheld files count too, so a record whose own file is withheld never opens
+ * the one file still served from the same address.
  */
-function withoutSharedStatuteLinks(copies: PublicCopy[]): PublicCopy[] {
-	const claims = new Map<string, number>();
-	const isStatuteText = (copy: PublicCopy) => copy.topic === statuteTexts;
-	for (const copy of copies.filter(isStatuteText)) {
-		for (const link of new Set(copy.links.map(linkForMatching))) if (link) claims.set(link, (claims.get(link) ?? 0) + 1);
+function sharedLinks(): Set<string> {
+	if (!sharedLinkCache) {
+		const documentAt = new Map<string, string>();
+		sharedLinkCache = new Set();
+		for (const row of captureIndexRows()) {
+			if (!sharedAddressTopics.has(row.topic)) continue;
+			// A scan and the text taken from it are one document.
+			const document = row.derived_from || row.key;
+			for (const link of row.link.split(/\s+/).map(linkForMatching)) {
+				if (!link) continue;
+				if ((documentAt.get(link) ?? document) !== document) sharedLinkCache.add(link);
+				documentAt.set(link, document);
+			}
+		}
 	}
-	return copies.map((copy) => (isStatuteText(copy) ? { ...copy, links: copy.links.filter((link) => claims.get(linkForMatching(link) ?? '') === 1) } : copy));
+	return sharedLinkCache;
+}
+
+/**
+ * The copies, with each state statute text's and Federal Register notice's
+ * links taken off where another stored document of its kind has the same
+ * address. Many sections of a state's code are linked at one page, such as an
+ * Oregon chapter page or a Colorado title's PDF, or at one page with a
+ * different anchor for each, such as Alaska's statutes page; and every notice
+ * cut from one Federal Register issue is linked at the whole issue. A link to
+ * that page is not any one document's text, so each record finds its own by
+ * its key (storedStatuteText) or its file's SHA-256 (publicCopyWithDigest)
+ * instead.
+ */
+function withoutSharedLinks(copies: PublicCopy[]): PublicCopy[] {
+	const shared = sharedLinks();
+	return copies.map((copy) => (sharedAddressTopics.has(copy.topic) ? { ...copy, links: copy.links.filter((link) => !shared.has(linkForMatching(link) ?? '')) } : copy));
 }
 
 let statuteTextsByRecord: Map<string, PublicCopy> | undefined;

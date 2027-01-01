@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1995-02-13'
     listed: '1995-02-24'
     published: '1995-02-24'
   approval:
@@ -51,12 +52,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1995-amendment
-  label: 1995 amendment
+  label: First amendment (1995)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '1995-09-15'
     listed: '1995-10-06'
     published: '1995-10-06'
   approval:
@@ -66,7 +68,7 @@ versions:
     locator: 60 Fed. Reg. 52409 (Oct. 6, 1995)
   source: compact-wa-quileute-tribe-of-the-quileute-reservation-1995-10-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.10.06 Quileute Indian Tribal State Gaming
       Compact.pdf
@@ -116,12 +118,13 @@ versions:
       cross-references are not fully legible. The compared text is the Quileute 1995 compact pair, and the earlier
       document shows no dispute text.'
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Second amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '1999-05-05'
     listed: '1999-05-14'
     published: '1999-05-14'
   approval:
@@ -131,7 +134,7 @@ versions:
     locator: 64 Fed. Reg. 26435 (May 14, 1999)
   source: compact-wa-quileute-tribe-of-the-quileute-reservation-1999-05-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.05.14 Quileute Tribe Tribal State Gaming
       Compact.pdf
@@ -179,12 +182,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Third amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -194,7 +198,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-quileute-tribe-of-the-quileute-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_quileute_tribe_tribal_state_gaming_compact_0.pdf
     sha256: d03a9dfbc3d5eae6ab43d9158434fcf367c32657c8b432832901ce02d8cea888
@@ -219,12 +223,13 @@ versions:
       operative paragraphs. The earlier XVI.D.2 and XVI.D.3 renegotiation triggers are not affected by the visible
       directives.'
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fourth amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -234,7 +239,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-quileute-tribe-of-the-quileute-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Quileute Indian Tribe Tribal State
       Gaming Compact.pdf

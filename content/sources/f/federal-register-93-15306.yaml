@@ -2,11 +2,13 @@ key: federal-register-93-15306
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'BILLING «Catalog of Federal Domestic Assistance ¡Program No. 13.853, Clinical Basis Research; Eo. 13.854, Biological Basis Research) Public Health Service ■ Dated: June 21, 1993'
+  title: Nursing Recruitment Program for Indians; Correction
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: '35025'
+  author:
+  - literal: U.S. Department of Health and Human Services, Indian Health Service
   number: FR Doc. 93-15306
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-06-30/pdf/FR-1993-06-30.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-93-15341
 - federal-register-93-15358
-- federal-register-93-15403
 file:
   storage_key: federal-register/1993/93-15306.pdf
   checksum: 3b14e9a89d1f7e0807ba823f0737462731a03017d4c9e5d2e8cf4a7d0213b713
@@ -38,13 +39,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: BILLING «Catalog of Federal Domestic Assistance ¡Program No. 13.853, Clinical Basis Research; Eo. 13.854, Biological Basis Research) Public Health Service ■ Dated: June 21, 1993, 58 Fed. Reg. 35,025 (June 30, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-30, pages 173-173 of the scan), kept because it is about Indians or tribes (heading: Bommifiee Indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Nursing Recruitment Program for Indians; Correction, 58 Fed. Reg. 35,025 (June 30, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-30, pages 173-173 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

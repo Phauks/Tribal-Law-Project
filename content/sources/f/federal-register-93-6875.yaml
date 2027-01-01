@@ -2,7 +2,7 @@ key: federal-register-93-6875
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Environmental Impact Statement for El Ranctyo Substation Project, New Mexico; Notice Bureau of Indian Affaire Intent To Prepare an Environmental
+  title: Intent to Prepare an Environmental Impact Statement for El Rancho Substation Project, New Mexico
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
@@ -38,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pueblo-of-san-ildefonso
+topics:
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Impact Statement for El Ranctyo Substation Project, New Mexico; Notice Bureau of Indian Affaire Intent To Prepare an Environmental, 58 Fed. Reg. 16,334 (Mar. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-25, pages 242-244 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Intent to Prepare an Environmental Impact Statement for El Rancho Substation Project, New Mexico, 58 Fed. Reg. 16,334 (Mar. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-25, pages 242-244 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -1,0 +1,60 @@
+key: federal-register-52-10148
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: General Forest Regulations, Advertisement of Sales, 25 C.F.R. Part 61
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '17'
+  page: '8380'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 52-10148
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1952-09-18/pdf/FR-1952-09-18.pdf
+  issued:
+    date-parts:
+    - - 1952
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1952-09-18/pdf/FR-1952-09-18.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-52-10143
+- federal-register-52-10147
+file:
+  storage_key: federal-register/1952/52-10148.pdf
+  checksum: aebac1aa26f3dcd779cbe1075a24ba85a7ea26a13f3ed493fe1bde4f01556ead
+  media_type: application/pdf
+  bytes: 196576
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- timber
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: General Forest Regulations, Advertisement of Sales, 25 C.F.R. Part 61, 17 Fed. Reg. 8380 (Sept. 18, 1952). Cut from the day''s issue on GovInfo (FR-1952-09-18, pages 6-6 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1952-09-18 by script; not compared with the printed page

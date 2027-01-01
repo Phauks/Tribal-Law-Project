@@ -7,7 +7,7 @@ citation:
   volume: '57'
   page: '214'
   authority: Interior Board of Indian Appeals
-  number: IBIA 11-112
+  number: IBIA 11-112-1
   issued:
     date-parts:
     - - 2013
@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: navajo-nation
+    named_as: Navajo
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 access:
   open: true
   pull_from:

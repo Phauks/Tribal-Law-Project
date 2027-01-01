@@ -2,13 +2,13 @@ key: federal-register-87-28117
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program
+  title: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program, 43 C.F.R. Parts 3420 and 3460
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 46469-46473
   author:
-  - literal: U.S. Department of Th E Interior
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 87-28117
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-12-08/pdf/FR-1987-12-08.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+- land-sales-and-leases
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program, 52 Fed. Reg. 46,469 (Dec. 8, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-08, pages 31-35 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program, 43 C.F.R. Parts 3420 and 3460, 52 Fed. Reg. 46,469 (Dec. 8, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-08, pages 31-35 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

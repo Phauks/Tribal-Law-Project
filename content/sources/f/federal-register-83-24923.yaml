@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '48'
   page: '41097'
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
   number: FR Doc. 83-24923
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-09-13/pdf/FR-1983-09-13.pdf
@@ -22,9 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1983-09-13/pdf/FR-1983-09-13.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-83-24924
-- federal-register-83-24925
 file:
   storage_key: federal-register/1983/83-24923.pdf
   checksum: fe2ed4b23e41866fda4a26f9a069622106186b3a11c4e791276e7950879a20a3
@@ -37,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Delegation of Authority to Assistant Secretary for Public and Indian Housing, 48 Fed. Reg. 41,097 (Sept. 13, 1983). Cut from the day''s issue on GovInfo (FR-1983-09-13, pages 95-95 of the scan), kept because it is about Indians or tribes (heading: Secretary for Public and Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority to Assistant Secretary for Public and Indian Housing, 48 Fed. Reg. 41,097 (Sept. 13, 1983). Cut from the day''s issue on GovInfo (FR-1983-09-13, pages 95-95 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

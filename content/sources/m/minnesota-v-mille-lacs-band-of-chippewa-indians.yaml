@@ -187,13 +187,56 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 526 U.S. 172 (1999). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep526/usrep526172/usrep526172.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1998-038), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, environment]
+tribes:
+- mille-lacs-band
+- fond-du-lac-band
+- st-croix-chippewa-indians-of-wisconsin
+- lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
+- bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+- lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+- sokaogon-chippewa-community
+- red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: mille-lacs-band
+    named_as: Mille Lacs Band of Chippewa Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 185). Also called the Mille Lacs Band of Ojibwe.
+  - nation: fond-du-lac-band
+    named_as: Fond du Lac Band of Chippewa Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). Its suit was joined with the Mille Lacs suit, and it filed a brief as a respondent (p. 175).
+  - nation: st-croix-chippewa-indians-of-wisconsin
+    named_as: St. Croix Chippewa Indians of Wisconsin
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). One of the six Wisconsin Bands that joined the case and were respondents (note 2).
+  - nation: lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
+    named_as: Lac du Flambeau Band of Lake Superior Chippewas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). One of the six Wisconsin Bands that joined the case and were respondents (note 2).
+  - nation: bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+    named_as: Bad River Band of Lake Superior Chippewa Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). One of the six Wisconsin Bands that joined the case and were respondents (note 2).
+  - nation: lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+    named_as: Lac Courte Oreilles Band of Lake Superior Chippewa Indians of Wisconsin
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). One of the six Wisconsin Bands that joined the case and were respondents (note 2).
+  - nation: sokaogon-chippewa-community
+    named_as: Sokaogan Chippewa Community
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). One of the six Wisconsin Bands that joined the case and were respondents (note 2). The report spells the name Sokaogan.
+  - nation: red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin
+    named_as: Red Cliff Band of Lake Superior Chippewa
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 186). One of the six Wisconsin Bands that joined the case and were respondents (note 2).
   not_linked:
-  - named_as: Mille Lacs Band of Chippewa Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Mississippi, Pillager, and Lake Winnibigoshish bands of Chippewa Indians
+    reason: Historical bands that signed the 1855 Treaty. The opinion treats the Mille Lacs Band as a party to that Treaty but does not say which nations of today the other bands became (pp. 184, 197-199).
+  - named_as: Klamath Indian Tribe; Winnebago Indians; Yakima Indians; Seneca
+    reason: Named only in discussing other treaties and cases, or in the account of settlers' complaints (pp. 178, 193, 200-202, 223-225).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

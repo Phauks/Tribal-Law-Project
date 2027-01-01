@@ -62,3 +62,7 @@ review:
   - check: listing
     result: missing
     detail: Only GovInfo's search and MODS record were read, not the debate
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261217235020/https://www.govinfo.gov/app/details/CREC-2022-07-20/CREC-2022-07-20-pt1-PgS3548-3
+  captured: '2026-12-17'

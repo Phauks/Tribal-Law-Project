@@ -118,10 +118,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 547 U.S. 150 (2006). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/547bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2005-043), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [environment, land, dispute-resolution]
+tribes:
+- quechan-tribe-of-the-fort-yuma-indian-reservation
+- fort-mojave-indian-tribe
+- chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- cocopah-tribe-of-arizona
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+    named_as: Quechan Tribe (Fort Yuma Indian Reservation)
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 152). Allowed to intervene in 1983 (p. 151). The decree approves the settlement of the Fort Yuma water claim.
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mojave Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 151). Allowed to intervene in 1983. Reservation water right decreed at p. 158.
+  - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+    named_as: Chemehuevi Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 151). Allowed to intervene in 1983. Reservation water right decreed at p. 157.
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Tribes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 151). Allowed to intervene in 1983. Reservation water right decreed at p. 158.
+  - nation: cocopah-tribe-of-arizona
+    named_as: Cocopah Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 151). Allowed to intervene in 1983. Reservation water right decreed at pp. 157, 169-170.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

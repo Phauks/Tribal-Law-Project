@@ -22,6 +22,14 @@ names:
     locator: History, first section
     note: 'Page: "In the Seneca language we are known as O-non-dowa-gah, (pronounced: Oh-n''own-dough-wahgah)
       or "Great Hill People."" Undated page on the nation''s own website; as_of is the access date.'
+  former:
+  - name: Seneca Nation of New York
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4639
+    note: An earlier name, printed in the federal lists from 1979 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -633,35 +641,36 @@ gaming:
   compacts:
   - state: NY
     status: deemed-approved
-    approved: '2002-12-09'
     federal_register_citation: 67 FR 72968
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2002-12-09'
     locator: result page 25 (?page=25), row 25
-    note: 'Listed as: "Seneca Nation of Indians Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Seneca Nation of Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.12.09_seneca_nation_of_indians_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Seneca Nation of Indians Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Seneca Nation of Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.12.09_seneca_nation_of_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/12/09/02-30967/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Nov. 12, 2002. (source compact-ny-seneca-nation-of-indians-2002)'
   - state: NY
     status: approved
-    approved: '2023-12-22'
+    approved: '2023-12-18'
     federal_register_citation: 88 FR 88640
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2023-12-22'
     locator: result page 26 (?page=26), row 1
-    note: 'Listed as: "Seneca Nation of Indians Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Seneca Nation of Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.22.01_seneca_nation_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Seneca Nation of Indians Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Seneca Nation of Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.22.01_seneca_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/12/22/2023-28295/indian-gaming-amendment-to-the-tribal-state-class-iii-gaming-compact-for-seneca-nation-of-indians.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 18, 2023. (source compact-ny-seneca-nation-of-indians-2023-12-22)'
   - state: NY
     status: deemed-approved
-    approved: '2002-12-09'
     dispute_resolution_summary: After written notice the parties meet within 14 days to negotiate, and
       if no solution is reached within 30 days either party may submit the dispute to binding arbitration
       under American Arbitration Association rules before three arbitrators, without monetary damages.
@@ -1013,19 +1022,6 @@ treaties:
   confidence: medium
   verification: inferred
   locator: p. 537 (Treaty with the Seneca, 1842; Kappler header "May 20, 1842. | 7 Stat., 586. | Proclamation. Aug 26, 1842.")
-  note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Seneca Nation of Indians The page is the treaty's first page as the Oklahoma State University database's address gives it.
-- title: Treaty with the Seneca, Tonawanda Band, 1857
-  signed: '1857-11-05'
-  statutes_at_large: 11 Stat. 735
-  kappler:
-    volume: 2
-    page: 767
-    link: https://treaties.okstate.edu/treaties/treaty-with-the-seneca-tonawanda-band-1857-0767
-  signatory: Seneka
-  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
-  confidence: medium
-  verification: inferred
-  locator: p. 767 (Treaty with the Seneca, Tonawanda Band, 1857; Kappler header "Nov. 5, 1857. | 11 Stat., 735. | 12 Stat, 991. | Ratified June 4, 1858. | Proclaimed Mar. 31, 1859.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Seneca Nation of Indians The page is the treaty's first page as the Oklahoma State University database's address gives it.
 memberships:
 - organization: United South and Eastern Tribes

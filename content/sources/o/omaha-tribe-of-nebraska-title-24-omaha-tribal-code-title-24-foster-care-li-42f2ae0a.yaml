@@ -48,3 +48,7 @@ review:
   - check: listing
     result: missing
     detail: Kind and title read by script (link text or file name); the document was not read
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216061551/https://www.omahatribe.com/wp-content/uploads/2024/05/Title-24-Omaha-Tribal-Code-Title-24-Foster-Care-Licensing.pdf
+  captured: '2026-12-16'

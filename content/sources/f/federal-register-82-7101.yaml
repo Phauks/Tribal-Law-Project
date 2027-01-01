@@ -1,0 +1,60 @@
+key: federal-register-82-7101
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Contracts Property Management; Small Business and Small Disadvantaged Business Program, 41 C.F.R. Part 29-1
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 11372-11378
+  author:
+  - literal: U.S. Department of Labor
+  number: FR Doc. 82-7101
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-03-16/pdf/FR-1982-03-16.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 3
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-03-16/pdf/FR-1982-03-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-82-7033
+- federal-register-82-7041
+- federal-register-82-7060
+- federal-register-82-7064
+file:
+  storage_key: federal-register/1982/82-7101.pdf
+  checksum: 39284ca0d23a4bf66b14341d8b8f9367e1d1bec241ea61aafa7773293858c66e
+  media_type: application/pdf
+  bytes: 1760986
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- business-and-loans
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Contracts Property Management; Small Business and Small Disadvantaged Business Program, 41 C.F.R. Part 29-1, 47 Fed. Reg. 11,372 (Mar. 16, 1982). Cut from the day''s issue on GovInfo (FR-1982-03-16, pages 138-144 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-03-16 by script; not compared with the printed page

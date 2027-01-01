@@ -56,7 +56,7 @@
 
 {#if choice?.known}
 	<button
-		class="icon-button needs-scripts save-offline"
+		class="icon-button masthead-button needs-scripts save-offline"
 		type="button"
 		aria-pressed={pressed}
 		aria-label="Save this page on this device"
@@ -64,7 +64,8 @@
 		disabled={working || (!pressed && typeof navigator !== 'undefined' && !navigator.onLine)}
 		onclick={toggle}
 	>
-		<HardDriveDownload size={24} />
+		<HardDriveDownload size={20} strokeWidth={1.75} />
+		<span class="masthead-button-name" aria-hidden="true">Save this page</span>
 	</button>
 	<span class="visually-hidden" role="status">{message}</span>
 {/if}

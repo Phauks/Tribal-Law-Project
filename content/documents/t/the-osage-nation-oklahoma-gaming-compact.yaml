@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2005-02-09'
     listed: '2005-03-21'
     published: '2005-03-21'
   approval:
@@ -51,6 +52,7 @@ versions:
       automatically for fifteen-year terms if electronic gaming is authorized.
     verification: read-in-full
     reviewer: small model, first pass
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
@@ -58,6 +60,7 @@ versions:
   amends:
   - 2005-original
   dates:
+    approved: '2018-11-16'
     listed: '2018-12-04'
     published: '2018-12-04'
   approval:
@@ -67,7 +70,7 @@ versions:
     locator: 83 Fed. Reg. 62601 (Dec. 4, 2018)
   source: compact-ok-the-osage-nation-2018-12-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.12.04 Osage Nation Gaming Compact Amendment.pdf
     sha256: cc059761d861028f85d292cecf8b6d9d48162a5fd01a94adaa72d719b0c81664

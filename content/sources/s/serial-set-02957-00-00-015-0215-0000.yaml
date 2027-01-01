@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- appropriations
+- courts-and-crime
 access:
   open: true
   pull_from:
@@ -62,3 +65,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705150631/https://www.govinfo.gov/app/details/SERIALSET-02957_00_00-015-0215-0000
   captured: '2026-07-05'
+subjects:
+- criminal
+- jurisdiction
+- trust
