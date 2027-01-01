@@ -343,6 +343,7 @@ def clean(text: str) -> str:
 
 def write(args: argparse.Namespace) -> None:
     import mirror_captures
+    import ocr_vote
     import scan_texts
     from word_check import misread
     plan = json.loads(Path(args.request).read_text(encoding="utf-8"))
@@ -353,6 +354,7 @@ def write(args: argparse.Namespace) -> None:
     today = dt.date.today().isoformat()
     log_rows, counts = [], collections.Counter()
     measure = collections.Counter()
+    moved: dict[str, str] = {}
     for scan in plan["scans"]:
         path = Path(args.readings) / file_name(scan["key"])
         if not path.exists():
@@ -429,7 +431,7 @@ def write(args: argparse.Namespace) -> None:
         counts["pages kept"] += len(pages) - len(replaced)
         if not replaced or args.dry_run:
             continue
-        text = clean("\f".join(served_pages))
+        text = ocr_vote.with_nations_names(clean("\f".join(served_pages)))
         data = text.encode("utf-8")
         digest = hashlib.sha256(data).hexdigest()
         # The mended text goes to a new key, and the index row moves to it. The site serves a bucket file only while it
@@ -444,9 +446,11 @@ def write(args: argparse.Namespace) -> None:
         note = f"; {len(replaced)} pages re-read by our OCR (tesseract and PaddleOCR, voted with the text layer) by {TOOL}, {today}"
         row.update({"key": new_key, "bytes": str(len(data)), "sha256": digest, "obtained": row["obtained"].split("; ")[0] + note})
         by_key[new_key] = row
+        moved[text_key] = new_key
         counts["texts updated"] += 1
     if not args.dry_run:
         capture_index.write_rows(rows)
+        capture_index.carry_holds(moved)
     log = REPO / "research" / "ocr" / f"{plan['name']}-pages.csv"
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", newline="", encoding="utf-8") as handle:

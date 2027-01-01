@@ -1,4 +1,4 @@
-"""Mend three kinds of misread words in the stored texts of scans, by script (Dec. 24, 2026).
+"""Mend four kinds of misread words in the stored texts of scans, by script (Dec. 24, 2026).
 
   split capitals   A word's first letter set apart from it ("M unicipal", "F ederal R egister"), which many scans' text layers do, so
                    a search for the word misses it. ocr_vote.joined_capitals() knows the pattern; here, over texts of every kind, a
@@ -9,16 +9,19 @@
   harmed names     A name the scan's own text layer had right and our reading of the page in December 2026 has wrong ("Davin" for
                    "David", "IGWA" for "ICWA"): that pass took one engine's word over a right name. The layer's word goes back
                    when the text prints it elsewhere, more often than ours, and it is much the likelier word (likelier()).
+  nations' names   A nation's name with a letter read as one that looks like it ("Clierokees", "Porno Indians"): the reviewed list in
+                   research/ocr/misread-nation-names.csv, by ocr_vote.with_nations_names().
 
 The Federal Register's documents of 1936 to 1993 are being cut again from their pages, with the capitals joined as the last step
 there, so their texts are left out.
 
 Steps, with their files in --work DIR:
   find     read every scan text in the bucket, write the mended ones to DIR/texts, and list every changed word with its count in
-           research/reviews/<day>-mended-scan-words.csv
+           research/reviews/<day>-mended-scan-words.csv, except the words of files held back for privacy; --skip leaves out the
+           texts of an ocr_scans.py request, whose own write step mends the names
   store    upload the mended texts under new keys and move their capture index rows
 
-Usage: python3 scripts/captures/mend_scan_texts.py <step> --work DIR
+Usage: python3 scripts/captures/mend_scan_texts.py <step> --work DIR [--skip REQUEST]
 """
 import argparse, collections, concurrent.futures, csv, datetime, difflib, functools, hashlib, json, multiprocessing, re, sys
 from pathlib import Path
@@ -118,8 +121,9 @@ def one(job: tuple[str, str, list[int]]) -> tuple[str, list[tuple[str, str]]]:
     for index, page in enumerate(pages):
         pages[index], found = joined(page)
         changes += found
+    text = ocr_vote.with_nations_names('\f'.join(pages), changes)
     if changes:
-        Path(target).write_bytes('\f'.join(pages).encode('utf-8'))
+        Path(target).write_bytes(text.encode('utf-8'))
     return key, changes
 
 
@@ -142,10 +146,17 @@ def recut(row: dict) -> bool:
     return bool(re.match(r'federal-register/19[3-9]\d/', row['key']))
 
 
-def find(work: Path) -> None:
+def held_for_privacy(row: dict) -> bool:
+    return row['redistribution'] == 'no' and 'privacy' in row['rights'].lower()
+
+
+def find(work: Path, skip: Path | None = None) -> None:
     (work / 'texts').mkdir(parents=True, exist_ok=True)
     reread = reread_pages()
-    rows = [row for row in capture_index.read_rows() if row['key'].endswith('.txt') and row['derived_from'] and not recut(row)]
+    left_out = {scan.get('text') for scan in json.loads(skip.read_text(encoding='utf-8'))['scans']} if skip else set()
+    rows = [row for row in capture_index.read_rows() if row['key'].endswith('.txt') and row['derived_from'] and not recut(row)
+            and row['key'] not in left_out]
+    held = {row['key'] for row in rows if held_for_privacy(row)}
     jobs = [(row['key'], str(local(work, row['key'])), reread.get(row['derived_from'], []) if '.ocr-2026-12-0' in row['key'] else []) for row in rows]
     # What each text's reading found, kept as it comes, so a stopped run goes on where it was.
     log = work / 'read.jsonl'
@@ -159,7 +170,7 @@ def find(work: Path) -> None:
     with (REPO / 'research' / 'reviews' / f'{DAY}-mended-scan-words.csv').open('w', newline='', encoding='utf-8') as handle:
         writer = csv.writer(handle)
         writer.writerow(['key', 'was', 'now', 'times'])
-        for key, changes in sorted(found):
+        for key, changes in sorted(item for item in found if item[0] not in held):
             for (was, now), times in sorted(collections.Counter(map(tuple, changes)).items()):
                 writer.writerow([key, was, now, times])
     print(f'{len(rows)} texts read; {sum(len(changes) for _, changes in found)} words mended in {len(found)}')
@@ -183,9 +194,12 @@ def store(work: Path) -> None:
     texts = {path.name for path in (work / 'texts').iterdir()}
     mended = [row for row in rows if local(work, row['key']).name in texts]
     with concurrent.futures.ThreadPoolExecutor(10) as pool:  # every upload is checked before the index changes
-        for row, new in zip(mended, list(pool.map(put, mended))):
-            row.update(new)
+        moved = list(pool.map(put, mended))
+    new_keys = {row['key']: new['key'] for row, new in zip(mended, moved)}
+    for row, new in zip(mended, moved):
+        row.update(new)
     capture_index.write_rows(rows)
+    capture_index.carry_holds(new_keys)
     print(f'{len(mended)} texts stored and their index rows moved')
 
 
@@ -193,5 +207,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('step', choices=('find', 'store'))
     parser.add_argument('--work', required=True, type=Path)
+    parser.add_argument('--skip', type=Path)
     options = parser.parse_args()
-    {'find': find, 'store': store}[options.step](options.work)
+    if options.step == 'find':
+        find(options.work, options.skip)
+    else:
+        store(options.work)

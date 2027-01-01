@@ -25,7 +25,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import difflib
+import functools
 import html
 import json
 import os
@@ -165,6 +167,41 @@ def with_capital_i(text: str) -> str:
     return CAPITAL_I.sub(mend, text)
 
 
+NATIONS_NAMES = Path(__file__).resolve().parents[2] / "research" / "ocr" / "misread-nation-names.csv"
+# What stands by a name that is also a word, a surname or a scrap, when it is the nation's: the words to look for near it.
+BESIDE = {"nation": r"\b(?:tribes?|indians?|nations?|reservations?|agency|bands?|rancherias?|pueblos?|chiefs?|treaty)\b", "d'Alene": r"^\W*[dD]\W{0,3}A",
+          "Oreilles": r"^\W*Orei", "Gros": r"\bGros\W*$", "Sioux": r"^\W*Sioux"}
+OLD_SPELLINGS = re.compile(r"[.,]\s?[—-]\s?[A-Z][\w.&, ]{2,40}\((?:ca\. ?)?1[5-9]\d\d")  # "Cherakis.—Chauvignerie (1736)"
+
+
+@functools.cache
+def nations_names() -> tuple[re.Pattern, dict[str, tuple[str, str]]]:
+    with NATIONS_NAMES.open(encoding="utf-8", newline="") as handle:
+        names = {row["misread"]: (row["name"], row["beside"]) for row in csv.DictReader(handle)}
+    return re.compile(r"(?<![\w'’-])[A-ZÀ-Ýl][\w'’]{3,}(?![\w-])"), names
+
+
+def with_nations_names(text: str, changes: list | None = None) -> str:
+    """The text with nations' names misread by look-alike letters put right ("Clierokees", "Ohoctaw", "Porno Indians"), from a reviewed
+    list. A name that differs by a vowel alone may be an old spelling, so the list has none, and a work that lists the old
+    spellings of the names (the Handbook of American Indians) is left as it is, as is a spelling the text marks [sic]."""
+    pattern, names = nations_names()
+    if len(OLD_SPELLINGS.findall(text)) >= 30:
+        return text
+
+    def mend(match: re.Match) -> str:
+        name, beside = names.get(match.group(0), (match.group(0), ""))
+        before, after = text[max(0, match.start() - 70):match.start()], text[match.end():match.end() + 70]
+        if name == match.group(0) or re.match(r"\W{0,3}sic\b", after):
+            return match.group(0)
+        if beside and not any(re.search(BESIDE[beside], side, re.I if beside == "nation" else 0) for side in (before, after)):
+            return match.group(0)
+        if changes is not None:
+            changes.append((match.group(0), name))
+        return name
+    return pattern.sub(mend, text)
+
+
 def uneven(word: str) -> bool:
     """Whether the word has a capital where none belongs ("WEAsEL", "OwL"), as small capitals come out of a misreading."""
     return any(re.search(r"[a-z][A-Z]|[A-Z]{2}[a-z]", part) and not INNER_CAPITAL.match(part) for part in re.split(r"[-–]", word))
@@ -222,7 +259,7 @@ def respaced(text: str, others: list[str]) -> str:
 
     def word(match: re.Match) -> str:
         token = match.group(0)
-        if not token.isascii():
+        if not token.isascii() and "-" not in token:  # the accents of "Sah-ku-méhu" are printed
             bare = "".join(mark for mark in unicodedata.normalize("NFD", token) if not unicodedata.combining(mark))
             token = bare if bare in known else token
         core = CORE.search(token)
