@@ -289,8 +289,9 @@
 			<!-- Other names, one labeled line each in one style, each with its marker (Trevor, Nov. 23 and 24, 2026):
 			     the listed name as an alias, whose marker leads to the list in References, then each name the
 			     nation uses for itself or its people, with its language where the record names it, then how to
-			     say it, copied from the cited source and never worked out from the spelling. -->
-			{#if page.listedName !== page.officialName || data.selfDesignations.length > 0 || data.pronunciations.length > 0}
+			     say it, copied from the cited source and never worked out from the spelling, then each name
+			     earlier federal lists gave it (Trevor chose A on Jan. 1, 2027, design/nation-former-names/). -->
+			{#if page.listedName !== page.officialName || data.selfDesignations.length > 0 || data.pronunciations.length > 0 || data.formerlyListed.length > 0}
 				<div class="other-names small muted">
 					{#if page.listedName !== page.officialName}
 						<p>Alias: {page.listedName}<CitationMarks marks={data.nameCitations} /></p>
@@ -312,6 +313,9 @@
 								marks={entry.citations}
 							/>
 						</p>
+					{/each}
+					{#each data.formerlyListed as former (former.name)}
+						<p>Formerly listed as: {former.name}<CitationMarks marks={former.citations} /></p>
 					{/each}
 				</div>
 			{/if}

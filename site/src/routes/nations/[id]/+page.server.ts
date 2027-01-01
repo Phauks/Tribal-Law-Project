@@ -29,7 +29,7 @@ import { sourceAnchor } from '#lib/citation-marks.ts';
 import { recognitionBadges } from '#lib/recognition-badges.ts';
 import { recognitionExplanations, recognitionView } from '#lib/server/recognition.ts';
 import type { CitationPart } from '#lib/legal-citations.ts';
-import { nationIndexRows } from '#lib/server/nation-index.ts';
+import { formerlyListedNames, nationIndexRows } from '#lib/server/nation-index.ts';
 import { nationTileMapData } from '#lib/server/nations-map.ts';
 import { languagePath } from '#lib/server/languages.ts';
 import { boundsOfCessions, cessionsOfNation } from '#lib/server/land-cessions.ts';
@@ -1615,6 +1615,7 @@ export const load: PageServerLoad = ({ params }) => {
 			nameCitations: [],
 			selfDesignations: [],
 			pronunciations: [],
+			formerlyListed: [],
 			glance: [],
 			contacts: { websites: [], offices: [] },
 			government: [],
@@ -1733,6 +1734,12 @@ export const load: PageServerLoad = ({ params }) => {
 		};
 	});
 
+	const formerlyListed = formerlyListedNames(record.names).map((fact) => {
+		const citations: CitationMark[] = [];
+		sources.citeFact(fact, 'Formerly listed as', fact.name, citations);
+		return { name: fact.name, citations };
+	});
+
 	// Sources are numbered in the order the page first cites them, which is
 	// the order the page shows them: Key facts comes right after the title.
 	const names = [page.listedName, page.officialName];
@@ -1815,6 +1822,7 @@ export const load: PageServerLoad = ({ params }) => {
 		nameCitations,
 		selfDesignations,
 		pronunciations,
+		formerlyListed,
 		glance,
 		contacts,
 		map,
