@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { presidentOn } from '#lib/president-terms.ts';
 import { sources } from '#lib/server/content.ts';
 import { nationsCiting, orderNumber, orderPresident } from '#lib/server/law-facts.ts';
+import { lawPage, type LawPage } from '#lib/server/law-pages.ts';
 import { isLawRecord, recordName } from '#lib/server/law-records.ts';
 import { formatSource } from '#lib/server/markdown.ts';
 import { signedOriginalLines } from '#lib/server/record-document.ts';
@@ -289,5 +290,15 @@ describe('A congressional document’s page and a law’s legislative history', 
 		if ('movedTo' in page) throw new Error('A public law is not a Title 25 section.');
 		const history = page.legislativeHistory;
 		expect(history).toContainEqual({ name: 'S. Rep. No. 100-157', link: '/laws/senate-report-100-157', detail: 'Senate report, 1987' });
+	});
+});
+
+describe('A notice that names many nations', () => {
+	it('keeps every nation, with the first eight before "Show all"', () => {
+		const key = 'federal-register-2025-22899';
+		const nations = (lawPage(key) as LawPage).glance.find((group) => group.field === 'nations');
+		expect(nations?.items).toHaveLength(sources().get(key)!.tribes!.length);
+		expect(nations?.items.at(-1)?.link).toBe('/nations/tuscarora-nation');
+		expect(nations?.shown).toBe(8);
 	});
 });
