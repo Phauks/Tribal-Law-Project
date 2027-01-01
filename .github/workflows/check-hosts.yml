@@ -7,32 +7,17 @@ permissions: {}
 jobs:
   list:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - name: List the early editions of title 25 and the Native newspapers
+      - name: Ask twice with curl, seven seconds apart
         run: |
-          cat > list.py <<'P'
-          import json, time, urllib.parse, urllib.request
-          def ask(path, **query):
-              address = "https://www.loc.gov" + path + "?" + urllib.parse.urlencode(query | {"fo": "json"})
-              time.sleep(7)
-              try:
-                  return json.load(urllib.request.urlopen(address, timeout=60))
-              except Exception as error:
-                  print("FAILED", address, error); return {}
-          for words in ("Indians Title 25", "25 CFR Indians"):
-              page = 1
-              while page <= 6:
-                  found = ask("/collections/code-of-federal-regulations/", q=words, c=100, sp=page)
-                  for r in found.get("results", []):
-                      print("CFR", json.dumps({"id": r.get("id"), "title": r.get("title"), "date": r.get("date"), "files": [x.get("pdf") or x.get("url") for x in r.get("resources", [])]}))
-                  print("PAGES", words, page, found.get("pagination", {}).get("of"), found.get("pagination", {}).get("total"))
-                  if not found.get("pagination", {}).get("next"): break
-                  page += 1
-          for words in ("Cherokee", "Choctaw", "Indian Territory tribal newspaper", "Ethnic press Indians of North America"):
-              found = ask("/collections/directory-of-us-newspapers-in-american-libraries/", q=words, c=100)
-              for r in found.get("results", []):
-                  print("PAPER", json.dumps({"id": r.get("id"), "title": r.get("title"), "date": r.get("dates") or r.get("date"), "digitized": r.get("digitized"), "count": r.get("number_of_issues") or r.get("segments_count")}))
-              print("PAGES", words, found.get("pagination", {}).get("of"))
-          P
-          python3 list.py
+          for address in "https://www.loc.gov/collections/code-of-federal-regulations/?q=Indians&c=100&fo=json" "https://www.loc.gov/collections/chronicling-america/?q=Cherokee+Nation+official+newspaper&c=5&fo=json"; do
+            curl -sSL -m 60 -o body -w "STATUS %{http_code} %{size_download}\n" "$address"
+            python3 -c "
+          import json
+          try:
+              d = json.load(open('body')); print('TOTAL', d.get('pagination', {}).get('of'))
+              for r in d.get('results', []): print('ROW', json.dumps([r.get('id'), r.get('title'), r.get('date'), [x.get('pdf') for x in r.get('resources', [])]]))
+          except Exception as error: print('NOT JSON', error)"
+            sleep 7
+          done
