@@ -11,7 +11,7 @@ tools:
 - kind: archive
   name: Internet Archive (archive.org)
   detail: The item search (advancedsearch and the scrape service), the metadata service (/metadata/<item>/files) for each item's file list and MD5s, and the download service, four downloads at a time.
-- kind: website
+- kind: page-fetch
   name: Project Gutenberg, U.S. Copyright Renewals, 1950-1977 (ebook 11800)
   detail: The transcribed renewal entries of the Catalog of Copyright Entries, searched as one text for the title, the authors and the publisher of the 1938 volume.
 purpose: 'Trevor asked on Jan. 1, 2027, for more avenues of materials and whether old books can be hosted, and, shown eleven ranked sources, answered "We should attempt to get all of these." This session takes the sources the Internet Archive holds.'
