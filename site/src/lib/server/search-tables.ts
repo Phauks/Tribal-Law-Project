@@ -121,7 +121,7 @@ function* rowParts(listed: SearchEntry[], records: SearchRecords): Generator<{ t
  * Fills the tables from the files as readers get them, unless another fill
  * started less than two minutes ago. Nothing is written when the files are
  * the same as last time; only the key changes. Otherwise the first batch
- * clears the key and the old rows, the rows follow in batches of at most
+ * clears the key and the old rows, the rows follow in batches of about
  * `batchBytes`, and the last batch sets the key. Each write is made only
  * while this fill holds the tables, so a fill that a later one took over
  * writes nothing more and leaves the key alone ('busy').
@@ -167,6 +167,7 @@ export async function fillSearchTables(database: D1Database, key: string, entrie
 			return written;
 		};
 		for (const part of rowParts(listed, records)) {
+			// A batch goes out before the part that would take it past the limit, so none is larger than batchBytes.
 			if (batch.length > 0 && bytes + part.rows.length > batchBytes && !(await send())) return 'busy';
 			batch.push({ statement: insertRows(database, part.table, part.rows, token), count: part.count });
 			bytes += part.rows.length;
