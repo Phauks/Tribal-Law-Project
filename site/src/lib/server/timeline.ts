@@ -63,10 +63,12 @@ const caseKinds = new Set(['federal-case', 'state-case', 'territorial-case']);
 /**
  * The opinions collected by script from the Caselaw Access Project and CourtListener
  * (scripts/caselaw/state_court_opinions.py): more than twelve thousand, so the full timeline lists
- * only those that name a nation, and the page stays under the Workers' 25 MiB limit for one file.
+ * only those with a nation as a party, and the page stays under the Workers' 25 MiB limit for one
+ * file. A case that only concerns a nation is on that nation's own timeline.
  */
 const bulkOpinionTopics = new Set(['federal-court-indian-law', 'state-court-indian-law']);
 const bulkOpinion = (source: SourceRecord) => (source.topics ?? []).some((topic) => bulkOpinionTopics.has(topic));
+const hasNationParty = (source: SourceRecord) => (source.nations_in_case?.named ?? []).some((named) => named.role !== 'subject');
 const federalKinds = new Set(['federal-statute', 'executive-order']);
 
 /** A source record's date: YYYY, YYYY-MM or YYYY-MM-DD from its `issued` date parts. */
@@ -467,7 +469,7 @@ export function siteTimeline(): SiteTimeline {
 		const entry = caseKinds.has(source.kind) ? caseEntry(source) : federalKinds.has(source.kind) ? lawEntry(source, false) : undefined;
 		if (!entry) continue;
 		const named = { ...entry, nations: entry.nations?.filter((id) => byIdentifier.has(id)) };
-		if (bulkOpinion(source) && !named.nations?.length) continue;
+		if (bulkOpinion(source) && !(named.nations?.length && hasNationParty(source))) continue;
 		used.add(source.key);
 		if (entry.kind !== 'federal') {
 			entries.push(named);
