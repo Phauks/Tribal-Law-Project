@@ -179,6 +179,7 @@ const folderLists: Record<string, string> = {
 	'executive-orders': 'executive-orders',
 	'presidential-documents': 'executive-orders',
 	treaties: 'treaties',
+	'colonial-and-confederate-treaties': 'treaties',
 	'code-of-federal-regulations': 'code-of-federal-regulations',
 	'recognition-lists': 'recognition-lists',
 	'indian-affairs-manual': 'indian-affairs-manual',
