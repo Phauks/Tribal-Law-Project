@@ -14,10 +14,18 @@ tools:
 - kind: page-fetch
   name: Project Gutenberg, U.S. Copyright Renewals, 1950-1977 (ebook 11800)
   detail: The transcribed renewal entries of the Catalog of Copyright Entries, searched as one text for the title, the authors and the publisher of the 1938 volume.
-purpose: 'Trevor asked on Jan. 1, 2027, for more avenues of materials and whether old books can be hosted, and, shown eleven ranked sources, answered "We should attempt to get all of these." This session takes the sources the Internet Archive holds.'
+- kind: page-fetch
+  name: Bureau of Indian Affairs (bia.gov)
+  detail: The 22 listing pages of past Tribal consultations, each consultation's page, and the PDFs they link, one request a second.
+- kind: other
+  name: Regulations.gov API, version 4
+  detail: Every docket and comment title of the Bureau of Indian Affairs, the National Indian Gaming Commission and the Indian Health Service. No comment's text was fetched.
+purpose: 'Trevor asked on Jan. 1, 2027, for more avenues of materials and whether old books can be hosted, and, shown eleven ranked sources, answered "We should attempt to get all of these." This session takes the sources a script can reach, most of them on the Internet Archive.'
 queries:
 - Which printed volumes hold the colonial treaties and the treaties the Confederate States made with Native nations, neither of which the project held
 - Whether the 1938 printing of Benjamin Franklin's Indian treaties had its copyright renewed
+- What records of its consultations with Native nations the Interior Department publishes
+- Which federal rules nations commented on, as Regulations.gov lists them
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -34,3 +42,14 @@ Thread "Find more materials to collect". The download lists are under `research/
 - **Colonial treaties.** *Indian Treaties Printed by Benjamin Franklin, 1736-1762* (Historical Society of Pennsylvania, 1938) reproduces Franklin's printings of the treaties and conferences between the colonies, mostly Pennsylvania, and the Haudenosaunee, Lenape, Shawnee and other nations (`indiantreatiespr00vand`, University of Pittsburgh scan, 450 pages). The volume carries a 1938 copyright notice. A 1938 copyright had to be renewed in 1965 or 1966, and the transcribed renewals list neither the title nor the Historical Society of Pennsylvania. Carl Van Doren's entry for 1966 renews only his *Benjamin Franklin* and a textbook, and Julian P. Boyd's first entry is for a 1941 book. So the copyright ended, and the site serves it.
 - **Confederate treaties.** The *Statutes at Large of the Provisional Government of the Confederate States of America* (Richmond, 1864) prints nine treaties of 1861 with nations in the Indian Territory at pages 289 to 411 (`statutesatlarge00conf`, Duke University scan, 486 pages). The list and dates in the record are from the volume's own table of contents.
 - **Next.** Each treaty could become a record of its own, as the United States treaties are, so that it shows on its nations' pages.
+
+## Interior consultations
+
+- **What they are.** The Bureau of Indian Affairs keeps a list of [past Tribal consultations](https://www.bia.gov/service/tribal-consultations/past-tribal-consultations), with the letter that opened each one and, for many, the slides, the draft rule, a transcript and a summary of comments. 231 PDFs were stored: 106 letters, 18 transcripts, 17 presentations, 17 reports, 9 agendas and 64 other documents, 4,922 pages.
+- **Left out.** 17 PowerPoint and Word files (the script stores PDFs only), 3 Federal Register documents, 8 files of other publishers, 7 that are not consultation documents, and 1 whose bytes the Indian Affairs Manual already holds.
+- **Dates.** A letter's date is the one stamped at its head; a transcript's, agenda's or presentation's is the one on its first page; otherwise the date is the one in the publisher's file name. 95 documents have none of these and carry no date.
+- **Not served.** The 1914 Lower Chinook and Clatsop annuity roll, published with the Chinook judgment fund consultation, names individuals and families. It is stored and not served.
+
+## Comments on federal rules
+
+`scripts/law/rule_comment_listing.py` lists 181 dockets and counts 4,788 comments on them; 859 comment titles name a nation or an organization of nations. The count misses a nation whose name has none of the words the script looks for (tribe, nation, band, pueblo, community and the like). The list of those comments is not in the repository: a nation's comment is its own writing, and whether to link to them one by one is open.

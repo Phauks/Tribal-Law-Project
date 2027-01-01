@@ -13,6 +13,9 @@ list. The words already in the PDF (the Archive's OCR) are stored beside each on
 feed, as scripts/law/scan_texts.py does for every served scan. Whether the site serves a file is the selection's
 `redistribution` column: yes only when its copyright has ended or never existed.
 
+A collection can also hold files from another website. Such a row fills in two more columns: `url`, the file's own address,
+and `page`, the page that links to it. Its item is then a name of our own, and there is no MD5 to check it against.
+
 Steps:
   fetch    Download, check and store each item taken, with its text. Safe to run again: it skips what is done.
   index    Add the stored files to the capture index, and their page counts to research/copy-pages.csv.
@@ -36,7 +39,7 @@ import threading
 import time
 import unicodedata
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/captures"))
@@ -51,10 +54,10 @@ SOURCES = ROOT / "content/sources"
 PAGES = ROOT / "research/copy-pages.csv"
 MANIFEST_FIELDS = ["id", "url", "expected_bytes", "status", "http_status", "bytes", "sha256", "r2_key", "fetched", "note",
                    "pages", "text_bytes", "text_sha256", "text_key"]
-# A list in one cell of selection.csv is separated by " | ".
+# A list in one cell of selection.csv is separated by " | ". "attach" is "yes" when `key` names a record another script or a person wrote: the file joins that record and no record is written.
 SELECTION_FIELDS = ["item", "decision", "reason", "key", "kind", "type", "genre", "title", "volume", "author", "editor", "publisher", "place",
-                    "year", "month", "day", "chamber", "congress", "session", "committees", "bills", "held", "nations", "topics",
-                    "basis", "basis_note", "redistribution", "notes", "session_file"]
+                    "number", "year", "month", "day", "chamber", "congress", "session", "committees", "bills", "held", "nations", "topics",
+                    "basis", "basis_note", "redistribution", "notes", "session_file", "url", "page", "attach"]
 FEWEST_LETTERS = 200
 
 
@@ -100,6 +103,11 @@ def curl(url: str, path: Path, timeout: int = 3600) -> str:
     return result.stdout.strip() if result.returncode == 0 else f"curl exit {result.returncode}"
 
 
+def details_of(selected: dict) -> str:
+    """The page a reader can open to see where the file came from."""
+    return selected.get("page") or selected.get("url") or f"https://archive.org/details/{selected['item']}"
+
+
 def pdf_of(item: str, work: Path) -> dict | None:
     """The item's PDF in the Archive's own file list, with its size and MD5: the one with a text layer when there are two."""
     path = work / f"{item}.json"
@@ -120,10 +128,10 @@ def page_count(path: Path) -> str:
 def fetch_one(s3, bucket: str, collection: str, selected: dict, work: Path) -> dict:
     item = selected["item"]
     row = {"id": item, "url": "", "status": "failed", "fetched": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
-    entry = pdf_of(item, work)
+    entry = {"name": selected["url"]} if selected.get("url") else pdf_of(item, work)
     if not entry:
         return row | {"url": f"https://archive.org/details/{item}", "status": "missing", "note": "the Internet Archive lists no open PDF"}
-    row |= {"url": f"https://archive.org/download/{item}/{quote(entry['name'])}", "expected_bytes": entry.get("size", "")}
+    row |= {"url": selected.get("url") or f"https://archive.org/download/{item}/{quote(entry['name'])}", "expected_bytes": entry.get("size", "")}
     path = work / f"{item}.pdf"
     try:
         row["http_status"] = code = curl(row["url"], path)
@@ -197,10 +205,11 @@ def index(args) -> None:
             print(f"{selected['item']}: the same bytes are already held as {held[row['sha256']]}", file=sys.stderr)
         when = row["fetched"][:10]
         title = selected["title"] + (f", volume {selected['volume']}" if selected["volume"] else "")
+        origin = f"{urlsplit(selected['url']).netloc.removeprefix('www.')}" if selected.get("url") else f"the Internet Archive (item {selected['item']})"
         new = mirror_captures.index_row(
             key=row["r2_key"], size=int(row["bytes"]), digest=row["sha256"], media="application/pdf", topic=args.collection, title=title,
-            nations="", obtained=f"downloaded from the Internet Archive (item {selected['item']}) by {SCRIPT}, {when}",
-            links=[row["url"], f"https://archive.org/details/{selected['item']}"], record=selected["key"],
+            nations="", obtained=f"downloaded from {origin} by {SCRIPT}, {when}",
+            links=[row["url"], details_of(selected)], record=selected["key"],
             redistribution=selected["redistribution"], rights=selected["basis_note"], existing_keys=known)
         new["captured"] = when
         rows.append(new)
@@ -220,13 +229,15 @@ def index(args) -> None:
 
 def record_for(selected: dict, row: dict) -> dict:
     today = dt.date.today()
-    details = f"https://archive.org/details/{selected['item']}"
+    details = selected.get("url") or details_of(selected)
     issued = [int(selected[part]) for part in ("year", "month", "day") if selected[part]]
     citation = {"type": selected["type"], "title": selected["title"]}
     if selected["volume"]:
         citation["volume"] = selected["volume"]
     if selected["genre"]:
         citation["genre"] = selected["genre"]
+    if selected["number"]:
+        citation["number"] = selected["number"]
     for field, name in (("author", "author"), ("editor", "editor")):
         if selected[field]:
             citation[name] = [{"literal": person} for person in several(selected[field])]
@@ -259,7 +270,7 @@ def record_for(selected: dict, row: dict) -> dict:
         "access": {"open": True, "pull_from": ["free-web"]}, "found_in": [selected["session_file"]],
         "notes": f"{selected['notes'].strip()} Generated by {SCRIPT}; not yet read by a person (Unverified).".strip(),
         "review": {"status": "unverified", "by": SCRIPT, "date": today.isoformat(),
-                   "checks": [{"check": "citation", "result": "missing", "detail": f"Internet Archive catalog entry and the scan's opening pages only: {selected['item']}"}]},
+                   "checks": [{"check": "citation", "result": "missing", "detail": f"Publisher's page only: {details_of(selected)}" if selected.get("url") else f"Internet Archive catalog entry and the scan's opening pages only: {selected['item']}"}]},
     }
     return {field: value for field, value in record.items() if value}
 
@@ -272,6 +283,10 @@ def records(args) -> None:
     for selected in taken(args.collection):
         row = manifest.get(selected["item"])
         if not row or row["status"] != "done":
+            continue
+        if selected.get("attach") == "yes":
+            if not (SOURCES / selected["key"][0] / f"{selected['key']}.yaml").exists():
+                raise SystemExit(f"{selected['item']}: no record {selected['key']} to join")
             continue
         record = record_for(selected, row)
         path = SOURCES / record["key"][0] / f"{record['key']}.yaml"
