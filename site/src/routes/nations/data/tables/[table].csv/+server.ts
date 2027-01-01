@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { chartTable } from '#lib/bar-chart.ts';
 import { dataChartList } from '#lib/data-chart-list.ts';
 import { dataCharts } from '#lib/server/data-charts.ts';
+import { builtSiteAddress } from '#lib/server/site-address.ts';
 import { rowsToCsv } from '#lib/tables/table-definition.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
 import { csvResponse } from '#lib/csv.ts';
@@ -17,5 +18,5 @@ export const GET: RequestHandler = ({ params }) => {
 	const chart = dataCharts().find((item) => item.identifier === params.table);
 	if (!chart) error(404, 'There is no chart by that name');
 	const { columns, rows } = chartTable(chart);
-	return csvResponse(rowsToCsv(columns, rows), { fileName: `${params.table}.csv` });
+	return csvResponse(rowsToCsv(columns, rows, builtSiteAddress()), { fileName: `${params.table}.csv` });
 };

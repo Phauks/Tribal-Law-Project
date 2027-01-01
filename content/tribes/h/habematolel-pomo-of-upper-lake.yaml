@@ -587,23 +587,23 @@ governing_documents:
   as_of: '1941'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
 - kind: court-rules
-  title: 'Chapter 3. Trial Court Rules of Procedure: Date: 8/17/2022'
+  title: Chapter 2.3, Trial Court Rules of Procedure
   link: https://www.hpultribe-nsn.gov/wp-content/uploads/2022/10/HPUL-Trial-Court-Rules-of-Proceedure-Adopted-2022.08.17.pdf
   source: habematolel-pomo-of-upper-lake-chapter-3-trial-court-rules-of-procedure-date-8-17-40e6be31
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: 'Chapter 4. Appellate Court Rules of Procedure: Date: 8/17/2022'
+  title: Chapter 2.4, Appellate Court Rules of Procedure
   link: https://www.hpultribe-nsn.gov/wp-content/uploads/2022/10/HPUL-Appellate-Court-Rules-of-Procedure-Adopted-2022.08.17.pdf
   source: habematolel-pomo-of-upper-lake-chapter-4-appellate-court-rules-of-procedure-date-b5303dd8
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (29 titles and ordinances on the nation's website)
   link: https://www.hpultribe-nsn.gov/tribal-law/commerce/
@@ -670,7 +670,6 @@ gaming:
   compacts:
   - state: CA
     status: disapproved
-    approved: '2010-08-17'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -678,36 +677,39 @@ gaming:
     locator: result page 7 (?page=7), row 12
     note: 'Listed as: "Habematolel Pomo of Upper Lake Tribal State Gaming Compact" (Disapproved); list''s
       Tribe column: "Habematolel Pomo of Upper Lake, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202010.08.17%20Habematolel%20Pomo%20of%20Upper%20Lake%20Disapproval%20Letter%20and%20Compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Aug. 17, 2010. (source compact-ca-habematolel-pomo-of-upper-lake-2010-08-17)'
   - state: CA
     status: deemed-approved
-    approved: '2011-08-10'
     federal_register_citation: 76 FR 49505
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2011-08-10'
     locator: result page 7 (?page=7), row 13
-    note: 'Listed as: "Habematolel Pomo of Upper Lake Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Habematolel Pomo of Upper Lake, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/2011.08.10%20Habematolel%20Pomo%20of%20Upper%20Lake.pdf.
+    note: 'Listed as: "Habematolel Pomo of Upper Lake Tribal State Gaming Compact" (Deemed Approved); list''s
+      Tribe column: "Habematolel Pomo of Upper Lake, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/2011.08.10%20Habematolel%20Pomo%20of%20Upper%20Lake.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2011/08/10/2011-20316/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 31, 2011. (source compact-ca-habematolel-pomo-of-upper-lake-2011-08-10)'
   - state: CA
     status: deemed-approved
-    approved: '2018-12-27'
     federal_register_citation: 83 FR 66741
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-12-27'
     locator: result page 7 (?page=7), row 14
-    note: 'Listed as: "Habematolel Pomo of Upper Lake Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Habematolel Pomo of Upper Lake, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_12.27.2018_habematolel_band_of_upper_lake_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Habematolel Pomo of Upper Lake Tribal State Gaming Compact" (Deemed Approved); list''s
+      Tribe column: "Habematolel Pomo of Upper Lake, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_12.27.2018_habematolel_band_of_upper_lake_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/12/27/2018-28135/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Jan. 31, 2019. (source compact-ca-habematolel-pomo-of-upper-lake-2018-12-27)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days

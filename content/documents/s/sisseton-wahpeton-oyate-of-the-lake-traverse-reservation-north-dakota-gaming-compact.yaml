@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1993-01-25'
     listed: '1993-02-03'
   approval:
     authority: secretary-of-the-interior
@@ -56,13 +57,14 @@ versions:
   amends:
   - 1993-original
   dates:
+    approved: '1994-07-01'
     listed: '1994-07-13'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1994-07-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_1994.07.13_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf
     sha256: 8082297a858824dbdb4f326d40d8c5dbfe1ba7cbe2da1100af06c5a7f36cf4d3
@@ -90,12 +92,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1997-amendment
-  label: 1997 amendment
+  label: First amendment (1997)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '1997-07-16'
     listed: '1997-07-24'
     published: '1997-07-24'
   approval:
@@ -105,7 +108,7 @@ versions:
     locator: 62 Fed. Reg. 39859 (July 24, 1997)
   source: compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1997-07-24
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_1997.07.24_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf
     sha256: ba8d664a61bcfb59850812f1f1512982291a06324162e88e1bebc413511a3487
@@ -148,6 +151,7 @@ versions:
   - 1994-amendment
   - 1997-amendment
   dates:
+    approved: '1999-11-01'
     listed: '1999-11-23'
     published: '1999-11-23'
   approval:
@@ -216,6 +220,7 @@ versions:
   supersedes:
   - 1999-replacement
   dates:
+    approved: '2013-03-11'
     listed: '2013-03-21'
     published: '2013-03-21'
   approval:
@@ -280,6 +285,7 @@ versions:
   amends:
   - 2013-replacement
   dates:
+    approved: '2022-12-13'
     listed: '2022-12-19'
     published: '2022-12-19'
   approval:
@@ -289,7 +295,7 @@ versions:
     locator: 87 Fed. Reg. 77633 (Dec. 19, 2022)
   source: compact-nd-sisseton-wahpeton-oyate-of-the-lake-trav-2022
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_2022.12.19_sisseton-wahpeton_oyate_tribal_state_gaming_compact.pdf
     sha256: 1334018a1732b0cdccefceec218cc30a5bf36dac08c3745434d5280cd93eaea6

@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- klamath-tribes
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: klamath-tribes
+    named_as: Klamath Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 9 times; not yet checked.
 access:
   open: true
   pull_from:

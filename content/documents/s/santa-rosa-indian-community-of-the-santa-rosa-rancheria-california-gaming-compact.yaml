@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -62,9 +63,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2021-11-23
+    locator: Interior's letter of Nov. 23, 2021
   source: compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2021-11-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2021.11.23 Santa Rosa Tribal State Gaming Compact_0.pdf
     sha256: f63a606ac56d2cf44812ea8a48d50d02836d2776ef24b667d701235beba4be89
@@ -80,12 +83,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_santa_rosa_indian_community_tribal_state_gaming_compact.pdf
     sha256: 46e32db3922a77a773654dcecc18ce1e0103571384d2726c88783055b70b55a0
@@ -105,15 +108,14 @@ versions:
   status: disapproved
   dates:
     listed: '2022-07-22'
-    published: '2022-11-23'
   approval:
     authority: secretary-of-the-interior
     action: disapproved
-    source: federal-register-2022-25617
-    locator: 87 Fed. Reg. 71666 (Nov. 23, 2022)
+    source: compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2022-07-22
+    locator: Interior's letter of July 22, 2022
   source: compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2022-07-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: Federal Register notice published 124 days from the listed date.'
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.07.22_santa_rosa_indian_community_disapproval_letter_tribe.pdf
@@ -127,6 +129,7 @@ versions:
   - 2000-original
   - 2022-extension
   dates:
+    approved: '2022-11-17'
     listed: '2022-11-23'
     published: '2022-11-23'
   approval:

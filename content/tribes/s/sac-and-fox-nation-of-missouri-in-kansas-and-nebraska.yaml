@@ -530,7 +530,6 @@ gaming:
   compacts:
   - state: KS
     status: deemed-approved
-    approved: '2025-11-24'
     federal_register_citation: 90 FR 52995
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -538,14 +537,15 @@ gaming:
     as_of: '2025-11-24'
     locator: result page 15 (?page=15), row 4
     note: 'Listed as: "Sac and Fox Nation of Missouri in Kansas and Nebraska Tribal State Gaming Compact"
-      (Deemed Approved); list''s Tribe column: "Sac & Fox Nation of Missouri in Kansas and Nebraska".
-      Document: https://www.bia.gov/sites/default/files/media_document/sac_and_fox_nation_of_missouri_in_kansas_and_nebraska_tribal_state_gaming_compact.pdf.
+      (Deemed Approved); list''s Tribe column: "Sac & Fox Nation of Missouri in Kansas and Nebraska". Document:
+      https://www.bia.gov/sites/default/files/media_document/sac_and_fox_nation_of_missouri_in_kansas_and_nebraska_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2025/11/24/2025-20696/indian-gaming-approval-by-operation-of-law-of-the-amendment-to-the-sac-and-fox-nation-of-missouri-in.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Nov. 19, 2025. (source compact-ks-sac-and-fox-nation-of-missouri-in-kansas-and-nebraska-2025-11-24)'
   - state: KS
     status: disapproved
-    approved: '1992-07-10'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -554,11 +554,12 @@ gaming:
     note: 'Listed as: "Sac and Fox Nation of Missouri in Kansas and Nebraska Tribal State Gaming Compact"
       (Disapproved); list''s Tribe column: "Sac & Fox Nation of Missouri in Kansas and Nebraska". Document:
       https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.07.10_sac_and_fox_nation_of_missouri_in_kansas_and_nebraska_tribal_state_gaming_compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated July 10, 1992. (source compact-ks-sac-and-fox-nation-of-missouri-in-kansas-and-nebraska-1992-07-10)'
   - state: KS
     status: approved
-    approved: '1995-11-14'
+    approved: '1995-10-17'
     federal_register_citation: 60 FR 57246
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -566,13 +567,14 @@ gaming:
     as_of: '1995-11-14'
     locator: result page 15 (?page=15), row 6
     note: 'Listed as: "Sac and Fox Nation of Missouri in Kansas and Nebraska Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sac & Fox Nation of Missouri in Kansas and Nebraska". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.11.14_sac_fox_nation_tribal_state_gaming_compact.pdf.
+      (Approve); list''s Tribe column: "Sac & Fox Nation of Missouri in Kansas and Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.11.14_sac_fox_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1995/11/14/95-28035/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 17, 1995. (source compact-ks-sac-fox-nation-of-missouri-in-kansas-and-1995)'
   - state: KS
-    status: deemed-approved
+    status: approved
+    approved: '1995-10-17'
     dispute_resolution_summary: The parties must use best efforts to negotiate for at least 14 days, after
       which either party may refer the dispute to binding arbitration before a sole agreed arbitrator
       or a three-member panel, with judicial enforcement in the United States District Court for Kansas.

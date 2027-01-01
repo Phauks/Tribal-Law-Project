@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- hopi-tribe-of-arizona
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: hopi-tribe-of-arizona
+    named_as: Hopi
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 access:
   open: true
   pull_from:

@@ -1,12 +1,16 @@
 key: connors-2016-exit-pursued-by-a-bear
-kind: other
+kind: journal-article
 citation:
-  type: article
+  type: article-journal
   title: 'Exit, Pursued by a Bear: Why Peacemaking Makes Sense in State Court Justice Systems'
   author:
   - family: Connors
     given: Timothy
-  container-title: Indigenous Peacemaking Initiative library (Native American Rights Fund)
+  container-title: The Judges' Journal
+  container-title-short: Judges' J.
+  volume: '55'
+  issue: '4'
+  page: 24-30
   issued:
     date-parts:
     - - 2016
@@ -31,17 +35,20 @@ rights:
   basis_note: Copyrighted work; cited and linked only. Any private copy stays in the project bucket and is never served.
   redistribution: false
 jurisdictions:
-- level: tribal
+- level: state
+  state: MI
 methods:
 - peacemaking
 topics:
 - peacemaking
 - state-courts
+- state-court-adaptation
+annotation: A Michigan trial judge argues that state courts should learn peacemaking from Tribal courts, and describes the Washtenaw County Peacemaking Court, begun after the state supreme court asked for a study in 2013 (at 25). He credits judges and peacemakers of several Michigan nations (at 25, 30 n.2), reprints a chart comparing court, mediation and peacemaking (at 26), and sets out the program's safety screening, signed agreements enforceable as contracts, case types and referral structure (at 27-29). First-year figures, such as agreement in 94 percent of suitable cases, are given without case counts or method (at 28), and the comparison with a program in Kake, Alaska has no source (at 29). The author presides over the court he describes. The article is useful as a first-hand account of a state court borrowing peacemaking with the help of neighboring nations, and is best read beside Goldberg's 1997 argument that such borrowing cannot carry over what makes peacemaking work. (project analysis)
 access:
   open: true
   pull_from:
   - free-web
-  note: Free copy at https://peacemaking.narf.org/wp-content/uploads/2020/10/Exit-Pursued-by-a-Bear-publication.pdf. The PDF is a scan with no text layer, so it has not been read; the citation is from the Indigenous Peacemaking Initiative library listing.
+  note: Free copy at https://peacemaking.narf.org/wp-content/uploads/2020/10/Exit-Pursued-by-a-Bear-publication.pdf. A scan with no text layer. Read in full, Dec. 23, 2026. The opening page prints no number and is 24 by count; the rest print 25-30.
 file:
   storage_key: articles/connors-2016-exit-pursued-by-a-bear.pdf
   checksum: b559976ba5024b43fab78f275072170e600ca67c49cce5642be69c6347ae9f31
@@ -49,4 +56,4 @@ file:
   bytes: 2486209
 found_in:
 - 2026-11-23-indian-law-journals
-notes: Copy saved privately (articles/connors-2016-exit-pursued-by-a-bear.pdf). Where it was first published is not shown in the listing; check when the scan is read.
+notes: First published in The Judges' Journal, Fall 2016 (page footers); the free copy is in the Indigenous Peacemaking Initiative library of the Native American Rights Fund. The Kake figures (at 29) match those in honoring-nations-2003-kake-circle-peacemaking, so they are not a second source.

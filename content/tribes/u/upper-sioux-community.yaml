@@ -432,32 +432,32 @@ governing_documents:
     website : Winds of Change; Constitutional Reform and the Upper Sioux Community, prepared by Kyle E.
     Scherer & Gideon A. Valkin. 1996 constitution and draft 2004 constitution provided in appendices.".'
 - kind: law-code
-  title: Drug Parphernilia
+  title: Drug Paraphernalia Ordinance
   link: https://www.unitedstatesbd.com/images/unitedstatesbdcom/bizcategories/4960/files/Drug%20Paraphernlia%20ORDINANCE%20-10_19_10.pdf
   source: upper-sioux-community-drug-parphernilia-7a3e67ac
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Recreational Land Use
+  title: Recreational Land Use Ordinance
   link: https://www.unitedstatesbd.com/images/unitedstatesbdcom/bizcategories/4960/files/recreational%20land%20use%20ordinance.pdf
   source: upper-sioux-community-recreational-land-use-24c59d68
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: USC Traffic
+  title: Traffic Ordinance
   link: https://www.unitedstatesbd.com/images/unitedstatesbdcom/bizcategories/4960/files/USC%20Traffic%20Ordinance%2015-2007.pdf
   source: upper-sioux-community-usc-traffic-02d0b45e
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -486,37 +486,40 @@ gaming:
   compacts:
   - state: MN
     status: approved
-    approved: '1991-04-30'
+    approved: '1991-04-12'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-04-30'
     locator: result page 18 (?page=18), row 18
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.04.30_upper_sioux_community_tribal_state_gaming_compact.pdf.'
+      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.04.30_upper_sioux_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Apr. 12, 1991. (source compact-mn-upper-sioux-community-1991-04-30)'
   - state: MN
     status: approved
-    approved: '1991-10-03'
+    approved: '1991-09-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-10-03'
     locator: result page 18 (?page=18), row 19
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_upper_sioux_community_tribal_state_gaming_compact.pdf.'
+      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_upper_sioux_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Sept. 25, 1991. (source compact-mn-upper-sioux-community-1991-10-03)'
   - state: MN
     status: approved
-    approved: '1990-11-26'
+    approved: '1990-11-16'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1990-11-26'
     locator: result page 18 (?page=18), row 20
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1990.11.26_upper_sioux_community_tribal_state_gaming_compact.pdf.'
+      "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1990.11.26_upper_sioux_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 16, 1990. (source compact-mn-upper-sioux-community-1990-11-26)'
   - state: MN
     status: approved
-    approved: '2024-09-05'
+    approved: '2024-08-30'
     federal_register_citation: 89 FR 72419
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -526,10 +529,12 @@ gaming:
     note: 'Listed as: "Upper Sioux Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Upper Sioux Community, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.09.05_upper_sioux_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/09/05/2024-19946/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-between-the-upper-sioux-community.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 30, 2024. (source compact-mn-upper-sioux-community-2024-09-05)'
   - state: MN
     status: approved
+    approved: '1990-11-16'
     dispute_resolution_summary: The video games of chance compact has no general arbitration or mediation
       clause; when the State designates a machine as non-compliant, the nation may accept the finding,
       submit the device to an independent gaming test laboratory, or contest the finding in federal district

@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Eastern Band of Cherokee Indians and the State of North Carolina under 25 U.S.C.
     § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Eastern Band of Cherokee
-  Indians and the State of North Carolina as of Nov. 21, 2026: 1 original, 3 amendments and 1 replacement. The order,
-  the kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
-  and comparisons are a small model''s reading of excerpts.'
+  Indians and the State of North Carolina as of Nov. 21, 2026: 1 original, 2 amendments, 1 replacement and 1 restatement.
+  The order, the kind of each event and which version is in effect are inferred from the list (project analysis);
+  clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1994-original
   label: 1994 compact
   event: original
   status: superseded
   dates:
+    approved: '1994-09-22'
     listed: '1994-10-03'
     published: '1994-10-03'
   approval:
@@ -51,6 +52,7 @@ versions:
   amends:
   - 1994-original
   dates:
+    approved: '1996-06-28'
     listed: '1996-07-09'
     published: '1996-07-09'
   approval:
@@ -60,7 +62,7 @@ versions:
     locator: 61 Fed. Reg. 36078 (July 9, 1996)
   source: compact-nc-eastern-band-of-cherokee-indians-1996-07-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-carolina/508_compliant_1996.07.09_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf
     sha256: 1f97a03e770a01d0034f9ea965ba99e308abe6443b3f3b6c0e010df940eb34ee
@@ -78,12 +80,13 @@ versions:
       provisions in Section 5. The earlier renegotiation excerpts are video gaming machine rules, not a renegotiation
       clause.'
 - id: 2001-amendment
-  label: 2001 amendment
+  label: Second amendment (2001)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '2000-12-28'
     listed: '2001-01-17'
     published: '2001-01-17'
   approval:
@@ -93,7 +96,7 @@ versions:
     locator: 66 Fed. Reg. 4038 (Jan. 17, 2001)
   source: compact-nc-eastern-band-of-cherokee-indians-2001-01-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-carolina/508_compliant_2001.01.17_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf
     sha256: b0975f9546f0d8bc5814c69e3dc5fcd4af851caa5d381dcbe616c6bb5c66ee46
@@ -114,12 +117,13 @@ versions:
 - id: 2012-replacement
   label: 2012 compact
   event: replacement
-  status: in-effect
+  status: superseded
   supersedes:
   - 1994-original
   - 1996-amendment
   - 2001-amendment
   dates:
+    approved: '2012-08-03'
     listed: '2012-08-13'
     published: '2012-08-13'
   approval:
@@ -160,12 +164,13 @@ versions:
       Amended & Restated compact, in which the dispute section is Section 11. Section 11(C) (action in federal district
       court) is also unchanged in substance.'
 - id: 2021-amendment
-  label: 2021 amendment
-  event: amendment
+  label: 2021 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2012-replacement
   dates:
+    approved: '2021-02-25'
     listed: '2021-03-02'
     published: '2021-03-02'
   approval:
@@ -175,7 +180,7 @@ versions:
     locator: 86 Fed. Reg. 12204 (Mar. 2, 2021)
   source: compact-nc-eastern-band-of-cherokee-indians-2021-03-02
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-carolina/508 Compliant 2021.03.02 Eastern Band Cherokee Tribal
       State Gaming Compact Amendment.pdf

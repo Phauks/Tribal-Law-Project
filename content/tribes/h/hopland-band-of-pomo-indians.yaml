@@ -724,23 +724,23 @@ gaming:
       Status value is outside the contract enum because the list records a disapproval or secretarial
       procedures rather than an approved compact.'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-06-30'
     locator: result page 7 (?page=7), row 18
-    note: 'Listed as: "Hopland Band of Pomo Indians Tribal State Gaming Compact" (Extensions); list''s
-      Tribe column: "Hopland Band of Pomo Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_hopland_band_of_pomo_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Hopland Band of Pomo Indians Tribal State Gaming Compact" (Extensions); list''s Tribe
+      column: "Hopland Band of Pomo Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_hopland_band_of_pomo_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-hopland-band-of-pomo-indians-2022-06-30)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -750,8 +750,9 @@ gaming:
     note: 'Listed as: "Hopland Band of Pomo Indians Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Hopland Band of Pomo Indians, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_hopland_band_of_pomo_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-hopland-band-of-pomo-indians-2000-05-16)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior

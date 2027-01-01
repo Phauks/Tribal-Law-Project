@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1990-11-16'
     listed: '1990-11-26'
   approval:
     authority: secretary-of-the-interior
@@ -39,19 +40,20 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass, whole document
 - id: 1991-amendment
-  label: 1991 amendment
+  label: First amendment (1991)
   event: amendment
   status: in-effect
   amends:
   - 1990-original
   dates:
+    approved: '1991-04-12'
     listed: '1991-04-30'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-mn-upper-sioux-community-1991-04-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/minnesota/508_compliant_1991.04.30_upper_sioux_community_tribal_state_gaming_compact.pdf
     sha256: 2d5b39073ff5146baefe622c87000f76e95272d76a7d6b7ae2c8012cda442a76

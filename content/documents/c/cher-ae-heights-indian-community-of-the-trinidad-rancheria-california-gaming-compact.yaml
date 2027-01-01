@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-10-08'
     listed: '1998-10-22'
     published: '1998-10-22'
   approval:
@@ -59,6 +60,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -123,12 +125,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-cher-ae-heights-indian-community-of-the-trinidad-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_cher-ae_heights_indian_community_tribal_state_gaming_compact.pdf
     sha256: d106923932eacf99b44b109ae6b676e749d7b501b926a9f046eda04a398cd81d
@@ -143,7 +145,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: superseded
   amends:
@@ -153,12 +155,12 @@ versions:
     published: '2023-12-22'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28198
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ca-cher-ae-heights-indian-community-of-the-trinidad-rancheria-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.22_cher-ae_heights_indian_community_of_the_trinidad_rancheria_tribal_state_gaming_compact.pdf
     sha256: 55147971e542101e7f200c510fa4e741ed9268eaf75caff2d36643ade8c15632
@@ -173,7 +175,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-extension
-  label: 2025 extension
+  label: Third extension (2025)
   event: extension
   status: superseded
   amends:
@@ -183,12 +185,12 @@ versions:
     published: '2025-02-20'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2025-02848
     locator: 90 Fed. Reg. 9973 (Feb. 20, 2025)
   source: compact-ca-cher-ae-heights-indian-community-of-the-trinidad-rancheria-2025-02-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2025.02.206_cher-ae_heights_trinidad)_tribal_state_gaming_compact_third_amendment).pdf
     sha256: 8fd7f229397fd47627998ca89a390ccf67c302e8551a934280e875bda572a9c0

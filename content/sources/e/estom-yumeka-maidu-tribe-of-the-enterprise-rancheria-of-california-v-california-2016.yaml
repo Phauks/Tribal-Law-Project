@@ -25,9 +25,20 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260212025247/https://www.narf.org/nill/bulletins/federal/documents/enterprise_%20rancheria_v_california.html
   captured: '2026-02-12'
+file:
+  storage_key: westlaw/estom-yumeka-maidu-tribe-v-california-2016-westlaw.pdf
+  checksum: 0a08527c021f1a2389c8b2d2366809dfc8be5ce3e8bf3b0e759bf1bf28a87501
+  media_type: application/pdf
+  bytes: 431188
 history:
   status: live
   last_checked: '2026-11-21'
+citator:
+  service: keycite
+  result: no-negative-treatment
+  detail: >-
+    No flag printed, and the print carries no history section.
+  checked: '2026-11-22'
 court_dates:
   filed: ['2016-02-17']
   printed: "Signed February 16, 2016. Filed February 17, 2016."
@@ -74,21 +85,21 @@ topics:
 - gaming
 - tribal-state-compact
 - good-faith-negotiation
+annotation: >-
+  The Tribe and California's Governor signed a gaming compact in 2012, but the state legislature never voted on it and it expired in 2014. The court held that the federal duty to negotiate in good faith binds the State as a whole, so the legislature's nearly two years of inaction was evidence of bad faith that the State failed to rebut (at 780-86). It also held that California's consent to suit reaches the legislature's conduct (at 775-77), that the Tenth Amendment is no bar (at 777-80), and that a Tribe need not make a new request each time approval stalls (at 782-83). The court ordered a compact within 60 days, with a mediator's choice and then federal procedures to follow if that failed (at 774-75, 786-87). The opinion rests on the text of the Indian Gaming Regulatory Act, a parallel decision in the same district, and labor law used as guidance. It is useful on who speaks for a government in negotiation, how silence is treated, and how good faith is judged from the record.
 access:
   open: true
   pull_from:
   - free-web
   - westlaw
-  note: Read the Westlaw text (2016 WL 632782) as posted by NILL; reporter cite 163 F. Supp. 3d 769 from Leagle
-    header. Confirm pinpoints.
+  note: Free copy at the original link. The reporter cite and star pages 771 to 787 are confirmed in the Westlaw print.
 found_in:
 - 2026-11-21-gaming-compacts-and-ordinances
 notes: Estom Yumeka Maidu Tribe of the Enterprise Rancheria of Cal. v. California, 163 F. Supp. 3d 769 (E.D. Cal.
   2016). The court granted the tribe's motion for judgment on the pleadings, treating the California Legislature's
   two-year inaction on a governor-signed compact as within IGRA's good-faith negotiation mandate, and ordered the
   parties into IGRA's remedial process with a 60-day period to conclude a compact. A mediator later selected the
-  tribe's last best offer and Interior issued Secretarial procedures in 2016. Read on the original link. Citator
-  check (KeyCite) pending; see the project's Westlaw list.
+  tribe's last best offer and Interior issued Secretarial procedures in 2016. The court also held that California's consent to suit reaches the legislature's conduct (at 775-77), that the Tenth Amendment is no bar (at 777-80), and that no new request to negotiate is needed after a stall (at 782-83). The later mediator's choice and procedures are not in this opinion; see secretarial-procedures-ca-enterprise-rancheria-of-maidu-indians-of-california-2016-08-12. Read in full in the Westlaw print, Dec. 23, 2026. KeyCite printed Nov. 22, 2026; see the citator entry.
 tribes:
 - enterprise-rancheria-of-maidu-indians-of-california
 nations_in_case:

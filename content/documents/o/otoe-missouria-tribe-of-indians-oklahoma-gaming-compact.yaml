@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1997-02-21'
     listed: '1997-03-11'
     published: '1997-03-11'
   approval:
@@ -56,7 +57,7 @@ versions:
 - id: 2005-replacement
   label: 2005 compact
   event: replacement
-  status: superseded
+  status: in-effect
   supersedes:
   - 1997-original
   dates:
@@ -64,7 +65,7 @@ versions:
     published: '2005-06-23'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-05-12400
     locator: 70 Fed. Reg. 36407 (June 23, 2005)
   source: compact-ok-otoe-missouria-tribe-of-indians-2005-06-23
@@ -121,10 +122,11 @@ versions:
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
-  status: superseded
+  status: in-effect
   amends:
   - 2005-replacement
   dates:
+    approved: '2018-08-10'
     listed: '2018-08-27'
     published: '2018-08-27'
   approval:
@@ -134,7 +136,7 @@ versions:
     locator: 83 Fed. Reg. 43704 (Aug. 27, 2018)
   source: compact-ok-otoe-missouria-tribe-of-indians-2018-08-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.08.27 Otoe Missouria 2018 Compact Amendment.pdf
     sha256: 5f10baa385a4e981aa7bd6d89fda0285773be612dad8f2121890a2a5dc66546b
@@ -161,10 +163,7 @@ versions:
 - id: 2020-replacement
   label: 2020 compact
   event: replacement
-  status: in-effect
-  supersedes:
-  - 2005-replacement
-  - 2018-amendment
+  status: unknown
   dates:
     listed: '2020-06-29'
     published: '2020-06-29'
@@ -215,5 +214,8 @@ versions:
     compared_with: 2005-replacement
     change: not-compared
     verification: inferred
+  note: The Governor of Oklahoma signed this compact in 2020. The Oklahoma Supreme Court held it invalid under Oklahoma
+    law in Treat v. Stitt, 2020 OK 64 (source treat-v-stitt-2020). Whether anything in it still has effect under
+    federal law is not settled in the sources found.
 found_in:
 - 2026-11-21-gaming-compact-histories

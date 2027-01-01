@@ -10,20 +10,21 @@ jurisdictions:
   note: Class III gaming compact for Washoe Tribe of Nevada & California and the State of Nevada under 25 U.S.C.
     § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Washoe Tribe of Nevada &
-  California and the State of Nevada as of Nov. 21, 2026: 1 original and 1 amendment. The order, the kind of each
+  California and the State of Nevada as of Nov. 21, 2026: 1 original and 1 restatement. The order, the kind of each
   event and which version is in effect are inferred from the list (project analysis); clause summaries and comparisons
   are a small model''s reading of excerpts.'
 versions:
 - id: 2004-original
   label: 2004 compact
   event: original
-  status: in-effect
+  status: superseded
   dates:
+    approved: '2004-05-06'
     listed: '2004-07-16'
     published: '2004-07-16'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-04-16199
     locator: 69 Fed. Reg. 42764 (July 16, 2004)
   source: compact-nv-washoe-tribe-of-nevada-and-california-2004-07-16
@@ -47,13 +48,16 @@ versions:
       the gaming, they must negotiate a reasonable period for it to continue.
     verification: read-in-full
     reviewer: small model, older version
+  note: Interior's letter says the compact was considered approved on May 6, 2004, because the Department did not
+    act within 45 days.
 - id: 2018-amendment
-  label: 2018 amendment
-  event: amendment
+  label: 2018 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2004-original
   dates:
+    approved: '2017-12-27'
     listed: '2018-01-18'
     published: '2018-01-18'
   approval:
@@ -63,7 +67,7 @@ versions:
     locator: 83 Fed. Reg. 2667 (Jan. 18, 2018)
   source: compact-nv-washoe-tribe-of-nevada-and-california-2018
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508 Compliant 2018.01.18 Washoe Tribal State Compact.pdf
     sha256: 247e21ebbcad906e41ec69258f84a04a1fa139cb94b442490ae91c827fb5b3f0

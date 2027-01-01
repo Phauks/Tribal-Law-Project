@@ -481,15 +481,15 @@ governing_documents:
   as_of: '2026-11-21'
   locator: Tribal Constitution section
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At South Dakota state website .". Link http://www.sdtribalrelations.com/tribalcon/yanktoncon.pdf removed on 2026-11-23: the full link review found the page is not about this nation (research/reviews/2026-11-22-governing-documents-full.md).'
-- kind: constitution
-  title: Development Trust Fund Plan & ByLaws
+- kind: law-code
+  title: Development Trust Fund Plan and Bylaws
   link: https://www.yanktonsiouxtribe.net/s/DTF-Plan-ByLaws.pdf
   source: yankton-sioux-tribe-of-south-dakota-development-trust-fund-plan-bylaws-02a2583a
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -516,7 +516,7 @@ gaming:
   compacts:
   - state: SD
     status: approved
-    approved: '2013-12-26'
+    approved: '2013-12-11'
     federal_register_citation: 78 FR 78377
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -528,49 +528,51 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2013/12/26/2013-30915/indian-gaming.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 11, 2013. (source compact-sd-yankton-sioux-tribe-of-south-dakota-2013-12-26)'
   - state: SD
     status: approved
-    approved: '1991-06-19'
+    approved: '1991-06-13'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-06-19'
     locator: result page 37 (?page=37), row 8
-    note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Yankton Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.06.19%20Yankton%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact%201991.pdf.'
+    note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Yankton
+      Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.06.19%20Yankton%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact%201991.pdf.
+      What the document shows: The Interior Department approved it on June 13, 1991. (source compact-sd-yankton-sioux-tribe-of-south-dakota-1991-06-19)'
   - state: SD
     status: approved
-    approved: '2001-05-04'
+    approved: '2001-05-01'
     federal_register_citation: 66 FR 22594
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2001-05-04'
     locator: result page 37 (?page=37), row 9
-    note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Yankton Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.05.04%20Yankton%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Yankton
+      Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.05.04%20Yankton%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2001/05/04/01-11419/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 1, 2001. (source compact-sd-yankton-sioux-tribe-of-south-dakota-2001-05-04)'
   - state: SD
     status: approved
-    approved: '2016-10-31'
+    approved: '2016-10-21'
     federal_register_citation: 81 FR 75427
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2016-10-31'
     locator: result page 37 (?page=37), row 10
-    note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Yankton Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.10.31%20Yankton%20Sioux%20%20Compact.pdf.
+    note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Yankton
+      Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.10.31%20Yankton%20Sioux%20%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/10/31/2016-26253/indian-gaming-approval-of-amended-tribal-state-class-iii-gaming-compact-in-the-state-of-south-dakota.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 21, 2016. (source compact-sd-yankton-sioux-tribe-of-south-dakota-2016)'
   - state: SD
     status: disapproved
-    approved: '1999-03-26'
-    federal_register_citation: 64 FR 14746
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: bulk-import
@@ -578,13 +580,13 @@ gaming:
     locator: result page 37 (?page=37), row 11
     note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
       "Yankton Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.03.26%20Yankton%20Sioux%20Tribe%20Disapproval%20Letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact. (Source federal-register-api-gaming-notices.) Federal
-      Register citation found by matching the listed date to the only Indian Gaming notice published that
-      day (not linked in the list).'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. (Source federal-register-api-gaming-notices.) Federal Register citation
+      found by matching the listed date to the only Indian Gaming notice published that day (not linked in
+      the list). What the document shows: The Interior Department disapproved it by a letter dated Mar. 26,
+      1999. (source compact-sd-yankton-sioux-tribe-of-south-dakota-1999-03-26)'
   - state: SD
     status: disapproved
-    approved: '1999-06-11'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -592,11 +594,11 @@ gaming:
     locator: result page 37 (?page=37), row 12
     note: 'Listed as: "Yankton Sioux Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
       "Yankton Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.06.11%20Yankton%20Sioux%20Tribe%20Disapproval%20Letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated June 11, 1999. (source compact-sd-yankton-sioux-tribe-of-south-dakota-1999-06-11)'
   - state: SD
-    status: approved
-    approved: '2014-05-16'
+    status: expired
     federal_register_citation: 79 FR 28538
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -608,10 +610,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2014/05/16/2014-11323/indian-gaming.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-sd-yankton-sioux-tribe-of-south-dakota-2014-05-16)'
   - state: SD
-    status: approved
-    approved: '2014-11-14'
+    status: expired
     federal_register_citation: 79 FR 68291
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -623,10 +625,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2014/11/14/2014-27004/indian-gaming.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-sd-yankton-sioux-tribe-of-south-dakota-2014-11-14)'
   - state: SD
-    status: approved
-    approved: '2015-06-04'
+    status: expired
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -638,10 +640,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13715/indian-gaming.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-sd-yankton-sioux-tribe-of-south-dakota-2015-06-04)'
   - state: SD
-    status: approved
-    approved: '2015-11-24'
+    status: expired
     federal_register_citation: 80 FR 73208
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -653,10 +655,11 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2015/11/24/2015-29911/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-yankton-sioux-tribe-and-the-state.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-sd-yankton-sioux-tribe-of-south-dakota-2015-11-24)'
   - state: SD
-    status: approved
-    approved: '2013-09-05'
+    status: deemed-approved
+    approved: '2013-08-30'
     federal_register_citation: 78 FR 54670
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -668,10 +671,11 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2013/09/05/2013-21644/indian-gaming.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)), as of Aug. 30, 2013. (source compact-sd-yankton-sioux-tribe-of-south-dakota-2013-09-05)'
   - state: SD
     status: approved
-    approved: '2016-10-31'
+    approved: '2016-10-21'
     dispute_resolution_summary: Either party may bring a dispute over interpretation of the compact in
       federal district court, while a separate three-person binding Arbitration Board that includes the
       chairs of the state and tribal gaming commissions decides contested license-suitability and slot

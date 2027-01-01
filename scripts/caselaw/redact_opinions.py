@@ -265,20 +265,18 @@ def file(args) -> None:
             print(f"not filed, still fails: {key}", file=sys.stderr)
             return False
         redacted = b'<p class="notice">' in data
-        citations = [c["cite"] for c in case.get("citations", [])]
         row = by_key[key]
-        title = f"{caption}, {citations[0] if citations else ''} ({case['court']['name']}, {case.get('decision_date', '')[:4]})"
+        row["name"] = caption
         keep_original(filer, key)
         # The filer copies the override's hold into the row; the hold is lifted first.
         overrides.pop(key, None)
         filer.overrides.pop(key, None)
-        filer.file(key, data, {"topic": opinions_script.CAPTURE_TOPIC, "title": title[:300], "nations": row["nations"].replace("; ", ";"),
+        filer.file(key, data, {"topic": opinions_script.CAPTURE_TOPIC, "title": opinions_script.capture_title(row), "nations": row["nations"].replace("; ", ";"),
                                "link": "" if redacted else link,
                                "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
                                "rights": opinions_script.OPINION_RIGHTS, "redistribution": "yes"})
         # A page that is the same as before is not filed again, so its hold is lifted in the index here.
         filer.by_key[key].update(rights=opinions_script.OPINION_RIGHTS, redistribution="yes")
-        row["name"] = caption
         # A page with names replaced has no link to the original (decision record 0057); a hold cleared the others'.
         row["link"] = "" if redacted else link
         done[key] = {"key": key, "case_id": str(case["id"]), "status": "redacted" if redacted else "nothing to replace",
@@ -347,7 +345,7 @@ def served(args) -> None:
         row, index_row = shown[key], filer.by_key[key]
         if page["name"] is not None:
             row["name"] = page["name"]
-            index_row["title"] = f"{row['name']}, {row['citation']} ({row['court']}, {row['decision_date'][:4]})"[:300]
+            index_row["title"] = opinions_script.capture_title(row)
         row["link"] = index_row["link"] = "" if redacted else page["link"]
         index_row.update(bytes=len(data), sha256=report[key]["sha256"], captured=today,
                          obtained=f"built from the Caselaw Access Project's files, {today}")

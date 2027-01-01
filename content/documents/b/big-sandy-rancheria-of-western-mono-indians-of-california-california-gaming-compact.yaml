@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-10-09'
     listed: '1998-10-22'
     published: '1998-10-22'
   approval:
@@ -49,6 +50,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -117,12 +119,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_big_sandy_rancheria_tribal_state_gaming_compact.pdf
     sha256: 2dce2bc0f385a1257168eedb2a4f9ab4758e15d73be41dbbc959191a773801c8
@@ -137,7 +139,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: superseded
   amends:
@@ -147,12 +149,12 @@ versions:
     published: '2023-12-22'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28198
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.22_big_sandy_rancheria_of_western_mono_indians_tribal_state_gamign_compact.pdf
     sha256: f6dfe456386e5fdd4c62859814346c470b199d80d193f682ddd7fe2e20a204a7
@@ -175,9 +177,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2024-11-15
+    locator: Interior's letter of Nov. 15, 2024
   source: compact-ca-big-sandy-rancheria-of-western-mono-indians-of-california-2024-11-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2024.11.15_big_sandy_racheria_tribal_state_gaming_compact.pdf
     sha256: 02c797523c18da0fbb72de5a85d8bb448eb2ac40d28e28cf4c49eac9da659278

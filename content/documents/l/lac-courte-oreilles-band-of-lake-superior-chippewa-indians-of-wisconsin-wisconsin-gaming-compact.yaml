@@ -10,8 +10,8 @@ jurisdictions:
   note: Class III gaming compact for Lac Courte Oreilles Band of Lake Superior Chippewa Indians of Wisconsin and
     the State of Wisconsin under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Lac Courte Oreilles Band
-  of Lake Superior Chippewa Indians of Wisconsin and the State of Wisconsin as of Nov. 21, 2026: 1 original and
-  4 amendments. The order, the kind of each event and which version is in effect are inferred from the list (project
+  of Lake Superior Chippewa Indians of Wisconsin and the State of Wisconsin as of Nov. 21, 2026: 1 original, 3 amendments
+  and 1 extension. The order, the kind of each event and which version is in effect are inferred from the list (project
   analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1992-original
@@ -19,10 +19,11 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-04-13'
     listed: '1992-04-20'
   approval:
     authority: secretary-of-the-interior
-    action: deemed-approved
+    action: approved
   source: compact-wi-lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin-1992-04-20
   confidence: high
   verification: bulk-import
@@ -55,6 +56,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1998-04-09'
     listed: '1998-04-20'
     published: '1998-04-20'
   approval:
@@ -64,7 +66,7 @@ versions:
     locator: 63 Fed. Reg. 19508 (Apr. 20, 1998)
   source: compact-wi-lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin-1998-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_1998.04.20_lac_courte_oreilles_tribal_state_gaming_compact.pdf
     sha256: 016ee78d208df22eb84acc3118ad4c928ea7497debe5559ff2ac3cc6d0430bc3
@@ -103,8 +105,8 @@ versions:
       several numbered changes. The ''unchanged'' call for the dispute topic is based on the absence of any reference
       to Section XXII.'
 - id: 2003-amendment
-  label: 2003 amendment
-  event: amendment
+  label: 2003 extension
+  event: extension
   status: in-effect
   amends:
   - 1992-original
@@ -118,7 +120,7 @@ versions:
     locator: 68 Fed. Reg. 17072 (Apr. 8, 2003)
   source: compact-wi-lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin-2003-04-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.04.08 Lac Courte Oreilles Gaming Compact.pdf
     sha256: 27f06251f79de5b23f0f40008e9d7ddec763476e527304c7220a39a34046c3ad
@@ -148,7 +150,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2003-amendment-2
-  label: 2003 amendment
+  label: Second amendment (2003)
   event: amendment
   status: in-effect
   amends:
@@ -163,7 +165,7 @@ versions:
     locator: 68 Fed. Reg. 43366 (July 22, 2003)
   source: compact-wi-lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin-2003-07-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2003.07.22_lac_courte_oreilles_tribal_state_gaming_compact.pdf
     sha256: d5d8de2fdec8d9511d07aa9b4f5ae64f72c9c6af425866007f31f815cff43f93
@@ -213,12 +215,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2022-amendment
-  label: 2022 amendment
+  label: Third amendment (2022)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2022-09-14'
     listed: '2022-09-20'
     published: '2022-09-20'
   approval:
@@ -228,7 +231,7 @@ versions:
     locator: 87 Fed. Reg. 57507 (Sept. 20, 2022)
   source: compact-wi-lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin-2022-09-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_comp_liant_2022.09.20_lac_courte_oreilles_band_fo_lake_superior_chippewa_indians_tribal_state_gaming_compact.pdf
     sha256: 157f99cf5c9de2438c4daa811bcf35a63e3c9cddb8ff939d6d0fe1eff4e3ac95

@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- fond-du-lac-band
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: fond-du-lac-band
+    named_as: Fond du Lac Band
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 5 times; not yet checked.
 access:
   open: true
   pull_from:

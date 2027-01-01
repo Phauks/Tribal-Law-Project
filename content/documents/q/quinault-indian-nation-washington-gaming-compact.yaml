@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1996-10-01'
     listed: '1996-10-15'
     published: '1996-10-15'
   approval:
@@ -43,12 +44,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1999-amendment
-  label: 1999 amendment
+  label: First amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '1999-05-05'
     listed: '1999-05-14'
     published: '1999-05-14'
   approval:
@@ -58,7 +60,7 @@ versions:
     locator: 64 Fed. Reg. 26435 (May 14, 1999)
   source: compact-wa-quinault-indian-nation-1999-05-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_1999.05.14_quinault_indian_nation_tribal_state_gaming_compact.pdf
     sha256: e899591036c908c3a9ea7f06b0bc512818d8d103a2d1a03b1ddd376afb589458
@@ -78,12 +80,13 @@ versions:
       their own dispute provisions, so the Quinault Appendix X should be checked for the same. The earlier compact''s
       Section XV.D.3 limits some renegotiation of Section III scope for 36 months from January 1995.'
 - id: 2002-amendment
-  label: 2002 amendment
+  label: Second amendment (2002)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2002-11-22'
     listed: '2002-12-09'
     published: '2002-12-09'
   approval:
@@ -93,7 +96,7 @@ versions:
     locator: 67 Fed. Reg. 72967 (Dec. 9, 2002)
   source: compact-wa-quinault-indian-nation-2002-12-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2002.12.09.Quinault Indian Nation Tribal State
       Gaming Compact..pdf
@@ -105,12 +108,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Third amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -120,7 +124,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-quinault-indian-nation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_quinault_indian_nation_tribal_state_gaming_compact.pdf
     sha256: 76601bca763fc0e5a3b41e959e689e7eb11b8ee24d69ed9f6b1260d4486ff4bc
@@ -154,12 +158,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fourth amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -169,7 +174,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-quinault-indian-nation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Quinault Indian Nation Tribal State
       Gaming Compact.pdf

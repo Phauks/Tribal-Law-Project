@@ -9,15 +9,16 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Nisqually Indian Tribe and the State of Washington under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Nisqually Indian Tribe and
-  the State of Washington as of Nov. 21, 2026: 6 amendments. The order, the kind of each event and which version
-  is in effect are inferred from the list (project analysis); clause summaries and comparisons are a small model''s
-  reading of excerpts.'
+  the State of Washington as of Nov. 21, 2026: 1 original, 4 amendments and 1 restatement. The order, the kind of
+  each event and which version is in effect are inferred from the list (project analysis); clause summaries and
+  comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1998-amendment
-  label: 1998 amendment
-  event: amendment
-  status: in-effect
+  label: 1998 compact
+  event: original
+  status: superseded
   dates:
+    approved: '1998-03-20'
     listed: '1998-03-30'
     published: '1998-03-30'
   approval:
@@ -27,7 +28,7 @@ versions:
     locator: 63 Fed. Reg. 15211 (Mar. 30, 1998)
   source: compact-wa-nisqually-indian-tribe-1998-03-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1998.03.30 Nisqually Indian Tribe Tribal State
       Gaming Compact Amendment 1998.pdf
@@ -51,11 +52,15 @@ versions:
       to a 36-month moratorium, after which the parties meet and confer.
     verification: read-in-full
     reviewer: small model, older version
+  note: The document is the nation's whole compact of 1995; the list calls it an amendment.
 - id: 1999-amendment
-  label: 1999 amendment
+  label: First amendment (1999)
   event: amendment
-  status: in-effect
+  status: superseded
+  amends:
+  - 1998-amendment
   dates:
+    approved: '1999-08-05'
     listed: '1999-08-13'
     published: '1999-08-13'
   approval:
@@ -65,7 +70,7 @@ versions:
     locator: 64 Fed. Reg. 44234 (Aug. 13, 1999)
   source: compact-wa-nisqually-indian-tribe-1999-08-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.08.13 Nisqually Indian Tribe Tribal State
       Gaming Compact Amdt I_0.pdf
@@ -89,11 +94,23 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Second amendment (2007)
   event: amendment
-  status: in-effect
+  status: superseded
+  amends:
+  - 1998-amendment
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -103,17 +120,29 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-nisqually-indian-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2007.05.31 Nisqually Indian Tribe Tribal State
       Gaming Compact Amdt II.pdf
     sha256: 9d4c74b650029e3025511233bf23e02e84bb530b82fafe6447d6dbf41892847e
     pages: 3
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Third amendment (2015)
   event: amendment
-  status: in-effect
+  status: superseded
+  amends:
+  - 1998-amendment
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -123,7 +152,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-nisqually-indian-tribe-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Nisqually Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -140,11 +169,26 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1998-amendment
+    change: not-compared
+    verification: inferred
 - id: 2022-amendment
-  label: 2022 amendment
-  event: amendment
+  label: 2022 amended and restated compact
+  event: restatement
   status: in-effect
+  supersedes:
+  - 1998-amendment
+  - 1999-amendment
+  - 2007-amendment
+  - 2015-amendment
   dates:
+    approved: '2022-06-28'
     listed: '2022-07-05'
     published: '2022-07-05'
   approval:
@@ -154,7 +198,7 @@ versions:
     locator: 87 Fed. Reg. 39866 (July 5, 2022)
   source: compact-wa-nisqually-indian-tribe-2022-07-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2022.07.05_nisqually_indian_tribe_tribal_state_gaming_compact_0.pdf
     sha256: f1f82efed17e95272d67fcddd9fd69769c028291848bd0c99d402b5b5f17a36d
@@ -180,11 +224,23 @@ versions:
     verification: read-in-full
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  changes:
+  - topic: dispute-resolution
+    compared_with: 2015-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1999-amendment
+    change: not-compared
+    verification: inferred
 - id: 2023-amendment
-  label: 2023 amendment
+  label: Fifth amendment (2023)
   event: amendment
   status: in-effect
+  amends:
+  - 2022-amendment
   dates:
+    approved: '2023-09-18'
     listed: '2023-09-27'
     published: '2023-09-27'
   approval:
@@ -194,10 +250,19 @@ versions:
     locator: 88 Fed. Reg. 66500 (Sept. 27, 2023)
   source: compact-wa-nisqually-indian-tribe-2023-09-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.09.27_nisqually_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 5ef4506cd861e3247716f292e9deab66b2098bd0dcdfe0649d8046aadcbdba76
     pages: 11
+  changes:
+  - topic: dispute-resolution
+    compared_with: 2022-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2022-amendment
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

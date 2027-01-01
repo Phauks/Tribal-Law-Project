@@ -39,6 +39,7 @@
 	import { onMount } from 'svelte';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { closeWhenLeft } from '#lib/close-when-left.ts';
+	import { withArticle } from '#lib/word-forms.ts';
 
 	let { onpdf }: { onpdf: () => void } = $props();
 
@@ -192,7 +193,7 @@
 					<span class="formats">
 						<button type="button" class="format" onclick={savePdf} aria-label="Save this page as a PDF file, .pdf" title="PDF: pick what to include, then choose Save as PDF in the print window">.pdf</button>
 						{#each pageFormats as format (format.id)}
-							<button type="button" class="format" onclick={() => savePage(format)} aria-label="Save this page as a {format.format} file, .{format.extension}" title="{format.format}: {format.description}">.{format.extension}</button>
+							<button type="button" class="format" onclick={() => savePage(format)} aria-label="Save this page as {withArticle(format.format)} file, .{format.extension}" title="{format.format}: {format.description}">.{format.extension}</button>
 						{/each}
 					</span>
 					</span>
@@ -237,7 +238,7 @@
 					<Download size={20} strokeWidth={1.75} />
 					<span class="choice">
 						<span class="choice-name">All downloads</span>
-						<span class="choice-hint">The book and the data behind the site</span>
+						<span class="choice-hint">The data, maps and documents behind the site</span>
 					</span>
 				</a>
 			</li>

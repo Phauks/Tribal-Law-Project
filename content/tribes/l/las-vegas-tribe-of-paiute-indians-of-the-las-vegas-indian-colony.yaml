@@ -233,14 +233,14 @@ governing_documents:
     website .". Link check 2026-11-21: the link the source gives (https://www.lvpaiutetribe.com/tribal-court)
     returned HTTP 404, so it is not recorded.'
 - kind: law-code
-  title: Code Blue
+  title: Code Blue Policy and Procedure
   link: https://www.lvpaiutetribe.com/_files/ugd/5d28dc_fdaba1ed588048f691738fd92bae81c1.pdf
   source: las-vegas-tribe-of-paiute-indians-of-the-las-vegas-indian-co-code-blue-395de795
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -282,7 +282,7 @@ gaming:
   compacts:
   - state: NV
     status: approved
-    approved: '1994-09-21'
+    approved: '1994-09-09'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -292,10 +292,12 @@ gaming:
       Compact" (Approve); list''s Tribe column: "Las Vegas Tribe of Paiute Indians of the Las Vegas Indian
       Colony, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.09.21_las_vegas_tribe_of_paiute_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1994/09/21/94-23272/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 9, 1994. (source compact-nv-las-vegas-tribe-of-paiute-indians-of-the-las-vegas-indian-colony-1994-09-21)'
   - state: NV
     status: approved
+    approved: '1994-09-09'
     dispute_resolution_summary: The compact has no notice, cure, meeting, mediation, arbitration or immunity-waiver
       provisions; it is governed by the Indian Gaming Regulatory Act and Nevada law, and any action to
       enforce it must be brought in the United States District Court for the District of Nevada.

@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1994-06-10'
     listed: '1994-06-17'
     published: '1994-06-17'
   approval:
@@ -52,12 +53,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1995-amendment
-  label: 1995 amendment
+  label: Second amendment (1995)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1995-11-30'
     listed: '1995-12-14'
     published: '1995-12-14'
   approval:
@@ -67,7 +69,7 @@ versions:
     locator: 60 Fed. Reg. 64175 (Dec. 14, 1995)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-1995-12-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1995.12.14 Confederated Tribes of the Grand Ronde
       Community Tribal State Gaming Compact 1995.pdf
@@ -106,12 +108,13 @@ versions:
       and an appendix; the excerpt is partial, so the full list may be incomplete. The approval letter in the file
       says the amendment takes effect when notice of approval is published in the Federal Register.'
 - id: 1996-amendment
-  label: 1996 amendment
+  label: Third amendment (1996)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1996-08-07'
     listed: '1996-08-20'
     published: '1996-08-20'
   approval:
@@ -121,7 +124,7 @@ versions:
     locator: 61 Fed. Reg. 43067 (Aug. 20, 1996)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-1996-08-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.08.20 Confederated Tribes of Grand Ronde Tribal
       State Gaming Compact.pdf
@@ -168,6 +171,7 @@ versions:
   - 1995-amendment
   - 1996-amendment
   dates:
+    approved: '1997-02-28'
     listed: '1997-03-11'
     published: '1997-03-11'
   approval:
@@ -177,7 +181,7 @@ versions:
     locator: 62 Fed. Reg. 11219 (Mar. 11, 1997)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-1997-03-11
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1997.03.11 Confederated Tribes of the  Grande Ronde
       Community Tribal State Gaming Compact.pdf
@@ -224,12 +228,13 @@ versions:
       procedure are different processes, and the 1994 Section 6 should be checked in the full compact for an existing
       operational-decisions procedure.'
 - id: 2001-amendment
-  label: 2001 amendment
+  label: First amendment (2001)
   event: amendment
   status: superseded
   amends:
   - 1997-restatement
   dates:
+    approved: '2001-09-19'
     listed: '2001-10-09'
     published: '2001-10-09'
   approval:
@@ -239,7 +244,7 @@ versions:
     locator: 66 Fed. Reg. 51453 (Oct. 9, 2001)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-2001-10-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2001.10.09 Confederated Tribes of Grand Ronde Community
       Tribal State Gaming Compact.pdf
@@ -283,6 +288,7 @@ versions:
   - 1997-restatement
   - 2001-amendment
   dates:
+    approved: '2006-05-12'
     listed: '2006-07-14'
     published: '2006-07-14'
   approval:
@@ -292,7 +298,7 @@ versions:
     locator: 71 Fed. Reg. 40147 (July 14, 2006)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-2006-07-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2006.07.14 Confederated Tribes of the Grand Ronde
       Community Tribal State Gaming Compact.pdf
@@ -344,12 +350,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2012-amendment
-  label: 2012 amendment
+  label: Amendment I (2012)
   event: amendment
   status: superseded
   amends:
   - 2006-restatement
   dates:
+    approved: '2012-12-20'
     listed: '2012-12-28'
     published: '2012-12-28'
   approval:
@@ -359,7 +366,7 @@ versions:
     locator: 77 Fed. Reg. 76514 (Dec. 28, 2012)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-2012-12-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2012.12.28 Confederated Tribes of the Grand Ronde
       Community Tribal State Gaming Compact 2012.pdf
@@ -387,7 +394,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2017-amendment
-  label: 2017 amendment
+  label: Amendment II (2017)
   event: amendment
   status: superseded
   amends:
@@ -402,7 +409,7 @@ versions:
     locator: 82 Fed. Reg. 58651 (Dec. 13, 2017)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-2017-12-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2017.12.13  Grand Ronde Compact Amendment II.pdf
     sha256: 71f849e98132668f56586975bc399b88152de7c7f124ddced8e0761c723074a2
@@ -429,12 +436,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2019-amendment
-  label: 2019 amendment
+  label: Amendment III (2019)
   event: amendment
   status: superseded
   amends:
   - 2006-restatement
   dates:
+    approved: '2019-12-12'
     listed: '2019-12-27'
     published: '2019-12-27'
   approval:
@@ -444,7 +452,7 @@ versions:
     locator: 84 Fed. Reg. 71448 (Dec. 27, 2019)
   source: compact-or-confederated-tribes-of-the-grand-ronde-community-of-oregon-2019-12-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant. 2019.12.27 Grande Ronde - Oregon Class III Gaming
       Compact Amendment III.pdf
@@ -486,6 +494,7 @@ versions:
   - 2017-amendment
   - 2019-amendment
   dates:
+    approved: '2023-02-02'
     listed: '2023-02-08'
     published: '2023-02-08'
   approval:

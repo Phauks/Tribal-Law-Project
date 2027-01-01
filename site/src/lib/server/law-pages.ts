@@ -30,12 +30,13 @@ import { displayName, stateName } from '../nation-labels.ts';
 import { escapeHtml } from '../escape-html.ts';
 import type { FactGroup } from './justice-pages.ts';
 import { accountsOf, type AccountEntry } from './impact-accounts.ts';
-import { isoOf, nationsCiting, orderNumber, orderPresident, type LawNation } from './law-facts.ts';
+import { isoOf, nationsCiting, nationsListingTreaty, orderNumber, orderPresident, treatyStatus, type LawNation } from './law-facts.ts';
 import { isLawRecord, recordName } from './law-records.ts';
 import { boundsOfCessions, cessionsOfTreaty, treatyMapData } from './land-cessions.ts';
 import { savedCopyFor } from './markdown.ts';
 import { codeSectionDocument, recordDocument, whereToRead } from './record-document.ts';
 import { documentTypeLabel } from '../document-types.ts';
+import { treatyDates } from './president-documents.ts';
 import { presidentByKey } from './supreme-court-people.ts';
 import { partialDate } from './stories.ts';
 import type { SourceEntry } from './source-uses.ts';
@@ -160,16 +161,29 @@ export function lawKeys(): string[] {
 	return [...sources().values()].filter(isLawRecord).map((record) => record.key);
 }
 
-/** The citation the record's notes give ("Indigo Book citation: …" or "Citations: …"), else one built from its parts. */
-function lawCitation(record: SourceRecord): string {
+/**
+ * The citation at the start of a record's notes ("Indigo Book citation: …",
+ * "Citations: …" or "Citation: …"). It ends at the first period after a digit
+ * or a closing mark that a new sentence follows, never at an abbreviation
+ * inside it ("Op. Att'y Gen. 132 (1867)"). Indian Health Service exhibits have
+ * no date, so theirs ends where the notes begin to describe the paper, and an
+ * agreement's may end with its file's address.
+ */
+export function writtenCitation(notes: string): string | undefined {
+	return /(?:Indigo Book citation|Citations?):\s*(.+?(?:(?=\.\s+Indian Health (?:Manual|Service) [a-z])|\.pdf(?=\.)|[\d)\]”"](?=\.(?:\s+[A-Z§“"]|\s*$))))/s.exec(notes)?.[1]?.replace(/\s+/g, ' ').trim();
+}
+
+/** The citation the record's notes give, else one built from its parts. */
+export function lawCitation(record: SourceRecord): string {
 	if (record.state_law?.citation) return record.state_law.citation;
-	const notes = (record as SourceRecord & { notes?: string }).notes ?? '';
-	// The citation ends at the end of its sentence, not at an abbreviation inside it ("Exec. Order", "Pub. L.", "tit. II", "Charles J. Kappler").
-	const written = /(?:Indigo Book citation|Citations):\s*(.+?)(?:(?<!\b(?:Exec|Pub|Fed|Cong|Sess|Doc|Rep|Proc|Res|Sec|No|Jr|tits?|div|Con|Stat|Reg|Rec|Ord|Admin|Dept|Comm|[A-Z]))\.\s+[A-Z]|\.?$)/.exec(notes)?.[1];
-	if (written) return written.trim();
+	const written = writtenCitation((record as SourceRecord & { notes?: string }).notes ?? '');
+	if (written) return written;
 	const { volume, page } = record.citation;
 	const year = record.citation.issued?.['date-parts']?.[0]?.[0];
-	if (volume && page) return `${volume} ${record.citation['container-title'] === 'United States Statutes at Large' ? 'Stat.' : (record.citation['container-title'] ?? '')} ${page}${year ? ` (${year})` : ''}`.replace(/\s+/g, ' ');
+	const reporter = record.citation['container-title'] === 'United States Statutes at Large' ? 'Stat.' : (record.citation['container-title-short'] ?? record.citation['container-title'] ?? '');
+	// "119 Cong. Rec. 16652 (1973)" is already a whole citation.
+	if (record.citation.number?.includes('Cong. Rec.')) return record.citation.number;
+	if (volume && page) return `${volume} ${reporter} ${page}${year ? ` (${year})` : ''}`.replace(/\s+/g, ' ');
 	return citationLine(record);
 }
 
@@ -220,9 +234,10 @@ function legislativeFacts(record: SourceRecord): FactGroup[] {
 	if (record.kind !== 'congressional-document' || !legislative) return [];
 	const lawLinks = (legislative.laws ?? []).flatMap((law) => (sources().has(law) ? [{ text: recordName(law).name, link: `/laws/${law}` }] : []));
 	const genre = (record.citation as { genre?: string }).genre ?? '';
+	const type = documentTypeLabel(legislative.document_type);
 	const authors = genre.startsWith('CRS') ? (record.citation.author ?? []).flatMap((author) => (author.literal ? [{ text: author.literal }] : [])) : [];
 	return [
-		{ field: 'type', label: 'Type', items: documentTypeLabel(legislative.document_type) ? [{ text: documentTypeLabel(legislative.document_type)! }] : [] },
+		{ field: 'type', label: 'Type', items: type && type !== genre ? [{ text: type }] : [] },
 		{ field: 'authors', label: authors.length === 1 ? 'Author' : 'Authors', items: authors },
 		{ field: 'committee', label: (legislative.committees?.length ?? 0) === 1 ? 'Committee' : 'Committees', items: (legislative.committees ?? []).map((text) => ({ text })) },
 		{ field: 'congress', label: 'Congress', items: legislative.congress ? [{ text: `${ordinalOf(legislative.congress)} Congress${legislative.session ? `, ${ordinalOf(legislative.session)} session` : ''}` }] : [] },
@@ -247,6 +262,9 @@ function lawContent(key: string): LawPage {
 	if (!record || !isLawRecord(record)) error(404, 'No law has this address.');
 	const named = recordName(key);
 	const citation = lawCitation(record);
+	const genre = (record.citation as { genre?: string }).genre;
+	// A congressional document's genre is the series it was printed in, and its type says what it is; a report's series says both.
+	const congressionalType = record.kind === 'congressional-document' ? documentTypeLabel(record.legislative?.document_type) : undefined;
 	const box = boxSections(key, named.name, record.law_box, [
 		['summary', 'Summary'],
 		['quotes', 'Quotes'],
@@ -258,13 +276,13 @@ function lawContent(key: string): LawPage {
 	const president = order ? orderPresident(record) : undefined;
 	const presidentPage = president && presidentByKey(president.key) ? `/presidents/${president.key}` : undefined;
 	const nationsCited = nationsCiting(key);
-	// An agency's document or notice no nation page cites yet still names its nations in the record (tribes).
-	const nationsNamed = nationsCited.length > 0 ? nationsCited : namedNations(record.tribes ?? []);
+	// An agency's document or notice no nation page cites yet still names its nations in the record (tribes), and a treaty is listed on its nations' pages.
+	const nationsNamed = nationsCited.length > 0 ? nationsCited : namedNations(record.tribes?.length ? record.tribes : named.what === 'Treaty' ? nationsListingTreaty(record) : []);
 	const ceded = cessionsOfTreaty(key);
 	const cededBounds = boundsOfCessions(ceded);
 	const glance: FactGroup[] = [
 		// An agency's document says which kind it is, such as "Indian lands opinion" (scripts/law/nigc_documents.py).
-		{ field: 'kind', label: 'Type', items: [{ text: (record.citation as { genre?: string }).genre ?? kindLabels[record.kind] ?? record.kind }] },
+		{ field: 'kind', label: congressionalType && congressionalType !== genre ? 'Series' : 'Type', items: [{ text: genre ?? kindLabels[record.kind] ?? record.kind }] },
 		{ field: 'state', label: 'State', items: isStateLaw(record) ? stateNamesOf(record).map((text) => ({ text })) : [] },
 		{ field: 'indian-law', label: 'Indian law', items: record.state_law ? [{ text: relevanceLabels[record.state_law.relevance] ?? record.state_law.relevance }] : [] },
 		{ field: 'act', label: 'Act', items: record.state_law?.act ? [{ text: record.state_law.act }] : [] },
@@ -273,6 +291,7 @@ function lawContent(key: string): LawPage {
 		{ field: 'number', label: 'Number', items: number ? [{ text: number }] : [] },
 		// A chapter of the Code is dated by the edition it was read from, not enacted on one day.
 		{ field: 'date', label: /^usc-\d+-chapter-/.test(key) ? 'Edition' : (record.citation as { genre?: string }).genre === 'Hearing' ? 'Held' : (dateLabels[record.kind] ?? 'Date'), items: date ? [{ text: date }] : [] },
+		...(named.what === 'Treaty' ? treatyStatus((record as SourceRecord & { notes?: string }).notes, treatyDates().treaties.find((entry) => entry.key === key)) : []),
 		{ field: 'president', label: 'President', items: president ? [{ text: president.name, link: presidentPage }] : [] },
 		{ field: 'citation', label: 'Citation', items: citation ? [{ text: citation }] : [] },
 		// Each cession opens on the Map page at its year; Royce's map sheets open in the image viewer.

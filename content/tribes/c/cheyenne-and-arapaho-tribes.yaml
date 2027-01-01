@@ -828,58 +828,61 @@ gaming:
   compacts:
   - state: OK
     status: disapproved
-    approved: '2013-08-01'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2013-08-01'
     locator: result page 26 (?page=26), row 11
-    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Disapproved); list''s
-      Tribe column: "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202013.08.01.Cheyenne%20and%20Arapaho%20Tribes%20Disapproval%20Letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Disapproved); list''s Tribe
+      column: "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202013.08.01.Cheyenne%20and%20Arapaho%20Tribes%20Disapproval%20Letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Aug. 1, 2013. (source compact-ok-cheyenne-and-arapaho-tribes-2013-08-01)'
   - state: OK
     status: disapproved
-    approved: '2013-11-06'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2013-11-06'
     locator: result page 26 (?page=26), row 12
-    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Disapproved); list''s
-      Tribe column: "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202013.11.06%20Cheyenne%20and%20Arapaho%20Tribes%20Arapaho%20Disapproval%20letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Disapproved); list''s Tribe
+      column: "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202013.11.06%20Cheyenne%20and%20Arapaho%20Tribes%20Arapaho%20Disapproval%20letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Nov. 6, 2013. (source compact-ok-cheyenne-and-arapaho-tribes-2013-11-06)'
   - state: OK
     status: approved
-    approved: '2018-11-02'
+    approved: '2018-09-27'
     federal_register_citation: 83 FR 55199
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-11-02'
     locator: result page 26 (?page=26), row 13
-    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.11.02%20Cheyenne%20and%20Arapaho%202018%20compact%20amendment.pdf.
+    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.11.02%20Cheyenne%20and%20Arapaho%202018%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/11/02/2018-23920/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 27, 2018. (source compact-ok-cheyenne-and-arapaho-tribes-2018-11-02)'
   - state: OK
     status: approved
-    approved: '2005-04-08'
+    approved: '2005-03-16'
     federal_register_citation: 70 FR 18041
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-04-08'
     locator: result page 26 (?page=26), row 14
-    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.04.08%20Cheyenne%20and%20Arapaho%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/04/08/05-6986/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Cheyenne and Arapaho Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Cheyenne and Arapaho Tribes, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.04.08%20Cheyenne%20and%20Arapaho%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2005/04/08/05-6986/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 16, 2005. (source compact-ok-cheyenne-and-arapaho-tribes-oklahoma-2005)'
   - state: OK
     status: approved
+    approved: '2005-03-16'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

@@ -29,8 +29,8 @@ declare module 'virtual:mail-nations' {
 }
 
 declare module 'virtual:section-lists' {
-	/** Every nation's name and page id, A to Z, for the pickers that choose a nation, such as on the home page and Find the law. */
-	export const nationNames: [name: string, id: string][];
+	/** Every nation's name, page id and other names, A to Z, for the pickers that choose a nation, such as on the home page and Find the law. */
+	export const nationNames: [name: string, id: string, otherNames: string[]][];
 	/** How many of them are Native nations, leaving out the Native Hawaiian community and the territories' peoples. */
 	export const nationCount: number;
 }

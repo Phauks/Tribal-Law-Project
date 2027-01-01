@@ -20,6 +20,7 @@
 		lawParts,
 		lawSubjectLabels,
 		lawSubjects,
+		unsortedCount,
 		type LawItem,
 		type LawSubjectChoice,
 		type NationLaw
@@ -28,7 +29,7 @@
 	import { noneIdentified } from '#lib/search-status.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 
-	const nationChoices: SearchableChoice<string>[] = nationNames.map(([label, id]) => ({ value: id, label }));
+	const nationChoices: SearchableChoice<string>[] = nationNames.map(([label, id, keywords]) => ({ value: id, label, keywords }));
 	const subjectChoices: { value: LawSubjectChoice; label: string }[] = [
 		{ value: 'all', label: 'All subjects' },
 		...lawSubjects.map((subject) => ({ value: subject.key, label: subject.label }))
@@ -39,6 +40,8 @@
 	let law = $state<NationLaw | undefined>(undefined);
 	let loading = $state(false);
 	let loadFailed = $state(false);
+	/** The address names a nation this site has no page for, as an old or mistyped link does. */
+	let unknownNation = $state(false);
 
 	const subjectLabel = $derived(subject === 'all' ? 'All subjects' : lawSubjectLabels[subject]);
 	const parts = $derived(law ? lawParts.map((part) => ({ ...part, items: itemsFor(law!, part.key, subject) })) : []);
@@ -46,6 +49,9 @@
 	const opinionsUnsorted = $derived(
 		law?.opinions && subject !== 'all' && subject !== 'courts' && !law.items.some((item) => item.key.startsWith('opinion-') && item.subjects.includes(subject as never))
 	);
+
+	// The cases not sorted by any subject: said the same way, linked to All subjects.
+	const casesUnsorted = $derived(law && subject !== 'all' ? unsortedCount(law, 'decisions') : 0);
 
 	function columnsFor(showSubjects: boolean): TableColumn[] {
 		return [
@@ -61,7 +67,7 @@
 			key: item.key,
 			cells: {
 				title: { text: [item.title, item.detail].filter(Boolean).join(' '), sortValue: item.title, href: item.link },
-				kind: { text: item.everyNation ? `${item.kind}, every nation` : item.kind, values: [item.kind] },
+				kind: { text: item.everyNation ? `${item.kind}, federally recognized nations` : item.kind, values: [item.kind] },
 				date: { text: item.date ? readableDate(item.date) : '', sortValue: item.date },
 				subjects: {
 					text: item.subjects.map((key) => lawSubjectLabels[key]).join(', '),
@@ -112,7 +118,7 @@
 		if (nationChoices.some((choice) => choice.value === id)) {
 			nation = id;
 			void load(id);
-		}
+		} else if (id) unknownNation = true;
 	});
 </script>
 
@@ -135,7 +141,9 @@
 		</div>
 	</div>
 
-	{#if loading}
+	{#if unknownNation && !nation}
+		<p role="status">The nation in this link was not found. Pick one from the list.</p>
+	{:else if loading}
 		<p class="muted" role="status">Loading…</p>
 	{:else if loadFailed}
 		<p role="status">This nation’s law could not be loaded. Try again, or open <a href="/nations/{nation}">the nation’s page</a>.</p>
@@ -154,6 +162,11 @@
 					{#if part.key === 'decisions' && opinionsUnsorted && law.opinions}
 						<p class="small muted unsorted">
 							<a href={law.opinions.link}>{law.opinions.count.toLocaleString('en-US')} Tribal court opinions</a> are not sorted by this subject.
+						</p>
+					{/if}
+					{#if part.key === 'decisions' && law && casesUnsorted > 0}
+						<p class="small muted unsorted">
+							<a href={lawAddress(law.id, 'all')} onclick={(event) => { event.preventDefault(); pickSubject('all'); }}>{casesUnsorted.toLocaleString('en-US')} court {casesUnsorted === 1 ? 'case' : 'cases'}</a> {casesUnsorted === 1 ? 'is' : 'are'} not sorted by subject.
 						</p>
 					{/if}
 					{#if part.items.length === 0}

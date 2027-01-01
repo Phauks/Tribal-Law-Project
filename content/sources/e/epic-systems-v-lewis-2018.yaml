@@ -13,6 +13,23 @@ citation:
   page: '497'
   accessed:
     date-parts: [[2026, 11, 21]]
+caption:
+  printed: "EPIC SYSTEMS CORP. v. LEWIS"
+  source: https://www.supremecourt.gov/opinions/boundvolumes/584BV.pdf
+  checked: '2026-12-23'
+opinions:
+  source: https://www.supremecourt.gov/opinions/boundvolumes/584BV.pdf
+  checked: '2026-12-23'
+  list:
+  - kind: majority
+    justice: "Neil Gorsuch"
+    page: 502
+  - kind: concurrence
+    justice: "Clarence Thomas"
+    page: 525
+  - kind: dissent
+    justice: "Ruth Bader Ginsburg"
+    page: 526
 original_link: https://www.law.cornell.edu/supremecourt/text/16-285
 retrieved: 2026-11-21
 archives:
@@ -28,6 +45,23 @@ court_dates:
   printed: "No. 16–285. Argued October 2, 2017—Decided May 21, 2018 (584 U.S. 497)"
   source: https://www.supremecourt.gov/opinions/boundvolumes/584BV.pdf
   checked: '2026-11-23'
+supreme_court:
+  court: Roberts Court
+  natural_court: Roberts Court (2017-2018)
+  decision_type: majority opinion
+  vote: {majority: 5, minority: 4}
+  justices:
+  - {name: "Neil Gorsuch", vote: majority, opinion: majority}
+  - {name: "John G. Roberts, Jr.", vote: majority}
+  - {name: "Anthony M. Kennedy", vote: majority}
+  - {name: "Clarence Thomas", vote: majority, opinion: concurrence}
+  - {name: "Samuel A. Alito, Jr.", vote: majority}
+  - {name: "Ruth Bader Ginsburg", vote: minority, opinion: dissent}
+  - {name: "Elena Kagan", vote: minority}
+  - {name: "Stephen G. Breyer", vote: minority}
+  - {name: "Sonia Sotomayor", vote: minority}
+  source: https://api.oyez.org/cases/2017/16-285
+  checked: '2026-12-23'
 courtlistener:
   cluster: 4499694
   citation: "584 U.S. 497"
@@ -148,26 +182,16 @@ jurisdictions:
 methods: [arbitration]
 topics: [federal-arbitration-act, employment, class-action-waiver, landmark-case]
 annotation: >-
-  Epic Systems (No. 16-285, decided together with Nos. 16-300 (Ernst & Young) and
-  16-307; argued Oct. 2, 2017, decided May 21, 2018) held that employment arbitration
-  agreements requiring individualized proceedings must be enforced and that neither
-  the FAA saving clause nor the National Labor Relations Act displaces that command.
-  The opinion states that "Congress has instructed federal courts to enforce arbitration
-  agreements according to their terms—including terms providing for individualized
-  proceedings" (584 U.S. at 502, 138 S. Ct. at 1619). (project analysis) Directly relevant to Tribal employers (casinos,
-  enterprises) that use employment arbitration, and to how a Tribal code treats collective-action
-  waivers, now subject to the 2022 carve-out in 9 U.S.C. ch. 4 for sexual assault
-  and harassment claims.
+  Three employers required workers to arbitrate one at a time. In a 5-4 decision the Court held that the Federal Arbitration Act (FAA) requires enforcement of those terms and that the National Labor Relations Act does not say otherwise (at 502-03, 524-25). The FAA's saving clause protects only defenses that apply to any contract, and not rules that would "reshape traditional individualized arbitration" without consent (at 509). A party claiming that another federal statute overrides the FAA must show clear and manifest intent (at 510). Congress has made such exceptions by name in other laws (at 514). Justice Thomas would confine the saving clause to defects in forming the agreement (at 525-26). Justice Ginsburg, for four Justices, describes agreements imposed without bargaining and claims too small to bring alone (at 526-31, 550-53). The opinion speaks of federal courts and never mentions Native nations. For a nation as lawmaker, it shows which employment protections may fail outside its own courts. For a nation as employer, it leaves the choice of fair terms to policy. (project analysis)
 access:
   open: true
   pull_from: [free-web]
   note: >-
-    Citation confirmed as 584 U.S. 497, 138 S. Ct. 1612, 200 L. Ed. 2d 889 from a Westlaw
-    copy and a Supreme Court Reporter copy that the lead author pulled on 2026-11-20.
-    The copies are kept privately for the project and are not redistributed.
+    Read in full, Dec. 23, 2026, in a Westlaw copy (584 U.S. 497, 138 S. Ct. 1612, 200 L. Ed. 2d 889); opinion pages checked against the bound volume of U.S. Reports. The copy is kept privately for the project and is not redistributed.
 found_in:
 - 2026-11-21-united-states-dispute-resolution
-notes: Read on the original page. Citator check not yet run.
+notes: >-
+  Decided together with No. 16-300, Ernst & Young LLP v. Morris, and No. 16-307, National Labor Relations Board v. Murphy Oil USA, Inc. The judgments in Nos. 16-285 and 16-300 were reversed and remanded; the judgment in No. 16-307 was affirmed. In 2022 Congress limited predispute arbitration of sexual assault and sexual harassment claims (9 U.S.C. ch. 4). Read in full, Dec. 23, 2026. No citator result is recorded.
 nations_in_case:
   checked: '2026-11-23'
   named: []

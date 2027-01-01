@@ -29,7 +29,7 @@
 		<ul class="options" aria-labelledby="facet-{facet.key}-{idSuffix}">
 			{#each facet.options as option (option.value)}
 				<li>
-					<a class="option" class:chosen={option.chosen} href={option.href} data-sveltekit-noscroll data-sveltekit-keepfocus>
+					<a class="option" class:chosen={option.chosen} href={option.href} data-sveltekit-reset="false">
 						<span class="box" aria-hidden="true">{#if option.chosen}<Check size={12} strokeWidth={3} />{/if}</span>
 						<span class="name">{option.label}{#if option.chosen}<span class="visually-hidden">, chosen</span>{/if}</span>
 						<span class="count"><span class="visually-hidden">, </span>{option.count.toLocaleString('en-US')}</span>
@@ -37,8 +37,8 @@
 				</li>
 			{/each}
 		</ul>
-		{#if facet.more}<a class="more" href={facet.more.href} data-sveltekit-noscroll>{facet.more.label}</a>{/if}
-		{#if facet.fewer}<a class="more" href={facet.fewer} data-sveltekit-noscroll>Fewer</a>{/if}
+		{#if facet.more}<a class="more" href={facet.more.href} data-sveltekit-reset="false">{facet.more.label}</a>{/if}
+		{#if facet.fewer}<a class="more" href={facet.fewer} data-sveltekit-reset="false">Fewer</a>{/if}
 	{/if}
 {/each}
 

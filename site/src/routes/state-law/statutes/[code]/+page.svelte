@@ -41,7 +41,7 @@
 	<meta name="description" content="{data.code}: its {sections(data.count)}, in the order of the code." />
 </svelte:head>
 
-<InfoPage title={data.code} trail={[{ label: 'State law', href: '/state-law' }, { label: 'Statutes', href: '/stats/state-statutes' }]} crumb={data.code}>
+<InfoPage title={data.code} trail={[{ label: 'State law', href: '/state-law' }, { label: 'Statutes', href: '/state-law/statutes' }]} crumb={data.code}>
 	<p class="lead-line">
 		<span>{data.author}, {data.edition}</span>
 		<span>{sections(data.count)}</span>
@@ -61,7 +61,8 @@
 				<h2 class="level" class:top={level.depth === 0} style:--depth={level.depth} id={level.anchor}>{level.label}</h2>
 			{/each}
 		{/if}
-		<h3 class="unit" style:--depth={group.levels.length} id={group.anchor}>{group.label}</h3>
+		<!-- A unit with no level printed above it is a heading of its own under the page's title, so no heading level is skipped. -->
+		<svelte:element this={words.length === 0 && group.levels.length > 0 ? 'h3' : 'h2'} class="unit" style:--depth={group.levels.length} id={group.anchor}>{group.label}</svelte:element>
 		<ul class="sections" style:--depth={group.levels.length}>
 			{#each group.sections as section (section.link)}
 				<li>

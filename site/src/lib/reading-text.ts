@@ -27,6 +27,7 @@
  * Plain string work with no browser or Node globals, so the Worker, the
  * reader's browser (reading a copy saved offline) and the tests run it alike.
  */
+import { withoutCourtWebsite } from './opinion-text.ts';
 
 export interface ReadingText {
 	/** The text as safe HTML for the card. */
@@ -592,7 +593,7 @@ function readingFromHtml(page: string, base?: string): ReadingText {
 	const caselaw = /<article class="opinion"/.test(page);
 	if (caselaw) {
 		const main = page.includes('<main>') ? page.slice(page.indexOf('<main>') + 6, page.lastIndexOf('</main>')) : mainPart(page);
-		const { html, pages } = cleanPageHtml(main, { caselaw: true });
+		const { html, pages } = cleanPageHtml(withoutCourtWebsite(main), { caselaw: true });
 		const found = caselawNote(page);
 		// The page rules follow the printed report's own pages.
 		const note = found && pages.length > 0 ? `${found} Pages as in the printed report.` : found;

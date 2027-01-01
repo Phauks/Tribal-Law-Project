@@ -514,14 +514,14 @@ governing_documents:
     2026-11-21: the link the source gives (http://nezperce.org/~code/index.htm) returned HTTP 404, so
     it is not recorded.'
 - kind: court-rules
-  title: Rules of Procedure
+  title: Chapter 2.10, Criminal Procedures
   link: https://nezperce.org/wp-content/uploads/2024/10/2024-10-22-Ch.-2.10-Criminal-Procedures-Re-Arraignment-FINAL.pdf
   source: nez-perce-tribe-rules-of-procedure-48e10ad6
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (26 titles and ordinances on the nation's website)
   link: https://nezperce.org/resources/tribal-code/
@@ -697,7 +697,7 @@ gaming:
   compacts:
   - state: ID
     status: approved
-    approved: '2003-01-08'
+    approved: '2002-12-19'
     federal_register_citation: 68 FR 1068
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -706,12 +706,12 @@ gaming:
     locator: result page 14 (?page=14), row 19
     note: 'Listed as: "Nez Perce Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Nez
       Perce Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2003.01.08_nez_perce_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2003/01/08/03-341/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2003/01/08/03-341/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 19, 2002. (source compact-id-nez-perce-tribe-2003-01-08)'
   - state: ID
     status: deemed-approved
-    approved: '2008-10-07'
     federal_register_citation: 73 FR 58617
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -721,11 +721,12 @@ gaming:
     note: 'Listed as: "Nez Perce Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Nez Perce Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.10.07_nez_perce_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2008/10/07/E8-23710/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-id-nez-perce-tribe-2008-10-07)'
   - state: ID
     status: approved
-    approved: '1995-11-14'
+    approved: '1995-10-20'
     federal_register_citation: 60 FR 57246
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -735,10 +736,12 @@ gaming:
     note: 'Listed as: "Nez Perce Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Nez
       Perce Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.11.14_nez_perce_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1995/11/14/95-28036/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 20, 1995. (source compact-id-nez-perce-tribe-1995-11-14)'
   - state: ID
-    status: deemed-approved
+    status: approved
+    approved: '1995-10-20'
     dispute_resolution_summary: Under Article 21 of the 1995 compact, a party alleging non-compliance serves written notice and the parties meet within 10 working days. If the dispute is not resolved within 60 days of the notice, either party may pursue binding arbitration before three arbitrators selected by the American Arbitration Association, who may declare rights and grant relief permitted by law; decision is due within 120 days of their selection, there is no judicial review, and the decision has the effect of part of the compact. Once arbitration is noticed the matter cannot be litigated in court. The parties may agree to other methods such as mediation. The 2003 addendum and 2008 lottery compact have no dispute-resolution article.
     dispute_resolution_locator: Article 21 (Dispute Resolution), sections 21.1-21.3
     source: compact-id-nez-perce-tribe-1995-11-14

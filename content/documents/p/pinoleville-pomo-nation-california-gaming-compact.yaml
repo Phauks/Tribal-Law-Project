@@ -23,9 +23,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-pinoleville-pomo-nation-2011-02-25
+    locator: Interior's letter of Feb. 25, 2011
   source: compact-ca-pinoleville-pomo-nation-2011-02-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2011.02.25_pinoleville_pomo_nation_tribal_state_gaming_compact_disapproval_letter_0.pdf
     sha256: 643db7b72f3cd58ae688fc1567e0534ce5e35d77a187a188afc8850ceb94730c
@@ -69,7 +71,7 @@ versions:
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2026-amendment
-  label: 2026 amendment
+  label: First amendment (2026)
   event: amendment
   status: in-effect
   amends:
@@ -84,7 +86,7 @@ versions:
     locator: 91 Fed. Reg. 3214 (Jan. 26, 2026)
   source: compact-ca-pinoleville-pomo-nation-2026-01-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/pinoleville_pomo_nation_tribal_state_compact_amendment.pdf
     sha256: f94301fadebbc4bc558190a213a1dee8c960491ec97efa22c738c18c6d81893b

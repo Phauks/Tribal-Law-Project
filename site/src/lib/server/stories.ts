@@ -89,6 +89,8 @@ export interface TellingView {
 	date?: string;
 	locator?: string;
 	link?: WebLink;
+	/** Whether the page shows this telling in full. */
+	shownInFull: boolean;
 	citations: CitationMark[];
 }
 
@@ -204,6 +206,22 @@ function nationName(id: string): string {
 	return nationReference(id).name;
 }
 
+/**
+ * The parts of a credit as one line, naming each nation and office once: a
+ * part the line already says is left out, as is one in parentheses, since a
+ * teller's role and a publisher's name often repeat the nation.
+ */
+export function creditLine(parts: (string | undefined)[]): string {
+	let line = '';
+	for (const part of parts) {
+		if (!part) continue;
+		const unsaid = part.replace(/ \(([^()]+)\)/g, (whole, inside: string) => (line.includes(inside) ? '' : whole));
+		if (line.includes(unsaid)) continue;
+		line = line ? `${line}, ${unsaid}` : unsaid;
+	}
+	return line;
+}
+
 /** A credit in the form the teller chose (schemas/common.schema.json, credit). */
 export function creditText(credit: Credit | undefined, nameOf: (id: string) => string = nationName): string | undefined {
 	if (!credit) return undefined;
@@ -217,7 +235,7 @@ export function creditText(credit: Credit | undefined, nameOf: (id: string) => s
 		default: {
 			const parts = [credit.name, credit.role];
 			if (credit.form === 'name-and-nation' && credit.nation) parts.push(nameOf(credit.nation));
-			return parts.filter(Boolean).join(', ') || undefined;
+			return creditLine(parts) || undefined;
 		}
 	}
 }
@@ -247,7 +265,7 @@ function webLink(key: string | undefined): WebLink | undefined {
 function tellingCredit(telling: StoryTelling | undefined): string {
 	if (!telling) return '';
 	const teller = creditText(telling.teller);
-	return [teller, telling.published_by].filter(Boolean).join(', ') || 'Unattributed';
+	return creditLine([teller, telling.published_by]) || 'Unattributed';
 }
 
 function citationOf(key: string): string {
@@ -370,6 +388,7 @@ export function storyView(record: StoryRecord): StoryView {
 			date: partialDate(telling.as_of),
 			locator: telling.locator,
 			link: webLink(telling.source),
+			shownInFull: shownFull?.telling === telling.id,
 			citations
 		};
 	});

@@ -13,6 +13,9 @@ without restriction in March 2024), and writes:
   cites a case that has a source record in content/sources/, for "cited by
   tribal courts" lists.
 - research/tribal-court-opinions/counts.json: totals by nation, court and topic.
+  The courts, dates and docket numbers that a full reading found wrong are
+  corrected in all three files from research/tribal-court-opinions/readings/corrections.csv
+  (scripts/caselaw/correct_opinion_index.py makes the same corrections without a download).
 - With --private FOLDER, snippets.json there: a few lines around each topic
   word, for reading without opening every opinion. Opinion text stays out of
   the repository.
@@ -65,6 +68,7 @@ from redaction import Redactor  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "research" / "tribal-court-opinions"
 SETTINGS = FOLDER / "sources.yaml"
+CORRECTIONS = FOLDER / "readings" / "corrections.csv"
 SOURCES = ROOT / "content" / "sources"
 TRIBES = ROOT / "content" / "tribes"
 sys.path.insert(0, str(ROOT / "scripts" / "captures"))
@@ -74,6 +78,7 @@ CAPTURE_INDEX = capture_index.INDEX
 CAPTURE_TOPIC = "caselaw-access-project"
 OPINION_FIELDS = ["case_id", "citation", "other_citations", "name", "decision_date", "court", "nations",
                   "docket_number", "words", "topics", "reporter", "volume", "copy_key", "volume_key", "link"]
+CORRECTED_FIELDS = ("court", "decision_date", "docket_number")
 OPINION_RIGHTS = ("Tribal court opinion as the Caselaw Access Project (Harvard Law School Library) published it, released "
                   "without restriction in March 2024, with the publisher's headnotes removed. Served on the website under "
                   "decision record 0047; the nation can ask for removal or redaction.")
@@ -121,6 +126,39 @@ def is_tribal(case: dict, settings: dict) -> bool:
     if nations_for(court, settings):
         return True
     return not re.search(r"\b(United States|Supreme Court of the United States|Circuit|District of|State of)\b", court)
+
+
+def load_corrections() -> dict[str, list[dict]]:
+    """The corrections to make (made is "yes"), by page key. Names are never corrected here: opinions.csv is the one
+    place a name is kept, and a name taken from the opinion could undo the privacy review (decision record 0057)."""
+    corrections: dict[str, list[dict]] = {}
+    with CORRECTIONS.open(encoding="utf-8", newline="") as handle:
+        for correction in csv.DictReader(handle):
+            if correction["made"] != "yes":
+                continue
+            if correction["field"] not in CORRECTED_FIELDS:
+                sys.exit(f"{CORRECTIONS.name}: {correction['field']} of {correction['citation']} cannot be corrected by this script")
+            corrections.setdefault(correction["copy_key"], []).append(correction)
+    return corrections
+
+
+def correct(row: dict, corrections: dict[str, list[dict]]) -> list[str]:
+    """Corrects one row of opinions.csv in place and gives back the fields it changed. A value that is neither the
+    wrong one nor the right one is left alone and reported, since the source has changed since the reading."""
+    changed = []
+    for correction in corrections.get(row["copy_key"], []):
+        field = correction["field"]
+        if row[field] == correction["on_file"]:
+            row[field] = correction["corrected"]
+            changed.append(field)
+        elif row[field] != correction["corrected"]:
+            print(f"not corrected, check by hand: {field} of {row['citation']} is now {row[field]}", file=sys.stderr)
+    return changed
+
+
+def capture_title(row: dict) -> str:
+    """An opinion's title in the capture index."""
+    return f"{row['name']}, {row['citation']} ({row['court']}, {row['decision_date'][:4]})"[:300]
 
 
 def record_index() -> dict[str, str]:
@@ -311,6 +349,30 @@ def opinion_text(case: dict) -> str:
     return "\n\n".join(o.get("text", "") for o in (case.get("casebody") or {}).get("opinions", []))
 
 
+def write_tables(opinions: list[dict], cites: list[dict]) -> None:
+    """Sorts and writes opinions.csv and cites-to-records.csv."""
+    opinions.sort(key=lambda r: (r["decision_date"], r["citation"]))
+    cites.sort(key=lambda r: (r["record"], r["decision_date"], r["citation"]))
+    for name, fields, rows in (("opinions.csv", OPINION_FIELDS, opinions), ("cites-to-records.csv", CITE_FIELDS, cites)):
+        with (FOLDER / name).open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+
+
+def date_range(opinions: list[dict]) -> list[str]:
+    """The first and last dates of opinions already in order."""
+    return [opinions[0]["decision_date"], opinions[-1]["decision_date"]] if opinions else []
+
+
+def court_totals(opinions: list[dict]) -> dict[str, int]:
+    return dict(Counter(r["court"] for r in opinions).most_common())
+
+
+def write_counts(counts: dict) -> None:
+    (FOLDER / "counts.json").write_text(json.dumps(counts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", required=True, type=Path, help="folder for the downloaded volume zips (outside the repository)")
@@ -322,6 +384,7 @@ def main() -> int:
         parser.error("--file-captures needs --captures")
 
     settings = load_settings()
+    corrections = load_corrections()
     records = record_index()
     filed = filed_captures()
     pages = None
@@ -365,27 +428,31 @@ def main() -> int:
                     fragment_name = f"html/{file_name}.html"
                     # A name the privacy review replaced stays replaced, and a new opinion's name waits for that review.
                     name = names.get(str(case["id"]), HELD_NAME)
-                    if copy_key in reviewed:
-                        pass  # the page redact_opinions.py filed stays as it is; the original would undo the review
-                    elif pages is not None and nations and fragment_name in archive.namelist():
-                        data = opinion_page(case, archive.read(fragment_name).decode("utf-8"), copy_key, link)
-                        title = f"{name}, {citations[0] if citations else ''} ({court}, {case.get('decision_date', '')[:4]})"
-                        if copy_key not in pages.by_key:
-                            pages.hold(copy_key)
-                        pages.file(copy_key, data, {
-                            "topic": CAPTURE_TOPIC, "title": title[:300], "nations": ";".join(nations), "link": link,
-                            "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
-                            "rights": OPINION_RIGHTS, "redistribution": "yes"})
-                    elif copy_key not in filed.values() and (pages is None or copy_key not in pages.by_key):
-                        copy_key = ""
                     row = {
                         "case_id": case["id"], "citation": citations[0] if citations else "",
                         "other_citations": "; ".join(citations[1:]), "name": name,
                         "decision_date": case.get("decision_date", ""), "court": court, "nations": "; ".join(nations),
                         "docket_number": case.get("docket_number", ""), "words": len(text.split()),
                         "topics": "; ".join(topics), "reporter": reporter["slug"], "volume": volume["volume_number"],
-                        "copy_key": copy_key, "volume_key": volume_key, "link": "" if copy_key in replaced else link,
+                        "copy_key": copy_key, "volume_key": volume_key, "link": link,
                     }
+                    correct(row, corrections)
+                    if copy_key in reviewed:
+                        pass  # the page redact_opinions.py filed stays as it is; the original would undo the review
+                    elif pages is not None and nations and fragment_name in archive.namelist():
+                        data = opinion_page(case, archive.read(fragment_name).decode("utf-8"), copy_key, link)
+                        if copy_key not in pages.by_key:
+                            pages.hold(copy_key)
+                        pages.file(copy_key, data, {
+                            "topic": CAPTURE_TOPIC, "title": capture_title(row), "nations": ";".join(nations), "link": link,
+                            "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
+                            "rights": OPINION_RIGHTS, "redistribution": "yes"})
+                    elif copy_key not in filed.values() and (pages is None or copy_key not in pages.by_key):
+                        copy_key = ""
+                    row["copy_key"] = copy_key
+                    # No link to the original of a page with names replaced, or of one held for the review.
+                    if copy_key in replaced or name == HELD_NAME:
+                        row["link"] = ""
                     opinions.append(row)
                     seen: Counter = Counter()
                     for cited in case.get("cites_to", []):
@@ -399,14 +466,7 @@ def main() -> int:
 
     if pages is not None:
         pages.close()
-    opinions.sort(key=lambda r: (r["decision_date"], r["citation"]))
-    cites.sort(key=lambda r: (r["record"], r["decision_date"], r["citation"]))
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    for name, fields, rows in (("opinions.csv", OPINION_FIELDS, opinions), ("cites-to-records.csv", CITE_FIELDS, cites)):
-        with (FOLDER / name).open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
+    write_tables(opinions, cites)
 
     by_nation: Counter = Counter()
     for row in opinions:
@@ -416,14 +476,14 @@ def main() -> int:
         "generated": datetime.date.today().isoformat(),
         "reporters": [r["slug"] for r in settings["reporters"]],
         "opinions": len(opinions),
-        "date_range": [opinions[0]["decision_date"], opinions[-1]["decision_date"]] if opinions else [],
+        "date_range": date_range(opinions),
         "nations": dict(by_nation.most_common()),
-        "courts": dict(Counter(r["court"] for r in opinions).most_common()),
+        "courts": court_totals(opinions),
         "topics": dict(Counter(t for r in opinions for t in r["topics"].split("; ") if t).most_common()),
         "records_cited": dict(Counter(c["record"] for c in cites).most_common()),
         "courts_with_no_nation": dict(unmapped.most_common()),
     }
-    (FOLDER / "counts.json").write_text(json.dumps(counts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_counts(counts)
     if arguments.private:
         arguments.private.mkdir(parents=True, exist_ok=True)
         (arguments.private / "snippets.json").write_text(json.dumps(snippets, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

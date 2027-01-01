@@ -511,23 +511,23 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the site did not respond.'
 - kind: constitution
-  title: LVD Constitution
+  title: Constitution
   link: https://lvd-nsn.gov//media/banners/LVD%20Constitution1.pdf
   source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-lvd-constitution-9ea6f6c1
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: LVD Court Rules of 2022 Chapter 1. General Provisions
+  title: LVD Court Rules of 2022
   link: https://lvd-nsn.gov///media/banners/Lac%20Vieux%20Desert%20Tribal%20Court%20Rules.pdf
   source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-lvd-court-rules-of-2022-chapter-1-general-provisio-bbbc61df
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (13 titles and ordinances on the nation's website)
   link: https://lvd-nsn.gov/Content/Codes--Ordinances.cfm
@@ -582,7 +582,7 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -590,9 +590,11 @@ gaming:
     locator: result page 16 (?page=16), row 12
     note: 'Listed as: "Lac Vieux Desert Band of Lake Superior Chippewa Indians Tribal State Gaming Compact"
       (Approve); list''s Tribe column: "Lac Vieux Desert Band of Lake Superior Chippewa Indians of Michigan".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_lac_vieux_desert_band_tribal_state_gaming_compact.pdf.'
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_lac_vieux_desert_band_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-lac-vieux-desert-band-of-lake-superior-c-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules

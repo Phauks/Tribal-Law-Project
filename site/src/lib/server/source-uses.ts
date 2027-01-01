@@ -21,6 +21,7 @@ import { markAnchor, type CitationMark } from '../citation-marks.ts';
 import type { CitedFact } from './content.ts';
 import { sources } from './content.ts';
 import { formatSource } from './markdown.ts';
+import { readableDate, readableSlashDates } from '../readable-date.ts';
 
 export type { CitationMark } from '../citation-marks.ts';
 
@@ -57,10 +58,27 @@ export interface SourceEntry {
 	subpart?: string;
 }
 
+/**
+ * A locator as a reader can follow it. Records name the place in a data file
+ * by the file's and the column's own names; the page says what they hold: the
+ * Census Bureau's file of the counties each Native area is in, its 2020 file
+ * of areas and their populations, and the Federal Communications Commission's
+ * files of licenses and their holders. Dates are written as the site's are.
+ */
+export function readableWhere(where: string): string {
+	return readableSlashDates(where)
+		.replace(/\bas of (\d{4}-\d{2}(?:-\d{2})?)\b/g, (_whole, date: string) => `as of ${readableDate(date)}`)
+		.replace(/tab20_aiannh20_county20_natl\.txt rows for GEOID_AIANNH_20 (\d+(?:, \d+)*)/g, (_whole, areas: string) => `rows for Census area ${areas.includes(',') ? 'numbers' : 'number'} ${areas}`)
+		.replace(/usgeo2020\.npl, summary level 250/g, 'the list of Native areas')
+		.replace(/\bGEOID (?=\d)/g, 'area ')
+		.replace(/\bfield POP100\b/g, 'total population')
+		.replace(/\bHD\.dat and EN\.dat\b/g, 'the records of licenses and their holders');
+}
+
 /** The locator and as-of date of a cited fact, as one phrase. */
 export function whereInSource(fact: Pick<CitedFact, 'locator' | 'as_of'>): string | undefined {
 	const parts = [fact.locator, fact.as_of ? `as of ${fact.as_of}` : undefined].filter(Boolean);
-	return parts.length > 0 ? parts.join(', ') : undefined;
+	return parts.length > 0 ? readableWhere(parts.join(', ')) : undefined;
 }
 
 export class SourceUses {
@@ -88,7 +106,8 @@ export class SourceUses {
 	}
 
 	/** Records that the source with this key supports one fact on the page, and returns the source's number. */
-	add(key: string, use: SourceUse): number {
+	add(key: string, given: SourceUse): number {
+		const use = given.where ? { ...given, where: readableWhere(given.where) } : given;
 		let entry = this.#entries.get(key);
 		if (!entry) {
 			entry = {
@@ -131,7 +150,7 @@ export class SourceUses {
 		const mark: CitationMark = {
 			number,
 			anchor: markAnchor(number, entry.backlinks.length + 1),
-			where: use.where
+			where: use.where && readableWhere(use.where)
 		};
 		entry.backlinks.push(mark.anchor);
 		marks?.push(mark);
@@ -151,7 +170,7 @@ export class SourceUses {
 		const mark: CitationMark = {
 			number: entry.number,
 			anchor: markAnchor(entry.number, entry.backlinks.length + 1),
-			where: use.where
+			where: use.where && readableWhere(use.where)
 		};
 		entry.backlinks.push(mark.anchor);
 		return mark;

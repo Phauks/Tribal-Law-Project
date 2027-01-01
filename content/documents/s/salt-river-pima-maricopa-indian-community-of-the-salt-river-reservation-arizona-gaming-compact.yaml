@@ -21,6 +21,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-09-10'
     listed: '1998-09-18'
     published: '1998-09-18'
   approval:
@@ -63,6 +64,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2003-01-24'
     listed: '2003-02-05'
     published: '2003-02-05'
   approval:
@@ -120,6 +122,7 @@ versions:
   amends:
   - 2003-replacement
   dates:
+    approved: '2013-05-28'
     listed: '2013-06-04'
     published: '2013-06-04'
   approval:
@@ -129,7 +132,7 @@ versions:
     locator: 78 Fed. Reg. 33435 (June 4, 2013)
   source: compact-az-salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation-2013-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2013.06.04_salt_river_pima-maricopa_tribal_state_gaming_compact.pdf
     sha256: b48fceb1dbdae006da075781e3efbea4ef7c8c7fa54014092a98d9441bc141f0
@@ -229,6 +232,7 @@ versions:
   amends:
   - 2021-restatement
   dates:
+    approved: '2022-06-09'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -238,7 +242,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-az-salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2022.06.14_salt_river_pima-maricopa_indian_community_tribal_state_gaming_compact.pdf
     sha256: 2f5945edb19d39a38c9dbceaee88f7c31256ab871178ddaba5b1033c43cd4fb4

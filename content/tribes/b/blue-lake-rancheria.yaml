@@ -487,14 +487,14 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Rules of Evidence 294.2 KB
+  title: Rules of Evidence for the Tribal Court
   link: https://www.bluelakerancheria-nsn.gov/wp-content/uploads/2024/09/RULES-OF-EVIDENCE.pdf
   source: blue-lake-rancheria-rules-of-evidence-294-2-kb-fc3ec302
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (79 titles and ordinances on the nation's website)
   link: https://www.bluelakerancheria-nsn.gov/departments/Tribal-court/
@@ -554,8 +554,7 @@ gaming:
       Status value is outside the contract enum because the list records a disapproval or secretarial
       procedures rather than an approved compact.'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -567,21 +566,23 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-blue-lake-rancheria-2022-06-30)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 5 (?page=5), row 6
-    note: 'Listed as: "Blue Lake Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Blue Lake Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_blue_lake_rancheria_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Blue Lake Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column: "Blue
+      Lake Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_blue_lake_rancheria_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-blue-lake-rancheria-2000-05-16)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior
