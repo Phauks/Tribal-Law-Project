@@ -27,6 +27,7 @@ queries:
 - What records of its consultations with Native nations the Interior Department publishes
 - Which federal rules nations commented on, as Regulations.gov lists them
 - Which congressional hearings, reports and prints on Indian affairs from before 1995 the Internet Archive holds and GovInfo and the Serial Set do not
+- Which of the National Archives' photographs of the signed Indian treaties can be had without its catalog, which bars scripts
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -63,3 +64,11 @@ Thread "Find more materials to collect". The download lists are under `research/
 - **Joint Commission volumes.** Libraries bound the parts differently, so the three volumes taken overlap: Parts 1 to 9, 9 to 14, and 11 to 18. A fourth, another copy of Parts 11 to 18, is in the bucket and not indexed.
 - **Wanted.** The Internet Archive only lends its scan of the 1993 hearing on Ada Deer's nomination as Assistant Secretary for Indian Affairs, so it was not taken.
 - **Still missing.** Later parts of the *Survey of Conditions* did not turn up. *White Earth Reservation* is held to No. 29; the catalog entry speaks of 49.
+
+## Photographs of the signed treaties
+
+- **What they are.** The National Archives photographed the handwritten originals in its series "Indian Treaties, 1722-1869", numbered as Ratified Indian Treaties. Its catalog's rules for robots bar scripts, so nothing was taken from there.
+- **What was taken.** People have uploaded 47 of them to the Internet Archive under the Archives' own numbers: 510 pages. Two more uploads repeat Ratified Indian Treaty 17 and were skipped. Each upload was matched to its treaty by that number, and then by parties and date.
+- **Where they went.** 39 join treaties the project already had, as a picture of the signed original beside the printed text. The other 8 are new records: Ratified Indian Treaties 1 to 7, which Great Britain and the colonies made between 1722 and 1768, and 19A, of 1793.
+- **Dates left blank.** The catalog gives Ratified Indian Treaty 5 only a year and Ratified Indian Treaty 3 only a month.
+- **Still missing.** The other 327 of the 374 open only in a browser, at the National Archives Catalog. The scans are handwriting, so they have no text that can be searched.
