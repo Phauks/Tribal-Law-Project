@@ -19,6 +19,7 @@ versions:
   event: original
   status: expired
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2023-12-31'
@@ -65,12 +66,12 @@ versions:
     ended: '2023-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-blue-lake-rancheria-2022-06-30
   confidence: medium
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_blue_lake_rancheria_tribal_state_gaming_compact.pdf
     sha256: a49a844de5580592d7a9a66d3aac9e978037c94ffcad6758c58d9c7b3cdecc82

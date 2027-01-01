@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- tule-river-indian-tribe-of-the-tule-river-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: tule-river-indian-tribe-of-the-tule-river-reservation
+    named_as: Tule River Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 access:
   open: true
   pull_from:

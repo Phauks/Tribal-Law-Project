@@ -19,15 +19,14 @@ versions:
   status: disapproved
   dates:
     listed: '1999-04-02'
-    published: '1999-07-07'
   approval:
     authority: secretary-of-the-interior
     action: disapproved
-    source: federal-register-99-17116
-    locator: 64 Fed. Reg. 36713 (July 7, 1999)
+    source: compact-ok-comanche-nation-1999-04-02
+    locator: Interior's letter of Apr. 2, 1999
   source: compact-ok-comanche-nation-1999-04-02
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 1999.04.02 Comanche Disapproval Letter.pdf
     sha256: a328b6dbcbd1a57c7135ce6e752ace600f036503d4f30e79fdcdd6f09e3f5ed1
@@ -37,6 +36,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1999-06-25'
     listed: '1999-07-07'
     published: '1999-07-07'
   approval:
@@ -76,10 +76,11 @@ versions:
 - id: 2005-replacement
   label: 2005 compact
   event: replacement
-  status: superseded
+  status: in-effect
   supersedes:
   - 1999-original
   dates:
+    approved: '2004-12-23'
     listed: '2005-01-27'
     published: '2005-01-27'
   approval:
@@ -138,13 +139,15 @@ versions:
     locator_after: Part 15(B)
     verification: read-in-full
     reviewer: small model, version comparison
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
-  status: superseded
+  status: in-effect
   amends:
   - 2005-replacement
   dates:
+    approved: '2018-08-24'
     listed: '2018-09-18'
     published: '2018-09-18'
   approval:
@@ -154,7 +157,7 @@ versions:
     locator: 83 Fed. Reg. 47187 (Sept. 18, 2018)
   source: compact-ok-comanche-nation-2018-09-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.09.18 Comanche Compact amendment.pdf
     sha256: 63a6ea1d48ed0f81009c26ad81287684d24a3c8657ab4384bb0399b8e1f89af9
@@ -188,10 +191,7 @@ versions:
 - id: 2020-replacement
   label: 2020 compact
   event: replacement
-  status: in-effect
-  supersedes:
-  - 2005-replacement
-  - 2018-amendment
+  status: unknown
   dates:
     listed: '2020-06-29'
     published: '2020-06-29'
@@ -241,5 +241,8 @@ versions:
     compared_with: 2005-replacement
     change: not-compared
     verification: inferred
+  note: The Governor of Oklahoma signed this compact in 2020. The Oklahoma Supreme Court held it invalid under Oklahoma
+    law in Treat v. Stitt, 2020 OK 64 (source treat-v-stitt-2020). Whether anything in it still has effect under
+    federal law is not settled in the sources found.
 found_in:
 - 2026-11-21-gaming-compact-histories

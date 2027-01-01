@@ -601,18 +601,19 @@ gaming:
   compacts:
   - state: AZ
     status: deemed-approved
-    approved: '2018-05-08'
     federal_register_citation: 83 FR 20852
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-05-08'
     locator: result page 1 (?page=1), row 6
-    note: 'Listed as: "Hopi Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
-      "Hopi Tribe of Arizona". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202019.05.08%20Hopi%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Hopi Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column: "Hopi
+      Tribe of Arizona". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202019.05.08%20Hopi%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/05/08/2018-09800/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-arizona.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Apr. 20, 2018. (source compact-az-hopi-tribe-of-arizona-2018)'
   - state: AZ
     status: deemed-approved
     dispute_resolution_summary: Either party may serve written notice of non-compliance or an interpretation

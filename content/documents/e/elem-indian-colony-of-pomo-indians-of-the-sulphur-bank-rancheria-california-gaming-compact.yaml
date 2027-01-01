@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -63,12 +64,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-elem-indian-colony-of-pomo-indians-of-the-sulphur-bank-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_elem_indian_colony_of_pomo_indians_tribal_state_gaming_compact.pdf
     sha256: ca09f08db89eda28467237dcdfceb864335410fcb7d72ad70b1192dab97f4e2b

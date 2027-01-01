@@ -18,6 +18,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1997-02-12'
     listed: '1997-02-25'
     published: '1997-02-25'
   approval:
@@ -54,12 +55,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Amendment I (1998)
   event: amendment
   status: superseded
   amends:
   - 1997-original
   dates:
+    approved: '1998-09-30'
     listed: '1998-10-19'
     published: '1998-10-19'
   approval:
@@ -69,7 +71,7 @@ versions:
     locator: 63 Fed. Reg. 55887 (Oct. 19, 1998)
   source: compact-or-burns-paiute-tribe-1998-10-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.10.19 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf
@@ -97,12 +99,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1998-amendment-2
-  label: 1998 amendment
+  label: Amendment II (1998)
   event: amendment
   status: superseded
   amends:
   - 1997-original
   dates:
+    approved: '1998-11-10'
     listed: '1998-11-24'
     published: '1998-11-24'
   approval:
@@ -112,7 +115,7 @@ versions:
     locator: 63 Fed. Reg. 64968 (Nov. 24, 1998)
   source: compact-or-burns-paiute-tribe-1998-11-24
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.11.24 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf
@@ -139,12 +142,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Amendment III (1999)
   event: amendment
   status: superseded
   amends:
   - 1997-original
   dates:
+    approved: '1999-08-20'
     listed: '1999-09-01'
     published: '1999-09-01'
   approval:
@@ -154,7 +158,7 @@ versions:
     locator: 64 Fed. Reg. 47857 (Sept. 1, 1999)
   source: compact-or-burns-paiute-tribe-1999-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.09.01 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf
@@ -187,12 +191,13 @@ versions:
     note: 'Marked hard by the reviewer: The later Section 9 text is garbled in the OCR, so the dispute route to
       Section 15 is paraphrased rather than quoted. The Section 15 text is not in the excerpts.'
 - id: 2000-amendment
-  label: 2000 amendment
+  label: Amendment IV (2000)
   event: amendment
   status: superseded
   amends:
   - 1997-original
   dates:
+    approved: '2000-05-18'
     listed: '2000-05-31'
     published: '2000-05-31'
   approval:
@@ -202,7 +207,7 @@ versions:
     locator: 65 Fed. Reg. 34726 (May 31, 2000)
   source: compact-or-burns-paiute-tribe-2000-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.05.31 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf
@@ -245,12 +250,13 @@ versions:
       is limited to the clean passage. The amendment''s other changes are to the blackjack expiry date and Section
       4(B)(1).'
 - id: 2002-amendment
-  label: 2002 amendment
+  label: Amendment V (2002)
   event: amendment
   status: superseded
   amends:
   - 1997-original
   dates:
+    approved: '2002-02-08'
     listed: '2002-02-19'
     published: '2002-02-19'
   approval:
@@ -260,7 +266,7 @@ versions:
     locator: 67 Fed. Reg. 7393 (Feb. 19, 2002)
   source: compact-or-burns-paiute-tribe-2002-02-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2002.02.19 Burns Paiute Tribe Tribal State GamingCompact.pdf
     sha256: 5ddc0b7a3c5f9e15a43ebf8b8836cd42ae1e4e0503b52a56ceaa8ff07b835b91
@@ -313,12 +319,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2002-amendment-3
-  label: 2002 amendment
+  label: Amendment VII (2002)
   event: amendment
   status: superseded
   amends:
   - 1997-original
   dates:
+    approved: '2002-11-13'
     listed: '2002-12-18'
     published: '2002-12-18'
   approval:
@@ -328,7 +335,7 @@ versions:
     locator: 67 Fed. Reg. 77509 (Dec. 18, 2002)
   source: compact-or-burns-paiute-tribe-2002-12-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2002.12.18 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf
@@ -368,6 +375,7 @@ versions:
   - 2002-amendment-2
   - 2002-amendment-3
   dates:
+    approved: '2003-02-14'
     listed: '2003-03-18'
     published: '2003-03-18'
   approval:
@@ -377,7 +385,7 @@ versions:
     locator: 68 Fed. Reg. 12931 (Mar. 18, 2003)
   source: compact-or-burns-paiute-tribe-2003-03-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2003.03.18 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf
@@ -430,12 +438,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: First amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 2003-restatement
   dates:
+    approved: '2008-02-28'
     listed: '2008-03-17'
     published: '2008-03-17'
   approval:
@@ -445,7 +454,7 @@ versions:
     locator: 73 Fed. Reg. 14267 (Mar. 17, 2008)
   source: compact-or-burns-paiute-tribe-2008-03-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2008.03.17 Burns Paiute Tribe Tribal State Gaming
       Compact.pdf

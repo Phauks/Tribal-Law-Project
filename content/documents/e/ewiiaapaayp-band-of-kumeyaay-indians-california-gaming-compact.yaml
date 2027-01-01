@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -61,9 +62,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-ewiiaapaayp-band-of-kumeyaay-indians-2008-03-18
+    locator: Interior's letter of Mar. 18, 2008
   source: compact-ca-ewiiaapaayp-band-of-kumeyaay-indians-2008-03-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2008.03.18 Ewiiaapaayp  Compact.DISAPPROVED.pdf
     sha256: 59fab303e223f5229550f06e1b808725d76556f843d7dd55831f500b14bbde10
@@ -79,12 +82,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-ewiiaapaayp-band-of-kumeyaay-indians-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_ewiiaapaayp_band_of_kumeyaay_indians_tribal_state_gamign_compact.pdf
     sha256: 2668a54ea08fcceeceb466077fac30400d49b2b1c077f8cfd76b0b4105e2de6d
@@ -99,7 +102,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: superseded
   amends:
@@ -109,12 +112,12 @@ versions:
     published: '2023-12-15'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-27539
     locator: 88 Fed. Reg. 86924 (Dec. 15, 2023)
   source: compact-ca-ewiiaapaayp-band-of-kumeyaay-indians-2023-12-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.15_ewiiaapaayp_band_of_kumeyaay_indians_tribal_state_gaming_compact.pdf
     sha256: c04fb5076970fe0b7fba10b1cf99693d07fe72a5766eafcd12e8f8299f8ce0f0

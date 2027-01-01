@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1994-01-07'
     listed: '1994-01-14'
     published: '1994-01-14'
   approval:
@@ -62,6 +63,7 @@ versions:
   supersedes:
   - 1994-original
   dates:
+    approved: '2003-01-24'
     listed: '2003-02-05'
     published: '2003-02-05'
   approval:
@@ -124,6 +126,7 @@ versions:
   supersedes:
   - 2003-replacement
   dates:
+    approved: '2021-05-21'
     listed: '2021-05-24'
     published: '2021-05-24'
   approval:
@@ -188,6 +191,7 @@ versions:
   amends:
   - 2021-restatement
   dates:
+    approved: '2022-06-09'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -197,7 +201,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-az-quechan-tribe-of-the-fort-yuma-indian-reservation-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2022.06.14_quechan_tribe_tribal_state_gaming_compact_0.pdf
     sha256: 9b7f17fd12c3caab5c4afd978ff488e0f4b0b1beaf1f291e07d18182fade82fb

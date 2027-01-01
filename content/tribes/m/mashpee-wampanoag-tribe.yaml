@@ -470,35 +470,34 @@ gaming:
   compacts:
   - state: MA
     status: deemed-approved
-    approved: '2014-02-03'
     federal_register_citation: 79 FR 6213
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: bulk-import
     as_of: '2014-02-03'
     locator: result page 16 (?page=16), row 6
-    note: 'Listed as: "Mashpee Wampanoag Tribe Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Mashantucket Pequot Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2014.02.03_mashpee_wampanoag_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Mashpee Wampanoag Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Mashantucket Pequot Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2014.02.03_mashpee_wampanoag_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2014/02/03/2014-02183/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Federal
-      Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      The Tribe column and the compact title disagree; the nation named in the title was used. Federal Register
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department did not act within 45 days, so it is considered approved
+      (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Jan. 6, 2014. (source compact-ma-mashpee-wampanoag-tribe-2014)'
   - state: MA
     status: disapproved
-    approved: '2012-10-12'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: bulk-import
     as_of: '2012-10-12'
     locator: result page 16 (?page=16), row 7
-    note: 'Listed as: "Mashpee Wampanoag Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe
-      column: "Mashantucket Pequot Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.10.12_mashpee_wampanoag_tribe_disapproval_letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact. The Tribe column and the compact title disagree; the
-      nation named in the title was used.'
+    note: 'Listed as: "Mashpee Wampanoag Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
+      "Mashantucket Pequot Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.10.12_mashpee_wampanoag_tribe_disapproval_letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. The Tribe column and the compact title disagree; the nation named in
+      the title was used. What the document shows: The Interior Department disapproved it by a letter dated
+      Oct. 12, 2012. (source compact-ma-mashpee-wampanoag-tribe-2012-10-12)'
   - state: MA
     status: deemed-approved
-    approved: '2014-02-03'
     dispute_resolution_summary: After written notice, representatives meet within 30 days, and if the
       dispute is unresolved 30 days after that meeting either party may require arbitration under American
       Arbitration Association rules before three arbitrators experienced in Indian law, with court action

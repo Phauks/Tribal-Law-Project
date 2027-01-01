@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2005-04-06'
     listed: '2007-04-02'
     published: '2007-04-02'
   approval:
@@ -51,6 +52,7 @@ versions:
       its Governor may request renegotiation of subsections A and E of Part 11.
     verification: read-in-full
     reviewer: larger model, second pass, whole document
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
@@ -58,6 +60,7 @@ versions:
   amends:
   - 2007-original
   dates:
+    approved: '2018-08-06'
     listed: '2018-08-17'
     published: '2018-08-17'
   approval:
@@ -67,7 +70,7 @@ versions:
     locator: 83 Fed. Reg. 41102 (Aug. 17, 2018)
   source: compact-ok-fort-sill-chiricahua-warm-springs-apache-tribe-2018-08-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.08.17 Fort Sill Compact amendment.pdf
     sha256: ba77bdf0abfb02e6a90c5bd14662cabd6024d2e1ec1969c02d860636f971a5d2

@@ -32,9 +32,15 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: confederated-tribes-of-the-warm-springs-reservation-of-oregon
+    named_as: Confederated Tribes of Warm Springs
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 jurisdictions:
 - level: state
   state: OR

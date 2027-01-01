@@ -19,6 +19,7 @@ versions:
   event: original
   status: expired
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2024-12-31'
@@ -66,12 +67,12 @@ versions:
     ended: '2024-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-berry-creek-rancheria-of-maidu-indians-of-california-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_berry_creek_rancheria_tribal_state_gaming_compact.pdf
     sha256: a90e8a1b159405277467c0c665fe7a888b13219a524ede7b435b90aac3274964
@@ -86,7 +87,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: expired
   amends:
@@ -97,12 +98,12 @@ versions:
     ended: '2024-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28711
     locator: 88 Fed. Reg. 89723 (Dec. 28, 2023)
   source: compact-ca-berry-creek-rancheria-of-maidu-indians-of-california-2023-12-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_cpmpliant_2023.12.28_berry_creek_rancheria_of_maidu_indians_tribal_state_gaming_compact.pdf
     sha256: 1e8ec2ad3154088db278e8447c5ff4b4041aa32e5ddd885196862d73a9f1b4ba

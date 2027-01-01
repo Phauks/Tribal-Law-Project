@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-07-30'
     listed: '1992-08-05'
   approval:
     authority: secretary-of-the-interior
@@ -48,6 +49,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1999-01-22'
     listed: '1999-02-01'
     published: '1999-02-01'
   approval:
@@ -57,7 +59,7 @@ versions:
     locator: 64 Fed. Reg. 4890 (Feb. 1, 1999)
   source: compact-wi-ho-chunk-nation-of-wisconsin-1999-02-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1999.02.01 Ho Chunk Nation Gaming Compact.pdf
     sha256: 1dce342f8cf8abb41a07be06ac4c24569ab953be654c31c777d6c2f6fe520eaa
@@ -88,7 +90,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Second amendment (2003)
   event: amendment
   status: in-effect
   amends:
@@ -103,7 +105,7 @@ versions:
     locator: 68 Fed. Reg. 39964 (July 3, 2003)
   source: compact-wi-ho-chunk-nation-of-wisconsin-2003-07-03
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.07.03 Ho Chunk Nation Gaming Compact.DEEMED
       APPROVED.pdf
@@ -146,12 +148,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Third amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2008-11-05'
     listed: '2008-12-12'
     published: '2008-12-12'
   approval:
@@ -161,7 +164,7 @@ versions:
     locator: 73 Fed. Reg. 75764 (Dec. 12, 2008)
   source: compact-wi-ho-chunk-nation-of-wisconsin-2008-12-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2008.12.12_ho_chunk_nation_tribal_state_gaming_compact.pdf
     sha256: 04043075c74a6a053f4adf3dcea9eb318937823481c52008af1ec6eb369906d7
@@ -203,7 +206,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-amendment
-  label: 2025 amendment
+  label: Fourth amendment (2025)
   event: amendment
   status: in-effect
   amends:
@@ -218,7 +221,7 @@ versions:
     locator: 90 Fed. Reg. 1539 (Jan. 8, 2025)
   source: compact-wi-ho-chunk-nation-of-wisconsin-2025-01-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2025.01.08_ho-chunk_nation_tribal_state_gaming_compact.pdf
     sha256: d9e2c496c691e3bfeb20a34e67cad7db11b83fa4113e32b674390ea4031c833a

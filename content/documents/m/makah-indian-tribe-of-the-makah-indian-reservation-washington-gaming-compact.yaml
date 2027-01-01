@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2000-07-19'
     listed: '2000-07-28'
     published: '2000-07-28'
   approval:
@@ -54,12 +55,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2007-amendment
-  label: 2007 amendment
+  label: First amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 2000-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -69,7 +71,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-makah-indian-tribe-of-the-makah-indian-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_makah_indian_tribe_tribal_state_gaming_compact_0.pdf
     sha256: 46c99d0eeeb6bdfd2093f73c614039029710c35db705e0e45c4b923ec521e365
@@ -112,12 +114,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Second amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2000-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -127,7 +130,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-makah-indian-tribe-of-the-makah-indian-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Makah Indian Tribe Tribal State
       Gaming Compact.pdf

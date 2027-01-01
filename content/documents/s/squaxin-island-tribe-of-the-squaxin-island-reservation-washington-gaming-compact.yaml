@@ -10,14 +10,14 @@ jurisdictions:
   note: Class III gaming compact for Squaxin Island Tribe of the Squaxin Island Reservation and the State of Washington
     under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Squaxin Island Tribe of the
-  Squaxin Island Reservation and the State of Washington as of Nov. 21, 2026: 1 original and 7 amendments. The order,
-  the kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
-  and comparisons are a small model''s reading of excerpts.'
+  Squaxin Island Reservation and the State of Washington as of Nov. 21, 2026: 1 original, 6 amendments and 1 restatement.
+  The order, the kind of each event and which version is in effect are inferred from the list (project analysis);
+  clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1993-original
   label: 1993 compact
   event: original
-  status: in-effect
+  status: superseded
   dates:
     listed: '1993-10-07'
   approval:
@@ -50,12 +50,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1995-amendment
-  label: 1995 amendment
+  label: First amendment (1995)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '1995-04-04'
     listed: '1995-04-20'
     published: '1995-04-20'
   approval:
@@ -65,7 +66,7 @@ versions:
     locator: 60 Fed. Reg. 19822 (Apr. 20, 1995)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-island-reservation-1995-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.04.20 Squaxin Island Tribe Tribal State
       Gaming Compact.pdf
@@ -112,12 +113,13 @@ versions:
       XV.D sub-numbering and the replacement wording are hard to match, so check the full amendment text. The excerpt
       also has OCR errors in the section numbers.'
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Second amendment (1999)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '1999-01-08'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -127,7 +129,7 @@ versions:
     locator: 64 Fed. Reg. 4460 (Jan. 28, 1999)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-island-reservation-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Squaxin Island Tribe Tribal State
       Gaming Compact_0.pdf
@@ -172,12 +174,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Third amendment (2007)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -187,7 +190,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-island-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_squaxin_island_tribe_tribal_state_gaming_compact.pdf
     sha256: b5303841da20e90a6d03ff837e4e1185767d1ab3a1da93f8e7d6d62b74edfb13
@@ -232,12 +235,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fourth amendment (2015)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -247,7 +251,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-island-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Squaxin Island Tribe Tribal State
       Gaming Compact.pdf
@@ -288,9 +292,9 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2017-amendment
-  label: 2017 amendment
+  label: Fifth amendment (2017)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1993-original
   dates:
@@ -303,7 +307,7 @@ versions:
     locator: 82 Fed. Reg. 34974 (July 27, 2017)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-island-reservation-2017-07-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2017.07.27_squaxin_island_tribal_state_gaming_compact.pdf
     sha256: b1e1e1a69f28240b75b72b362d3662605a9ae4f6f80c6b572e0af732c213d863
@@ -318,12 +322,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Sixth amendment (2021)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -333,7 +338,7 @@ versions:
     locator: 86 Fed. Reg. 49051 (Sept. 1, 2021)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-island-reservation-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_squaxin_island_tribe_tribal_state_gaming_compact.pdf
     sha256: aac7323d0ef79d912106d99639ff1edb422b5242606f374caf2920cc0ba5a521
@@ -348,11 +353,17 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2026-amendment
-  label: 2026 amendment
-  event: amendment
+  label: 2026 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 1993-original
+  - 1995-amendment
+  - 1999-amendment
+  - 2007-amendment
+  - 2015-amendment
+  - 2017-amendment
+  - 2021-amendment
   dates:
     listed: '2026-09-29'
     published: '2026-09-29'
@@ -363,7 +374,7 @@ versions:
     locator: 91 Fed. Reg. 61434 (Sept. 29, 2026)
   source: compact-wa-squaxin-island-tribe-of-the-squaxin-isla-2026
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/2026.06.23_squaxin_island_washington_7th_amendment.pdf
     sha256: 0c4d4338b5c1a0a6fb46caab40c9765308b8c815a1166360b36c1ccb82ef282e

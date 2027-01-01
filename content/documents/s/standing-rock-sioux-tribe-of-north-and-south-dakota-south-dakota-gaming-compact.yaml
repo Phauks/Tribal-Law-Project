@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1992-12-08'
     listed: '1992-12-21'
   approval:
     authority: secretary-of-the-interior
@@ -57,6 +58,7 @@ versions:
   supersedes:
   - 1992-original
   dates:
+    approved: '2001-10-12'
     listed: '2001-10-25'
     published: '2001-10-25'
   approval:
@@ -116,11 +118,12 @@ versions:
   supersedes:
   - 2001-replacement
   dates:
+    approved: '2009-07-17'
     listed: '2009-08-19'
     published: '2009-08-19'
   approval:
     authority: secretary-of-the-interior
-    action: deemed-approved
+    action: approved
     source: federal-register-e9-19886
     locator: 74 Fed. Reg. 41931 (Aug. 19, 2009)
   source: compact-sd-standing-rock-sioux-tribe-of-north-and-south-dakota-2009-08-19
@@ -158,22 +161,22 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2018-extension
-  label: 2018 extension
+  label: 2019 extension
   event: extension
   status: superseded
   amends:
   - 2009-replacement
   dates:
     listed: '2019-10-15'
-    published: '2018-12-27'
+    published: '2019-10-15'
   approval:
     authority: secretary-of-the-interior
-    action: approved
-    source: federal-register-2018-28135
-    locator: 83 Fed. Reg. 66741 (Dec. 27, 2018)
+    action: not-required
+    source: federal-register-2019-22452
+    locator: 84 Fed. Reg. 55171 (Oct. 15, 2019)
   source: compact-sd-standing-rock-sioux-tribe-of-north-and-south-dakota-2019-10-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: Federal Register notice published 292 days from the listed date; no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/south-dakota/508_compliant_2019.10.15_standing_rock_sioux_tribe_tribal_state_gaming_compact.pdf
@@ -199,12 +202,12 @@ versions:
     published: '2020-04-16'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2020-07994
     locator: 85 Fed. Reg. 21264 (Apr. 16, 2020)
   source: compact-sd-standing-rock-sioux-tribe-of-north-and-south-dakota-2020-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 4.16.2020 Standing Rock Gaming Compact Extension.pdf
@@ -273,6 +276,7 @@ versions:
   amends:
   - 2020-replacement
   dates:
+    approved: '2022-04-19'
     listed: '2022-04-22'
     published: '2022-04-22'
   approval:
@@ -282,7 +286,7 @@ versions:
     locator: 87 Fed. Reg. 24193 (Apr. 22, 2022)
   source: compact-sd-standing-rock-sioux-tribe-of-north-and-south-dakota-2022-04-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508_compliant_2022.04.22_standing_rock_sioux_tribal_state_compact_tribe_ltr_0.pdf
     sha256: 2ecf2d2faee2333f93c9558089a969e8cb51e8abd0a1911c2f791940878fee83
@@ -320,12 +324,12 @@ versions:
     published: '2023-11-07'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-24604
     locator: 88 Fed. Reg. 76845 (Nov. 7, 2023)
   source: compact-sd-standing-rock-sioux-tribe-of-north-and-south-dakota-2023-11-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/south-dakota/508_compliant_2023.11.07_standing_rock_sioux_tribe_tribal_state_gaming_compact.pdf

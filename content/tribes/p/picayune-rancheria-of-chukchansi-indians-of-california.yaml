@@ -391,7 +391,6 @@ gaming:
   compacts:
   - state: CA
     status: disapproved
-    approved: '2021-11-05'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -399,11 +398,11 @@ gaming:
     locator: result page 9 (?page=9), row 16
     note: 'Listed as: "Picayune Rancheria of Chukchansi Indians Tribal State Gaming Compact" (Disapproved);
       list''s Tribe column: "Picayune Rancheria of Chukchansi Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.11.05%20Letter%20to%20Picayune%20Rancheria%20of%20Chukchansi%20Indians.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Nov. 5, 2021. (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2021-11-05)'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -415,10 +414,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2022-06-30)'
   - state: CA
-    status: approved
-    approved: '2023-12-15'
+    status: expired
     federal_register_citation: 88 FR 86924
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -430,10 +429,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2023/12/15/2023-27539/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2023-12-15)'
   - state: CA
-    status: approved
-    approved: '2025-02-20'
+    status: expired
     federal_register_citation: 90 FR 9973
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -445,10 +444,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2025/02/20/2025-02848/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2025-02-20)'
   - state: CA
     status: deemed-approved
-    approved: '2026-01-26'
     federal_register_citation: 91 FR 3213
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -458,11 +457,12 @@ gaming:
     note: 'Listed as: "Picayune Rancheria of Chukchansi Indians Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Picayune Rancheria of Chukchansi Indians of California". Document: https://www.bia.gov/sites/default/files/media_document/fourth_amendment_to_picayune_and_ca_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2026/01/26/2026-01391/indian-gaming-approval-by-operation-of-law-of-the-fourth-amendment-to-the-tribal-state-compact?utm_campaign=subscription+mailing+list&amp;utm_medium=email&amp;utm_source=federalregister.gov.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Jan. 21, 2026. (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2026-01-26)'
   - state: CA
-    status: approved
-    approved: '2026-11-18'
+    status: in-effect
     federal_register_citation: 91 FR 74187
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -474,23 +474,26 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2026/11/18/2026-23404/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-between-the-picayune-rancheria-of.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2026-11-18)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 9 (?page=9), row 22
-    note: 'Listed as: "Picayune Rancheria of Chukchansi Indians Tribal State Gaming Compact" (Approve);
-      list''s Tribe column: "Picayune Rancheria of Chukchansi Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_picayune_rancheria_tribal_state_gaming_compact_1.pdf.
+    note: 'Listed as: "Picayune Rancheria of Chukchansi Indians Tribal State Gaming Compact" (Approve); list''s
+      Tribe column: "Picayune Rancheria of Chukchansi Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_picayune_rancheria_tribal_state_gaming_compact_1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2000-05-16)'
   - state: CA
     status: approved
+    approved: '2000-05-05'
     dispute_resolution_summary: After written notice the parties meet and confer within 10 days of receipt; if the dispute is not resolved within 30 calendar days after the first meeting either party may seek arbitration under the American Arbitration Association Commercial Arbitration Rules before one neutral arbitrator (three if either side objects), though neither must agree to it, and disputes not otherwise resolved may go to the United States District Court or a state court under a limited waiver of sovereign immunity for injunctive, specific-performance or declaratory relief, with mediation or other methods by mutual agreement.
     dispute_resolution_locator: Sec. 9.0. DISPUTE RESOLUTION PROVISIONS. (Sec. 9.1 Voluntary Resolution; Reference to Other Means of Resolution; Sec. 9.2 Arbitration Rules)
     source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2000-05-16

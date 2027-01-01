@@ -18,6 +18,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1995-02-01'
     listed: '1995-02-16'
     published: '1995-02-16'
   approval:
@@ -51,7 +52,7 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1996-amendment
-  label: 1996 amendment
+  label: Amendment I (1996)
   event: amendment
   status: superseded
   amends:
@@ -66,7 +67,7 @@ versions:
     locator: 61 Fed. Reg. 4477 (Feb. 6, 1996)
   source: compact-or-coquille-indian-tribe-1996-02-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.02.06 Coquille Indian Tribe Tribal State Gaming
       Compact.pdf
@@ -102,12 +103,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1996-amendment-2
-  label: 1996 amendment
+  label: Amendment II (1996)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-08-15'
     listed: '1996-09-04'
     published: '1996-09-04'
   approval:
@@ -117,7 +119,7 @@ versions:
     locator: 61 Fed. Reg. 46662 (Sept. 4, 1996)
   source: compact-or-coquille-indian-tribe-1996-09-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.09.04 Coquille Indian Tribe Tribal State Gaming
       Compact.pdf
@@ -142,12 +144,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Amendment III (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-02-19'
     listed: '1998-02-27'
     published: '1998-02-27'
   approval:
@@ -157,7 +160,7 @@ versions:
     locator: 63 Fed. Reg. 10035 (Feb. 27, 1998)
   source: compact-or-coquille-indian-tribe-1998-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.02.27 Coquille Indina Tribe Tribal State Gaming
       Compact_0.pdf
@@ -190,12 +193,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1998-amendment-2
-  label: 1998 amendment
+  label: Amendment IV (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-05-08'
     listed: '1998-05-19'
     published: '1998-05-19'
   approval:
@@ -205,7 +209,7 @@ versions:
     locator: 63 Fed. Reg. 27585 (May 19, 1998)
   source: compact-or-coquille-indian-tribe-1998-05-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.05.19 Coquille Indian Tribe Tribal State Gaming
       Compact.pdf
@@ -238,7 +242,7 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Amendment V (1999)
   event: amendment
   status: superseded
   amends:
@@ -253,7 +257,7 @@ versions:
     locator: 64 Fed. Reg. 29334 (June 1, 1999)
   source: compact-or-coquille-indian-tribe-1999-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.06.01 Coquille Indian Tribe Tribal State Gaming
       Compact.pdf
@@ -278,12 +282,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2000-amendment
-  label: 2000 amendment
+  label: Amendment VI (2000)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '2000-05-18'
     listed: '2000-05-31'
     published: '2000-05-31'
   approval:
@@ -293,7 +298,7 @@ versions:
     locator: 65 Fed. Reg. 34727 (May 31, 2000)
   source: compact-or-coquille-indian-tribe-2000-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.05.31 Coquille Indian Tribe Tribal State Gaming
       Compact.pdf
@@ -340,6 +345,7 @@ versions:
   - 1999-amendment
   - 2000-amendment
   dates:
+    approved: '2000-11-27'
     listed: '2000-12-06'
     published: '2000-12-06'
   approval:
@@ -401,12 +407,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Amendment I (2008)
   event: amendment
   status: in-effect
   amends:
   - 2000-restatement
   dates:
+    approved: '2008-02-28'
     listed: '2008-03-17'
     published: '2008-03-17'
   approval:
@@ -416,7 +423,7 @@ versions:
     locator: 73 Fed. Reg. 14267 (Mar. 17, 2008)
   source: compact-or-coquille-indian-tribe-2008-03-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2008.03.17 Coquille Indian Tribe Tribal State Gaming
       Compact.pdf
@@ -440,12 +447,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2016-amendment
-  label: 2016 amendment
+  label: Amendment II (2016)
   event: amendment
   status: in-effect
   amends:
   - 2000-restatement
   dates:
+    approved: '2016-10-21'
     listed: '2016-10-31'
     published: '2016-10-31'
   approval:
@@ -455,7 +463,7 @@ versions:
     locator: 81 Fed. Reg. 75428 (Oct. 31, 2016)
   source: compact-or-coquille-indian-tribe-2016-10-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2016.10.31 Coquille Gaming Compact.pdf
     sha256: 6f709816baea4fa9801b734c94bd907c7d790e28a5f46dad121d3f9f6bf710c1
@@ -477,12 +485,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2020-amendment
-  label: 2020 amendment
+  label: Amendment III (2020)
   event: amendment
   status: in-effect
   amends:
   - 2000-restatement
   dates:
+    approved: '2020-04-29'
     listed: '2020-05-20'
     published: '2020-05-20'
   approval:
@@ -492,7 +501,7 @@ versions:
     locator: 85 Fed. Reg. 30732 (May 20, 2020)
   source: compact-or-coquille-indian-tribe-2020-05-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2020.05.20 Coquille Tribe and State of Oregon Compact
       Amendment.pdf
