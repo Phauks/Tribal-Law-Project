@@ -233,7 +233,9 @@ describe('collection browser', () => {
 	it('writes a breadcrumb in sentence case, keeping initials and the names of peoples', () => {
 		expect(crumbOf('Executive Orders')).toBe('Executive orders');
 		expect(crumbOf('U.S. Supreme Court Cases')).toBe('U.S. Supreme Court cases');
-		expect(crumbOf('Commissioner of Indian Affairs Reports')).toBe('Commissioner of Indian affairs reports');
+		expect(crumbOf('Commissioner of Indian Affairs Reports')).toBe('Commissioner of Indian Affairs reports');
+		expect(crumbOf('Federal Register Notices')).toBe('Federal Register notices');
+		expect(crumbOf('Indian Affairs Manual')).toBe('Indian Affairs Manual');
 		expect(crumbOf('Regulation Sections (25 C.F.R.)')).toBe('Regulation sections (25 C.F.R.)');
 	});
 

@@ -207,6 +207,10 @@
 </div>
 
 <style>
+	.button {
+		gap: var(--space-2);
+	}
+
 	h1 {
 		margin-bottom: var(--space-2);
 	}

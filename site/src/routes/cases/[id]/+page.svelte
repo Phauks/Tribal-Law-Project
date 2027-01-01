@@ -4,13 +4,15 @@
 	mockup on Nov. 24, 2026, design/case-pages/). A record page: the case's
 	facts in Key facts, its box's parts as sections, then its opinions (each
 	to read in full where the site serves its text, CaseOpinions.svelte), the
-	parties and nations, where to read it, and where this site cites it.
+	parties and nations, where to read it, the Tribal court opinions that cite
+	it, and where this site cites it.
 	Every section folds (Collapsible.svelte).
 -->
 <script lang="ts">
 	import Clock from '@lucide/svelte/icons/clock';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import CaseOpinions from '#lib/components/CaseOpinions.svelte';
+	import CitedByTribalCourts from '#lib/components/CitedByTribalCourts.svelte';
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import GlancePanel from '#lib/components/GlancePanel.svelte';
 	import ImpactAccounts from '#lib/components/ImpactAccounts.svelte';
@@ -128,6 +130,8 @@
 			<p class="case-reading">{@html data.readingHtml}</p>
 		</Collapsible>
 	{/if}
+
+	{#if data.citedByTribalCourts}<CitedByTribalCourts list={data.citedByTribalCourts} />{/if}
 
 	{#if citedCount > 0}
 		<Collapsible heading="On this site" identifier="on-this-site" count={citedCount}>

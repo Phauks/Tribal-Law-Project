@@ -901,6 +901,9 @@ export interface OutreachConversation {
 export async function outreachConversations(context: MailContext, kind: 'replies' | 'follow', search: string | null = null): Promise<OutreachConversation[]> {
 	const now = currentTime(context).toISOString();
 	const words = search ? `%${search.replace(/[%_\\]/g, (character) => `\\${character}`)}%` : null;
+	// Only the follow-up query names the time, and D1 refuses a value no part of the statement uses.
+	const values = [...(kind === 'follow' ? [now] : []), ...(words ? [words] : [])];
+	const like = `LIKE ?${values.length} ESCAPE '\\'`;
 	const where =
 		kind === 'replies'
 			? `r.status = 'replied'`
@@ -911,10 +914,10 @@ export async function outreachConversations(context: MailContext, kind: 'replies
 			 t.subject, (SELECT snippet FROM mail_messages m WHERE m.thread_identifier = t.identifier ORDER BY m.created_at DESC LIMIT 1) AS snippet,
 			 t.unread, COALESCE(r.replied_at, r.sent_at, t.last_message_at) AS at
 			 FROM outreach_recipients r JOIN outreach_batches b ON b.identifier = r.batch_identifier JOIN mail_threads t ON t.identifier = r.thread_identifier
-			 WHERE ${where} ${words ? `AND (t.subject LIKE ?2 ESCAPE '\\' OR r.name LIKE ?2 ESCAPE '\\' OR r.email LIKE ?2 ESCAPE '\\' OR b.name LIKE ?2 ESCAPE '\\')` : ''}
+			 WHERE ${where} ${words ? `AND (t.subject ${like} OR r.name ${like} OR r.email ${like} OR b.name ${like})` : ''}
 			 ORDER BY at DESC LIMIT 200`
 		)
-		.bind(...[now, ...(words ? [words] : [])])
+		.bind(...values)
 		.all<Omit<OutreachConversation, 'unread'> & { unread: number }>();
 	return results.map((row) => ({ ...row, unread: row.unread === 1 }));
 }

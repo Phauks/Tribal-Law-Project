@@ -251,8 +251,8 @@ describe('what the Worker sends to the site first', () => {
 		expect(list.seen).toEqual([]);
 	});
 
-	it('never serves the Worker’s private data files, such as the list of every copy', async () => {
-		for (const path of ['/page-data/private/copies/17.json', '/page-data/private/essay-case-names.json']) {
+	it('never serves the Worker’s private data files, such as the list of every copy or the case pages as built', async () => {
+		for (const path of ['/page-data/private/copies/17.json', '/page-data/private/essay-case-names.json', '/page-data/cases/17.json', '/page-data/collections/3.json']) {
 			const answer = await ask(path);
 			expect(answer.response.status).toBe(404);
 			expect(answer.seen).toEqual([]);
