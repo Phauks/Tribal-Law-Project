@@ -356,7 +356,8 @@ function groupOf(copy: PublicCopy, names: Map<string, string>): string {
 	if (copy.topic === 'nigc') return 'gaming-commission';
 	if (copy.topic === 'acknowledgment') return 'acknowledgment';
 	if (copy.topic === 'repatriation-notices') return repatriationGroup(copy);
-	if (copy.topic === 'congress') return congressGroup(copy);
+	// The Internet Archive's scans of committee documents join the same lists (scripts/law/internet_archive_volumes.py).
+	if (copy.topic === 'congress' || copy.topic === 'congressional-committees') return congressGroup(copy);
 	if (copy.topic === 'crs') return 'congressional-research-service';
 	if (copy.topic === 'solicitor-opinions') return 'solicitor-opinions';
 	if (copy.topic === 'oversight-reports') return 'oversight-reports';
