@@ -7,17 +7,27 @@ permissions: {}
 jobs:
   list:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Ask twice with curl, seven seconds apart
+      - name: Read the rules and the filters, seven seconds apart
         run: |
-          for address in "https://www.loc.gov/collections/code-of-federal-regulations/?q=Indians&c=100&fo=json" "https://www.loc.gov/collections/chronicling-america/?q=Cherokee+Nation+official+newspaper&c=5&fo=json"; do
-            curl -sSL -m 60 -o body -w "STATUS %{http_code} %{size_download}\n" "$address"
-            python3 -c "
-          import json
+          cat > show.py <<'P'
+          import json, sys
           try:
-              d = json.load(open('body')); print('TOTAL', d.get('pagination', {}).get('of'))
-              for r in d.get('results', []): print('ROW', json.dumps([r.get('id'), r.get('title'), r.get('date'), [x.get('pdf') for x in r.get('resources', [])]]))
-          except Exception as error: print('NOT JSON', error)"
-            sleep 7
-          done
+              d = json.load(open('body'))
+          except Exception as error:
+              print('NOT JSON', error); sys.exit()
+          print('TOTAL', d.get('pagination', {}).get('of'))
+          for facet in d.get('facets') or []:
+              print('FACET', facet.get('type'), json.dumps([(x.get('title'), x.get('count')) for x in (facet.get('filters') or [])[:45]]))
+          for record in (d.get('results') or [])[:2]:
+              print('FULL', json.dumps(record)[:3000])
+          P
+          curl -sS -m 60 https://www.loc.gov/robots.txt | sed 's/^/ROBOTS /'
+          ask() { sleep 7; echo "ASK $1"; curl -sSL -m 90 -o body -w "STATUS %{http_code} %{size_download}\n" "$1"; python3 show.py; }
+          base=https://www.loc.gov/collections
+          ask "$base/code-of-federal-regulations/?q=%2225+C.F.R.%22&dates=1938/1969&c=25&fo=json"
+          ask "$base/code-of-federal-regulations/?q=%2225+C.F.R.%22&dates=1970/1996&c=25&fo=json"
+          ask "$base/code-of-federal-regulations/?c=25&dates=1938&fo=json"
+          ask "$base/chronicling-america/?c=25&fo=json&at=facets,pagination"
+          ask "$base/directory-of-us-newspapers-in-american-libraries/?q=indians+of+north+america+newspapers&c=25&fo=json"
