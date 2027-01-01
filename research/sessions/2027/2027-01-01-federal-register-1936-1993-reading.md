@@ -14,7 +14,7 @@ tools:
 purpose: 'Give the 1936-1993 Federal Register records titles, authors, topics and nations read from the whole document, take down the records that describe a neighbor''s paper, and write records for the Native notices the first cut joined to a neighbor or left without one.'
 queries: []
 sources_added: []
-limits: 'Every record is Unverified. Titles, authors and kinds come from a model''s reading of the scan''s text, which has reading errors; no person has compared them with the printed pages. The 276 longest documents (over 400,000 bytes of text) have not been read, and neither have 32 more that the second cut found. Nations are linked only where a name fits one profile.'
+limits: 'Every record is Unverified. Titles, authors and kinds come from a model''s reading of the scan''s text, which has reading errors; no person has compared them with the printed pages. 261 records, nearly all over 400,000 bytes of text, have not been read, and neither have 31 long documents that only the second cut found. Nations are linked only where a name fits one profile.'
 ---
 
 # Reading the Federal Register documents of 1936-1993: session notes
@@ -37,3 +37,12 @@ Each document was read whole and its answer kept in `research/acquisition/federa
 ## Where the records stand
 
 12,405 records come from these issues: 7,281 about Native people or nations, 4,229 that affect them, 626 that the reading says name them in passing, do not concern them, or could not settle, and 269 not read. 3,586 link at least one nation, and 11,248 have a topic. The 626 stay up until someone looks at them, because the scan's text names Indians or tribes and a model's answer alone does not take a record down. 72 records, nearly all of them unread, still have no title.
+
+## Settling the unclear records
+
+Later on Jan. 1, 2027, a script and a second reading settled some of the records that the first reading left open.
+
+- 109 more records were taken down. For 80, the only matches in the text are place names, species, survey lines or the name of a housing office. Two models read 23 others whole, and both found no Native people in them or only a passing name. Another is a coal price schedule whose Native matches are all names of mines, companies and places. Another is a list of surplus federal buildings. The last 4 are several papers cut as one, and the Native notice in each already has its own file and record.
+- 8 records have new titles, topics and nations. In 5 of them the second reading found that the paper is about or affects Native people after all. The other 3 are long documents read whole for the first time.
+
+There are now 12,307 records: 7,292 about Native people or nations, 4,235 that affect them, 519 still unclear, and 261 not read. 3,600 link at least one nation, and 11,081 have a topic.
