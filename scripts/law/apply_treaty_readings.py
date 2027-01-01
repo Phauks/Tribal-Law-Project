@@ -12,6 +12,11 @@ This does four things:
   removal goes into research/jurisdiction/corrections.json, for scripts/jurisdiction/correct_facts.py.
 - A nation profile gains a treaty that names it, or the band it is today, as a party (A_PARTY). These go into the batch
   research/jurisdiction/treaty-readings.json, for scripts/jurisdiction/apply.py.
+- A nation profile also gains a treaty when two things agree: the reading matches the nation to a party, and the
+  successor list of the Oklahoma State University Tribal Treaties Database names it
+  (research/raw/2026-11-23/treaty-successor-lists.json). A match the reader was less sure of goes in at low confidence,
+  and DOUBTED holds the matches the reader's own words speak against.
+- Two profiles that gave the wrong party for the Treaty of Point Elliott now say how the nation was covered (REWORDED).
 
 The readings disagree with other links too. Those rest on which nations descend from a historic one, which the
 treaties do not settle, so they stay in the readings for a person to decide. Running this twice changes nothing.
@@ -32,6 +37,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 READINGS = ROOT / "research/treaty-readings/2026-12-23-readings.jsonl"
 CORRECTIONS = ROOT / "research/jurisdiction/corrections.json"
+TREATIES = ROOT / "research/raw/2026-11-23/treaties.json"
+SUCCESSORS = ROOT / "research/raw/2026-11-23/treaty-successor-lists.json"
 BATCH = ROOT / "research/jurisdiction/treaty-readings.json"
 READER = "An AI reader who read the whole treaty on Dec. 23, 2026"
 
@@ -53,6 +60,41 @@ NOT_A_PARTY = {
         "The delegates acted for the Tonawanda Band alone, and the money and land are for that band.",
     ("treaty-with-the-oneida-1838", "oneida-indian-nation"):
         "The parties are the First Christian and Orchard parties of the Oneida living at Green Bay, today the Oneida Nation in Wisconsin.",
+    ("treaty-with-the-piankashaw-1815", "miami-tribe-of-oklahoma"):
+        "The only party is the Piankashaw, whose people joined the Confederated Peoria in the treaty of May 30, 1854, today the Peoria Tribe of Indians of Oklahoma.",
+}
+
+POINT_ELLIOTT = "treaty-with-the-dwamish-suquamish-etc-1855"
+
+# Links whose treaty is right and whose stated party is wrong: the party and the note that replace them.
+REWORDED = {
+    (POINT_ELLIOTT, "nooksack-indian-tribe"): (
+        "Lummi and other tribes",
+        "The treaty doesn't name the Nooksack. A federal court found that the United States meant to include them and that its secretary "
+        "counted 256 Nooksack at the treaty camp, and the court upheld their fishing rights under article 5 (united-states-v-washington-1978-w-d-wash, 459 F. Supp. 1020, findings 261 to 263 "
+        "and conclusion 52). In 1955 the Indian Claims Commission decided, on a claim for land, that the Nooksack were not a party "
+        "(nooksack-tribe-of-indians-v-united-states-3-ind-cl-comm-492). The Noo-wha-ha named in the treaty were another people, of the Skagit and Samish country.",
+    ),
+    (POINT_ELLIOTT, "samish-indian-nation"): (
+        "Lummi and other tribes",
+        "The treaty doesn't name the Samish. In 1979 a federal court found that the Samish of 1855 were a party: they were assigned to the Lummi signer "
+        "Chow-its-hoot, who signed for the Lummi and the other northern bands (united-states-v-washington-1979, 476 F. Supp. 1101, finding 22). The same court "
+        "found that the Samish organization before it did not descend from a signatory tribe (finding 29). The Sam-ahmish named in the treaty are the Sammamish, another people.",
+    ),
+}
+
+# The same mistake in the Nooksack profile's earliest record of recognition.
+RECOGNITION_NOTE = (
+    "The treaty names the Noo-wha-ah; the nation's profile links it to the treaty by name, and the link has not yet been checked against a second source.",
+    "The treaty doesn't name the Nooksack; a federal court found that the United States meant to include them (united-states-v-washington-1978-w-d-wash, 459 F. Supp. 1020, finding 261).",
+)
+
+# Matches the successor list supports and the reading speaks against, with what the reader saw.
+DOUBTED = {
+    ("treaty-with-the-shawnee-etc-1832", "delaware-nation"): "The text doesn't name the bands that went to Texas and Anadarko.",
+    ("treaty-with-the-kickapoo-1819-aug-30", "kickapoo-traditional-tribe-of-texas"): "The party is the Kickapoo of the Vermilion, a separate band that mainly joined the Kickapoo Tribe in Kansas.",
+    ("treaty-with-the-kickapoo-of-the-vermilion-1820", "kickapoo-traditional-tribe-of-texas"): "The party is the Kickapoo of the Vermilion, a separate band that mainly joined the Kickapoo Tribe in Kansas.",
+    ("treaty-with-the-new-york-indians-1838", "onondaga-nation"): "One man signed for Onondagas living on the Seneca reservations. The people at Onondaga did not sign.",
 }
 
 # Records whose title or year follows a later act or a printed heading: the year to replace, the day signed and a note.
@@ -165,6 +207,59 @@ def additions(readings: dict[str, dict], corrections: list[dict]) -> list[dict]:
     return result
 
 
+def rewordings() -> list[dict]:
+    found = []
+    for (key, nation), (signatory, note) in REWORDED.items():
+        for fact in profile(nation).get("treaties") or []:
+            if treaty_key(fact) == key and fact["signatory"] != signatory:
+                after = {**fact, "signatory": signatory, "note": f"{note} No person has checked this."}
+                found.append({"profiles": [nation], "key": "treaties", "before": fact, "after": after, "reason": f"{READER} found that the treaty names neither the Nooksack nor the Samish. Court opinions say how each was covered."})
+    named, covered = RECOGNITION_NOTE
+    for fact in profile("nooksack-indian-tribe").get("recognition") or []:
+        if named in (fact.get("note") or ""):
+            found.append({"profiles": ["nooksack-indian-tribe"], "key": "recognition", "before": fact, "after": {**fact, "note": fact["note"].replace(named, covered)}, "reason": f"{READER} found that the treaty doesn't name the Nooksack."})
+    return found
+
+
+def address(fact: dict) -> str:
+    return fact["kappler"]["link"].rsplit("/", 1)[1]
+
+
+def supported_by_list(readings: dict[str, dict]) -> list[dict]:
+    """Parties the reading and the database's successor list both match to a nation whose profile lacks the treaty."""
+    successors = json.loads(SUCCESSORS.read_text(encoding="utf-8"))["treaties"]
+    treaties = {treaty["treaty_key"]: treaty for treaty in json.loads(TREATIES.read_text(encoding="utf-8"))["treaties"]}
+    listed: dict[str, set[str]] = {}
+    result = []
+    for key, reading in readings.items():
+        path = ROOT / "content/sources" / key[0] / f"{key}.yaml"
+        match = re.search(r"treaties\.okstate\.edu/treaties/([a-z0-9-]+)", path.read_text(encoding="utf-8")) if path.exists() else None
+        if not match or match[1] not in successors:
+            continue
+        treaty = treaties[match[1]]
+        for nation in successors[match[1]].get("successor_roster_ids") or []:
+            parties = [party for party in reading["parties"] if nation in party["ids"] and party["confidence"] in ("high", "medium")]
+            if not parties or (key, nation) in DOUBTED or (key, nation) in A_PARTY or (key, nation) in NOT_A_PARTY:
+                continue
+            if nation not in listed:
+                listed[nation] = {address(fact) for fact in profile(nation).get("treaties") or []}
+            if treaty["treaty_key"] in listed[nation]:
+                continue
+            sure = any(party["confidence"] == "high" for party in parties)
+            notes = " ".join(dict.fromkeys(re.sub(r"\s*\((?:this is )?general knowledge(?:, not in the text)?\)|; this is general knowledge, not in the text|\s*General knowledge\.", "", party["note"]).strip() for party in parties if party.get("note")))
+            header = f'; Kappler header "{treaty["kappler_header"]}"' if treaty.get("kappler_header") else ""
+            result.append({"profile": nation, "key": "treaties", "fact": {
+                "title": treaty["title"], "signed": treaty["date_signed"], "statutes_at_large": treaty["statutes_at_large"],
+                "kappler": {"volume": treaty["kappler_volume"], "page": treaty["kappler_page"], "link": treaty["osu_url"]},
+                "signatory": "; ".join(dict.fromkeys(party["named_as"] for party in parties)),
+                "source": "kappler-indian-affairs-laws-and-treaties-vol-2-1904",
+                "confidence": "medium" if sure else "low", "verification": "inferred",
+                "locator": f"p. {treaty['kappler_page']} ({treaty['title']}{header})",
+                "note": " ".join(filter(None, [f"{READER} matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it.", notes, "No person has checked the match."])),
+            }})
+    return result
+
+
 def main() -> None:
     readings = {}
     for line in READINGS.read_text(encoding="utf-8").splitlines():
@@ -173,13 +268,13 @@ def main() -> None:
     print(f"{add_dates(readings)} records given a full date")
     print(f"{add_notes()} records given a note")
     corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
-    new = [entry for entry in removals() if entry not in corrections]
+    new = [entry for entry in removals() + rewordings() if entry not in corrections]
     if new:
         CORRECTIONS.write_text(json.dumps(corrections + new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{len(new)} removals added to {CORRECTIONS.relative_to(ROOT)}")
+    print(f"{len(new)} corrections added to {CORRECTIONS.relative_to(ROOT)}")
     batch = json.loads(BATCH.read_text(encoding="utf-8")) if BATCH.exists() else {"session": "2026-12-23-records-against-sources", "facts": [], "searches": []}
-    known = {(treaty_key(entry["fact"]), entry["profile"]) for entry in batch["facts"]}
-    added = [entry for entry in additions(readings, corrections + new) if (treaty_key(entry["fact"]), entry["profile"]) not in known]
+    known = {(address(entry["fact"]), entry["profile"]) for entry in batch["facts"]}
+    added = [entry for entry in additions(readings, corrections + new) + supported_by_list(readings) if (address(entry["fact"]), entry["profile"]) not in known]
     if added:
         batch["facts"] += added
         BATCH.write_text(json.dumps(batch, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
