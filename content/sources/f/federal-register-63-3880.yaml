@@ -2,11 +2,13 @@ key: federal-register-63-3880
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Project” and filed in the office o f the Federal [Public Land Order 3005 ] [846262] Power Commission on September 30, 1926: T.42N..R.13E'
+  title: Restoration of Lands to Tribal Ownership; Partial Revocation of Certain Departmental Orders, North Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '28'
   page: 3655-3656
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 63-3880
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1963-04-13/pdf/FR-1963-04-13.pdf
@@ -36,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - three-affiliated-tribes-of-the-fort-berthold-reservation
+topics:
+- reservations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Project” and filed in the office o f the Federal [Public Land Order 3005 ] [846262] Power Commission on September 30, 1926: T.42N..R.13E, 28 Fed. Reg. 3655 (Apr. 13, 1963). Cut from the day''s issue on GovInfo (FR-1963-04-13, pages 49-50 of the scan), kept because it is about Indians or tribes (heading: Sec.27,SW%SE)4. CALIFORNIA Restoration of Lands to Tribal Owner­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Restoration of Lands to Tribal Ownership; Partial Revocation of Certain Departmental Orders, North Dakota, 28 Fed. Reg. 3655 (Apr. 13, 1963). Cut from the day''s issue on GovInfo (FR-1963-04-13, pages 49-50 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

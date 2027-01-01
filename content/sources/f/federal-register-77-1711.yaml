@@ -2,11 +2,13 @@ key: federal-register-77-1711
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 1 8 . 1977 HOUSING AND URBAN DEVELOPMENT Office of Assistant Secretary
+  title: Equal Employment Opportunity, 41 CFR Parts 60-1, 60-2, 60-30
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 3433-3467
+  author:
+  - literal: U.S. Department of Labor, Office of Federal Contract Compliance Programs
   number: FR Doc. 77-1711
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-01-18/pdf/FR-1977-01-18.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- voting-and-civil-rights
+subjects:
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 1 8 . 1977 HOUSING AND URBAN DEVELOPMENT Office of Assistant Secretary, 42 Fed. Reg. 3433 (Jan. 18, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-18, pages 111-145 of the scan), kept because it is about Indians or tribes (names Indians or tribes 42 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Equal Employment Opportunity, 41 CFR Parts 60-1, 60-2, 60-30, 42 Fed. Reg. 3433 (Jan. 18, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-18, pages 111-145 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

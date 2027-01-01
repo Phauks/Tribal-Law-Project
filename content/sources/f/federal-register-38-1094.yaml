@@ -2,11 +2,13 @@ key: federal-register-38-1094
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Execu tiv e Order
+  title: Transfer of Jurisdiction Over Certain Lands from the Secretary of Agriculture to the Secretary of the Interior
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '3'
   page: 903-910
+  author:
+  - literal: The White House
   number: FR Doc. 38-1094
   URL: https://www.govinfo.gov/content/pkg/FR-1938-04-19/pdf/FR-1938-04-19.pdf
   issued:
@@ -35,13 +37,34 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- seminole-tribe-of-florida
+- the-seminole-nation-of-oklahoma
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- oglala-sioux-tribe
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- cheyenne-and-arapaho-tribes
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+- lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+- stockbridge-munsee-community
+topics:
+- agency-organization
+- land-withdrawals
+subjects:
+- land
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Execu tiv e Order, 3 Fed. Reg. 903 (Apr. 19, 1938). Cut from the day''s issue on GovInfo (FR-1938-04-19, pages 1-8 of the scan), kept because it is about Indians or tribes (heading: ing Indian Reservations, have been, or are in the process of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Transfer of Jurisdiction Over Certain Lands from the Secretary of Agriculture to the Secretary of the Interior, 3 Fed. Reg. 903 (Apr. 19, 1938). Cut from the day''s issue on GovInfo (FR-1938-04-19, pages 1-8 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

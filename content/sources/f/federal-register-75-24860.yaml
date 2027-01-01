@@ -2,13 +2,13 @@ key: federal-register-75-24860
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Lake County_________ Do. Mellette County_____ Do. Roosevelt County___ Do. Shannon County.___ -Do. Rosebud County___ - Do. Washabaugh County. Do. DEPARTMENT OF HEALTH, Valley County______ Do. Utah: EDUCATION, AND WELFARE Nebraska: Carbon County______ Spanish'
+  title: States and Political Subdivisions Covered Under Title III of the Voting Rights Act Amendment of 1975
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: '43045'
   author:
-  - literal: U.S. Department of Health
+  - literal: U.S. Department of Commerce, Bureau of the Census
   number: FR Doc. 75-24860
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-09-18/pdf/FR-1975-09-18.pdf
@@ -39,13 +39,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- voting-and-civil-rights
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Lake County_________ Do. Mellette County_____ Do. Roosevelt County___ Do. Shannon County.___ -Do. Rosebud County___ - Do. Washabaugh County. Do. DEPARTMENT OF HEALTH, Valley County______ Do. Utah: EDUCATION, AND WELFARE Nebraska: Carbon County______ Spanish, 40 Fed. Reg. 43,045 (Sept. 18, 1975). Cut from the day''s issue on GovInfo (FR-1975-09-18, pages 39-39 of the scan), kept because it is about Indians or tribes (heading: San Juan County American Indian.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: States and Political Subdivisions Covered Under Title III of the Voting Rights Act Amendment of 1975, 40 Fed. Reg. 43,045 (Sept. 18, 1975). Cut from the day''s issue on GovInfo (FR-1975-09-18, pages 39-39 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

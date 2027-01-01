@@ -2,11 +2,13 @@ key: federal-register-74-12554
 kind: federal-register-notice
 citation:
   type: legislation
-  title: N A TIO N AL ADVISORY COUNCIL ON INDIAN EDUCA TIO N Meeting
+  title: Meeting, National Advisory Council on Indian Education (Full Council)
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '39'
   page: 19249-19250
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 74-12554
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1974-05-31/pdf/FR-1974-05-31.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: N A TIO N AL ADVISORY COUNCIL ON INDIAN EDUCA TIO N Meeting, 39 Fed. Reg. 19,249 (May 31, 1974). Cut from the day''s issue on GovInfo (FR-1974-05-31, pages 55-56 of the scan), kept because it is about Indians or tribes (heading: INDIAN ED U CA TIO N). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Meeting, National Advisory Council on Indian Education (Full Council), 39 Fed. Reg. 19,249 (May 31, 1974). Cut from the day''s issue on GovInfo (FR-1974-05-31, pages 55-56 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

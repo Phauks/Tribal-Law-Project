@@ -2,11 +2,13 @@ key: federal-register-73-2194
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'SAM UEL RIGGS SHEPPERD 1955, the following changes have taken River Pima-Maricopa Indian Community place in my financial interests during the Liquor Ordinances shall be deemed quilty of Statement of Changes in Financial an offense and upon conviction thereof shall past 6 months: Interests be sentenc'
+  title: Salt River Pima-Maricopa Indian Reservation, Ariz., Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: 3415-3416
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 73-2194
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1973-02-06/pdf/FR-1973-02-06.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+topics:
+- liquor
+subjects:
+- jurisdiction
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: SAM UEL RIGGS SHEPPERD 1955, the following changes have taken River Pima-Maricopa Indian Community place in my financial interests during the Liquor Ordinances shall be deemed quilty of Statement of Changes in Financial an offense and upon conviction thereof shall past 6 months: Interests be sentenc, 38 Fed. Reg. 3415 (Feb. 6, 1973). Cut from the day''s issue on GovInfo (FR-1973-02-06, pages 37-38 of the scan), kept because it is about Indians or tribes (heading: SAM UEL RIGGS SHEPPERD 1955, the following changes have taken River Pima-Maricop). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Salt River Pima-Maricopa Indian Reservation, Ariz., Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants, 38 Fed. Reg. 3415 (Feb. 6, 1973). Cut from the day''s issue on GovInfo (FR-1973-02-06, pages 37-38 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

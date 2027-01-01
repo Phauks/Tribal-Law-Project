@@ -2,11 +2,13 @@ key: federal-register-77-26996
 kind: federal-register-notice
 citation:
   type: legislation
-  title: In FR Doc. 77-24147 appearing as Part HIat page 42519 in the issue for ing corrections should be made. 1. On Page 42521, second column, line 19, the word, “modification” , should
+  title: Training Requirements, Law and Order on Indian Reservations, 25 C.F.R. Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 46516-46518
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 77-26996
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-09-16/pdf/FR-1977-09-16.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- law-enforcement
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: In FR Doc. 77-24147 appearing as Part HIat page 42519 in the issue for ing corrections should be made. 1. On Page 42521, second column, line 19, the word, “modification” , should, 42 Fed. Reg. 46,516 (Sept. 16, 1977). Cut from the day''s issue on GovInfo (FR-1977-09-16, pages 24-26 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Training Requirements, Law and Order on Indian Reservations, 25 C.F.R. Part 11, 42 Fed. Reg. 46,516 (Sept. 16, 1977). Cut from the day''s issue on GovInfo (FR-1977-09-16, pages 24-26 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

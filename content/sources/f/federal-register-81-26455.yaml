@@ -2,11 +2,13 @@ key: federal-register-81-26455
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Extension )] Northern Indiana Public Service Co. (Bailly Generating Station, Nuclear-1), Suspending Proceedings
+  title: Northern Indiana Public Service Co. (Bailly Generating Station, Nuclear-1), Suspending Proceedings
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: '45228'
+  author:
+  - literal: Atomic Safety and Licensing Board
   number: FR Doc. 81-26455
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-09-10/pdf/FR-1981-09-10.pdf
@@ -40,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Extension )] Northern Indiana Public Service Co. (Bailly Generating Station, Nuclear-1), Suspending Proceedings, 46 Fed. Reg. 45,228 (Sept. 10, 1981). Cut from the day''s issue on GovInfo (FR-1981-09-10, pages 128-128 of the scan), kept because it is about Indians or tribes (heading: Indian Public Service Company’s). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Northern Indiana Public Service Co. (Bailly Generating Station, Nuclear-1), Suspending Proceedings, 46 Fed. Reg. 45,228 (Sept. 10, 1981). Cut from the day''s issue on GovInfo (FR-1981-09-10, pages 128-128 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

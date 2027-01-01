@@ -2,11 +2,13 @@ key: federal-register-91-11478
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Agricultural Marketing Service
+  title: Regulations Governing Submittal of Proposed Hydropower License Conditions and Other Matters; Final Rule, 18 C.F.R. Parts 4, 16, 375, and 380
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 23104-23157
+  author:
+  - literal: U.S. Department of Energy, Federal Energy Regulatory Commission
   number: FR Doc. 91-11478
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-05-20/pdf/FR-1991-05-20.pdf
@@ -37,13 +39,28 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians
+- klamath-tribes
+- mississippi-band-of-choctaw-indians
+- pueblo-of-nambe
+- nez-perce-tribe
+- tulalip-tribes-of-washington
+topics:
+- environmental-review
+- fisheries
+- water-and-irrigation
+- tribal-government
+subjects:
+- environment
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Agricultural Marketing Service, 56 Fed. Reg. 23,104 (May 20, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-20, pages 114-167 of the scan), kept because it is about Indians or tribes (names Indians or tribes 547 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Regulations Governing Submittal of Proposed Hydropower License Conditions and Other Matters; Final Rule, 18 C.F.R. Parts 4, 16, 375, and 380, 56 Fed. Reg. 23,104 (May 20, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-20, pages 114-167 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

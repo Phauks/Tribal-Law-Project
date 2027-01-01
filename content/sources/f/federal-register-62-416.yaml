@@ -2,11 +2,13 @@ key: federal-register-62-416
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'notice is hereby given th at all title source 8:47 a.m.j tion: Director, Division of Licensing and documents and land records pertaining Regulation. to trust or restricted Indian-owned lands Dated at Germantown, Md., this 8th on the Southern Ute Indian Reservation ATOMIC ENERGY COMMISSION day of Jan'
+  title: Southern Ute and Ute Mountain Land Records, Transfer to Gallup Area Office
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '27'
   page: '430'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 62-416
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1962-01-13/pdf/FR-1962-01-13.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: notice is hereby given th at all title source 8:47 a.m.j tion: Director, Division of Licensing and documents and land records pertaining Regulation. to trust or restricted Indian-owned lands Dated at Germantown, Md., this 8th on the Southern Ute Indian Reservation ATOMIC ENERGY COMMISSION day of Jan, 27 Fed. Reg. 430 (Jan. 13, 1962). Cut from the day''s issue on GovInfo (FR-1962-01-13, pages 56-56 of the scan), kept because it is about Indians or tribes (heading: to trust or restricted Indian-owned lands Dated at Germantown, Md., this 8th). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Southern Ute and Ute Mountain Land Records, Transfer to Gallup Area Office, 27 Fed. Reg. 430 (Jan. 13, 1962). Cut from the day''s issue on GovInfo (FR-1962-01-13, pages 56-56 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

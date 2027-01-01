@@ -2,11 +2,13 @@ key: federal-register-75-17355
 kind: federal-register-notice
 citation:
   type: legislation
-  title: WASHINGTON, D.C. Volume 4 0 ■ Number 129 THE INTERIOR Office of the Secretary EMPLOYEE
+  title: Employee Responsibilities and Conduct, 43 C.F.R. Part 20
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 28286-28301
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 75-17355
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1975-07-03/pdf/FR-1975-07-03.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: WASHINGTON, D.C. Volume 4 0 ■ Number 129 THE INTERIOR Office of the Secretary EMPLOYEE, 40 Fed. Reg. 28,286 (July 3, 1975). Cut from the day''s issue on GovInfo (FR-1975-07-03, pages 180-195 of the scan), kept because it is about Indians or tribes (names Indians or tribes 38 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Employee Responsibilities and Conduct, 43 C.F.R. Part 20, 40 Fed. Reg. 28,286 (July 3, 1975). Cut from the day''s issue on GovInfo (FR-1975-07-03, pages 180-195 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

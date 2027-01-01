@@ -2,13 +2,13 @@ key: federal-register-80-6925
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Abandoned Mine Land Reclamation Program r DEPARTMENT OF THE INTERIOR Office of Surface Mining Reclamation and Enforcement
+  title: Final Guidelines for Abandoned Mine Land Reclamation Programs and Projects
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 14807-14819
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
   number: FR Doc. 80-6925
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-03-06/pdf/FR-1980-03-06.pdf
@@ -38,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+- environmental-review
+- water-and-irrigation
+subjects:
+- environment
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Abandoned Mine Land Reclamation Program r DEPARTMENT OF THE INTERIOR Office of Surface Mining Reclamation and Enforcement, 45 Fed. Reg. 14,807 (Mar. 6, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-06, pages 267-279 of the scan), kept because it is about Indians or tribes (names Indians or tribes 32 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Final Guidelines for Abandoned Mine Land Reclamation Programs and Projects, 45 Fed. Reg. 14,807 (Mar. 6, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-06, pages 267-279 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

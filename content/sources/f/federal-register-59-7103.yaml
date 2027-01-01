@@ -2,7 +2,7 @@ key: federal-register-59-7103
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LEASING OF ALLOTTED LANDS FOR
+  title: Leasing of Allotted Lands for Mining and Restricted Lands of Five Civilized Tribes, Oklahoma, Relinquishment of Supervision, 25 C.F.R. Parts 172 and 174
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '24'
@@ -36,13 +36,24 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+topics:
+- mining
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LEASING OF ALLOTTED LANDS FOR, 24 Fed. Reg. 6954 (Aug. 27, 1959). Cut from the day''s issue on GovInfo (FR-1959-08-27, pages 14-14 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Leasing of Allotted Lands for Mining and Restricted Lands of Five Civilized Tribes, Oklahoma, Relinquishment of Supervision, 25 C.F.R. Parts 172 and 174, 24 Fed. Reg. 6954 (Aug. 27, 1959). Cut from the day''s issue on GovInfo (FR-1959-08-27, pages 14-14 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

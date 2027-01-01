@@ -2,11 +2,13 @@ key: federal-register-62-12348
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'PART 6— EXCEPTIONS FROM THE COMPETITIVE SERVICE Part 6 is revised to read as follows: Sec. 6.1 Method of filling excepted positions'
+  title: Exceptions from the Competitive Service, 5 C.F.R. Part 6
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '27'
   page: 12313-12332
+  author:
+  - literal: U.S. Civil Service Commission
   number: FR Doc. 62-12348
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1962-12-13/pdf/FR-1962-12-13.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 6— EXCEPTIONS FROM THE COMPETITIVE SERVICE Part 6 is revised to read as follows: Sec. 6.1 Method of filling excepted positions, 27 Fed. Reg. 12,313 (Dec. 13, 1962). Cut from the day''s issue on GovInfo (FR-1962-12-13, pages 3-22 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Exceptions from the Competitive Service, 5 C.F.R. Part 6, 27 Fed. Reg. 12,313 (Dec. 13, 1962). Cut from the day''s issue on GovInfo (FR-1962-12-13, pages 3-22 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

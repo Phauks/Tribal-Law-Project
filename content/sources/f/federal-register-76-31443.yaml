@@ -2,11 +2,13 @@ key: federal-register-76-31443
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 1914— COMMUN ITIES ELIGIBLE
+  title: Minimum Standards for Police and Detention Programs, 25 C.F.R. Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 47232-47235
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 76-31443
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1976-10-28/pdf/FR-1976-10-28.pdf
@@ -34,13 +36,25 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- miccosukee-tribe-of-indians
+- pueblo-of-laguna
+- metlakatla-indian-community-annette-island-reserve
+- puyallup-tribe-of-the-puyallup-reservation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- turtle-mountain-band-of-chippewa-indians-of-north-dakota
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+topics:
+- law-enforcement
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 1914— COMMUN ITIES ELIGIBLE, 41 Fed. Reg. 47,232 (Oct. 28, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-28, pages 42-45 of the scan), kept because it is about Indians or tribes (names Indians or tribes 42 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Minimum Standards for Police and Detention Programs, 25 C.F.R. Part 11, 41 Fed. Reg. 47,232 (Oct. 28, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-28, pages 42-45 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

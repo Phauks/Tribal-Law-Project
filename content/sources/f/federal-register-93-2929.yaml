@@ -2,13 +2,13 @@ key: federal-register-93-2929
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Completion of inventory of Native American Human Remains from Navajo County, AZ, In the Possession of the California Department of Parks and Recreation
+  title: Completion of Inventory of Native American Human Remains From Navajo County, AZ, In the Possession of the California Department of Parks and Recreation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 7574-7575
   author:
-  - literal: U.S. Department of Parks
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 93-2929
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-02-08/pdf/FR-1993-02-08.pdf
@@ -41,13 +41,17 @@ jurisdictions:
 - level: federal
 tribes:
 - hopi-tribe-of-arizona
+topics:
+- graves-and-remains
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Completion of inventory of Native American Human Remains from Navajo County, AZ, In the Possession of the California Department of Parks and Recreation, 58 Fed. Reg. 7574 (Feb. 8, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-08, pages 108-109 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Completion of Inventory of Native American Human Remains From Navajo County, AZ, In the Possession of the California Department of Parks and Recreation, 58 Fed. Reg. 7574 (Feb. 8, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-08, pages 108-109 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

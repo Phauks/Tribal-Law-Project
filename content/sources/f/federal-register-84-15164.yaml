@@ -2,11 +2,13 @@ key: federal-register-84-15164
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 255, 256, 257, 258, 259, 260, 261, and 262 Indian Education Programs; Final Rule Office of Elementary and Secondary Education
+  title: Indian Education Programs, 34 CFR Parts 250-262
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 23758-23786
+  author:
+  - literal: U.S. Department of Education, Office of Elementary and Secondary Education
   number: FR Doc. 84-15164
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1984-06-07/pdf/FR-1984-06-07.pdf
@@ -37,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+subjects:
+- government
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 255, 256, 257, 258, 259, 260, 261, and 262 Indian Education Programs; Final Rule Office of Elementary and Secondary Education, 49 Fed. Reg. 23,758 (June 7, 1984). Cut from the day''s issue on GovInfo (FR-1984-06-07, pages 170-198 of the scan), kept because it is about Indians or tribes (heading: Indian Education Programs; Final Rule). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Education Programs, 34 CFR Parts 250-262, 49 Fed. Reg. 23,758 (June 7, 1984). Cut from the day''s issue on GovInfo (FR-1984-06-07, pages 170-198 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

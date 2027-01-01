@@ -2,11 +2,13 @@ key: federal-register-82-4327
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Veterans Administration — Continued Respondent burden Purpose Type SIC code Prog. Plan or Mgmt.......... Indvl/HH, IHE..... ............... 941 and 8 2 2 ..........................................„
+  title: Community Development Block Grants; Urban Development Action Grants, 24 CFR Part 570
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 7974-7995
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Community Planning and Development
   number: FR Doc. 82-4327
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-02-23/pdf/FR-1982-02-23.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Veterans Administration — Continued Respondent burden Purpose Type SIC code Prog. Plan or Mgmt.......... Indvl/HH, IHE..... ............... 941 and 8 2 2 ..........................................„, 47 Fed. Reg. 7974 (Feb. 23, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-23, pages 158-179 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Development Block Grants; Urban Development Action Grants, 24 CFR Part 570, 47 Fed. Reg. 7974 (Feb. 23, 1982). Cut from the day''s issue on GovInfo (FR-1982-02-23, pages 158-179 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

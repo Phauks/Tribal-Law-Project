@@ -2,13 +2,13 @@ key: federal-register-79-32320
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Heritage Conservation and Recreation Service Bureau of Indian Affairs Land and Water Conservation Fund Program; Availability of Task Force
+  title: Land and Water Conservation Fund Program; Availability of Task Force Report and Schedule of Workshops
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 60939-60943
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior, Heritage Conservation and Recreation Service and Bureau of Indian Affairs
   number: FR Doc. 79-32320
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-10-22/pdf/FR-1979-10-22.pdf
@@ -38,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- meetings
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Heritage Conservation and Recreation Service Bureau of Indian Affairs Land and Water Conservation Fund Program; Availability of Task Force, 44 Fed. Reg. 60,939 (Oct. 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-10-22, pages 209-213 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Land and Water Conservation Fund Program; Availability of Task Force Report and Schedule of Workshops, 44 Fed. Reg. 60,939 (Oct. 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-10-22, pages 209-213 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

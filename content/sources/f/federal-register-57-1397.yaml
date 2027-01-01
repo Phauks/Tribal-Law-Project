@@ -2,11 +2,13 @@ key: federal-register-57-1397
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'RULE MAKING A uthority : §§ 150.1 to 150.5 Issued under 41 Sta t. 409 and 45 Sta t. 210; 25 U. S. C. 385'
+  title: Reimbursement of Construction Costs, Ahtanum Unit, Wapato Indian Irrigation Project, Washington, 25 C.F.R. Part 150
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '22'
   page: '1088'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 57-1397
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1957-02-22/pdf/FR-1957-02-22.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: RULE MAKING A uthority : §§ 150.1 to 150.5 Issued under 41 Sta t. 409 and 45 Sta t. 210; 25 U. S. C. 385, 22 Fed. Reg. 1088 (Feb. 22, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-22, pages 10-10 of the scan), kept because it is about Indians or tribes (heading: Unit of the Wapato Indian Irrigation). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Reimbursement of Construction Costs, Ahtanum Unit, Wapato Indian Irrigation Project, Washington, 25 C.F.R. Part 150, 22 Fed. Reg. 1088 (Feb. 22, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-22, pages 10-10 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

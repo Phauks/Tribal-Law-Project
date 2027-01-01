@@ -2,11 +2,13 @@ key: federal-register-79-4692
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 6. That Lone Star Industries, Inc. is hereby notified that its failure to achieve final compliance by July 1, 1979, may result in a requirement to pay a noncompliance penalty under Section 120 of the Clean Air [6 5 6 0 -0 1 - M ]
+  title: Feed Grain Donations for the Navajo Indian Tribe in Arizona, New Mexico, and Utah
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 9407-9409
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
   number: FR Doc. 79-4692
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-02-13/pdf/FR-1979-02-13.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+topics:
+- appropriations-and-grants
+- grazing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 6. That Lone Star Industries, Inc. is hereby notified that its failure to achieve final compliance by July 1, 1979, may result in a requirement to pay a noncompliance penalty under Section 120 of the Clean Air [6 5 6 0 -0 1 - M ], 44 Fed. Reg. 9407 (Feb. 13, 1979). Cut from the day''s issue on GovInfo (FR-1979-02-13, pages 53-55 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Navajo Indian Tribe in Arizona, New Mexico, and Utah, 44 Fed. Reg. 9407 (Feb. 13, 1979). Cut from the day''s issue on GovInfo (FR-1979-02-13, pages 53-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

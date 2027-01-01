@@ -2,11 +2,13 @@ key: federal-register-58-695
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Standard samples and reference standards, schedule of weights and fees; descriptive list------ 615 Tariff Commission
+  title: Operation and Maintenance Charges, Crow Indian Irrigation Project, Montana
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '23'
   page: 614-615
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 58-695
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1958-01-30/pdf/FR-1958-01-30.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Standard samples and reference standards, schedule of weights and fees; descriptive list------ 615 Tariff Commission, 23 Fed. Reg. 614 (Jan. 30, 1958). Cut from the day''s issue on GovInfo (FR-1958-01-30, pages 2-3 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Operation and Maintenance Charges, Crow Indian Irrigation Project, Montana, 23 Fed. Reg. 614 (Jan. 30, 1958). Cut from the day''s issue on GovInfo (FR-1958-01-30, pages 2-3 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,13 +2,13 @@ key: federal-register-75-3759
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Proposed Consent Judgment in Action to Enjoin Discharge of Pollutants
+  title: Tribal Contracting Guidelines
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 6377-6379
   author:
-  - literal: U.S. Department of Justice
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 75-3759
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-02-11/pdf/FR-1975-02-11.pdf
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- tribal-government
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Proposed Consent Judgment in Action to Enjoin Discharge of Pollutants, 40 Fed. Reg. 6377 (Feb. 11, 1975). Cut from the day''s issue on GovInfo (FR-1975-02-11, pages 75-77 of the scan), kept because it is about Indians or tribes (names Indians or tribes 69 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Tribal Contracting Guidelines, 40 Fed. Reg. 6377 (Feb. 11, 1975). Cut from the day''s issue on GovInfo (FR-1975-02-11, pages 75-77 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

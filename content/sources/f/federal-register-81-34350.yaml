@@ -2,7 +2,7 @@ key: federal-register-81-34350
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Plan for Use and Distribution of Confederated Tribes of the Colville Reservation Judgment Funds in Dockets 181-C, 342-70 and 343-70 Before the United States Court of
+  title: Plan for Use and Distribution of Judgment Funds, Confederated Tribes of the Colville Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
@@ -38,13 +38,17 @@ jurisdictions:
 - level: federal
 tribes:
 - confederated-tribes-of-the-colville-reservation
+topics:
+- judgment-funds
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Plan for Use and Distribution of Confederated Tribes of the Colville Reservation Judgment Funds in Dockets 181-C, 342-70 and 343-70 Before the United States Court of, 46 Fed. Reg. 58,369 (Dec. 1, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-01, pages 107-107 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for Use and Distribution of Judgment Funds, Confederated Tribes of the Colville Reservation, 46 Fed. Reg. 58,369 (Dec. 1, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-01, pages 107-107 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

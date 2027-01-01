@@ -2,13 +2,13 @@ key: federal-register-68-5534
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 1 Filed as part of tlie original document. 1968 Bureau of Customs ARTIFICIAL GRAPES Classification
+  title: Ordinance Legalizing the Introduction, Sale or Possession of Intoxicants, Santa Ynez Reservation, Calif.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '33'
   page: 6989-6990
   author:
-  - literal: U.S. Department of the Treasury
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 68-5534
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1968-05-09/pdf/FR-1968-05-09.pdf
@@ -38,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- santa-ynez-band-of-chumash-mission-indians-of-the-santa-ynez-reservation
+topics:
+- liquor
+subjects:
+- jurisdiction
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 1 Filed as part of tlie original document. 1968 Bureau of Customs ARTIFICIAL GRAPES Classification, 33 Fed. Reg. 6989 (May 9, 1968). Cut from the day''s issue on GovInfo (FR-1968-05-09, pages 29-30 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ordinance Legalizing the Introduction, Sale or Possession of Intoxicants, Santa Ynez Reservation, Calif., 33 Fed. Reg. 6989 (May 9, 1968). Cut from the day''s issue on GovInfo (FR-1968-05-09, pages 29-30 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

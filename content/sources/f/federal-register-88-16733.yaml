@@ -2,7 +2,7 @@ key: federal-register-88-16733
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Cancellation of a Notice of Intent To Prepare an Environmental Impact Statement; Santa Ana Pueblo Indian Reservation (Near Bernalillo, NM) for the Albuquerque International
+  title: Cancellation of a Notice of Intent to Prepare an Environmental Impact Statement; Santa Ana Pueblo Indian Reservation, Albuquerque International Raceway
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pueblo-of-santa-ana
+topics:
+- environmental-review
+- land-sales-and-leases
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Cancellation of a Notice of Intent To Prepare an Environmental Impact Statement; Santa Ana Pueblo Indian Reservation (Near Bernalillo, NM) for the Albuquerque International, 53 Fed. Reg. 28,071 (July 26, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-26, pages 123-124 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Cancellation of a Notice of Intent to Prepare an Environmental Impact Statement; Santa Ana Pueblo Indian Reservation, Albuquerque International Raceway, 53 Fed. Reg. 28,071 (July 26, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-26, pages 123-124 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

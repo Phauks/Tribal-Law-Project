@@ -2,11 +2,13 @@ key: federal-register-65-2716
 kind: federal-register-notice
 citation:
   type: legislation
-  title: HHFA REGIONAL ADMINISTRATORS Delegation of Authority With Respect
+  title: Delegation of Authority With Respect to Advances for Public Works Planning, Third Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '30'
   page: '3565'
+  author:
+  - literal: Housing and Home Finance Agency
   number: FR Doc. 65-2716
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1965-03-17/pdf/FR-1965-03-17.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: HHFA REGIONAL ADMINISTRATORS Delegation of Authority With Respect, 30 Fed. Reg. 3565 (Mar. 17, 1965). Cut from the day''s issue on GovInfo (FR-1965-03-17, pages 61-61 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority With Respect to Advances for Public Works Planning, Third Program, 30 Fed. Reg. 3565 (Mar. 17, 1965). Cut from the day''s issue on GovInfo (FR-1965-03-17, pages 61-61 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

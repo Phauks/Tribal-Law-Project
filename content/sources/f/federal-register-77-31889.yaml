@@ -2,11 +2,13 @@ key: federal-register-77-31889
 kind: federal-register-notice
 citation:
   type: legislation
-  title: In the rulemaking action appearing be effective). Even for a source which below,1 EPA is proposing to amend its obtains a final PSD permit before March ments of Sections 160-169. EPA intends tion, as defined in new Section 169(2), APPROVAL and promulgation of before December 1,1978. This is the date
+  title: Approval and Promulgation of Implementation Plans, Prevention of Significant Air Quality Deterioration, 40 C.F.R. Part 52
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 57478-57488
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 77-31889
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-11-03/pdf/FR-1977-11-03.pdf
@@ -36,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- reservations
+subjects:
+- environment
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: In the rulemaking action appearing be effective). Even for a source which below,1 EPA is proposing to amend its obtains a final PSD permit before March ments of Sections 160-169. EPA intends tion, as defined in new Section 169(2), APPROVAL and promulgation of before December 1,1978. This is the date, 42 Fed. Reg. 57,478 (Nov. 3, 1977). Cut from the day''s issue on GovInfo (FR-1977-11-03, pages 44-54 of the scan), kept because it is about Indians or tribes (names Indians or tribes 29 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Approval and Promulgation of Implementation Plans, Prevention of Significant Air Quality Deterioration, 40 C.F.R. Part 52, 42 Fed. Reg. 57,478 (Nov. 3, 1977). Cut from the day''s issue on GovInfo (FR-1977-11-03, pages 44-54 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

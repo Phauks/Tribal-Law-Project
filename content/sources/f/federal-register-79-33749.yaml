@@ -2,11 +2,13 @@ key: federal-register-79-33749
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Disaster Assistance; Reorganization and Revision of Regulations; Proposed Rule FEDERAL EMERGENCY M ANAGEMENT AGENCY Disaster Assistance: Reorganization'
+  title: 'Disaster Assistance: Reorganization and Revision of Regulations, 44 C.F.R. Part 205'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 63056-63071
+  author:
+  - literal: Federal Emergency Management Agency
   number: FR Doc. 79-33749
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-11-01/pdf/FR-1979-11-01.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
+- roads-and-rights-of-way
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Disaster Assistance; Reorganization and Revision of Regulations; Proposed Rule FEDERAL EMERGENCY M ANAGEMENT AGENCY Disaster Assistance: Reorganization, 44 Fed. Reg. 63,056 (Nov. 1, 1979). Cut from the day''s issue on GovInfo (FR-1979-11-01, pages 154-169 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Disaster Assistance: Reorganization and Revision of Regulations, 44 C.F.R. Part 205, 44 Fed. Reg. 63,056 (Nov. 1, 1979). Cut from the day''s issue on GovInfo (FR-1979-11-01, pages 154-169 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

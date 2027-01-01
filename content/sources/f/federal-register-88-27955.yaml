@@ -2,7 +2,7 @@ key: federal-register-88-27955
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 222,241, 251,253, 254, 255, 256, 257, 258, 263, 298, 300,302, 307, 309,315, 324, 326,338,361, 366,367, 369, 370, 385,386, 387,388, 389, 390, 396, 538, 600,607,624,626,628,637,639,643
+  title: OMB Control Numbers, Various Parts of 34 C.F.R.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- information-collection
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 222,241, 251,253, 254, 255, 256, 257, 258, 263, 298, 300,302, 307, 309,315, 324, 326,338,361, 366,367, 369, 370, 385,386, 387,388, 389, 390, 396, 538, 600,607,624,626,628,637,639,643, 53 Fed. Reg. 49,141 (Dec. 6, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-06, pages 37-44 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: OMB Control Numbers, Various Parts of 34 C.F.R., 53 Fed. Reg. 49,141 (Dec. 6, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-06, pages 37-44 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
