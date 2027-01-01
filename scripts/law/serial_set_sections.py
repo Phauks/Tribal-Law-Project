@@ -30,7 +30,7 @@ from pathlib import Path
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 DATE = re.compile(rf"(?:{MONTHS})\s+\d{{1,2}}\s*(?:st|d|nd|rd|th)?\s*[,.]?\s*[1lI][789S][\dSlIO]{{2}}"
-                  rf"|\d{{1,2}}(?:st|d|nd|rd|th)?\s+(?:{MONTHS})[,.]?\s*[1lI][789S][\dSlIO]{{2}}", re.I)
+                  rf"|\d{{1,2}}(?:st|d|nd|rd|th)?\s+(?:{MONTHS})[,.]?\s*[1lI][789S][\dSlIO]{{2}}", re.IGNORECASE)
 GREETING = re.compile(r"^\W{0,3}(?:S[il1]r|SIR|Gentlemen|GENTLEMEN|(?:My\s)?[Dd]ear\s[Ss]ir|General|Governor|Major|Colonel|Captain|"
                       r"Friends\sand\s[Bb]rothers|Brothers)\s?[:;,.]")
 OPENING = re.compile(r"^(?:REPO\w{1,2}S?|LETTERS?|MEMORIAL|MESSAGE|STATEMENT|PETITION|RESOLUTIONS?|CORRESPONDENCE|TREATY|ARTICLES|"
@@ -39,8 +39,8 @@ OPENING = re.compile(r"^(?:REPO\w{1,2}S?|LETTERS?|MEMORIAL|MESSAGE|STATEMENT|PET
 NUMBER = re.compile(r"^\W{0,3}N[o0][.,*]?\s?(\d{1,3})\s?[.,]?\W*$")
 # The line above a date line belongs to the letter when it names an office ("Indian Agency, Santa Fe,"); when it names a
 # person ("To Levi Colbert, Chickasaw Chief.") it ends the letter before.
-OFFICE = re.compile(r"Department|Offi|Agency|Head-?\s?[Qq]uarters|Mission|School|House of Rep|Senate|Camp\b|Fort\b|Cantonment|REPORT|Report|Bureau", re.I)
-ADDRESSEE = re.compile(r"^(?:To|Hon|Col|Gen|Maj|Capt|Gov|Messrs|The)\b|Esq|Secretary|Commissioner|\bAgent\b|Superintendent|Governor|General\b", re.I)
+OFFICE = re.compile(r"Department|Offi|Agency|Head-?\s?[Qq]uarters|Mission|School|House of Rep|Senate|Camp\b|Fort\b|Cantonment|REPORT|Report|Bureau", re.IGNORECASE)
+ADDRESSEE = re.compile(r"^(?:To|Hon|Col|Gen|Maj|Capt|Gov|Messrs|The)\b|Esq|Secretary|Commissioner|\bAgent\b|Superintendent|Governor|General\b", re.IGNORECASE)
 WITNESS = re.compile(r"^(?:TESTIMONY OF|STATEMENT OF|Testimony of|Statement of)\b.{3,100}$|^.{4,90}\b(?:sworn|affirmed)(?: and examined)?\s?[.:,;]"
                      r"|^(?:\[?C[Hh][Aa][Pp]\.?|S[Ee][Cc]\.? 1\b|PART |Article |ARTICLE )")
 LONGEST = 60_000  # characters in one section before it is divided again

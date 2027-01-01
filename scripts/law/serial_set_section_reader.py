@@ -36,11 +36,16 @@ def marked(text: str, section: dict) -> str:
     return f"[section {section['section']}] [page {section['page']}]\n{body}\n[end of section {section['section']}]"
 
 
+FIELDS = {"opens", "continues", "title", "kind", "native", "nations", "people", "places", "topics"}
+
+
 def problem_with(answer: dict | None, text: str, group: list[dict]) -> str | None:
     """What is wrong with an answer: a section missing, or an entry whose copied opening words are another section's."""
     if not answer or [each.get("section") for each in answer.get("sections") or []] != [section["section"] for section in group]:
         return "the answer does not have every section once, in order"
     for each, section in zip(answer["sections"], group):
+        if missing := FIELDS - each.keys():
+            return f"section {section['section']} has no {', '.join(sorted(missing))}"
         body, opens = letters(text[section["start"]:section["start"] + 600]), letters(each.get("opens") or "")[:40]
         if len(opens) >= 12 and difflib.SequenceMatcher(None, opens, body[:len(opens) + 12]).ratio() < 0.6 and opens not in body:
             return f"the opening words given for section {section['section']} are not that section's"
