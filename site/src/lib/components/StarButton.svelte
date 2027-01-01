@@ -61,14 +61,15 @@
 
 {#if starrable}
 	<button
-		class="icon-button needs-scripts"
+		class="icon-button masthead-button needs-scripts"
 		type="button"
 		aria-pressed={pressed}
 		aria-label="Star this page"
 		title={pressed ? 'Starred. Press to remove the star' : 'Star this page'}
 		onclick={toggle}
 	>
-		<Star size={24} fill={pressed ? 'currentColor' : 'none'} />
+		<Star size={20} strokeWidth={1.75} fill={pressed ? 'currentColor' : 'none'} />
+		<span class="masthead-button-name" aria-hidden="true">Star this page</span>
 	</button>
 	<span class="visually-hidden" role="status">{message}</span>
 {/if}
