@@ -4,6 +4,7 @@ import { sources } from '#lib/server/content.ts';
 import { nationsCiting, orderNumber, orderPresident } from '#lib/server/law-facts.ts';
 import { isLawRecord, recordName } from '#lib/server/law-records.ts';
 import { formatSource } from '#lib/server/markdown.ts';
+import { signedOriginalLines } from '#lib/server/record-document.ts';
 import { mediaLabel, servedMediaTypes } from '#lib/public-copies.ts';
 
 vi.mock('virtual:source-citations', () => ({ sourceCitations: {} }));
@@ -49,6 +50,13 @@ describe('An executive order’s page', () => {
 	it('takes the President its record names over the one its date gives, where the record’s date is off', () => {
 		// The database dates Exec. Order No. 8358 to 1925 from a date in its text; Franklin D. Roosevelt signed it in 1940.
 		expect(orderPresident(sources().get('executive-order-8358')!)?.key).toBe('franklin-d-roosevelt');
+	});
+});
+
+describe('A treaty’s page', () => {
+	it('links the photographs of its signed original, and not when they are its own copy', () => {
+		expect(signedOriginalLines(sources().get('treaty-with-the-creeks-1790')!)).toEqual([expect.stringMatching(/^<a href="\/[^"]+">Photographs of the signed original<\/a> \(PDF, \d+ pages\)$/)]);
+		expect(signedOriginalLines(sources().get('treaty-with-the-five-nations-1722')!)).toEqual([]);
 	});
 });
 
