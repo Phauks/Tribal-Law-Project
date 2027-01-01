@@ -43,6 +43,13 @@ Usage:
                                                             (needs DATA_GOV_API_KEY); then run volumes and match again
   python3 scripts/law/treaty_texts.py store --work DIR      upload the texts, check them, add index rows
   python3 scripts/law/treaty_texts.py apply --work DIR      give the records their copies
+  python3 scripts/law/treaty_texts.py read --work DIR       read the stored texts' pages again from the scans
+  python3 scripts/law/treaty_texts.py replace --work DIR    store those readings under new keys and give the records them
+
+Reading again (Dec. 24, 2026). The scans' own text layers misread names in small capitals, which is how Kappler prints
+signers: on the Crow agreement of 1873 (vol. 4, p. 1142) they have the letters of 5 of the first 23 signers right ("Tae MAN Wao
+Sits IN NigaT" for "The Man Who Sits in Night"), and scripts/law/ocr_vote.py reads all 23. `read` keeps each page's reading in
+DIR/pages, so it can be stopped and started again.
 
 `store` needs R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and CLOUDFLARE_ACCOUNT_ID in the environment, and boto3.
 """
@@ -61,14 +68,14 @@ import sys
 import time
 import urllib.request
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "captures"))
+sys.path[:0] = [str(ROOT / "scripts" / "captures"), str(ROOT / "scripts" / "law")]
 import capture_index  # noqa: E402
 import mirror_captures  # noqa: E402
 
@@ -706,13 +713,142 @@ def apply(args) -> None:
     print(f"gave {changed} records their stored text")
 
 
+# ---------------------------------------------------------------- reading the pages again
+
+PAGE_HEADING = re.compile(r"^\[Page .+\]$", re.M)
+
+
+def stored_rows(rows: list[dict]) -> list[dict]:
+    """The index rows of the texts `store` saved."""
+    return [row for row in rows if row["key"].startswith("treaties/") and "saved by scripts/law/treaty_texts.py" in row["obtained"]]
+
+
+def scan_page(row: dict, count: int) -> tuple[str, list[int]]:
+    """The scan's PDF and the PDF pages a stored text holds, from the row's link to its first page
+    (for the Internet Archive a leaf, which pages_with() turns into a page)."""
+    if found := re.match(r"https://archive\.org/details/([^/]+)/page/n(\d+)/", row["link"]):
+        url, first = ARCHIVE.format(item=found[1], suffix=".pdf"), int(found[2]) + 1
+    else:
+        url, _, page = row["link"].partition("#page=")
+        first = int(page or 1)
+    return url, list(range(first, first + count))
+
+
+def pages_with(pdf: Path, bodies: list[str]) -> list[int]:
+    """The PDF page that holds each body of text, by its words. The Internet Archive leaves some leaves out of an item's
+    PDF, so a leaf's number does not give its page there."""
+    def words(text: str) -> Counter:
+        return Counter(re.findall(r"[a-z]{4,}", text.lower()))
+    layer = [words(page) for page in subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True, check=True).stdout.split("\f")]
+    found = []
+    for body in bodies:
+        wanted = words(body)
+        shares = [sum((wanted & page).values()) / max(sum(wanted.values()), 1) for page in layer]
+        best = max(range(len(layer)), key=shares.__getitem__)
+        if shares[best] < 0.9:
+            raise ValueError(f"no page of {pdf.name} holds the text that begins {body.strip()[:60]!r}")
+        found.append(best + 1)
+    return found
+
+
+def read_scan_page(job: tuple[str, int, str]) -> None:
+    pdf, page, out = job
+    target = Path(out)
+    if target.exists():
+        return
+    import tempfile
+    import ocr_vote
+    with tempfile.TemporaryDirectory() as folder:
+        # The scan's own layer has no vote: it makes tesseract's mistakes on small capitals, and would count as a second engine.
+        reading = ocr_vote.read_page(Path(pdf), page, Path(folder))
+    target.write_text(json.dumps(reading, ensure_ascii=False), encoding="utf-8")
+
+
+def voted(reading: Path) -> str:
+    """The page's text, voted now from its saved readings, so a better vote needs no new reading."""
+    import ocr_vote
+    return ocr_vote.settled(**json.loads(reading.read_text(encoding="utf-8"))["readings"])["text"]
+
+
+def read(args) -> None:
+    work = Path(args.work)
+    for folder in ("volumes", "pages", "served", "texts"):
+        (work / folder).mkdir(parents=True, exist_ok=True)
+    s3, bucket, texts, jobs = mirror_captures.client(), mirror_captures.bucket_name(), [], {}
+    for row in stored_rows(capture_index.read_rows()):
+        if args.records and not re.search(args.records, row["key"]):
+            continue
+        served = work / "served" / Path(row["key"]).name
+        if not served.exists() or hashlib.sha256(served.read_bytes()).hexdigest() != row["sha256"]:
+            served.write_bytes(s3.get_object(Bucket=bucket, Key=row["key"])["Body"].read())
+        bodies = PAGE_HEADING.split(served.read_text(encoding="utf-8"))[1:]
+        url, pages = scan_page(row, len(bodies))
+        pdf = work / "volumes" / url.rsplit("/", 1)[-1]
+        if "archive.org" in url:
+            pages = pages_with(download(url, pdf, minutes=90), bodies)
+        readings = [work / "pages" / f"{pdf.stem}-{page}.json" for page in pages]
+        texts.append((row, served, url, readings))
+        jobs.update({str(out): (url, str(pdf), page, str(out)) for page, out in zip(pages, readings) if not out.exists()})
+    print(f"{len(texts)} texts, {len(jobs)} pages to read", flush=True)
+    for url, pdf in {(url, pdf) for url, pdf, _, _ in jobs.values()}:
+        download(url, Path(pdf), minutes=90)
+    with ProcessPoolExecutor(args.workers) as pool:
+        for done, _ in enumerate(pool.map(read_scan_page, [job[1:] for job in jobs.values()]), start=1):
+            if done % 20 == 0:
+                print(f"{done} pages read", flush=True)
+    for row, served, url, readings in texts:
+        old = served.read_text(encoding="utf-8")
+        headings = [match.group(0) for match in PAGE_HEADING.finditer(old)]
+        opening = re.sub(r"^Text: .*$", lambda _: f"Text: read by scripts/law/ocr_vote.py from the pages of the scan, {url} (machine-read, so some words may be misread).",
+                         old[:PAGE_HEADING.search(old).start()], count=1, flags=re.M)
+        body = "\n".join(f"{heading}\n\n{voted(reading).strip()}\n"
+                         for heading, reading in zip(headings, readings))
+        (work / "texts" / Path(row["key"]).name).write_text(opening + body, encoding="utf-8")
+    print(f"wrote {len(texts)} texts to {work / 'texts'}")
+
+
+def replace(args) -> None:
+    """Store the new readings beside the old texts, move their index rows and give the records the new files."""
+    work, rows, moved = Path(args.work), capture_index.read_rows(), 0
+    s3, bucket, today = mirror_captures.client(), mirror_captures.bucket_name(), __import__("datetime").date.today().isoformat()
+    paths = {}
+    for path in (ROOT / "content").rglob("*.yaml"):
+        if found := re.search(r"^  storage_key: (treaties/\S+\.txt)$", path.read_text(encoding="utf-8"), re.M):
+            paths[found[1]] = path
+    for row in stored_rows(rows):
+        new = work / "texts" / Path(row["key"]).name
+        if not new.exists():
+            continue
+        old_key, data = row["key"], new.read_bytes()
+        key, digest = re.sub(r"(\.ocr-\d{4}-\d{2}-\d{2})?\.txt$", f".ocr-{today}.txt", old_key), hashlib.sha256(data).hexdigest()
+        record = paths.get(old_key) or paths.get(key)  # the new key when an earlier run stopped before it wrote the index
+        if digest == row["sha256"] or not record:
+            print("left alone:", old_key)
+            continue
+        if not mirror_captures.store(s3, bucket, key, digest=digest, content_type="text/plain; charset=utf-8", data=data,
+                                     metadata={"captured": today, "records": row["records"][:1000]}):
+            sys.exit(f"upload check failed for {key}: size or SHA-256 differs in the bucket")
+        text = record.read_text(encoding="utf-8")
+        block = dump({"file": {"storage_key": key, "checksum": digest, "media_type": "text/plain", "bytes": len(data)}})
+        text, count = re.subn(r"^file:\n(?:[ ].*\n)+", lambda _: block, text, count=1, flags=re.M)
+        text = re.sub(r"from the (GovInfo|Internet Archive) scan('{1,2})s (?:text layer|full text)", r"read again from the \1 scan by scripts/law/ocr_vote.py", text)
+        assert count == 1 and yaml.safe_load(text)["file"]["checksum"] == digest
+        record.write_text(text, encoding="utf-8")
+        row.update({"key": key, "bytes": str(len(data)), "sha256": digest,
+                    "obtained": f"{row['obtained']}; pages read again from the scan by scripts/law/ocr_vote.py, {today}"})
+        moved += 1
+    capture_index.write_rows(rows)
+    print(f"{moved} texts stored, their index rows moved and their records updated")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    steps = {"missing": missing, "volumes": volumes, "match": match, "search": search, "store": store, "apply": apply}
+    steps = {"missing": missing, "volumes": volumes, "match": match, "search": search, "store": store, "apply": apply, "read": read, "replace": replace}
     parser.add_argument("step", choices=list(steps))
     parser.add_argument("--work", required=True, help="a folder for downloads and intermediate files")
     parser.add_argument("--only", nargs="*", help="volumes and match: only these printings")
-    parser.add_argument("--records", help="search: only the records whose key matches this pattern")
+    parser.add_argument("--records", help="search and read: only the records whose key matches this pattern")
+    parser.add_argument("--workers", type=int, default=4, help="read: pages read at once")
     args = parser.parse_args()
     steps[args.step](args)
 
