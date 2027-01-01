@@ -40,7 +40,7 @@ Since the first part, readings reached every treaty and agreement (696) and the 
 
 | Collection | Read | Records with a real mistake | What was wrong, and what was done |
 | --- | --- | --- | --- |
-| Repatriation notices (6,936) | 24 | 3 | Each left out a nation the notice names. The notices' PDFs print in three columns, and the text taken from them split names and mixed in neighboring notices. All 6,936 were matched again in GovInfo's text edition, which holds one notice in one column: 1,893 records were corrected, with 2,968 nations added and 591 that the notice does not name taken off. |
+| Repatriation notices (6,936) | 24 | 3 | Each left out a nation the notice names. The notices' PDFs print in three columns, and the text taken from them split names and mixed in neighboring notices. All 6,936 were matched again in GovInfo's text edition, which holds one notice in one column: 2,145 records were corrected, with 3,342 nations added and 723 that the notice does not name taken off. |
 | Biographies, mostly treaty signers (1,731) | 20 | 2 | A Lummi signer of the Treaty of Point Elliott was listed for the Suquamish. All 34 signers of that treaty with a page were, whatever tribe it prints beside the name (12 Stat. 930-932); each now has its own. A Cherokee chief's 1816 signature was dated Sept. 14; it stands on the council's ratification of Oct. 4 (7 Stat. 149). Five others were the same. |
 | Stories | 10 | 0 | |
 | State and federal regulations (6,452) | 13 | 1 | An Iowa rule's notes printed "{date}" where a date belonged. All 99 Iowa rules did; the phrase is gone. Two more state pages gave no readable text and were not counted. |
@@ -50,7 +50,8 @@ The samples are small, so the rates are rough: 3 mistakes in 24 fits a true rate
 
 Still open:
 
-- 252 repatriation notices whose nations should change wait for an archived copy, which the record check asks for first.
 - A nation only talked about in a hearing, and not in its table of contents, is not listed.
 - The stored page for solicitor opinion M-33615 runs on into later opinions.
 - A Florida rule's title differs between the state's rule page and the chapter file it was read from (62-602.360).
+
+The 275 corrected records held back from pull request #903 (259 Indian Claims Commission opinions, 15 executive orders and proclamations and one letter), and 252 of the notices, had no archived copy, which the record check asks for first. For 50 opinions the Wayback Machine holds a 2006 capture of the library's earlier address that is the same file, byte for byte. For the rest the archive listed is this site's own public copy, after `scripts/captures/list_own_copies.py` downloaded it and found the SHA-256 the record gives. Ten records link to items in the Internet Archive, which the record check now counts as archived.
