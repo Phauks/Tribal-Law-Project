@@ -179,10 +179,46 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 526 U.S. 32 (1999). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep526/usrep526032/usrep526032.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1998-027), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation]
+tribes:
+- navajo-nation
+- hopi-tribe-of-arizona
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- tohono-oodham-nation-of-arizona
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: navajo-nation
+    named_as: Navajo
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 34), though which nation of today is meant is likely rather than certain. The taxed road work was done on this nation's reservation. The nation was not a party and is named once, so the link rests on where the work took place. It also filed a friend-of-the-court brief (p. 33).
+  - nation: hopi-tribe-of-arizona
+    named_as: Hopi
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 34), though which nation of today is meant is likely rather than certain. The taxed road work was done on this nation's reservation. The nation was not a party and is named once, so the link rests on where the work took place.
+  - nation: white-mountain-apache-tribe-of-the-fort-apache-reservation
+    named_as: Fort Apache
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 34), though which nation of today is meant is likely rather than certain. The taxed road work was done on this nation's reservation. The nation was not a party and is named once, so the link rests on where the work took place. The Fort Apache Reservation is the White Mountain Apache Tribe's.
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 34), though which nation of today is meant is likely rather than certain. The taxed road work was done on this nation's reservation. The nation was not a party and is named once, so the link rests on where the work took place.
+  - nation: tohono-oodham-nation-of-arizona
+    named_as: Tohono O'Odham
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 34), though which nation of today is meant is likely rather than certain. The taxed road work was done on this nation's reservation. The nation was not a party and is named once, so the link rests on where the work took place.
+  - nation: san-carlos-apache-tribe-of-the-san-carlos-reservation
+    named_as: San Carlos Apache
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 34), though which nation of today is meant is likely rather than certain. The taxed road work was done on this nation's reservation. The nation was not a party and is named once, so the link rests on where the work took place. It also filed a friend-of-the-court brief (p. 33).
+  not_linked:
+  - named_as: Blackfeet Tribe of Montana
+    reason: Blaze was incorporated under Blackfeet law and owned by a Blackfeet citizen, but the company conceded that it counted as non-Indian here because none of the work was on the Blackfeet Reservation (p. 34).
+  - named_as: Gila River Indian Community
+    reason: It filed a friend-of-the-court brief only (p. 33, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

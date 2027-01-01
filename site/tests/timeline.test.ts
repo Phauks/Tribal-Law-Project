@@ -138,6 +138,7 @@ describe('downloads', () => {
 
 	it('copies an entry as its title and citation', () => {
 		expect(entryCitation({ ...entry('1959-01-12', 'case', 'Williams v. Lee'), citation: '358 U.S. 217 (1959)' })).toBe('Williams v. Lee, 358 U.S. 217 (1959)');
+		expect(entryCitation({ ...entry('2019-08-23', 'case', 'Navajo Nation v. DOI'), citation: '(D. Ariz. 2019)' })).toBe('Navajo Nation v. DOI (D. Ariz. 2019)');
 		expect(entryCitation({ ...entry('1968-04-11', 'federal', 'Indian Civil Rights Act of 1968'), citation: '82 Stat. 77' })).toBe('Indian Civil Rights Act of 1968, 82 Stat. 77 (1968)');
 	});
 });
@@ -147,6 +148,7 @@ describe('citations of cases and laws', () => {
 
 	it('cites a case as the Indigo Book does', () => {
 		expect(caseCitation(record({ title: 'Williams v. Lee', authority: 'Supreme Court of the United States', 'container-title': 'U.S.', volume: '358', page: '217', issued: { 'date-parts': [[1959, 1, 12]] } }))).toBe('358 U.S. 217 (1959)');
+		expect(caseCitation(record({ title: 'A Band v. Doe', authority: 'United States District Court for the District of New Mexico', number: '1:18-cv-00100', issued: { 'date-parts': [[2018, 1, 12]] } }))).toBe('No. 1:18-cv-00100 (D.N.M. 2018)');
 		expect(caseCitation(record({ title: 'Southland Corp. v. Keating', authority: 'Supreme Court of the United States', 'container-title': 'United States Reports', volume: '465', page: '1', issued: { 'date-parts': [[1984, 1, 23]] } }))).toBe('465 U.S. 1 (1984)');
 		expect(caseCitation(record({ title: 'Native American Church v. Navajo Tribal Council', authority: '10th Cir.', 'container-title': 'F.2d', volume: '272', page: '131', issued: { 'date-parts': [[1959, 11, 17]] } }))).toBe('272 F.2d 131 (10th Cir. 1959)');
 	});

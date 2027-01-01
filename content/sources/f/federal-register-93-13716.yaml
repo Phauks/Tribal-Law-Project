@@ -1,0 +1,57 @@
+key: federal-register-93-13716
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Pesticides Enforcement and Applicator Certification Cooperative Agreement Reporting Form (Information Collection)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 32530-32531
+  author:
+  - literal: U.S. Environmental Protection Agency
+  number: FR Doc. 93-13716
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-06-10/pdf/FR-1993-06-10.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 6
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-10/pdf/FR-1993-06-10.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1993/93-13716.pdf
+  checksum: c087569890b2c8c9920b5349d699631ee2c85dd6a553c61044baab1bbe37a4c7
+  media_type: application/pdf
+  bytes: 2386942
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- information-collection
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Pesticides Enforcement and Applicator Certification Cooperative Agreement Reporting Form (Information Collection), 58 Fed. Reg. 32,530 (June 10, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-10, pages 108-109 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-06-10 by script; not compared with the printed page

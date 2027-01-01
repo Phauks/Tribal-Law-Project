@@ -47,7 +47,7 @@
 		<h2>Show it again</h2>
 		<p class="small muted">Hidden {dateTime(hidden.hiddenAt)}{#if hidden.hiddenBy} by {hidden.hiddenBy}{/if}.</p>
 		<input type="hidden" name="note" value="" />
-		<button type="submit" class="button-quiet">Show this change again</button>
+		<button type="submit" class="button button-quiet">Show this change again</button>
 	</form>
 {/if}
 

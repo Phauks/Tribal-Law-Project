@@ -108,10 +108,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 95 U.S. 517 (1877). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep095/usrep095517/usrep095517.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1877-052), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- menominee-indian-tribe-of-wisconsin
+- stockbridge-munsee-community
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: menominee-indian-tribe-of-wisconsin
+    named_as: Menomonee tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 525). The effect of the tribe's treaties and right of occupancy on section 16 is decided; the tribe is not a party.
+  - nation: stockbridge-munsee-community
+    named_as: Stockbridge and Munsee tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 527). The logs came from a township ceded for their use and sold under the act of February 6, 1871, which the Court construes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

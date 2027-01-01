@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 232 U.S. 442 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep232/usrep232442/usrep232442.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-233), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- confederated-tribes-of-the-colville-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-the-colville-reservation
+    named_as: Colville tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 444). The crime was charged on an allotment in the part of the Colville Reservation opened to settlement.
+  not_linked:
+  - named_as: Omaha Indians
+    reason: Named only in the discussion of Hallowell v. United States.
+  - named_as: Yakima Reservation
+    reason: Named only in the discussion of United States v. Sutton.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

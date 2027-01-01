@@ -2,11 +2,13 @@ key: federal-register-88-29904
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 13. Will assist the aw arding agency in assu ring compliance with Section 106 of the National Historic Preservation Act of 1966, as amended (16 U .S .C . 4 7 0 ), EO 1 1 5 9 3 (id en tificatio n and p rotection of h isto ric prope rtie s), and the
+  title: Intent To Prepare an Environmental Impact Statement for a Lease of Land on the Ft. Mojave Indian Reservation, Nevada
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 52828-52829
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 88-29904
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-12-29/pdf/FR-1988-12-29.pdf
@@ -38,13 +40,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- fort-mojave-indian-tribe
+topics:
+- land-sales-and-leases
+- environmental-review
+- reservations
+subjects:
+- land
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 13. Will assist the aw arding agency in assu ring compliance with Section 106 of the National Historic Preservation Act of 1966, as amended (16 U .S .C . 4 7 0 ), EO 1 1 5 9 3 (id en tificatio n and p rotection of h isto ric prope rtie s), and the, 53 Fed. Reg. 52,828 (Dec. 29, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-29, pages 214-215 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Intent To Prepare an Environmental Impact Statement for a Lease of Land on the Ft. Mojave Indian Reservation, Nevada, 53 Fed. Reg. 52,828 (Dec. 29, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-29, pages 214-215 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

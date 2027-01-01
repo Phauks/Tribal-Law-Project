@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- pensions
+- private-claims
 access:
   open: true
   pull_from:
@@ -66,3 +68,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705143101/https://www.govinfo.gov/app/details/SERIALSET-03270_00_00-023-0492-0000
   captured: '2026-07-05'
+subjects:
+- government

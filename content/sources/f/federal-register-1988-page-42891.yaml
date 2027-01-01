@@ -2,7 +2,7 @@ key: federal-register-1988-page-42891
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Cumulative Subject Index to Regulatory Entries by Sequence Number
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
@@ -26,7 +26,6 @@ shares_link_with:
 - federal-register-88-20664
 - federal-register-88-20997
 - federal-register-88-22739
-- federal-register-88-24464
 - federal-register-88-24469
 file:
   storage_key: federal-register/1988/page-42891.pdf
@@ -40,13 +39,26 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- eastern-band-of-cherokee-indians
+- cow-creek-band-of-umpqua-tribe-of-indians
+topics:
+- education
+- housing
+- water-and-irrigation
+- appropriations-and-grants
+subjects:
+- land
+- government
+- environment
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 53 Fed. Reg. 42,891 (Oct. 24, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-24, pages 1307-1346 of the scan), kept because it is about Indians or tribes (names Indians or tribes 32 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Cumulative Subject Index to Regulatory Entries by Sequence Number, 53 Fed. Reg. 42,891 (Oct. 24, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-24, pages 1307-1346 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

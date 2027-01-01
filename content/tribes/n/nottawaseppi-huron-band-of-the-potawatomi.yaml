@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Nottawaseppi Huron Band of the Potawatomi, Michigan
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Huron Potawatomi, Inc.
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1996 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -662,7 +670,7 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '2016-12-12'
+    approved: '2016-11-28'
     federal_register_citation: 81 FR 89504
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -672,11 +680,11 @@ gaming:
     note: 'Listed as: "Nottawaseppi Huron Band of Potawatomi Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Nottawaseppi Huron Band of the Potawatomi, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.12.12%20Nottawaseppi%20Huron%20Band%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/12/12/2016-29744/indian-gaming-approval-of-an-amendment-to-a-tribal-state-class-iii-gaming-compact-in-the-state-of.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Nov. 28, 2016. (source compact-mi-nottawaseppi-huron-band-of-the-potawatomi-2016-12-12)'
   - state: MI
-    status: approved
-    approved: '1999-02-18'
+    status: deemed-approved
     federal_register_citation: 64 FR 8111
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -685,12 +693,14 @@ gaming:
     locator: result page 16 (?page=16), row 20
     note: 'Listed as: "Nottawaseppi Huron Band of Potawatomi Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Nottawaseppi Huron Band of the Potawatomi, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.02.18_nottawaseppi_huron_band_of_potawatomi_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/02/18/99-4005/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1999/02/18/99-4005/indian-gaming. Name
+      matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). Its letter saying so is dated Feb. 9, 1999. (source compact-mi-nottawaseppi-huron-band-of-the-potawatomi-1999-02-18)'
   - state: MI
     status: approved
-    approved: '2009-10-08'
+    approved: '2009-09-04'
     federal_register_citation: 74 FR 51875
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -700,10 +710,11 @@ gaming:
     note: 'Listed as: "Nottawaseppi Huron Band of Potawatomi Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Nottawaseppi Huron Band of the Potawatomi, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2009.10.08_nottawaseppi_huron_band_of_potawatomi_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2009/10/08/E9-24301/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Sept. 4, 2009. (source compact-mi-nottawaseppi-huron-band-of-the-potawatomi-2009-10-08)'
   - state: MI
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice of alleged non-compliance the parties meet within 30 days. If a State allegation is unresolved after 90 days, the State may serve a notice to cease the disputed games; the Tribe may elect to stop them pending the results of arbitration and must act within 30 days of the notice. Arbitration is under American Arbitration Association commercial rules before three attorney arbitrators (one picked by the State, one by the Tribe, and a third picked by those two). The Tribe may likewise invoke arbitration on its own allegations left unresolved after 90 days. Each party bears its own costs, and other remedies and sovereign immunity are preserved (Section 7(B)).
     dispute_resolution_locator: Section 7(A)(1)-(3) and 7(B) (Dispute Resolution)
     source: compact-mi-nottawaseppi-huron-band-of-the-potawatomi-1999-02-18

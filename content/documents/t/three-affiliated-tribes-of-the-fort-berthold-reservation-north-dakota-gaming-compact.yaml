@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Three Affiliated Tribes of the Fort Berthold Reservation, North Dakota and
     the State of North Dakota under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Three Affiliated Tribes of
-  the Fort Berthold Reservation, North Dakota and the State of North Dakota as of Nov. 21, 2026: 1 original, 2 amendments
-  and 2 replacements. The order, the kind of each event and which version is in effect are inferred from the list
-  (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
+  the Fort Berthold Reservation, North Dakota and the State of North Dakota as of Nov. 21, 2026: 1 original, 1 amendment,
+  2 replacements and 1 restatement. The order, the kind of each event and which version is in effect are inferred
+  from the list (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1992-original
   label: 1992 compact
   event: original
   status: superseded
   dates:
+    approved: '1992-12-03'
     listed: '1992-12-11'
   approval:
     authority: secretary-of-the-interior
@@ -53,6 +54,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1994-03-01'
     listed: '1994-03-10'
     published: '1994-03-10'
   approval:
@@ -62,7 +64,7 @@ versions:
     locator: 59 Fed. Reg. 0 (Mar. 10, 1994)
   source: compact-nd-three-affiliated-tribes-of-the-fort-berthold-reservation-1994-03-10
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_1994.03.10_three_affiliated_tribes_tribal_state_gaming_compact.pdf
     sha256: e49ffc91eb7dce54c63dd487b3c8f0b9c1d7f47cd9324313ef2e0cdf7ea0507c
@@ -104,6 +106,7 @@ versions:
   - 1992-original
   - 1994-amendment
   dates:
+    approved: '1999-11-01'
     listed: '1999-11-23'
     published: '1999-11-23'
   approval:
@@ -149,10 +152,11 @@ versions:
 - id: 2013-replacement
   label: 2013 compact
   event: replacement
-  status: in-effect
+  status: superseded
   supersedes:
   - 1999-replacement
   dates:
+    approved: '2013-03-11'
     listed: '2013-03-21'
     published: '2013-03-21'
   approval:
@@ -211,12 +215,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2022-amendment
-  label: 2022 amendment
-  event: amendment
+  label: 2022 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2013-replacement
   dates:
+    approved: '2022-12-13'
     listed: '2022-12-19'
     published: '2022-12-19'
   approval:
@@ -226,7 +231,7 @@ versions:
     locator: 87 Fed. Reg. 77628 (Dec. 19, 2022)
   source: compact-nd-three-affiliated-tribes-of-the-fort-bert-2022
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/north-dakota/508_compliant_2022.12.19_three_affiliated_tribes_of_the_fort_berthold_reservation_tribal_state_gaming_compact.pdf
     sha256: a8f201174ebb8b029a75ba83d4696b49eb1ad9d441db5fb658ecb6f5ad57514c

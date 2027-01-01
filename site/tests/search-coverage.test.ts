@@ -6,13 +6,13 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('virtual:source-citations', () => ({ sourceCitations: {} }));
 import { collections } from '#lib/server/collections.ts';
 import { nations } from '#lib/server/content.ts';
-import { nationIndexRows } from '#lib/server/nation-index.ts';
-import { collectionSearch, itemLink, namedItemLink, searchIndex, searchNamesFile, sitePages } from '#lib/server/search-index.ts';
+import { formerlyListedNames, nationIndexRows } from '#lib/server/nation-index.ts';
+import { collectionSearch, itemLink, namedItemLink, nationNamesFile, searchIndex, searchNamesFile, sitePages } from '#lib/server/search-index.ts';
 import { searchRecords } from '#lib/server/search-records.ts';
 import { tribalCourtOpinions } from '#lib/server/tribal-court-opinions.ts';
 import { expandRecords, type SearchRecords } from '#lib/search-records.ts';
 import { matchEverything, resultGroups, type SearchMatches } from '#lib/search-everything.ts';
-import type { SearchEntry } from '#lib/site-search.ts';
+import { foldForSiteSearch, matchNote, searchEntries, type SearchEntry } from '#lib/site-search.ts';
 
 // Trevor asked on Nov. 26, 2026 that search cover every kind of material on the
 // site, now and as collections are added, and know the names people use for things.
@@ -110,6 +110,10 @@ const notSearched: Record<string, string> = {
 	'/changes/[id]': 'one change, opened from Recent changes',
 	'/[...address]/changes': 'a page’s own list of changes, opened from the page',
 	'/licenses/changes': 'as other pages’ lists of changes',
+	'/essays': 'nothing is published in it yet; the menu names it as coming soon',
+	'/foundations': 'as essays',
+	'/back-matter': 'as essays',
+	'/about/project': 'still being written; the menu names it as coming soon',
 	'/essays/[slug]': 'whether an essay is published lives in the database, which the build cannot read; Essays lists them',
 	'/foundations/[slug]': 'as essays',
 	'/back-matter/[slug]': 'as essays',
@@ -191,6 +195,28 @@ describe('other names and sets', () => {
 		expect(found('landmark native american cases').sort()).toEqual([...expected].sort());
 	});
 
+	it('lists the site’s own page first for its own name', () => {
+		const first = (query: string) => {
+			const matches = matchEverything(entries, records, query);
+			return [matches.order[0], matches.page[0]?.link];
+		};
+		expect(first('forms')).toEqual(['page', '/forms']);
+		expect(first('court forms')).toEqual(['page', '/forms']);
+		expect(first('store')).toEqual(['page', '/store']);
+		expect(first('guardianship form')).toEqual(['page', '/forms/petition-for-guardianship-of-a-child']);
+	});
+
+	it('lists state law apart from federal law', () => {
+		const matches = matchEverything(entries, records, 'washington');
+		expect(matches['state-law'].length).toBeGreaterThan(0);
+		expect(matches.law.filter((result) => result.detail?.startsWith('State ')).length).toBe(0);
+	});
+
+	it('does not list a copy again beside the law or case that shows it', () => {
+		expect(found('25 usc 1903').filter((link) => link.startsWith('/copies/'))).toEqual([]);
+		expect(entries.filter((entry) => entry.link.endsWith('-small.jpg'))).toEqual([]);
+	});
+
 	it('finds laws by their acronyms', () => {
 		expect(found('ICWA')).toContain('/laws/indian-child-welfare-act-1978');
 		expect(found('IGRA')).toContain('/laws/indian-gaming-regulatory-act-1988');
@@ -214,6 +240,71 @@ describe('nations', () => {
 	});
 });
 
+describe('what nations’ peoples are called', () => {
+	const peoples = nationNamesFile().peoples;
+	const byId = new Map(nations().map((record) => [record.id, record]));
+	const nationsFound = (query: string) => searchEntries(entries.filter((entry) => entry.kind === 'nation'), query);
+
+	/** Every name and language in a nation's own record, folded as search folds them. */
+	const ownWords = (id: string): string => {
+		const record = byId.get(id)!;
+		const { official, self_designation: own = [], alternate = [], former = [] } = record.names;
+		return [official, ...[...own, ...alternate, ...former].map((name) => name.name), ...own.flatMap((name) => name.romanized ?? []), ...(record.languages ?? []).map((language) => language.name)]
+			.map((name) => foldForSiteSearch(name ?? ''))
+			.join(' | ');
+	};
+
+	it('names only federally recognized nations the site has, each once', () => {
+		expect(new Set(peoples.map((people) => people.names[0])).size).toBe(peoples.length);
+		for (const people of peoples) {
+			expect(new Set(people.nations.map((entry) => entry.nation)).size, people.names[0]).toBe(people.nations.length);
+			for (const { nation } of people.nations) expect(byId.get(nation)?.recognition?.some((fact) => fact.type === 'federal'), `${people.names[0]}: ${nation}`).toBe(true);
+		}
+	});
+
+	it('says what ties a nation to a name its own record does not give', () => {
+		const untied = peoples.flatMap((people) =>
+			people.nations
+				.filter((entry) => !entry.basis && !entry.census && !people.names.some((name) => ownWords(entry.nation).includes(foldForSiteSearch(name).trim())))
+				.map((entry) => `${people.names[0]}: ${entry.nation}`)
+		);
+		expect(untied).toEqual([]);
+	});
+
+	it.each([
+		['Papago', 'tohono-oodham-nation-of-arizona'],
+		['Yakima', 'confederated-tribes-and-bands-of-the-yakama-nation'],
+		['Diné', 'navajo-nation'],
+		['Gros Ventre', 'fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana'],
+		['San Juan Pueblo', 'ohkay-owingeh'],
+		['Moqui', 'hopi-tribe-of-arizona'],
+		['Devils Lake Sioux', 'spirit-lake-tribe'],
+		['St. Regis Mohawk', 'saint-regis-mohawk-tribe'],
+		['Anishinaabe', 'bay-mills-indian-community'],
+		['Haudenosaunee', 'onondaga-nation'],
+		['Navajos', 'navajo-nation'],
+		['Papago Indians', 'tohono-oodham-nation-of-arizona'],
+		['Menomonees', 'menominee-indian-tribe-of-wisconsin']
+	])('finds a nation by %s', (query, nation) => {
+		expect(nationsFound(query).map((result) => result.link)).toContain(`/nations/${nation}`);
+	});
+
+	it('finds every nation of a name many share', () => {
+		const links = nationsFound('Sioux').map((result) => result.link);
+		for (const { nation } of peoples.find((people) => people.names[0] === 'Sioux')!.nations) expect(links).toContain(`/nations/${nation}`);
+	});
+
+	it('lists a nation that goes by the name before one that also includes the people', () => {
+		expect(nationsFound('Nez Perce').map((result) => result.link)).toEqual(['/nations/nez-perce-tribe', '/nations/confederated-tribes-of-the-colville-reservation']);
+	});
+
+	it('shows an older name only as a former one, or the name used today', () => {
+		const note = (query: string) => matchNote(nationsFound(query)[0]!);
+		expect(note('Devils Lake Sioux')).toMatch(/^formerly called Devils Lake Sioux Tribe/);
+		expect(note('Moqui')).toBe('Hopi people');
+	});
+});
+
 describe('opinions published with initials', () => {
 	it('are found only by the name the site shows, never another', () => {
 		const shown = new Map(tribalCourtOpinions().filter((opinion) => opinion.namesReplaced).map((opinion) => [opinion.path, opinion.name]));
@@ -223,5 +314,20 @@ describe('opinions published with initials', () => {
 			expect(entry.also ?? []).toEqual([]);
 			expect(entry.groups ?? []).toEqual([]);
 		}
+	});
+});
+
+describe('the names a nation page says it was formerly listed as', () => {
+	const shown = (identifier: string) => formerlyListedNames(nations().find((nation) => nation.id === identifier)!.names).map((fact) => fact.name);
+
+	it('gives the names of earlier federal lists, the latest first', () => {
+		expect(shown('tohono-oodham-nation-of-arizona')).toEqual(['Papago Tribe of the Sells, Gila Bend and San Xavier Reservations, Arizona']);
+		expect(shown('fort-mcdowell-yavapai-nation')[0]).toBe('Fort McDowell Mohave-Apache');
+	});
+
+	it('leaves out former names no federal list printed', () => {
+		const others = nations().filter((nation) => nation.names.former?.length && nation.names.former.every((fact) => !fact.source?.startsWith('bia-recognized-entities-')));
+		expect(others.length).toBeGreaterThan(0);
+		for (const nation of others) expect(shown(nation.id)).toEqual([]);
 	});
 });

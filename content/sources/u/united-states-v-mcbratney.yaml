@@ -108,10 +108,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 104 U.S. 621 (1882). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep104/usrep104621/usrep104621.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1881-097), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Ute Indians (Ute Reservation, Colorado)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 624). The reservation is the one set apart in Colorado by the treaty of March 2, 1868 for the Ute bands together. The opinion names no band; the people of those bands are today in these three nations, the last after removal to Utah.
+  - nation: ute-mountain-ute-tribe
+    named_as: Ute Indians (Ute Reservation, Colorado)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 624). The reservation is the one set apart in Colorado by the treaty of March 2, 1868 for the Ute bands together. The opinion names no band; the people of those bands are today in these three nations, the last after removal to Utah.
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Ute Indians (Ute Reservation, Colorado)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 624). The reservation is the one set apart in Colorado by the treaty of March 2, 1868 for the Ute bands together. The opinion names no band; the people of those bands are today in these three nations, the last after removal to Utah.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

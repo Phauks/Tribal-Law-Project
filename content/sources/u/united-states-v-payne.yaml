@@ -109,10 +109,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 264 U.S. 446 (1924). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep264/usrep264446/usrep264446.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1923-108), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- quileute-tribe-of-the-quileute-reservation
+- quinault-indian-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: quileute-tribe-of-the-quileute-reservation
+    named_as: Quileute tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 447).
+  - nation: quinault-indian-nation
+    named_as: Quinaielt Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 447).
+  not_linked:
+  - named_as: Omahas
+    reason: Named only because the treaty borrowed terms from the 1854 Omaha treaty.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -64,7 +64,7 @@
 <Breadcrumbs
 	trail={[
 		{ label: 'Recent changes', href: '/changes' },
-		{ label: `History of ${pageName}`, href: historyLink }
+		...(change.title ? [{ label: `History of ${pageName}`, href: historyLink }] : [])
 	]}
 	current="Change to {pageName}"
 />
@@ -90,9 +90,9 @@
 {/if}
 
 <nav class="steps" aria-label="Other changes to this page">
-	{#if data.older}<a class="button-quiet" href="/changes/{data.older}"><ChevronLeft size={16} aria-hidden="true" />Older change</a>{/if}
-	{#if data.newer}<a class="button-quiet" href="/changes/{data.newer}">Newer change<ChevronRight size={16} aria-hidden="true" /></a>{/if}
-	<a href={historyLink}>Every change to this page</a>
+	{#if data.older}<a class="button button-quiet" href="/changes/{data.older}"><ChevronLeft size={16} aria-hidden="true" />Older change</a>{/if}
+	{#if data.newer}<a class="button button-quiet" href="/changes/{data.newer}">Newer change<ChevronRight size={16} aria-hidden="true" /></a>{/if}
+	{#if change.title}<a href={historyLink}>Every change to this page</a>{/if}
 	{#if canHide}<a href="/workspace/changes/{change.id}" onclick={openHide}>Hide part of this change</a>{/if}
 </nav>
 

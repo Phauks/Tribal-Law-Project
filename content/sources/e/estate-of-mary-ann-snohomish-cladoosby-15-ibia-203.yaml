@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- samish-indian-nation
+- swinomish-indian-tribal-community
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: samish-indian-nation
+    named_as: Samish Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 11 times; not yet checked.
+  - nation: swinomish-indian-tribal-community
+    named_as: Swinomish Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 7 times; not yet checked.
 access:
   open: true
   pull_from:

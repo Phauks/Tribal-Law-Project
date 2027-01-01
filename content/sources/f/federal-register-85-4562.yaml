@@ -2,11 +2,13 @@ key: federal-register-85-4562
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Direct Student Loan Program, College Work-Study Program, and Supplemental Educational Opportunity Grant Program; Proposed Rule National Direct Student Loan Program
+  title: National Direct Student Loan Program, College Work-Study Program, and Supplemental Educational Opportunity Grant Program, 34 CFR Parts 674, 675, and 676
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 8047-8086
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 85-4562
   URL: https://www.govinfo.gov/content/pkg/FR-1985-02-27/pdf/FR-1985-02-27.pdf
   issued:
@@ -21,8 +23,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1985-02-27/pdf/FR-1985-02-27.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-85-4798
 file:
   storage_key: federal-register/1985/85-4562.pdf
   checksum: 6fb5173736e89d792bcff04471e382f0d7ce845cfcb86a1891f3f739bb79aad8
@@ -35,13 +35,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- education
+- judgment-funds
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Direct Student Loan Program, College Work-Study Program, and Supplemental Educational Opportunity Grant Program; Proposed Rule National Direct Student Loan Program, 50 Fed. Reg. 8047 (Feb. 27, 1985). Cut from the day''s issue on GovInfo (FR-1985-02-27, pages 155-194 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Direct Student Loan Program, College Work-Study Program, and Supplemental Educational Opportunity Grant Program, 34 CFR Parts 674, 675, and 676, 50 Fed. Reg. 8047 (Feb. 27, 1985). Cut from the day''s issue on GovInfo (FR-1985-02-27, pages 155-194 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

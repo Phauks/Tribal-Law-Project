@@ -182,11 +182,17 @@ notes: >-
 tribes:
 - kiowa-tribe
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: kiowa-tribe
-    named_as: Kiowa Tribe of Oklahoma
+    named_as: Kiowa Tribe
     role: party
+    note: Matched by an AI reader who read the whole case (p. 753).
+  not_linked:
+  - named_as: Creek Nation; Choctaw and Chickasaw Nations
+    reason: Named only in the history of Tribal immunity cases (pp. 756-757, 761).
+  - named_as: Assiniboine and Sioux Tribes of Fort Peck; Cheyenne-Arapaho Tribes; Choctaw Nation of Oklahoma; Cow Creek Band; Fond du Lac Band; Navajo Nation; Seminole Nation of Oklahoma; Shakopee Mdewakanton Sioux (Dakota) Community
+    reason: They filed friend-of-the-court briefs only (pp. 752-753, footnote).
 case_box:
   background: |-
     In 1990 a Kiowa Tribe entity agreed to buy stock from Manufacturing Technologies, and the chairman of the Tribe's business committee signed a $285,000 promissory note in the Tribe's name. The note said it was signed on Tribal trust land at Carnegie, Oklahoma, though the company said it was signed and delivered in Oklahoma City. The Tribe defaulted, and the company sued on the note in state court [@kiowa-tribe-v-manufacturing-technologies, pp. 753-754].

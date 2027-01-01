@@ -2,11 +2,13 @@ key: federal-register-88-9089
 kind: federal-register-notice
 citation:
   type: legislation
-  title: by letter filed January 4,1988 that its The exemptee filed the request on preliminary permit be terminated. The March 14,1988, found that the project would not be Blackfeet Indian Nation et a!.; economically feasible to develop at this 3. Marin Municipal Water District
+  title: Surrender of Preliminary Permits and Exemptions, Blackfeet Indian Nation et al.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 14837-14838
+  author:
+  - literal: Federal Energy Regulatory Commission
   number: FR Doc. 88-9089
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-04-26/pdf/FR-1988-04-26.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+topics:
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: by letter filed January 4,1988 that its The exemptee filed the request on preliminary permit be terminated. The March 14,1988, found that the project would not be Blackfeet Indian Nation et a!.; economically feasible to develop at this 3. Marin Municipal Water District, 53 Fed. Reg. 14,837 (Apr. 26, 1988). Cut from the day''s issue on GovInfo (FR-1988-04-26, pages 71-72 of the scan), kept because it is about Indians or tribes (heading: Blackfeet Indian Nation et a!.; economically feasible to develop at this). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Surrender of Preliminary Permits and Exemptions, Blackfeet Indian Nation et al., 53 Fed. Reg. 14,837 (Apr. 26, 1988). Cut from the day''s issue on GovInfo (FR-1988-04-26, pages 71-72 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-80-6007
 kind: federal-register-notice
 citation:
   type: legislation
-  title: B IL LIN GCO OE 4 1 1 0 -9 2 -M
+  title: National Priority Program and Discretionary Program Announcements
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 10699-10717
+  author:
+  - literal: U.S. Department of Justice, Office of Justice Assistance, Research, and Statistics, Law Enforcement Assistance Administration, Bureau of Justice Statistics
   number: FR Doc. 80-6007
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-02-15/pdf/FR-1980-02-15.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- law-enforcement
+- courts
+- appropriations-and-grants
+- statistics
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: B IL LIN GCO OE 4 1 1 0 -9 2 -M, 45 Fed. Reg. 10,699 (Feb. 15, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-15, pages 361-379 of the scan), kept because it is about Indians or tribes (names Indians or tribes 22 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Priority Program and Discretionary Program Announcements, 45 Fed. Reg. 10,699 (Feb. 15, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-15, pages 361-379 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

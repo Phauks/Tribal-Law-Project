@@ -2,11 +2,13 @@ key: federal-register-91-11381
 kind: federal-register-notice
 citation:
   type: legislation
-  title: from dairy policy options« reported as 1991 1992 1993 1994 45.2 257.7 63.1 -95.0 • 0 . 8 -14.2 •60.2 •46.3 0 .0 0 .0 1 .0 -183.2
+  title: Request for Applications Under the Office of Family Assistance Economic Empowerment Demonstration Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 22583-22613
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Children and Families, Office of Family Assistance
   number: FR Doc. 91-11381
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-05-15/pdf/FR-1991-05-15.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
+- employment
+- education
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: from dairy policy options« reported as 1991 1992 1993 1994 45.2 257.7 63.1 -95.0 • 0 . 8 -14.2 •60.2 •46.3 0 .0 0 .0 1 .0 -183.2, 56 Fed. Reg. 22,583 (May 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-15, pages 299-329 of the scan), kept because it is about Indians or tribes (names Indians or tribes 52 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Request for Applications Under the Office of Family Assistance Economic Empowerment Demonstration Program, 56 Fed. Reg. 22,583 (May 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-15, pages 299-329 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Quinault Indian Nation
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Quinault Tribe of the Quinault Reservation, Washington
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4639
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -443,7 +451,7 @@ gaming:
   compacts:
   - state: WA
     status: approved
-    approved: '2002-12-09'
+    approved: '2002-11-22'
     federal_register_citation: 67 FR 72967
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -453,12 +461,12 @@ gaming:
     note: 'Listed as: "Quinault Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Quileute Tribe of the Quileute Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.12.09.Quinault%20Indian%20Nation%20Tribal%20State%20Gaming%20Compact..pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/12/09/02-30968/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Federal
-      Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      The Tribe column and the compact title disagree; the nation named in the title was used. Federal Register
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Nov. 22, 2002. (source compact-wa-quinault-indian-nation-2002-12-09)'
   - state: WA
     status: approved
-    approved: '1999-05-14'
+    approved: '1999-05-05'
     federal_register_citation: 64 FR 26435
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -468,12 +476,12 @@ gaming:
     note: 'Listed as: "Quinault Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Quileute Tribe of the Quileute Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.05.14_quinault_indian_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/05/14/99-12227/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Federal
-      Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      The Tribe column and the compact title disagree; the nation named in the title was used. Federal Register
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on May 5, 1999. (source compact-wa-quinault-indian-nation-1999-05-14)'
   - state: WA
     status: approved
-    approved: '2007-05-31'
+    approved: '2007-05-17'
     federal_register_citation: 72 FR 30392
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -483,12 +491,12 @@ gaming:
     note: 'Listed as: "Quinault Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Quileute Tribe of the Quileute Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.05.31_quinault_indian_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/05/31/E7-10397/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Federal
-      Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      The Tribe column and the compact title disagree; the nation named in the title was used. Federal Register
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on May 17, 2007. (source compact-wa-quinault-indian-nation-2007-05-31)'
   - state: WA
     status: approved
-    approved: '1996-10-15'
+    approved: '1996-10-01'
     federal_register_citation: 61 FR 53751
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -498,12 +506,12 @@ gaming:
     note: 'Listed as: "Quinault Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Quileute Tribe of the Quileute Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.10.15_quinault_indian_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/10/15/96-26322/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Federal
-      Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      The Tribe column and the compact title disagree; the nation named in the title was used. Federal Register
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Oct. 1, 1996. (source compact-wa-quinault-indian-nation-1996-10-15)'
   - state: WA
     status: approved
-    approved: '2015-06-04'
+    approved: '2015-05-29'
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -513,11 +521,12 @@ gaming:
     note: 'Listed as: "Quinault Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Quileute Tribe of the Quileute Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Quinault%20Indian%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13712/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Federal
-      Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      The Tribe column and the compact title disagree; the nation named in the title was used. Federal Register
+      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on May 29, 2015. (source compact-wa-quinault-indian-nation-2015-06-04)'
   - state: WA
     status: approved
+    approved: '1996-10-01'
     dispute_resolution_summary: After written notice the parties meet and confer within ten days; if the
       dispute is not resolved within twenty days of the first meeting either party may take it to arbitration
       under the Commercial Rules of Arbitration of the American Arbitration Association, with a hearing
@@ -592,13 +601,12 @@ jurisdiction:
   note: From a 2016 Office of Tribal Justice compilation hosted by the National Indian Justice Center.
 - topic: public-law-280
   value: retroceded
-  detail: Interior accepted retrocession of all jurisdiction exercised by Washington over the Quinault
-    Indian Reservation, except as provided under RCW 37.12.010-.060 (the eight statutory subjects). (34
-    FR 14288)
+  detail: Interior accepted retrocession of all jurisdiction exercised by Washington over the Quinault Indian Reservation, except as provided under RCW 37.12.010-.060 (the eight statutory subjects), as of the day after the notice was published on September 11, 1969. (34 FR 14288)
   source: federal-register-1969-quinault-retrocession
   confidence: high
   verification: read-in-full
-  as_of: '1969-09-11'
+  as_of: '1969-09-12'
+  locator: 34 FR at 14288
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

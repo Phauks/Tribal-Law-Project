@@ -1,0 +1,64 @@
+key: federal-register-80-9796
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Corrections to Notice of Availability for Proposed Modification to a Coal Mining and Reclamation Plan, Absaloka Mine, Montana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 21365-21366
+  author:
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
+  number: FR Doc. 80-9796
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-04-01/pdf/FR-1980-04-01.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 4
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-04-01/pdf/FR-1980-04-01.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-8860
+- federal-register-80-9840
+file:
+  storage_key: federal-register/1980/80-9796.pdf
+  checksum: c0d9d49e3f9420202ec91fc0d53821a04d1d94abfc26ab82f79d2c6c8c77322c
+  media_type: application/pdf
+  bytes: 648476
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- crow-tribe-of-montana
+topics:
+- mining
+- environmental-review
+subjects:
+- land
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Corrections to Notice of Availability for Proposed Modification to a Coal Mining and Reclamation Plan, Absaloka Mine, Montana, 45 Fed. Reg. 21,365 (Apr. 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-04-01, pages 175-176 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-04-01 by script; not compared with the printed page

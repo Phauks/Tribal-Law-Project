@@ -2,11 +2,13 @@ key: federal-register-79-22325
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Coal Management; Federally Owned Coal Bureau of Land Management 3422, 3430, 3440, 3450, 3460, 3470, 3500,3501,3502,3503,3504,3507
+  title: Coal Management; Federally Owned Coal, 43 C.F.R. Parts 221, 3400-3568
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 42581-42652
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 79-22325
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-07-19/pdf/FR-1979-07-19.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1979-07-19/pdf/FR-1979-07-19.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-79-22365
 file:
   storage_key: federal-register/1979/79-22325.pdf
   checksum: 356bae23f72fdd845359e1ba375b367b14865859cb21e76e614ac38701c6ac56
@@ -36,13 +36,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+- land-sales-and-leases
+- tribal-government
+- environmental-review
+subjects:
+- land
+- government
+- trust
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Coal Management; Federally Owned Coal Bureau of Land Management 3422, 3430, 3440, 3450, 3460, 3470, 3500,3501,3502,3503,3504,3507, 44 Fed. Reg. 42,581 (July 19, 1979). Cut from the day''s issue on GovInfo (FR-1979-07-19, pages 423-494 of the scan), kept because it is about Indians or tribes (names Indians or tribes 48 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Coal Management; Federally Owned Coal, 43 C.F.R. Parts 221, 3400-3568, 44 Fed. Reg. 42,581 (July 19, 1979). Cut from the day''s issue on GovInfo (FR-1979-07-19, pages 423-494 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

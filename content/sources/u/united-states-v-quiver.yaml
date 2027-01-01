@@ -107,10 +107,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 241 U.S. 602 (1916). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep241/usrep241602/usrep241602.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1915-158), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, criminal, family]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: one of the Sioux Indian Reservations in the State of South Dakota
+    reason: The opinion does not say which Sioux reservation it was; the government's argument says only that it had been part of the Great Sioux Reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

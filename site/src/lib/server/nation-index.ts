@@ -82,6 +82,33 @@ function rowOf(record: NationRecord): NationIndexRow {
 
 let rowCache: NationIndexRow[] | undefined;
 
+/** Every other name a nation's record gives it: the federal list's, its own names, other current names and former ones. The site search and the nation pickers find it by any of them. */
+export function otherNamesOf(row: NationIndexRow, record: NationRecord | undefined): string[] {
+	const names = record?.names;
+	const all = [
+		row.listedName,
+		...(names ? [names.official] : []),
+		...(names?.self_designation ?? []).flatMap((name) => [name.name, ...(name.romanized ? [name.romanized] : [])]),
+		...(names?.alternate ?? []).map((name) => name.name),
+		...(names?.former ?? []).map((name) => name.name)
+	];
+	return [...new Set(all)].filter((name) => name !== row.name);
+}
+
+/** The names the Federal Register's lists of recognized tribes gave the nation before, the latest first, for its page. Former names from other records (petitions, state law) help the search only, since no list gave them. */
+export function formerlyListedNames(names: NationRecord['names']) {
+	return (names.former ?? [])
+		.filter((fact) => String(fact.source).startsWith('bia-recognized-entities-') && fact.name !== names.official && fact.name !== displayName(names.official))
+		.sort((one, other) => String(other.as_of ?? '').localeCompare(String(one.as_of ?? '')));
+}
+
+/** Those of a nation's other names that it goes by no longer. */
+export function formerNamesOf(row: NationIndexRow, record: NationRecord | undefined): string[] {
+	const names = record?.names;
+	const current = new Set([row.name, row.listedName, names?.official, ...[...(names?.self_designation ?? []), ...(names?.alternate ?? [])].map((name) => name.name)]);
+	return [...new Set((names?.former ?? []).map((name) => name.name))].filter((name) => !current.has(name));
+}
+
 export function nationIndexRows(): NationIndexRow[] {
 	rowCache ??= nations()
 		.map(rowOf)

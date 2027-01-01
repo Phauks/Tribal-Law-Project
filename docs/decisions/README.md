@@ -78,3 +78,4 @@ A record is never rewritten after it is accepted. A later record supersedes it a
 | [0070](0070-split-the-website-library-across-databases.md) | Split the website's copy of the source library across seven databases | Accepted |
 
 Template: Status, Date, Context, Decision, Consequences, Sources.
+| [0071](0071-serve-books-whose-copyright-has-ended.md) | Serve books and periodicals whose copyright has ended | Accepted |

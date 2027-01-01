@@ -160,16 +160,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 442 U.S. 653 (1979). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep442/usrep442653/usrep442653.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1978-131), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, treaties, trust]
 tribes:
 - omaha-tribe-of-nebraska
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: omaha-tribe-of-nebraska
     named_as: Omaha Indian Tribe
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 658). Respondent, with the United States as trustee of the Tribe's reservation lands.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

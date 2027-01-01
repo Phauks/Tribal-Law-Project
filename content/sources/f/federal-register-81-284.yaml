@@ -2,13 +2,13 @@ key: federal-register-81-284
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Food and Drug Administration 21 CRF Part 436 Tests and Methods of Assay of Antibiotic and Antibiotic-Containing Drugs: Revised Standard Response'
+  title: Business Practices on Indian Reservations Other Than the Navajo, Hopi or Zuni Reservations, 25 C.F.R. Part 251
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 1298-1302
   author:
-  - literal: U.S. Department of Health and Human Services
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 81-284
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-01-06/pdf/FR-1981-01-06.pdf
@@ -40,13 +40,47 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- hopi-tribe-of-arizona
+- zuni-tribe-of-the-zuni-reservation
+- pueblo-of-acoma
+- pueblo-of-cochiti
+- pueblo-of-jemez
+- santo-domingo-pueblo
+- pueblo-of-san-felipe
+- pueblo-of-zia
+- oglala-sioux-tribe
+- cherokee-nation
+- the-choctaw-nation-of-oklahoma
+- red-lake-band-of-chippewa-indians
+- sac-and-fox-nation
+- tohono-oodham-nation-of-arizona
+- havasupai-tribe-of-the-havasupai-reservation
+- hualapai-indian-tribe-of-the-hualapai-indian-reservation
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- shoshone-paiute-tribes-of-the-duck-valley-reservation
+- fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation
+- yomba-shoshone-tribe-of-the-yomba-reservation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- makah-indian-tribe-of-the-makah-indian-reservation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+topics:
+- business-and-loans
+- reservations
+- law-enforcement
+- taxation
+subjects:
+- jurisdiction
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Food and Drug Administration 21 CRF Part 436 Tests and Methods of Assay of Antibiotic and Antibiotic-Containing Drugs: Revised Standard Response, 46 Fed. Reg. 1298 (Jan. 6, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-06, pages 60-64 of the scan), kept because it is about Indians or tribes (names Indians or tribes 49 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Business Practices on Indian Reservations Other Than the Navajo, Hopi or Zuni Reservations, 25 C.F.R. Part 251, 46 Fed. Reg. 1298 (Jan. 6, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-06, pages 60-64 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

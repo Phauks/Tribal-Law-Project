@@ -2,11 +2,13 @@ key: federal-register-64-4804
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Affairs redelegates authority to Bureau Area Directors) as amended (23 F.R. 4386), is further amended to read as follows; ALASKA Sec . 16. Mineral leases and permits. Small Tract Classification
+  title: Redelegation of Authority With Respect to Execution of Oil and Gas Leases on Executive Order Reservations
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '29'
   page: '6362'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 64-4804
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1964-05-14/pdf/FR-1964-05-14.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1964-05-14/pdf/FR-1964-05-14.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-64-4805
 file:
   storage_key: federal-register/1964/64-4804.pdf
   checksum: 4a2573ed04ad917f231905ce52c3a6be43c66d7ba30b3edb3dc3ebbb1f6ffe0d
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- oil-and-gas
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Affairs redelegates authority to Bureau Area Directors) as amended (23 F.R. 4386), is further amended to read as follows; ALASKA Sec . 16. Mineral leases and permits. Small Tract Classification, 29 Fed. Reg. 6362 (May 14, 1964). Cut from the day''s issue on GovInfo (FR-1964-05-14, pages 48-48 of the scan), kept because it is about Indians or tribes (heading: by which the Commissioner of Indian 8:47 am .]). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Redelegation of Authority With Respect to Execution of Oil and Gas Leases on Executive Order Reservations, 29 Fed. Reg. 6362 (May 14, 1964). Cut from the day''s issue on GovInfo (FR-1964-05-14, pages 48-48 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

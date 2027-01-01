@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Oneida Indian Nation
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Oneida Nation of New York
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1979 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -453,9 +461,11 @@ gaming:
     locator: result page 25 (?page=25), row 18
     note: 'Listed as: "Oneida Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Narragansett Indian Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.06.04_oneida_indian_nation_tribal_state_gaming_compact.pdf.
-      The Tribe column and the compact title disagree; the nation named in the title was used.'
+      The Tribe column and the compact title disagree; the nation named in the title was used. What the document
+      shows: The Interior Department approved it on June 4, 1993. (source compact-ny-oneida-indian-nation-1993-06-04)'
   - state: NY
     status: approved
+    approved: '1993-06-04'
     dispute_resolution_summary: After written notice the State and the Nation meet within five days, and
       if the dispute is not resolved within 30 days after the notice it is determined by binding arbitration
       under American Arbitration Association rules before one arbitrator from an agreed list (or three
@@ -622,19 +632,6 @@ treaties:
   confidence: medium
   verification: inferred
   locator: p. 502 (Treaty with the New York Indians, 1838; Kappler header "Jan. 15, 1838. | 7 Stat., 550. | Proclamation, Apr. 4, 1840.")
-  note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. The page is the treaty's first page as the Oklahoma State University database's address gives it.
-- title: Treaty with the Oneida, 1838
-  signed: '1838-02-03'
-  statutes_at_large: 7 Stat. 566
-  kappler:
-    volume: 2
-    page: 517
-    link: https://treaties.okstate.edu/treaties/treaty-with-the-oneida-1838-0517
-  signatory: Oneidea; First Christian of Oneida; Orchard Oneida
-  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
-  confidence: medium
-  verification: inferred
-  locator: p. 517 (Treaty with the Oneida, 1838; Kappler header "Feb. 3, 1838. | 7 Stat., 566. | Proclamation, May 17, 1838.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. The page is the treaty's first page as the Oklahoma State University database's address gives it.
 memberships:
 - organization: United South and Eastern Tribes

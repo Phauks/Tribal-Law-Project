@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- health
+- appropriations
 access:
   open: true
   pull_from:
@@ -62,3 +64,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705155513/https://www.govinfo.gov/app/details/SERIALSET-07100_00_00-068-0139-0000
   captured: '2026-07-05'
+subjects:
+- government
+tribes:
+- cheyenne-and-arapaho-tribes

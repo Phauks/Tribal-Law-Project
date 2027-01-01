@@ -107,10 +107,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 241 U.S. 556 (1916). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep241/usrep241556/usrep241556.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1915-151), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, environment, jurisdiction]
+tribes:
+- seneca-nation-of-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Seneca Nation of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 560). The three men lived on the Cattaraugus Reservation of the Seneca Nation.
+  not_linked:
+  - named_as: Six Nations
+    reason: The opinion says it is unnecessary to review the history of dealings with the Six Nations; only the Seneca treaty was at issue.
+  - named_as: Yakima Indians
+    reason: Named only in describing the earlier case of United States v. Winans.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 274 U.S. 544 (1927). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep274/usrep274544/usrep274544.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1926-095), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction]
+tribes:
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Indian
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 545). The land was a Choctaw allotment under the Choctaw-Chickasaw Supplemental Agreement of 1902; the Nation was not a party.
+  not_linked:
+  - named_as: Chickasaw
+    reason: Named only in the title of the 1902 Choctaw-Chickasaw Supplemental Agreement; the allottee was Choctaw.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

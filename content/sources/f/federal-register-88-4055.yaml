@@ -2,11 +2,13 @@ key: federal-register-88-4055
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Louisiana; Filing of Plat of the Boundaries of the Chitlmacha Indian Reservation, Sections 27 and 34
+  title: Filing of Plat of the Boundaries of the Chitimacha Indian Reservation, Sections 27 and 34, Louisiana
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: '5652'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 88-4055
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-02-25/pdf/FR-1988-02-25.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- reservations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Louisiana; Filing of Plat of the Boundaries of the Chitlmacha Indian Reservation, Sections 27 and 34, 53 Fed. Reg. 5652 (Feb. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-25, pages 92-92 of the scan), kept because it is about Indians or tribes (heading: Boundaries of the Chitlmacha Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Filing of Plat of the Boundaries of the Chitimacha Indian Reservation, Sections 27 and 34, Louisiana, 53 Fed. Reg. 5652 (Feb. 25, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-25, pages 92-92 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

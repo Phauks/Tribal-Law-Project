@@ -2,7 +2,7 @@ key: federal-register-76-19880
 kind: federal-register-notice
 citation:
   type: legislation
-  title: KIOWA, COMANCHE AND APACHE TRIBES Plan for the Use and Distribution of Judgment Funds
+  title: Plan for the Use and Distribution of Judgment Funds, Kiowa, Comanche and Apache Tribes
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
@@ -26,8 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1976-07-09/pdf/FR-1976-07-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-76-19905
-- federal-register-76-19907
-- federal-register-76-19969
 file:
   storage_key: federal-register/1976/76-19880.pdf
   checksum: 955fc3c5b4bfce5e251ce7e3efbf7c86e7580a80c742684bc1fd271654c6833b
@@ -42,14 +40,18 @@ jurisdictions:
 - level: federal
 tribes:
 - kiowa-tribe
+- comanche-nation
 - apache-tribe-of-oklahoma
+topics:
+- judgment-funds
+- enrollment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: KIOWA, COMANCHE AND APACHE TRIBES Plan for the Use and Distribution of Judgment Funds, 41 Fed. Reg. 28,327 (July 9, 1976). Cut from the day''s issue on GovInfo (FR-1976-07-09, pages 81-82 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Judgment Funds, Kiowa, Comanche and Apache Tribes, 41 Fed. Reg. 28,327 (July 9, 1976). Cut from the day''s issue on GovInfo (FR-1976-07-09, pages 81-82 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -5,8 +5,9 @@
  *
  * Readers see context only from documents the website already serves in
  * full at /copies/ (U.S. government works, nations' own laws and
- * constitutions, tribal court opinions the site shows): showing a paragraph
- * of a document anyone can open gives nothing away. A quotation whose only
+ * constitutions, tribal court opinions the site shows, unless the nation has
+ * chosen Cite only or Hide; src/lib/server/open-copies.ts): showing a
+ * paragraph of a document anyone can open gives nothing away. A quotation whose only
  * copy is private (a Westlaw print, a journal article) gets no context on
  * the public page. The writers' quotation check looks in private copies too,
  * but reports only the few words that differ.
@@ -24,6 +25,7 @@ import {
 } from '../quote-context.ts';
 import { copyPath } from '../public-copies.ts';
 import { inGroupsOf, placeholdersFor } from '#lib/server/database-groups.ts';
+import type { LibraryDocumentKeys, OpenCopies } from './open-copies.ts';
 import type { SourceLibrary } from './source-library.ts';
 
 /** The longest quotation looked for, in characters, and the largest document read whole. */
@@ -37,6 +39,7 @@ interface DocumentRow {
 	database: D1Database;
 	document_id: number;
 	key: string;
+	other_keys: string | null;
 	served: number;
 	format: string | null;
 	captured: string | null;
@@ -58,6 +61,9 @@ export interface QuoteSourceDocument {
 	characters: number | null;
 }
 
+/** Asks which library documents readers can open now (src/lib/server/open-copies.ts, openCopies). */
+export type OpenCopiesOf = (documents: readonly LibraryDocumentKeys[]) => Promise<OpenCopies>;
+
 export interface FoundQuote {
 	document: QuoteSourceDocument;
 	context: QuoteContext;
@@ -67,26 +73,28 @@ export function isSourceKey(key: string): boolean {
 	return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) && key.length <= 200;
 }
 
-/** Which of these source records have the text of at least one document the website serves. */
-export async function sourcesWithPublicText(library: SourceLibrary, keys: string[]): Promise<string[]> {
+/** Which of these source records have the text of at least one document readers can open. */
+export async function sourcesWithPublicText(library: SourceLibrary, keys: string[], openOf: OpenCopiesOf): Promise<string[]> {
 	const wanted = [...new Set(keys.filter(isSourceKey))].slice(0, 300);
 	if (wanted.length === 0) return [];
-	const found = new Set<string>();
+	const documents: ({ record: string } & LibraryDocumentKeys)[] = [];
 	// D1 allows 100 bound values in a statement. Every section is asked at once.
 	for (const group of inGroupsOf(wanted, 90)) {
 		const answers = await Promise.all(
 			library.map((section) =>
 				section.database
 					.prepare(
-						`SELECT DISTINCT r.record FROM citing_records r JOIN documents d ON d.document_id = r.document_id
+						`SELECT DISTINCT r.record, d.key, d.other_keys FROM citing_records r JOIN documents d ON d.document_id = r.document_id
 						 WHERE d.served = 1 AND d.text_status != 'none' AND r.record IN (${placeholdersFor(group)})`
 					)
 					.bind(...group)
-					.all<{ record: string }>()
+					.all<{ record: string } & LibraryDocumentKeys>()
 			)
 		);
-		for (const answer of answers) for (const row of answer.results) found.add(row.record);
+		for (const answer of answers) documents.push(...answer.results);
 	}
+	const open = await openOf(documents);
+	const found = new Set(documents.filter((document) => open.isOpen(document)).map((document) => document.record));
 	return wanted.filter((key) => found.has(key));
 }
 
@@ -96,7 +104,7 @@ async function documentsFor(library: SourceLibrary, source: string, publicOnly: 
 		library.map(async (section) => {
 			const { results } = await section.database
 				.prepare(
-					`SELECT d.document_id, d.key, d.served, d.format, d.captured, d.record_kinds, d.characters, d.title
+					`SELECT d.document_id, d.key, d.other_keys, d.served, d.format, d.captured, d.record_kinds, d.characters, d.title
 					 FROM citing_records r JOIN documents d ON d.document_id = r.document_id
 					 WHERE r.record = ?1 AND d.text_status != 'none' AND COALESCE(d.characters, 0) <= ?2 ${publicOnly ? 'AND d.served = 1' : ''}
 					 ORDER BY d.served DESC, d.characters DESC LIMIT 6`
@@ -155,15 +163,22 @@ function better(candidate: { location: QuoteLocation; row: DocumentRow }, best: 
 
 /**
  * The quotation in its paragraph, from the best-matching document a source
- * record cites. With publicOnly, only documents the website serves are read.
+ * record cites. With publicOnly, only documents readers can open are read.
+ * `restrictable` says that a nation could restrict one of the documents
+ * looked in.
  */
 export async function findQuotation(
 	library: SourceLibrary,
 	source: string,
 	quotation: string,
-	{ publicOnly, cache }: { publicOnly: boolean; cache?: ParagraphCache }
-): Promise<{ found: FoundQuote | null; documents: QuoteSourceDocument[] }> {
-	const rows = await documentsFor(library, source, publicOnly);
+	{ publicOnly, openOf, cache }: { publicOnly: boolean; openOf: OpenCopiesOf; cache?: ParagraphCache }
+): Promise<{ found: FoundQuote | null; documents: QuoteSourceDocument[]; restrictable: boolean }> {
+	const listed = await documentsFor(library, source, publicOnly);
+	const open = await openOf(listed.filter((row) => row.served === 1));
+	const restrictable = listed.some((row) => open.isRestrictable(row));
+	const rows = listed
+		.map((row) => ({ ...row, served: row.served === 1 && open.isOpen(row) ? 1 : 0 }))
+		.filter((row) => !publicOnly || row.served === 1);
 	let best: { location: QuoteLocation; row: DocumentRow; paragraphs: SourceParagraph[] } | undefined;
 	for (const row of rows) {
 		const paragraphs = await paragraphsFor(row.database, row.document_id, cache);
@@ -172,9 +187,9 @@ export async function findQuotation(
 		if (best?.location.match === 'exact' && best.row.served === 1) break;
 	}
 	const documents = rows.map((row) => describe(row, null));
-	if (!best) return { found: null, documents };
+	if (!best) return { found: null, documents, restrictable };
 	const context = quoteContext(best.paragraphs, best.location);
-	return { found: { document: describe(best.row, context.page), context }, documents };
+	return { found: { document: describe(best.row, context.page), context }, documents, restrictable };
 }
 
 /** What the writers' quotation check says about one quotation. */
@@ -196,11 +211,12 @@ export interface QuotationCheck {
 export async function checkQuotation(
 	library: SourceLibrary,
 	quotation: { text: string; source: string; pinpoint: string | null; line: number },
+	openOf: OpenCopiesOf,
 	cache?: ParagraphCache
 ): Promise<QuotationCheck> {
 	const excerpt = quotation.text.length > 80 ? `${quotation.text.slice(0, 80)}…` : quotation.text;
 	const base = { line: quotation.line, source: quotation.source, pinpoint: quotation.pinpoint, excerpt };
-	const { found, documents } = await findQuotation(library, quotation.source, quotation.text, { publicOnly: false, cache });
+	const { found, documents } = await findQuotation(library, quotation.source, quotation.text, { publicOnly: false, openOf, cache });
 	if (documents.length === 0) {
 		return { ...base, result: 'no-copy', readersCanOpen: false, copy: null, differences: [], shortCopy: false };
 	}

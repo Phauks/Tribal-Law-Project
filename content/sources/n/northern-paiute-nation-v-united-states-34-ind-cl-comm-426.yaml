@@ -34,9 +34,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- te-moak-tribe-of-western-shoshone-indians-of-nevada
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: te-moak-tribe-of-western-shoshone-indians-of-nevada
+    named_as: Te-Moak Bands
+    role: subject
+    note: Matched by the script from the whole opinion, which names it once; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +60,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/2000'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d087a_v34_p426.pdf
+  captured: '2026-11-27'

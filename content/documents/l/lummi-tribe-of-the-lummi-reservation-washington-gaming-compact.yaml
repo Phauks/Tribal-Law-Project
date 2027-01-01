@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1995-11-13'
     listed: '1995-12-18'
     published: '1995-12-18'
   approval:
@@ -50,12 +51,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2001-amendment
-  label: 2001 amendment
+  label: First amendment (2001)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2001-02-08'
     listed: '2001-02-27'
     published: '2001-02-27'
   approval:
@@ -65,7 +67,7 @@ versions:
     locator: 66 Fed. Reg. 12542 (Feb. 27, 2001)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2001-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2001.02.27 Lummi Tribe Tribal State Gaming
       Compact._0.pdf
@@ -106,6 +108,7 @@ versions:
   amends:
   - 1995-original
   dates:
+    approved: '2006-07-26'
     listed: '2006-09-12'
     published: '2006-09-12'
   approval:
@@ -115,7 +118,7 @@ versions:
     locator: 71 Fed. Reg. 53706 (Sept. 12, 2006)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2006-09-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2006.09.12 Lummi Tribe Tribal State Gaming
       Compact.Amendment.pdf
@@ -147,12 +150,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Second amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -162,7 +166,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_lummi_tribe_tribal_state_gaming_compact.pdf
     sha256: ccf8abf9d56045b8acdf1f83322bdddf7295ccde904e2ac7d8b23f7379777512
@@ -198,12 +202,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2014-amendment
-  label: 2014 amendment
+  label: Third amendment (2014)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2014-03-31'
     listed: '2014-04-08'
     published: '2014-04-08'
   approval:
@@ -213,7 +218,7 @@ versions:
     locator: 79 Fed. Reg. 19353 (Apr. 8, 2014)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2014-04-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2014.04.08 Lummi Tribe Tribal State Gaming
       Compact.pdf
@@ -238,12 +243,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fourth amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -253,7 +259,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2015.06.04_lummi_nation_tribal_state_gaming_compact.pdf
     sha256: b0ade2867a99da9ddab65b9395da16d4667ad8ddc59c9c0484f1273e11497ccb
@@ -287,12 +293,13 @@ versions:
       show no dispute clause to compare against, so the new step may be additive or may follow an existing process.
       The 2015 Addendum closely follows the Elwha Tribal Community''s 2015 amendment in the same batch set.'
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Fifth amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -302,7 +309,7 @@ versions:
     locator: 86 Fed. Reg. 49052 (Sept. 1, 2021)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_lummi_tribe_tribal_state_gaming_compact.pdf
     sha256: 835ba132e9d36e9c1e6881bc42789add17ad18c0d0cbb51f36839bf0023d30d0
@@ -342,6 +349,7 @@ versions:
   amends:
   - 1995-original
   dates:
+    approved: '2021-12-20'
     listed: '2021-12-27'
     published: '2021-12-27'
   approval:
@@ -351,7 +359,7 @@ versions:
     locator: 86 Fed. Reg. 73313 (Dec. 27, 2021)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2021-12-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.12.27_lummi_nation_tribal_state_gaming_compact.pdf
     sha256: 7e2caa9946c587bd8d63aae23aa81ad3e92f64a321e9ecc7d3bb06ebc2f81b70
@@ -380,7 +388,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2026-amendment
-  label: 2026 amendment
+  label: Sixth amendment (2026)
   event: amendment
   status: in-effect
   amends:
@@ -395,7 +403,7 @@ versions:
     locator: 91 Fed. Reg. 5508 (Feb. 6, 2026)
   source: compact-wa-lummi-tribe-of-the-lummi-reservation-2026-02-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/sixth_amendment_to_lummi_&_wa_gaming_compact.pdf
     sha256: 4066a46567e9c5367fef15c2dbfb8cf31c5eede13a4c192f1e2726e96ee0ea04

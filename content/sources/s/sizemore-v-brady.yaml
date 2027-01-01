@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 235 U.S. 441 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep235/usrep235441/usrep235441.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1914-037), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, government]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 446). The Creek agreements and lands are what the case is about.
+  not_linked:
+  - named_as: Cherokees
+    reason: Discussed only through the earlier case of Gritts v. Fisher.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

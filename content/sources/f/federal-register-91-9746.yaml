@@ -1,0 +1,68 @@
+key: federal-register-91-9746
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Information Relating to Bowhead Whales
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 19098-19100
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
+  number: FR Doc. 91-9746
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-04-25/pdf/FR-1991-04-25.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 4
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-04-25/pdf/FR-1991-04-25.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1991/91-9746.pdf
+  checksum: 39c60805fd95c759e0097b139f2c91c31c1f48a3fe2a9da001514c424cc286a5
+  media_type: application/pdf
+  bytes: 3680181
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- native-village-of-gambell
+- native-village-of-savoonga
+- native-village-of-wales
+- native-village-of-kivalina
+- native-village-of-point-hope
+- village-of-wainwright
+- native-village-of-barrow-inupiat-traditional-government
+- native-village-of-nuiqsut
+- kaktovik-village
+topics:
+- hunting-and-wildlife
+subjects:
+- culture
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Relating to Bowhead Whales, 56 Fed. Reg. 19,098 (Apr. 25, 1991). Cut from the day''s issue on GovInfo (FR-1991-04-25, pages 110-112 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-04-25 by script; not compared with the printed page

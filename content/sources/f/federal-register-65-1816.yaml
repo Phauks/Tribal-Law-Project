@@ -1,0 +1,57 @@
+key: federal-register-65-1816
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Designation of Modified Certified Brucellosis Areas, 9 C.F.R. Part 78
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '30'
+  page: 2307-2308
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Research Service
+  number: FR Doc. 65-1816
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1965-02-20/pdf/FR-1965-02-20.pdf
+  issued:
+    date-parts:
+    - - 1965
+      - 2
+      - 20
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1965-02-20/pdf/FR-1965-02-20.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1965/65-1816.pdf
+  checksum: df02a57d60a96877e24518d2f0cf3f6dd359baae8aa7e19650751f6c452af0bb
+  media_type: application/pdf
+  bytes: 394716
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Designation of Modified Certified Brucellosis Areas, 9 C.F.R. Part 78, 30 Fed. Reg. 2307 (Feb. 20, 1965). Cut from the day''s issue on GovInfo (FR-1965-02-20, pages 11-12 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1965-02-20 by script; not compared with the printed page

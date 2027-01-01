@@ -2,7 +2,7 @@ key: federal-register-80-9234
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Caddo Tribe of Indians; Plan for the Use and Distribution of the Caddo Tribe of Indians Judgment Funds in Docket 226 Before the Indian Claims Commission
+  title: Plan for the Use and Distribution of Caddo Tribe of Indians Judgment Funds, Docket 226
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- caddo-nation-of-oklahoma
+topics:
+- judgment-funds
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Caddo Tribe of Indians; Plan for the Use and Distribution of the Caddo Tribe of Indians Judgment Funds in Docket 226 Before the Indian Claims Commission, 45 Fed. Reg. 20,163 (Mar. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-27, pages 127-128 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Caddo Tribe of Indians Judgment Funds, Docket 226, 45 Fed. Reg. 20,163 (Mar. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-27, pages 127-128 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

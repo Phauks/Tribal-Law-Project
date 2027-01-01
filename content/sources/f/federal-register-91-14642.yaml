@@ -2,11 +2,13 @@ key: federal-register-91-14642
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Public and Indian Housing Drug Elimination Program; Notice of Funding Availability URBAN DEVELOPMENT Office of the Assistant Secretary for
+  title: Public and Indian Housing Drug Elimination Program; Notice of Funding Availability, FY 1991
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 28288-28300
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 91-14642
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-06-19/pdf/FR-1991-06-19.pdf
@@ -37,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- law-enforcement
+- appropriations-and-grants
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Public and Indian Housing Drug Elimination Program; Notice of Funding Availability URBAN DEVELOPMENT Office of the Assistant Secretary for, 56 Fed. Reg. 28,288 (June 19, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-19, pages 266-278 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing Drug). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public and Indian Housing Drug Elimination Program; Notice of Funding Availability, FY 1991, 56 Fed. Reg. 28,288 (June 19, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-19, pages 266-278 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

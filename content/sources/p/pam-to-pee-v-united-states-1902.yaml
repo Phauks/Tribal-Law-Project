@@ -114,10 +114,34 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 187 U.S. 371 (1902). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep187/usrep187371/usrep187371.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1902-003), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction]
+tribes:
+- pokagon-band-of-potawatomi-indians
+- nottawaseppi-huron-band-of-the-potawatomi
+- match-e-be-nash-she-wish-band-of-pottawatomi
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pokagon-band-of-potawatomi-indians
+    named_as: Pottawatomie Indians of Michigan and Indiana
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 371), though which nation of today is meant is likely rather than certain. The petitioners were 363 named people who said they were part of this group. The opinion names no band and says they no longer had a Tribal organization. The three nations listed are the ones in southern Michigan and northern Indiana today whose people come from the Potawatomi who stayed.
+  - nation: nottawaseppi-huron-band-of-the-potawatomi
+    named_as: Pottawatomie Indians of Michigan and Indiana
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 371), though which nation of today is meant is likely rather than certain. The petitioners were 363 named people who said they were part of this group. The opinion names no band and says they no longer had a Tribal organization. The three nations listed are the ones in southern Michigan and northern Indiana today whose people come from the Potawatomi who stayed.
+  - nation: match-e-be-nash-she-wish-band-of-pottawatomi
+    named_as: Pottawatomie Indians of Michigan and Indiana
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 371), though which nation of today is meant is likely rather than certain. The petitioners were 363 named people who said they were part of this group. The opinion names no band and says they no longer had a Tribal organization. The three nations listed are the ones in southern Michigan and northern Indiana today whose people come from the Potawatomi who stayed.
+  not_linked:
+  - named_as: Pottawatomie Nation (the people who moved west)
+    reason: Named only as the larger nation whose annuities were divided. It was not a party.
+  - named_as: Chippewa and Ottawa Indians
+    reason: Named only as parties to the treaty of 1833 and in a resolution of 1866.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

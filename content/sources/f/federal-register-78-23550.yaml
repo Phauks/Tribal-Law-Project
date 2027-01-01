@@ -2,11 +2,13 @@ key: federal-register-78-23550
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PARTY HEALTH, EDUCATION, AND WELFARE Office of Education
+  title: 'Direct, Discretionary Grant Programs: Closing Dates for Transmittal of Applications for Fiscal Year 1979'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 37615-37659
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 78-23550
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-08-23/pdf/FR-1978-08-23.pdf
@@ -23,8 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1978-08-23/pdf/FR-1978-08-23.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-78-23590
-- federal-register-78-23598
 - federal-register-78-23697
 - federal-register-78-23726
 file:
@@ -39,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PARTY HEALTH, EDUCATION, AND WELFARE Office of Education, 43 Fed. Reg. 37,615 (Aug. 23, 1978). Cut from the day''s issue on GovInfo (FR-1978-08-23, pages 197-241 of the scan), kept because it is about Indians or tribes (names Indians or tribes 52 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Direct, Discretionary Grant Programs: Closing Dates for Transmittal of Applications for Fiscal Year 1979, 43 Fed. Reg. 37,615 (Aug. 23, 1978). Cut from the day''s issue on GovInfo (FR-1978-08-23, pages 197-241 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

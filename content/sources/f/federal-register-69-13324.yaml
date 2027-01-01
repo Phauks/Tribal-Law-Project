@@ -2,7 +2,7 @@ key: federal-register-69-13324
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 221— OPERATION AND MAINTENANCE CHARGES Tribal and Trust Patent Indian Lands of the San Carlos Irrigation Project, Ariz.; Basic Charges
+  title: Basic Charges, Tribal and Trust Patent Indian Lands of the San Carlos Irrigation Project, Ariz., 25 C.F.R. Part 221
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '34'
@@ -26,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1969-11-08/pdf/FR-1969-11-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-69-13325
-- federal-register-69-13352
 file:
   storage_key: federal-register/1969/69-13324.pdf
   checksum: 857501faa8c960221ae19776dde0508a4a57b901d0d6279ae1c4bac95bd27c37
@@ -39,13 +38,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+topics:
+- irrigation-charges
+- water-and-irrigation
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 221— OPERATION AND MAINTENANCE CHARGES Tribal and Trust Patent Indian Lands of the San Carlos Irrigation Project, Ariz.; Basic Charges, 34 Fed. Reg. 18,087 (Nov. 8, 1969). Cut from the day''s issue on GovInfo (FR-1969-11-08, pages 7-7 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Basic Charges, Tribal and Trust Patent Indian Lands of the San Carlos Irrigation Project, Ariz., 25 C.F.R. Part 221, 34 Fed. Reg. 18,087 (Nov. 8, 1969). Cut from the day''s issue on GovInfo (FR-1969-11-08, pages 7-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -32,9 +32,15 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- pueblo-of-san-ildefonso
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: pueblo-of-san-ildefonso
+    named_as: San Ildefonso Pueblo
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 11 times; not yet checked.
   not_linked:
   - named_as: Northern Pueblo
     reason: More than one of today's nations shares this name (carolinian-people-of-the-northern-mariana-islands, koi-nation-of-northern-california, northern-arapaho-tribe-of-the-wind-river-reservation, northern-band-of-mono-yokuts, northern-cherokee-nation-of-the-old-louisiana-territory, northern-cherokee-tribe-of-indians-of-missouri-and-arkansas and 5 more); which the case concerns has not been checked.

@@ -23,9 +23,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-rincon-band-of-luiseno-indians-1999-01-22
+    locator: Interior's letter of Jan. 22, 1999
   source: compact-ca-rincon-band-of-luiseno-indians-1999-01-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 1999.01.22 Rincon Band of Luiseno Mission Indians
       DISAPPROVAL LETTER_0.pdf
@@ -36,6 +38,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2013-02-08'

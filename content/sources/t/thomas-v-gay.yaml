@@ -106,10 +106,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 169 U.S. 264 (1898). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep169/usrep169264/usrep169264.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-078), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land, treaties]
+tribes:
+- the-osage-nation
+- kaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 268). Not a party. The taxed cattle grazed on the Osage reservation under leases the Osage government made.
+  - nation: kaw-nation
+    named_as: Kaw or Kansas Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 264). Not a party. The Kaw reservation was attached to Kay County together with the Osage land, and the Court ruled on whether both were inside Oklahoma Territory.
+  not_linked:
+  - named_as: Cherokee Nation
+    reason: Discussed only as the earlier owner of the land. The Court said it need not decide whether the Cherokee treaty promise against inclusion in a State or Territory passed with the land to the Osage and Kaw (pages 268-270).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

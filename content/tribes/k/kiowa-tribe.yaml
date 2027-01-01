@@ -548,8 +548,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: court-of-indian-offenses
   name: Southern Plains CFR Court (Court of Indian Offenses)
@@ -611,34 +611,37 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2006-10-23'
+    approved: '2006-09-05'
     federal_register_citation: 71 FR 62120
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2006-10-23'
     locator: result page 28 (?page=28), row 2
-    note: 'Listed as: "Kiowa Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Kiowa Tribe (previously listed as Kiowa Indian Tribe of Oklahoma)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202006.10.23%20Kiowa%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Kiowa Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Kiowa
+      Tribe (previously listed as Kiowa Indian Tribe of Oklahoma)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202006.10.23%20Kiowa%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2006/10/23/E6-17703/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Sept. 5, 2006. (source compact-ok-kiowa-tribe-2006)'
   - state: OK
     status: approved
-    approved: '2019-04-16'
+    approved: '2019-03-08'
     federal_register_citation: 84 FR 15634
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2019-04-16'
     locator: result page 28 (?page=28), row 3
-    note: 'Listed as: "Kiowa Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Kiowa Tribe (previously listed as Kiowa Indian Tribe of Oklahoma)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2004.16.2019%20Kiowa%20Tribe%20Oklahoma%20Model%20Tribal%20Gaming%20Compact%20Supplement.pdf.
+    note: 'Listed as: "Kiowa Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Kiowa
+      Tribe (previously listed as Kiowa Indian Tribe of Oklahoma)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2004.16.2019%20Kiowa%20Tribe%20Oklahoma%20Model%20Tribal%20Gaming%20Compact%20Supplement.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/04/16/2019-07470/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-in-the-state-of-oklahoma.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Mar. 8, 2019. (source compact-ok-kiowa-tribe-2019-04-16)'
   - state: OK
     status: approved
+    approved: '2006-09-05'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

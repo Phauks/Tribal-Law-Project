@@ -1,0 +1,58 @@
+key: federal-register-74-29976-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Villages, Land Selections by Unapproved Native Villages, Order No. 2968
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: '44466'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  number: FR Doc. 74-29976
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-12-24/pdf/FR-1974-12-24.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 12
+      - 24
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-12-24/pdf/FR-1974-12-24.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1974/74-29976-again.pdf
+  checksum: 7992df072b71d91d9dac6aca792e08f09907e641bb12c99e5b2f855af2eddf93
+  media_type: application/pdf
+  bytes: 287113
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+- recognition
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Villages, Land Selections by Unapproved Native Villages, Order No. 2968, 39 Fed. Reg. 44,466 (Dec. 24, 1974). Cut from the day''s issue on GovInfo (FR-1974-12-24, pages 90-90 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-12-24 by script; not compared with the printed page

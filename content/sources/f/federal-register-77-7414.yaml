@@ -1,0 +1,57 @@
+key: federal-register-77-7414
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Revision of Power Rates, San Carlos Indian Irrigation, Arizona, 25 C.F.R. Part 233
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 13821-13823
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 77-7414
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-03-14/pdf/FR-1977-03-14.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 3
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-03-14/pdf/FR-1977-03-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-77-7449
+file:
+  storage_key: federal-register/1977/77-7414.pdf
+  checksum: de2e008c41b3b3be7fab6f2fa74d029f3548dd50af55b88cd481985cfa0194a6
+  media_type: application/pdf
+  bytes: 581920
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- irrigation-charges
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Revision of Power Rates, San Carlos Indian Irrigation, Arizona, 25 C.F.R. Part 233, 42 Fed. Reg. 13,821 (Mar. 14, 1977). Cut from the day''s issue on GovInfo (FR-1977-03-14, pages 31-33 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-03-14 by script; not compared with the printed page

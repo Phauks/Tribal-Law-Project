@@ -44,3 +44,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219081523/https://lldc.mainelegislature.org/Open/Rpts/e78_m2m38_2025_DAFS.pdf
+  captured: '2026-12-19'

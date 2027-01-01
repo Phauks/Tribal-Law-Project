@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2004-12-17'
     listed: '2005-01-27'
     published: '2005-01-27'
   approval:
@@ -49,6 +50,7 @@ versions:
       its Governor, may request renegotiation of subsections A and E of Part 11.
     verification: read-in-full
     reviewer: small model, first pass
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
@@ -56,6 +58,7 @@ versions:
   amends:
   - 2005-original
   dates:
+    approved: '2018-08-09'
     listed: '2018-08-17'
     published: '2018-08-17'
   approval:
@@ -65,7 +68,7 @@ versions:
     locator: 83 Fed. Reg. 41101 (Aug. 17, 2018)
   source: compact-ok-absentee-shawnee-tribe-of-indians-of-oklahoma-2018-08-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.08.17 Absentee  Shawnee Compact Amendment.pdf
     sha256: 4eb09f2b365a6a0b7ed38c99c38be2697eed3b2f25718d3fdbf5a8586ab40de7

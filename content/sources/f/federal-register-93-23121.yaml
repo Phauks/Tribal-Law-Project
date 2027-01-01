@@ -2,11 +2,13 @@ key: federal-register-93-23121
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Opportunities for Youth: Youthbuild Program; and Notice of Funds Availability for the Development and Implementation of Youthbuild Programs; Proposed Rule and Notice'
+  title: 'Opportunities for Youth: Youthbuild Program, 24 CFR Part 585'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 49828-49848
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Community Planning and Development
   number: FR Doc. 93-23121
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1993-09-23/pdf/FR-1993-09-23.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-93-23122
 - federal-register-93-23308
-- federal-register-93-23365
 file:
   storage_key: federal-register/1993/93-23121.pdf
   checksum: 4a2088bd8a9c4714c3bfea5f520bb8fb821bf1969ba130851ef880d8f6251565
@@ -38,13 +39,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- education
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Opportunities for Youth: Youthbuild Program; and Notice of Funds Availability for the Development and Implementation of Youthbuild Programs; Proposed Rule and Notice, 58 Fed. Reg. 49,828 (Sept. 23, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-23, pages 418-438 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Opportunities for Youth: Youthbuild Program, 24 CFR Part 585, 58 Fed. Reg. 49,828 (Sept. 23, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-23, pages 418-438 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

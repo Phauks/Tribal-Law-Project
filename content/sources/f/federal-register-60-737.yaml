@@ -2,13 +2,13 @@ key: federal-register-60-737
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART T 49— EXCHANGES FOR CON SOLIDATION OR EXTENSIONS OF INDIAN RESERVATIONS OR IN* DIAN HOLDINGS
+  title: Exchanges for Consolidation or Extensions of Indian Reservations or Indian Holdings, 43 C.F.R. Part 149
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '25'
   page: 649-651
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 60-737
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1960-01-26/pdf/FR-1960-01-26.pdf
@@ -36,13 +36,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- hualapai-indian-tribe-of-the-hualapai-indian-reservation
+- tohono-oodham-nation-of-arizona
+- navajo-nation
+topics:
+- land-sales-and-leases
+- reservations
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART T 49— EXCHANGES FOR CON SOLIDATION OR EXTENSIONS OF INDIAN RESERVATIONS OR IN* DIAN HOLDINGS, 25 Fed. Reg. 649 (Jan. 26, 1960). Cut from the day''s issue on GovInfo (FR-1960-01-26, pages 25-27 of the scan), kept because it is about Indians or tribes (heading: INDIAN RESERVATIONS OR IN*). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Exchanges for Consolidation or Extensions of Indian Reservations or Indian Holdings, 43 C.F.R. Part 149, 25 Fed. Reg. 649 (Jan. 26, 1960). Cut from the day''s issue on GovInfo (FR-1960-01-26, pages 25-27 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

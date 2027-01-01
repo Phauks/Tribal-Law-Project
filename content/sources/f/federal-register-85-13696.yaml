@@ -2,13 +2,13 @@ key: federal-register-85-13696
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Special Laws and Rules; Segregation and Opening of Public Lands; Restatement of Procedures; Proposed Rulemaking Bureau of Land Management Special Laws and Rules; Restatement
+  title: Special Laws and Rules; Restatement of Procedures for the Segregation and Opening of Public Lands, 43 C.F.R. Part 2090
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 24122-24128
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 85-13696
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1985-06-07/pdf/FR-1985-06-07.pdf
@@ -38,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-withdrawals
+- allotment
+- alaska-native-corporations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Special Laws and Rules; Segregation and Opening of Public Lands; Restatement of Procedures; Proposed Rulemaking Bureau of Land Management Special Laws and Rules; Restatement, 50 Fed. Reg. 24,122 (June 7, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-07, pages 222-228 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Special Laws and Rules; Restatement of Procedures for the Segregation and Opening of Public Lands, 43 C.F.R. Part 2090, 50 Fed. Reg. 24,122 (June 7, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-07, pages 222-228 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

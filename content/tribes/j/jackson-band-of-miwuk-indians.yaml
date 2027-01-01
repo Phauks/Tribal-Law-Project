@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Jackson Band of Miwuk Indians
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Jackson Rancheria of Me-Wuk Indians of California
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1981 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -375,7 +383,7 @@ gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '2016-10-31'
+    approved: '2016-10-21'
     federal_register_citation: 81 FR 75428
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -385,11 +393,12 @@ gaming:
     note: 'Listed as: "Jackson Band of Miwuk Indians Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Jackson Band of Miwuk Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.10.31%20Jackson%20Band%20of%20Miwuk%20Indians%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/10/31/2016-26250/indian-gaming-approval-of-amended-tribal-state-class-iii-gaming-compact-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 21, 2016. (source compact-ca-jackson-band-of-miwuk-indians-2016-10-31)'
   - state: CA
     status: approved
-    approved: '1998-10-22'
+    approved: '1998-10-08'
     federal_register_citation: 63 FR 56660
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -399,11 +408,12 @@ gaming:
     note: 'Listed as: "Jackson Band of Miwuk Indians Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Jackson Band of Miwuk Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.22_jackson_rancheria_of_miwuk_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/10/22/98-28308/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 8, 1998. (source compact-ca-jackson-band-of-miwuk-indians-1998-10-22)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -413,11 +423,11 @@ gaming:
     note: 'Listed as: "Jackson Band of Miwuk Indians Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Jackson Band of Miwuk Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_jackson_rancheria_bnd_of_miwuk_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-jackson-band-of-miwuk-indians-2000-05-16)'
   - state: CA
     status: deemed-approved
-    approved: '2015-10-23'
     federal_register_citation: 80 FR 64442
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -427,10 +437,12 @@ gaming:
     note: 'Listed as: "Jackson Band of Miwuk Indians Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Jackson Band of Miwuk Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.10.23%20Jackson%20Band%20of%20Miwuk%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/10/23/2015-27090/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Oct. 16, 2015. (source compact-ca-jackson-band-of-miwuk-indians-2015-10-23)'
   - state: CA
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
       and meet and confer within 30 days; if unresolved, either party may seek arbitration before a JAMS
       arbitrator under JAMS Comprehensive Arbitration (though neither must agree to arbitrate), and disputes
@@ -489,8 +501,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

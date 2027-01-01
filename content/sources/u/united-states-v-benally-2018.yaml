@@ -3,7 +3,7 @@ kind: federal-case
 citation:
   type: legal_case
   title: United States v. Benally
-  authority: nited States District Court for the District of New Mexico
+  authority: United States District Court for the District of New Mexico
   container-title: F. Supp. 3d
   volume: '350'
   page: '1183'
@@ -32,16 +32,22 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- navajo-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: navajo-nation
+    named_as: Navajo
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 28 times; not yet checked.
 jurisdictions:
 - level: federal
 topics:
 - federal-court-indian-law
 found_in:
 - 2026-11-26-federal-court-indian-law-opinions
-notes: Published at 350 F. Supp. 3d 1183. Decided by the nited States District Court for the District of New Mexico on Nov. 21, 2018. Found by scripts/caselaw/state_court_opinions.py in the Caselaw Access Project's volumes, with an Indian law term score of 2; an AI reader read excerpts and judged it an Indian law case (investigation of crime in Navajo Nation Indian Country, suppression).
+notes: Published at 350 F. Supp. 3d 1183. Decided by the United States District Court for the District of New Mexico on Nov. 21, 2018. Found by scripts/caselaw/state_court_opinions.py in the Caselaw Access Project's volumes, with an Indian law term score of 2; an AI reader read excerpts and judged it an Indian law case (investigation of crime in Navajo Nation Indian Country, suppression).
 review:
   status: unverified
   by: scripts/caselaw/state_court_opinions.py

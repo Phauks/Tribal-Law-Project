@@ -25,9 +25,20 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20250804145517/https://cases.justia.com/federal/appellate-courts/ca9/21-15751/21-15751-2022-07-28.pdf
   captured: '2025-08-04'
+file:
+  storage_key: westlaw/chicken-ranch-rancheria-v-california-2022-westlaw.pdf
+  checksum: 199e7b4798e9bc6a250e02dc53dd7f524b662eb5f5c39adfe8d0e6b67ce24147
+  media_type: application/pdf
+  bytes: 705761
 history:
   status: live
   last_checked: '2026-11-21'
+citator:
+  service: keycite
+  result: no-negative-treatment
+  detail: >-
+    No flag printed. History: affirmed on other grounds 530 F. Supp. 3d 970 (E.D. Cal. 2021); stay order in the District Court, 2021 WL 2168148; later related opinion, 65 F.4th 1145 (9th Cir. Apr. 25, 2023).
+  checked: '2026-11-22'
 court_dates:
   argued_and_submitted: ['2021-12-09']
   printed: "Argued and Submitted December 9, 2021. Filed July 28, 2022."
@@ -74,6 +85,8 @@ topics:
 - gaming
 - tribal-state-compact
 - good-faith-negotiation
+annotation: >-
+  Five Native nations sued California after years of talks over new gaming compacts. The State had insisted that they enforce state family support orders, adopt lengthy environmental review rules with binding arbitration for local governments, and take on state tort law with immunity waivers and claims commissions (at 1030, 1037-38). The court held that the Indian Gaming Regulatory Act's list of compact subjects is complete, that these demands were not "directly related to the operation of gaming activities," and that a State that bargains well outside the list has not negotiated in good faith (at 1034-41). Offering concessions does not cure this; that test applies only to revenue demands (at 1047-49). The case goes to the statute's remedial steps (at 1032-33, 1049). A concurrence adds legislative history and the canon favoring Tribes (at 1049-55). A dissent agrees that the demands were off the list but would let the State try to justify them (at 1055-63). Useful on the limits of what one government may demand about another's courts and law, and on drafting a duty of good faith.
 access:
   open: true
   pull_from:
@@ -84,8 +97,7 @@ found_in:
 notes: Chicken Ranch Rancheria of Me-Wuk Indians v. California, 42 F.4th 1024 (9th Cir. 2022). The court affirmed
   on different grounds, holding that when a State negotiates for compact provisions well outside IGRA's listed subjects
   it has not acted in good faith, and directed the parties to IGRA's remedial process. It explained that the "meaningful
-  concessions" framework applies only to demands for taxes, fees or other revenue sharing. Read on the original
-  link. Citator check (KeyCite) pending; see the project's Westlaw list.
+  concessions" framework applies only to demands for taxes, fees or other revenue sharing. It held the list of compact subjects exhaustive (at 1034-35) and left small oversteps open (at 1041 n.5). Judge Wardlaw concurred. Judge Bumatay dissented in part, on whether going beyond the list is always bad faith. Read in full in the Westlaw print, Dec. 23, 2026. KeyCite printed Nov. 22, 2026; see the citator entry.
 tribes:
 - chicken-ranch-rancheria-of-me-wuk-indians-of-california
 - chemehuevi-indian-tribe-of-the-chemehuevi-reservation

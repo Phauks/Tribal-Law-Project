@@ -169,6 +169,11 @@ argument_timing:
     checksum: 972c31512af01c18632009dd77d5329397a8aa2bace72e23379dfb841e2ee04a
     media_type: application/json
     bytes: 73376
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep448/usrep448448/usrep448448.pdf
+  checksum: be988ab83470bf11f9bf1a2ea80b5c0bf947a9d9a0cf28896e78df0fc95943b1
+  media_type: application/pdf
+  bytes: 3649098
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -177,9 +182,9 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 448 U.S. 448 (1980). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep448/usrep448448/usrep448448.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1979-153), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
 review:
   status: verified

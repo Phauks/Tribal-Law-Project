@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- reservations
 access:
   open: true
   pull_from:
@@ -62,3 +64,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705161023/https://www.govinfo.gov/app/details/SERIALSET-05834_00_00-033-0707-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- fort-mojave-indian-tribe

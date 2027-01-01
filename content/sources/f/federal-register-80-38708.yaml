@@ -2,13 +2,13 @@ key: federal-register-80-38708
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Conditional Approval of the Permanent Program Submission From the State of Colorado Under the Surface Mining Control and Reclamation Act of 1977
+  title: Conditional Approval of the Permanent Program Submission From the State of Colorado Under the Surface Mining Control and Reclamation Act of 1977, 30 C.F.R. Part 906
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 82173-82214
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
   number: FR Doc. 80-38708
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-12-15/pdf/FR-1980-12-15.pdf
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-15/pdf/FR-1980-12-15.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-80-38714
 file:
   storage_key: federal-register/1980/80-38708.pdf
   checksum: 9947a28bff6903795bbf72499a7a83d9205fc856aca575ae1edfcbbb36046d80
@@ -38,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+subjects:
+- environment
+- jurisdiction
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Conditional Approval of the Permanent Program Submission From the State of Colorado Under the Surface Mining Control and Reclamation Act of 1977, 45 Fed. Reg. 82,173 (Dec. 15, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-15, pages 31-72 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Conditional Approval of the Permanent Program Submission From the State of Colorado Under the Surface Mining Control and Reclamation Act of 1977, 30 C.F.R. Part 906, 45 Fed. Reg. 82,173 (Dec. 15, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-15, pages 31-72 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

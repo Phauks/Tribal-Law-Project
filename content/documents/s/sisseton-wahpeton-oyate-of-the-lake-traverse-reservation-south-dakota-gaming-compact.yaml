@@ -11,7 +11,7 @@ jurisdictions:
     the State of South Dakota under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Sisseton-Wahpeton Oyate of
   the Lake Traverse Reservation, South Dakota and the State of South Dakota as of Nov. 21, 2026: 1 original, 1 replacement,
-  7 amendments and 1 restatement. The order, the kind of each event and which version is in effect are inferred
+  3 restatements and 5 amendments. The order, the kind of each event and which version is in effect are inferred
   from the list (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1991-original
@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1991-03-25'
     listed: '1991-04-01'
   approval:
     authority: secretary-of-the-interior
@@ -50,7 +51,7 @@ versions:
     listed: '1991-12-04'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1991-12-04
   confidence: high
   verification: bulk-import
@@ -78,19 +79,20 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1993-amendment
-  label: 1993 amendment
-  event: amendment
+  label: 1993 amended and restated compact
+  event: restatement
   status: superseded
-  amends:
+  supersedes:
   - 1991-replacement
   dates:
+    approved: '1993-09-24'
     listed: '1993-10-07'
   approval:
     authority: secretary-of-the-interior
     action: approved
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1993-10-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 1993.10.07 Sisseton Wahpeton Oyate Tribal
       State Gaming Compact.pdf
@@ -119,12 +121,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1995-amendment
-  label: 1995 amendment
+  label: First amendment (1995)
   event: amendment
   status: superseded
   amends:
-  - 1991-replacement
+  - 1993-amendment
   dates:
+    approved: '1995-01-26'
     listed: '1995-02-16'
     published: '1995-02-16'
   approval:
@@ -134,7 +137,7 @@ versions:
     locator: 60 Fed. Reg. 9258 (Feb. 16, 1995)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1995-02-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 1995.02.16 Sissteon Wahpeton Oyate of the
       Lake Traverse Reservation Tribal State Gaming Compact_0.pdf
@@ -145,13 +148,22 @@ versions:
     compared_with: 1991-replacement
     change: not-compared
     verification: inferred
+  - topic: dispute-resolution
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Second amendment (1998)
   event: amendment
   status: superseded
   amends:
-  - 1991-replacement
+  - 1993-amendment
   dates:
+    approved: '1998-04-30'
     listed: '1998-05-08'
     published: '1998-05-08'
   approval:
@@ -161,7 +173,7 @@ versions:
     locator: 63 Fed. Reg. 25519 (May 8, 1998)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1998-05-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 1998.05.08 Sisseton Wahpeton Oyate of the
       Lake Traverse Reservation Tribal State Gaming Compact.pdf
@@ -172,16 +184,24 @@ versions:
     compared_with: 1991-replacement
     change: not-compared
     verification: inferred
+  - topic: dispute-resolution
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
 - id: 2000-restatement
   label: 2000 amended and restated compact
   event: restatement
-  status: in-effect
+  status: superseded
   supersedes:
-  - 1991-replacement
   - 1993-amendment
   - 1995-amendment
   - 1998-amendment
   dates:
+    approved: '2000-10-25'
     listed: '2000-11-08'
     published: '2000-11-08'
   approval:
@@ -191,7 +211,7 @@ versions:
     locator: 65 Fed. Reg. 67016 (Nov. 8, 2000)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2000-11-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2000.11.08 Sisseton Wahpeton Oyate of the
       Lake Traverse Reservation Tribal State Gaming Compact.pdf
@@ -222,13 +242,22 @@ versions:
     compared_with: 1991-replacement
     change: not-compared
     verification: inferred
+  - topic: dispute-resolution
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 1993-amendment
+    change: not-compared
+    verification: inferred
 - id: 2012-amendment
-  label: 2012 amendment
-  event: amendment
+  label: 2012 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2000-restatement
   dates:
+    approved: '2012-12-20'
     listed: '2012-12-28'
     published: '2012-12-28'
   approval:
@@ -238,7 +267,7 @@ versions:
     locator: 77 Fed. Reg. 76513 (Dec. 28, 2012)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2012-12-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2012.12.28 Sisseton Wahpeton Oyate of the
       Lake Traverse Reservation Tribal State Gaming Compact.pdf
@@ -282,8 +311,9 @@ versions:
   event: amendment
   status: in-effect
   amends:
-  - 2000-restatement
+  - 2012-amendment
   dates:
+    approved: '2019-03-13'
     listed: '2019-04-01'
     published: '2019-04-01'
   approval:
@@ -293,7 +323,7 @@ versions:
     locator: 84 Fed. Reg. 12273 (Apr. 1, 2019)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-trav-2019
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508_compliant_2019.04.01_sisseton_wahpeton_oyate_of_the_lake_traverse_reservation_tribal_state_gaming_compact.1.pdf
     sha256: f8dc1d7771d18110fe9254830996914b5a3e0a91e3059bc2734225c627599a36
@@ -331,12 +361,16 @@ versions:
     locator_after: Section 10
     verification: read-in-full
     reviewer: small model, version comparison
+  - topic: renegotiation
+    compared_with: 2012-amendment
+    change: not-compared
+    verification: inferred
 - id: 2021-amendment
   label: 2021 amendment
   event: amendment
   status: in-effect
   amends:
-  - 2000-restatement
+  - 2012-amendment
   dates:
     listed: '2021-07-13'
     published: '2021-07-13'
@@ -347,7 +381,7 @@ versions:
     locator: 86 Fed. Reg. 36765 (July 13, 2021)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2021-07-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2021.07.13 Sisseton Wahpeton Oyate Tribal
       State Gaming Compact.pdf
@@ -362,12 +396,16 @@ versions:
     compared_with: 2000-restatement
     change: not-compared
     verification: inferred
+  - topic: renegotiation
+    compared_with: 2012-amendment
+    change: not-compared
+    verification: inferred
 - id: 2021-amendment-2
   label: 2021 amendment
   event: amendment
   status: in-effect
   amends:
-  - 2000-restatement
+  - 2012-amendment
   dates:
     listed: '2021-12-03'
     published: '2021-12-03'
@@ -378,7 +416,7 @@ versions:
     locator: 86 Fed. Reg. 68682 (Dec. 3, 2021)
   source: compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2021-12-03
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2021.10.14 Sisseton Wahpeton Oyate Tribal
       State Gaming Compact.pdf
@@ -391,6 +429,10 @@ versions:
     verification: inferred
   - topic: renegotiation
     compared_with: 2000-restatement
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2012-amendment
     change: not-compared
     verification: inferred
 found_in:

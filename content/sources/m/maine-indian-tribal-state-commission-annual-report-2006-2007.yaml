@@ -45,3 +45,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219080633/https://cdn.prod.website-files.com/62ad0eddf1d2a26a6dd9e04e/632a945013f59c4ac472056a_A%2BSummary%2Bof%2Bthe%2BActivities%2Bof%2Bthe%2BMaine%2BIndian%2BTribal-State%2BCommission%2BJuly%2B1%2B2006-June%2B30%2B2007.pdf
+  captured: '2026-12-19'

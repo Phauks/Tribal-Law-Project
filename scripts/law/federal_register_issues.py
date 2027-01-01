@@ -19,7 +19,9 @@ between one filing line and the next is one document. The scans are printed
 in two or three columns and their text layer often runs a line across
 columns, so the script takes each word's place on the page (pdftotext
 -bbox), finds the white gaps between columns, and reads each column top to
-bottom. Pages of contents, reader aids and lists of parts affected are left
+bottom. Where the page is clean three-column print it finds the gaps again
+every inch and a half or so down the page, because a skewed scan leans them
+out of one straight line. Pages of contents, reader aids and lists of parts affected are left
 out. The printed page number in each page's running head gives the
 document's citation (volume and first page).
 
@@ -42,6 +44,11 @@ Steps:
   cut      Download a shard of the issues, cut the documents and write one
            results file per issue plus the kept documents' pages and text
            (run on GitHub runners by a temporary workflow, Dec. 14, 2026).
+           --again reads the issues already cut with the rules as they are
+           now: it writes every document's text, and pages only for the
+           documents that have no stored file (run Jan. 2027, after a whole
+           reading found notices joined to their neighbors by leaning columns
+           and by filing lines the scan misread).
   file     Store the kept documents from the downloaded results in the
            bucket under federal-register/<year>/<id>.pdf and .txt, add them
            to the capture index and update the manifest.
@@ -100,6 +107,13 @@ PAGE = re.compile(r'<page width="([\d.]+)" height="([\d.]+)">')
 # The filing line. OCR turns "Doc." into "Doe." or "D oc," and drops the brackets now and then.
 FILED = re.compile(r"F\s*\.?\s*R\s*\.?\s*(?:(D\s*o\s*[ce]\s*[.,:;]?)\s*)?(\d)\s*(\d)\s*[-–—~]\s*([\dlIO](?:\s?[\dlIO]){0,5})(\s*[;,:.]?\s*[FP]\s*[iIlU1í]\s*[lI1i]?\s*[eqoc]\s*d)?", re.I)
 TIME = re.compile(r"^\d{3,4}[ap]m")  # matched against a short line's letters and digits only: "8 :5 1 a .m .]"
+# A filing line the scan misread ("[P. R. Doc. 52-10148; Piled, Sept. 16"), its filing word, the word with a month or a date after it,
+# and the hour that closes it on a line of its own. Looser than FILED, so a line has to start with the number and hold two of them.
+LOOSE_FILED = re.compile(r"[FPEB]\s*\.?\s*[RBKE]\s*[.,]?\s*,?\s*D\s*[o0ae]\s*[ceoé]\s*[.,:;]?\s*(\d)\s*(\d)\s*[-–—~]\s*([\dlIO](?:\s?[\dlIO]){0,5})")
+FILED_WORD = re.compile(r"[FP]\s*[iIl1í]\s*[lI1i]\s*[eoc]\s*d", re.I)
+FILED_DAY = re.compile(r"[FP]\s*[iIl1í]\s*[lI1i]\s*[eoc]\s*d\W{0,4}(J\W?a\W?n|F\W?e\W?b|M\W?a\W?r|A\W?p\W?r|M\W?a\W?y|J\W?u\W?n|J\W?u\W?l|A\W?u\W?g|"
+                       r"S\W?e\W?p|O\W?c\W?t|N\W?o\W?v|D\W?e\W?c|\d{1,2}\s*[-–]\s*\d{1,2}\s*[-–])", re.I)
+CLOCK = re.compile(r"^\W{0,3}\d{1,2}\W{0,3}[:;.]\W{0,2}\d\s?\d\s*[ap]\W{0,3}m\W{0,5}$", re.I)
 # Pages that hold no documents: contents, reader aids, lists of parts affected and of public laws.
 MATTER = re.compile(r"contents|readeraids|cfrpartsaffected|listofcfrparts|listofpubliclaws|selectedsubjects|"
                     r"informationandassistance|federalregisterpages|codeoffederalregulationsfederalregister")
@@ -182,6 +196,51 @@ def gutters(width: float, height: float, words: list) -> list[float] | None:
     return found
 
 
+def emptiest(words: list, low: float, high: float, want: float) -> tuple[float, int]:
+    """The emptiest upright strip between low and high, the nearest to `want` of equals, and how many words cross it."""
+    near = [w for w in words if w[0] < high + 3 and w[2] > low - 3]
+    best = None
+    x = low
+    while x <= high:
+        crossing = sum(1 for w in near if w[0] < x - 1.5 and w[2] > x + 1.5)
+        touching = sum(1 for w in near if w[0] < x + 2 and w[2] > x - 2)
+        rank = (crossing * 3 + touching, abs(x - want))
+        if best is None or rank < best[0]:
+            best = (rank, x, crossing)
+        x += 1
+    return best[1], best[2]
+
+
+def leaning_columns(height: float, words: list) -> list[list] | None:
+    """The words of a three-column page by column, its gaps found band by band down the page so that a skewed scan's
+    leaning columns stay apart. None where more than one word in fifty crosses a gap: a table, a form, a page in one or
+    two columns, or a page too empty to tell."""
+    body = [w for w in words if w[4].strip()]
+    if len(body) < 40:
+        return None
+    left = sorted(w[0] for w in body)[int(len(body) * 0.01)]
+    across = sorted(w[2] for w in body)[int(len(body) * 0.99) - 1] - left
+    crossing = 0
+    for band in range(7):
+        inside = [w for w in body if band <= w[1] / height * 7 < band + 1]
+        for third in (1, 2):
+            want = left + across * third / 3
+            crossing += emptiest(inside, want - 26, want + 26, want)[1]
+    if crossing >= 0.02 * len(body):
+        return None
+    top, bottom = min(w[1] for w in body), max(w[3] for w in body)
+    usual = [emptiest(body, left + across * third / 3 - 22, left + across * third / 3 + 22, left + across * third / 3)[0] for third in (1, 2)]
+    columns = [[], [], []]
+    bands = max(1, int((bottom - top) / 110))
+    for band in range(bands):
+        start, end = top + (bottom - top) * band / bands, top + (bottom - top) * (band + 1) / bands + (1 if band == bands - 1 else 0)
+        inside = [w for w in body if start <= (w[1] + w[3]) / 2 < end]
+        gaps = [emptiest(inside, gap - 8, gap + 8, gap)[0] if len(inside) > 12 else gap for gap in usual]
+        for word in inside:
+            columns[sum(1 for gap in gaps if (word[0] + word[2]) / 2 > gap)].append(word)
+    return columns
+
+
 def read_issue(pdf: Path, year: int = 1993) -> list[dict]:
     """Each page's running head, printed page number (if any) and lines in reading order."""
     pages = words_of(pdf)
@@ -208,10 +267,12 @@ def read_issue(pdf: Path, year: int = 1993) -> list[dict]:
                         if bins[low] <= 0.2 * peak:
                             gaps.append(float(low))
                 gaps.sort()
-        columns = [[] for _ in range(len(gaps) + 1)]
-        for word in body:
-            middle = (word[0] + word[2]) / 2
-            columns[sum(1 for x in gaps if middle > x)].append(word)
+        columns = leaning_columns(height, body)
+        if columns is None:
+            columns = [[] for _ in range(len(gaps) + 1)]
+            for word in body:
+                middle = (word[0] + word[2]) / 2
+                columns[sum(1 for x in gaps if middle > x)].append(word)
         head_text = " ".join(lines_of(head))
         numbers = [int(n) for n in re.findall(r"(?<![\d.,])(\d{1,5})(?![\d.,])", head_text)]
         lines = []
@@ -321,6 +382,34 @@ def genre_of(head: str) -> str:
     return ""
 
 
+def filing_line(lines: list[str], i: int, year: int) -> tuple[str, int] | None:
+    """The document number a filing line gives ("" when the scan lost it) and the line's last line; None for any other line."""
+    line, following = lines[i], lines[i + 1] if i + 1 < len(lines) else ""
+    timed = len(following) < 26 and bool(TIME.match(squash(following)) or CLOCK.match(following.strip()))
+    end = i + 1 if timed else i
+    match = FILED.search(line)
+    # The filing word, or a bracketed line: "In F.R. Doc. 68-5171 appearing at page ..." in a correction is not a filing line.
+    if match and (match.group(5) or (match.group(1) and re.match(r"^\W{0,3}[\[(|{]", line))):
+        prefix = int(match.group(2) + match.group(3))
+        number = re.sub(r"[lI]", "1", re.sub(r"\s", "", match.group(4))).replace("O", "0")
+        if prefix not in (year % 100, (year - 1) % 100) and match.group(5):
+            prefix = year % 100  # the year misread ("87-1340" in a 1937 issue): the filing word confirms the line
+        if prefix in (year % 100, (year - 1) % 100) and number.isdigit():
+            return f"{prefix:02d}-{int(number)}", end
+    match = LOOSE_FILED.search(line)
+    if match and match.start() <= 6:
+        next_word = FILED_WORD.match(following.strip())
+        if FILED_WORD.search(line[match.end():]) or next_word or timed or re.match(r"^\W{0,2}[\[(|{I]", line):
+            if next_word and not timed:
+                end = i + 2 if i + 2 < len(lines) and CLOCK.match(lines[i + 2].strip()) else i + 1
+            prefix = int(match.group(1) + match.group(2))
+            number = re.sub(r"\D", "", re.sub(r"[lI]", "1", match.group(3).replace("O", "0")))
+            return f"{prefix if prefix in (year % 100, (year - 1) % 100) else year % 100:02d}-{int(number)}" if number else "", end
+    if FILED_DAY.search(line) and len(line) < 70 and (timed or re.search(r"[ap]\W{0,3}m\W{0,4}$", line)):
+        return "", end
+    return None
+
+
 def documents(read: list[dict], year: int) -> list[dict]:
     """The issue's documents: each one's filing line, pdf pages, printed pages and lines."""
     found, lines, places = [], [], []
@@ -348,22 +437,11 @@ def documents(read: list[dict], year: int) -> list[dict]:
     seen = set()
     i = 0
     while i < len(lines):
-        match = FILED.search(lines[i])
-        if not match:
+        filing = filing_line(lines, i, year)
+        if not filing:
             i += 1
             continue
-        # The filing word, or a bracketed line: "In F.R. Doc. 68-5171 appearing at page ..." in a correction is not a filing line.
-        if not (match.group(5) or (match.group(1) and re.match(r"^\W{0,3}[\[(|{]", lines[i]))):
-            i += 1
-            continue
-        prefix = int(match.group(2) + match.group(3))
-        number = re.sub(r"[lI]", "1", re.sub(r"\s", "", match.group(4))).replace("O", "0")
-        if prefix not in (year % 100, (year - 1) % 100) and match.group(5):
-            prefix = year % 100  # the year misread ("87-1340" in a 1937 issue): the filing word confirms the line
-        if prefix not in (year % 100, (year - 1) % 100) or not number.isdigit():
-            i += 1
-            continue
-        end = i + 1 if i + 1 < len(lines) and len(lines[i + 1]) < 25 and TIME.match(squash(lines[i + 1])) else i
+        document, end = filing
         body = lines[start:i]
         if found == [] and not opening:
             # The issue's first document follows the masthead and contents: drop their short lines ending in page numbers.
@@ -374,13 +452,15 @@ def documents(read: list[dict], year: int) -> list[dict]:
             if len(listed) >= 5:
                 body = body[listed[-1] + 1:]
         filed_text = " ".join(lines[i:end + 1])
-        document = f"{prefix:02d}-{int(number)}"
         first_page, last_page = places[start] if start < len(places) else places[i], places[end]
         if body:
             first_line = lines[start:i].index(body[0]) + start if body[0] in lines[start:i] else start
             first_page = places[first_line]
+        document = document or f"page-{read[first_page]['number'] or first_page + 1}"  # named by its page, as a lost filing line is
+        same = sum(1 for other in seen if other == document or other.startswith(document + "-again"))
+        document += "-again" + (str(same) if same > 1 else "") if same else ""
         record = {
-            "document": document if document not in seen else f"{document}-again",
+            "document": document,
             "filed": filed_text.strip()[:160],
             "pdf_pages": [first_page + 1, last_page + 1],
             "page": read[first_page]["number"],
@@ -395,14 +475,17 @@ def documents(read: list[dict], year: int) -> list[dict]:
     # A long run of text after the last filing line is a document whose filing line the scan lost (reader aids are left out above).
     if len(lines) - start > 40:
         page = read[places[start]]["number"]
-        found.append({"document": f"page-{page or places[start] + 1}", "filed": "", "pdf_pages": [places[start] + 1, places[-1] + 1],
+        name = f"page-{page or places[start] + 1}"
+        found.append({"document": name + "-again" * (name in seen), "filed": "", "pdf_pages": [places[start] + 1, places[-1] + 1],
                       "page": page, "end_page": read[places[-1]]["number"], "lines": lines[start:],
                       "genre": genre_of(read[places[start]]["head"])})
     return found
 
 
-def cut_issue(package: str, pdf: Path, out: Path) -> dict:
-    """Read one issue, keep its Indian affairs documents (pages + text), and say what was found."""
+def cut_issue(package: str, pdf: Path, out: Path, stored: set[str] | None = None) -> dict:
+    """Read one issue, keep its Indian affairs documents (pages + text), and say what was found. `stored` names the issue's
+    documents that already have a file: they give their text alone, as does a long document that names Indians or tribes
+    only three to nine times."""
     from pypdf import PdfReader, PdfWriter
 
     year = int(package[3:7])
@@ -413,16 +496,19 @@ def cut_issue(package: str, pdf: Path, out: Path) -> dict:
         tier, why, count = classify(document["lines"])
         entry = {key: document[key] for key in ("document", "filed", "pdf_pages", "page", "end_page", "genre")}
         entry.update({"tier": tier, "why": why, "native_terms": count, "heading": heading_of(document["lines"])})
-        if tier in ("office", "subject"):
+        again = stored is not None
+        name = f"{package}__{document['document']}" if again else document["document"]
+        if tier in ("office", "subject") or (again and tier == "mention" and count >= 3):
+            (out / "text").mkdir(parents=True, exist_ok=True)
+            (out / "text" / f"{name}.txt").write_text("\n".join(document["lines"]) + "\n", encoding="utf-8")
+        if tier in ("office", "subject") and not (again and document["document"] in stored):
             reader = reader or PdfReader(str(pdf))
             writer = PdfWriter()
             for number in range(document["pdf_pages"][0], document["pdf_pages"][1] + 1):
                 writer.add_page(reader.pages[number - 1])
             (out / "pdf").mkdir(parents=True, exist_ok=True)
-            (out / "text").mkdir(parents=True, exist_ok=True)
-            with (out / "pdf" / f"{document['document']}.pdf").open("wb") as handle:
+            with (out / "pdf" / f"{name}.pdf").open("wb") as handle:
                 writer.write(handle)
-            (out / "text" / f"{document['document']}.txt").write_text("\n".join(document["lines"]) + "\n", encoding="utf-8")
         results.append(entry)
     return {"package": package, "pages": len(read), "numbered_pages": sum(1 for p in read if p["number"]),
             "matter_pages": sum(1 for p in read if p["matter"]), "documents": results}
@@ -503,14 +589,29 @@ def download(url: str, target: Path) -> tuple[int, str]:
     return status, problem
 
 
+def stored_documents() -> dict[str, set[str]]:
+    """The documents of each issue that already have a stored file, from the capture index."""
+    sys.path.insert(0, str(ROOT / "scripts/captures"))
+    import capture_index  # noqa: E402
+
+    stored = collections.defaultdict(set)
+    for row in capture_index.read_rows():
+        key = re.match(r"federal-register/\d{4}/(.+)\.pdf$", row["key"])
+        issue = re.search(r"\b(FR-\d{4}-\d\d-\d\d(?:-\w+)?)\b", row["obtained"])
+        if key and issue:
+            stored[issue.group(1)].add(re.sub(r"-\d{4}-\d\d-\d\d(-\d+)?$", "", key.group(1)))
+    return stored
+
+
 def cut(args) -> None:
     out = Path(args.out)
     (out / "issues").mkdir(parents=True, exist_ok=True)
     if args.issues:
         packages = args.issues
     else:
-        rows = [row for row in read_manifest() if row["status"] in ("todo", "failed")]
+        rows = [row for row in read_manifest() if row["status"] in (("done",) if args.again else ("todo", "failed"))]
         packages = [row["id"] for index, row in enumerate(rows) if index % args.shards == args.shard]
+    stored = stored_documents() if args.again else {}
     scratch = out / "scratch"
     scratch.mkdir(exist_ok=True)
     for package in packages:
@@ -528,7 +629,7 @@ def cut(args) -> None:
             digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
             summary.update({"status": "done", "bytes": pdf.stat().st_size, "sha256": digest})
             try:
-                summary.update(cut_issue(package, pdf, out))
+                summary.update(cut_issue(package, pdf, out, stored.get(package, set()) if args.again else None))
             except Exception as error:  # one unreadable issue must not stop the shard; the results file says why
                 summary.update({"status": "failed", "note": f"could not read the issue: {type(error).__name__}: {error}"[:200]})
         pdf.unlink(missing_ok=True)
@@ -802,11 +903,13 @@ def long_date(year: int, month: int, day: int) -> str:
 def records(args) -> None:
     sys.path.insert(0, str(ROOT / "scripts/law"))
     import federal_register_documents as later  # noqa: E402
+    from federal_register_readings import readings  # noqa: E402
     from nation_names import NationNames  # noqa: E402
 
     sys.path.insert(0, str(ROOT / "scripts/captures"))
     import mirror_captures  # noqa: E402
 
+    read_whole = readings()  # their titles come from a reading of the whole document, not from the rules here
     index = mirror_captures.load_index()
     stored = {row["key"]: row for row in index if re.match(r"federal-register/\d{4}/", row["key"])}
     existing = later.existing_records()
@@ -839,7 +942,8 @@ def records(args) -> None:
             skipped += 1
             continue  # a record that already covers the document (a recognition list, say) keeps it
         path = SOURCES / "f" / f"{key}.yaml"
-        if path.exists() and SESSION not in path.read_text(encoding="utf-8"):
+        if path.exists() and (SESSION not in path.read_text(encoding="utf-8")
+                              or f"{document['package'][3:7]}/{document['id']}" in read_whole):
             skipped += 1
             continue
         year, month, day = (int(part) for part in document["package"][3:].split("-"))
@@ -1062,6 +1166,7 @@ def main() -> None:
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--issues", nargs="*")
+    p.add_argument("--again", action="store_true", help="read the issues already cut, writing pages only for documents with no stored file")
     for name in ("file", "records", "repair"):
         sub.add_parser(name).add_argument("--results", required=True, help="the folder the workflow artifacts were unpacked into")
     sub.choices["file"].add_argument("--streams", type=int, default=12, help="files sent to the bucket at once")

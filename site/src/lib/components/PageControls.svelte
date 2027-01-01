@@ -36,7 +36,7 @@
 						title={open ? `${modeNames[mode]}: ${open} open ${open === 1 ? 'comment' : 'comments'}` : modeNames[mode]}
 						onclick={() => controls.setMode?.(mode)}
 					>
-						{#if mode === 'reading'}<BookOpenText size={22} aria-hidden="true" />{:else if mode === 'commenting'}<MessageSquare size={22} aria-hidden="true" />{:else}<Pencil size={22} aria-hidden="true" />{/if}
+						{#if mode === 'reading'}<BookOpenText size={20} strokeWidth={1.75} aria-hidden="true" />{:else if mode === 'commenting'}<MessageSquare size={20} strokeWidth={1.75} aria-hidden="true" />{:else}<Pencil size={20} strokeWidth={1.75} aria-hidden="true" />{/if}
 						<span class="visually-hidden">{modeNames[mode]}{open ? `, ${open} open` : ''}</span>
 						{#if open}<span class="count comments-count" aria-hidden="true">{open}</span>{/if}
 					</button>
@@ -44,7 +44,7 @@
 			</span>
 		{/if}
 		{#each (controls.links ?? []).filter((link) => link.icon === 'edit') as link (link.href)}
-			<a class="icon-button" href={link.href} title={link.title} aria-label={link.title}><Pencil size={22} aria-hidden="true" /></a>
+			<a class="icon-button" href={link.href} title={link.title} aria-label={link.title}><Pencil size={20} strokeWidth={1.75} aria-hidden="true" /></a>
 		{/each}
 		{#if controls.drafts}
 			{@const drafts = controls.drafts}
@@ -56,19 +56,19 @@
 				title={drafts.shown ? 'Showing draft changes. Click to show only the published text.' : 'Showing the published text. Click to show draft changes.'}
 				onclick={() => drafts.set(!drafts.shown)}
 			>
-				<Layers size={22} aria-hidden="true" />
+				<Layers size={20} strokeWidth={1.75} aria-hidden="true" />
 				<span class="visually-hidden">Show draft changes</span>
 			</button>
 		{/if}
 		{#if controls.history}
 			{#if controls.history.onclick}
-				<button type="button" class="icon-button history" title={controls.history.title} aria-label="History" onclick={controls.history.onclick}><History size={22} aria-hidden="true" /></button>
+				<button type="button" class="icon-button history" title={controls.history.title} aria-label="History" onclick={controls.history.onclick}><History size={20} strokeWidth={1.75} aria-hidden="true" /></button>
 			{:else}
-				<a class="icon-button history" href={controls.history.href} title={controls.history.title} aria-label="History"><History size={22} aria-hidden="true" /></a>
+				<a class="icon-button history" href={controls.history.href} title={controls.history.title} aria-label="History"><History size={20} strokeWidth={1.75} aria-hidden="true" /></a>
 			{/if}
 		{/if}
 		{#each (controls.links ?? []).filter((link) => link.icon === 'team') as link (link.href)}
-			<a class="icon-button" href={link.href} title={link.title} aria-label={link.title}><Users size={22} aria-hidden="true" /></a>
+			<a class="icon-button" href={link.href} title={link.title} aria-label={link.title}><Users size={20} strokeWidth={1.75} aria-hidden="true" /></a>
 		{/each}
 		{#if controls.publish}
 			{@const publish = controls.publish}
@@ -76,18 +76,18 @@
 				<form method="post" action={publish.action}>
 					{#each Object.entries(publish.fields ?? {}) as [name, value] (name)}<input type="hidden" {name} {value} />{/each}
 					<button type="submit" class="icon-button publish" title={publish.title} aria-label={publish.title}>
-						<Send size={22} aria-hidden="true" />
+						<Send size={20} strokeWidth={1.75} aria-hidden="true" />
 						{#if (publish.count ?? 0) > 1}<span class="count" aria-hidden="true">{publish.count}</span>{/if}
 					</button>
 				</form>
 			{:else if publish.onclick}
 				<button type="button" class="icon-button publish" title={publish.title} aria-label={publish.title} onclick={publish.onclick}>
-					<Send size={22} aria-hidden="true" />
+					<Send size={20} strokeWidth={1.75} aria-hidden="true" />
 					{#if (publish.count ?? 0) > 0}<span class="count" aria-hidden="true">{publish.count}</span>{/if}
 				</button>
 			{:else if publish.href}
 				<a class="icon-button publish" href={publish.href} title={publish.title} aria-label={publish.title}>
-					<Send size={22} aria-hidden="true" />
+					<Send size={20} strokeWidth={1.75} aria-hidden="true" />
 					{#if (publish.count ?? 0) > 1}<span class="count" aria-hidden="true">{publish.count}</span>{/if}
 				</a>
 			{/if}
@@ -111,7 +111,7 @@
 		border-left: 1px solid color-mix(in srgb, var(--color-band-text) 35%, transparent);
 	}
 
-	/* In the phone's More panel the page's controls come first, on a line of their own. */
+	/* In the phone's More menu the page's controls come first, on a line of their own. */
 	.is-panel {
 		flex-basis: 100%;
 		padding-bottom: var(--space-3);

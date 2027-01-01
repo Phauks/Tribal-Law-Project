@@ -105,13 +105,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 296 U.S. 244 (1935). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep296/usrep296244/usrep296244.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1935-032), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, trust]
+tribes:
+- klamath-tribes
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Moadoc Tribes of Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: klamath-tribes
+    named_as: Klamath and Moadoc Tribes of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 249). The Tribes of the Klamath Reservation in Oregon under the 1864 treaty, today's Klamath Tribes. "Moadoc" is the report's spelling of Modoc.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

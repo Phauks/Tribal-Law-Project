@@ -1,0 +1,56 @@
+key: federal-register-73-139
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Delegation of Authority to Area Directors, Colorado River Water Diversions
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '813'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 73-139
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-01-04/pdf/FR-1973-01-04.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 1
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-01-04/pdf/FR-1973-01-04.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1973/73-139.pdf
+  checksum: 975587c0ef63be5db888b3a2925b75bc289b6a41d550acc080dd63575684e3ce
+  media_type: application/pdf
+  bytes: 496766
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+- water-and-irrigation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Delegation of Authority to Area Directors, Colorado River Water Diversions, 38 Fed. Reg. 813 (Jan. 4, 1973). Cut from the day''s issue on GovInfo (FR-1973-01-04, pages 89-91 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-01-04 by script; not compared with the printed page

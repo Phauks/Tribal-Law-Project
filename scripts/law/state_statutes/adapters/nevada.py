@@ -9,13 +9,19 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 BASE = 'https://www.leg.state.nv.us/nrs/'
 
 
 def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace(' ', ' ').replace('\xa0', ' '))
+
+
+def title_case(text: str) -> str:
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
 
 
 class Nevada(State):
@@ -35,8 +41,28 @@ class Nevada(State):
                    'Walker Lake', 'Pyramid Lake Highway', 'city of Yerington', 'City of Yerington', 'Winnemucca Lake', 'City of Winnemucca',
                    'city of Winnemucca', 'Moapa Valley', 'Moapa Valley Water District', 'Lovelock')
 
+    REFERENCE = (r'\bNRS (\d+[A-Z]?\.\d+[0-9A-Za-z]*?)(?=[.,;:)]?(?:\s|$)|\()', '')
+
+    def printed_label(self, number: str) -> str:
+        return f'NRS {number}'
+
+    def titles(self, raw: Path) -> dict[str, list[str]]:
+        """Each chapter's title, from the Legislature's table of titles and chapters (raw/index.html): {"001": ["1", "State Judicial
+        Department"]}, and the chapters' names as the table prints them."""
+        page = (raw / 'index.html').read_bytes().decode('utf-8', 'replace')
+        out, title = {}, None
+        for match in re.finditer(r'<h3 class="card-title h5">(?:<a href="NRS-([0-9A-Z]+)\.html">)?([^<]*)(?:</a>)?</h3>|<a href="NRS-([0-9A-Z]+)\.html">Chapter [0-9A-Z]+</a>\s*[—–-]\s*([^<]*)</li>', page):
+            if match.group(2) is not None:
+                head = re.match(r'TITLE\s+(\d+)\s*[—–-]\s*(.*)$', clean(html.unescape(match.group(2))))
+                title = ['Title', head.group(1), title_case(head.group(2))] if head else None
+            elif title:
+                out[match.group(3)] = [title, clean(html.unescape(match.group(4)))]
+        return out
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
+        if not (raw / 'index.html').exists():
+            (raw / 'index.html').write_bytes(self.get(BASE))
         listing = raw / 'chapters.json'
         if not listing.exists():
             index = self.get(BASE).decode('windows-1252', 'replace')
@@ -46,6 +72,7 @@ class Nevada(State):
         print(f'NV: {len(chapters)} chapters, {len(failed)} failed', *failed[:10])
 
     def parse(self, raw: Path) -> Iterator[Section]:
+        titles = self.titles(raw)
         for chapter in json.loads((raw / 'chapters.json').read_text()):
             path = raw / 'chapters' / f'{chapter}.html'
             if not path.exists():
@@ -68,6 +95,8 @@ class Nevada(State):
                 body = re.split(r'<p class="(?:SourceNote|NoteToBill|Note)\w*">', block)[0]
                 body = re.sub(r'<span\s+class="Leadline">.*?</span>', ' ', body, count=1, flags=re.S)
                 text = text_of(body)
+                lines = [re.sub(r'^NRS\s*' + re.escape(number) + r'\s*', '', line) for line in paragraphs(body)]
+                lines = [line for line in lines if line]
                 text = re.sub(r'^NRS\s*' + re.escape(number) + r'\s*', '', text)
                 if heading.count('”') > heading.count('“') and text.startswith('“'):  # an opening quote printed outside the catchline
                     heading, text = '“' + heading, text[1:].strip()
@@ -82,7 +111,9 @@ class Nevada(State):
                 status = 'repealed' if re.match(dead, heading, re.I) or re.match(r'^\[?(?:Repealed|Renumbered|Replaced|Expired|Superseded)\b', text, re.I) else 'live'
                 yield Section(number=number, heading=heading, text=text, url=f'{BASE}NRS-{chapter}.html#{anchor}', title=chapter,
                               title_name=f'NRS chapter {chapter.lstrip("0") or "0"}: {name.title()}' if name else f'NRS chapter {chapter}',
-                              history=history, status=status, act=act, enacted=[int(year)] if year else None)
+                              history=history, status=status, act=act, enacted=[int(year)] if year else None, lines=lines,
+                              path=([titles[chapter][0]] if chapter in titles else []) +
+                                   [['Chapter', chapter.lstrip('0') or '0', titles[chapter][1] if chapter in titles else title_case(name)]])
 
 
 ADAPTER = Nevada()

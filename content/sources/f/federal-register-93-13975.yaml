@@ -1,0 +1,60 @@
+key: federal-register-93-13975
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Budget Rescissions and Deferrals
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 33162-33177
+  author:
+  - literal: Executive Office of the President, Office of Management and Budget
+  number: FR Doc. 93-13975
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-06-15/pdf/FR-1993-06-15.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 6
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-15/pdf/FR-1993-06-15.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-93-14041
+- federal-register-93-14064
+- federal-register-93-14065
+file:
+  storage_key: federal-register/1993/93-13975.pdf
+  checksum: 646e7267f57ae58287a55afcb4a2a35578b900f6aaa182caa7698b97a3aa5616
+  media_type: application/pdf
+  bytes: 14056359
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Budget Rescissions and Deferrals, 58 Fed. Reg. 33,162 (June 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-15, pages 168-183 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-06-15 by script; not compared with the printed page

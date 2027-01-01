@@ -1,0 +1,58 @@
+key: federal-register-81-21258
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Bilingual Education: Desegregation Support Program, 34 CFR Part 520'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 37591-37604
+  author:
+  - literal: U.S. Department of Education, Office of Bilingual Education and Minority Languages Affairs
+  number: FR Doc. 81-21258
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-07-21/pdf/FR-1981-07-21.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 7
+      - 21
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-07-21/pdf/FR-1981-07-21.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-81-21263
+file:
+  storage_key: federal-register/1981/81-21258.pdf
+  checksum: 1bd046033a7c048baaa9f7d484438c5c9ebc08d7dc7e09794f62c11afc34c2e7
+  media_type: application/pdf
+  bytes: 2052446
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Bilingual Education: Desegregation Support Program, 34 CFR Part 520, 46 Fed. Reg. 37,591 (July 21, 1981). Cut from the day''s issue on GovInfo (FR-1981-07-21, pages 105-118 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-07-21 by script; not compared with the printed page

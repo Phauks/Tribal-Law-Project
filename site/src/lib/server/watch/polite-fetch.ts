@@ -14,6 +14,9 @@ const requestTimeoutMilliseconds = 30_000;
 /** The longest a run waits for a slot before it stops and leaves the rest for later. */
 export const longestWaitMilliseconds = 45_000;
 
+/** The largest file a run reads: the Worker has 128 MB for it, the records index and everything else. */
+const largestFileBytes = 20 * 1024 * 1024;
+
 /** The host desks, as the Worker reaches them (site/watch/host-desk.ts). */
 export interface Desks {
 	ticket(host: string, request: TicketRequest): Promise<Ticket>;
@@ -85,4 +88,27 @@ export async function politeFetch(desks: Desks, address: string, options: Polite
 		throw new ComeBackLater(host, Date.now() + 60_000, `${host} answered ${response.status}`);
 	}
 	return { response, modelMayRead: ticket.modelMayRead };
+}
+
+/** An answer's bytes, or null for a file too large to hold. */
+export async function bodyOf(response: Response, largest = largestFileBytes): Promise<ArrayBuffer | null> {
+	if (!response.body) return new ArrayBuffer(0);
+	const chunks: Uint8Array[] = [];
+	let length = 0;
+	const reader = response.body.getReader();
+	for (let part = await reader.read(); !part.done; part = await reader.read()) {
+		length += part.value.byteLength;
+		if (length > largest) {
+			await reader.cancel();
+			return null;
+		}
+		chunks.push(part.value);
+	}
+	const bytes = new Uint8Array(length);
+	let start = 0;
+	for (const chunk of chunks) {
+		bytes.set(chunk, start);
+		start += chunk.byteLength;
+	}
+	return bytes.buffer;
 }

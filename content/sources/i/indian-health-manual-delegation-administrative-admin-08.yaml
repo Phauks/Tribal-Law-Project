@@ -44,3 +44,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219045421/https://www.ihs.gov/ihm/doa1/administrative-delegations/8-day-care-centers-under-section-524-of-public-law-94-482/admin-08/
+  captured: '2026-12-19'

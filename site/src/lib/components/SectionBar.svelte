@@ -43,6 +43,7 @@
 		type NavigationCounts,
 		type NavigationSection
 	} from '#lib/site-navigation.ts';
+	import { closeWhenLeft } from '#lib/close-when-left.ts';
 	import { WorkspaceAccess } from '#lib/workspace-access.svelte.ts';
 	import CountBadge from './CountBadge.svelte';
 
@@ -51,7 +52,9 @@
 	const search = $derived(building ? '' : page.url.search);
 	const access = new WorkspaceAccess();
 	const workspace = $derived(workspaceSection(access.pages));
-	const currentSection = $derived(navigationSectionOf(path) ?? (workspace && isWorkspacePath(path) ? workspace : undefined));
+	// A page whose address sits in one section but whose subject is another's names that section itself, as a state statute at /laws/… names State Law.
+	const namedSection = $derived(navigationSections.find((section) => section.key === (page.data.navigationSection as string | undefined)));
+	const currentSection = $derived(namedSection ?? navigationSectionOf(path) ?? (workspace && isWorkspacePath(path) ? workspace : undefined));
 	const currentLink = $derived(
 		currentSection === workspace && workspace ? holdingNavigationLink(workspace, path, search) : currentNavigationLink(currentSection, path, search)
 	);
@@ -67,7 +70,7 @@
 	// How the open menu was opened: by the mouse resting on it, by a click or
 	// tap, or from the keyboard. Only a menu the mouse opened or clicked
 	// closes when the mouse leaves; one opened from the keyboard stays open
-	// until Escape, a click outside or a link.
+	// until Escape, a click outside, a link or focus leaving the bar.
 	let openedBy: 'hover' | 'pointer' | 'keyboard' | undefined;
 	let openTimer: ReturnType<typeof setTimeout> | undefined;
 	let closeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -208,7 +211,7 @@
 	</div>
 {/snippet}
 
-<nav class="section-bar no-print" aria-label="Sections" bind:this={bar} onpointerleave={pointerLeftBar} onpointerenter={pointerEnteredBar}>
+<nav class="section-bar no-print" aria-label="Sections" bind:this={bar} onpointerleave={pointerLeftBar} onpointerenter={pointerEnteredBar} {@attach closeWhenLeft(() => openMenu() !== undefined, closeAll)}>
 	<ul class="page-width sections">
 		{#each navigationSections as section (section.key)}
 			<li>{@render menu(section)}</li>
@@ -248,6 +251,8 @@
 
 	.sections {
 		display: flex;
+		/* With larger text the last sections take a second row rather than running off the window. */
+		flex-wrap: wrap;
 		gap: var(--space-1);
 		margin: 0;
 		/* The first section lines up with the hamburger at the masthead's left (SiteHeader.svelte). */
@@ -279,6 +284,17 @@
 	/* The section being read. */
 	.section-tab.current {
 		border-bottom-color: var(--color-action);
+	}
+
+	/* Windows high contrast draws a transparent border in the text color, which put the line of the section being read under every section. */
+	@media (forced-colors: active) {
+		.section-tab {
+			border-color: Canvas;
+		}
+
+		.section-tab.current {
+			border-bottom-color: Highlight;
+		}
 	}
 
 	.section-name,

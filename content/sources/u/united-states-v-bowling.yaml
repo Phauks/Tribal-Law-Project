@@ -103,10 +103,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 256 U.S. 484 (1921). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep256/usrep256484/usrep256484.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1920-075), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust, family]
+tribes:
+- peoria-tribe-of-indians-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: peoria-tribe-of-indians-of-oklahoma
+    named_as: confederated Wea, Peoria, Kaskaskia and Piankeshaw tribes of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 485). The confederated tribe is today's Peoria Tribe of Indians of Oklahoma.
+  not_linked:
+  - named_as: Osages and Five Civilized Tribes
+    reason: Named only in describing statutes that excepted them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

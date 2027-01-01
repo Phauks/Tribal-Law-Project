@@ -110,10 +110,34 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 235 U.S. 37 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep235/usrep235037/usrep235037.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1914-032), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- cherokee-nation
+- the-muscogee-nation
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokees
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 40).
+  - nation: the-muscogee-nation
+    named_as: Creeks
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 40).
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaws and Chickasaws
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 40).
+  - nation: the-chickasaw-nation
+    named_as: Choctaws and Chickasaws
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 40).
+  not_linked:
+  - named_as: Seminole Nation
+    reason: The opinion speaks of land of "the five civilized tribes" (p. 39) but does not name the Seminoles or a treaty with them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -176,15 +176,23 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 522 U.S. 329 (1998). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep522/usrep522329/usrep522329.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1997-020), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, treaties, jurisdiction]
 tribes:
 - yankton-sioux-tribe-of-south-dakota
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: yankton-sioux-tribe-of-south-dakota
     named_as: Yankton Sioux Tribe
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 333). The Tribe was the plaintiff below and is the respondent here (pp. 332, 341).
+  not_linked:
+  - named_as: Standing Rock Sioux Tribe
+    reason: It filed a friend-of-the-court brief only (p. 332, footnote).
+  - named_as: Siletz and Nez Perce Tribes
+    reason: Named only because Congress approved their land agreements in the same 1894 Act (pp. 339, 353-354).
+  - named_as: Rosebud Sioux Tribe; Cheyenne River Sioux; Klamath Tribe
+    reason: Named only in discussion of earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

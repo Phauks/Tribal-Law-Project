@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- menominee-indian-tribe-of-wisconsin
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: menominee-indian-tribe-of-wisconsin
+    named_as: Menominee Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 9 times; not yet checked.
 access:
   open: true
   pull_from:

@@ -2,7 +2,9 @@ import { error, fail, type RequestEvent } from '@sveltejs/kit';
 import { forms } from 'virtual:forms';
 import { isSendable, type FormTemplate } from '#lib/forms.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
-import { readOnlineForm, readUploadedForm, type SentForm } from '#lib/server/form-submissions.ts';
+import { BodyTooLarge, formWithin } from '#lib/server/limited-body.ts';
+import { largestSentForm, readOnlineForm, readUploadedForm, type SentForm } from '#lib/server/form-submissions.ts';
+import { maximumFileBytes } from '#lib/server/request-form.ts';
 import { saveRequest } from '#lib/server/request-store.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -49,8 +51,11 @@ async function send(
 
 	let data: FormData;
 	try {
-		data = await event.request.formData();
-	} catch {
+		data = await formWithin(event.request, largestSentForm);
+	} catch (problem) {
+		if (problem instanceof BodyTooLarge) {
+			return fail(413, { way, problem: `The files are too large. Each file can be up to ${maximumFileBytes / 1024 / 1024} MB.` });
+		}
 		return fail(400, { way, problem: 'The form could not be read. Please try again.' });
 	}
 	const result = await read(template, data);

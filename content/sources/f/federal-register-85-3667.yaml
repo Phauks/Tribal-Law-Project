@@ -1,0 +1,57 @@
+key: federal-register-85-3667
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Issuance of Decisions and Orders, Week of December 17 Through December 21, 1984
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 6239-6240
+  author:
+  - literal: U.S. Department of Energy, Office of Hearings and Appeals
+  number: FR Doc. 85-3667
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-02-14/pdf/FR-1985-02-14.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-02-14/pdf/FR-1985-02-14.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1985/85-3667.pdf
+  checksum: dee4ec7a2af6372ebf151f131d95ad49f13c261e30b408b7bce3ad2d3e0a0a1a
+  media_type: application/pdf
+  bytes: 371877
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- grand-traverse-band-of-ottawa-and-chippewa-indians
+topics:
+- claims
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Issuance of Decisions and Orders, Week of December 17 Through December 21, 1984, 50 Fed. Reg. 6239 (Feb. 14, 1985). Cut from the day''s issue on GovInfo (FR-1985-02-14, pages 101-102 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-02-14 by script; not compared with the printed page

@@ -313,8 +313,13 @@ def existing_opinion_by_date(item: dict, title: str) -> str | None:
 def chosen(work: Path) -> list[dict]:
     """The Indian affairs items that get a copy and a record, each with its record key."""
     items = json.loads((work / "items.json").read_text(encoding="utf-8"))
-    out, taken = [], set()
+    out, taken, printed = [], set(), set()
     for item in items:
+        # Interior's PDFs of volumes 23 and 24 scan some pages twice; the second scan is not another decision.
+        place = (item["volume"], item["page"], " ".join(item["caption"]))
+        if place in printed:
+            continue
+        printed.add(place)
         if not item["indian"] or item["child"] or item["page"] is None or existing_board_record(item) or existing_opinion_record(item):
             continue
         title, subject = title_of(item)
@@ -538,9 +543,17 @@ def records(args) -> None:
         if path.exists() and SESSION not in path.read_text(encoding="utf-8"):
             print("key taken by another record, skipped:", item["key"], file=sys.stderr)
             continue
+        if path.exists() and (archives := re.search(r"^archives:\n(?:[- ] .*\n)+", path.read_text(encoding="utf-8"), re.M)):
+            import yaml
+
+            record.update(yaml.safe_load(archives.group(0)))
         path.write_text(dump(record), encoding="utf-8")
         written += 1
     print(f"wrote {written} records")
+    # What readers found in the whole texts goes back over the names and dates the scans garbled.
+    import apply_interior_readings  # noqa: E402
+
+    apply_interior_readings.main()
 
 
 def main() -> None:

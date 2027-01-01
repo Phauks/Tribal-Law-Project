@@ -147,6 +147,11 @@ class Texas(State):
                     for part in paragraphs:
                         (history_parts if history_parts or HISTORY.match(part) and part is not paragraphs[0] else text_parts).append(part)
                     text = ' '.join(text_parts).strip()
+                    levels = [[code_name.rsplit(' ', 1)[-1] if code_name.endswith(('Code', 'Statutes', 'Procedure')) else 'Code', '', code_name]]
+                    for kind in ('TITLE', 'SUBTITLE', 'CHAPTER', 'ARTICLE', 'SUBCHAPTER', 'PART'):
+                        found = re.match(r'^(\w+)\s+([0-9A-Za-z.\-]+?)\.?\s+(.*)$', headings.get(kind, ''))
+                        if found and found.group(1).upper() == kind:
+                            levels.append([kind.title(), found.group(2), title_case(found.group(3).rstrip('.').strip())])
                     history = ' '.join(history_parts).strip()
                     number = f'{code}:{section}'
                     chapter = headings.get('CHAPTER') or headings.get('ARTICLE') or ''
@@ -157,19 +162,31 @@ class Texas(State):
                     act = f'{law.group(1)}-{law.group(2)}-{law.group(4)}' if law else ''
                     current = Section(number=number, heading=heading, text=text, url=head.group(1).replace('http://', 'https://'),
                                       title=f"{code}:{re.sub(r'^CHAPTER ', '', chapter.split('.')[0]) if chapter else ''}",
-                                      title_name=title_name, history=history, status=status, act=act, enacted=[int(law.group(1))] if law else None)
+                                      title_name=title_name, history=history, status=status, act=act, enacted=[int(law.group(1))] if law else None,
+                                      lines=[part for part in text_parts if part], path=levels)
                     if number in versions:
                         earlier = versions[number]
                         if earlier.status != 'live' and current.status == 'live':
                             versions[number] = current
                         elif current.status == 'live':
                             earlier.text = f'{earlier.text} [Another version:] {current.text}'
+                            earlier.lines = earlier.lines + ['[Another version:]'] + current.lines
                             earlier.history = f'{earlier.history} {current.history}'.strip()
                         continue
                     versions[number] = current
                     order.append(number)
             for number in order:
                 yield versions[number]
+
+    UNIT = ('Chapter', 'Article')
+
+    def section_label(self, number: str) -> str:
+        code, section = split_number(number)
+        return f"{'Art.' if CODES[code][2] else '§'} {section}"
+
+    def printed_label(self, number: str) -> str:
+        code, section = split_number(number)
+        return f"{'Art.' if CODES[code][2] else 'Sec.'} {section}"
 
     def short_citation(self, number: str) -> str:
         code, section = split_number(number)

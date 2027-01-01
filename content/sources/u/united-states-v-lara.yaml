@@ -186,24 +186,28 @@ tribes:
 - spirit-lake-tribe
 - turtle-mountain-band-of-chippewa-indians-of-north-dakota
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: spirit-lake-tribe
     named_as: Spirit Lake Tribe
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 196). Not a party in this Court. The case turns on the source of its power to prosecute him.
   - nation: turtle-mountain-band-of-chippewa-indians-of-north-dakota
     named_as: Turtle Mountain Band of Chippewa Indians
     role: subject
     note: Lara was a member.
+  not_linked:
+  - named_as: Menominee Tribe
+    reason: Named only as an example of a Tribe whose status Congress ended and then restored (p. 203).
 case_box:
   background: |-
-    After *Duro*, Congress amended the Indian Civil Rights Act in 1990 to "recognize and affirm" each Tribe's inherent power to prosecute all Indians [@united-states-v-lara, p. 196]. Billy Jo Lara, a Turtle Mountain Chippewa member, lived on the Spirit Lake Reservation with his wife, a Spirit Lake member. The Spirit Lake Tribe excluded him for misconduct; he ignored the order and struck an officer who arrested him, and the Tribe prosecuted him for "violence to a policeman", for which he served 90 days. The United States then charged him with assaulting a federal officer [@united-states-v-lara, pp. 196-197].
+    After *Duro*, Congress amended the Indian Civil Rights Act in 1990 to recognize and affirm each Tribe's inherent power to prosecute all Indians [@united-states-v-lara, pp. 196, 198-199]. Billy Jo Lara, a Turtle Mountain Chippewa member, lived on the Spirit Lake Reservation with his wife, a Spirit Lake member. The Spirit Lake Tribe excluded him for misconduct; he ignored the order and struck one of the federal officers who arrested him, and the Tribe prosecuted him for "violence to a policeman", for which he served 90 days. The United States then charged him with assaulting a federal officer [@united-states-v-lara, pp. 196-197].
   question: |-
     After a Tribal prosecution of a nonmember Indian under the 1990 amendment to the Indian Civil Rights Act, does the Double Jeopardy Clause bar a federal prosecution for the same conduct?
   holding: |-
-    No. The Court held that Congress has constitutional power to relax restrictions on the Tribes' inherent criminal jurisdiction over nonmember Indians. The Spirit Lake prosecution was therefore an exercise of inherent Tribal power, and the later federal prosecution was by a separate sovereign.
+    No. The Court held that Congress has constitutional power to relax restrictions on the Tribes' inherent criminal jurisdiction over nonmember Indians. The Spirit Lake prosecution was therefore an exercise of inherent Tribal power, and the later federal prosecution was by a separate sovereign. The Court did not decide whether due process or equal protection limits such Tribal prosecutions [@united-states-v-lara, pp. 207-210].
   quotes:
-  - text: "[T]he Constitution authorizes Congress to permit tribes, as an exercise of their inherent tribal authority, to prosecute nonmember Indians."
+  - text: "[W]e hold, with the reservations set forth in Part III, *supra*, that the Constitution authorizes Congress to permit tribes, as an exercise of their inherent tribal authority, to prosecute nonmember Indians."
     pinpoint: "p. 210"
   topics:
   - "Tribal courts"

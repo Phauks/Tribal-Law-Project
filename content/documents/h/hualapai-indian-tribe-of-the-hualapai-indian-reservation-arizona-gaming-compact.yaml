@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1994-04-15'
     listed: '1994-04-26'
     published: '1994-04-26'
   approval:
@@ -61,6 +62,7 @@ versions:
   supersedes:
   - 1994-original
   dates:
+    approved: '2003-01-24'
     listed: '2003-02-05'
     published: '2003-02-05'
   approval:
@@ -111,6 +113,7 @@ versions:
   amends:
   - 2003-replacement
   dates:
+    approved: '2009-02-23'
     listed: '2009-03-25'
     published: '2009-03-25'
   approval:
@@ -120,7 +123,7 @@ versions:
     locator: 74 Fed. Reg. 12889 (Mar. 25, 2009)
   source: compact-az-hualapai-indian-tribe-of-the-hualapai-indian-reservation-2009-03-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2009.03.25_hualapai_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 36304717de91b8a0e2cd8957d31d94e92c0890eb5de50c2fbaad61f8c09bdb3e
@@ -173,6 +176,7 @@ versions:
   - 2003-replacement
   - 2009-amendment
   dates:
+    approved: '2021-05-21'
     listed: '2021-05-24'
     published: '2021-05-24'
   approval:
@@ -239,6 +243,7 @@ versions:
   amends:
   - 2021-restatement
   dates:
+    approved: '2022-06-09'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -248,7 +253,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-az-hualapai-indian-tribe-of-the-hualapai-indian-reservation-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2022.06.14_hualapai_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 0a8d494da9c40a80694a9813ffc762bbb59218a69e611cbd070e60fb1c356ae3

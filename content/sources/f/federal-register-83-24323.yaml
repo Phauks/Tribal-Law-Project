@@ -2,13 +2,13 @@ key: federal-register-83-24323
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Ottawa Tribe of Oklahoma; Plan for the Use and Distribution of Ottawa Tribe of Oklahoma Judgment Funds in Dockets 13 3 -A, 133-Band 302 Before the Indian Claims Commission and
+  title: Red Lake Band of Chippewa Indians; Plan for the Use and Distribution of Judgment Funds in Docket 189-C
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 40442-40443
   author:
-  - literal: Indian Claims Commission
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 83-24323
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-09-07/pdf/FR-1983-09-07.pdf
@@ -25,7 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1983-09-07/pdf/FR-1983-09-07.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-83-24393
 - federal-register-83-24404
 - federal-register-83-24430
 file:
@@ -41,14 +40,19 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
+- red-lake-band-of-chippewa-indians
 - ottawa-tribe-of-oklahoma
+topics:
+- judgment-funds
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Ottawa Tribe of Oklahoma; Plan for the Use and Distribution of Ottawa Tribe of Oklahoma Judgment Funds in Dockets 13 3 -A, 133-Band 302 Before the Indian Claims Commission and, 48 Fed. Reg. 40,442 (Sept. 7, 1983). Cut from the day''s issue on GovInfo (FR-1983-09-07, pages 86-87 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianclaimscommission). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Red Lake Band of Chippewa Indians; Plan for the Use and Distribution of Judgment Funds in Docket 189-C, 48 Fed. Reg. 40,442 (Sept. 7, 1983). Cut from the day''s issue on GovInfo (FR-1983-09-07, pages 86-87 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

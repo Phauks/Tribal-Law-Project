@@ -570,7 +570,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2005-04-26'
+    approved: '2005-04-11'
     federal_register_citation: 70 FR 21440
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -579,13 +579,14 @@ gaming:
     locator: result page 29 (?page=29), row 5
     note: 'Listed as: "Seminole Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "The
       Osage Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.04.26%20Seminole%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/04/26/05-8241/indian-gaming.
-      The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/04/26/05-8241/indian-gaming. The
+      Tribe column and the compact title disagree; the nation named in the title was used. Name matched to
+      roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it on Apr. 11, 2005. (source compact-ok-the-seminole-nation-of-oklahoma-2005)'
   - state: OK
     status: approved
-    approved: '2001-06-07'
+    approved: 2001-05
     federal_register_citation: 66 FR 30749
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -596,10 +597,12 @@ gaming:
       Osage Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.06.07%20Seminole%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2001/06/07/01-14306/indian-gaming.
       The Tribe column and the compact title disagree; the nation named in the title was used. Name matched
-      to roster by spelling variant. Federal Register citation converted from the linked document number
-      through the Federal Register API (source federal-register-api-gaming-notices).'
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: The
+      Interior Department approved it in May 2001; the day is not readable in the document. (source compact-ok-the-seminole-nation-of-oklahoma-2001-06-07)'
   - state: OK
     status: approved
+    approved: '2005-04-11'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

@@ -12,6 +12,7 @@
 
 <svelte:head>
 	<title>{data.letter.label} · Nations · Tribal Law Project</title>
+	<meta name="description" content="Native nations on this site under {data.letter.label}, each with its page." />
 </svelte:head>
 
 <Breadcrumbs trail={[{ label: 'Nations', href: '/nations' }]} current={heading} />

@@ -168,16 +168,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 521 U.S. 261 (1997). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep521/usrep521261/usrep521261.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1996-081), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, sovereign-immunity, jurisdiction]
 tribes:
 - coeur-dalene-tribe
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: coeur-dalene-tribe
-    named_as: Coeur D'alene Tribe of Idaho
+    named_as: Coeur d'Alene Tribe
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 264).
+  not_linked:
+  - named_as: Stockbridge-Munsee Indian Community
+    reason: It filed a friend-of-the-court brief only (p. 263, footnote).
+  - named_as: Seminole Tribe of Florida; Oneida Indian Nation of New York
+    reason: Named only in citations to earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

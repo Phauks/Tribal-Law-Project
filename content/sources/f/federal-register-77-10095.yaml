@@ -1,0 +1,60 @@
+key: federal-register-77-10095
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Statement of Organization, Functions, and Delegation of Authority, Office of the Regional Director, Region IV
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 18133-18134
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of the Secretary
+  number: FR Doc. 77-10095
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-04-05/pdf/FR-1977-04-05.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 4
+      - 5
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-04-05/pdf/FR-1977-04-05.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-77-10002
+- federal-register-77-10084
+file:
+  storage_key: federal-register/1977/77-10095.pdf
+  checksum: 487cf8bdc5d597ce5d4054596f26d620144139f160775f906ae777037b46b040
+  media_type: application/pdf
+  bytes: 375850
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Statement of Organization, Functions, and Delegation of Authority, Office of the Regional Director, Region IV, 42 Fed. Reg. 18,133 (Apr. 5, 1977). Cut from the day''s issue on GovInfo (FR-1977-04-05, pages 89-90 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-04-05 by script; not compared with the printed page

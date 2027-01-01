@@ -2,11 +2,13 @@ key: federal-register-86-26747
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FEDERAL MARITIME COMMISSION Maritime Carriers and Related Activities in Foreign Commerce; Filing
+  title: Pet Ownership in Assisted Housing for the Elderly or Handicapped; Final Rule
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 43266-43305
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
   number: FR Doc. 86-26747
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1986-12-01/pdf/FR-1986-12-01.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FEDERAL MARITIME COMMISSION Maritime Carriers and Related Activities in Foreign Commerce; Filing, 51 Fed. Reg. 43,266 (Dec. 1, 1986). Cut from the day''s issue on GovInfo (FR-1986-12-01, pages 108-147 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Pet Ownership in Assisted Housing for the Elderly or Handicapped; Final Rule, 51 Fed. Reg. 43,266 (Dec. 1, 1986). Cut from the day''s issue on GovInfo (FR-1986-12-01, pages 108-147 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

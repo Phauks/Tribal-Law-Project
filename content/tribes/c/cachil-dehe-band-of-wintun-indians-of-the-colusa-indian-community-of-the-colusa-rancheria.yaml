@@ -403,14 +403,6 @@ governance:
     document: cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria-constitution
     version: 1941-text-2
   note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Scan is rough in places (broken words, stray marks); quotes are copied as they appear.'
-- aspect: other
-  value: Public Safety Department as a branch of government
-  quote: Our Public Safety Department is a branch of our government, established in August of 2009.
-  source: cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-t-website-government-public-safety
-  confidence: high
-  verification: read-in-full
-  as_of: '2026-11-23'
-  note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: Council officers appear only in lines with names, so no governing-body, officer or selection facts are given.'
 governing_documents:
 - kind: law-code
   title: Liquor ordinance
@@ -494,52 +486,53 @@ gaming:
       procedures rather than an approved compact. The Tribe column and the compact title disagree; the
       nation named in the title was used.'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-06-30'
     locator: result page 5 (?page=5), row 13
-    note: 'Listed as: "Cachil DeHe Band of Wintun Indians of the Colusa Indian Community of the Colusa
-      Rancheria Tribal State Gaming Compact" (Extensions); list''s Tribe column: "Cachil DeHe Band of
-      Wintun Indians of the Colusa Indian Community of the Colusa Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_cachil_dehe_band_of_wintun_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Cachil DeHe Band of Wintun Indians of the Colusa Indian Community of the Colusa Rancheria
+      Tribal State Gaming Compact" (Extensions); list''s Tribe column: "Cachil DeHe Band of Wintun Indians
+      of the Colusa Indian Community of the Colusa Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_cachil_dehe_band_of_wintun_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria-2022-06-30)'
   - state: CA
-    status: approved
-    approved: '2023-12-22'
+    status: expired
     federal_register_citation: 88 FR 88640
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2023-12-22'
     locator: result page 5 (?page=5), row 14
-    note: 'Listed as: "Cachil DeHe Band of Wintun Indians of the Colusa Indian Community of the Colusa
-      Rancheria Tribal State Gaming Compact" (Extensions); list''s Tribe column: "Cachil DeHe Band of
-      Wintun Indians of the Colusa Indian Community of the Colusa Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.12.22_cachil_dehe_band_of_wintun_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Cachil DeHe Band of Wintun Indians of the Colusa Indian Community of the Colusa Rancheria
+      Tribal State Gaming Compact" (Extensions); list''s Tribe column: "Cachil DeHe Band of Wintun Indians
+      of the Colusa Indian Community of the Colusa Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.12.22_cachil_dehe_band_of_wintun_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/12/22/2023-28198/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria-2023-12-22)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 5 (?page=5), row 15
-    note: 'Listed as: "Cachil DeHe Band of Wintun Indians of the Colusa Indian Community of the Colusa
-      Rancheria, Tribal State Gaming Compact" (Approve); list''s Tribe column: "Cachil DeHe Band of Wintun
-      Indians of the Colusa Indian Community of the Colusa Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_cachil_dehe_band_colusa_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Cachil DeHe Band of Wintun Indians of the Colusa Indian Community of the Colusa Rancheria,
+      Tribal State Gaming Compact" (Approve); list''s Tribe column: "Cachil DeHe Band of Wintun Indians of
+      the Colusa Indian Community of the Colusa Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_cachil_dehe_band_colusa_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria-2000-05-16)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior
@@ -598,8 +591,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

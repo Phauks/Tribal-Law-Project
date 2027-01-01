@@ -210,10 +210,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 411 U.S. 451 (1973). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep411/usrep411451/usrep411451.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1972-101), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, jurisdiction]
+tribes:
+- confederated-tribes-of-the-colville-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-the-colville-reservation
+    named_as: Confederated Tribes of the Colville Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 451), though which nation of today is meant is likely rather than certain. The one-sentence opinion names no nation. The report lists the Colville Tribes only as amici. The decision under review (79 Wash. 2d 607, record tonasket-v-state-1971) says that the appellant was a Colville citizen with a store on allotted trust land and that the case turned on state jurisdiction over the Colville Tribes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

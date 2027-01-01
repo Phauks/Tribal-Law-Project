@@ -645,22 +645,24 @@ dispute_resolution: {}
 gaming:
   compacts:
   - state: MT
-    status: deemed-approved
-    approved: '2007-12-10'
+    status: approved
+    approved: '2007-11-09'
     federal_register_citation: 72 FR 69706
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-12-10'
     locator: result page 20 (?page=20), row 2
-    note: 'Listed as: "Fort Belknap Indian Community of the Fort Belknap Reservation Tribal State Gaming
-      Compact" (Deemed Approved); list''s Tribe column: "Fort Belknap Indian Community of the Fort Belknap
-      Reservation of Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.12.10_fort_belknap_indian_community_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Fort Belknap Indian Community of the Fort Belknap Reservation Tribal State Gaming Compact"
+      (Deemed Approved); list''s Tribe column: "Fort Belknap Indian Community of the Fort Belknap Reservation
+      of Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.12.10_fort_belknap_indian_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/12/10/E7-23885/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 9, 2007. (source compact-mt-fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana-2007-12-10)'
   - state: MT
-    status: deemed-approved
+    status: approved
+    approved: '2007-11-09'
     dispute_resolution_summary: The agreement has no arbitration, mediation or court dispute procedure;
       a party may terminate for the other's failure to perform if it gave 90 days' written notice and
       the default was not agreed to be remedied or actually remedied within those 90 days, and either
@@ -738,7 +740,7 @@ jurisdiction:
   locator: Mont. Legis. Servs. Div. memo p. 1; Mont. Code Ann. § 2-1-301
   note: 'Secondary source (legislative staff). Statutory text names only Flathead in § 2-1-301. Little Shell has no reservation in the roster data. Turtle Mountain (ND-based) has MT presence only. Fort Peck: a state court allowed divorce under a 1938 tribal enactment (State ex rel. Iron Bear v. Dist. Ct., 162 Mont. 335, 512 P.2d 1292 (1973)); that is tribal consent in a domestic-relations setting, not Public Law 280; the research read only the opening. Also cites: montana-code-annotated-2-1-301.'
 - topic: public-law-280
-  value: optional-state
+  value: not-assumed
   detail: Montana law lets any other tribe request state jurisdiction by resolution to the governor, who must proclaim it within 60 days, but only after the tribe's own approval and the consent of each affected county commission. (Mont. Code Ann. § 2-1-302.)
   source: montana-code-annotated-2-1-301
   confidence: high

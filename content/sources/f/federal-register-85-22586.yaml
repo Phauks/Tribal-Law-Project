@@ -1,0 +1,59 @@
+key: federal-register-85-22586
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Revision of Section 502 Rural Housing Loan Policies, Procedures and Authorizations, 7 CFR Parts 1822, 1872, 1930, 1944, 1951, and 1980
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 39957-39967
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
+  number: FR Doc. 85-22586
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-10-01/pdf/FR-1985-10-01.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 10
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-10-01/pdf/FR-1985-10-01.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-85-23370
+- federal-register-85-23414
+- federal-register-85-23418
+file:
+  storage_key: federal-register/1985/85-22586.pdf
+  checksum: c0840a3b9459ffc1742f678127a16238c65bb890020aeb089cce1a820ca4bd5c
+  media_type: application/pdf
+  bytes: 1682777
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Revision of Section 502 Rural Housing Loan Policies, Procedures and Authorizations, 7 CFR Parts 1822, 1872, 1930, 1944, 1951, and 1980, 50 Fed. Reg. 39,957 (Oct. 1, 1985). Cut from the day''s issue on GovInfo (FR-1985-10-01, pages 13-23 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-10-01 by script; not compared with the printed page

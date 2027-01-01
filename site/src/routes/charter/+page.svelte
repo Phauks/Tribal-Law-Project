@@ -5,4 +5,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<ProjectDocumentPage {...data} />
+<ProjectDocumentPage {...data} description="How this project gathers, credits, publishes and protects knowledge about Native nations, and how a nation can ask to correct, restrict or remove it." />

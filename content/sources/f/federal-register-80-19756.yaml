@@ -2,11 +2,13 @@ key: federal-register-80-19756
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Attorney General Implementation of the Provisions of the Voting Rights Act Regarding Language Minority Groups; Interpretative Guidelines; Technical
+  title: Implementation of the Provisions of the Voting Rights Act Regarding Language Minority Groups, 28 CFR Part 55
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 44268-44270
+  author:
+  - literal: U.S. Department of Justice
   number: FR Doc. 80-19756
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-07-01/pdf/FR-1980-07-01.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- passamaquoddy-tribe
+topics:
+- voting-and-civil-rights
+- elections
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Attorney General Implementation of the Provisions of the Voting Rights Act Regarding Language Minority Groups; Interpretative Guidelines; Technical, 45 Fed. Reg. 44,268 (July 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-07-01, pages 34-36 of the scan), kept because it is about Indians or tribes (names Indians or tribes 30 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Implementation of the Provisions of the Voting Rights Act Regarding Language Minority Groups, 28 CFR Part 55, 45 Fed. Reg. 44,268 (July 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-07-01, pages 34-36 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

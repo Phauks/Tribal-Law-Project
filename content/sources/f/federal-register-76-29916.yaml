@@ -2,11 +2,13 @@ key: federal-register-76-29916
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Filing o f Annual Reports
+  title: Indian Health Advisory Committee, Filing of Annual Reports
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: '44878'
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Health Services Administration
   number: FR Doc. 76-29916
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-10-13/pdf/FR-1976-10-13.pdf
@@ -36,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Filing o f Annual Reports, 41 Fed. Reg. 44,878 (Oct. 13, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-13, pages 40-40 of the scan), kept because it is about Indians or tribes (heading: INDIAN HEALTH ADVISORY COMMITTEE). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Health Advisory Committee, Filing of Annual Reports, 41 Fed. Reg. 44,878 (Oct. 13, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-13, pages 40-40 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

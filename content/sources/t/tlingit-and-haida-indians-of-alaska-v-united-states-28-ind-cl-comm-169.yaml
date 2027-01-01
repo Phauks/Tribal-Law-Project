@@ -34,9 +34,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- central-council-of-the-tlingit-and-haida-indian-tribes
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: central-council-of-the-tlingit-and-haida-indian-tribes
+    named_as: Tlingit and Haida Indians
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +60,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/2287'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20060903101320/http://digital.library.okstate.edu/icc/v28/iccv28p169.pdf
+  captured: '2006-09-03'

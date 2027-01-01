@@ -5,7 +5,7 @@
   "description": "One row of research/tribal-court-opinions/opinions.csv: a tribal court opinion in a Caselaw Access Project reporter, with the private copy the site serves as its own page (decision record 0047). Built by scripts/caselaw/tribal_court_opinions.py from the reporters, courts and topics in research/tribal-court-opinions/sources.yaml; the site reads it (site/src/lib/server/tribal-court-opinions.ts). Every cell is text and an empty cell is left out before checking, so 'required' means the cell may not be empty.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["case_id", "citation", "name", "decision_date", "court", "nations", "words", "reporter", "volume", "copy_key", "volume_key", "link"],
+  "required": ["case_id", "citation", "name", "decision_date", "court", "nations", "words", "reporter", "volume", "copy_key", "volume_key"],
   "properties": {
     "case_id": { "$ref": "common.schema.json#/$defs/wholeNumber", "description": "The Caselaw Access Project's id for the case." },
     "citation": { "type": "string", "pattern": "^[0-9]+ .+ [0-9]+$", "description": "Volume, reporter and first page, for example '1 Navajo Rptr. 1'." },
@@ -29,6 +29,6 @@
       "pattern": "^caselaw-access-project/[a-z0-9]+(-[a-z0-9]+)*/[^/]+\\.zip$",
       "description": "The capture of the whole volume."
     },
-    "link": { "type": "string", "pattern": "^https://static\\.case\\.law/", "description": "The opinion on the Caselaw Access Project's site." }
+    "link": { "type": "string", "pattern": "^https://static\\.case\\.law/", "description": "The opinion on the Caselaw Access Project's site. Left empty for a page with names replaced and for one held back for a privacy review (decision record 0057)." }
   }
 }

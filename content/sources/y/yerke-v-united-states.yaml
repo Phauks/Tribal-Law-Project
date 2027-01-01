@@ -101,6 +101,11 @@ reading_links:
     access: subscription
     link: https://advance.lexis.com/api/search?q=173%20U.S.%20439
     unchecked: true
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep173/usrep173439/usrep173439.pdf
+  checksum: 4ff04e542d29f16c3937c91a55ac080610de3f35eba4a871dd634a191017c806
+  media_type: application/pdf
+  bytes: 135977
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -111,10 +116,13 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 173 U.S. 439 (1899). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep173/usrep173439/usrep173439.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1898-098), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, citizenship]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Apache Mohave Indians
+    reason: The opinion gives only this name, from the claimant's petition. It was used in the 1800s for Yavapai people, who are now in more than one nation, and the opinion does not say which community is meant.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

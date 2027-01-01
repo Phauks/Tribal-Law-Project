@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 271 U.S. 432 (1926). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep271/usrep271432/usrep271432.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1925-132), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust, jurisdiction]
+tribes:
+- pueblo-of-laguna
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pueblo-of-laguna
+    named_as: Indian Pueblo of Laguna
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 437). The United States sued to protect the Pueblo's title; the Pueblo itself had brought the two earlier suits.
+  not_linked:
+  - named_as: Pueblo of Santa Rosa
+    reason: Named only in the discussion of an earlier case, Lane v. Pueblo of Santa Rosa.
+  - named_as: Pueblo Indians of New Mexico
+    reason: The ruling covers every Pueblo in New Mexico as a class, but the land in the suit was Laguna's.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

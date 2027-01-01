@@ -2,7 +2,7 @@ key: federal-register-39-97
 kind: federal-register-notice
 citation:
   type: legislation
-  title: A mendment of Regulations Governing the Klamath Tribal Loan Fund
+  title: Amendment of Regulations Governing the Klamath Tribal Loan Fund
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '4'
@@ -35,13 +35,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- klamath-tribes
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: A mendment of Regulations Governing the Klamath Tribal Loan Fund, 4 Fed. Reg. 104 (Jan. 10, 1939). Cut from the day''s issue on GovInfo (FR-1939-01-10, pages 8-8 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Amendment of Regulations Governing the Klamath Tribal Loan Fund, 4 Fed. Reg. 104 (Jan. 10, 1939). Cut from the day''s issue on GovInfo (FR-1939-01-10, pages 8-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

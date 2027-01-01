@@ -1,0 +1,61 @@
+key: federal-register-1978-page-9550-again2
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Meeting Agenda: Claims of Shawnee and Lower Sioux'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '9550'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-03-08/pdf/FR-1978-03-08.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 3
+      - 8
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-03-08/pdf/FR-1978-03-08.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-6056
+- federal-register-78-6178
+file:
+  storage_key: federal-register/1978/page-9550-again2.pdf
+  checksum: 2cb3db76eddc1e4f2dea4731c36290570bdf3614d184318c3e19d51a142bef82
+  media_type: application/pdf
+  bytes: 249237
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- shawnee-tribe
+- lower-sioux-indian-community-in-the-state-of-minnesota
+topics:
+- claims
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Meeting Agenda: Claims of Shawnee and Lower Sioux, 43 Fed. Reg. 9550 (Mar. 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-08, pages 108-108 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-03-08 by script; not compared with the printed page

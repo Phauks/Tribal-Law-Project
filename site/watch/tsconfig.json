@@ -9,7 +9,7 @@
 		"strict": true,
 		"skipLibCheck": true,
 		"allowArbitraryExtensions": true,
-		"types": ["@cloudflare/workers-types"]
+		"types": ["@cloudflare/workers-types", "node"]
 	},
 	"include": ["worker.ts", "host-desk.ts", "watchers"]
 }

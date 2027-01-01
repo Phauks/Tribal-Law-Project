@@ -628,6 +628,29 @@ th[scope='row'] {
 	}
 }
 
+/*
+ * The button under a long text cut short, such as "Show all 4,671 words" under
+ * a case's text or one of its opinions: one look for both (Trevor, Dec. 18,
+ * 2026). A bordered box in the link color, with a chevron before the words.
+ */
+.show-more-button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	min-height: var(--layout-target-minimum);
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--color-control-border);
+	border-radius: var(--radius-control);
+	background: none;
+	color: var(--color-link);
+	font: inherit;
+	cursor: pointer;
+}
+
+.show-more-button:hover {
+	background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
 select {
 	/* A long option, such as a nation's full name, cannot widen the page. */
 	max-width: 100%;
@@ -683,6 +706,16 @@ textarea {
 	border-radius: var(--radius-control);
 	background: var(--color-paper);
 	color: var(--color-ink);
+}
+
+/*
+ * Hint text in an empty field. The browser's own gray is the same in both
+ * themes and falls to 2.85:1 on a dark field, under the 4.5:1 that WCAG 1.4.3
+ * asks for. Opacity is set because Firefox fades hint text.
+ */
+::placeholder {
+	color: var(--color-ink-muted);
+	opacity: 1;
 }
 
 /* A one-line field is as wide as the answer it expects, never wider than the column; a text area and the label, hint and error around it take the text width. */
@@ -2014,6 +2047,14 @@ a.external::after {
 
 	.print-only {
 		display: block;
+	}
+
+	/*
+	 * A form filed with a court prints as the form alone: the site's name,
+	 * the page's address and Key facts are not part of a court paper.
+	 */
+	html:has(.court-paper) :is(.masthead, .print-details, .record-glance) {
+		display: none !important;
 	}
 
 	/*

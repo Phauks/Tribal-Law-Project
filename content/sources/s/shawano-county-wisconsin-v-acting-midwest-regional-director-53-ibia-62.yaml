@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- stockbridge-munsee-community
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: stockbridge-munsee-community
+    named_as: Stockbridge-Munsee Community
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 21 times; not yet checked.
 access:
   open: true
   pull_from:

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 BASE = 'https://www.leg.state.fl.us/statutes/index.cfm?'
 LAW = re.compile(r'^s{1,2}\. [^;]*?ch\. (\d{2,4}-\d+|\d+), (\d{4})')
@@ -18,6 +18,12 @@ NEW_LAW = re.compile(r'^s{1,2}\. [^;]*?ch\. (\d{2}|\d{4})-(\d+)')
 
 def text_of(fragment: str) -> str:
     return clean(html.unescape(re.sub(r'<[^>]+>', ' ', fragment)).replace('\xa0', ' ').replace(' ', ' '))
+
+
+def part_at(parts: list[tuple[int, str, str]], position: int) -> list[list[str]]:
+    """The part a section printed at this position sits in, as a level of the outline, or none."""
+    before = [part for part in parts if part[0] < position]
+    return [['Part', before[-1][1], before[-1][2]]] if before else []
 
 
 def capitals(text: str) -> str:
@@ -44,6 +50,11 @@ class Florida(State):
                    'Indian Key', 'Indian Prairie', 'Indian Trail', 'Lake Miccosukee')
     WORKERS = 6
 
+    REFERENCE = (r'\bss?\. (\d+[A-Z]?\.\d+[0-9A-Za-z]*)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
         listing = raw / 'chapters.json'
@@ -58,6 +69,12 @@ class Florida(State):
             chapters = [list(row) for row in dict.fromkeys(tuple(row) for row in chapters)]
             listing.write_text(json.dumps(chapters))
             print(f'FL: {len(titles)} titles, {len(chapters)} chapters')
+        names = raw / 'titles.json'
+        if not names.exists():
+            # Each title's name, from the list of titles ("TITLE I" | "CONSTRUCTION OF STATUTES"), for the code's outline.
+            front = self.get(f'{BASE}Mode=View%20Statutes&Submenu=1&Tab=statutes').decode('utf-8', 'replace')
+            names.write_text(json.dumps({title: capitals(text_of(name)) for title, name in
+                                         re.findall(r'Title_Request=([IVXL]+)#Title\1">TITLE \1</a></td>\s*<td>(.*?)</td>', front, re.S)}))
         chapters = json.loads(listing.read_text())
         failed = self.download_all((f'{BASE}App_mode=Display_Statute&URL={folder}/{chapter}/{chapter}.html', raw / 'chapters' / f'{chapter}.html')
                                    for title, folder, chapter in chapters)
@@ -65,6 +82,7 @@ class Florida(State):
 
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
+        title_names = json.loads((raw / 'titles.json').read_text()) if (raw / 'titles.json').exists() else {}
         for title, folder, chapter in json.loads((raw / 'chapters.json').read_text()):
             path = raw / 'chapters' / f'{chapter}.html'
             if not path.exists():
@@ -73,6 +91,11 @@ class Florida(State):
             name = re.search(r'<div class="ChapterName">(.*?)</div>', page, re.S)
             title_name = f"Chapter {chapter.lstrip('0')}: {capitals(text_of(name.group(1)))}" if name else f"Chapter {chapter.lstrip('0')}"
             starts = [match.start() for match in re.finditer(r'<div class="Section">', page)]
+            # Each part of the chapter, where it starts: "PART I" | "FLORIDA MUTUAL AID ACT".
+            parts = [(match.start(), match.group(1).split()[-1], capitals(text_of(match.group(2)))) for match in
+                     re.finditer(r'<div class="Part"><div class="PartTitle"><div class="PartNumber">(.*?)</div><span[^>]*class="PartTitle">(.*?)</span>', page, re.S)]
+            chapter_level = ['Chapter', chapter.lstrip('0'), capitals(text_of(name.group(1))) if name else '']
+            title_level = ['Title', title, title_names.get(title, '')]
             for index, start in enumerate(starts):
                 end = starts[index + 1] if index + 1 < len(starts) else len(page)
                 chunk = page[start:end]
@@ -103,7 +126,8 @@ class Florida(State):
                 yield Section(number=number, heading=heading, text=text,
                               url=f'{BASE}App_mode=Display_Statute&URL={folder_section}' if folder_section else f'{BASE}App_mode=Display_Statute&URL={folder}/{chapter}/{chapter}.html',
                               title=chapter, title_name=title_name, history=history, status=status, act=act,
-                              enacted=[int(law.group(2))] if law else ([year] if new else None))
+                              enacted=[int(law.group(2))] if law else ([year] if new else None),
+                              lines=paragraphs(main), path=[title_level, chapter_level, *part_at(parts, start)])
 
 
 ADAPTER = Florida()

@@ -27,6 +27,7 @@ import {
 	isHideReason,
 	parseChangeIdentifier,
 	nationTeamName,
+	bulkPageCount,
 	nationTeamsKey,
 	siteReleaseName,
 	wordingIsShown,
@@ -123,6 +124,7 @@ function changesBetween(
 	const before = new Map(stored.map((row) => [row.address, row]));
 	const current = new Set(build.pages.map((page) => page.address));
 	const changes: RecordedChange[] = [];
+	const changed = build.pages.filter((page) => before.get(page.address)?.fingerprint !== page.fingerprint).length;
 	for (const page of build.pages) {
 		const old = before.get(page.address);
 		if (old?.fingerprint === page.fingerprint) continue;
@@ -137,7 +139,8 @@ function changesBetween(
 			title: wording ? page.title : null,
 			change: old ? 'edit' : 'new',
 			summary: summaryOf(commits),
-			bulk: commits.some((commit) => commit.bulk) ? 1 : 0,
+			// Without the release's own list of files, a build that changes many pages at once is a bulk update.
+			bulk: commits.some((commit) => commit.bulk) || (commits.length === 0 && changed > bulkPageCount) ? 1 : 0,
 			bytes_before: wording ? (old?.bytes ?? null) : null,
 			bytes_after: wording ? (page.bytes ?? null) : null,
 			text_before: wording ? (old?.text_key ?? null) : null,
@@ -148,6 +151,8 @@ function changesBetween(
 	}
 	for (const old of stored) {
 		if (current.has(old.address)) continue;
+		// A page whose address now leads to another page has moved, not gone.
+		if (current.has(build.moved?.[old.address] ?? '')) continue;
 		const wording = wordingIsShown(old.kind);
 		changes.push({
 			address: old.address,

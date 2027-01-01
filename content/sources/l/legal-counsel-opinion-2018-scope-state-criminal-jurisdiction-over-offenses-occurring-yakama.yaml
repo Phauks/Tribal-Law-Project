@@ -32,6 +32,8 @@ rights:
   basis: us-government-work
   basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 jurisdictions:
 - level: federal
 topics:
@@ -51,3 +53,7 @@ review:
   - check: listing
     result: missing
     detail: Found by reading the volume's text by script; the volume's own index was not checked
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219072425/https://www.justice.gov/olc/media/1385431/dl
+  captured: '2026-12-19'

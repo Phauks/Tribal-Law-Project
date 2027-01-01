@@ -48,3 +48,7 @@ review:
   - check: citation
     result: missing
     detail: 'Metadata from oig.hhs.gov only: A-06-90-00001'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260816224300/https://oig.hhs.gov/reports/all/1992/report-on-advance-payment-system-used-by-the-indian-health-service-to-advance-cash-to-contractors-and-grantees/
+  captured: '2026-08-16'

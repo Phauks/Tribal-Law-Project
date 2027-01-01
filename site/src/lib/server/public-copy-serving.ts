@@ -11,7 +11,7 @@
  * sent to the original address, so a link never ends at an error page.
  */
 import type { R2Bucket, R2Object, R2ObjectBody, R2Range } from '@cloudflare/workers-types/index.ts';
-import type { PublicCopy } from '../public-copies.ts';
+import { isOfficeFile, type PublicCopy } from '../public-copies.ts';
 import { contentDisposition } from '../readable-file-names.ts';
 import { hexOf, sha256Hex } from '#lib/hex-digest.ts';
 
@@ -105,16 +105,20 @@ export function copyContentType(copy: Pick<ServableCopy, 'mediaType' | 'charset'
 }
 
 function copyHeaders(copy: ServableCopy, etag?: string): Headers {
+	const office = isOfficeFile(copy.mediaType);
 	const headers = new Headers({
 		'Content-Type': copyContentType(copy),
-		// Inline, so it opens in the browser; a browser's Save and a link's download both use this name.
-		'Content-Disposition': contentDisposition(savedFileName(copy), 'inline'),
+		// Inline, so it opens in the browser; a browser's Save and a link's download both use this name. A Word or
+		// Excel file is only ever a download: the page shows the PDF made from it (scripts/captures/office_copies.py).
+		'Content-Disposition': contentDisposition(savedFileName(copy), office ? 'attachment' : 'inline'),
 		// A day: the file never changes under its key, but a copy taken off the list should stop being served soon.
 		'Cache-Control': 'public, max-age=86400',
 		'Accept-Ranges': 'bytes',
 		'X-Content-Type-Options': 'nosniff',
 		'Cross-Origin-Resource-Policy': 'same-origin'
 	});
+	// Nothing a browser might make of a Word or Excel file runs or loads, even if it were opened in a tab.
+	if (office) headers.set('Content-Security-Policy', "default-src 'none'; sandbox");
 	if (copy.mediaType === 'text/html') {
 		// A saved web page runs nothing and loads nothing: its text and layout show, its scripts, frames and images do not.
 		// Its links still work when a reader clicks one, in the window or a new tab (the opinion copies' citations).

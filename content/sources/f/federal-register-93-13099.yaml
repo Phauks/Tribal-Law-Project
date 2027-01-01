@@ -2,11 +2,13 @@ key: federal-register-93-13099
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Agricultural Marketing Service
+  title: Waiver of Eligibility Requirements for Police Officers and Security Personnel, 24 C.F.R. Parts 905 and 960
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 32002-3
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 93-13099
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-06-07/pdf/FR-1993-06-07.pdf
@@ -37,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- law-enforcement
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Agricultural Marketing Service, 58 Fed. Reg. 32,002 (June 7, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-07, pages 118-127 of the scan), kept because it is about Indians or tribes (names Indians or tribes 38 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Waiver of Eligibility Requirements for Police Officers and Security Personnel, 24 C.F.R. Parts 905 and 960, 58 Fed. Reg. 32,002 (June 7, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-07, pages 118-127 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

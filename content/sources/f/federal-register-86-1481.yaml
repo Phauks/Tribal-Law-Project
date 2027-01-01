@@ -8,7 +8,7 @@ citation:
   volume: '51'
   page: '3234'
   author:
-  - literal: U.S. Department of Agriculture, Forest
+  - literal: U.S. Department of Agriculture, Forest Service
   number: FR Doc. 86-1481
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1986-01-24/pdf/FR-1986-01-24.pdf
@@ -36,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Impact Statement; Western Spruce Budworm Insect Control, 51 Fed. Reg. 3234 (Jan. 24, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-24, pages 78-78 of the scan), kept because it is about Indians or tribes (heading: administered by the Bureau of Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Environmental Impact Statement; Western Spruce Budworm Insect Control, 51 Fed. Reg. 3234 (Jan. 24, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-24, pages 78-78 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -24,6 +24,12 @@ LAW = re.compile(r'^L\.\s?(\d{4}),\s*c\.\s?(\d+)')
 GONE = re.compile(r'^\[?\s*(?:Repealed|Reserved|Expired|Deleted|Superseded|Omitted)\b', re.I)
 
 
+def name_case(text: str) -> str:
+    small = {'and', 'or', 'of', 'the', 'to', 'in', 'for', 'on', 'by', 'a', 'an', 'at', 'with'}
+    words = text.rstrip('.').lower().split()
+    return ' '.join(word if i and word in small else word[:1].upper() + word[1:] for i, word in enumerate(words))
+
+
 class NewJersey(State):
     STATE = 'NJ'
     NAME = 'New Jersey'
@@ -37,6 +43,12 @@ class NewJersey(State):
     NATION_NAMES = ('Lenape', 'Lenni-Lenape', 'Lenni Lenape', 'Nanticoke', 'Powhatan Renape', 'Ramapough', 'Rankokus', 'Delaware Nation', 'Delaware Tribe')
     PLACE_NAMES = ('Lenape Regional', 'Lenape Valley', 'Lenape Lake', 'Lenape Park', 'Lenape Trail', 'Lenape Road', 'Indian Mills', 'Indian Lake',
                    'Indian Head', 'Indian Run', 'Indian River', 'Indian Brook', 'Indian Avenue')
+
+    # The Legislature's file names the titles but not the chapters, so the outline holds the chapters' numbers only.
+    REFERENCE = (r'\b(?:N\.J\.S\.A?\.|R\.S\.|C\.|P\.L\.\d{4},\s*c\.\d+\s*\(C\.)\s?(\d+[A-Z]*:\d+[A-Z]*-\d+[0-9a-zA-Z.]*?)(?=[.,;:)]?(?:\s|$)|\))', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -60,6 +72,7 @@ class NewJersey(State):
                 history_parts.insert(0, paragraphs.pop())
             history = ' '.join(history_parts)
             text = ' '.join(paragraphs)
+            title_number, chapter_number = number.split('-')[0].split(':', 1)
             # Most section texts repeat the session law's own section number and catchline first: "4. Application to Indian Tribes."
             status = 'live'
             if GONE.match(heading) or (GONE.match(text) and len(text) < 300):
@@ -70,7 +83,8 @@ class NewJersey(State):
             chapter = number.split('-')[0]
             return Section(number=number, heading=heading.rstrip('.').strip(), text=text, history=history, status=status,
                            url=SEARCH + urllib.parse.quote(f'"{number}"'), title=chapter, title_name=f'Title {title}: {title_name}',
-                           act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                           act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                           lines=list(paragraphs), path=[['Title', title, name_case(title_name)], ['Chapter', chapter_number, '']])
 
         for line in lines:
             match_title = TITLE.match(line)

@@ -65,6 +65,10 @@ class Georgia(State):
                    'Seminole County', 'county of Seminole', 'Creek Road', 'Cherokee Rose', 'Indian Springs', 'Indian Creek',
                    'Lake Seminole', 'Chattahoochee', 'Ocmulgee', 'Oconee', 'Etowah', 'Tallulah', 'Coweta', 'Catoosa')
     WORKERS = 1
+    REFERENCE = (r'\b(?:Code )?Sections? (\d+[A-Z]?-\d+[A-Z]?-\d+(?:\.\d+)?)\b', '')
+
+    def printed_label(self, number: str) -> str:
+        return number
 
     def short_citation(self, number: str) -> str:
         return f'{self.CODE_SHORT} § {number}'
@@ -88,10 +92,12 @@ class Georgia(State):
 
     def parse(self, raw: Path) -> Iterator[Section]:
         seen: dict[str, Section] = {}
-        stubs: dict[str, tuple[str, str]] = {}
+        stubs: dict[str, tuple[str, str, list]] = {}
         for path in sorted((raw / 'titles').glob('*.title.*.odt'), key=lambda p: int(re.search(r'\.title\.(\d+)\.odt$', p.name).group(1))):
             lines = paragraphs(path)
             names = {'TITLE': '', 'CHAPTER': '', 'ARTICLE': ''}
+            levels: dict[str, list[str]] = {}
+            order = ('TITLE', 'CHAPTER', 'ARTICLE', 'PART', 'SUBPART')
             current, state = None, 'other'
 
             def finish():
@@ -99,6 +105,7 @@ class Georgia(State):
                     return
                 number = current['number']
                 text = clean(' '.join(current['text']))
+                lines = [line for line in current['text'] if line]
                 history = clean(' '.join(current['history']))
                 if history.startswith('(') and history.endswith(')'):
                     history = history[1:-1].strip()
@@ -108,6 +115,7 @@ class Georgia(State):
                 if number in seen:
                     if text:
                         seen[number].text = clean(f'{seen[number].text} [Other version:] {text}') if seen[number].text else text
+                        seen[number].lines = seen[number].lines + ['[Other version:]'] + lines if seen[number].lines else lines
                         if seen[number].status != 'live':
                             seen[number].status = 'live'
                     return
@@ -129,7 +137,8 @@ class Georgia(State):
                 first = law and re.match(r'^(?:Code 1981, § [^,]+, enacted by )?Ga\.\s*L\.', history)
                 seen[number] = Section(number=number, heading=heading, text=text, url=PAGE, history=history, status=status,
                                        title=chapter, title_name=current['title_name'],
-                                       act=f'{law.group(1)}-p{law.group(2)}' if law else '', enacted=[int(law.group(1))] if first else None)
+                                       act=f'{law.group(1)}-p{law.group(2)}' if law else '', enacted=[int(law.group(1))] if first else None,
+                                       lines=lines, path=current['path'])
 
             previous = ''
             for i, line in enumerate(lines):
@@ -144,12 +153,14 @@ class Georgia(State):
                                    (following == 'Annotations' and not NUMBER.match(previous) and previous != 'Sec.'))
                 if head and not starts and re.fullmatch(r'\[?Reserved\]?\.?', head.group(2).strip(), re.I):
                     title_name = ' / '.join(f'{kind.title()} {value}' for kind, value in names.items() if value)
-                    stubs.setdefault(head.group(1), ('-'.join(head.group(1).split('-')[:2]), title_name))
+                    stubs.setdefault(head.group(1), ('-'.join(head.group(1).split('-')[:2]), title_name,
+                                                    [list(levels[kind]) for kind in order if kind in levels]))
                 previous = line
                 if starts:
                     finish()
                     title_name = ' / '.join(f'{kind.title()} {value}' for kind, value in names.items() if value)
-                    current = {'number': head.group(1), 'heading': head.group(2), 'text': [], 'history': [], 'title_name': title_name}
+                    current = {'number': head.group(1), 'heading': head.group(2), 'text': [], 'history': [], 'title_name': title_name,
+                               'path': [list(levels[kind]) for kind in order if kind in levels]}
                     state = 'head'
                     continue
                 if re.fullmatch(r'[—–-]{3,}', line):
@@ -161,6 +172,9 @@ class Georgia(State):
                 heading = HEADING.match(line)
                 if heading and line == line.upper():
                     kind = heading.group(1)
+                    for lower in order[order.index(kind):]:
+                        levels.pop(lower, None)
+                    levels[kind] = [kind.title(), heading.group(2), name_case(heading.group(3))]
                     if kind in names:
                         names[kind] = f'{heading.group(2)}: {name_case(heading.group(3))}'
                         if kind == 'TITLE':
@@ -176,9 +190,10 @@ class Georgia(State):
             finish()
             current = None
         # A reserved number printed only as "9-11-48. Reserved." (no labeled parts) is kept as a reserved section.
-        for number, (chapter, title_name) in stubs.items():
+        for number, (chapter, title_name, path) in stubs.items():
             if number not in seen:
-                seen[number] = Section(number=number, heading='', text='', url=PAGE, status='reserved', title=chapter, title_name=title_name)
+                seen[number] = Section(number=number, heading='', text='', url=PAGE, status='reserved', title=chapter, title_name=title_name,
+                                       path=path)
         yield from seen.values()
 
 

@@ -79,6 +79,7 @@
 -->
 <script lang="ts">
 	import { flushSync, onMount, tick, type Snippet } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
@@ -156,6 +157,8 @@
 		leaveOut?: boolean;
 		/** How many rows there are in all, when the page passes only the first of them (with its own "Show all"), so the count reads "Showing 50 of 52". */
 		total?: number;
+		/** For a list too long to draw whole, such as 87,000 stubs: draws this many rows, and a button for as many more. Search, sort, filters and downloads still work on every row. */
+		rowsAtATime?: number;
 		/** The keys of the columns shown; undefined shows every column not marked optional. Bind it to set or follow the reader's choice. */
 		shownColumns?: string[];
 		/**
@@ -192,6 +195,7 @@
 		leftOut = $bindable([]),
 		leaveOut = false,
 		total,
+		rowsAtATime,
 		shownColumns = $bindable(undefined),
 		columnFilters = $bindable({}),
 		heading,
@@ -227,9 +231,11 @@
 	const firstBatch = 60;
 	const laterBatch = 120;
 	let drawnRows = $state(pageStarted() ? firstBatch : Infinity);
-	const visibleRows = $derived(drawnRows >= shownRows.length ? shownRows : shownRows.slice(0, drawnRows));
+	let batchesAsked = $state(1);
+	const mostRows = $derived(rowsAtATime ? Math.min(rowsAtATime * batchesAsked, shownRows.length) : shownRows.length);
+	const visibleRows = $derived(Math.min(drawnRows, mostRows) >= shownRows.length ? shownRows : shownRows.slice(0, Math.min(drawnRows, mostRows)));
 	$effect(() => {
-		if (drawnRows >= shownRows.length) return;
+		if (drawnRows >= mostRows) return;
 		if (location.hash && rows.some((row) => row.anchor === decodeURIComponent(location.hash.slice(1)))) {
 			drawnRows = Infinity;
 			return;
@@ -389,15 +395,23 @@
 		copyStatus = '';
 	});
 
+	/** Sets the table as the address says. */
+	function readAddress() {
+		const state = readTableState(identifier, columns, new URLSearchParams(location.search));
+		query = state.query;
+		chosenSort = state.sort;
+		columnFilters = state.filters;
+		if (state.columns) shownColumns = state.columns;
+		if (query) searchOpen = true;
+	}
+
+	// A link on the same page, such as a bar of a chart above the table, can change the address too.
+	afterNavigate(() => {
+		if (shareable && addressRead) readAddress();
+	});
+
 	onMount(() => {
-		if (shareable) {
-			const state = readTableState(identifier, columns, new URLSearchParams(location.search));
-			query = state.query;
-			chosenSort = state.sort;
-			columnFilters = state.filters;
-			if (state.columns) shownColumns = state.columns;
-			if (query) searchOpen = true;
-		}
+		if (shareable) readAddress();
 		addressRead = true;
 		interactive = true;
 		const stopFollowingFullScreen = fullScreen.follow();
@@ -624,6 +638,9 @@
 		{/if}
 	</table>
 </div>
+{#if rowsAtATime && mostRows < shownRows.length}
+	<button type="button" class="button button-quiet no-print" onclick={() => (batchesAsked += 1)}>Show {Math.min(rowsAtATime, shownRows.length - mostRows).toLocaleString('en-US')} more</button>
+{/if}
 {#if shownRows.length === 0 && query.trim() !== ''}
 	<div class="table-empty">
 		{#if empty}

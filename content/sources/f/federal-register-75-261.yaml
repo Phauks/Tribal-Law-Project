@@ -2,11 +2,13 @@ key: federal-register-75-261
 kind: federal-register-notice
 citation:
   type: legislation
-  title: BEAVER CREEK N A TIO NA LW ILD RIVER, ALASKA Availability of Final Environmental Statement
+  title: Beaver Creek National Wild River, Alaska; Availability of Final Environmental Statement
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 1108-1109
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 75-261
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-01-06/pdf/FR-1975-01-06.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: BEAVER CREEK N A TIO NA LW ILD RIVER, ALASKA Availability of Final Environmental Statement, 40 Fed. Reg. 1108 (Jan. 6, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-06, pages 114-115 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Settlement Act of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Beaver Creek National Wild River, Alaska; Availability of Final Environmental Statement, 40 Fed. Reg. 1108 (Jan. 6, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-06, pages 114-115 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

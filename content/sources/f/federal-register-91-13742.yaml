@@ -1,0 +1,61 @@
+key: federal-register-91-13742
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Disadvantaged Enterprises, 48 C.F.R. Parts 705, 706, 719, 726, and 752
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 27207-27210
+  author:
+  - literal: International Development Cooperation Agency, Agency for International Development
+  number: FR Doc. 91-13742
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-06-13/pdf/FR-1991-06-13.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 6
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-06-13/pdf/FR-1991-06-13.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-14011
+- federal-register-91-14041
+- federal-register-91-14054
+- federal-register-91-44009
+file:
+  storage_key: federal-register/1991/91-13742.pdf
+  checksum: f1f7fedc5c1bf2d9b04d91483a5e95935353b7776cd90660001b1b93ffb65d25
+  media_type: application/pdf
+  bytes: 534879
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- business-and-loans
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Disadvantaged Enterprises, 48 C.F.R. Parts 705, 706, 719, 726, and 752, 56 Fed. Reg. 27,207 (June 13, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-13, pages 29-32 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-06-13 by script; not compared with the printed page

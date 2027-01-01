@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+    named_as: Blackfeet Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 access:
   open: true
   pull_from:

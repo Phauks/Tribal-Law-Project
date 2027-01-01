@@ -2,13 +2,13 @@ key: federal-register-88-18497
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Public Housing Program; Demolition or Disposition of Public Housing Projects
+  title: Public Housing Program; Demolition or Disposition of Public Housing Projects, 24 CFR Part 970
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 30984-30989
   author:
-  - literal: U.S. Department of Housing and Urban Development
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 88-18497
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-08-17/pdf/FR-1988-08-17.pdf
@@ -25,7 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1988-08-17/pdf/FR-1988-08-17.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-88-18579
 - federal-register-88-18597
 - federal-register-88-18598
 - federal-register-88-18640
@@ -41,13 +40,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Public Housing Program; Demolition or Disposition of Public Housing Projects, 53 Fed. Reg. 30,984 (Aug. 17, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-17, pages 20-25 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Housing Program; Demolition or Disposition of Public Housing Projects, 24 CFR Part 970, 53 Fed. Reg. 30,984 (Aug. 17, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-17, pages 20-25 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

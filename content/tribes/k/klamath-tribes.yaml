@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Klamath Tribes
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Klamath Indian Tribe of Oregon
+    source: bia-recognized-entities-2008
+    confidence: high
+    verification: bulk-import
+    as_of: '2008-04-04'
+    locator: 73 Fed. Reg. 18554
+    note: An earlier name, printed in the federal lists from 1988 to 2008.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -428,7 +436,7 @@ gaming:
   compacts:
   - state: OR
     status: approved
-    approved: '2008-03-17'
+    approved: '2008-02-28'
     federal_register_citation: 73 FR 14267
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -437,12 +445,13 @@ gaming:
     locator: result page 33 (?page=33), row 9
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202008.03.17%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2008/03/17/E8-5198/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2008/03/17/E8-5198/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 28, 2008. (source compact-or-klamath-tribes-2008-03-17)'
   - state: OR
     status: approved
-    approved: '1997-01-07'
+    approved: '1996-12-26'
     federal_register_citation: 62 FR 996
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -452,11 +461,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201997.01.07%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1997/01/07/97-245/indian-gaming-notice-of-amendment-to-approved-tribal-state-compact.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 26, 1996. (source compact-or-klamath-tribes-1997-01-07)'
   - state: OR
     status: approved
-    approved: '1998-02-27'
+    approved: '1998-02-18'
     federal_register_citation: 63 FR 10036
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -465,12 +475,13 @@ gaming:
     locator: result page 33 (?page=33), row 11
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant1998.02.27%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact_0.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1998/02/27/98-5070/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1998/02/27/98-5070/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 18, 1998. (source compact-or-klamath-tribes-1998-02-27)'
   - state: OR
     status: approved
-    approved: '1995-02-24'
+    approved: '1995-02-13'
     federal_register_citation: 60 FR 10472
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -479,12 +490,13 @@ gaming:
     locator: result page 33 (?page=33), row 12
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.02.24%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/02/24/95-4587/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1995/02/24/95-4587/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 13, 1995. (source compact-or-klamath-tribes-1995-02-24)'
   - state: OR
     status: approved
-    approved: '2002-02-19'
+    approved: '2002-02-06'
     federal_register_citation: 67 FR 7393
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -493,12 +505,13 @@ gaming:
     locator: result page 33 (?page=33), row 13
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.02.19%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2002/02/19/02-3861/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2002/02/19/02-3861/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 6, 2002. (source compact-or-klamath-tribes-2002-02-19)'
   - state: OR
     status: approved
-    approved: '2016-07-06'
+    approved: '2016-06-24'
     federal_register_citation: 81 FR 44039
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -508,11 +521,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.07.06%20Klamath%20Tribes%20Amended%20%26%20Restated%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/07/06/2016-15976/indian-gaming-approval-of-amendment-to-tribal-state-class-iii-gaming-compact-in-the-state-of-oregon.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 24, 2016. (source compact-or-klamath-tribes-2016-07-06)'
   - state: OR
     status: approved
-    approved: '1999-06-01'
+    approved: '1999-05-14'
     federal_register_citation: 64 FR 29334
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -522,11 +536,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.06.01%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/06/01/99-13729/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 14, 1999. (source compact-or-klamath-tribes-1999-06-01)'
   - state: OR
     status: approved
-    approved: '1996-06-17'
+    approved: '1996-06-07'
     federal_register_citation: 61 FR 30635
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -536,11 +551,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201996.06.17%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/06/17/96-15295/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 7, 1996. (source compact-or-klamath-tribes-1996-06-17)'
   - state: OR
     status: approved
-    approved: '1997-05-20'
+    approved: '1997-05-14'
     federal_register_citation: 62 FR 27619
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -550,11 +566,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201997.05.20%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1997/05/20/97-13201/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 14, 1997. (source compact-or-klamath-tribes-1997-05-20)'
   - state: OR
     status: approved
-    approved: '2000-05-31'
+    approved: '2000-05-18'
     federal_register_citation: 65 FR 34727
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -564,11 +581,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.31%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/31/00-13496/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 18, 2000. (source compact-or-klamath-tribes-2000-05-31)'
   - state: OR
     status: approved
-    approved: '1998-06-01'
+    approved: '1998-05-20'
     federal_register_citation: 63 FR 29746
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -578,11 +596,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.06.01%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/06/01/98-14384/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 20, 1998. (source compact-or-klamath-tribes-1998-06-01)'
   - state: OR
     status: approved
-    approved: '2002-09-17'
+    approved: '2002-08-24'
     federal_register_citation: 67 FR 58633
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -592,11 +611,11 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Klamath
       Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.09.17%20Klamath%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/09/17/02-23596/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 24, 2002. (source compact-or-klamath-tribes-2002-09-17)'
   - state: OR
     status: deemed-approved
-    approved: '2019-04-16'
     federal_register_citation: 84 FR 15629
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -606,10 +625,12 @@ gaming:
     note: 'Listed as: "Klamath Tribes Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Klamath Tribes". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant.2019.04.16%20Klamath%20Tribes%20Deemed%20Approved%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/04/16/2019-07472/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-oregon.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-or-klamath-tribes-2019-04-16)'
   - state: OR
-    status: deemed-approved
+    status: approved
+    approved: '2016-06-24'
     dispute_resolution_summary: Either party may serve written notice of non-compliance and the parties
       meet within 30 days; if unresolved within 90 days either party may sue in the United States District
       Court for the District of Oregon (or a state court if federal jurisdiction is declined), and other
@@ -656,16 +677,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Oregon. Applies to the nation''s Indian country
-    within Oregon; the statute itself does not identify which lands are Indian country.'
+  detail: 'Oregon is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Oregon except the Warm Springs Reservation. Applies to the nation''s Indian country within Oregon; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Oregon"
-  note: Statute is primary; nation matched to Oregon by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Oregon by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -678,6 +696,15 @@ jurisdiction:
     its table as page images, so nation names were read from images and matched to the roster. Row re-read
     on 2026-11-22 from the page image, and the name was found word for word in the notice''s machine-read
     (OCR) text by the second gap review (research/reviews/2026-11-22-icwa-agents.csv).'
+- topic: state-jurisdiction-statute
+  value: state-criminal-and-civil-jurisdiction
+  detail: The Klamath Indian Tribe Restoration Act says in its own terms that Oregon exercises criminal and civil jurisdiction over the reservation, in accordance with 18 U.S.C. § 1162 and 28 U.S.C. § 1360. (Pub. L. No. 99-398, § 7, 100 Stat. 849, 850.)
+  source: public-law-99-398
+  confidence: high
+  verification: read-in-full
+  as_of: '1986-08-27'
+  locator: § 7, 100 Stat. at 850
+  note: The same jurisdiction Oregon holds as a mandatory Public Law 280 state (see that fact).
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Oregon Department of Human Services

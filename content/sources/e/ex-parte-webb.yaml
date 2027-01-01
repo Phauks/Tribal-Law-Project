@@ -101,6 +101,11 @@ reading_links:
     access: subscription
     link: https://advance.lexis.com/api/search?q=225%20U.S.%20663
     unchecked: true
+file:
+  storage_key: tile.loc.gov/storage-services/service/ll/usrep/usrep225/usrep225663/usrep225663.pdf
+  checksum: ea0e38e9ee89549c52f0cb36ab5f37859cf26b988c05252d03ab60a05cf206c9
+  media_type: application/pdf
+  bytes: 1026749
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -109,10 +114,39 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 225 U.S. 663 (1912). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep225/usrep225663/usrep225663.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1911-098), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, treaties]
+tribes:
+- cherokee-nation
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
+- the-seminole-nation-of-oklahoma
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 666). The arrest was at Vinita, on land that had been the Cherokee Nation's; the Court relied in part on the 1902 Cherokee agreement (pp. 684-685).
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaws and Chickasaws
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 685), though which nation of today is meant is likely rather than certain. The Court relied on the liquor terms of their agreements to read the law for all of the former Indian Territory.
+  - nation: the-chickasaw-nation
+    named_as: Choctaws and Chickasaws
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 685), though which nation of today is meant is likely rather than certain. The Court relied on the liquor terms of their agreements to read the law for all of the former Indian Territory.
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: Seminoles
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 685), though which nation of today is meant is likely rather than certain. Same reason as the Choctaw and Chickasaw agreements.
+  - nation: the-muscogee-nation
+    named_as: Creeks
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 685), though which nation of today is meant is likely rather than certain. Same reason; the quote is from the first Creek agreement.
+  not_linked:
+  - named_as: Osage Indian Reservation
+    reason: Named only in the text of the Oklahoma Enabling Act; it was not part of the Indian Territory.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,0 +1,60 @@
+key: federal-register-72-12336
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation and Maintenance Charges, San Carlos Indian Irrigation Project, Ariz., 25 C.F.R. Part 221
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '37'
+  page: '15924'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 72-12336
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1972-08-08/pdf/FR-1972-08-08.pdf
+  issued:
+    date-parts:
+    - - 1972
+      - 8
+      - 8
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1972-08-08/pdf/FR-1972-08-08.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-72-12411
+file:
+  storage_key: federal-register/1972/72-12336.pdf
+  checksum: 0351d93508a6e039126e513a7cf0dda77d368c28072468788ce9aa928662d6d2
+  media_type: application/pdf
+  bytes: 322771
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation and Maintenance Charges, San Carlos Indian Irrigation Project, Ariz., 25 C.F.R. Part 221, 37 Fed. Reg. 15,924 (Aug. 8, 1972). Cut from the day''s issue on GovInfo (FR-1972-08-08, pages 20-20 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1972-08-08 by script; not compared with the printed page

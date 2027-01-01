@@ -32,6 +32,8 @@ interface Cited {
 
 export interface BiographyRecord {
 	key: string;
+	/** Keys whose old addresses redirect to this page: its own before its name was corrected, or a page merged into it. */
+	former_keys?: string[];
 	name: string;
 	lead: string;
 	living: boolean;
@@ -97,6 +99,8 @@ export interface BiographyTreaty {
 export interface BiographyPage {
 	key: string;
 	name: string;
+	/** The name for the page's title, with who the person was when another biography has the same name. */
+	pageName: string;
 	lead: string;
 	names: InfoName[];
 	picture?: InfoPicture;
@@ -148,6 +152,20 @@ export function checked(file: string, record: BiographyRecord): BiographyRecord 
 }
 
 export const biographyPath = (key: string) => `/biographies/${key}`;
+
+/** The old address of a page whose key changed: it redirects to the page (former_keys). */
+export interface BiographyMoved {
+	movedTo: string;
+}
+
+/** Every key a biography page answers to, with the former ones. */
+export const biographyKeys = (): string[] => biographies().flatMap((person) => [person.key, ...(person.former_keys ?? [])]);
+
+/** The page of a key, or where it moved to. */
+export function biographyPageOrMoved(key: string): BiographyPage | BiographyMoved | null {
+	const moved = biographies().find((person) => person.former_keys?.includes(key));
+	return moved ? { movedTo: biographyPath(moved.key) } : biographyPage(key);
+}
 
 /** The people with a page who appear in a case, for the case's page. */
 export function peopleInCase(caseKey: string): { name: string; link: string; role: string }[] {
@@ -221,6 +239,14 @@ export function signersOfTreaty(treatyKey: string): { name: string; link: string
 // Built once, not for each of the thousand biography pages.
 let nationDisplayNames: Map<string, string> | undefined;
 let casePreviewsById: Map<string, ReturnType<typeof casePreviewList>['cases'][number]> | undefined;
+
+let nameCounts: Map<string, number> | undefined;
+
+/** Whether another biography has the same name, as three people named Big Bear do. */
+function isSharedName(name: string): boolean {
+	nameCounts ??= biographies().reduce((counts, person) => counts.set(person.name, (counts.get(person.name) ?? 0) + 1), new Map<string, number>());
+	return (nameCounts.get(name) ?? 0) > 1;
+}
 
 export function biographyPage(key: string): BiographyPage | null {
 	const person = biographies().find((candidate) => candidate.key === key);
@@ -353,6 +379,7 @@ export function biographyPage(key: string): BiographyPage | null {
 	return {
 		key,
 		name: person.name,
+		pageName: isSharedName(person.name) ? `${person.name}: ${person.lead.replace(/\.$/, '')}` : person.name,
 		lead: person.lead,
 		names,
 		picture,

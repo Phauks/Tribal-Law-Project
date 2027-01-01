@@ -1,0 +1,59 @@
+key: federal-register-87-20023
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Power Plan; Columbia River Fish and Wildlife Program Amendment
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 32981-32932
+  author:
+  - literal: Pacific Northwest Electric Power and Conservation Planning Council
+  number: FR Doc. 87-20023
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-09-01/pdf/FR-1987-09-01.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 9
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-09-01/pdf/FR-1987-09-01.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-2003
+file:
+  storage_key: federal-register/1987/87-20023.pdf
+  checksum: 05ec6bf15b6932399d521696cb1df58d66462c92d0e2d715f4c39d40309621cb
+  media_type: application/pdf
+  bytes: 553449
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- fisheries
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Power Plan; Columbia River Fish and Wildlife Program Amendment, 52 Fed. Reg. 32,981 (Sept. 1, 1987). Cut from the day''s issue on GovInfo (FR-1987-09-01, pages 83-84 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-09-01 by script; not compared with the printed page

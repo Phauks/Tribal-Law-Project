@@ -40,6 +40,12 @@ Records the project already holds under the same key (most were made by hand for
 
 Each record's section text is stored too (decision record 0068, Nov. 28, 2026): `texts.py run <state>` fetches and parses the code again into `/tmp/state-statute-texts/<state>/`, writes one text per record (catchline, text, history line), uploads it to the bucket at `state-statutes/<state>/<record key>.txt` and checks it there; `texts.py index` adds the rows to research/capture-index/. The site finds each text by the record's key, since many records share a chapter page or a title's PDF. North Carolina (ncleg.gov answers 503 to cloud sessions) and Wisconsin (refuses cloud sessions) have no stored texts yet.
 
+### Line breaks and the code's outline
+
+A section's page shows where it sits in its code and steps each subsection in by its level (design/state-statute-outline, Trevor approved it on Dec. 18, 2026). For that, an adapter's `Section` carries `lines`, the section's paragraphs as the official site prints them, and `path`, its levels from the top down as `[kind, number, name]` (`["Title", "7", "Conservation"], ["Part", "VI", "…"], ["Chapter", "54", "…"]`). The adapter also sets `UNIT` (the level the side column lists whole), `section_label()` (the number as the outline shows it), `printed_label()` (as the official site heads the text: "Sec. 25.25.101", "§ 5411") and, when the code's text cites its own sections in a set form, `REFERENCE` (a pattern and the official page of a number). `texts.py run <state> --full` then writes the outline to content/law/state-codes/<state>.json (outline.py) as well as the texts.
+
+A whole code takes hours for many states, so this runs on GitHub: list the states in research/state-statutes/texts-request.json (`{"states": ["AK"]}`) on a branch, and the state statute texts workflow runs `texts.py run <state> --full --no-upload` for each and returns its outline and texts as an artifact. A session with the bucket keys unpacks each into /tmp/state-statute-texts/, copies the outline into content/law/state-codes/, runs `texts.py upload <state>` and then `texts.py index`. Delaware and Alaska were the first two (Dec. 18, 2026).
+
 ## States
 
 | State | Adapter | Source |

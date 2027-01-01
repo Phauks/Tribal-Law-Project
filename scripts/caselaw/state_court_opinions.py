@@ -352,6 +352,10 @@ def court_title(name: str, reporter: str = "", year: int = 0) -> str:
     if found := re.match(r"^United States District Court, D\. ([A-Z][A-Za-z. ]+?)(?:, [A-Z][a-z]+ Division)?$", name):
         name = f"United States District Court for the District of {found.group(1)}"
     name = COURT_SPELLINGS.get(name, name)
+    if name.startswith("nited States "):  # volumes of 2017 to 2019 lose the first letter
+        name = f"U{name}"
+    if name == "Supreme Court of the Republic of Hawaii" and year >= 1959:  # the Republic's court sat from 1894 to 1898
+        name = "Supreme Court of Hawaii"
     if name == "United States Court of Appeals for the District of Columbia" and (year >= 1948 or reporter.startswith("F. Supp")):
         name = "United States Court of Appeals for the District of Columbia Circuit"  # its name from 1948
     if reporter.startswith("F. Supp") and name == "United States Court of Appeals for the District of Columbia Circuit":
@@ -581,6 +585,13 @@ def opinions_html(fragment: str) -> list[str]:
     return [re.sub(r"\s*<a class=\"bracketnum\"[^>]*>.*?</a>\s*", " ", article, flags=re.S) for article in articles]
 
 
+def opinion_type(kind: str) -> str:
+    """An opinion's type as the Caselaw Access Project's HTML gives it: CourtListener's "020lead" is "majority"."""
+    word = re.sub(r"^\d+", "", kind.strip().lower())
+    return {"combined": "majority", "lead": "majority", "unamimous": "unanimous", "concurrenceinpart": "concurrence",
+            "onthemerits": "on-the-merits", "onmotiontostrike": "on-motion-to-strike"}.get(word, word) or "majority"
+
+
 def opinion_page(case: dict, key: str, link: str, fragment: str | None = None, links=None, courtlistener: bool = False) -> bytes:
     """The court's opinions only (no head matter, where the publishers' headnotes and synopses are), as one page.
 
@@ -599,9 +610,15 @@ def opinion_page(case: dict, key: str, link: str, fragment: str | None = None, l
     if parts and links is not None:
         parts = [links.rewrite(part, key) for part in parts]
     if not parts:
+        # Each opinion marked with its type and writer, as the Project's HTML marks them, so the case's page can show it
+        # (scripts/caselaw/case_opinion_texts.py index); an unmarked block is served but never shown on the case's page.
         for opinion in (case.get("casebody") or {}).get("opinions", []):
             paragraphs = [line.strip() for line in (opinion.get("text") or "").split("\n") if line.strip()]
-            parts.append("<section>\n" + "\n".join(f"<p>{html.escape(line)}</p>" for line in paragraphs) + "\n</section>")
+            author = (opinion.get("author") or "").strip()
+            if author and paragraphs and paragraphs[0] == author:
+                paragraphs = paragraphs[1:]
+            lines = ([f'<p class="author">{html.escape(author)}</p>'] if author else []) + [f"<p>{html.escape(line)}</p>" for line in paragraphs]
+            parts.append(f'<article class="opinion" data-type="{html.escape(opinion_type(opinion.get("type") or ""))}">\n' + "\n".join(lines) + "\n</article>")
     title = f"{name}, {citations} ({court} {date[:4]})" if citations else f"{name} ({court} {date[:4]})"
     return (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
@@ -843,9 +860,10 @@ def write(args: argparse.Namespace) -> None:
             pages.append((f"{FEDERAL_CAPTURE_TOPIC}/govinfo/{Path(row['pdf']).name}", Path(row["pdf"]).read_bytes(), record, row))
         elif args.file:
             capture = copy_key(row, FEDERAL_CAPTURE_TOPIC if federal else CAPTURE_TOPIC)
-            # State copies keep the Project's HTML (page numbers, footnotes, citation links); the federal set's are still
-            # built from the JSON text, as CourtListener's always are.
-            fragment = None if federal or from_courtlistener(row) else get(link).decode("utf-8")
+            # Copies from the Project keep its HTML (page numbers, footnotes, citation links, each opinion marked);
+            # CourtListener's are built from its text. The federal set was built from the JSON text until Dec. 18, 2026,
+            # when scripts/caselaw/mark_opinion_copies.py rebuilt those copies from the Project's HTML.
+            fragment = None if from_courtlistener(row) else get(link).decode("utf-8")
             page = opinion_page(case, capture, link, fragment, citation_links, courtlistener=from_courtlistener(row))
             pages.append((capture, page, record, row))
     stale = {path.stem for path in ours.values() if path not in rewritten}

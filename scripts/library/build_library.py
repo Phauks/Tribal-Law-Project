@@ -15,7 +15,9 @@ The usual command, after files are added to the bucket:
 
   update    List the bucket, download only the files the published library
             has not read, read them, rebuild and publish. It does nothing
-            when there are no new files, so it is safe to run on a schedule.
+            when there are no new files and none to take out, so it is safe to
+            run on a schedule. Files held back from readers (WITHHELD_RIGHTS)
+            are left out, and leave the library if an earlier build read them.
             Add --ocr to read scanned pages of the new files. New files are
             read in batches (--batch-gigabytes, default 4): each batch is
             downloaded, read and deleted before the next, so the work folder
@@ -69,6 +71,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import collections
 import concurrent.futures
 import csv
 import datetime as dt
@@ -84,6 +87,7 @@ import sys
 import unicodedata
 import urllib.parse
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -129,6 +133,12 @@ SKIPPED_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".
 # A fetch record next to a saved Tribal law page ({"link": ..., "status": ...})
 # is metadata, not text.
 METADATA_JSON = re.compile(r"^tribal-law/documents/[0-9a-f]+\.json$")
+
+# The rights notes of files held back from readers, as redact_opinions.py and
+# withhold_copies.py write them in research/capture-index-overrides.json. The
+# library leaves these files out until the note is gone, unlike other private
+# copies (redistribution "no"), whose text writers may search.
+WITHHELD_RIGHTS = ("Held back for a privacy review", "Not served until a replacement copy is ready.")
 
 # A page with fewer characters than this has no usable text layer.
 EMPTY_PAGE_CHARACTERS = 40
@@ -612,6 +622,36 @@ def load_capture_index() -> dict[str, dict]:
     return {row["key"]: row for row in capture_index.read_rows()}
 
 
+def name_without_format(key: str) -> str:
+    """A bucket key without its format or the date of a scan's reading, so
+    FR-1961-04-11.pdf, .txt and .ocr-2026-12-24.txt share one name."""
+    return re.sub(r"(\.ocr-\d{4}-\d{2}-\d{2})?\.[A-Za-z0-9]+$", "", key)
+
+
+def withheld_keys(captures: dict[str, dict], keys: Iterable[str]) -> set[str]:
+    """The files the library leaves out: those whose rights note says they
+    are held back, the text extracts made from them, and any of the given
+    bucket keys that the capture index does not list but that carry a held
+    file's name in another format. (On Dec. 31, 2026, four texts of two held
+    Federal Register issues stayed in the library because the index did not
+    list them.) A file the index lists follows its own row."""
+    held = {key for key, row in captures.items() if (row.get("rights") or "").startswith(WITHHELD_RIGHTS)}
+    held |= {key for key, row in captures.items() if row.get("derived_from") in held}
+    held_names = {name_without_format(key) for key in held}
+    return held | {key for key in keys if key not in captures and name_without_format(key) in held_names}
+
+
+def replaced_texts(captures: dict[str, dict], keys: Iterable[str]) -> dict[str, str]:
+    """Older text extracts a corrected one has replaced, each with the key of
+    the file both were taken from. A corrected text is stored under a dated
+    key (x.ocr-2026-12-24.txt) and takes the older one's row in the capture
+    index, while the older file (x.txt) stays in the bucket with no row."""
+    sources = {name_without_format(key): row["derived_from"] for key, row in captures.items()
+               if row.get("derived_from") and key.endswith(".txt")}
+    return {key: sources[name_without_format(key)] for key in keys
+            if key.endswith(".txt") and key not in captures and name_without_format(key) in sources}
+
+
 def known_files(work: Path) -> dict[tuple[str, int], str]:
     """The files an earlier library read, as (key, bytes) -> SHA-256, from
     the copy of the library in the work folder."""
@@ -696,7 +736,7 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
     read instead, but only once the other file has been read: until then the
     extract is the document's only text, so it stays a document of its own.
     (On Dec. 3, 2026, folding extracts of unread files dropped 1,185
-    documents from the library.)"""
+    documents from the library.) Files held back from readers are left out."""
     listing_file = work / "bucket-listing.json"
     if not listing_file.exists():
         sys.exit("No bucket listing in the work folder: run sync or update first.")
@@ -705,10 +745,11 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
     known = known_files(work)
     read_earlier = read_file_hashes(work)
     objects_folder = work / "objects"
+    withheld = withheld_keys(captures, (item["key"] for item in listing))
     files = []
     for item in listing:
         key, size = item["key"], item["bytes"]
-        if not wanted(key):
+        if not wanted(key) or key in withheld:
             continue
         path = objects_folder / key
         path = path if path.is_file() and path.stat().st_size == size else None
@@ -1001,6 +1042,50 @@ def extracts_standing_in(work: Path, files: list[dict], captures: dict[str, dict
     return stand_ins
 
 
+# An older text stays when more than this share of its words is missing from
+# the library's reading of the file it was taken from. On Jan. 1, 2027, the
+# library read 289 scans from a poor text layer inside the PDF while an older
+# text in the bucket read at least a tenth more real words (a Port Gamble
+# compact: 3,205 against 11,172). A share of 0.1 keeps 304 of those 308 older
+# texts; 0.2 would keep 276.
+MISSING_WORDS_ALLOWED = 0.1
+
+
+def cached_words(cache: Path) -> collections.Counter:
+    with gzip.open(cache, "rt", encoding="utf-8") as handle:
+        pages = json.load(handle)["pages"]
+    return collections.Counter(word.lower() for page in pages for word in re.findall(r"[^\W\d_]{3,}", page["text"]))
+
+
+def source_reads_as_well(caches: tuple[Path, Path]) -> bool:
+    """Whether the source file's text holds nearly all of the older text's words."""
+    older, source = map(cached_words, caches)
+    return (older - source).total() <= MISSING_WORDS_ALLOWED * older.total()
+
+
+def replaced_texts_to_leave_out(work: Path, files: list[dict], captures: dict[str, dict],
+                                workers: int | None) -> tuple[set[str], int]:
+    """The replaced texts (see replaced_texts) whose source file the library
+    has read at least as well, and how many others it keeps. On Jan. 1,
+    2027, 5,526 replaced texts were documents of their own, so a search
+    found the older text beside the file's own."""
+    by_key = {item["key"]: item for item in files}
+    known = known_files(work)
+    leave_out, compare = set(), {}
+    for key, source_key in replaced_texts(captures, by_key).items():
+        item, source = by_key[key], by_key.get(source_key)
+        if not source or not source["sha256"] or not extract_cache_path(work, source["sha256"]).exists():
+            continue
+        if item["sha256"] and extract_cache_path(work, item["sha256"]).exists():
+            compare[key] = (extract_cache_path(work, item["sha256"]), extract_cache_path(work, source["sha256"]))
+        elif (key, item["bytes"]) in known:
+            leave_out.add(key)  # compared and left out by an earlier build
+    with concurrent.futures.ProcessPoolExecutor(workers) as pool:
+        as_well = dict(zip(compare, pool.map(source_reads_as_well, compare.values(), chunksize=16)))
+    leave_out |= {key for key, reads_as_well in as_well.items() if reads_as_well}
+    return leave_out, len(compare) - sum(as_well.values())
+
+
 def command_index(arguments) -> None:
     work = Path(arguments.work).expanduser()
     captures = load_capture_index()
@@ -1016,6 +1101,13 @@ def command_index(arguments) -> None:
             item["derived"] = False
     if stand_ins:
         print(f"{len(stand_ins)} text extracts stand in for files not yet read.", flush=True)
+    leave_out, kept_texts = replaced_texts_to_leave_out(work, files, captures, getattr(arguments, "workers", None))
+    for item in files:
+        if item["key"] in leave_out:
+            item["derived"] = True
+    if leave_out or kept_texts:
+        print(f"{len(leave_out)} replaced texts left out; {kept_texts} kept, since the library reads "
+              "their source file less well.", flush=True)
     by_hash: dict[str, list[str]] = {}
     for item in files:
         if item["sha256"] and not item["derived"]:
@@ -1573,7 +1665,8 @@ def rebuild_and_publish(arguments) -> None:
 
 def command_update(arguments) -> None:
     """List the bucket, read only the files no published library has read,
-    rebuild and publish. Does nothing when the bucket has no new files.
+    rebuild and publish. Does nothing when the bucket has no new files and
+    the published library holds no file held back from readers since.
 
     New files are read in batches of about --batch-gigabytes: each batch is
     downloaded, read into the cache and deleted before the next, so the work
@@ -1595,9 +1688,13 @@ def command_update(arguments) -> None:
         known.pop(file, None)
     captures = load_capture_index()
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
+    withheld = withheld_keys(captures, (item["key"] for item in listing))
     new = [item for item in listing if wanted(item["key"]) and item["key"] not in derived
-           and (item["key"], item["bytes"]) not in known]
-    if not new and not arguments.force:
+           and item["key"] not in withheld and (item["key"], item["bytes"]) not in known]
+    to_remove = withheld & held_keys(work)
+    if to_remove:
+        print(f"{len(to_remove)} files in the published library are held back now and leave it.", flush=True)
+    if not new and not to_remove and not arguments.force:
         print(f"The library is up to date: no new files among {len(listing)} objects in the bucket.")
         return
     print(f"{len(new)} new or changed files ({sum(item['bytes'] for item in new) / 1e9:.2f} GB).", flush=True)
@@ -1692,12 +1789,13 @@ def command_plan_links(arguments) -> None:
     fetch_published(work, client)
     known = known_files(work)
     captures = load_capture_index()
+    withheld = withheld_keys(captures, (item["key"] for item in listing))
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
     items, seen = [], set()
     for item in listing:
         key, size = item["key"], item["bytes"]
         row = captures.get(key) or {}
-        if (not wanted(key) or key in derived or (key, size) in known or not row.get("link")
+        if (not wanted(key) or key in derived or key in withheld or (key, size) in known or not row.get("link")
                 or not row.get("sha256") or row.get("bytes") != str(size) or row["sha256"] in seen):
             continue
         if extract_cache_path(work, row["sha256"]).exists():

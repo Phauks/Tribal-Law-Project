@@ -2,11 +2,13 @@ key: federal-register-78-34443
 kind: federal-register-notice
 citation:
   type: legislation
-  title: AA-6707-Band [AA-6707-C] ALA SKA NATIVE CLAIMS SELECTION
+  title: Alaska Native Claims Selection
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: '57990'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 78-34443
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-12-11/pdf/FR-1978-12-11.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- alaska-native-corporations
+- land-sales-and-leases
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: AA-6707-Band [AA-6707-C] ALA SKA NATIVE CLAIMS SELECTION, 43 Fed. Reg. 57,990 (Dec. 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-11, pages 142-142 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Settlement Act). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selection, 43 Fed. Reg. 57,990 (Dec. 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-11, pages 142-142 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

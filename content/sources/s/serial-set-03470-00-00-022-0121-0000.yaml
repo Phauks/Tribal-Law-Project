@@ -43,6 +43,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- indian-service
+- appropriations
+- census-and-population
 access:
   open: true
   pull_from:
@@ -62,3 +66,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705175333/https://www.govinfo.gov/app/details/SERIALSET-03470_00_00-022-0121-0000
   captured: '2026-07-05'
+subjects:
+- land
+- government
+tribes:
+- white-mountain-apache-tribe-of-the-fort-apache-reservation

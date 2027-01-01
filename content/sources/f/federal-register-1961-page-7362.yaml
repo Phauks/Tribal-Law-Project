@@ -1,0 +1,58 @@
+key: federal-register-1961-page-7362
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Termination of Federal Trust Relationship to the Property of the Klamath Tribe of Indians, Oregon
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '26'
+  page: '7362'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1961-08-12/pdf/FR-1961-08-12.pdf
+  issued:
+    date-parts:
+    - - 1961
+      - 8
+      - 12
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1961-08-12/pdf/FR-1961-08-12.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1961/page-7362.pdf
+  checksum: 22bd88120bad5c9533c2c97c2e6231989ccf26d56d58b7aa62b4a45a3f1303ef
+  media_type: application/pdf
+  bytes: 1144229
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- klamath-tribes
+topics:
+- recognition
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Termination of Federal Trust Relationship to the Property of the Klamath Tribe of Indians, Oregon, 26 Fed. Reg. 7362 (Aug. 12, 1961). Cut from the day''s issue on GovInfo (FR-1961-08-12, pages 50-50 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1961-08-12 by script; not compared with the printed page

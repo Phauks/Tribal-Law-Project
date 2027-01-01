@@ -2,11 +2,13 @@ key: federal-register-84-24159
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Utah; Public Lands Held In Trust for Palute Indian Tribe of Utah
+  title: Public Lands Held in Trust for Paiute Indian Tribe of Utah
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: '36021'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 84-24159
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1984-09-13/pdf/FR-1984-09-13.pdf
@@ -36,13 +38,19 @@ jurisdictions:
 - level: federal
 tribes:
 - paiute-indian-tribe-of-utah
+topics:
+- reservations
+- land-withdrawals
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Utah; Public Lands Held In Trust for Palute Indian Tribe of Utah, 49 Fed. Reg. 36,021 (Sept. 13, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-13, pages 103-103 of the scan), kept because it is about Indians or tribes (heading: Palute Indian Tribe of Utah). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Lands Held in Trust for Paiute Indian Tribe of Utah, 49 Fed. Reg. 36,021 (Sept. 13, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-13, pages 103-103 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

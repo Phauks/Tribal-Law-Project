@@ -8,7 +8,7 @@ citation:
   volume: '56'
   page: '8189'
   author:
-  - literal: U.S. Department of Energy
+  - literal: U.S. Department of Energy, Richland Operations Office
   number: FR Doc. 91-4635
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-02-27/pdf/FR-1991-02-27.pdf
@@ -38,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - confederated-tribes-of-the-umatilla-indian-reservation
+topics:
+- appropriations-and-grants
+- environmental-review
+subjects:
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Financial Assistance Award to the Confederated Tribes of Umatilla Indian Reservation, 56 Fed. Reg. 8189 (Feb. 27, 1991). Cut from the day''s issue on GovInfo (FR-1991-02-27, pages 99-99 of the scan), kept because it is about Indians or tribes (heading: Confederated Tribes of Umatilla Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Financial Assistance Award to the Confederated Tribes of Umatilla Indian Reservation, 56 Fed. Reg. 8189 (Feb. 27, 1991). Cut from the day''s issue on GovInfo (FR-1991-02-27, pages 99-99 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

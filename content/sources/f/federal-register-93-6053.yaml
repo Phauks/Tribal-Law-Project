@@ -2,13 +2,13 @@ key: federal-register-93-6053
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Simu ltan eously, theD epartm ent required by theR egulatory Flexib ility m eets th e req u irem ent of the Regulatory Office of the Secretary Act andE xecu tiv e Order 1 2 2 9 1 . Flexib ility Act (5 U .S.C . 6 0 1 et seq.) that all agen cy con tacts are located at theO ctob er of each y ear identi
+  title: Semiannual Agenda of Rules Scheduled for Review or Development
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 2-1
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 93-6053
   URL: https://www.govinfo.gov/content/pkg/FR-1993-04-26/pdf/FR-1993-04-26.pdf
   issued:
@@ -28,7 +28,6 @@ shares_link_with:
 - federal-register-93-7454
 - federal-register-93-7921
 - federal-register-93-9590
-- federal-register-93-9657
 - federal-register-93-9658
 file:
   storage_key: federal-register/1993/93-6053.pdf
@@ -42,13 +41,45 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- the-osage-nation
+- navajo-nation
+- hopi-tribe-of-arizona
+- zuni-tribe-of-the-zuni-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- spirit-lake-tribe
+- confederated-tribes-and-bands-of-the-yakama-nation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- nez-perce-tribe
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- red-lake-band-of-chippewa-indians
+- ute-mountain-ute-tribe
+topics:
+- land-sales-and-leases
+- education
+- oil-and-gas
+- courts
+subjects:
+- land
+- trust
+- government
+- jurisdiction
+- criminal
+- family
+- tribal-courts
+- religion
+- culture
+- gaming
+- citizenship
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Simu ltan eously, theD epartm ent required by theR egulatory Flexib ility m eets th e req u irem ent of the Regulatory Office of the Secretary Act andE xecu tiv e Order 1 2 2 9 1 . Flexib ility Act (5 U .S.C . 6 0 1 et seq.) that all agen cy con tacts are located at theO ctob er of each y ear identi, 58 Fed. Reg. 2 (Apr. 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-26, pages 595-680 of the scan), kept because it is about Indians or tribes (names Indians or tribes 221 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Agenda of Rules Scheduled for Review or Development, 58 Fed. Reg. 2 (Apr. 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-26, pages 595-680 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -57,3 +88,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1993-04-26 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216002654/https://www.govinfo.gov/content/pkg/FR-1993-04-26/pdf/FR-1993-04-26.pdf
+  captured: '2026-12-16'

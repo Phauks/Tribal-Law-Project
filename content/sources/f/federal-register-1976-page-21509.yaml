@@ -1,0 +1,60 @@
+key: federal-register-1976-page-21509
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Hearings Cancellation, Written Testimony on Indian Economic Development and Resources
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '21509'
+  author:
+  - literal: American Indian Policy Review Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-05-26/pdf/FR-1976-05-26.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 5
+      - 26
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-05-26/pdf/FR-1976-05-26.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-15302
+file:
+  storage_key: federal-register/1976/page-21509.pdf
+  checksum: 900ff78af9dc2d7ea00041d6fc0afa761ab106146625e43daf5710cae155255f
+  media_type: application/pdf
+  bytes: 280287
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- meetings
+- taxation
+subjects:
+- taxation
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Hearings Cancellation, Written Testimony on Indian Economic Development and Resources, 41 Fed. Reg. 21,509 (May 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-05-26, pages 89-89 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-05-26 by script; not compared with the printed page

@@ -2,11 +2,13 @@ key: federal-register-87-10048
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Environmental Protection Agency Underground Injection Control Programs for Certain Indian Lands; Proposed Rule 13
+  title: Underground Injection Control Programs for Certain Indian Lands, 40 C.F.R. Part 147
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 17693-17706
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 87-10048
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-05-11/pdf/FR-1987-05-11.pdf
@@ -34,13 +36,35 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- ute-mountain-ute-tribe
+- jicarilla-apache-nation
+- pueblo-of-laguna
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+- the-osage-nation
+- comanche-nation
+- sac-and-fox-nation
+- sac-and-fox-tribe-of-the-mississippi-in-iowa
+- otoe-missouria-tribe-of-indians
+topics:
+- water-and-irrigation
+- oil-and-gas
+- reservations
+subjects:
+- environment
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Protection Agency Underground Injection Control Programs for Certain Indian Lands; Proposed Rule 13, 52 Fed. Reg. 17,693 (May 11, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-11, pages 167-180 of the scan), kept because it is about Indians or tribes (heading: for Certain Indian Lands; Proposed Rule). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Underground Injection Control Programs for Certain Indian Lands, 40 C.F.R. Part 147, 52 Fed. Reg. 17,693 (May 11, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-11, pages 167-180 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

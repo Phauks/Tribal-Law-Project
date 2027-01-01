@@ -22,7 +22,10 @@ citation:
       - 15
 original_link: https://www.legis.iowa.gov/docs/iac/rule/02-18-2026.605.10.6.pdf
 retrieved: '2026-12-15'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219064314/https://www.legis.iowa.gov/docs/iac/rule/02-18-2026.605.10.6.pdf
+  captured: '2026-12-19'
 history:
   status: live
   last_checked: '2026-12-15'
@@ -41,7 +44,7 @@ topics:
 - state-indian-law
 found_in:
 - 2026-12-15-state-rules-sweep
-notes: 'Indigo Book citation: Iowa Admin. Code r. 605-10.6 (2026). History: [ARC 0072D, IAB 2/18/26, effective 3/25/26]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code of {date} (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: indian tribe; indian tribes; indian; reservation; tribe; tribes); AI reader''s verdict incidental: 911 surcharge exempts Indian tribes and enrolled tribal members on reservations. Unverified.'
+notes: 'Indigo Book citation: Iowa Admin. Code r. 605-10.6 (2026). History: [ARC 0072D, IAB 2/18/26, effective 3/25/26]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: indian tribe; indian tribes; indian; reservation; tribe; tribes); AI reader''s verdict incidental: 911 surcharge exempts Indian tribes and enrolled tribal members on reservations. Unverified.'
 review:
   status: unverified
   by: scripts/law/state_rules/run.py

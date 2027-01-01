@@ -2,11 +2,13 @@ key: federal-register-54-3277
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Lower Brule Siou xT ribe op South Dakota FEDERAL INDIAN LIQUOR LAWS
+  title: Federal Indian Liquor Laws, Lower Brule Sioux Tribe of South Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '19'
   page: '2573'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 54-3277
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1954-05-04/pdf/FR-1954-05-04.pdf
@@ -36,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - lower-brule-sioux-tribe-of-the-lower-brule-reservation
+topics:
+- liquor
+subjects:
+- criminal
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Lower Brule Siou xT ribe op South Dakota FEDERAL INDIAN LIQUOR LAWS, 19 Fed. Reg. 2573 (May 4, 1954). Cut from the day''s issue on GovInfo (FR-1954-05-04, pages 15-15 of the scan), kept because it is about Indians or tribes (heading: FEDERAL INDIAN LIQUOR LAWS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Federal Indian Liquor Laws, Lower Brule Sioux Tribe of South Dakota, 19 Fed. Reg. 2573 (May 4, 1954). Cut from the day''s issue on GovInfo (FR-1954-05-04, pages 15-15 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

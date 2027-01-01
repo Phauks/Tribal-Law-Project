@@ -2,11 +2,13 @@ key: federal-register-64-1576
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Leasing and Permitting, Miscellaneous Amendments, 25 C.F.R. Part 131
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '29'
   page: 2541-2543
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 64-1576
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1964-02-18/pdf/FR-1964-02-18.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1964-02-18/pdf/FR-1964-02-18.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-64-1596
 file:
   storage_key: federal-register/1964/64-1576.pdf
   checksum: b1a8829e1b18ca8a25683b9417360f49965903857cc3da3d2139441e41a54cbc
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-sales-and-leases
+- housing
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 29 Fed. Reg. 2541 (Feb. 18, 1964). Cut from the day''s issue on GovInfo (FR-1964-02-18, pages 5-7 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Leasing and Permitting, Miscellaneous Amendments, 25 C.F.R. Part 131, 29 Fed. Reg. 2541 (Feb. 18, 1964). Cut from the day''s issue on GovInfo (FR-1964-02-18, pages 5-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

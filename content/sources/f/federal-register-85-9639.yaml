@@ -2,11 +2,13 @@ key: federal-register-85-9639
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Plan for the Use and Distribution of Sait River Pima-Maricopa Indian Community Judgment Funds In Docket 291 Before the United States Court of Claims
+  title: Plan for the Use and Distribution of Salt River Pima-Maricopa Indian Community Judgment Funds in Docket 291 Before the United States Court of Claims
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 15790-15791
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 85-9639
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1985-04-22/pdf/FR-1985-04-22.pdf
@@ -38,13 +40,16 @@ jurisdictions:
 - level: federal
 tribes:
 - salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+topics:
+- judgment-funds
+- claims
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Plan for the Use and Distribution of Sait River Pima-Maricopa Indian Community Judgment Funds In Docket 291 Before the United States Court of Claims, 50 Fed. Reg. 15,790 (Apr. 22, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-22, pages 68-69 of the scan), kept because it is about Indians or tribes (heading: Sait River Pima-Maricopa Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Salt River Pima-Maricopa Indian Community Judgment Funds in Docket 291 Before the United States Court of Claims, 50 Fed. Reg. 15,790 (Apr. 22, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-22, pages 68-69 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

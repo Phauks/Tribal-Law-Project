@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-04-25'
     listed: '1998-05-05'
     published: '1998-05-05'
   approval:
@@ -61,6 +62,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -124,6 +126,7 @@ versions:
   amends:
   - 2000-replacement
   dates:
+    approved: '2004-08-20'
     listed: '2004-09-02'
     published: '2004-09-02'
   approval:
@@ -133,7 +136,7 @@ versions:
     locator: 69 Fed. Reg. 53733 (Sept. 2, 2004)
   source: compact-ca-pala-band-of-mission-indians-2004-09-02
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2004.09.02_pala_band_of_mission_indians_tribal_state_gaming_compact_1.pdf
     sha256: 63ccd984f5a3be75fbfde1f6f4c1413acb705bde8910610afa3ea5a151517ea7

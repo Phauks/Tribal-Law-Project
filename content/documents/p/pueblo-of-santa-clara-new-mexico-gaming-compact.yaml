@@ -15,7 +15,7 @@ summary: 'The Class III gaming compact documents the Office of Indian Gaming lis
   and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1997-other
-  label: 1997 document
+  label: 1997 letter
   event: other
   status: superseded
   dates:
@@ -28,7 +28,7 @@ versions:
     locator: 62 Fed. Reg. 45867 (Aug. 29, 1997)
   source: compact-nm-pueblo-of-santa-clara-1997-08-29
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_1997.08.29_pueblo_of_santa_clara_deemed_approved_letter.pdf
     sha256: cba3b7808e1c1142b29a8c7fe3953e57bcd30c86062d3f064cf4b9c34f82f946
@@ -38,6 +38,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2001-11-21'
     listed: '2001-12-14'
     published: '2001-12-14'
   approval:
@@ -62,6 +63,8 @@ versions:
     - arbitration
     verification: read-in-full
     reviewer: small model, older version
+  note: Interior's letter approving the compact is dated Nov. 21, 2001; the Department's signature page is stamped
+    Nov. 30, 2001.
 - id: 2007-replacement
   label: 2007 compact
   event: replacement
@@ -70,6 +73,7 @@ versions:
   - 1997-other
   - 2001-original
   dates:
+    approved: '2007-06-18'
     listed: '2007-07-05'
     published: '2007-07-05'
   approval:

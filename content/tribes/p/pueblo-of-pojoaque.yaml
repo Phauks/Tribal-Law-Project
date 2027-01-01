@@ -337,36 +337,18 @@ governing_documents:
   locator: New Mexico section, entry 'Pueblo of Pojoaque'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
 - kind: court-rules
-  title: Tribal Court Rules & Protocols
+  title: Courtroom Rules and Protocols
   link: https://pojoaque.org/wp-content/uploads/2024/03/2024-Rules-and-Procedures-3.pdf
   source: pueblo-of-pojoaque-tribal-court-rules-protocols-31c0ded9
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: LAW AND ORDER CODE
   link: https://pojoaque.org/wp-content/uploads/2026/11/2026-11-13-POP-LOC_fINAL.pdf
   source: pueblo-of-pojoaque-law-and-order-code-d9c81402
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: 2) Request to Reside on the Pueblo of PojoaqueList Title
-  link: https://pojoaque.org/wp-content/uploads/2026/04/2-Request-to-Reside-on-the-Pueblo-of-Pojoaque-2.pdf
-  source: pueblo-of-pojoaque-2-request-to-reside-on-the-pueblo-of-pojoaquelist-6fd23467
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Tribal Ordinance Link
-  link: https://pojoaque.org/wp-content/uploads/2020/03/Stay-at-Home-Order-Pueblo-of-Pojoaque.pdf
-  source: pueblo-of-pojoaque-tribal-ordinance-link-5f6dfc34
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
@@ -412,62 +394,66 @@ gaming:
   compacts:
   - state: NM
     status: deemed-approved
-    approved: '1997-08-29'
     federal_register_citation: 62 FR 45867
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1997-08-29'
     locator: result page 23 (?page=23), row 11
-    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
-      column: "Pueblo of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1997.08.29_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
+      "Pueblo of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1997.08.29_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1997/08/29/97-22989/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 23, 1997. (source compact-nm-pueblo-of-pojoaque-1997-08-29)'
   - state: NM
     status: approved
-    approved: '2005-08-25'
+    approved: '2005-08-09'
     federal_register_citation: 70 FR 49942
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-08-25'
     locator: result page 23 (?page=23), row 12
-    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Pueblo of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.08.25_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Approve); list''s Tribe column: "Pueblo
+      of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.08.25_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2005/08/25/05-16943/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 9, 2005. (source compact-nm-pueblo-of-pojoaque-2005-08-25)'
   - state: NM
     status: approved
-    approved: '1995-03-22'
+    approved: '1995-03-15'
     federal_register_citation: 60 FR 15194
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-03-22'
     locator: result page 23 (?page=23), row 13
-    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Pueblo of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.03.22_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/03/22/95-6966/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Approve); list''s Tribe column: "Pueblo
+      of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.03.22_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1995/03/22/95-6966/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 15, 1995. (source compact-nm-pueblo-of-pojoaque-1995-03-22)'
   - state: NM
-    status: approved
-    approved: '2017-10-26'
+    status: deemed-approved
     federal_register_citation: 82 FR 49654
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2017-10-26'
     locator: result page 23 (?page=23), row 14
-    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Pueblo of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2017.10.26_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Pueblo of Pojoaque Tribal State Gaming Compact" (Approve); list''s Tribe column: "Pueblo
+      of Pojoaque, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2017.10.26_pueblo_of_pojoaque_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2017/10/26/2017-23343/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-new-mexico.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Oct. 23, 2017. (source compact-nm-pueblo-of-pojoaque-new-mexico-2017)'
   - state: NM
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: Within two years of a discovered violation a party serves written notice,
       may serve a notice to cease the challenged activity after 20 days, and either side may then invoke
       binding arbitration before three attorney arbitrators (the third chosen by the American Arbitration

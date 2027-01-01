@@ -2,13 +2,13 @@ key: federal-register-78-2755
 kind: federal-register-notice
 citation:
   type: legislation
-  title: EDUCATION, AND WELFARE Office o f Education INDIAN EDUCATION Acceptance o f Nom ination* fo r Membership on the National Advisory Council on Indian
+  title: 'Indian Education: Acceptance of Nominations for Membership on the National Advisory Council on Indian Education; Closing Date'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 4286-4287
   author:
-  - literal: U.S. Department of Health
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 78-2755
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-02-01/pdf/FR-1978-02-01.pdf
@@ -27,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-78-2765
 - federal-register-78-2766
-- federal-register-78-2771
 file:
   storage_key: federal-register/1978/78-2755.pdf
   checksum: 90d4d0e27fb075519ae4239e7b5f9f0e2cc16411c51aaaaa8330cab9e788dfc7
@@ -40,13 +39,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: EDUCATION, AND WELFARE Office o f Education INDIAN EDUCATION Acceptance o f Nom ination* fo r Membership on the National Advisory Council on Indian, 43 Fed. Reg. 4286 (Feb. 1, 1978). Cut from the day''s issue on GovInfo (FR-1978-02-01, pages 54-55 of the scan), kept because it is about Indians or tribes (heading: the N ational Advisory Council on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Education: Acceptance of Nominations for Membership on the National Advisory Council on Indian Education; Closing Date, 43 Fed. Reg. 4286 (Feb. 1, 1978). Cut from the day''s issue on GovInfo (FR-1978-02-01, pages 54-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

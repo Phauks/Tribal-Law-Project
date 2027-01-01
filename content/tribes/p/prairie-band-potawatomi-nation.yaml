@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Prairie Band Potawatomi Nation
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Prairie Band of Potawatomi Indians
+    source: bia-recognized-entities-2003
+    confidence: high
+    verification: bulk-import
+    as_of: '2003-12-05'
+    locator: 68 Fed. Reg. 68182
+    note: An earlier name, printed in the federal lists from 1979 to 2003.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -587,23 +595,23 @@ governing_documents:
   locator: Kansas section, entry 'Prairie Band of Potawatomi Nation'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
 - kind: law-code
-  title: PBPN Res 2025-388 Amendment to Chapter 17-2-1-Definitions and Chapter 17-8 Size, Weight and Load of Vehicles
+  title: Tribal Council Resolution No. 2025-388, Amendment to Chapter 17-2-1 Definitions and Chapter 17-8 Size, Weight and Load of Vehicles (draft)
   link: https://www.pbpindiantribe.com/media/News/Comment%20on%20Code/PBPN%20Res%202025-388%20Amendment%20to%20Chapter%2017-2-1-Definitions%20and%20Chapter%2017-8%20Size,%20Weight%20and%20Load%20of%20Vehicles.pdf
   source: prairie-band-potawatomi-nation-pbpn-res-2025-388-amendment-to-chapter-17-2-1-defi-d29b7c30
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Title 17 -- Amendments
+  title: Section 17-2-1, Definitions
   link: https://www.pbpindiantribe.com/media/News/Comment%20on%20Code/Title%2017%20--%20Amendments.pdf
   source: prairie-band-potawatomi-nation-title-17-amendments-aa967671
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: judicial-council.aspx
@@ -780,34 +788,37 @@ gaming:
   compacts:
   - state: KS
     status: approved
-    approved: '1995-07-06'
+    approved: '1995-06-26'
     federal_register_citation: 60 FR 35320
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-07-06'
     locator: result page 15 (?page=15), row 2
-    note: 'Listed as: "Prairie Band Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Prairie Band Potawatomi Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.07.06_prairie_band_of_potawatomi_nation_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Prairie Band Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Prairie Band Potawatomi Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.07.06_prairie_band_of_potawatomi_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1995/07/06/95-16598/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 26, 1995. (source compact-ks-prairie-band-potawatomi-nation-1995)'
   - state: KS
     status: deemed-approved
-    approved: '2023-07-18'
     federal_register_citation: 88 FR 45909
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2023-07-18'
     locator: result page 15 (?page=15), row 3
-    note: 'Listed as: "Prairie Band Potawatomi Nation Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Prairie Band Potawatomi Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.07.18_prairie_band_potawatomi_nation_tribal_state_gamigncompact.pdf.
+    note: 'Listed as: "Prairie Band Potawatomi Nation Tribal State Gaming Compact" (Deemed Approved); list''s
+      Tribe column: "Prairie Band Potawatomi Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.07.18_prairie_band_potawatomi_nation_tribal_state_gamigncompact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/07/18/2023-15139/indian-gaming-approval-by-operation-of-law-of-amendment-to-class-iii-tribal-state-gaming-compact.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated July 11, 2023. (source compact-ks-prairie-band-potawatomi-nation-2023-07-18)'
   - state: KS
-    status: deemed-approved
+    status: approved
+    approved: '1995-06-26'
     dispute_resolution_summary: The parties must use best efforts to negotiate for at least 14 days, after
       which either party may refer the dispute to binding arbitration before a sole agreed arbitrator
       or a three-member panel, with judicial enforcement in the United States District Court for Kansas.

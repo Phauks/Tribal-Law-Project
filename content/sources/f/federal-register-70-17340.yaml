@@ -1,0 +1,62 @@
+key: federal-register-70-17340
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation and Maintenance Charges, Crow Indian Irrigation Project, Mont., 25 C.F.R. Part 221
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '35'
+  page: 19576-19578
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 70-17340
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1970-12-24/pdf/FR-1970-12-24.pdf
+  issued:
+    date-parts:
+    - - 1970
+      - 12
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1970-12-24/pdf/FR-1970-12-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-70-17348
+file:
+  storage_key: federal-register/1970/70-17340.pdf
+  checksum: 6fcada51f02416d9a32e2c3456b6746b194a6b917cc1ae19011f8ff455024136
+  media_type: application/pdf
+  bytes: 507077
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- crow-tribe-of-montana
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation and Maintenance Charges, Crow Indian Irrigation Project, Mont., 25 C.F.R. Part 221, 35 Fed. Reg. 19,576 (Dec. 24, 1970). Cut from the day''s issue on GovInfo (FR-1970-12-24, pages 20-22 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1970-12-24 by script; not compared with the printed page

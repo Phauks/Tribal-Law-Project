@@ -2,11 +2,13 @@ key: federal-register-77-2958
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 31 , 1977 OFFICE OF THE FEDERAL REGISTER FREEDOM OF INFORMATION INDEX REQUIREMENTS Guide to Agency Material; January to December 1976 5 U.S.C. 552 (commonly called the Freedom of Information Act) requires agencies to nmiw+.nin and make available fni*
+  title: 'Freedom of Information Index Requirements: Guide to Agency Material, January to December 1976'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 5719-5737
+  author:
+  - literal: Office of the Federal Register
   number: FR Doc. 77-2958
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-01-31/pdf/FR-1977-01-31.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 31 , 1977 OFFICE OF THE FEDERAL REGISTER FREEDOM OF INFORMATION INDEX REQUIREMENTS Guide to Agency Material; January to December 1976 5 U.S.C. 552 (commonly called the Freedom of Information Act) requires agencies to nmiw+.nin and make available fni*, 42 Fed. Reg. 5719 (Jan. 31, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-31, pages 55-73 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Freedom of Information Index Requirements: Guide to Agency Material, January to December 1976, 42 Fed. Reg. 5719 (Jan. 31, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-31, pages 55-73 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

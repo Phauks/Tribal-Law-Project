@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 295 U.S. 403 (1935). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep295/usrep295403/usrep295403.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1934-127), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 406). The case is about a Creek citizen's inherited allotment; the Nation was not a party.
+  not_linked:
+  - named_as: Five Civilized Tribes
+    reason: Named because the 1908 and 1926 Acts covered all five nations; the land was Creek.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

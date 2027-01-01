@@ -8,7 +8,7 @@ citation:
   volume: '44'
   page: 67533-67535
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 79-36233
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1979-11-26/pdf/FR-1979-11-26.pdf
@@ -26,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1979-11-26/pdf/FR-1979-11-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-79-36234
-- federal-register-79-36306
 file:
   storage_key: federal-register/1979/79-36233.pdf
   checksum: 434d86efe9b6b1e5d37684fe8826546925af439c926676875730c00aff125c10
@@ -39,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- portage-creek-village
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Alaska Native Claims Selections, 44 Fed. Reg. 67,533 (Nov. 26, 1979). Cut from the day''s issue on GovInfo (FR-1979-11-26, pages 199-201 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selections). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selections, 44 Fed. Reg. 67,533 (Nov. 26, 1979). Cut from the day''s issue on GovInfo (FR-1979-11-26, pages 199-201 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

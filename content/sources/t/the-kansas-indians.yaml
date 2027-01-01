@@ -110,10 +110,27 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 72 U.S. (5 Wall. 737) 737 (1867). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep072/usrep072737/usrep072737.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1866-113), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, treaties, government]
+tribes:
+- shawnee-tribe
+- peoria-tribe-of-indians-of-oklahoma
+- miami-tribe-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shawnee-tribe
+    named_as: the united tribe of Shawnee Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 756). Blue Jacket, head chief, sued for the Shawnees. They later moved to the Cherokee Nation and are today the Shawnee Tribe. The report counts about 250 absentees, whose people are today in the Absentee-Shawnee Tribe, but the suit was over the lands in Kansas.
+  - nation: peoria-tribe-of-indians-of-oklahoma
+    named_as: the Wea tribe
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 758). Yellow Beaver sued for the Wea. The Wea joined the Kaskaskia, Peoria and Piankashaw in the treaty of 1854, and their people are today in the Peoria Tribe of Indians of Oklahoma.
+  - nation: miami-tribe-of-oklahoma
+    named_as: the Miami tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 760). Wan-zop-e-ah sued for the Miami in Kansas, today the Miami Tribe of Oklahoma.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

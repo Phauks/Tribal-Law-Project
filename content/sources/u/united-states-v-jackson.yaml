@@ -109,10 +109,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 280 U.S. 183 (1930). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep280/usrep280183/usrep280183.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1929-104), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: '"an Indian" and "a tribal Indian"'
+    reason: The land's owners are called only "an Indian", "an Indian woman" and "a tribal Indian"; the report names neither their nation nor where the land was.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

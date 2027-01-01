@@ -39,7 +39,7 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass, whole document
 - id: 1991-amendment
-  label: 1991 amendment
+  label: First amendment (1991)
   event: amendment
   status: in-effect
   amends:
@@ -51,7 +51,7 @@ versions:
     action: approved
   source: compact-mn-prairie-island-indian-community-in-the-state-of-minnesota-1991-04-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/minnesota/508_compliant_1991.04.30_prairie_island_gaming_tribal_state_gaming_compact.pdf
     sha256: 4437e17ebf793683bbe82b5e664bd4d7191d543e7895cfe923f8ab6a73056cbe

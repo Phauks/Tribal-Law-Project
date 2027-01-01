@@ -193,10 +193,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 412 U.S. 391 (1973). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep412/usrep412391/usrep412391.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1972-132), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, taxation]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 392). The case concerns the estate of an Osage allottee. The Osage Tribe was not a party.
+  not_linked:
+  - named_as: Cherokee Nation
+    reason: Named only as the earlier owner of the Osage lands (p. 392 n. 1).
+  - named_as: Quinaielt and California Mission Indians
+    reason: Named only in the discussion of other tax cases (pp. 395-396).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -26,7 +26,7 @@ import { formText } from '#lib/server/workspace.ts';
 import { readAttachments, whenFromForm } from '../compose.ts';
 import { composerData } from '../composer-data.server.ts';
 import type { Actions, PageServerLoad } from './$types';
-import { requireThread } from '#lib/server/mail/inbox-access.ts';
+import { namedInThread, requireThread } from '#lib/server/mail/inbox-access.ts';
 import { replyAddresses, threadPeople } from '#lib/server/mail/inboxes.ts';
 
 // One conversation: its messages, notes and history, and the reply box.
@@ -269,7 +269,7 @@ export const actions: Actions = {
 	release: async (event) => {
 		const person = await requireThread(event, event.params.thread, 'manage-mail');
 		const form = await event.request.formData();
-		const attachment = formText(form, 'attachment', 100);
+		const attachment = await namedInThread(event.params.thread, 'attachment', formText(form, 'attachment', 100));
 		const note = formText(form, 'note', 500) ?? '';
 		if (!attachment || !(await releaseAttachment(mailContext(), person.identifier, attachment, note))) {
 			return fail(400, { problem: 'That file cannot be released: only a file the virus check could not finish can be, never one where something was found.' });
@@ -302,7 +302,7 @@ export const actions: Actions = {
 		const person = await requireThread(event, event.params.thread);
 		const context = mailContext();
 		const form = await event.request.formData();
-		const message = formText(form, 'message', 100);
+		const message = await namedInThread(event.params.thread, 'message', formText(form, 'message', 100));
 		if (!message) return fail(400, { problem: 'Choose a message.' });
 		try {
 			const result = await unsubscribe(context, mailCarriers(context), person.identifier, message);
@@ -316,7 +316,7 @@ export const actions: Actions = {
 	undo: async (event) => {
 		const person = await requireThread(event, event.params.thread);
 		const form = await event.request.formData();
-		const message = formText(form, 'message', 100);
+		const message = await namedInThread(event.params.thread, 'message', formText(form, 'message', 100));
 		const undone = message ? await undoSend(mailContext(), person.identifier, message) : null;
 		if (!undone) return fail(400, { problem: 'Too late to undo: the message has gone.' });
 		const files = undone.hadAttachments ? 'files' : 'yes';
@@ -326,7 +326,7 @@ export const actions: Actions = {
 	cancel: async (event) => {
 		const person = await requireThread(event, event.params.thread);
 		const form = await event.request.formData();
-		const message = formText(form, 'message', 100);
+		const message = await namedInThread(event.params.thread, 'message', formText(form, 'message', 100));
 		if (!message || !(await cancelScheduled(mailContext(), person.identifier, message))) return fail(400, { problem: 'That message can no longer be cancelled.' });
 		return { done: 'Cancelled. It will not be sent.' };
 	},
@@ -334,7 +334,7 @@ export const actions: Actions = {
 		const person = await requireThread(event, event.params.thread);
 		const context = mailContext();
 		const form = await event.request.formData();
-		const message = formText(form, 'message', 100);
+		const message = await namedInThread(event.params.thread, 'message', formText(form, 'message', 100));
 		if (!message || !(await sendAgain(context, person.identifier, message))) return fail(400, { problem: 'That message can no longer be sent again.' });
 		const sent = await sendMessage(context, mailCarriers(context), message);
 		if (sent.held) return { done: sent.error };

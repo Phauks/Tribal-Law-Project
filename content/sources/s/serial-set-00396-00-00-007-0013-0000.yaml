@@ -45,6 +45,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- land-cessions
+- reservations
 access:
   open: true
   pull_from:
@@ -64,3 +67,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705193528/https://www.govinfo.gov/app/details/SERIALSET-00396_00_00-007-0013-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- miami-tribe-of-oklahoma

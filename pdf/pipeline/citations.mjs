@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { abbreviatedCourt, courtAfterReporter } from "../../site/src/lib/court-abbreviations.ts";
 import { escapeTypst, separateCalls, typstString } from "./typst-text.mjs";
 
 const require = createRequire(import.meta.url);
@@ -79,50 +80,17 @@ export function normalizeSection(section) {
 }
 
 // Court names as the Indigo Book abbreviates them in a citation's
-// parenthetical (Indigo Book R10.1.3 and Table T1). A record keeps the court's
-// full name; the citation prints the abbreviation. The Supreme Court of the
-// United States is left out when the case is in the United States Reports.
-const ORDINALS = {
-  first: "1st", second: "2d", third: "3d", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th",
-  eighth: "8th", ninth: "9th", tenth: "10th", eleventh: "11th", federal: "Fed.", "district of columbia": "D.C.", "d.c.": "D.C.",
-};
-const STATES = {
-  Alabama: "Ala.", Alaska: "Alaska", Arizona: "Ariz.", Arkansas: "Ark.", California: "Cal.", Colorado: "Colo.",
-  Connecticut: "Conn.", Florida: "Fla.", Idaho: "Idaho", Kansas: "Kan.", Michigan: "Mich.", Minnesota: "Minn.",
-  Montana: "Mont.", Nebraska: "Neb.", Nevada: "Nev.", "New Mexico": "N.M.", "New York": "N.Y.",
-  "North Dakota": "N.D.", Oklahoma: "Okla.", Oregon: "Or.", "South Dakota": "S.D.", Utah: "Utah",
-  Washington: "Wash.", Wisconsin: "Wis.", Wyoming: "Wyo.",
-};
-const COURTS = [
-  [/^Supreme Court of the United States$/, () => ""],
-  [/^(?:United States|U\.S\.) Court of Appeals for the (.+?) Circuit$/i, (name) => {
-    const ordinal = ORDINALS[name.toLowerCase()];
-    return ordinal ? `${ordinal} Cir.` : null;
-  }],
-  [/^United States Court of Federal Claims$/, () => "Fed. Cl."],
-  [/^United States Court of Claims$/, () => "Ct. Cl."],
-  [/^(?:United States|U\.S\.) District Court for the District of (.+)$/, (state) => (STATES[state] ? `D. ${STATES[state]}` : null)],
-  [/^(?:United States|U\.S\.) District Court for the (Northern|Southern|Eastern|Western|Central|Middle) District of (.+)$/,
-    (part, state) => (STATES[state] ? `${part[0]}.D. ${STATES[state]}` : null)],
-  [/^U\.S\. District Court, ([NSEWCM])\.D\. (.+)$/, (part, state) => (STATES[state] ? `${part}.D. ${STATES[state]}` : null)],
-  [/^Supreme Court of (Alaska|Wisconsin|Montana|Washington|Arizona|New Mexico|Oklahoma|Minnesota|Idaho|Nevada|California)$/,
-    (state) => STATES[state]],
-  [/^(Oklahoma|Alaska|Wisconsin|Montana|Washington|Arizona|New Mexico) Supreme Court$/, (state) => STATES[state]],
-  [/^Supreme Court of Guam$/, () => "Guam"],
-  [/^Supreme Court of the Virgin Islands$/, () => "V.I."],
-  [/^Supreme Court of the Commonwealth of the Northern Mariana Islands$/, () => "N. Mar. I."],
-];
-
+// parenthetical (site/src/lib/court-abbreviations.ts, which the website uses
+// too). A record keeps the court's full name; the citation prints the
+// abbreviation. The Supreme Court of the United States is left out when the
+// case is in the United States Reports, and so is what a reporter's own name
+// already says (courtAbbreviation in site/src/lib/server/case-citations.ts).
 export function courtAbbreviation(authority, item = {}) {
   if (typeof authority !== "string") return authority;
-  for (const [pattern, abbreviate] of COURTS) {
-    const match = pattern.exec(authority.trim());
-    if (!match) continue;
-    const short = abbreviate(...match.slice(1));
-    if (short === "" && item["container-title"] !== "U.S.") return authority;
-    if (short !== null && short !== undefined) return short;
-  }
-  return authority;
+  const short = abbreviatedCourt(authority);
+  if (short === undefined || (short === "" && item["container-title"] !== "U.S.")) return authority;
+  const reporter = item["container-title-short"] ?? item["container-title"];
+  return item.volume && typeof reporter === "string" ? courtAfterReporter(short, reporter) : short;
 }
 
 function caseItem(citation) {

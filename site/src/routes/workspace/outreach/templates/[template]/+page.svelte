@@ -50,7 +50,7 @@
 
 {#if data.template}
 	<form method="post" action="?/archive">
-		<button class="button-quiet" type="submit" name="archived" value={data.template.archived ? 'no' : 'yes'}>
+		<button class="button button-quiet" type="submit" name="archived" value={data.template.archived ? 'no' : 'yes'}>
 			{data.template.archived ? 'Restore the template' : 'Archive the template'}
 		</button>
 	</form>

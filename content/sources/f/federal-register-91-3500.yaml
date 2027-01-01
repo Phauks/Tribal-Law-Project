@@ -1,0 +1,64 @@
+key: federal-register-91-3500
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Surface Coal Mining and Reclamation Operations; Initial Regulatory Program, 30 C.F.R. Part 710
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 6221-6227
+  author:
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
+  number: FR Doc. 91-3500
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-02-14/pdf/FR-1991-02-14.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-02-14/pdf/FR-1991-02-14.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-3494
+- federal-register-91-3542
+- federal-register-91-3561
+- federal-register-91-3564
+- federal-register-91-3565
+file:
+  storage_key: federal-register/1991/91-3500.pdf
+  checksum: b35c986e4b2283aa9042bd2c3adea8fb032b37af9a14cac306807bf77781b36b
+  media_type: application/pdf
+  bytes: 6994246
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- mining
+- environmental-review
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Surface Coal Mining and Reclamation Operations; Initial Regulatory Program, 30 C.F.R. Part 710, 56 Fed. Reg. 6221 (Feb. 14, 1991). Cut from the day''s issue on GovInfo (FR-1991-02-14, pages 307-313 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-02-14 by script; not compared with the printed page

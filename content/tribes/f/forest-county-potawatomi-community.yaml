@@ -625,7 +625,6 @@ gaming:
   compacts:
   - state: WI
     status: deemed-approved
-    approved: '2006-01-31'
     federal_register_citation: 71 FR 5068
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -634,22 +633,24 @@ gaming:
     locator: result page 45 (?page=45), row 8
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202006.01.31.Forest%20County%20Potawatomi%20Gaming%20Compact.DEEMED%20APPROVED.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2006/01/31/E6-1197/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2006/01/31/E6-1197/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-wi-forest-county-potawatomi-community-2006-01-31)'
   - state: WI
     status: approved
-    approved: '1992-08-10'
+    approved: '1992-08-04'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-08-10'
     locator: result page 45 (?page=45), row 9
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.08.10%20Forest%20County%20Potawatomi%20Gaming%20Compact.pdf.'
+      Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.08.10%20Forest%20County%20Potawatomi%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Aug. 4, 1992. (source compact-wi-forest-county-potawatomi-community-1992-08-10)'
   - state: WI
     status: approved
-    approved: '1999-02-01'
+    approved: '1999-01-22'
     federal_register_citation: 64 FR 4890
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -658,24 +659,24 @@ gaming:
     locator: result page 45 (?page=45), row 10
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.02.01%20Forest%20County%20Potawatomi%20Compact%20Amendment_0.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/02/01/99-2278/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1999/02/01/99-2278/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 22, 1999. (source compact-wi-forest-county-potawatomi-community-1999-02-01)'
   - state: WI
     status: disapproved
-    approved: '2015-01-09'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2015-01-09'
     locator: result page 45 (?page=45), row 11
-    note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Disapproved);
-      list''s Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.01.09%20Forest%20County%20Potawatomi%20Tribal%20State%20Gaming%20Compact%20Amendment%20and%20Disapproval%20Letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Disapproved); list''s
+      Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.01.09%20Forest%20County%20Potawatomi%20Tribal%20State%20Gaming%20Compact%20Amendment%20and%20Disapproval%20Letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Jan. 9, 2015. (source compact-wi-forest-county-potawatomi-community-2015-01-09)'
   - state: WI
     status: deemed-approved
-    approved: '2003-05-08'
     federal_register_citation: 68 FR 24754
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -685,11 +686,12 @@ gaming:
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.05.08%20Forest%20County%20Potawatomi%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/05/08/03-11390/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Apr. 25, 2003. (source compact-wi-forest-county-potawatomi-community-2003-05-08)'
   - state: WI
     status: deemed-approved
-    approved: '2003-09-08'
     federal_register_citation: 68 FR 52953
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -699,11 +701,11 @@ gaming:
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.09.08.Forest%20County%20Potawatomi.DEEMED%20APPROVED.09082003.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/09/08/03-22788/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-wi-forest-county-potawatomi-community-2003-09-08)'
   - state: WI
     status: deemed-approved
-    approved: '2019-04-16'
     federal_register_citation: 84 FR 15630
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -713,11 +715,12 @@ gaming:
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2004.16.2019%20Forest%20County%20Potawatomi%20Community%20Compact%20Amendment.1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/04/16/2019-07490/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-wisconsin.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-wi-forest-county-potawatomi-community-2019-04-16)'
   - state: WI
     status: approved
-    approved: '2022-04-12'
+    approved: '2022-03-31'
     federal_register_citation: 87 FR 21667
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -727,25 +730,25 @@ gaming:
     note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.04.12_forest_county_potawatomi_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/04/12/2022-07754/indian-gaming-approval-of-forest-county-potawatomi-community-tribal-state-class-iii-gaming-compact.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 31, 2022. (source compact-wi-forest-county-potawatomi-community-2022-04-12)'
   - state: WI
     status: disapproved
-    approved: '2025-04-17'
-    federal_register_citation: 90 FR 16171
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: bulk-import
     as_of: '2025-04-17'
     locator: result page 45 (?page=45), row 16
-    note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Disapproved);
-      list''s Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2025.04.17_forest_county_potawatomi_community_tribal_state_gaming_compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact. (Source federal-register-api-gaming-notices.) Federal
-      Register citation found by matching the listed date to the only Indian Gaming notice published that
-      day (not linked in the list).'
+    note: 'Listed as: "Forest County Potawatomi Community Tribal State Gaming Compact" (Disapproved); list''s
+      Tribe column: "Forest County Potawatomi Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2025.04.17_forest_county_potawatomi_community_tribal_state_gaming_compact.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. (Source federal-register-api-gaming-notices.) Federal Register citation
+      found by matching the listed date to the only Indian Gaming notice published that day (not linked in
+      the list). What the document shows: The Interior Department disapproved it by a letter dated Apr. 17,
+      2025. (source compact-wi-forest-county-potawatomi-community-2025-04-17)'
   - state: WI
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: Disputes under the Compact, including claims that a provision is invalid,
       that a party has failed to comply, or about interpretation, are resolved by binding arbitration
       under the Rules for Non-Administered Arbitration of the International Institute for Conflict Prevention
@@ -820,8 +823,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Wisconsin"
-  note: Statute is primary; nation matched to Wisconsin by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Wisconsin by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

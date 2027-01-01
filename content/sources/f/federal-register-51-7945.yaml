@@ -2,11 +2,13 @@ key: federal-register-51-7945
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 306— Farm Housing A ssistance for Certain Restricted I ndians LOANS AND GRANTS Regulations (14 F. R. 6544) is amended to add Part 306 to provide for extending
+  title: Farm Housing Assistance for Certain Restricted Indians, 6 C.F.R. Part 306
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '16'
   page: 6713-6715
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 51-7945
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1951-07-11/pdf/FR-1951-07-11.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- allotment
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 306— Farm Housing A ssistance for Certain Restricted I ndians LOANS AND GRANTS Regulations (14 F. R. 6544) is amended to add Part 306 to provide for extending, 16 Fed. Reg. 6713 (July 11, 1951). Cut from the day''s issue on GovInfo (FR-1951-07-11, pages 3-5 of the scan), kept because it is about Indians or tribes (heading: stricted Indians. Part 306 reads as fol­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Farm Housing Assistance for Certain Restricted Indians, 6 C.F.R. Part 306, 16 Fed. Reg. 6713 (July 11, 1951). Cut from the day''s issue on GovInfo (FR-1951-07-11, pages 3-5 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

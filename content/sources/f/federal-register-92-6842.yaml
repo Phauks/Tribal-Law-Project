@@ -2,10 +2,12 @@ key: federal-register-92-6842
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections FEDERAL MARITIME COMMISSION Port of New Orleans; et al; Agreement(s) Filed
+  title: Fiscal Year 1992 Competitive Discretionary Grant Programs and Application Kit Availability; Notice
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
+  author:
+  - literal: U.S. Department of Justice, Office of Justice Programs, Office of Juvenile Justice and Delinquency Prevention
   number: FR Doc. 92-6842
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-03-26/pdf/FR-1992-03-26.pdf
@@ -33,13 +35,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- courts
+- education
+subjects:
+- criminal
+- tribal-courts
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections FEDERAL MARITIME COMMISSION Port of New Orleans; et al; Agreement(s) Filed, 57 Fed. Reg. (Mar. 26, 1992). Cut from the day''s issue on GovInfo (FR-1992-03-26, pages 117-138 of the scan), kept because it is about Indians or tribes (names Indians or tribes 83 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fiscal Year 1992 Competitive Discretionary Grant Programs and Application Kit Availability; Notice, 57 Fed. Reg. (Mar. 26, 1992). Cut from the day''s issue on GovInfo (FR-1992-03-26, pages 117-138 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

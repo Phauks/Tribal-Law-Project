@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { corePageFiles, installCandidates, readerToolFiles, scriptsIn, type ManifestChunk } from '#lib/offline-shell.ts';
+import { corePageFiles, installCandidates, readerToolFiles, scriptsIn, searchIndexFile, type ManifestChunk } from '#lib/offline-shell.ts';
 
 describe('what the service worker saves on install', () => {
 	it('reads the scripts and styles a page loads from its HTML, once each', () => {
@@ -42,6 +42,8 @@ describe('what the service worker saves on install', () => {
 	it('keeps the core pages and their data among the files saved on install', () => {
 		expect(corePageFiles).toContain('/__data.json');
 		expect(corePageFiles).toContain('/offline/__data.json');
-		expect(installCandidates).toEqual(expect.arrayContaining(['/', '/offline', '/search', '/search/index.json', '/opendyslexic.css']));
+		expect(installCandidates).toEqual(expect.arrayContaining(['/', '/offline', '/search', '/opendyslexic.css']));
+		// The search index is large, so it waits until the reader searches or saves pages.
+		expect(installCandidates).not.toContain(searchIndexFile);
 	});
 });

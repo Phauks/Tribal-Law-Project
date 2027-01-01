@@ -14,6 +14,7 @@ import {
 	insideWindow,
 	listBatches,
 	outreachAudience,
+	outreachConversations,
 	outreachCounts,
 	runOutreach,
 	saveBatchDraft,
@@ -128,6 +129,62 @@ describe('mail arriving', () => {
 		expect(thread!.messages[0].attachments).toEqual([expect.objectContaining({ filename: 'ordinance.pdf', mediaType: 'application/pdf', inline: false })]);
 		const off = await receiveMail({ ...context, settings: testSettings({ domain: null }) }, arriving(firstLetter));
 		expect(off).toEqual({ outcome: 'rejected', reason: 'This address is not taking mail yet.' });
+	});
+});
+
+describe('mail that is not what it says', () => {
+	it('files mail with a date or a character reference that cannot be read', async () => {
+		const context = await testContext(clock);
+		const raw = ['From: a@else.example', 'To: contact@example.org', 'Subject: Odd', 'Date: not a date', 'MIME-Version: 1.0', 'Content-Type: text/html', '', '<p>Hello &#9999999999; there</p>'].join('\r\n');
+		const filed = await receiveMail(context, arriving(raw, 'contact@example.org', 'a@else.example'));
+		expect(filed.outcome).toBe('filed');
+		const row = await context.database.prepare('SELECT text_body AS text, received_at AS at FROM mail_messages').first<{ text: string; at: string }>();
+		expect(row).toEqual({ text: 'Hello &#9999999999; there', at: clock.now.toISOString() });
+	});
+
+	it('takes no one off the list for an unsubscribe address without a token of ours, unless the sender is proved', async () => {
+		const context = await testContext(clock);
+		const to = 'unsubscribe+madeup@example.org';
+		const send = (results: string | null, from: string) =>
+			receiveMail(context, arriving(rawMessage({ From: from, To: to, Subject: 'unsubscribe', ...(results ? { 'Authentication-Results': results } : {}) }, ''), to, from));
+		expect(await send(null, 'secretary@nation.example')).toMatchObject({ outcome: 'rejected' });
+		expect(await send('mx.example; spf=softfail; dmarc=none', 'secretary@nation.example')).toMatchObject({ outcome: 'rejected' });
+		expect(await isSuppressed(context, 'secretary@nation.example')).toBe(false);
+		expect(await send('mx.example; spf=pass; dmarc=pass', 'reader@else.example')).toEqual({ outcome: 'unsubscribed', email: 'reader@else.example' });
+	});
+
+	it('puts no address on the do-not-email list for a bounce report about mail the project did not send it', async () => {
+		const context = await testContext(clock);
+		const carrier = recordingCarrier('smtp');
+		const queued = await queueMessage(context, { personIdentifier: 'lead', threadIdentifier: null, from: 'contact@example.org', to: [{ email: 'office@nation.example' }], subject: 'Hi', text: 'Hi' });
+		await sendMessage(context, { replies: carrier, outreach: null }, queued.messageIdentifier);
+		const report = (about: string) =>
+			[
+				'From: MAILER-DAEMON@mx.example.net',
+				'To: contact@example.org',
+				'Subject: Undelivered Mail Returned to Sender',
+				'MIME-Version: 1.0',
+				'Content-Type: multipart/report; report-type=delivery-status; boundary="r"',
+				'',
+				'--r',
+				'Content-Type: message/delivery-status',
+				'',
+				'Reporting-MTA: dns; mx.example.net',
+				'',
+				'Final-Recipient: rfc822; someone@else.example',
+				'Action: failed',
+				'Status: 5.1.1',
+				'--r',
+				'Content-Type: text/rfc822-headers',
+				'',
+				`Message-ID: <${about}>`,
+				'--r--',
+				''
+			].join('\r\n');
+		for (const about of ['made-up@else.example', carrier.sent[0].messageId]) {
+			await receiveMail(context, arriving(report(about), 'contact@example.org', ''));
+			expect(await isSuppressed(context, 'someone@else.example')).toBe(false);
+		}
 	});
 });
 
@@ -608,6 +665,13 @@ describe('outreach', () => {
 		expect(thread!.tags.map((tag) => tag.name)).toContain('Outreach reply');
 		expect(thread!.outreach).toMatchObject({ status: 'replied' });
 		expect(thread!.remindAt).toBeNull();
+
+		// Outreach's Replies lists it, with and without a search, and nothing needs following up.
+		expect(await outreachConversations(context, 'replies')).toMatchObject([{ subject: mail.subject }]);
+		expect(await outreachConversations(context, 'replies', 'Example Nation')).toHaveLength(1);
+		expect(await outreachConversations(context, 'replies', 'no such words')).toEqual([]);
+		expect(await outreachConversations(context, 'follow')).toEqual([]);
+		expect(await outreachConversations(context, 'follow', 'Example Nation')).toEqual([]);
 
 		// The other recipient unsubscribes by address before their turn comes.
 		const waiting = await context.database.prepare(`SELECT identifier, email FROM outreach_recipients WHERE status = 'queued'`).first<{ identifier: string; email: string }>();

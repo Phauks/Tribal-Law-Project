@@ -1,0 +1,64 @@
+key: federal-register-87-4101
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Intent To Prepare a Supplemental Environmental Impact Statement; Montana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: '6396'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 87-4101
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-03-03/pdf/FR-1987-03-03.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 3
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-03-03/pdf/FR-1987-03-03.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-4220
+file:
+  storage_key: federal-register/1987/87-4101.pdf
+  checksum: 43218e7ca7ec22ddfc1c945ea33ba3b3ba926c4abd23758117cefa16491ecfb5
+  media_type: application/pdf
+  bytes: 286439
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- crow-tribe-of-montana
+topics:
+- environmental-review
+- mining
+subjects:
+- environment
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Intent To Prepare a Supplemental Environmental Impact Statement; Montana, 52 Fed. Reg. 6396 (Mar. 3, 1987). Cut from the day''s issue on GovInfo (FR-1987-03-03, pages 86-86 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-03-03 by script; not compared with the printed page
