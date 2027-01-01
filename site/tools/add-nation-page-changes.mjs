@@ -35,7 +35,9 @@ export const workerFirstPaths = [
 	// The sitemap's lists as built, which only the Worker reads (src/routes/sitemaps).
 	'/sitemaps/*',
 	// The Worker's private data files, which only it reads (src/lib/built-files.ts).
-	'/page-data/private/*'
+	'/page-data/private/*',
+	'/page-data/cases/*',
+	'/page-data/collections/*'
 ];
 
 /** @param {string} innerEntry the entry the build made, such as scheduled-entry.js */
