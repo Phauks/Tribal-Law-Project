@@ -1,0 +1,17 @@
+name: Check whether blocked hosts answer a runner
+on:
+  push:
+    branches: [claude/project-thread-oq5e7w]
+    paths: [.github/workflows/check-hosts.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask each host for one page
+        run: |
+          for address in https://downloads.regulations.gov/robots.txt https://downloads.regulations.gov/BIA-2008-0005-0020/attachment_1.pdf https://www.gao.gov/robots.txt https://www.gao.gov/products/gao-19-22 https://www.loc.gov/robots.txt "https://www.loc.gov/collections/code-of-federal-regulations/?fo=json&c=1" https://www.oas.org/robots.txt https://www.oas.org/en/iachr/reports/pdfs/self-determination-en.pdf; do
+            curl -sSL -m 30 -o body -w "%{http_code} %{content_type} %{size_download} $address\n" "$address" || true
+            head -c 300 body | tr '\n' ' '; echo; sleep 6
+          done
