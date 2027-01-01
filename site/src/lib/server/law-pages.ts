@@ -36,7 +36,7 @@ import { otherTreaties, type OtherTreaties } from './law-places.ts';
 import { casesCiting, type CitingCases } from './cases-citing-law.ts';
 import { boundsOfCessions, cessionsOfTreaty, treatyMapData } from './land-cessions.ts';
 import { savedCopyFor } from './markdown.ts';
-import { codeSectionDocument, recordDocument, whereToRead } from './record-document.ts';
+import { codeSectionDocument, recordDocument, signedOriginalLines, whereToRead } from './record-document.ts';
 import { documentTypeLabel } from '../document-types.ts';
 import { treatyDates } from './president-documents.ts';
 import { presidentByKey } from './supreme-court-people.ts';
@@ -203,7 +203,7 @@ export function lawCitation(record: SourceRecord): string {
 function namedNations(ids: string[]): { id: string; name: string }[] {
 	if (ids.length === 0) return [];
 	const byId = new Map(nations().map((nation) => [nation.id, nation]));
-	return ids.slice(0, glanceNations).flatMap((id) => {
+	return ids.flatMap((id) => {
 		const nation = byId.get(id);
 		return nation ? [{ id, name: displayName(nation.names.official) }] : [];
 	});
@@ -215,7 +215,7 @@ function stateNamesOf(record: SourceRecord): string[] {
 	return [...new Set(jurisdictions.filter((entry) => entry.level === 'state' && entry.state).map((entry) => stateName(entry.state!)))];
 }
 
-/** The most nations Key facts names one by one. */
+/** The nations Key facts names before "Show all", and the most citing nations it names rather than counts. */
 const glanceNations = 8;
 
 let historyCache: Map<string, { name: string; link: string; detail: string; date: string }[]> | undefined;
@@ -331,7 +331,8 @@ function lawContent(key: string): LawPage {
 			items:
 				nationsCited.length > glanceNations
 					? [{ text: `${nationsCited.length.toLocaleString('en-US')} nations`, link: '#on-this-site' }]
-					: nationsNamed.map((nation) => ({ text: nation.name, link: `/nations/${nation.id}` }))
+					: nationsNamed.map((nation) => ({ text: nation.name, link: `/nations/${nation.id}` })),
+			shown: glanceNations
 		}
 	]
 		// A chapter of the Code needs no "Kind": its outline says what it is.
@@ -343,7 +344,7 @@ function lawContent(key: string): LawPage {
 	const copy = savedCopyFor(record);
 	const text = recordDocument(record, named.name, copy);
 	// Where to read it: the original publisher first; our copy is in the Text card, and a state statute's official text when the site stores none.
-	const where = whereToRead(record, text ? '' : official);
+	const where = whereToRead(record, [text ? '' : official, ...signedOriginalLines(record)]);
 	const title = record.citation.title;
 	const accounts = accountsOf({ record: key });
 	const navigation = chapterNavigation(key);
