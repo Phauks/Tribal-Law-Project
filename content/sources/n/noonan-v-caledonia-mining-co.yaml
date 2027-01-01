@@ -115,10 +115,47 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 121 U.S. 393 (1887). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep121/usrep121393/usrep121393.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1886-225), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Sioux Indians (treaty of April 29, 1868)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 401). The mine lay in the Black Hills part of the Great Sioux Reservation, and its owners' rights turned on the 1868 treaty and the agreement approved February 28, 1877. The Nation is not a party. Linked under the project's rule for cases about the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+    named_as: Sioux Indians (treaty of April 29, 1868)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 401). The mine lay in the Black Hills part of the Great Sioux Reservation, and its owners' rights turned on the 1868 treaty and the agreement approved February 28, 1877. The Nation is not a party. Linked under the project's rule for cases about the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Sioux Indians (treaty of April 29, 1868)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 401). The mine lay in the Black Hills part of the Great Sioux Reservation, and its owners' rights turned on the 1868 treaty and the agreement approved February 28, 1877. The Nation is not a party. Linked under the project's rule for cases about the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Sioux Indians (treaty of April 29, 1868)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 401). The mine lay in the Black Hills part of the Great Sioux Reservation, and its owners' rights turned on the 1868 treaty and the agreement approved February 28, 1877. The Nation is not a party. Linked under the project's rule for cases about the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Sioux Indians (treaty of April 29, 1868)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 401). The mine lay in the Black Hills part of the Great Sioux Reservation, and its owners' rights turned on the 1868 treaty and the agreement approved February 28, 1877. The Nation is not a party. Linked under the project's rule for cases about the whole Great Sioux Nation; the opinion names no single Tribe.
+  - nation: oglala-sioux-tribe
+    named_as: Sioux Indians (treaty of April 29, 1868)
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 401). The mine lay in the Black Hills part of the Great Sioux Reservation, and its owners' rights turned on the 1868 treaty and the agreement approved February 28, 1877. The Nation is not a party. Linked under the project's rule for cases about the whole Great Sioux Nation; the opinion names no single Tribe.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,15 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 270 U.S. 476 (1926). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep270/usrep270476/usrep270476.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1925-091), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [treaties, trust, government]
 tribes:
 - cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 477).
+  not_linked:
+  - named_as: Eastern Cherokees and Old Settlers
+    reason: These were groups within the Cherokee Nation whose shares were settled in the earlier cases; only the Cherokee Nation sued here.
+  - named_as: Osage Indians and Choctaw funds
+    reason: Named only in the terms of the 1891 agreement and the account.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

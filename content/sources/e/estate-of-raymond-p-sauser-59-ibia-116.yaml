@@ -7,7 +7,7 @@ citation:
   volume: '59'
   page: '116'
   authority: Interior Board of Indian Appeals
-  number: IBIA 12-058
+  number: IBIA 12-058-1
   issued:
     date-parts:
     - - 2014
@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: oglala-sioux-tribe
+    named_as: Pine Ridge Allotment
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 access:
   open: true
   pull_from:

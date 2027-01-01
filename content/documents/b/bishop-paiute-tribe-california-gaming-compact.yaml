@@ -18,6 +18,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2024-12-20'
@@ -64,12 +65,12 @@ versions:
     ended: '2024-12-20'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-bishop-paiute-tribe-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_bishop_paiute_tribe_tribal_state_gaming_compact.pdf
     sha256: 409ad07d29c0dd8d3b5ae5346c56fef9371067f86dd4c0329231e53fc246b23b
@@ -84,7 +85,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2024-extension
-  label: 2024 extension
+  label: Second extension (2024)
   event: extension
   status: superseded
   amends:
@@ -95,12 +96,12 @@ versions:
     ended: '2024-12-20'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2024-00107
     locator: 89 Fed. Reg. 944 (Jan. 8, 2024)
   source: compact-ca-bishop-paiute-tribe-2024-01-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2024.01.08_bishop_paiute_tribe_tribal_state_gaming_compact.pdf
     sha256: dc5696cc7aa5897a8d867bacaf9320eed3bd40248a8bc59da13619c14d1499ef

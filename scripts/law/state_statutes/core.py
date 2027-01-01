@@ -130,6 +130,42 @@ def layout_paragraphs(lines: list[str]) -> list[str]:
     return [clean(' '.join(each)) for each in out]
 
 
+def letters(text: str) -> str:
+    """A text's letters and digits alone, to compare two extractions of one passage whatever their spaces and punctuation."""
+    return re.sub(r'[^a-z0-9]', '', text.lower())
+
+
+def after_heading(lines: list[str], text: str) -> list[str]:
+    """The paragraphs of `lines` from the point where `text`, the section's text without its number and catchline, begins. The first
+    paragraph can hold the number and catchline alone or go on with the section's own opening words ("17-6-408. Certification of
+    corporations. The department may certify:"): those words stay. An empty list when the two do not meet, so nothing is lost: the
+    stored text is then the section's text in one piece."""
+    goal, joined = letters(text), letters(''.join(lines))
+    if not goal:
+        return []
+    if joined.endswith(goal):
+        cut = len(joined) - len(goal)
+    else:
+        cut = joined.find(goal[:80])
+        if cut < 0:
+            return []
+    out = []
+    for line in lines:
+        size = len(letters(line))
+        if cut >= size:
+            cut -= size
+            continue
+        if cut:
+            at = 0
+            for at, char in enumerate(line, 1):
+                cut -= bool(letters(char))
+                if not cut:
+                    break
+            line = re.sub(r'^[\s.;:,)\]—–-]+', '', line[at:])
+        out.append(line)
+    return out
+
+
 def paragraphs(fragment: str) -> list[str]:
     """A section's paragraphs from the official HTML, as it prints them: a block tag or a line break starts a new one; a link
     leaves no space ("AS 25.25.308</a>(b)"), and any other tag leaves one."""

@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 194 U.S. 384 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep194/usrep194384/usrep194384.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-115), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, government, treaties]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 393). The validity of a Chickasaw tax law was the question; the Nation was not joined as a party (pp. 387-388).
+  not_linked:
+  - named_as: Choctaw Nation
+    reason: Named as the other party to the 1897 agreement; its laws and lands were not at issue.
+  - named_as: Cherokee Nation
+    reason: Page 385 once says the challenged act was the Cherokee legislature's, but the text of the act and the rest of the opinion show it was the Chickasaw Nation's; otherwise it appears only in citations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

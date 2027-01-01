@@ -2,7 +2,7 @@ key: federal-register-59-3720
 kind: federal-register-notice
 citation:
   type: legislation
-  title: '1624) 2. Section 18.15 is amended as follows: Title 25— INDIANS a. Paragraph (a) is amended by delete ing th at portion of the first sentence pre­ Chapter I— Bureau of Indian Affairs, ceding the colon and substituting the Department of the Interior'
+  title: Operation and Maintenance Charges, Colorado River Indian Irrigation Project, Arizona, 25 C.F.R. Part 221
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '24'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1959-05-02/pdf/FR-1959-05-02.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-59-3774
 file:
   storage_key: federal-register/1959/59-3720.pdf
   checksum: 088595e885e4bace93793bbcea968542baca5a3f9356de7516dd4d45367869fb
@@ -38,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 1624) 2. Section 18.15 is amended as follows: Title 25— INDIANS a. Paragraph (a) is amended by delete ing th at portion of the first sentence pre­ Chapter I— Bureau of Indian Affairs, ceding the colon and substituting the Department of the Interior, 24 Fed. Reg. 3532 (May 2, 1959). Cut from the day''s issue on GovInfo (FR-1959-05-02, pages 6-7 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Operation and Maintenance Charges, Colorado River Indian Irrigation Project, Arizona, 25 C.F.R. Part 221, 24 Fed. Reg. 3532 (May 2, 1959). Cut from the day''s issue on GovInfo (FR-1959-05-02, pages 6-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

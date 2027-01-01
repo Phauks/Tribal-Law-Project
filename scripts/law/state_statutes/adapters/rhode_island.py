@@ -26,7 +26,7 @@ class RhodeIsland(State):
     CODE_NAME = 'General Laws of Rhode Island'
     CODE_SHORT = 'R.I. Gen. Laws'
     AUTHOR = 'Rhode Island General Assembly'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'rhode-island-general-laws'
     SOURCE_NOTE = "Text read from the Rhode Island General Assembly's page for the section in the General Laws (webserver.rilegislature.gov/Statutes) on Nov. 27, 2026."

@@ -2,13 +2,13 @@ key: federal-register-91-15464
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Indian Education National Advisory Council; Meeting
+  title: Indian Education National Advisory Council Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 29639-29640
   author:
-  - literal: U.S. Department of Education
+  - literal: U.S. Department of Education, National Advisory Council on Indian Education
   number: FR Doc. 91-15464
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-06-28/pdf/FR-1991-06-28.pdf
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1991-06-28/pdf/FR-1991-06-28.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-91-15483
 file:
   storage_key: federal-register/1991/91-15464.pdf
   checksum: e4bf24c469afde36a5342443484189a74c131eb388f9f2ab7fe20b097f4b67d3
@@ -38,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Indian Education National Advisory Council; Meeting, 56 Fed. Reg. 29,639 (June 28, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-28, pages 91-92 of the scan), kept because it is about Indians or tribes (heading: Indian Education National Advisory). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Education National Advisory Council Meeting, 56 Fed. Reg. 29,639 (June 28, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-28, pages 91-92 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

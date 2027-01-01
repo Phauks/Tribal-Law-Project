@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '56'
   page: 21833-21860
+  author:
+  - literal: U.S. Department of Health and Human Services, Office of Community Services
   number: FR Doc. 91-11067
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1991-05-10/pdf/FR-1991-05-10.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fiscal Year 1991 Community Food and Nutrition Program; Request for Applications; Notice, 56 Fed. Reg. 21,833 (May 10, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-10, pages 255-282 of the scan), kept because it is about Indians or tribes (names Indians or tribes 23 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fiscal Year 1991 Community Food and Nutrition Program; Request for Applications; Notice, 56 Fed. Reg. 21,833 (May 10, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-10, pages 255-282 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

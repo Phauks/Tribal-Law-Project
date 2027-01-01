@@ -2,11 +2,13 @@ key: federal-register-87-10730
 kind: federal-register-notice
 citation:
   type: legislation
-  title: IES-940-07-4520-13; ES-037341, Group 3] Maine; Filing of Plat of Dependent Resurvey
+  title: Filing of Plat of Dependent Resurvey, Maine
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: '17836'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 87-10730
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1987-05-12/pdf/FR-1987-05-12.pdf
@@ -36,13 +38,16 @@ jurisdictions:
 - level: federal
 tribes:
 - passamaquoddy-tribe
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: IES-940-07-4520-13; ES-037341, Group 3] Maine; Filing of Plat of Dependent Resurvey, 52 Fed. Reg. 17,836 (May 12, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-12, pages 98-98 of the scan), kept because it is about Indians or tribes (heading: Passamaquoddy Tribe in Township 5,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Filing of Plat of Dependent Resurvey, Maine, 52 Fed. Reg. 17,836 (May 12, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-12, pages 98-98 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

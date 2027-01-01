@@ -93,6 +93,17 @@ describe('form catalog', () => {
 		expect(markdown).toContain('Led by Trevor Goldsmith.');
 	});
 
+	it('names a blank that has no question beside it, and lets a birth date be an age', () => {
+		const { fields } = templateMarkdown(['**{{court.name}}**, {{nation.name}}', '', '| | |', '| --- | --- |', '| Date of birth, or age | |', '| Date of birth | |'].join('\n'));
+		expect(fields.map(({ kind, label, hint }) => [kind, label, hint])).toEqual([
+			['text', 'Court', 'Court'],
+			['text', 'Nation', 'Nation'],
+			['text', 'Date of birth, or age', undefined],
+			['date', 'Date of birth', undefined]
+		]);
+		expect(formHtml({ html: '%%F0%%', fields }, 'online')).toContain('placeholder="Court"');
+	});
+
 	it('links sibling forms to their pages and drops links to internal documents', () => {
 		expect(statement.html).toContain('href="/forms/young-contributor-consent"');
 		expect(statement.html).toContain('href="/charter"');
@@ -325,5 +336,28 @@ describe('forms sent to the project', () => {
 			.bind(found!.request.identifier)
 			.run();
 		expect(await deleteExpiredPersonalDetails(database)).toBe(0);
+	});
+});
+
+describe('model court forms', () => {
+	const petition = catalog.find((form) => form.slug === 'petition-for-a-protection-order')!;
+
+	it('gives every cell of a list to fill in a field, its first column too', () => {
+		const labels = petition.fields.map((field) => field.label);
+		expect(labels).toContain('Date, row 1');
+		expect(labels).toContain('Date, row 3');
+		expect(labels).toContain("Child's name, row 2");
+		expect(petition.fields.find((field) => field.label === 'What happened, row 1')?.kind).toBe('long');
+		for (const form of catalog) expect(form.html, form.slug).not.toMatch(/<td><\/td>/);
+	});
+
+	it('keeps the notes for courts off paper and names the forms compared, not the files behind them', () => {
+		for (const form of catalog.filter((entry) => entry.group === 'model')) {
+			const notes = form.html.slice(form.html.indexOf('<section class="form-notes no-print">'));
+			expect(notes, form.slug).toContain('Notes for courts adapting this form');
+			expect(notes, form.slug).not.toMatch(/based_on|<code>|content\/(?:forms|variables)|%%F/);
+		}
+		expect(petition.html).toContain('<h3>Court forms compared</h3>');
+		expect(petition.html).toContain('<a href="/nations/kaw-nation">Kaw Nation, Oklahoma</a>');
 	});
 });

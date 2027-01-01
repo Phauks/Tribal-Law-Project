@@ -114,10 +114,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 265 U.S. 344 (1924). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep265/usrep265344/usrep265344.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1923-166), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Osage County, Oklahoma
+    reason: The opinion gives the county and calls the place Indian country but names no Tribe or its land.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

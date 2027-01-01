@@ -2,11 +2,13 @@ key: federal-register-80-14288
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 4 5 , N o . 9 1 / Thu rsd ay ^ May 8 , 1 9 8 0
+  title: Alaska Native Selections; Implementation of the Alaska Native Claims Settlement Act, 43 CFR Part 2650
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 30600-30605
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 80-14288
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-05-08/pdf/FR-1980-05-08.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1980-05-08/pdf/FR-1980-05-08.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-80-14439
 file:
   storage_key: federal-register/1980/80-14288.pdf
   checksum: dace5a80d49868a1a4eb92c1a84f8cbea0a5c81efd58ad922729fdec853074d4
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- alaska-native-corporations
+- land-withdrawals
+- oil-and-gas
+- enrollment
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 4 5 , N o . 9 1 / Thu rsd ay ^ May 8 , 1 9 8 0, 45 Fed. Reg. 30,600 (May 8, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-08, pages 194-199 of the scan), kept because it is about Indians or tribes (heading: Implementation of the Alaska Native). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Selections; Implementation of the Alaska Native Claims Settlement Act, 43 CFR Part 2650, 45 Fed. Reg. 30,600 (May 8, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-08, pages 194-199 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

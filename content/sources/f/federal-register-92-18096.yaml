@@ -1,0 +1,59 @@
+key: federal-register-92-18096
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Proposed Funding Priorities for Fiscal Years 1993 and 1994 for Rehabilitation Research and Training Centers
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 34021-34026
+  author:
+  - literal: U.S. Department of Education, National Institute on Disability and Rehabilitation Research
+  number: FR Doc. 92-18096
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-07-31/pdf/FR-1992-07-31.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 7
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-07-31/pdf/FR-1992-07-31.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-18063
+- federal-register-92-18077
+file:
+  storage_key: federal-register/1992/92-18096.pdf
+  checksum: 3b6f54b72eb4c526d3c2066fc9b1ded7ddefb5bfcf7ec0f81ccef05b3663a12f
+  media_type: application/pdf
+  bytes: 5759409
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- employment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Proposed Funding Priorities for Fiscal Years 1993 and 1994 for Rehabilitation Research and Training Centers, 57 Fed. Reg. 34,021 (July 31, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-31, pages 175-180 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-07-31 by script; not compared with the printed page

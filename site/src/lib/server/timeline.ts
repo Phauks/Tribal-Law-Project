@@ -39,6 +39,7 @@ import {
 	type NationRecord,
 	type SourceRecord
 } from './content.ts';
+import { isFederallyRecognized } from './recognition-status.ts';
 import { documentHeading, documentHistoryView, nationDocumentHistories, type DocumentHistoryView } from './document-history.ts';
 import { SourceUses, whereInSource, type CitationMark } from './source-uses.ts';
 import { opinionsSourceKey, tribalCourtOpinions } from './tribal-court-opinions.ts';
@@ -51,7 +52,7 @@ import { capitalized } from '#lib/word-forms.ts';
 export const timelineHeading = 'Timeline';
 
 /**
- * Federal laws that apply to every nation, drawn faintly on each nation's
+ * Federal laws that apply to federally recognized nations in general, drawn faintly on each such nation's
  * timeline for context, with the names they are known by. A project choice:
  * the statutes on criminal and civil jurisdiction, self-government, children,
  * gaming and Tribal courts that the legal history essay treats as the
@@ -63,10 +64,12 @@ const caseKinds = new Set(['federal-case', 'state-case', 'territorial-case']);
 /**
  * The opinions collected by script from the Caselaw Access Project and CourtListener
  * (scripts/caselaw/state_court_opinions.py): more than twelve thousand, so the full timeline lists
- * only those that name a nation, and the page stays under the Workers' 25 MiB limit for one file.
+ * only those with a nation as a party, and the page stays under the Workers' 25 MiB limit for one
+ * file. A case that only concerns a nation is on that nation's own timeline.
  */
 const bulkOpinionTopics = new Set(['federal-court-indian-law', 'state-court-indian-law']);
 const bulkOpinion = (source: SourceRecord) => (source.topics ?? []).some((topic) => bulkOpinionTopics.has(topic));
+const hasNationParty = (source: SourceRecord) => (source.nations_in_case?.named ?? []).some((named) => named.role !== 'subject');
 const federalKinds = new Set(['federal-statute', 'executive-order']);
 
 /** A source record's date: YYYY, YYYY-MM or YYYY-MM-DD from its `issued` date parts. */
@@ -96,7 +99,9 @@ export function caseCitation(record: SourceRecord): string {
 	const year = citation.issued?.['date-parts']?.[0]?.[0];
 	const court = courtAbbreviation(citation.authority, { ...citation, 'container-title': reporter });
 	const parenthetical = [typeof court === 'string' ? court : '', year ? String(year) : ''].filter(Boolean).join(' ');
-	return [[citation.volume, reporter, citation.page].filter(Boolean).join(' '), parenthetical ? `(${parenthetical})` : '']
+	// A case in no reporter is cited by its docket number: "No. 19-15671 (9th Cir. 2020)".
+	const docket = !citation.volume && citation.number ? citation.number.trim().replace(/^(?=\d+[-:])/, 'No. ') : '';
+	return [docket || [citation.volume, reporter, citation.page].filter(Boolean).join(' '), parenthetical ? `(${parenthetical})` : '']
 		.filter(Boolean)
 		.join(' ');
 }
@@ -386,7 +391,7 @@ export function nationTimeline(
 	const entries: TimelineEntry[] = nationRecordEntries(record, documentsOf(), mark, '').map((entry) => ({ ...entry, link: entry.link === '' ? pageLink : entry.link, nations: undefined }));
 
 	const records = sourceRecords();
-	const contextSources = Object.keys(contextLaws)
+	const contextSources = (isFederallyRecognized(record) ? Object.keys(contextLaws) : [])
 		.map((key) => records.get(key))
 		.filter((source): source is SourceRecord => !!source && !ownSources.includes(source));
 	for (const source of [...ownSources, ...contextSources]) {
@@ -410,6 +415,8 @@ export function nationTimeline(
 export interface TimelineNation {
 	name: string;
 	states: { code: string; name: string }[];
+	/** Whether the United States recognizes the nation, so the laws for recognized nations in general reach it. */
+	federallyRecognized: boolean;
 }
 
 /** What the full timeline (/nations/timeline) shows. */
@@ -417,6 +424,8 @@ export interface SiteTimeline {
 	entries: TimelineEntry[];
 	opinions: OpinionYear[];
 	nations: Record<string, TimelineNation>;
+	/** The ids of the entries for the laws that apply to federally recognized nations in general. */
+	generalLaws: string[];
 	/** The keys of the source records the entries come from, for the "Sources of the entries" files. */
 	sources: string[];
 }
@@ -467,7 +476,7 @@ export function siteTimeline(): SiteTimeline {
 		const entry = caseKinds.has(source.kind) ? caseEntry(source) : federalKinds.has(source.kind) ? lawEntry(source, false) : undefined;
 		if (!entry) continue;
 		const named = { ...entry, nations: entry.nations?.filter((id) => byIdentifier.has(id)) };
-		if (bulkOpinion(source) && !named.nations?.length) continue;
+		if (bulkOpinion(source) && !(named.nations?.length && hasNationParty(source))) continue;
 		used.add(source.key);
 		if (entry.kind !== 'federal') {
 			entries.push(named);
@@ -493,13 +502,14 @@ export function siteTimeline(): SiteTimeline {
 		const record = byIdentifier.get(id);
 		if (!record) continue;
 		const codes = [...new Set((record.states ?? []).map((fact) => fact.state))].sort();
-		nationsNamed[id] = { name: displayName(record.names.official), states: codes.map((code) => ({ code, name: stateName(code) })) };
+		nationsNamed[id] = { name: displayName(record.names.official), states: codes.map((code) => ({ code, name: stateName(code) })), federallyRecognized: isFederallyRecognized(record) };
 	}
 	if (opinions.length > 0) used.add(opinionsSourceKey);
 	siteCache = {
 		entries: entries.map((entry) => (entry.nations?.length ? entry : { ...entry, nations: undefined })),
 		opinions,
 		nations: nationsNamed,
+		generalLaws: Object.keys(contextLaws).map((key) => `law-${key}`),
 		sources: [...used].filter((key) => sourceRecords().has(key)).sort()
 	};
 	return siteCache;

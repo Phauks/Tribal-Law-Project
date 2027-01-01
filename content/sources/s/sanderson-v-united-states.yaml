@@ -112,13 +112,23 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 210 U.S. 168 (1908). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep210/usrep210168/usrep210168.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1907-115), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
+tribes:
+- cheyenne-and-arapaho-tribes
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Cheyenne Indians
-    reason: More than one of today's nations shares this name (cheyenne-and-arapaho-tribes, cheyenne-nation, cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation, northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-and-arapaho-tribes
+    named_as: Cheyenne Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 170), though which nation of today is meant is likely rather than certain. Named as a defendant in the caption. The report speaks of "a tribe of Cheyenne Indians" and "the Cheyenne tribe" in 1867 in or near Kansas and does not separate Southern from Northern Cheyenne, so both successors are listed. The Kansas location points mainly to the people now in the Cheyenne and Arapaho Tribes.
+  - nation: northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+    named_as: Cheyenne Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 170), though which nation of today is meant is likely rather than certain. Named as a defendant in the caption. The report speaks of "a tribe of Cheyenne Indians" and "the Cheyenne tribe" in 1867 in or near Kansas and does not separate Southern from Northern Cheyenne, so both successors are listed. The Kansas location points mainly to the people now in the Cheyenne and Arapaho Tribes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

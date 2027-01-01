@@ -3,8 +3,9 @@
  * docs/sitemap.md). Trevor asked on Nov. 26, 2026 that it keep itself up to
  * date, so it starts from the same lists search does: every item of every
  * collection in the registry (src/lib/server/collections.ts) and every page
- * search finds (src/lib/server/search-index.ts). A new collection, or a new
- * record in one, is in the sitemap from the next build with no change here.
+ * search finds (src/lib/server/search-index.ts), and the page for each
+ * day a case was argued. A new collection, or a new record in one, is in the
+ * sitemap from the next build with no change here.
  *
  * What is left out:
  *
@@ -33,6 +34,7 @@ import { isPrivatePage } from '../private-pages.ts';
 import { copyPagePath, copyPagePrefix } from '../public-copies.ts';
 import { pageAddressOfFile } from '../page-history.ts';
 import { latestDay, splitPart, type BuiltSitemapIndex, type BuiltSitemapPart, type SitemapEntry } from '../sitemap.ts';
+import { argumentDays } from './case-arguments.ts';
 import { collections } from './collections.ts';
 import { publicCopies, repositoryRoot, sourceFile, sources } from './content.ts';
 import { savedCopyFor } from './markdown.ts';
@@ -124,6 +126,8 @@ function reachedLinks(): string[] {
 		}
 	}
 	for (const entry of searchIndex()) links.push(entry.link);
+	// The page for each day a case was argued, which is part of its case and in no collection of its own.
+	for (const record of sources().values()) for (const day of argumentDays(record)) links.push(day.path);
 	return links;
 }
 
@@ -134,9 +138,10 @@ function filesByPage(days: ReadonlyMap<string, string>): Map<string, string[]> {
 		if (page && file) files.set(page, [...(files.get(page) ?? []), file]);
 	};
 	for (const [file, pages] of pageFiles()) for (const page of pages) add(page, file);
-	for (const [key] of sources()) {
+	for (const [key, record] of sources()) {
 		add(`/cases/${key}`, sourceFile(key));
 		add(`/laws/${key}`, sourceFile(key));
+		for (const day of argumentDays(record)) add(day.path, sourceFile(key));
 	}
 	// Nations, stories and glossary terms (src/lib/page-history.ts), and biographies.
 	for (const file of days.keys()) {

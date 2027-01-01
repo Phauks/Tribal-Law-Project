@@ -2,11 +2,13 @@ key: federal-register-49-3794
 kind: federal-register-notice
 citation:
   type: legislation
-  title: '* 14 F. R. 2060. » 14 F. R. 2071. * 14 F. R. 2061. * 14 F. R. 2062'
+  title: 'Wildlife: Republication of Remaining Fish and Wildlife Service Regulations Under Numbering System Adopted for 1949 Edition'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '14'
   page: 2441-2508
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 49-3794
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1949-05-11/pdf/FR-1949-05-11.pdf
@@ -34,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
+- fisheries
+- graves-and-remains
+- land-withdrawals
+subjects:
+- land
+- culture
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: * 14 F. R. 2060. » 14 F. R. 2071. * 14 F. R. 2061. * 14 F. R. 2062, 14 Fed. Reg. 2441 (May 11, 1949). Cut from the day''s issue on GovInfo (FR-1949-05-11, pages 9-76 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Wildlife: Republication of Remaining Fish and Wildlife Service Regulations Under Numbering System Adopted for 1949 Edition, 14 Fed. Reg. 2441 (May 11, 1949). Cut from the day''s issue on GovInfo (FR-1949-05-11, pages 9-76 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

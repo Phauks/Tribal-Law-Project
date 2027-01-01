@@ -365,14 +365,6 @@ governance:
     document: ninilchik-village-constitution
     version: 2010-text
   note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Cover is dated August 23, 2010 with amendments A-D; the scan has heavy OCR damage and the amendment article heading is unreadable, so the amendment locator is blank.'
-- aspect: branches
-  value: Governing board; executive branch
-  quote: Our NTC Executive Director leads the executive branch of all NTC departments and services
-  source: ninilchik-village-website-tribal-leadership
-  confidence: high
-  verification: read-in-full
-  as_of: '2026-11-23'
-  note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: amendment
   value: Majority of registered voters, with 30% turnout
   quote: majority of the registered voters in an election in which at least thirty (30%) percent of the
@@ -477,16 +469,13 @@ justice_institutions:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Alaska. Applies to the nation''s Indian country
-    within Alaska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Alaska; the criminal section adds that on the Annette Islands the Metlakatla Indian Community may exercise jurisdiction over offenses committed by Indians as Tribes do where state jurisdiction has not been extended. Applies to the nation''s Indian country within Alaska; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Alaska"
-  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

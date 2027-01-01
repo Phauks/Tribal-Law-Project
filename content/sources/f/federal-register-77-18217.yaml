@@ -1,0 +1,62 @@
+key: federal-register-77-18217
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Salmon Fishery, 50 C.F.R. Part 661
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '32250'
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
+  number: FR Doc. 77-18217
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-06-24/pdf/FR-1977-06-24.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 6
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-06-24/pdf/FR-1977-06-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-77-18021
+- federal-register-77-18131
+file:
+  storage_key: federal-register/1977/77-18217.pdf
+  checksum: 0af3563150964583791016177d2cc67ecce54d3e83e3c5770997ac6330995c97
+  media_type: application/pdf
+  bytes: 184938
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- quileute-tribe-of-the-quileute-reservation
+topics:
+- fisheries
+subjects:
+- treaties
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Salmon Fishery, 50 C.F.R. Part 661, 42 Fed. Reg. 32,250 (June 24, 1977). Cut from the day''s issue on GovInfo (FR-1977-06-24, pages 40-40 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-06-24 by script; not compared with the printed page

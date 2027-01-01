@@ -34,9 +34,50 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- oglala-sioux-tribe
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- santee-sioux-nation
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: oglala-sioux-tribe
+    named_as: Pine Ridge Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Rosebud Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Cheyenne River Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+    named_as: Standing Rock Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Lower Brule Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Crow Creek Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: santee-sioux-nation
+    named_as: Santee Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+    named_as: Fort Peck Indian Reservation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +95,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/1349'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d074b_v33_p243.pdf
+  captured: '2026-11-27'

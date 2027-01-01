@@ -214,10 +214,31 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 567 U.S. 182 (2012). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/567bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2011-066), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [government, trust]
+tribes:
+- navajo-nation
+- oglala-sioux-tribe
+- zuni-tribe-of-the-zuni-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: navajo-nation
+    named_as: Ramah Navajo Chapter
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 192). Lead respondent. The Ramah Navajo Chapter is a chapter (local government unit) of the Navajo Nation; the opinion does not explain this and simply counts it among the 'respondent Tribes'. The Navajo Nation as a whole is not named as a party.
+  - nation: oglala-sioux-tribe
+    named_as: 'respondent Tribes (caption: "et al.")'
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 187), though which nation of today is meant is likely rather than certain. The opinion does not name the other respondents. The government''s petition for certiorari in No. 11-551 (stored with the record, ''Parties to the proceeding'') names them: ''Respondents are Ramah Navajo Chapter, the Oglala Sioux Tribe, and the Pueblo of Zuni, as representatives of a certified class of Indian tribes and tribal organizations.'''
+  - nation: zuni-tribe-of-the-zuni-reservation
+    named_as: 'respondent Tribes (caption: "et al.")'
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 187), though which nation of today is meant is likely rather than certain. The opinion does not name the other respondents. The government''s petition for certiorari in No. 11-551 (stored with the record, ''Parties to the proceeding'') names them: ''Respondents are Ramah Navajo Chapter, the Oglala Sioux Tribe, and the Pueblo of Zuni, as representatives of a certified class of Indian tribes and tribal organizations.'''
+  not_linked:
+  - named_as: Cherokee Nation; Shoshone-Paiute Tribes
+    reason: Named only as the parties to the earlier case the Court relied on, Cherokee Nation of Oklahoma v. Leavitt (2005).
+  - named_as: the other Tribes and Tribal organizations in the class
+    reason: The suit was a class action for Tribes that contracted with the Bureau of Indian Affairs; the opinion does not name the members of the class.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

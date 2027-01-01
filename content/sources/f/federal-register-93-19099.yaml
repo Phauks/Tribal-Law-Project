@@ -1,0 +1,61 @@
+key: federal-register-93-19099
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Announcement of Award for Public Housing Police Services Technical Assistance
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '3'
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
+  number: FR Doc. 93-19099
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-08-10/pdf/FR-1993-08-10.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 8
+      - 10
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-08-10/pdf/FR-1993-08-10.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-93-19040
+- federal-register-93-19070
+- federal-register-93-19103
+file:
+  storage_key: federal-register/1993/93-19099.pdf
+  checksum: 81f8659d626e5afe2ab7c8b2aff3d00e168d2d91b52ae518ce3d3da020002b57
+  media_type: application/pdf
+  bytes: 2346297
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- housing
+- law-enforcement
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Announcement of Award for Public Housing Police Services Technical Assistance, 58 Fed. Reg. 3 (Aug. 10, 1993). Cut from the day''s issue on GovInfo (FR-1993-08-10, pages 100-101 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-08-10 by script; not compared with the printed page

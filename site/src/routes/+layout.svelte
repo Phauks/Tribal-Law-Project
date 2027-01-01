@@ -27,6 +27,7 @@
 	import { siteName } from '#lib';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import BackToTop from '#lib/components/BackToTop.svelte';
 	import SiteSidebar from '#lib/components/SiteSidebar.svelte';
 	import SectionBar from '#lib/components/SectionBar.svelte';
 	import PrintDetails from '#lib/components/PrintDetails.svelte';
@@ -105,6 +106,7 @@
 			{@render children()}
 		</main>
 	</div>
+	<BackToTop />
 	<SiteFooter versions={data.versions} />
 	<InlineNotes />
 	<CitationPopup />

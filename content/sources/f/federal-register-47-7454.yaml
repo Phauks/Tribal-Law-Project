@@ -2,11 +2,13 @@ key: federal-register-47-7454
 kind: federal-register-notice
 citation:
   type: legislation
-  title: § 28.3 Loan Board. The fund shall be administered by a Board of three adult enrolled members of the Klamath Tribes. (a) Election. Board members shall be elected by the Klamath General Council
+  title: Klamath Tribes Loan Fund Regulations, 25 C.F.R. Part 28
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '12'
   page: 5427-5429
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 47-7454
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1947-08-09/pdf/FR-1947-08-09.pdf
@@ -36,13 +38,16 @@ jurisdictions:
 - level: federal
 tribes:
 - klamath-tribes
+topics:
+- business-and-loans
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: § 28.3 Loan Board. The fund shall be administered by a Board of three adult enrolled members of the Klamath Tribes. (a) Election. Board members shall be elected by the Klamath General Council, 12 Fed. Reg. 5427 (Aug. 9, 1947). Cut from the day''s issue on GovInfo (FR-1947-08-09, pages 11-13 of the scan), kept because it is about Indians or tribes (heading: enrolled members of the Klamath Tribes.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Klamath Tribes Loan Fund Regulations, 25 C.F.R. Part 28, 12 Fed. Reg. 5427 (Aug. 9, 1947). Cut from the day''s issue on GovInfo (FR-1947-08-09, pages 11-13 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

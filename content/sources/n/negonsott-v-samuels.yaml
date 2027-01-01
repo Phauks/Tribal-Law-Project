@@ -164,10 +164,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 507 U.S. 99 (1993). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep507/usrep507099/usrep507099.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1992-033), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
+    named_as: Kickapoo Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 101). The reservation in Brown County, Kansas, settles which of the three Kickapoo nations is meant.
+  not_linked:
+  - named_as: Potawatomi Indian Tribe
+    reason: A footnote reports a claim that this Tribe opposed the Kansas Act in 1939; the case is not about it (p. 107, n. 4).
+  - named_as: Iowa Tribe of Kansas and Nebraska; Devils Lake Sioux Tribe
+    reason: They filed friend-of-the-court briefs only (p. 100, footnote).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -114,10 +114,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 336 U.S. 342 (1949). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep336/usrep336342/usrep336342.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1948-048), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
+tribes:
+- citizen-potawatomi-nation
+- apache-tribe-of-oklahoma
+- comanche-nation
+- otoe-missouria-tribe-of-indians
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: citizen-potawatomi-nation
+    named_as: Pottawatomie, Apache, Comanche, and Otoe and Missouria Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 344). The oil came from allotments of citizens of these four nations. Page 344, note 3, says that the Potawatomi were of the Citizen Band. The nations were not parties, and the tax was only on the companies' share.
+  - nation: apache-tribe-of-oklahoma
+    named_as: Pottawatomie, Apache, Comanche, and Otoe and Missouria Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 344). The oil came from allotments of citizens of these four nations. Page 344, note 3, says that the Potawatomi were of the Citizen Band. The nations were not parties, and the tax was only on the companies' share.
+  - nation: comanche-nation
+    named_as: Pottawatomie, Apache, Comanche, and Otoe and Missouria Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 344). The oil came from allotments of citizens of these four nations. Page 344, note 3, says that the Potawatomi were of the Citizen Band. The nations were not parties, and the tax was only on the companies' share.
+  - nation: otoe-missouria-tribe-of-indians
+    named_as: Pottawatomie, Apache, Comanche, and Otoe and Missouria Tribes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 344). The oil came from allotments of citizens of these four nations. Page 344, note 3, says that the Potawatomi were of the Citizen Band. The nations were not parties, and the tax was only on the companies' share.
+  not_linked:
+  - named_as: Osages, Kaws, Quapaws and Five Civilized Tribes
+    reason: Named only for Acts of Congress on taxes on their lands; no land of theirs was at issue.
+  - named_as: The Kansas Indians and The New York Indians
+    reason: Titles of earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

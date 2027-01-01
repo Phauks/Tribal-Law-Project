@@ -30,8 +30,10 @@ const builtSitemap = /^\/sitemaps\/built\//;
 // of every copy it serves, which names copies nations chose to hide. Only
 // the Worker reads them, through its ASSETS binding. The parts of the built
 // files too large to serve whole are kept there too, and go out only joined
-// at the file's own address (tools/split-large-files.mjs).
-const privateData = /^\/page-data\/private\//;
+// at the file's own address (tools/split-large-files.mjs). The built data of
+// the case pages and the browsed collections names copies nations may have
+// hidden since too, and their pages leave those out as they are drawn.
+const privateData = /^\/page-data\/(?:private|cases|collections)\//;
 
 /** Files the site filters (src/routes/restricted-files, restrictedFiles). */
 export const filteredFiles = [

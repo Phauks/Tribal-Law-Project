@@ -108,10 +108,15 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 109 U.S. 329 (1883). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep109/usrep109329/usrep109329.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1883-051), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: certain bands of the Sioux
+    reason: The railroads argued over whether Sioux title to north-central Iowa land had ended before 1862. The opinion speaks of "the Sioux" and lists the Mdewakanton, Wahpekute, Wahpeton and Sisseton bands as parties to the 1830 treaty, but never says which of them had held the sections in dispute.
+  - named_as: Sacs and Foxes, Ottawas, Iowas, Ottoes and Missourias
+    reason: Named only as other parties to the 1830 treaty used to find a boundary line.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

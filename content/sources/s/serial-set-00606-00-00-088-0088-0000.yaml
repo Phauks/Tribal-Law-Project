@@ -45,6 +45,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- trade-and-traders
+- liquor
 access:
   open: true
   pull_from:
@@ -64,3 +67,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705115855/https://www.govinfo.gov/app/details/SERIALSET-00606_00_00-088-0088-0000
   captured: '2026-07-05'
+subjects:
+- land
+- government
+tribes:
+- cherokee-nation

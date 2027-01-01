@@ -1,0 +1,58 @@
+key: federal-register-91-18951
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Submission of Proposed Information Collections to OMB
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 37917-37919
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of Administration
+  number: FR Doc. 91-18951
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-08-09/pdf/FR-1991-08-09.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 8
+      - 9
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-08-09/pdf/FR-1991-08-09.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-18947
+file:
+  storage_key: federal-register/1991/91-18951.pdf
+  checksum: 7ec9cfeef25982500f33e58ef2025b1b8f9a8b1af301506f2bfae278e42ffaff
+  media_type: application/pdf
+  bytes: 3326538
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- information-collection
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Submission of Proposed Information Collections to OMB, 56 Fed. Reg. 37,917 (Aug. 9, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-09, pages 107-109 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-08-09 by script; not compared with the printed page

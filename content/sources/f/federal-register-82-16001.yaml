@@ -1,0 +1,57 @@
+key: federal-register-82-16001
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Review of Applications for Housing Assistance and Allocation of Housing Assistance Funds, 24 C.F.R. Part 891
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 24120-24127
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of Assistant Secretary for Housing-Federal Housing Commissioner
+  number: FR Doc. 82-16001
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-06-03/pdf/FR-1982-06-03.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 6
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-06-03/pdf/FR-1982-06-03.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-82-15019
+file:
+  storage_key: federal-register/1982/82-16001.pdf
+  checksum: f49436c0dacd12143bca1c633ca1b5e87f88e20ceaa9778a5871799059bd03c1
+  media_type: application/pdf
+  bytes: 2374916
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Review of Applications for Housing Assistance and Allocation of Housing Assistance Funds, 24 C.F.R. Part 891, 47 Fed. Reg. 24,120 (June 3, 1982). Cut from the day''s issue on GovInfo (FR-1982-06-03, pages 32-39 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-06-03 by script; not compared with the printed page

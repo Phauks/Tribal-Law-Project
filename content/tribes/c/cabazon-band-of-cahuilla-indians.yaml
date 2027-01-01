@@ -10,6 +10,13 @@ names:
     as_of: '2026-01-30'
     locator: 91 Fed. Reg. 4103
     note: Listed in the notice as a previous name.
+  - name: Cabazon Band of Cahuilla Mission Indians of the Cabazon Reservation
+    source: bia-recognized-entities-2005
+    confidence: high
+    verification: bulk-import
+    as_of: '2005-11-25'
+    locator: 70 Fed. Reg. 71194
+    note: An earlier name, printed in the federal lists from 1981 to 2005.
   official_source: bia-recognized-entities-2026
 recognition:
 - type: federal
@@ -215,34 +222,36 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2019-12-27'
     federal_register_citation: 84 FR 71448
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2019-12-27'
     locator: result page 5 (?page=5), row 10
-    note: 'Listed as: "Cabazon Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved);
-      list''s Tribe column: "Cabazon Band of Cahuilla Indians (previously listed as Cabazon Band of Mission
-      Indians, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2019.12.27_cabazon_band_of_mission_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Cabazon Band of Mission Indians Tribal State Gaming Compact" (Deemed Approved); list''s
+      Tribe column: "Cabazon Band of Cahuilla Indians (previously listed as Cabazon Band of Mission Indians,
+      California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2019.12.27_cabazon_band_of_mission_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/12/27/2019-27989/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-california.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). Its letter saying so is dated Dec. 12, 2019. (source compact-ca-cabazon-band-of-cahuilla-indians-2019-12-27)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 84 FR 71448
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2000-05-16'
     locator: result page 5 (?page=5), row 11
-    note: 'Listed as: "Cabazon Band of Mission Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Cabazon Band of Cahuilla Indians (previously listed as Cabazon Band of Mission Indians,
-      California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_cabazon_band_of_cahuilla_mission_indians_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Cabazon Band of Mission Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Cabazon Band of Cahuilla Indians (previously listed as Cabazon Band of Mission Indians, California)".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_cabazon_band_of_cahuilla_mission_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/12/27/2019-27989/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-california.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on May 5, 2000. (source compact-ca-cabazon-band-of-cahuilla-indians-2000-05-16)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -312,8 +321,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

@@ -877,10 +877,27 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Indigo Book citation: Trump v. Barbara, 609 U.S. 719 (2026). Official report: the Court''s preliminary print of volume 609, part 2 (pp. 719-907): https://www.supremecourt.gov/opinions/25pdf/609us2r66_o7kq.pdf. No Native nation or person is a party. The case is listed because it affects Native people: the opinions explain the Citizenship Clause''s exception for children born members of Indian tribes, and the Court reads Elk v. Wilkins, 112 U.S. 94 (1884), as concerning "only members of Indian tribes within the United States" (p. 747 n.5, quoting United States v. Wong Kim Ark, 169 U.S. 649, 682 (1898)). Written by hand from the preliminary print; not in the Supreme Court Database''s 2026_01 release; not yet read by a person.'
-tribes: []
+subjects: [citizenship]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Cherokee Nation
+    reason: Title of a cited case, Cherokee Nation v. Georgia (pp. 803, 880, 882), and an example in the Thomas dissent (p. 839, "Cherokee Nations"). Not a party or subject.
+  - named_as: Navajo Tribe
+    reason: Title of an 1849 treaty in a string citation in the Alito dissent (p. 882).
+  - named_as: Utah Indi
+    reason: The "Utah Indians" (Ute), title of an 1849 treaty in the same string citation (p. 882).
+  - named_as: Apache Nation
+    reason: Title of an 1852 treaty in the same string citation (p. 882).
+  - named_as: Mississippi Band of Choctaw Indians
+    reason: Title of a case cited on the meaning of domicile (p. 862).
+  - named_as: Ysleta del Sur Pueblo
+    reason: Title of a case cited on statutory interpretation (p. 889).
+  - named_as: The Kansas Indians
+    reason: Title of a case cited in the Alito dissent (p. 872).
+  - named_as: Elk v. Wilkins
+    reason: The Court discusses this 1884 case (p. 747 & n. 5) but does not name John Elk's Tribe.
 review:
   status: verified
   by: Claude, by hand from the official report (thread "Add the remaining Supreme Court Native cases")

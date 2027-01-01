@@ -2,11 +2,13 @@ key: federal-register-81-15340
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Community Facility Loans and Development Grants for Community Domestic Water and Waste Disposal Systems
+  title: Community Facility Loans and Development Grants for Community Domestic Water and Waste Disposal Systems, 7 C.F.R. Part 1942
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: '27909'
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 81-15340
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-05-22/pdf/FR-1981-05-22.pdf
@@ -38,13 +40,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- water-and-irrigation
+subjects:
+- jurisdiction
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Community Facility Loans and Development Grants for Community Domestic Water and Waste Disposal Systems, 46 Fed. Reg. 27,909 (May 22, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-22, pages 21-21 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Facility Loans and Development Grants for Community Domestic Water and Waste Disposal Systems, 7 C.F.R. Part 1942, 46 Fed. Reg. 27,909 (May 22, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-22, pages 21-21 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

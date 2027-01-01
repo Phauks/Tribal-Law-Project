@@ -227,10 +227,15 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 438 U.S. 265 (1978). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep438/usrep438265/usrep438265.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1977-147), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: American Indians
+    reason: One of four groups named in the admissions program; no particular nation is named (p. 274).
+  - named_as: Native American Law Students of the University of California at Davis
+    reason: A student group that filed a friend-of-the-court brief; not a nation (p. 270 n.).
 review:
   status: unverified
   by: scripts/caselaw/supreme_court_native_cases.py

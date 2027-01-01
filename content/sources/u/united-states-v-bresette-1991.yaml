@@ -32,9 +32,20 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin
+- fond-du-lac-band
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin
+    named_as: Red Cliff Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 5 times; not yet checked.
+  - nation: fond-du-lac-band
+    named_as: Fond Du Lac Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 4 times; not yet checked.
 jurisdictions:
 - level: federal
 topics:

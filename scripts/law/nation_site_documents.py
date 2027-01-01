@@ -613,7 +613,8 @@ LINK_KINDS = [
     ("ordinance", re.compile(r"\bordinance", re.I)),
     ("code", re.compile(r"\bcodes?\b|\btitle[ _-]*[0-9ivx]+\b|\bchapter[ _-]*[0-9]+|\bch\.?[ _-]*[0-9]+|codified|law[ _-]and[ _-]order", re.I)),
     ("bylaws", re.compile(r"\bby-?\s?laws\b", re.I)),
-    ("charter", re.compile(r"\bcharter\b", re.I)),
+    # Not a loan from the CharterWest Bank, a charter school, or a committee's charter: none is a charter of incorporation.
+    ("charter", re.compile(r"\bcharter\b(?!\W*(west|schools?|bank)\b)(?<!committee.charter)(?<!team.charter)(?<!school.charter)", re.I)),
     ("statute", re.compile(r"\b(act|statute|laws?)\b", re.I)),
 ]
 TEXT_KINDS = [
@@ -678,7 +679,10 @@ def classify_one(path: Path, link_text: str, url: str) -> tuple[str, str, str]:
         why += "; no text layer (scan or unreadable)"
     lines = [" ".join(line.split()) for line in text.splitlines() if len(line.strip()) > 3][:12]
     heading = next((line for line in lines if re.search(r"(?i)constitution|by-?laws|code|ordinance|title|chapter|act|law|charter|rules", line)), "")
-    title = heading[:200] or visible_text(link_text)[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
+    # "HERE" or "PDF" is a link, not a title: the file's own name says more.
+    label = visible_text(link_text)
+    label = "" if GENERIC_LINK_TEXT.match(label.strip()) else label
+    title = heading[:200] or label[:200] or Path(urllib.parse.unquote(urllib.parse.urlparse(url).path)).stem.replace("_", " ")[:200]
     return kind, title, why
 
 

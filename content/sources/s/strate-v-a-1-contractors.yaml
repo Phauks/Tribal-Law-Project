@@ -158,11 +158,17 @@ notes: >-
 tribes:
 - three-affiliated-tribes-of-the-fort-berthold-reservation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: three-affiliated-tribes-of-the-fort-berthold-reservation
     named_as: Three Affiliated Tribes
-    role: subject
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 443). The Tribal Court and Associate Tribal Judge William Strate were defendants below and petitioners here (pp. 438, 444).
+  not_linked:
+  - named_as: Crow Tribe; Blackfeet Tribe; Yakama (Yakima) Nation; Cheyenne River Sioux Tribe; Suquamish Tribe
+    reason: Named only in the Court's discussion of its earlier cases (pp. 445-452).
+  - named_as: Assiniboine and Sioux Tribes of the Fort Peck Reservation; Shakopee Mdewakanton Sioux (Dakota) Community; Yavapai-Apache Nation
+    reason: They filed friend-of-the-court briefs only (p. 441, footnote).
 case_box:
   background: |-
     In November 1990 Gisela Fredericks's car collided with a gravel truck driven by Lyle Stockert for A-1 Contractors on a 6.59-mile stretch of North Dakota highway crossing the Fort Berthold Indian Reservation. The road ran on a right-of-way the United States had granted to the state. Stockert and A-1 Contractors were not members of the Three Affiliated Tribes (Mandan, Hidatsa and Arikara), and Fredericks sued them in the Tribes' court [@strate-v-a-1-contractors, pp. 442-443].

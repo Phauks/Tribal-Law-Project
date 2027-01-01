@@ -2,11 +2,13 @@ key: federal-register-87-28103
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Treatment of Indian Tribes as States; Grants to Indian Tribes for Wellhead Protection and Sole Source Aquifer Demonstration Programs; Proposed Rule ENVIRONMENTAL PROTECTION
+  title: Treatment of Indian Tribes as States; Grants to Indian Tribes for Wellhead Protection and Sole Source Aquifer Demonstration Programs, 40 C.F.R. Part 35
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 46710-46718
+  author:
+  - literal: U.S. Environmental Protection Agency, Office of Water
   number: FR Doc. 87-28103
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-12-09/pdf/FR-1987-12-09.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- appropriations-and-grants
+subjects:
+- government
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Treatment of Indian Tribes as States; Grants to Indian Tribes for Wellhead Protection and Sole Source Aquifer Demonstration Programs; Proposed Rule ENVIRONMENTAL PROTECTION, 52 Fed. Reg. 46,710 (Dec. 9, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-09, pages 130-138 of the scan), kept because it is about Indians or tribes (heading: Treatment of Indian Tribes as States;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Treatment of Indian Tribes as States; Grants to Indian Tribes for Wellhead Protection and Sole Source Aquifer Demonstration Programs, 40 C.F.R. Part 35, 52 Fed. Reg. 46,710 (Dec. 9, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-09, pages 130-138 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

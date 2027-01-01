@@ -116,10 +116,21 @@ topics:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 180 U.S. 271 (1901). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep180/usrep180271/usrep180271.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1900-110), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction]
+tribes:
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- cheyenne-and-arapaho-tribes
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+    named_as: Dull Knife's and Little Wolf's bands of Northern Cheyennes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 271). The Northern Cheyenne, including these two bands, are the Northern Cheyenne Tribe today.
+  - nation: cheyenne-and-arapaho-tribes
+    named_as: Southern Cheyennes and Arapahoe Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 271). The Southern Cheyenne and Arapaho of the reservation at Fort Reno are the Cheyenne and Arapaho Tribes today.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -119,10 +119,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 56 U.S. (15 How. 467) 467 (1854). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep056/usrep056467/usrep056467.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1853-025), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: the Creek nation of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 485), though which nation of today is meant is likely rather than certain. The killing was at the Creek agency in the Creek Nation in Indian Territory. Neither the accused nor the victim was a Creek citizen; the case is about federal jurisdiction over that country.
+  not_linked:
+  - named_as: the Osage Indians
+    reason: Named only to describe a boundary of the Indian country attached to the Arkansas federal district.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

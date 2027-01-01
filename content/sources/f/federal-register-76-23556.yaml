@@ -2,11 +2,13 @@ key: federal-register-76-23556
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'INDIAN AND NATIVE AMERICAN tive allocations by designated prime spon­ PROGRAMS sor: Fiscal Year 1977 Allocations FY-77 Planning A llocations'
+  title: Indian and Native American Programs, Fiscal Year 1977 Allocations
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 34377-34384
+  author:
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 76-23556
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-08-13/pdf/FR-1976-08-13.pdf
@@ -36,13 +38,16 @@ jurisdictions:
 - level: federal
 tribes:
 - metlakatla-indian-community-annette-island-reserve
+topics:
+- appropriations-and-grants
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: INDIAN AND NATIVE AMERICAN tive allocations by designated prime spon­ PROGRAMS sor: Fiscal Year 1977 Allocations FY-77 Planning A llocations, 41 Fed. Reg. 34,377 (Aug. 13, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-13, pages 151-158 of the scan), kept because it is about Indians or tribes (names Indians or tribes 153 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian and Native American Programs, Fiscal Year 1977 Allocations, 41 Fed. Reg. 34,377 (Aug. 13, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-13, pages 151-158 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

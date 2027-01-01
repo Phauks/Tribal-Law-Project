@@ -106,13 +106,58 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 229 U.S. 498 (1913). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep229/usrep229498/usrep229498.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1912-255), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust, treaties]
+tribes:
+- mille-lacs-band
+- minnesota-chippewa-tribe
+- bois-forte-band
+- fond-du-lac-band
+- grand-portage-band
+- leech-lake-band
+- white-earth-band
+- red-lake-band-of-chippewa-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Mille Lac Band of Chippewa Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: mille-lacs-band
+    named_as: Mille Lac Band of Chippewa Indians in the State of Minnesota
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 499). Today the Mille Lacs Band of Ojibwe. The earlier spelling is "Mille Lac".
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
+  - nation: bois-forte-band
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
+  - nation: fond-du-lac-band
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
+  - nation: grand-portage-band
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
+  - nation: leech-lake-band
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
+  - nation: white-earth-band
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Chippewas of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 499), though which nation of today is meant is likely rather than certain. The money was to go to all the Chippewa bands of Minnesota under the 1889 act. The opinion names Mille Lac, White Earth and Red Lake; the other bands are those covered by "all the Chippewas in the State".
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

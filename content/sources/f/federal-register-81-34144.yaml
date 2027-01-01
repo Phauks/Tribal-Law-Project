@@ -1,0 +1,56 @@
+key: federal-register-81-34144
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Privacy Act of 1974; Systems of Records, Table of Contents and Index for the Annual Republication
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 60128-60157
+  author:
+  - literal: U.S. Department of Health and Human Services, Office of the Secretary
+  number: FR Doc. 81-34144
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-12-08/pdf/FR-1981-12-08.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 12
+      - 8
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-12-08/pdf/FR-1981-12-08.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1981/81-34144.pdf
+  checksum: 7f59676665563c6ab0025f340aed54186afff567edd9ca0d9f606c3e3a274810
+  media_type: application/pdf
+  bytes: 1483615
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- agency-organization
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Privacy Act of 1974; Systems of Records, Table of Contents and Index for the Annual Republication, 46 Fed. Reg. 60,128 (Dec. 8, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-08, pages 196-205 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-12-08 by script; not compared with the printed page

@@ -118,10 +118,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 324 U.S. 786 (1945). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep324/usrep324786/usrep324786.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1944-043), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- winnebago-tribe-of-nebraska
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: winnebago-tribe-of-nebraska
+    named_as: Winnebagoes
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 789). The crime was charged at the village of Winnebago, inside the Winnebago Reservation in Nebraska (p. 790). The Tribe was not a party.
+  not_linked:
+  - named_as: Omaha Tribe
+    reason: Not named. The opinion cites 14 Stat. 667, an Omaha treaty, only for the original limits of reservation land in Thurston County.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

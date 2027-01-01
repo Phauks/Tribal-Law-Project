@@ -2,13 +2,13 @@ key: federal-register-80-18110
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Environmental Policy Act; Revised EDA Directive
+  title: Implementing the National Environmental Policy Act; Revised EDA Directive
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 41028-41045
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Commerce, Economic Development Administration
   number: FR Doc. 80-18110
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-06-17/pdf/FR-1980-06-17.pdf
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- historic-preservation
+subjects:
+- environment
+- culture
+- religion
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Policy Act; Revised EDA Directive, 45 Fed. Reg. 41,028 (June 17, 1980). Cut from the day''s issue on GovInfo (FR-1980-06-17, pages 74-91 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Implementing the National Environmental Policy Act; Revised EDA Directive, 45 Fed. Reg. 41,028 (June 17, 1980). Cut from the day''s issue on GovInfo (FR-1980-06-17, pages 74-91 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

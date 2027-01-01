@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2004-12-28'
     listed: '2005-01-27'
     published: '2005-01-27'
   approval:
@@ -53,6 +54,7 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
@@ -60,6 +62,7 @@ versions:
   amends:
   - 2005-original
   dates:
+    approved: '2018-08-09'
     listed: '2018-08-17'
     published: '2018-08-17'
   approval:
@@ -69,7 +72,7 @@ versions:
     locator: 83 Fed. Reg. 41101 (Aug. 17, 2018)
   source: compact-ok-cherokee-nation-2018-08-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.08.17 Cherokee  compact amendment.pdf
     sha256: 65e44ac2c14527caf8adcc86d333fda29bfa8011922a482623aba6e75136f70a

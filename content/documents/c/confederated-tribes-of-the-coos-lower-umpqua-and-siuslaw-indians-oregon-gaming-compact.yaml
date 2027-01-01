@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1995-02-03'
     listed: '1995-02-16'
     published: '1995-02-16'
   approval:
@@ -58,6 +59,7 @@ versions:
   supersedes:
   - 1995-original
   dates:
+    approved: '2003-02-25'
     listed: '2003-03-07'
     published: '2003-03-07'
   approval:
@@ -116,12 +118,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: First amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 2003-replacement
   dates:
+    approved: '2008-02-28'
     listed: '2008-03-17'
     published: '2008-03-17'
   approval:
@@ -131,7 +134,7 @@ versions:
     locator: 73 Fed. Reg. 14267 (Mar. 17, 2008)
   source: compact-or-confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians-2008-03-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508_compliant_2008.03.17_confederated_tribes_of_the_coos,_lower_umpqua_and_siuslaw_indians_tribal_state_gaming_compact.pdf
     sha256: 4c3a7f59ff203c7f689aed3f414f9f4a841cf91c1c2ab2f3485c9d7d97d5a98b
@@ -170,7 +173,7 @@ versions:
       clause (Section 16) is not in the excerpts. The OSP payment methodology moves into a memorandum of understanding
       under the amendment''s terms, which the excerpt says can be amended without amending the Compact.'
 - id: 2019-amendment
-  label: 2019 amendment
+  label: Second amendment (2019)
   event: amendment
   status: in-effect
   amends:
@@ -185,7 +188,7 @@ versions:
     locator: 84 Fed. Reg. 15629 (Apr. 16, 2019)
   source: compact-or-confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians-2019-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2019.04.16 Confederated Tribes of Coos, Lower Umpqua
       and Siuslaw Indians Tribal State Gaming  Compact.pdf
@@ -226,7 +229,7 @@ versions:
       list does not name Section 6 or Section 12 in the text shown, but the excerpt is partial and ends at the access-to-records
       item.'
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Fourth amendment (2021)
   event: amendment
   status: in-effect
   amends:
@@ -241,7 +244,7 @@ versions:
     locator: 86 Fed. Reg. 46867 (Aug. 20, 2021)
   source: compact-or-confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians-2021-08-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508_compliant_2021.07.13_confederated_tribes_of_the_coos_lower_umpqua_siuslaw_indians_tribal_state_gaming_compact.pdf
     sha256: 257397550f2992cb8d221c3a1ed4129f64da9fc87a1957bc2262dccc9c52f443

@@ -597,23 +597,23 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Rules of Civil Procedure
+  title: Title 4, Rules of Civil Procedure
   link: https://fsst-nsn.gov/hubfs/7.-Title-4-Rules-of-Civil-Procedure.pdf?hsLang=en
   source: flandreau-santee-sioux-tribe-of-south-dakota-rules-of-civil-procedure-7d7ba588
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Rules of Evidence
+  title: Title 4B, Rules of Evidence
   link: https://fsst-nsn.gov/hubfs/8.-Title-4B-Rules-of-Evidence.pdf?hsLang=en
   source: flandreau-santee-sioux-tribe-of-south-dakota-rules-of-evidence-7fee4816
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -663,23 +663,24 @@ dispute_resolution:
 gaming:
   compacts:
   - state: SD
-    status: approved
-    approved: '2026-10-21'
+    status: in-effect
     federal_register_citation: 91 FR 66580
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2026-10-21'
     locator: result page 34 (?page=34), row 10
-    note: 'Listed as: "Flandreau Santee Sioux Tribal State Gaming Compact" (Extensions); list''s Tribe
-      column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/media_document/flandreau_compact_508.pdf.
+    note: 'Listed as: "Flandreau Santee Sioux Tribal State Gaming Compact" (Extensions); list''s Tribe column:
+      "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/media_document/flandreau_compact_508.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2026/10/21/2026-21475/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-between-the-flandreau-santee-sioux.
-      The Office of Indian Gaming lists this action under Extensions (extension of compact term). Name
-      matched to roster by spelling variant. Federal Register citation converted from the linked document
-      number through the Federal Register API (source federal-register-api-gaming-notices).'
+      The Office of Indian Gaming lists this action under Extensions (extension of compact term). Name matched
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: It only
+      extends the term of a compact, which needs no approval by the Interior Department (25 C.F.R. § 293.5).
+      (source compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-2026-10-21)'
   - state: SD
     status: approved
-    approved: '2004-12-20'
+    approved: '2004-10-18'
     federal_register_citation: 69 FR 76005
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -689,11 +690,12 @@ gaming:
     note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202004.12.20%20Flandreau%20Santee%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2004/12/20/04-27711/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 18, 2004. (source compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-2004-12-20)'
   - state: SD
     status: approved
-    approved: '2000-03-13'
+    approved: '2000-02-18'
     federal_register_citation: 65 FR 13303
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -702,22 +704,24 @@ gaming:
     locator: result page 34 (?page=34), row 12
     note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.03.13%20Flandreau%20Santee%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact_0.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2000/03/13/00-6009/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2000/03/13/00-6009/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 18, 2000. (source compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-2000-03-13)'
   - state: SD
     status: approved
-    approved: '1990-08-02'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1990-08-02'
     locator: result page 34 (?page=34), row 13
     note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201990.08.02%20Flandreau%20Santee%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.'
+      column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201990.08.02%20Flandreau%20Santee%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The document does not show the day the Interior Department approved it. (source
+      compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-1990-08-02)'
   - state: SD
     status: approved
-    approved: '2011-09-13'
+    approved: '2011-08-31'
     federal_register_citation: 76 FR 56466
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -727,11 +731,11 @@ gaming:
     note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.09.13%20Flandreau%20Santee%20Sioux%20Tribe%20Tribal%20State%20Gaming%20Compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2011/09/13/2011-23389/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 31, 2011. (source compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-2011-09-13)'
   - state: SD
     status: approved
-    approved: '2016-09-21'
     federal_register_citation: 81 FR 64935
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -741,23 +745,24 @@ gaming:
     note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.09.21%20Flandreau%20Santee%20Sioux.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/09/21/2016-22649/indian-gaming-approval-of-a-tribal-state-class-iii-gaming-compact-in-the-state-of-south-dakota.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-2016-09-21)'
   - state: SD
-    status: approved
-    approved: '2016-04-04'
+    status: expired
     federal_register_citation: 81 FR 19236
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2016-04-04'
     locator: result page 34 (?page=34), row 16
-    note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Extensions); list''s
-      Tribe column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.04.04%20%20Flandreau%20Santee%20Sioux%20Ext.pdf.
+    note: 'Listed as: "Flandreau Santee Sioux Tribe Tribal State Gaming Compact" (Extensions); list''s Tribe
+      column: "Flandreau Santee Sioux Tribe of South Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.04.04%20%20Flandreau%20Santee%20Sioux%20Ext.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/04/04/2016-07632/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-flandreau-santee-sioux-tribe-and.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-sd-flandreau-santee-sioux-tribe-of-south-dakota-2016-04-04)'
   - state: SD
     status: approved
     dispute_resolution_summary: Either party may commence an action in federal district court to resolve
@@ -908,7 +913,7 @@ jurisdiction:
   confidence: medium
   verification: read-in-full
   locator: 900 F.2d at 1166-67; S.D. Codified Laws §§ 1-1-12, 1-1-18
-  note: 'Quote is the 1957 assumption text, § 1-1-12, shown because it is still printed in the code. Conclusion that nothing is in force is mine, drawn from Rosebud (1990) plus the statutes; the research did not find any later tribal consent election or any post-1990 South Dakota assumption. Goldberg (2010) fn. 4 reaches the same view. Also cites: south-dakota-codified-laws-1-1-12, south-dakota-codified-laws-1-1-18.'
+  note: 'The 1957 act, § 1-1-12, is still printed in the code. That nothing is in force is an inference from Rosebud (1990) plus the statutes; the research did not find any later tribal consent election or any post-1990 South Dakota assumption. Goldberg (2010) fn. 4 reaches the same view. Also cites: south-dakota-codified-laws-1-1-12, south-dakota-codified-laws-1-1-18.'
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: South Dakota Department of Social Services
@@ -994,6 +999,32 @@ treaties:
   verification: inferred
   locator: p. 781 (Treaty with the Sioux, 1858; Kappler header "June 19, 1858. | 12 Stats., 1031. | Ratified Mar. 9, 1859. | Proclaimed Mar. 31, 1859.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty (no longer displayed) does not name the nation, so no second source names it; the relation rests on the treaty''s text and the history of the nation''s people. Wahpekute among Flandreau ancestors. The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Sioux-Brule, Oglala, Miniconjou, Yanktonai, Hunkpapa, Blackfeet, Cuthead, Two Kettle, Sans Arcs, and Santee-and Arapaho, 1868
+  signed: '1868-04-29'
+  statutes_at_large: 15 Stat. 635
+  kappler:
+    volume: 2
+    page: 998
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-brule-oglala-miniconjou-yanktonai-hunkpapa-blackfeet-cuthead-two-kettle-sans-arcs-and-santee-and-arapaho-1868-0998
+  signatory: Santee band of Sioux
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 998 (Treaty with the Sioux-Brule, Oglala, Miniconjou, Yanktonai, Hunkpapa, Blackfeet, Cuthead, Two Kettle, Sans Arcs, and Santee-and Arapaho, 1868; Kappler header "Apr. 29, 1868. | 15 Stats., 635. | Ratified, Feb. 16, 1869. | Proclaimed, Feb. 24, 1869.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Wapasha, Wakute and others signed for the people then on the Santee Reservation in Nebraska. Flandreau was founded from Santee in 1869, and some families later went back to Minnesota. No person has checked the match.
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Sioux tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: Wabasha, Little Crow, Red Wing, Shakopee and Black Dog (Mdewakanton), "Wappitong" and "Supetong" (Wahpeton), "Sussitong" (Sisseton, with Sleepy Eyes) and "Wappacoota" (Wahpekute). The nations listed are the present homes of those four Dakota divisions, Fort Peck through its Sisseton and Wahpeton people; the match of band to nation is general knowledge. No person has checked the match.'
 memberships:
 - organization: Great Plains Tribal Leaders Health Board
   source: great-plains-tribal-leaders-health-board-member-tribes

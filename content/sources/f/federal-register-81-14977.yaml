@@ -1,0 +1,58 @@
+key: federal-register-81-14977
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Comprehensive Employment and Training Act Regulations; Amendments to Title VII and PSE Base Average Annual Wage Provisions, 20 CFR Parts 676 and 679
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 27440-27468
+  author:
+  - literal: U.S. Department of Labor, Employment and Training Administration
+  number: FR Doc. 81-14977
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-05-19/pdf/FR-1981-05-19.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 5
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-05-19/pdf/FR-1981-05-19.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-81-14915
+file:
+  storage_key: federal-register/1981/81-14977.pdf
+  checksum: ac5e3d241a6633ed328cdc4836cd583aeaefc6b1249440732b38dc62a63059aa
+  media_type: application/pdf
+  bytes: 1378645
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Comprehensive Employment and Training Act Regulations; Amendments to Title VII and PSE Base Average Annual Wage Provisions, 20 CFR Parts 676 and 679, 46 Fed. Reg. 27,440 (May 19, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-19, pages 124-132 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-05-19 by script; not compared with the printed page

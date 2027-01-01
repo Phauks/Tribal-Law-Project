@@ -19,6 +19,7 @@ versions:
   event: original
   status: expired
   dates:
+    approved: '2000-06-26'
     listed: '2000-07-06'
     published: '2000-07-06'
     ended: '2025-12-31'
@@ -65,12 +66,12 @@ versions:
     ended: '2025-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-augustine-band-of-cahuilla-indians-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_augustine_band_of_cahuilla_indians_tribal_state_gaming_compact.pdf
     sha256: c043f71eca7ce617a1a0a3369d93d1866e53f043b36583c0abacfd9c461532d1
@@ -85,7 +86,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: expired
   amends:
@@ -96,12 +97,12 @@ versions:
     ended: '2025-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28198
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ca-augustine-band-of-cahuilla-indians-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.22_augustine_band_of_cahuilla_indians_tribal_state_gaming_compact.pdf
     sha256: 95fea86702abe363dc81a11a60e116fa7e1189dd6c5452ca2e3cffdf02413399
@@ -116,7 +117,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-extension
-  label: 2025 extension
+  label: Third extension (2025)
   event: extension
   status: expired
   amends:
@@ -127,12 +128,12 @@ versions:
     ended: '2025-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2025-02848
     locator: 90 Fed. Reg. 9973 (Feb. 20, 2025)
   source: compact-ca-augustine-band-of-cahuilla-indians-2025-02-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2025.02.20_augustine_band_of_cahuilla_indians_tribal_state_compact_third_amendment).pdf
     sha256: f42c13f1fd6bfa4ec6f354d29784db28391130f537c0bdd211499a18def4b105

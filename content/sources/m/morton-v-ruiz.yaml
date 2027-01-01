@@ -389,10 +389,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 415 U.S. 199 (1974). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep415/usrep415199/usrep415199.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1973-056), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government, trust]
+tribes:
+- tohono-oodham-nation-of-arizona
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: tohono-oodham-nation-of-arizona
+    named_as: Papago Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 202). Papago is the older name for the Tohono O'odham. The case was brought by a married couple. The Nation was not a party.
+  not_linked:
+  - named_as: Turtle Mountain Reservation and Osage
+    reason: Mentioned only in testimony about who receives federal services (pp. 213, 227 n. 22).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

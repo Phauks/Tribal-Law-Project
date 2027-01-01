@@ -2,11 +2,13 @@ key: federal-register-69-946
 kind: federal-register-notice
 citation:
   type: legislation
-  title: SAN CARLOS INDIAN RESERVATION, ARIZ. Order for Restoration of Surface Rights in Certain Lands Whereas, pursuant to the provisions
+  title: Order for Restoration of Surface Rights in Certain Lands, San Carlos Indian Reservation, Ariz.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '34'
   page: '1195'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 69-946
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1969-01-24/pdf/FR-1969-01-24.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1969-01-24/pdf/FR-1969-01-24.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-69-948
 file:
   storage_key: federal-register/1969/69-946.pdf
   checksum: 4fea0e7f5d029d2fb740297801e83f59985f6453b3943476e4b361cc2d29544a
@@ -39,13 +39,18 @@ jurisdictions:
 tribes:
 - san-carlos-apache-tribe-of-the-san-carlos-reservation
 - apache-tribe-of-oklahoma
+topics:
+- reservations
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: SAN CARLOS INDIAN RESERVATION, ARIZ. Order for Restoration of Surface Rights in Certain Lands Whereas, pursuant to the provisions, 34 Fed. Reg. 1195 (Jan. 24, 1969). Cut from the day''s issue on GovInfo (FR-1969-01-24, pages 89-89 of the scan), kept because it is about Indians or tribes (heading: SAN CARLOS INDIAN RESERVATION,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Order for Restoration of Surface Rights in Certain Lands, San Carlos Indian Reservation, Ariz., 34 Fed. Reg. 1195 (Jan. 24, 1969). Cut from the day''s issue on GovInfo (FR-1969-01-24, pages 89-89 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

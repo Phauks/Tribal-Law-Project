@@ -2,13 +2,13 @@ key: federal-register-56-2345
 kind: federal-register-notice
 citation:
   type: legislation
-  title: NewM exico PARTIALLY REVOKING DEPARTMENTAL ORDER OF SEPT. 1 , 1 9 3 9 , WHICH PLACED LANDS UNDER JUR ISD IC TIO N OF COMMISSIONER OF INDIAN AFFAIRS FOR USE OF NAVAJO
+  title: Partially Revoking Departmental Order of September 1, 1939, Which Placed Lands Under Jurisdiction of Commissioner of Indian Affairs for Use of Navajo Indians, New Mexico
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '21'
   page: '1940'
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 56-2345
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1956-03-29/pdf/FR-1956-03-29.pdf
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+topics:
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NewM exico PARTIALLY REVOKING DEPARTMENTAL ORDER OF SEPT. 1 , 1 9 3 9 , WHICH PLACED LANDS UNDER JUR ISD IC TIO N OF COMMISSIONER OF INDIAN AFFAIRS FOR USE OF NAVAJO, 21 Fed. Reg. 1940 (Mar. 29, 1956). Cut from the day''s issue on GovInfo (FR-1956-03-29, pages 12-12 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (commissionerofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Partially Revoking Departmental Order of September 1, 1939, Which Placed Lands Under Jurisdiction of Commissioner of Indian Affairs for Use of Navajo Indians, New Mexico, 21 Fed. Reg. 1940 (Mar. 29, 1956). Cut from the day''s issue on GovInfo (FR-1956-03-29, pages 12-12 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -109,10 +109,52 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 242 U.S. 434 (1917). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep242/usrep242434/usrep242434.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1916-211), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- pokagon-band-of-potawatomi-indians
+- citizen-potawatomi-nation
+- prairie-band-potawatomi-nation
+- forest-county-potawatomi-community
+- hannahville-indian-community
+- nottawaseppi-huron-band-of-the-potawatomi
+- match-e-be-nash-she-wish-band-of-pottawatomi
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pokagon-band-of-potawatomi-indians
+    named_as: Pokagon Band of Pottawatomie Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 435). They sued on behalf of the band and its members.
+  - nation: citizen-potawatomi-nation
+    named_as: Pottawatomie Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 437), though which nation of today is meant is likely rather than certain. The claim rested on the title of the whole historical Potawatomi Nation; its people are in several nations today, listed here with the Pokagon Band above. The opinion says all but the Pokagon Band moved west of the Mississippi.
+  - nation: prairie-band-potawatomi-nation
+    named_as: Pottawatomie Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 437), though which nation of today is meant is likely rather than certain. The claim rested on the title of the whole historical Potawatomi Nation; its people are in several nations today, listed here with the Pokagon Band above. The opinion says all but the Pokagon Band moved west of the Mississippi.
+  - nation: forest-county-potawatomi-community
+    named_as: Pottawatomie Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 437), though which nation of today is meant is likely rather than certain. The claim rested on the title of the whole historical Potawatomi Nation; its people are in several nations today, listed here with the Pokagon Band above. The opinion says all but the Pokagon Band moved west of the Mississippi.
+  - nation: hannahville-indian-community
+    named_as: Pottawatomie Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 437), though which nation of today is meant is likely rather than certain. The claim rested on the title of the whole historical Potawatomi Nation; its people are in several nations today, listed here with the Pokagon Band above. The opinion says all but the Pokagon Band moved west of the Mississippi.
+  - nation: nottawaseppi-huron-band-of-the-potawatomi
+    named_as: Pottawatomie Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 437), though which nation of today is meant is likely rather than certain. The claim rested on the title of the whole historical Potawatomi Nation; its people are in several nations today, listed here with the Pokagon Band above. The opinion says all but the Pokagon Band moved west of the Mississippi.
+  - nation: match-e-be-nash-she-wish-band-of-pottawatomi
+    named_as: Pottawatomie Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 437), though which nation of today is meant is likely rather than certain. The claim rested on the title of the whole historical Potawatomi Nation; its people are in several nations today, listed here with the Pokagon Band above. The opinion says all but the Pokagon Band moved west of the Mississippi.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

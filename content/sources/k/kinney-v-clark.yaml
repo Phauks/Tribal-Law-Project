@@ -118,10 +118,37 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 43 U.S. (2 How. 76) 76 (1844). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep043/usrep043076/usrep043076.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1844-027), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- cherokee-nation
+- eastern-band-of-cherokee-indians
+- united-keetoowah-band-of-cherokee-indians-in-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 107). The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band.
+  - nation: eastern-band-of-cherokee-indians
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 107). The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band.
+  - nation: united-keetoowah-band-of-cherokee-indians-in-oklahoma
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 107). The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band.
+  - nation: the-chickasaw-nation
+    named_as: the Chickasaws
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 120). The Chickasaw Nation while it still lived east of the Mississippi.
+  not_linked:
+  - named_as: the Six Nations
+    reason: Named only in the list of documents, for the 1768 treaty of Fort Stanwix (p. 87).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

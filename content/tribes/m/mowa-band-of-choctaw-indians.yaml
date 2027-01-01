@@ -141,6 +141,15 @@ census_areas:
   locator: AIANNHCE 9240, GEOID 9240R
   note: Census class code D4; AIANNHR = S (state). Census gives only the area name; the group was matched
     by name comparison with the state-recognized helper list.
+population:
+- count: 7699
+  kind: citizens
+  source: hud-indian-housing-block-grant-fy2025-final-allocation
+  confidence: medium
+  verification: bulk-import
+  as_of: '2025'
+  locator: HUD office section Chicago, row 'MOWA Band of Choctaw Indians', PDF page 4, Enrollment column
+  note: Enrollment figure used in the FY 2025 Indian Housing Block Grant formula (as reported to HUD), not a count published by the nation.
 contacts:
 - kind: website
   value: https://mowachoctawindians.com

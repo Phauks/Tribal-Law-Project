@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- health
+- appropriations
 access:
   open: true
   pull_from:
@@ -62,3 +64,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705134758/https://www.govinfo.gov/app/details/SERIALSET-07242_00_00-020-1524-0000
   captured: '2026-07-05'
+tribes:
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- jicarilla-apache-nation
+- hoopa-valley-tribe

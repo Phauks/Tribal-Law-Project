@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- removal
+- appropriations
+- census-and-population
 access:
   open: true
   pull_from:
@@ -62,3 +65,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705134708/https://www.govinfo.gov/app/details/SERIALSET-00291_00_00-016-0229-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma

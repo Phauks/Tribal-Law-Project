@@ -1,0 +1,56 @@
+key: federal-register-89-25396
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Issuance of Decisions and Orders, Week of June 26 Through June 30, 1989
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 43854-43858
+  author:
+  - literal: U.S. Department of Energy, Office of Hearings and Appeals
+  number: FR Doc. 89-25396
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-10-27/pdf/FR-1989-10-27.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 10
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-10-27/pdf/FR-1989-10-27.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1989/89-25396.pdf
+  checksum: 2c7a32bd3e24f4f1039694adc0ac8d2e98a73a183536b29879f678faf72456d6
+  media_type: application/pdf
+  bytes: 1387211
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- oil-and-gas
+- claims
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Issuance of Decisions and Orders, Week of June 26 Through June 30, 1989, 54 Fed. Reg. 43,854 (Oct. 27, 1989). Cut from the day''s issue on GovInfo (FR-1989-10-27, pages 70-74 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-10-27 by script; not compared with the printed page

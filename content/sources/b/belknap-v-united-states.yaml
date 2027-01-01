@@ -108,10 +108,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 150 U.S. 588 (1893). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep150/usrep150588/usrep150588.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1893-068), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [government]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Indians of the Tule River Agency, California
+    reason: Named only as the post where Belknap served as the federal agent; the case is about his salary.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

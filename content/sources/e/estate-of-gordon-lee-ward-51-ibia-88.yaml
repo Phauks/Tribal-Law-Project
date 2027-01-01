@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- three-affiliated-tribes-of-the-fort-berthold-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: three-affiliated-tribes-of-the-fort-berthold-reservation
+    named_as: Three Affiliated Tribes
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 access:
   open: true
   pull_from:

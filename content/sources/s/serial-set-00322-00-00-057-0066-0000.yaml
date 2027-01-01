@@ -43,6 +43,7 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
 access:
   open: true
   pull_from:
@@ -62,3 +63,5 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705185127/https://www.govinfo.gov/app/details/SERIALSET-00322_00_00-057-0066-0000
   captured: '2026-07-05'
+subjects:
+- land

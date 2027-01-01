@@ -113,10 +113,15 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 145 U.S. 535 (1892). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep145/usrep145535/usrep145535.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1891-257), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Great and Little Osage tribes
+    reason: Discussed only in describing Leavenworth, Lawrence & Galveston Railroad v. United States, 92 U.S. 733.
+  - named_as: '"certain Indian tribes" in Buttz v. Northern Pacific Railroad'
+    reason: Mentioned only in describing that earlier case.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

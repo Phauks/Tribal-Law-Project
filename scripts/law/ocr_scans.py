@@ -26,7 +26,7 @@ Steps:
 
 Usage:
   python3 scripts/law/ocr_scans.py request --name 2026-12-04 [--scan-only] [--serial-set-pages research/serial-set/pages-for-ocr.csv]
-                                           [--rough-texts research/reviews/2026-12-04-text-quality.csv] [--shards 40]
+                                           [--rough-texts research/reviews/2026-12-04-text-quality.csv] [--signature-pages 2] [--shards 40]
   python3 scripts/law/ocr_scans.py rerun --name 2026-12-04-rerun --request R1 [--request R2] --readings DIR [--readings DIR2]
   python3 scripts/law/ocr_scans.py read --request research/ocr-requests/2026-12-04.json --shard 3 --out readings [--workers 4]
   python3 scripts/law/ocr_scans.py write --request research/ocr-requests/2026-12-04.json --readings DIR [--dry-run]
@@ -133,6 +133,29 @@ def rough_pages(path: str, rows: dict, share: float, spaced: float = 1.0) -> lis
     return found
 
 
+def signature_pages(rows: dict, marks: int) -> list[dict]:
+    """The pages of served scan texts that hold signers (signature_page()), as replace-pages work: with marks, only the
+    pages with that many of them."""
+    import mirror_captures
+    import ocr_vote
+    s3, bucket = mirror_captures.client(), mirror_captures.bucket_name()
+
+    def pages_of(row: dict) -> dict | None:
+        text = s3.get_object(Bucket=bucket, Key=row["key"])["Body"].read().decode("utf-8", errors="replace")
+        pages = [number for number, page in enumerate(text.split("\f"), 1)
+                 if (ocr_vote.signers(page)[0] >= marks if marks else signature_page(page))]
+        if not pages:
+            return None
+        pdf = rows[row["derived_from"]]
+        return {"key": pdf["key"], "sha256": pdf["sha256"], "bytes": int(pdf["bytes"]), "work": "replace-pages", "pages": pages,
+                "text": row["key"], "weight": len(pages) + int(pdf["bytes"]) // 5_000_000}
+
+    wanted = [row for row in rows.values() if row["media_type"] == "text/plain" and row["derived_from"].lower().endswith(".pdf")
+              and row["derived_from"] in rows and not re.match(r"federal-register/19|treaties/", row["key"])]
+    with concurrent.futures.ThreadPoolExecutor(16) as pool:
+        return [scan for scan in pool.map(pages_of, wanted) if scan]
+
+
 def request(args: argparse.Namespace) -> None:
     rows = {row["key"]: row for row in capture_index.read_rows()}
     texts = {row["derived_from"]: row["key"] for row in rows.values() if row["derived_from"] and row["media_type"] == "text/plain"}
@@ -157,6 +180,8 @@ def request(args: argparse.Namespace) -> None:
                           "pages": sorted(pages), "text": texts.get(key, ""), "weight": len(pages) + int(row["bytes"]) // 5_000_000})
     if args.rough_texts:
         scans += rough_pages(args.rough_texts, rows, args.rough_share, args.spaced_share)
+    if args.signature_pages is not None:
+        scans += signature_pages(rows, args.signature_pages)
     save(args.name, scans, args.shards)
 
 
@@ -216,6 +241,7 @@ def read_one(args: tuple) -> tuple[int, dict]:
     with tempfile.TemporaryDirectory() as folder:
         layer = ocr_vote.layer_reading(Path(pdf), page)
         result = ocr_vote.read_page(Path(pdf), page, Path(folder), layer)
+    del result["readings"]  # three times the text, and the page can be read again
     result["changes"] = len(result["changes"])
     result["unsettled"] = len(result["unsettled"])
     return page, result
@@ -261,6 +287,13 @@ def read(args: argparse.Namespace) -> None:
 
 # write ---------------------------------------------------------------------------------------------------------------
 
+def signature_page(page: str) -> bool:
+    """Whether a page holds signers' marks, or several names in small capitals misread."""
+    import ocr_vote
+    marks, uneven = ocr_vote.signers(page)
+    return marks >= 2 or uneven >= 6
+
+
 def good_words(text: str) -> int:
     """Words of four or more letters that are common English words: a count gibberish cannot pad, as it pads the count
     of words checked ("ona", "ais" and "ans" from a misread table are all in the word list)."""
@@ -286,6 +319,14 @@ def better(reading: dict, served: str | None = None) -> bool:
         return words >= 0.9 * layer_words and share <= layer_share + 0.02
     if layer_words and layer_share >= 0.4 and share < 0.15:
         return True
+    if served is not None and signature_page(served):
+        # Signers' names are in capitals or in no word list, so the misread share cannot see them ("Mepicine WEAseL" for
+        # "Medicine Weasel"): the new reading is taken when the rest of the page is as good and its capitals are no worse.
+        import ocr_vote
+        (marks, uneven), (new_marks, new_uneven) = ocr_vote.signers(served), ocr_vote.signers(reading["text"])
+        if share <= layer_share + 0.01 and new_marks >= 0.8 * marks and new_uneven <= uneven and (
+                good_words(reading["text"].lower()) >= 0.9 * good_words(served.lower())):  # in any case: "[seal.]" and "[SEAL.]" are one
+            return True
     if served is not None:
         from word_check import spaced_share
         if spaced_share(served) >= 0.10 and spaced_share(reading["text"]) < 0.05:
@@ -302,6 +343,7 @@ def clean(text: str) -> str:
 
 def write(args: argparse.Namespace) -> None:
     import mirror_captures
+    import ocr_vote
     import scan_texts
     from word_check import misread
     plan = json.loads(Path(args.request).read_text(encoding="utf-8"))
@@ -312,6 +354,7 @@ def write(args: argparse.Namespace) -> None:
     today = dt.date.today().isoformat()
     log_rows, counts = [], collections.Counter()
     measure = collections.Counter()
+    moved: dict[str, str] = {}
     for scan in plan["scans"]:
         path = Path(args.readings) / file_name(scan["key"])
         if not path.exists():
@@ -380,7 +423,8 @@ def write(args: argparse.Namespace) -> None:
             log_rows.append([scan["key"], number, "replaced" if keep else "kept the served text", reading["words"], reading["misread"],
                              was_words, was_bad])
             if keep and served_pages is not None and number <= len(served_pages):
-                served_pages[number - 1] = reading["text"]
+                served_pages[number - 1], lost = ocr_vote.with_lost_signers(reading["text"], served_page)
+                counts["signers put back"] += len(lost)
                 replaced.append(number)
             elif keep:
                 replaced.append(number)
@@ -388,7 +432,7 @@ def write(args: argparse.Namespace) -> None:
         counts["pages kept"] += len(pages) - len(replaced)
         if not replaced or args.dry_run:
             continue
-        text = clean("\f".join(served_pages))
+        text = ocr_vote.with_nations_names(clean("\f".join(served_pages)))
         data = text.encode("utf-8")
         digest = hashlib.sha256(data).hexdigest()
         # The mended text goes to a new key, and the index row moves to it. The site serves a bucket file only while it
@@ -403,9 +447,11 @@ def write(args: argparse.Namespace) -> None:
         note = f"; {len(replaced)} pages re-read by our OCR (tesseract and PaddleOCR, voted with the text layer) by {TOOL}, {today}"
         row.update({"key": new_key, "bytes": str(len(data)), "sha256": digest, "obtained": row["obtained"].split("; ")[0] + note})
         by_key[new_key] = row
+        moved[text_key] = new_key
         counts["texts updated"] += 1
     if not args.dry_run:
         capture_index.write_rows(rows)
+        capture_index.carry_holds(moved)
     log = REPO / "research" / "ocr" / f"{plan['name']}-pages.csv"
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("w", newline="", encoding="utf-8") as handle:
@@ -428,6 +474,7 @@ def main() -> None:
     one.add_argument("--rough-texts", help="text_quality.py output: the rough texts taken from served scans, read again page by page")
     one.add_argument("--rough-share", type=float, default=0.05, help="share of misread words that makes a text, and a page, rough")
     one.add_argument("--spaced-share", type=float, default=1.0, help="share of spaced-out single letters that makes a text, and a page, rough")
+    one.add_argument("--signature-pages", type=int, metavar="MARKS", help="pages with signers: with at least this many marks, or 0 for these and pages with misread small capitals")
     one.add_argument("--page-counts", help="JSON list of [key, pages] for the scan-only PDFs, to weigh the shards")
     again = sub.add_parser("rerun")
     again.add_argument("--name", required=True)

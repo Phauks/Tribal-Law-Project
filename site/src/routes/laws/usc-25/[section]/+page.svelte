@@ -15,6 +15,7 @@
 	its impact, where the site cites it) follows.
 -->
 <script lang="ts">
+	import CitingCases from '#lib/components/CitingCases.svelte';
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import ImpactAccounts from '#lib/components/ImpactAccounts.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
@@ -30,6 +31,7 @@
 	const kept = $derived(data.kept ?? []);
 	const essays = $derived(kept.flatMap((record) => record.essays));
 	const nations = $derived(kept.flatMap((record) => record.nations));
+	const related = $derived(essays.length + nations.length + (data.citingCases?.total ?? 0));
 	const sources = $derived(kept.flatMap((record) => record.sources));
 	const longDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 </script>
@@ -81,8 +83,8 @@
 		<ImpactAccounts accounts={record.accounts} />
 	{/each}
 
-	{#if essays.length + nations.length > 0}
-		<Collapsible heading="On this site" identifier="on-this-site" count={essays.length + nations.length}>
+	{#if related > 0}
+		<Collapsible heading="On this site" identifier="on-this-site" count={related}>
 			<dl class="summary-list">
 				{#if nations.length > 0}
 					<div>
@@ -94,6 +96,7 @@
 						</dd>
 					</div>
 				{/if}
+				{#if data.citingCases}<CitingCases citing={data.citingCases} />{/if}
 				{#if essays.length > 0}
 					<div>
 						<dt>Essays</dt>

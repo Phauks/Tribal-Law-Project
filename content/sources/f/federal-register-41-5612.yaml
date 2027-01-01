@@ -2,11 +2,13 @@ key: federal-register-41-5612
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Part 276— Licensed I ndian Traders Part 276 is amended by adding thereto § 276.26 to read as follows: 1 276.26 Infectious plants. Traders shall not introduce into, sell, or spread'
+  title: Licensed Indian Traders, 25 C.F.R. Part 276
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '6'
   page: '3981'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 41-5612
   URL: https://www.govinfo.gov/content/pkg/FR-1941-08-09/pdf/FR-1941-08-09.pdf
   issued:
@@ -35,13 +37,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 276— Licensed I ndian Traders Part 276 is amended by adding thereto § 276.26 to read as follows: 1 276.26 Infectious plants. Traders shall not introduce into, sell, or spread, 6 Fed. Reg. 3981 (Aug. 9, 1941). Cut from the day''s issue on GovInfo (FR-1941-08-09, pages 5-5 of the scan), kept because it is about Indians or tribes (heading: within Indian reservations any plant,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Licensed Indian Traders, 25 C.F.R. Part 276, 6 Fed. Reg. 3981 (Aug. 9, 1941). Cut from the day''s issue on GovInfo (FR-1941-08-09, pages 5-5 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

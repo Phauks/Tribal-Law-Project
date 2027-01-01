@@ -1,0 +1,57 @@
+key: federal-register-93-5246
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Information Relating to Bowhead Whales; U.S. Implementation of Bowhead Whale Strike Quota for 1993
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 12939-12941
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
+  number: FR Doc. 93-5246
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-03-08/pdf/FR-1993-03-08.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 3
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-03-08/pdf/FR-1993-03-08.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1993/93-5246.pdf
+  checksum: cdacc06af622fc2911e30b58006ee108f96fba2ea6a7e68aeb59c4b22cc81610
+  media_type: application/pdf
+  bytes: 3295625
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- hunting-and-wildlife
+subjects:
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Relating to Bowhead Whales; U.S. Implementation of Bowhead Whale Strike Quota for 1993, 58 Fed. Reg. 12,939 (Mar. 8, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-08, pages 49-51 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-03-08 by script; not compared with the printed page

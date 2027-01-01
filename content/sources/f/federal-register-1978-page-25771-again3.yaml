@@ -1,0 +1,65 @@
+key: federal-register-1978-page-25771-again3
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Claims Commission Meeting Agenda
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '25771'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-06-14/pdf/FR-1978-06-14.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 6
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-06-14/pdf/FR-1978-06-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-16433
+file:
+  storage_key: federal-register/1978/page-25771-again3.pdf
+  checksum: 1fb6411d26df74df070187773f5c3afe843e9f51bc511d4226a07abc58e107c7
+  media_type: application/pdf
+  bytes: 263812
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hannahville-indian-community
+- saginaw-chippewa-indian-tribe-of-michigan
+- seminole-tribe-of-florida
+- the-seminole-nation-of-oklahoma
+- ottawa-tribe-of-oklahoma
+- fort-mojave-indian-tribe
+- yankton-sioux-tribe-of-south-dakota
+topics:
+- claims
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Claims Commission Meeting Agenda, 43 Fed. Reg. 25,771 (June 14, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-14, pages 119-119 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-06-14 by script; not compared with the printed page

@@ -333,15 +333,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 584 U.S. 554 (2018). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/584bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2017-064), the Legal Information Institute''s text of the slip opinion and the Court''s bound volume; not yet read by a person.'
+subjects: [sovereign-immunity, land]
 tribes:
 - upper-skagit-indian-tribe
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named:
   - nation: upper-skagit-indian-tribe
     named_as: Upper Skagit Indian Tribe
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 554).
+  not_linked:
+  - named_as: Confederated Tribes and Bands of the Yakama Nation
+    reason: Named only as a party to the 1992 case, County of Yakima v. Confederated Tribes and Bands of Yakima Nation, whose meaning was argued.
+  - named_as: Cayuga Nation; Fond du Lac Band of Lake Superior Chippewa; other Tribes
+    reason: They filed friend-of-the-court briefs (p. 555); the case is not about them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

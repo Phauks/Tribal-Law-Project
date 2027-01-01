@@ -114,10 +114,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 170 U.S. 588 (1898). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep170/usrep170588/usrep170588.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-143), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
+tribes:
+- kiowa-tribe
+- comanche-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: kiowa-tribe
+    named_as: Kiowa and Comanche Indian reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 588). Not parties. The taxed cattle grazed on their reservation under leases from them. The opinion does not name the Apache Tribe of Oklahoma, which shared the reservation.
+  - nation: comanche-nation
+    named_as: Kiowa and Comanche Indian reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 588). Not parties. The taxed cattle grazed on their reservation under leases from them. The opinion does not name the Apache Tribe of Oklahoma, which shared the reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

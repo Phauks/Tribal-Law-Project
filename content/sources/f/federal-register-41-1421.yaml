@@ -2,7 +2,7 @@ key: federal-register-41-1421
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Proclaiming Certain Lands inN evada To Be an Indian Reservation
+  title: Proclaiming Certain Lands in Nevada To Be an Indian Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '6'
@@ -23,8 +23,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1941-02-28/pdf/FR-1941-02-28.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-41-1438
 file:
   storage_key: federal-register/1941/41-1421.pdf
   checksum: c3ddb2b2f710c773c57e84ac90b5cdf1528af62adb8bef6af37cbf2a58e2fb8c
@@ -37,13 +35,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- te-moak-tribe-of-western-shoshone-indians-of-nevada
+topics:
+- reservations
+- land-withdrawals
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Proclaiming Certain Lands inN evada To Be an Indian Reservation, 6 Fed. Reg. 1203 (Feb. 28, 1941). Cut from the day''s issue on GovInfo (FR-1941-02-28, pages 17-18 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (officeofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proclaiming Certain Lands in Nevada To Be an Indian Reservation, 6 Fed. Reg. 1203 (Feb. 28, 1941). Cut from the day''s issue on GovInfo (FR-1941-02-28, pages 17-18 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

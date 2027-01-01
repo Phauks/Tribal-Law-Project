@@ -114,10 +114,32 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 55 U.S. (14 How. 513) 513 (1853). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep055/usrep055513/usrep055513.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1852-048), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- sac-and-fox-nation
+- sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+- sac-and-fox-tribe-of-the-mississippi-in-iowa
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sac-and-fox-nation
+    named_as: the Sac and Fox Indians; the Sacs and Foxes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 522). The Sac and Fox (Sauk and Meskwaki) before their moves west and south; their people are today in three Sac and Fox nations.
+  - nation: sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+    named_as: the Sac and Fox Indians; the Sacs and Foxes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 522). The Sac and Fox (Sauk and Meskwaki) before their moves west and south; their people are today in three Sac and Fox nations.
+  - nation: sac-and-fox-tribe-of-the-mississippi-in-iowa
+    named_as: the Sac and Fox Indians; the Sacs and Foxes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 522). The Sac and Fox (Sauk and Meskwaki) before their moves west and south; their people are today in three Sac and Fox nations.
+  not_linked:
+  - named_as: the Osages
+    reason: Named only as the example of the 1808 Osage treaty, to show how later treaties treated earlier land grants (p. 523).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

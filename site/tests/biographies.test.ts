@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { biographies, biographyPage, checked, peopleInCase, peopleOfNation, signersOfTreaty, treatySigning, type BiographyRecord } from '#lib/server/biographies.ts';
+import { biographies, biographyKeys, biographyPage, biographyPageOrMoved, checked, peopleInCase, peopleOfNation, signersOfTreaty, treatySigning, type BiographyRecord } from '#lib/server/biographies.ts';
 import { courtPage } from '#lib/server/supreme-court-pages.ts';
 
 describe('Biographies of Native people', () => {
@@ -37,6 +37,14 @@ describe('Biographies of Native people', () => {
 			for (const event of page.events) expect(event.citations.length, `${person.key}: ${event.when}`).toBeGreaterThan(0);
 			for (const item of page.cases) expect(item.citations.length, `${person.key}: ${item.key}`).toBeGreaterThan(0);
 		}
+	});
+
+	it('sends the old address of a corrected or merged page to the page', () => {
+		expect(biographyKeys()).toContain('w-auk-a-shing-guah');
+		expect(biographyPageOrMoved('w-auk-a-shing-guah')).toEqual({ movedTo: '/biographies/wauk-a-shing-guah' });
+		expect(biographyPageOrMoved('richard-ville')).toEqual({ movedTo: '/biographies/john-b-richardville' });
+		expect(biographyPageOrMoved('crow-dog')).toMatchObject({ name: 'Crow Dog' });
+		expect(biographyPageOrMoved('no-such-person')).toBeNull();
 	});
 
 	it("links each treaty Little Robe signed to its page and the copy of its text", () => {
@@ -116,6 +124,12 @@ describe('Biographies of Native people', () => {
 		const directory = parris.sources.find((source) => source.key === 'biographical-directory-of-the-united-states-congress');
 		expect(directory?.html).toContain('Biographical Directory of the United States Congress');
 		expect(biographyPage('william-clark')!.lead).toContain('Governor of the Missouri Territory');
+	});
+
+	it('tells people of one name apart in their pages’ titles', () => {
+		const names = biographies().map((person) => biographyPage(person.key)!.pageName);
+		expect(new Set(names).size).toBe(names.length);
+		expect(biographyPage('crow-dog')!.pageName).toBe(biographyPage('crow-dog')!.name);
 	});
 
 	it('marks a page that holds only treaty signings as a stub, and no other', () => {

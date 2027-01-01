@@ -2,11 +2,13 @@ key: federal-register-88-19624
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Grants for State and Community Programs on Aging; and Grants to Indian Tribes and Organizations Serving Older Native Hawaiians for Supportive and Nutrition Services; Final Rules
+  title: Grants for State and Community Programs on Aging; Grants to Indian Tribes and Organizations Serving Older Native Hawaiians, 45 C.F.R. Parts 1321, 1326 and 1328
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 33756-33779
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration on Aging
   number: FR Doc. 88-19624
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-08-31/pdf/FR-1988-08-31.pdf
@@ -36,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- tribal-government
+- health
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Grants for State and Community Programs on Aging; and Grants to Indian Tribes and Organizations Serving Older Native Hawaiians for Supportive and Nutrition Services; Final Rules, 53 Fed. Reg. 33,756 (Aug. 31, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-31, pages 332-355 of the scan), kept because it is about Indians or tribes (heading: Programs on Aging; and Grants to Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Grants for State and Community Programs on Aging; Grants to Indian Tribes and Organizations Serving Older Native Hawaiians, 45 C.F.R. Parts 1321, 1326 and 1328, 53 Fed. Reg. 33,756 (Aug. 31, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-31, pages 332-355 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

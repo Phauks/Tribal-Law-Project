@@ -1,0 +1,59 @@
+key: federal-register-79-9858
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Atomic Safety and Licensing Board, Conference
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '19558'
+  number: FR Doc. 79-9858
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-04-03/pdf/FR-1979-04-03.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 4
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-04-03/pdf/FR-1979-04-03.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-10220
+- federal-register-79-10290
+- federal-register-79-8774-1979-04-03
+file:
+  storage_key: federal-register/1979/79-9858.pdf
+  checksum: 25d72a820891daea9da70f11cf262bba142d8007126a544d6d9f1bdf5b1ee25c
+  media_type: application/pdf
+  bytes: 277872
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- upper-skagit-indian-tribe
+- sauk-suiattle-indian-tribe
+- swinomish-indian-tribal-community
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Atomic Safety and Licensing Board, Conference, 44 Fed. Reg. 19,558 (Apr. 3, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-03, pages 200-200 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-04-03 by script; not compared with the printed page

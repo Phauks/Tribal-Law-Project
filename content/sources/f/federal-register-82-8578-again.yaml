@@ -2,11 +2,13 @@ key: federal-register-82-8578-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: F -1 4 9 3 Ò -M J Alaska Native Claims Selection; Publication
+  title: Alaska Native Claims Selection; Publication
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 13591-13594
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 82-8578
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-03-31/pdf/FR-1982-03-31.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1982-03-31/pdf/FR-1982-03-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-82-8579
-- federal-register-82-8668
 file:
   storage_key: federal-register/1982/82-8578-again.pdf
   checksum: d1546aa9acfa80fd9246141069d5ac9e15f63759499b875e63a7f283116bb62f
@@ -39,13 +40,17 @@ jurisdictions:
 - level: federal
 tribes:
 - native-village-of-selawik
+topics:
+- alaska-native-corporations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: F -1 4 9 3 Ò -M J Alaska Native Claims Selection; Publication, 47 Fed. Reg. 13,591 (Mar. 31, 1982). Cut from the day''s issue on GovInfo (FR-1982-03-31, pages 123-126 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Claims Selection;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selection; Publication, 47 Fed. Reg. 13,591 (Mar. 31, 1982). Cut from the day''s issue on GovInfo (FR-1982-03-31, pages 123-126 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- paiute-indian-tribe-of-utah
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: paiute-indian-tribe-of-utah
+    named_as: Paiute Indian Tribe of Utah
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 access:
   open: true
   pull_from:

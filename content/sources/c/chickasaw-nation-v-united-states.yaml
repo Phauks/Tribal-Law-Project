@@ -106,13 +106,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 326 U.S. 217 (1945). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep326/usrep326217/usrep326217.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1945-007), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 217). The Nation was the petitioner.
   not_linked:
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
+  - named_as: Seminole Nation
+    reason: Named only in the title of an earlier case.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

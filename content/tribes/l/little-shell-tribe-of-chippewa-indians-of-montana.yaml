@@ -418,17 +418,17 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: LS Code of Conduct
+  title: Little Shell Tribal Code of Conduct
   link: https://montanalittleshelltribe.org/wp-content/uploads/2024/02/LS-Code-of-Conduct-12.7.23.pdf
   source: little-shell-tribe-of-chippewa-indians-of-montana-ls-code-of-conduct-a41ec711
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 jurisdiction:
 - topic: indian-child-welfare-act
   value: designated-agent-listed
@@ -452,13 +452,40 @@ jurisdiction:
   locator: Mont. Legis. Servs. Div. memo p. 1; Mont. Code Ann. § 2-1-301
   note: 'Secondary source (legislative staff). Statutory text names only Flathead in § 2-1-301. Little Shell has no reservation in the roster data. Turtle Mountain (ND-based) has MT presence only. Fort Peck: a state court allowed divorce under a 1938 tribal enactment (State ex rel. Iron Bear v. Dist. Ct., 162 Mont. 335, 512 P.2d 1292 (1973)); that is tribal consent in a domestic-relations setting, not Public Law 280; the research read only the opening. Also cites: montana-code-annotated-2-1-301.'
 - topic: public-law-280
-  value: optional-state
+  value: not-assumed
   detail: Montana law lets any other tribe request state jurisdiction by resolution to the governor, who must proclaim it within 60 days, but only after the tribe's own approval and the consent of each affected county commission. (Mont. Code Ann. § 2-1-302.)
   source: montana-code-annotated-2-1-301
   confidence: high
   verification: read-in-full
   locator: Mont. Code Ann. § 2-1-302(1)-(2); § 2-1-303
   note: Procedure only; the research found no proclamation under it for any other tribe. Under § 2-1-303 the State assumes jurisdiction 60 days after the proclamation. Enacted as 1963 Mont. Laws ch. 81 (section history lines).
+treaties:
+- title: Treaty with the Chippewa-Red Lake and Pembina Bands, 1863
+  signed: '1863-10-02'
+  statutes_at_large: 13 Stat. 667
+  kappler:
+    volume: 2
+    page: 853
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-chippewa-red-lake-and-pembina-bands-1863-0853
+  signatory: Pembina band of Chippewas
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 853 (Treaty with the Chippewa-Red Lake and Pembina Bands, 1863; Kappler header "Oct. 2, 1863.| 13 Stats., 667.| Ratified Mar. 1, 1864.| Proclaimed May 5, 1864.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Red Bear and Little Shell signed as chiefs of Pembina. Congress shared the Pembina judgment money of 1982 among the Turtle Mountain Band, the Little Shell people of Montana, the Chippewa Cree of Rocky Boy's and the Minnesota Chippewa Tribe (Pembina families at White Earth). No person has checked the match.
+- title: Treaty with the Chippewa - Red Lake and Pembina Bands, 1864
+  signed: '1864-04-12'
+  statutes_at_large: 13 Stat. 689
+  kappler:
+    volume: 2
+    page: 861
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-chippewa-red-lake-and-pembina-bands-1864-0861
+  signatory: Pembina band of Chippewa Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 861 (Treaty with the Chippewa - Red Lake and Pembina Bands, 1864; Kappler header "Apr. 12, 1864. | 13 Stat., 689. | Ratified Apr. 21, 1864. | Proclaimed Apr. 25, 1864.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Red Bear signed as principal Pembina chief. The nations are those Congress named for the Pembina judgment money in 1982. No person has checked the match.
 memberships:
 - organization: Rocky Mountain Tribal Leaders Council
   source: rocky-mountain-tribal-leaders-council-who-we-are

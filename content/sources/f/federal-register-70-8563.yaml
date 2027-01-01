@@ -2,13 +2,13 @@ key: federal-register-70-8563
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Office b f the Secretary INDIAN TRIBES PERFORMING LAW AND ORDER FUNCTIONS Notice of Determination
+  title: Indian Tribes Performing Law and Order Functions, Notice of Determination
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '35'
   page: '10917'
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 70-8563
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1970-07-07/pdf/FR-1970-07-07.pdf
@@ -37,16 +37,22 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- eastern-band-of-cherokee-indians
 - metlakatla-indian-community-annette-island-reserve
+- eastern-band-of-cherokee-indians
 - standing-rock-sioux-tribe-of-north-and-south-dakota
+topics:
+- law-enforcement
+- tribal-government
+subjects:
+- jurisdiction
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Office b f the Secretary INDIAN TRIBES PERFORMING LAW AND ORDER FUNCTIONS Notice of Determination, 35 Fed. Reg. 10,917 (July 7, 1970). Cut from the day''s issue on GovInfo (FR-1970-07-07, pages 33-33 of the scan), kept because it is about Indians or tribes (heading: INDIAN TRIBES PERFORMING LAW). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Tribes Performing Law and Order Functions, Notice of Determination, 35 Fed. Reg. 10,917 (July 7, 1970). Cut from the day''s issue on GovInfo (FR-1970-07-07, pages 33-33 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

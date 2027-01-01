@@ -109,10 +109,36 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 466 U.S. 144 (1984). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep466/usrep466144/usrep466144.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1983-065), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, trust]
+tribes:
+- fort-mojave-indian-tribe
+- chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- quechan-tribe-of-the-fort-yuma-indian-reservation
+- cocopah-tribe-of-arizona
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mojave Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 144). Allowed to intervene as a party by the 1983 decision that this decree carries out. The decree enlarges the water right of its reservation.
+  - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+    named_as: Chemehuevi Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 144). Allowed to intervene as a party by the 1983 decision that this decree carries out. The decree does not change the amount for its reservation.
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Tribes
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 144). Allowed to intervene as a party by the 1983 decision that this decree carries out. The decree restates the rights of its reservation (p. 145).
+  - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+    named_as: Quechan Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 144). Allowed to intervene as a party by the 1983 decision that this decree carries out. The decree does not change the amount for its reservation.
+  - nation: cocopah-tribe-of-arizona
+    named_as: Cocopah Indian Tribe
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 144). Allowed to intervene as a party by the 1983 decision that this decree carries out. The decree enlarges the water right of its reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

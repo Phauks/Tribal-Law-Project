@@ -2,7 +2,7 @@ key: federal-register-93-5002
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Fee Rates
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
@@ -24,9 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1993-03-05/pdf/FR-1993-03-05.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-93-5011
-- federal-register-93-5117
 file:
   storage_key: federal-register/1993/93-5002.pdf
   checksum: e6a0e3ce60543f0d8708229db8d6f09a3165d821b596603beb1b471a89a82ce3
@@ -39,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- gaming
+subjects:
+- gaming
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 58 Fed. Reg. 1 (Mar. 5, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-05, pages 75-75 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (nationalindiangamingcommission). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fee Rates, 58 Fed. Reg. 1 (Mar. 5, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-05, pages 75-75 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

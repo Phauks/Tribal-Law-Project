@@ -33,7 +33,10 @@ const day = 86_400;
 export const edgeCacheRules = [
 	// Item pages the Worker draws from data built with the site (decision
 	// record 0058): the same for every reader until the next deploy.
-	{ pattern: /^\/(?:cases|laws|biographies|presidents)\/[^/]+(?:\/__data\.json)?$/, seconds: day, tags: ['record-pages'], statuses: [200] },
+	{ pattern: /^\/(?:laws|biographies|presidents)\/[^/]+(?:\/__data\.json)?$/, seconds: day, tags: ['record-pages'], statuses: [200] },
+	// A case's page also lists the Tribal court opinions that cite it, less
+	// those a nation hid (src/routes/cases/[id]/+page.server.ts), so a nation's new choice purges it.
+	{ pattern: /^\/cases\/[^/]+(?:\/__data\.json)?$/, seconds: day, tags: ['record-pages', 'nation-restrictions'], statuses: [200] },
 	{ pattern: /^\/supreme-court\/(?:justices|presidents)\/[^/]+(?:\/__data\.json)?$/, seconds: day, tags: ['record-pages'], statuses: [200] },
 	{ pattern: /^\/supreme-court\/(?!justices$|presidents$|portraits$)[^/]+(?:\/__data\.json)?$/, seconds: day, tags: ['record-pages'], statuses: [200] },
 	{ pattern: /^\/supreme-court\/portraits\/[^/]+$/, seconds: 30 * day, tags: ['record-pages'], statuses: [200] },

@@ -1,0 +1,64 @@
+key: federal-register-92-8829
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Intent To Prepare an Environmental Impact Statement on a Proposed Well Site, Broward County, Florida
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: '13374'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management; Bureau of Indian Affairs
+  number: FR Doc. 92-8829
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-04-16/pdf/FR-1992-04-16.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 4
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-04-16/pdf/FR-1992-04-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-7954
+- federal-register-92-8807
+file:
+  storage_key: federal-register/1992/92-8829.pdf
+  checksum: 5ae9731a29f542c362563cd3856f42f0748204a30f1583bd0b911fd8b4604482
+  media_type: application/pdf
+  bytes: 1177931
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- miccosukee-tribe-of-indians
+topics:
+- oil-and-gas
+- environmental-review
+subjects:
+- environment
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Intent To Prepare an Environmental Impact Statement on a Proposed Well Site, Broward County, Florida, 57 Fed. Reg. 13,374 (Apr. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-16, pages 118-118 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-04-16 by script; not compared with the printed page

@@ -12,6 +12,21 @@ names:
     note: 'History page: ''“S’Klallam” derives from “nuxsklai’yem,” the original Salish language name
       for the S’Klallam people meaning “strong people.”'' Tag clm (Klallam) assigned by researcher.'
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Jamestown Band of Clallam Indians of Washington
+    source: bia-recognized-entities-1985
+    confidence: high
+    verification: bulk-import
+    as_of: '1985-02-13'
+    locator: 50 Fed. Reg. 6056
+    note: An earlier name, printed in the federal lists from 1981 to 1985.
+  - name: Jamestown Klallam Tribe of Washington
+    source: bia-recognized-entities-1996
+    confidence: high
+    verification: bulk-import
+    as_of: '1996-11-13'
+    locator: 61 Fed. Reg. 58212
+    note: An earlier name, printed in the federal lists from 1986 to 1996.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -561,14 +576,14 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Title 19 Rules of Courts
+  title: Title 19, Rules of Court
   link: https://jamestowntribe.org/wp-content/uploads/2018/05/Title_19_Rules_of_Courts_2_25_15.pdf
   source: jamestown-sklallam-tribe-title-19-rules-of-courts-70de4db4
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (42 titles and ordinances on the nation's website)
   link: https://jamestowntribe.org/tribal-documents/
@@ -711,114 +726,123 @@ gaming:
   compacts:
   - state: WA
     status: approved
-    approved: '1993-05-03'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-05-03'
     locator: result page 38 (?page=38), row 18
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.05.03_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.05.03_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The document does not show the day the Interior Department approved it. (source
+      compact-wa-jamestown-sklallam-tribe-1993-05-03)'
   - state: WA
     status: approved
-    approved: '1995-03-22'
+    approved: '1995-03-10'
     federal_register_citation: 60 FR 15194
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-03-22'
     locator: result page 38 (?page=38), row 19
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.03.22%20Jamestown%20S%27Klallam%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/03/22/95-6968/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.03.22%20Jamestown%20S%27Klallam%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1995/03/22/95-6968/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 10, 1995. (source compact-wa-jamestown-sklallam-tribe-1995-03-22)'
   - state: WA
     status: approved
-    approved: '1999-01-28'
+    approved: '1999-01-14'
     federal_register_citation: 64 FR 4459
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-01-28'
     locator: result page 38 (?page=38), row 20
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.01.28%20Jamestown%20S%27Klallam%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/01/28/99-1935/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.01.28%20Jamestown%20S%27Klallam%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1999/01/28/99-1935/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 14, 1999. (source compact-wa-jamestown-sklallam-tribe-1999-01-28)'
   - state: WA
     status: approved
-    approved: '2015-06-04'
+    approved: '2015-05-29'
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2015-06-04'
     locator: result page 38 (?page=38), row 21
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Jamestown%20S%27Klallam%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Jamestown%20S%27Klallam%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13712/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 29, 2015. (source compact-wa-jamestown-sklallam-tribe-2015-06-04)'
   - state: WA
     status: approved
-    approved: '2007-05-31'
+    approved: '2007-05-17'
     federal_register_citation: 72 FR 30392
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-05-31'
     locator: result page 38 (?page=38), row 22
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202007.05.31%20Jamestown%20S%27Klallam%20Tribe%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202007.05.31%20Jamestown%20S%27Klallam%20Tribe%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/05/31/E7-10397/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 17, 2007. (source compact-wa-jamestown-sklallam-tribe-2007-05-31)'
   - state: WA
     status: approved
-    approved: '2017-10-20'
+    approved: '2017-09-22'
     federal_register_citation: 82 FR 48846
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2017-10-20'
     locator: result page 38 (?page=38), row 23
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2017.10.20_jamestown_s%27kallam_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2017.10.20_jamestown_s%27kallam_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2017/10/20/2017-22852/indian-gaming-approval-of-an-amendment-to-a-tribal-state-class-iii-gaming-compact-in-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 22, 2017. (source compact-wa-jamestown-sklallam-tribe-2017-10-20)'
   - state: WA
     status: approved
-    approved: '2021-12-28'
+    approved: '2021-12-22'
     federal_register_citation: 86 FR 73800
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2021-12-28'
     locator: result page 38 (?page=38), row 24
-    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.12.28_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Jamestown S''Klallam Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.12.28_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/12/28/2021-28214/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-washington.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 22, 2021. (source compact-wa-jamestown-sklallam-tribe-2021-12-28)'
   - state: WA
     status: approved
-    approved: '2023-09-25'
+    approved: '2023-09-18'
     federal_register_citation: 88 FR 66500
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2023-09-25'
     locator: result page 38 (?page=38), row 25
-    note: 'Listed as: "Jamestown S''Klallam Tribes Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.09.27_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Jamestown S''Klallam Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Jamestown S''Klallam Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.09.27_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/09/27/2023-20969/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-between-jamestown-sklallam.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Sept. 18, 2023. (source compact-wa-jamestown-sklallam-tribe-2023-09-25)'
   - state: WA
     status: approved
+    approved: '2017-09-22'
     dispute_resolution_summary: Disputes start with written notice and a meet-and-confer within 20 business
       days; if unresolved, the parties may by agreement use formal mediation, may by mutual agreement
       use arbitration, and a party dissatisfied with mediation may seek judicial resolution.

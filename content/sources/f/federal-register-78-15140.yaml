@@ -1,0 +1,57 @@
+key: federal-register-78-15140
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Urban Homesteading Program, 24 C.F.R. Part 590
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 23689-23699
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Community Planning and Development
+  number: FR Doc. 78-15140
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-05-31/pdf/FR-1978-05-31.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 5
+      - 31
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-05-31/pdf/FR-1978-05-31.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-15057
+file:
+  storage_key: federal-register/1978/78-15140.pdf
+  checksum: 643a58b0d30e9cd78200a689a8d8f428a0042f74813e5d35673cf9b9e3f95973
+  media_type: application/pdf
+  bytes: 2796701
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Urban Homesteading Program, 24 C.F.R. Part 590, 43 Fed. Reg. 23,689 (May 31, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-31, pages 155-165 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-05-31 by script; not compared with the printed page

@@ -114,13 +114,32 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 330 U.S. 169 (1947). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep330/usrep330169/usrep330169.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1946-054), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 172). The petitioners were the bands of the 1868 treaty suing together. Those bands are now in the three federally recognized Ute nations; the opinion does not list them.
+  - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 172). The petitioners were the bands of the 1868 treaty suing together. Those bands are now in the three federally recognized Ute nations; the opinion does not list them.
+  - nation: ute-mountain-ute-tribe
+    named_as: Confederated Bands of Ute Indians
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 172). The petitioners were the bands of the 1868 treaty suing together. Those bands are now in the three federally recognized Ute nations; the opinion does not list them.
   not_linked:
-  - named_as: Confederated Bands of Ute Indians
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Sioux Tribe
+    reason: Named only in discussing Sioux Tribe v. United States, 316 U.S. 317.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

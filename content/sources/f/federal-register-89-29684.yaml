@@ -1,0 +1,66 @@
+key: federal-register-89-29684
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Feed Grain Donations for the Three Affiliated Tribes, Fort Berthold Indian Reservation in North Dakota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '54'
+  page: 52431-52432
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
+  number: FR Doc. 89-29684
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1989-12-21/pdf/FR-1989-12-21.pdf
+  issued:
+    date-parts:
+    - - 1989
+      - 12
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-21/pdf/FR-1989-12-21.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-89-29491
+- federal-register-89-29536
+- federal-register-89-29577
+- federal-register-89-29660
+- federal-register-89-29685
+file:
+  storage_key: federal-register/1989/89-29684.pdf
+  checksum: 6a5e81afb69a6b9217f51e6c4d8606c3101f3aceeffaabdcf1c1113938b5db80
+  media_type: application/pdf
+  bytes: 428878
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- three-affiliated-tribes-of-the-fort-berthold-reservation
+topics:
+- appropriations-and-grants
+- grazing
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Feed Grain Donations for the Three Affiliated Tribes, Fort Berthold Indian Reservation in North Dakota, 54 Fed. Reg. 52,431 (Dec. 21, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-21, pages 109-110 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1989-12-21 by script; not compared with the printed page

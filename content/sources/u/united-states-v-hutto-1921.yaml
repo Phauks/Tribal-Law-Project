@@ -112,10 +112,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 256 U.S. 524 (1921). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep256/usrep256524/usrep256524.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1920-080), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, trust, land]
+tribes:
+- tonkawa-tribe-of-indians-of-oklahoma
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: tonkawa-tribe-of-indians-of-oklahoma
+    named_as: Tonkawa Tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 525).
+  not_linked:
+  - named_as: Ponca Reservation
+    reason: Named only as the agency place where the Tonkawa farmer worked; no Ponca person, land or government is at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

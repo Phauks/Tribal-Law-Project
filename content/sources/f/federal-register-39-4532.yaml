@@ -2,11 +2,13 @@ key: federal-register-39-4532
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Regulations Governing Contributions
+  title: Regulations Governing Disbursement of Pro-Rata Shares of the Judgment Fund of the Shoshone Tribe of the Wind River Reservation, Wyoming, 25 C.F.R. Part 223
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '4'
   page: 4792-4797
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 39-4532
   URL: https://www.govinfo.gov/content/pkg/FR-1939-12-08/pdf/FR-1939-12-08.pdf
   issued:
@@ -23,7 +25,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1939-12-08/pdf/FR-1939-12-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-39-4533
-- federal-register-39-4538
 file:
   storage_key: federal-register/1939/39-4532.pdf
   checksum: 3e65e4f24b6710cdfd731f6be24aca61fb9d20790923b41a7732139682f30b50
@@ -36,13 +37,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- northern-arapaho-tribe-of-the-wind-river-reservation
+topics:
+- judgment-funds
+subjects:
+- trust
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Regulations Governing Contributions, 4 Fed. Reg. 4792 (Dec. 8, 1939). Cut from the day''s issue on GovInfo (FR-1939-12-08, pages 2-7 of the scan), kept because it is about Indians or tribes (names Indians or tribes 40 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Regulations Governing Disbursement of Pro-Rata Shares of the Judgment Fund of the Shoshone Tribe of the Wind River Reservation, Wyoming, 25 C.F.R. Part 223, 4 Fed. Reg. 4792 (Dec. 8, 1939). Cut from the day''s issue on GovInfo (FR-1939-12-08, pages 2-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

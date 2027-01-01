@@ -4,6 +4,7 @@
  * Register documents, other federal documents, tribal court opinions by
  * nation, and nations' documents by the first letter of the nation's name.
  */
+import { escapeHtml } from '../escape-html.ts';
 import { fileSize } from '../file-size.ts';
 import { displayName, stateName } from '../nation-labels.ts';
 import {
@@ -178,9 +179,12 @@ const folderLists: Record<string, string> = {
 	'executive-orders': 'executive-orders',
 	'presidential-documents': 'executive-orders',
 	treaties: 'treaties',
+	'colonial-and-confederate-treaties': 'treaties',
+	'ratified-treaty-originals': 'treaties',
 	'code-of-federal-regulations': 'code-of-federal-regulations',
 	'recognition-lists': 'recognition-lists',
 	'indian-affairs-manual': 'indian-affairs-manual',
+	'interior-tribal-consultations': 'interior-tribal-consultations',
 	'indian-health-manual': 'indian-health-manual',
 	'attorney-general-opinions': 'attorney-general-opinions',
 	'commissioner-reports': 'commissioner-reports',
@@ -191,7 +195,9 @@ const folderLists: Record<string, string> = {
 	gaming: 'gaming-compacts',
 	'approved-nation-laws': 'approved-nation-laws',
 	'historic-nation-laws': 'historic-nation-laws',
-	'historic-maps': 'historic-maps'
+	'historic-maps': 'historic-maps',
+	'reform-and-policy-records': 'reform-and-policy-records',
+	'older-books-and-records': 'older-books-and-records'
 };
 
 /** The lists that are not one nation's, in page order: federal documents, then state material. */
@@ -230,6 +236,7 @@ const fixedGroups: Record<string, string> = {
 	treaties: 'Treaties',
 	'recognition-lists': 'Lists of federally recognized nations',
 	'indian-affairs-manual': 'Indian Affairs Manual',
+	'interior-tribal-consultations': 'Interior Department consultations with Native nations',
 	'indian-health-manual': 'Indian Health Manual',
 	'attorney-general-opinions': 'Attorney General opinions',
 	'commissioner-reports': 'Commissioner of Indian Affairs annual reports',
@@ -241,6 +248,8 @@ const fixedGroups: Record<string, string> = {
 	'approved-nation-laws': 'Nations’ laws approved by federal agencies',
 	'historic-nation-laws': 'Nations’ historic laws',
 	'historic-maps': 'Historic maps',
+	'reform-and-policy-records': 'Reform and policy records, 1869 to 1945',
+	'older-books-and-records': 'Older books and papers on Indian affairs, 1728 to 1937',
 	'other-federal': 'Other federal documents',
 	// Published state and territorial court opinions (decision record 0060).
 	'state-court-opinions': 'State court opinions',
@@ -352,7 +361,8 @@ function groupOf(copy: PublicCopy, names: Map<string, string>): string {
 	if (copy.topic === 'nigc') return 'gaming-commission';
 	if (copy.topic === 'acknowledgment') return 'acknowledgment';
 	if (copy.topic === 'repatriation-notices') return repatriationGroup(copy);
-	if (copy.topic === 'congress') return congressGroup(copy);
+	// The Internet Archive's scans of committee documents join the same lists (scripts/law/internet_archive_volumes.py).
+	if (copy.topic === 'congress' || copy.topic === 'congressional-committees') return congressGroup(copy);
 	if (copy.topic === 'crs') return 'congressional-research-service';
 	if (copy.topic === 'solicitor-opinions') return 'solicitor-opinions';
 	if (copy.topic === 'oversight-reports') return 'oversight-reports';
@@ -513,7 +523,9 @@ function detailShards(): Map<string, Record<string, CopyDetails>> {
  * title: the name is left out when it is the title, so Fletcher v. Peck reads "10 U.S. 87 (1810)."
  * A web address in the citation stays as text, since the page links the original already.
  */
-function citationOf(record: SourceRecord | undefined, texts: Map<string, string>, title: string): Partial<CopyDetails> {
+export function citationOf(record: SourceRecord | undefined, texts: Map<string, string>, title: string): Partial<CopyDetails> {
+	// A section of a state's code is cited by the year of the code, as on the section's own page. The record's date is that of its last amendment.
+	if (record?.state_law?.citation) return { citation: `${escapeHtml(record.state_law.citation).replace(/\.$/, '')}.`, isCase: false };
 	const text = record ? texts.get(record.key) : undefined;
 	if (!record || !text) return {};
 	const name = record.citation.title ?? '';

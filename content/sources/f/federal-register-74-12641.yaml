@@ -2,11 +2,13 @@ key: federal-register-74-12641
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 4 , 1974 WASHINGTON, D.C. Volume 39 ■ Number 108 LABOR Office of the Secretary
+  title: Comprehensive Manpower Program and Grants to Areas of High Unemployment, 29 C.F.R. Parts 94-98
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '39'
   page: 19883-19920
+  author:
+  - literal: U.S. Department of Labor, Office of the Secretary
   number: FR Doc. 74-12641
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1974-06-04/pdf/FR-1974-06-04.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- employment
+- reservations
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 4 , 1974 WASHINGTON, D.C. Volume 39 ■ Number 108 LABOR Office of the Secretary, 39 Fed. Reg. 19,883 (June 4, 1974). Cut from the day''s issue on GovInfo (FR-1974-06-04, pages 99-136 of the scan), kept because it is about Indians or tribes (names Indians or tribes 84 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Comprehensive Manpower Program and Grants to Areas of High Unemployment, 29 C.F.R. Parts 94-98, 39 Fed. Reg. 19,883 (June 4, 1974). Cut from the day''s issue on GovInfo (FR-1974-06-04, pages 99-136 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

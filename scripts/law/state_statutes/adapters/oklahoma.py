@@ -28,8 +28,8 @@ HEAD = re.compile(r'^§(\d+[A-Z]?)-(\d+[A-Za-z0-9.\-]*?)\.\s+(.*)$')
 FOOT = re.compile(r'^\s*Oklahoma Statutes - Title .*Page \d+\s*$')
 # History lines start with a capital; the pilot matched them in any case, which also took body lines that wrap at "from".
 HIST = re.compile(r'^(?:Added by|Amended by|From |Laws |R\.L\.|St\.Supp|Renumbered|Repealed|Codified|Formerly|Source:|Derived)')
+NOTE = re.compile(r'^NOTE\b')
 LAW = re.compile(r'(?:Added by|From) (?:Laws|L\.) ?(\d{4}),? (?:(?:\d+\w* )?(?:Ex\.\s?Sess\.|E\.S\.),? )?(?:c\.|p\.) ?(\d+)', re.I)
-MONTHS = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'june': 6, 'jun': 6, 'july': 7, 'jul': 7, 'aug': 8, 'sept': 9, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12}
 
 
 ENUMERATOR = re.compile(r'^(?:\d{1,3}\.|[A-Za-z]{1,4}\.|\(\d{1,3}\)|\([a-z]{1,4}\))\s')
@@ -61,13 +61,39 @@ def split_number(number: str) -> tuple[str, str]:
 
 
 def enacted(history: str) -> list[int] | None:
-    """The date the section was first enacted, from the first clause of its history line ("Added by Laws 1992, c. 384, § 1, eff. Sept. 1, 1992.")."""
+    """The year of the law that first enacted the section, from the first clause of its history line ("Added by Laws 1992, c. 339, § 2,
+    eff. Jan. 1, 1993." gives 1992). The date after "eff." is when the law took effect, often in a later year, not its enactment."""
     first = re.split(r'\s(?:Amended|Renumbered|Repealed|Recodified)\b', history)[0]
-    match = re.search(r'eff\.\s+([A-Z][a-z]{2,4})\.?\s+(\d{1,2}),\s+(\d{4})', first)
-    if match and match.group(1).lower() in MONTHS:
-        return [int(match.group(3)), MONTHS[match.group(1).lower()], int(match.group(2))]
     year = re.search(r'\b(1[89]\d\d|20[0-2]\d)\b', first)
     return [int(year.group(1))] if year else None
+
+
+def split_history(lines: list[str]) -> tuple[list[str], str]:
+    """A printed section's lines as (its text, its history). The file sets the history apart after a blank line at the page's margin, and
+    it wraps anywhere ("... Amended by Laws 2020, c. 44, §" / "2, eff. Nov. 1, 2020."), so it runs to the end of the section or to an
+    editor's NOTE, which is neither. A page break can fall inside it."""
+    for start, line in enumerate(lines):
+        if not HIST.match(line) or not (start == 0 or not lines[start - 1].strip()):
+            continue
+        before = next((each.strip() for each in reversed(lines[:start]) if each.strip()), '')
+        if before and not re.search(r'[.:;)\]"”]$', before):  # a paragraph that goes on over a page break at the word "Laws"
+            continue
+        history, blank, rest = [], False, False
+        for later in lines[start:]:
+            words = later.strip()
+            if not words:
+                blank = True
+                continue
+            if NOTE.match(words):
+                break
+            if blank and history[-1].endswith('.') and not HIST.match(words):
+                rest = True  # the section goes on: this was not its history
+                break
+            history.append(words)
+            blank = False
+        if not rest:
+            return lines[:start], clean(' '.join(history))
+    return [line for line in lines if not HIST.match(line.strip())], clean(' '.join(line.strip() for line in lines if HIST.match(line.strip())))
 
 
 def heading_of(headings: list[str]) -> str:
@@ -174,11 +200,12 @@ class Oklahoma(State):
             for printed in self.printed(path):
                 body = printed.pop('lines')
                 # The heading can wrap onto the first line(s) until the first indented body line.
-                while body and body[0] and not body[0].startswith('    ') and not HIST.match(body[0]):
+                # A section's text can start at the margin too ("A. 1. The Department ..."), after the heading's period.
+                while body and body[0] and not body[0].startswith('    ') and not HIST.match(body[0]) and not printed['heading'].endswith('.'):
                     printed['heading'] += ' ' + body.pop(0).strip()
-                printed['history'] = ' '.join(line.strip() for line in body if HIST.match(line.strip()))
-                printed['text'] = clean(' '.join(line for line in body if not HIST.match(line.strip())))
-                printed['paragraphs'] = paragraphs_of([line for line in body if not HIST.match(line.strip())])
+                body, printed['history'] = split_history(body)
+                printed['text'] = clean(' '.join(body))
+                printed['paragraphs'] = paragraphs_of(body)
                 printed['status'] = 'live'
                 if re.match(r'^(Repealed|Renumbered|Expired|Superseded)\b', printed['heading'], re.I):
                     printed['status'] = re.match(r'^(\w+)', printed['heading']).group(1).lower()

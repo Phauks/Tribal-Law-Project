@@ -115,10 +115,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 288 U.S. 325 (1933). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep288/usrep288325/usrep288325.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1932-145), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: restricted Indian lands in Seminole County, Oklahoma
+    reason: The opinion names only the county and the Superintendent of the Five Civilized Tribes, not the nation whose citizens owned the allotments.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

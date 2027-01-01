@@ -260,23 +260,14 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At Municode
     website .".'
 - kind: law-code
-  title: Shawnee Tribe Elections Act
+  title: Title 6, Shawnee Tribe Elections Act
   link: https://shawnee-nsn.gov/wp-content/uploads/2022/10/Election_Act_TITLE_6_Revised_3.1.2021_-_Final.pdf
   source: shawnee-tribe-shawnee-tribe-elections-act-56da5dfd
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Truth & Healing Commission On Indian Boarding School Policy Act
-  link: https://shawnee-nsn.gov/wp-content/uploads/2022/10/CongressDavids_Truth_and_Healing_Commission_KAT21944_9.9.21_2_.docx
-  source: shawnee-tribe-truth-healing-commission-on-indian-boarding-school-8d9a0436
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -292,7 +283,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2019-05-08'
+    approved: '2019-04-16'
     federal_register_citation: 84 FR 20162
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -302,11 +293,12 @@ gaming:
     note: 'Listed as: "Shawnee Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Shawnee
       Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant.03.11.2019%20Shawnee%20tribe%20Compact%20Amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/05/08/2019-09468/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Apr. 16, 2019. (source compact-ok-shawnee-tribe-2019-05-08)'
   - state: OK
     status: approved
-    approved: '2018-06-08'
+    approved: '2018-05-07'
     federal_register_citation: 83 FR 26706
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -316,10 +308,12 @@ gaming:
     note: 'Listed as: "Shawnee Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Shawnee
       Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.06.08%20Shawnee%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/06/08/2018-12343/indian-gaming-approval-of-a-tribal-state-class-iii-gaming-compact-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 7, 2018. (source compact-ok-shawnee-tribe-2018-06-08)'
   - state: OK
     status: approved
+    approved: '2018-05-07'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district
@@ -601,6 +595,19 @@ treaties:
   verification: inferred
   locator: p. 960 (Treaty with the Seneca, Mixed Seneca and Shawnee, Quapaw, etc., 1867; Kappler header "Feb. 23, 1867. | 15 Stats., 513. | Ratified June 18, 1868. | Proclaimed Oct. 14, 1868.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty names the nation; the list is in the page''s source but is no longer displayed while the database reviews it. Three federally recognized Shawnee nations (Absentee, Eastern, Shawnee Tribe) each descend in part from the Shawnee party; band-level attribution not determined. The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Wyandot, etc., 1817
+  signed: '1817-09-29'
+  statutes_at_large: 7 Stat. 160
+  kappler:
+    volume: 2
+    page: 145
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-wyandot-etc-1817-0145
+  signatory: Shawanese at Wapaghkonetta and on Hog Creek
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 145 (Treaty with the Wyandot, etc., 1817; Kappler header "Sept. 29, 1817. | 7 Stat., 160. | Proclamation, Jan. 4, 1819. | Supplementary treaty, post, p. 162.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation. The Wapakoneta and Hog Creek Shawnee moved to Kansas and are today the Shawnee Tribe. No person has checked the match.
 review:
   status: drafted-from-public-sources
   last_verified: '2026-11-21'

@@ -110,18 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 193 U.S. 127 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep193/usrep193127/usrep193127.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-208), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, citizenship, government]
 tribes:
 - cherokee-nation
+- delaware-tribe-of-indians
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
-  not_linked:
-  - named_as: Delaware Indians
-    reason: More than one of today's nations shares this name (chickamauga-keetoowah-unami-wolf-band-of-cherokee-delaware-shawnee-of-ohio-west-virginia-and-virginia, delaware-muncie, delaware-nation, delaware-tribe-of-indians, lenape-indian-tribe-of-delaware, munsee-thames-river-delaware-indian-nation and 1 more); which the case concerns has not been checked.
+    note: Matched by an AI reader who read the whole case (p. 144).
+  - nation: delaware-tribe-of-indians
+    named_as: Delaware Indians residing in the Cherokee Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 129). These are the Delawares who moved from Kansas into the Cherokee Nation under the 1867 agreement, today the Delaware Tribe of Indians, not the Delaware Nation at Anadarko.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

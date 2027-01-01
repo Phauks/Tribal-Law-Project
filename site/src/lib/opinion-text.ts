@@ -159,8 +159,22 @@ export function cleanOpinionHtml(html: string, prefix: string): string {
 	return output.replace(/\n\s*\n+/g, '\n').trim();
 }
 
+/**
+ * A copy without the web page around its opinion. Twelve Oklahoma opinions
+ * reached CourtListener with the state courts' website still in them: its menu
+ * above the opinion, and its own table of citing cases and its address below.
+ * The saved copy keeps those lines, since its bytes must not change; the text
+ * readers see does not show them.
+ */
+export function withoutCourtWebsite(page: string): string {
+	return page
+		.replace(/(?:<p>[^<]*<\/p>\s*)?<p>Skip to Main Content<\/p>\s*(?:<p>[^<]*<\/p>\s*){0,40}?<p>Print Only<\/p>\s*/g, '')
+		.replace(/<p>Citationizer© Summary of Documents Citing This Document<\/p>(?:(?!<\/article>)[\s\S])*?<p>EMAIL: webmaster@oscn\.net<\/p>(?:(?!<\/article>)[\s\S])*(?=<\/article>)/g, '');
+}
+
 /** The opinions in a served copy, in order, each cleaned for the case's page. */
-export function opinionTexts(page: string): OpinionText[] {
+export function opinionTexts(served: string): OpinionText[] {
+	const page = withoutCourtWebsite(served);
 	const main = page.includes('<main>') ? page.slice(page.indexOf('<main>'), page.lastIndexOf('</main>') + 7) : page;
 	return [...main.matchAll(opinionPattern)].map((match, index) => ({
 		type: match[1],

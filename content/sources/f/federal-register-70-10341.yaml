@@ -1,0 +1,61 @@
+key: federal-register-70-10341
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Annual Operation, Maintenance, and Water Rental Charges, Yuma Irrigation Project Reservation Division
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '35'
+  page: 12673-12674
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Reclamation
+  number: FR Doc. 70-10341
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1970-08-08/pdf/FR-1970-08-08.pdf
+  issued:
+    date-parts:
+    - - 1970
+      - 8
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1970-08-08/pdf/FR-1970-08-08.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-70-10338
+- federal-register-70-10339
+file:
+  storage_key: federal-register/1970/70-10341.pdf
+  checksum: 74162df3fe30c5c3402600e0fa956c514100a9b7f3bbe71b27aa3ab471302016
+  media_type: application/pdf
+  bytes: 1053292
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Annual Operation, Maintenance, and Water Rental Charges, Yuma Irrigation Project Reservation Division, 35 Fed. Reg. 12,673 (Aug. 8, 1970). Cut from the day''s issue on GovInfo (FR-1970-08-08, pages 39-42 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1970-08-08 by script; not compared with the printed page

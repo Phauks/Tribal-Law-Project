@@ -2,11 +2,13 @@ key: federal-register-73-3704
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FEDERAL Office of the Secretary CERTAIN INDIAN TRIBES LOCATED IN NEW MEXICO Feed Grain Donations
+  title: Certain Indian Tribes Located in New Mexico, Feed Grain Donations
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: '5357'
+  author:
+  - literal: U.S. Department of Agriculture, Office of the Secretary
   number: FR Doc. 73-3704
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1973-02-28/pdf/FR-1973-02-28.pdf
@@ -34,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pueblo-of-acoma
+- pueblo-of-picuris
+- pueblo-of-pojoaque
+- pueblo-of-san-ildefonso
+- pueblo-of-santa-clara
+- pueblo-of-taos
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FEDERAL Office of the Secretary CERTAIN INDIAN TRIBES LOCATED IN NEW MEXICO Feed Grain Donations, 38 Fed. Reg. 5357 (Feb. 28, 1973). Cut from the day''s issue on GovInfo (FR-1973-02-28, pages 35-35 of the scan), kept because it is about Indians or tribes (heading: CERTAIN INDIAN TR IB ES LOCATED IN). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Certain Indian Tribes Located in New Mexico, Feed Grain Donations, 38 Fed. Reg. 5357 (Feb. 28, 1973). Cut from the day''s issue on GovInfo (FR-1973-02-28, pages 35-35 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

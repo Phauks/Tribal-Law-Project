@@ -109,10 +109,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 168 U.S. 198 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep168/usrep168198/usrep168198.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-012), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- pueblo-of-zia
+- pueblo-of-santa-ana
+- pueblo-of-jemez
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pueblo-of-zia
+    named_as: Pueblo of Zia
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 198). One of the three petitioners and appellants. The quotation corrects the scan's misreading of the name Santa Ana.
+  - nation: pueblo-of-santa-ana
+    named_as: Pueblo of Santa Ana
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 198). One of the three petitioners and appellants, though the caption prints only Zia. The report prints the name with a tilde (Santa Aña).
+  - nation: pueblo-of-jemez
+    named_as: Pueblo of Jemez
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 198). One of the three petitioners and appellants, though the caption prints only Zia.
+  not_linked:
+  - named_as: Navajo Apaches
+    reason: The 1766 petition names them only to mark the northern boundary of the land (page 198).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

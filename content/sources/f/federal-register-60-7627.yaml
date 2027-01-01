@@ -2,11 +2,13 @@ key: federal-register-60-7627
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 6 0 2 — ESTABLISHMENT OF
+  title: Commercial Fishing on Red Lake Indian Reservation, 25 C.F.R. Part 89
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '25'
   page: 7783-7785
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 60-7627
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1960-08-16/pdf/FR-1960-08-16.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- red-lake-band-of-chippewa-indians
+topics:
+- fisheries
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 6 0 2 — ESTABLISHMENT OF, 25 Fed. Reg. 7783 (Aug. 16, 1960). Cut from the day''s issue on GovInfo (FR-1960-08-16, pages 5-7 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Commercial Fishing on Red Lake Indian Reservation, 25 C.F.R. Part 89, 25 Fed. Reg. 7783 (Aug. 16, 1960). Cut from the day''s issue on GovInfo (FR-1960-08-16, pages 5-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

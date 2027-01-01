@@ -188,10 +188,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 485 U.S. 439 (1988). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep485/usrep485439/usrep485439.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1987-061), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [religion, land, culture]
+tribes:
+- yurok-tribe-of-the-yurok-reservation
+- karuk-tribe
+- tolowa-dee-ni-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: yurok-tribe-of-the-yurok-reservation
+    named_as: Yurok
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 442). No Tribe was a party. The case is about the sacred high country of the Yurok, Karuk and Tolowa peoples.
+  - nation: karuk-tribe
+    named_as: Karok
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 459). Karok is an older spelling of Karuk. The Tribe was not a party.
+  - nation: tolowa-dee-ni-nation
+    named_as: Tolowa
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 459), though which nation of today is meant is likely rather than certain. The opinions name the Tolowa people, not a particular government. Tolowa Dee-ni' Nation is the recognized nation that carries the name; Elk Valley Rancheria also has Tolowa citizens, and the site has a separate record for the Tolowa Nation. The opinion does not choose among them.
+  not_linked:
+  - named_as: Hoopa Valley Indians
+    reason: The reservation next to the forest and its water and fishing rights came up in the lower courts, but the appeals court rejected that claim and it was not before the Supreme Court (pp. 442-444).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

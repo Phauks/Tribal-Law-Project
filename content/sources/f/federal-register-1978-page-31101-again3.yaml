@@ -1,0 +1,59 @@
+key: federal-register-1978-page-31101-again3
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Meeting Notice, Claims of Pottawatomie, Sioux, Mojave and Yankton Sioux
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '31101'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-07-19/pdf/FR-1978-07-19.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 7
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-07-19/pdf/FR-1978-07-19.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-1978-page-31101-again2
+file:
+  storage_key: federal-register/1978/page-31101-again3.pdf
+  checksum: 2f60dd5e0e77fe54083629a7adc00cd4a32b7e77dbe6e7bfa8086fe75e6e4dfc
+  media_type: application/pdf
+  bytes: 261261
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- fort-mojave-indian-tribe
+- yankton-sioux-tribe-of-south-dakota
+topics:
+- claims
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Meeting Notice, Claims of Pottawatomie, Sioux, Mojave and Yankton Sioux, 43 Fed. Reg. 31,101 (July 19, 1978). Cut from the day''s issue on GovInfo (FR-1978-07-19, pages 113-113 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-07-19 by script; not compared with the printed page

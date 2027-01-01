@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Federated Indians of Graton Rancheria, California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Graton Rancheria
+    source: bia-recognized-entities-2005
+    confidence: high
+    verification: bulk-import
+    as_of: '2005-11-25'
+    locator: 70 Fed. Reg. 71195
+    note: An earlier name, printed in the federal lists from 2002 to 2005.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)
@@ -204,88 +212,77 @@ federal_programs:
   note: The list's name was matched to this nation by a person or AI review; the list names 'FEDERATED INDIANS OF GRATON RANCHERIA'.
 governance:
 - aspect: form
-  value: Constitution approved at May 3, 1997 General Membership Meeting
-  quote: AS APPROVED AT MAY 3, 1997
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Constitution ratified December 14, 2002, as amended July 21, 2012 and approved January 2013 under the Indian Reorganization Act
+  quote: This Constitution was originally ratified on December 14, 2002 by a majority of the registered voters of the Tribe
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
+  as_of: 2013-01
+  locator: Article XI
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body
   value: Tribal Council
-  quote: The governing body of the Tribe shall be the Tribal Council, which shall
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  quote: The governing body of the Tribe shall be the Tribal Council, which shall consist of seven (7) tribal citizens elected from the General Council.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article III, Section 1
+  as_of: 2013-01
+  locator: Article III, Section 1(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-size
   value: 7 members
-  quote: consist of seven (7) Tribal members elected from the General Council.
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  quote: The Tribal Council shall consist of a Tribal Chair, Vice-Chair, Secretary, Treasurer, and three (3) members
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article III, Section 1
+  as_of: 2013-01
+  locator: Article III, Section 1(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
-  value: Elected by secret ballot
+  value: Elected by secret ballot of the General Council
   quote: Tribal Council elections shall be conducted by secret ballot.
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 3
+  as_of: 2013-01
+  locator: Article IV, Section 2(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: governing-body-term
-  value: 2 years
-  quote: all terms of office shall be for two (2)
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: general-council
-  value: All members of the Tribe 18 or older
-  quote: The General Council shall consist of all members of the Tribe who are
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: All citizens 18 or older; elects and recalls the council, amends the constitution, and adopts the election and citizenship statutes; meets every other month; quorum of 70
+  quote: The General Council shall consist of all citizens of the Tribe who are eighteen (18) years of age or older.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article III, Section 2
+  as_of: 2013-01
+  locator: Article III, Section 3; Article VI, Section 2
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
-  value: Chair
-  quote: The Chair shall preside at ail meetings of the Tribal Council and of the
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Tribal Chair
+  quote: The Tribal Chair is the elected Head of State of the Tribe and is responsible for the effective administration of tribal governmental operations
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article VIII, Section 1
+  as_of: 2013-01
+  locator: Article III, Section 2(A)
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: head-of-government
   value: Chairperson
   source: bia-tribal-leaders-directory-2026
@@ -295,113 +292,113 @@ governance:
   locator: Federated Indians of Graton Rancheria, California
   note: The title of the leader's office as the federal directory lists it; the holder's name is not recorded. Listed as “Chairman”; recorded without the holder's own form of the title.
 - aspect: head-of-government-selection
-  value: Elected at election by General Council voters
-  quote: the Chair, Vice-Chair, Secretary, and Treasurer
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Elected by the General Council
+  quote: The General Council shall elect officers who have the following responsibilities and duties
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: head-of-government-term
-  value: 2 years
-  quote: shall be elected to two (2) year terms
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: other-officers
-  value: Vice-Chair, Secretary, Treasurer
-  quote: the Chair, Vice-Chair, Secretary, and Treasurer
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: elections
-  value: Annually
-  quote: elections shall be held annually
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 1
-  document_version:
-    document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: voting-age
-  value: '18'
-  quote: eighteen (18) years of age or older.
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
-  verification: read-in-full
-  as_of: '1997-05-03'
+  as_of: 2013-01
   locator: Article III, Section 2
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other-officers
+  value: Vice-Chair; Secretary; Treasurer
+  quote: a Tribal Chair, Vice-Chair, Secretary, Treasurer, and three (3) members
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article III, Section 1(A)
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: voting-age
+  value: '18'
+  quote: The General Council shall consist of all citizens of the Tribe who are eighteen (18) years of age or older.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article III, Section 3(A); Article IV, Section 1(A)
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: election-authority
-  value: Election Board
-  quote: The Election Board shall supervise and conduct all Tribal elections
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Election Board of at least 3 General Council members who live in California
+  quote: The Election Statute shall create an Election Board composed of at least three (3) General Council members who reside within California
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article IV, Section 5
+  as_of: 2013-01
+  locator: Article IV, Section 3
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: judiciary
+  value: The General Council may create a court or other dispute resolution system; until then the Tribal Council may set up interim adjudicatory bodies
+  quote: The General Council reserves the power to adopt, modify, or confirm legislation that creates a court or other dispute resolution system.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article IX; Article III, Section 1(B)(12)
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: amendment
-  value: Petition of 30% of registered voters, then majority vote in amendment election
-  quote: Council accompanied by a petition signed by at least thirty percent (30%) of the
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Majority of those voting in a special election in which at least 30 percent of the General Council votes; the citizenship article needs two-thirds of the General Council
+  quote: The decision of a majority of the voters voting in the Special Election shall be determinative, provided that at least thirty percent (30%) of the General Council voted.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article XII
+  as_of: 2013-01
+  locator: Article X, Section 1; Article II, Section 8
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: secretarial-approval
+  value: Not required for later amendments, which take effect when the General Council adopts them
+  quote: Amendments shall become effective when they have been adopted by a majority of the General Council consistent with this Article.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
+  verification: read-in-full
+  as_of: 2013-01
+  locator: Article X
+  document_version:
+    document: federated-indians-of-graton-rancheria-constitution
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: recall-and-removal
-  value: Removal by majority of Tribal Council for abuse of powers
-  quote: If a majority of the Tribal Council then in office determine that a member has
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+  value: Recall election on a petition of 30 percent of the General Council; the Tribal Council removes a member for a conviction, absences or abuse of office
+  quote: a recall petition signed by at least thirty percent (30%) of the General Council must be presented to the Election Board.
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article V, Section 1
+  as_of: 2013-01
+  locator: Article V, Sections 1 and 2
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
-- aspect: recall-and-removal
-  value: Recall by petition of 40% of registered voters
-  quote: Upon receipt of a petition signed by at least forty percent (40%) of the
-  source: constitution-federated-indians-of-graton-rancheria-1997-text
-  confidence: medium
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
+- aspect: other
+  value: Initiative and referendum on a petition of 30 percent of the General Council
+  quote: The General Council reserves the power to independently propose legislation by initiative
+  source: constitution-federated-indians-of-graton-rancheria-2013-text
+  confidence: high
   verification: read-in-full
-  as_of: '1997-05-03'
-  locator: Article V, Section 2
+  as_of: 2013-01
+  locator: Article VII
   document_version:
     document: federated-indians-of-graton-rancheria-constitution
-    version: 1997-text
-  note: 'Read from the text by an AI reader (Claude Haiku); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author. The newest text found; a later version may be in effect. Reader''s note on the text: Text is the 1997 constitution followed by an excerpt of P.L. 106-568 (sections 1407-1408) on interim government; the Act says the 1997 constitution governs the Interim Tribal Council until a final constitution is ratified.'
+    version: 2013-text
+  note: Read from the text by an AI reader (Claude Opus 5.6); the quoted words were found in the text by scripts/governance/apply.py. Not yet checked by the lead author.
 governing_documents:
 - kind: constitution
   title: Constitution
@@ -413,29 +410,10 @@ governing_documents:
   locator: Tribal Constitution section
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At tribe''s
     website (pdf).".'
-- kind: law-code
-  title: Graton Rancheria TFAP Amendment Final 2.23.2024
-  link: https://gratonrancheria.com/wp-content/uploads/2026/01/Graton-Rancheria-TFAP-Amendment-Final-2.23.2024.pdf
-  source: federated-indians-of-graton-rancheria-graton-rancheria-tfap-amendment-final-2-23-2024-61e09013
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Graton Rancheria-TFAP Amendment 3.11.2022
-  link: http://gratonrancheria.com/wp-content/uploads/2023/02/Graton-Rancheria-TFAP-Amendment-3.11.2022.pdf
-  source: federated-indians-of-graton-rancheria-graton-rancheria-tfap-amendment-3-11-2022-ee040d62
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2012-07-12'
     federal_register_citation: 77 FR 41200
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -445,11 +423,12 @@ gaming:
     note: 'Listed as: "Federated Indians of Graton Rancheria Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.07.12_federated_indian_of_graton_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2012/07/12/2012-17042/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated July 13, 2012. (source compact-ca-federated-indians-of-graton-rancheria-2012-07-12)'
   - state: CA
     status: deemed-approved
-    approved: '2018-01-22'
     federal_register_citation: 83 FR 3015
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -459,24 +438,28 @@ gaming:
     note: 'Listed as: "Federated Indians of Graton Rancheria Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2001.22.2018%20Federated%20Indians%20of%20Graton%20Rancheria.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/01/22/2018-01058/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Dec. 15, 2017. (source compact-ca-federated-indians-of-graton-rancheria-2018-01-22)'
   - state: CA
     status: approved
-    approved: '2023-07-14'
+    approved: '2023-07-07'
     federal_register_citation: 88 FR 45245
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2023-07-14'
     locator: result page 7 (?page=7), row 9
-    note: 'Listed as: "Federated Indians of the Graton Rancheria Tribal State Gaming Compact" (Approve);
-      list''s Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.07.14_federated_indians_of_the_graton_rancheria_tribal_state_gaming_compact_1.pdf.
+    note: 'Listed as: "Federated Indians of the Graton Rancheria Tribal State Gaming Compact" (Approve); list''s
+      Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.07.14_federated_indians_of_the_graton_rancheria_tribal_state_gaming_compact_1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/07/14/2023-14894/indian-gaming-approval-of-tribal-state-class-iii-gaming-compacts-in-the-state-of-california.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on July 7, 2023. (source compact-ca-federated-indians-of-graton-rancheria-ca-2023)'
   - state: CA
     status: approved
+    approved: '2023-07-07'
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
       and must meet and confer within 30 days; disputes still unresolved may be taken to the United States
       District Court (or a state court if federal jurisdiction is lacking) for injunctive, declaratory
@@ -534,8 +517,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

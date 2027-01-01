@@ -115,10 +115,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 119 U.S. 55 (1886). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep119/usrep119055/usrep119055.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1886-018), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+    named_as: Sisseton and Wahpeton Bands of Dakota or Sioux Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 58). The statement of the case (p. 59) says that the bands' treaty of 1867 set apart two reservations, Lake Traverse and Devil's Lake; their governments today are the Sisseton-Wahpeton Oyate and the Spirit Lake Tribe. The bands are not parties.
+  - nation: spirit-lake-tribe
+    named_as: Sisseton and Wahpeton Bands of Dakota or Sioux Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 58). The statement of the case (p. 59) says that the bands' treaty of 1867 set apart two reservations, Lake Traverse and Devil's Lake; their governments today are the Sisseton-Wahpeton Oyate and the Spirit Lake Tribe. The bands are not parties.
+  not_linked:
+  - named_as: Chickasaw Indians
+    reason: Named only in describing an earlier case about Kentucky land.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

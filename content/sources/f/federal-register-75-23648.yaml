@@ -1,0 +1,61 @@
+key: federal-register-75-23648
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Affirmative Action Plan for Federally Involved Construction Contractors in the Washington, D.C. Area, 41 C.F.R. Part 60-5
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 41149-41153
+  author:
+  - literal: U.S. Department of Labor, Office of Federal Contract Compliance
+  number: FR Doc. 75-23648
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-09-05/pdf/FR-1975-09-05.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 9
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-09-05/pdf/FR-1975-09-05.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-1975-page-41298
+- federal-register-75-23486
+- federal-register-75-23497
+- federal-register-75-23617
+- federal-register-75-23620
+file:
+  storage_key: federal-register/1975/75-23648.pdf
+  checksum: 5d0d75e24279576aca078d67bb3bc3ccc5c706214f2ae0252f1da347e2ffff55
+  media_type: application/pdf
+  bytes: 1001154
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Affirmative Action Plan for Federally Involved Construction Contractors in the Washington, D.C. Area, 41 C.F.R. Part 60-5, 40 Fed. Reg. 41,149 (Sept. 5, 1975). Cut from the day''s issue on GovInfo (FR-1975-09-05, pages 89-93 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-09-05 by script; not compared with the printed page

@@ -1,0 +1,60 @@
+key: federal-register-87-12351
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Exemption for Coal Extraction Incidental to the Extraction of Other Minerals, 30 C.F.R. Part 702
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 20543-20552
+  author:
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
+  number: FR Doc. 87-12351
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-06-01/pdf/FR-1987-06-01.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 6
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-06-01/pdf/FR-1987-06-01.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-12326
+- federal-register-87-12371
+file:
+  storage_key: federal-register/1987/87-12351.pdf
+  checksum: 1d91882083c0035be2c046fa26642bdef9798f897a1461c4407878349df89fc0
+  media_type: application/pdf
+  bytes: 2287011
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- mining
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Exemption for Coal Extraction Incidental to the Extraction of Other Minerals, 30 C.F.R. Part 702, 52 Fed. Reg. 20,543 (June 1, 1987). Cut from the day''s issue on GovInfo (FR-1987-06-01, pages 181-190 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-06-01 by script; not compared with the printed page

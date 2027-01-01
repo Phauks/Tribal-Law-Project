@@ -1,0 +1,59 @@
+key: federal-register-93-3788
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Availability of Rural Housing Targeting Set Aside (RHTSA) Funds
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 8731-1
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
+  number: FR Doc. 93-3788
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-02-17/pdf/FR-1993-02-17.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 2
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-02-17/pdf/FR-1993-02-17.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-93-3663
+- federal-register-93-3674
+file:
+  storage_key: federal-register/1993/93-3788.pdf
+  checksum: 98a47e50e6ad1becad1ac00a06eb26a4395842e4140f75416a29f3726cd93b13
+  media_type: application/pdf
+  bytes: 3324884
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Availability of Rural Housing Targeting Set Aside (RHTSA) Funds, 58 Fed. Reg. 8731 (Feb. 17, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-17, pages 51-53 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-02-17 by script; not compared with the printed page

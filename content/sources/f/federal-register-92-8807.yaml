@@ -1,0 +1,58 @@
+key: federal-register-92-8807
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Availability of Funds, Maternal and Child Health Federal Set-Aside Program, Fiscal Year 1992
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 13367-13373
+  author:
+  - literal: U.S. Department of Health and Human Services, Public Health Service, Health Resources and Services Administration
+  number: FR Doc. 92-8807
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-04-16/pdf/FR-1992-04-16.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 4
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-04-16/pdf/FR-1992-04-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-7954
+file:
+  storage_key: federal-register/1992/92-8807.pdf
+  checksum: ffb9b5ea4b3fc03f9f0abcde91fadf6008c7d3afc1e253d46b203fe2fd850de2
+  media_type: application/pdf
+  bytes: 8249246
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- health
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Availability of Funds, Maternal and Child Health Federal Set-Aside Program, Fiscal Year 1992, 57 Fed. Reg. 13,367 (Apr. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-16, pages 111-117 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-04-16 by script; not compared with the printed page

@@ -1,0 +1,62 @@
+key: federal-register-91-592
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Information Collections Under Review
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 8-1212
+  author:
+  - literal: U.S. Department of Justice
+  number: FR Doc. 91-592
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-01-11/pdf/FR-1991-01-11.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 1
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-01-11/pdf/FR-1991-01-11.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-187
+- federal-register-91-394
+- federal-register-91-522
+file:
+  storage_key: federal-register/1991/91-592.pdf
+  checksum: 8873563cfd2c31aedb61261286e869e482dd0c1c9f9458d9f6eba4ac2735a0f1
+  media_type: application/pdf
+  bytes: 276779
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- information-collection
+- law-enforcement
+subjects:
+- criminal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Collections Under Review, 56 Fed. Reg. 8 (Jan. 11, 1991). Cut from the day''s issue on GovInfo (FR-1991-01-11, pages 141-142 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-01-11 by script; not compared with the printed page

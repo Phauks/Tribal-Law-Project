@@ -1,0 +1,60 @@
+key: federal-register-83-1526
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Executive Order 12401: Presidential Commission on Indian Reservation Economies'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 2305-2310
+  author:
+  - literal: The President
+  number: FR Doc. 83-1526
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-01-18/pdf/FR-1983-01-18.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 1
+      - 18
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-01-18/pdf/FR-1983-01-18.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-83-1285
+- federal-register-83-1527
+file:
+  storage_key: federal-register/1983/83-1526.pdf
+  checksum: 0825fd443c7e8cdbddc753657237c2865d2bb4317e6fcc41301a39cda94f180f
+  media_type: application/pdf
+  bytes: 431045
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- business-and-loans
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Executive Order 12401: Presidential Commission on Indian Reservation Economies, 48 Fed. Reg. 2305 (Jan. 18, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-18, pages 197-202 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-01-18 by script; not compared with the printed page

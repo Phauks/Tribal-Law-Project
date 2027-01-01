@@ -1,0 +1,55 @@
+key: federal-register-1978-page-21563
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Claims Commission Change in Meeting, Closed Personnel Session
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '21563'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-05-18/pdf/FR-1978-05-18.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 5
+      - 18
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-05-18/pdf/FR-1978-05-18.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1978/page-21563.pdf
+  checksum: 4281d78ffea647250da1e8d501c81a14562dd7d2e4972d4f8cac2895445074f3
+  media_type: application/pdf
+  bytes: 171777
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- claims
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Claims Commission Change in Meeting, Closed Personnel Session, 43 Fed. Reg. 21,563 (May 18, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-18, pages 151-151 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-05-18 by script; not compared with the printed page

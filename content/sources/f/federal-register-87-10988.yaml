@@ -2,11 +2,13 @@ key: federal-register-87-10988
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program
+  title: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program, 43 C.F.R. Parts 3420 and 3460
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 18404-18408
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 87-10988
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-05-15/pdf/FR-1987-05-15.pdf
@@ -37,13 +39,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+- land-sales-and-leases
+- environmental-review
+- tribal-government
+subjects:
+- environment
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program, 52 Fed. Reg. 18,404 (May 15, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-15, pages 78-82 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Competitive Leasing and Environment; Amendments to the Federal Coal Management Program, 43 C.F.R. Parts 3420 and 3460, 52 Fed. Reg. 18,404 (May 15, 1987). Cut from the day''s issue on GovInfo (FR-1987-05-15, pages 78-82 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

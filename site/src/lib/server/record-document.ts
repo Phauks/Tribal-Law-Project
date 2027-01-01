@@ -7,7 +7,7 @@
  */
 import { documentFile, publisherName, type DocumentFile } from '../document-text.ts';
 import { escapeHtml } from '../escape-html.ts';
-import { linkForMatching, type PublicCopy } from '../public-copies.ts';
+import { copyPagePath, linkForMatching, mediaLabel, type PublicCopy } from '../public-copies.ts';
 import { officialReportLinks, type ReadingLinks } from '../reading-links.ts';
 import { publicCopies, publicCopyFor, publicCopyWithDigest, scanTextCopies, storedStatuteText, type SourceRecord } from './content.ts';
 import { copyFileNames } from './copy-lists.ts';
@@ -98,6 +98,26 @@ export function codeSectionDocument(slug: string, edition: number, title: string
 export function originalLink(record: SourceRecord): string | undefined {
 	const link = record.original_link ?? record.citation.URL;
 	return link && /^https?:\/\//.test(link) ? link : undefined;
+}
+
+let originals: Map<string, PublicCopy[]> | undefined;
+
+/**
+ * The National Archives' photographs of a treaty's signed original (scripts/law/internet_archive_volumes.py), one line
+ * each for "Where to read it", since the Text card shows the printed treaty. None for a treaty whose own copy they are.
+ */
+export function signedOriginalLines(record: SourceRecord): string[] {
+	if (!originals) {
+		originals = new Map();
+		for (const copy of publicCopies()) {
+			if (copy.topic !== 'ratified-treaty-originals') continue;
+			for (const key of copy.records) originals.set(key, [...(originals.get(key) ?? []), copy]);
+		}
+	}
+	const stored = (record as SourceRecord & { file?: { checksum?: string } }).file?.checksum;
+	return (originals.get(record.key) ?? [])
+		.filter((copy) => copy.sha256 !== stored)
+		.map((copy) => `<a href="${escapeHtml(copyPagePath(copy))}">Photographs of the signed original</a> (${mediaLabel(copy.mediaType)}${copy.pages ? `, ${copy.pages} pages` : ''})`);
 }
 
 /**

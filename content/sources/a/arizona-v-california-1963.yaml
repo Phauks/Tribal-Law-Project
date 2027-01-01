@@ -508,10 +508,39 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 373 U.S. 546 (1963). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep373/usrep373546/usrep373546.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1962-127), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [environment, land]
+tribes:
+- chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+- cocopah-tribe-of-arizona
+- quechan-tribe-of-the-fort-yuma-indian-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- fort-mojave-indian-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+    named_as: Chemehuevi
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 595). The United States claimed Colorado River water on behalf of the five reservations; the nations were not themselves parties in 1963.
+  - nation: cocopah-tribe-of-arizona
+    named_as: Cocopah
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 595).
+  - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+    named_as: Yuma
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 595). The Fort Yuma Reservation, set apart by the Executive Order of January 9, 1884 (p. 596 n. 100), is the Quechan Tribe's.
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 599).
+  - nation: fort-mojave-indian-tribe
+    named_as: Fort Mohave Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 601).
+  not_linked:
+  - named_as: ancient Hohokam tribe
+    reason: Mentioned only as early builders of irrigation canals near Phoenix; not a nation today.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

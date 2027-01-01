@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- citizenship-and-enrollment
+- reservations
+- private-claims
 access:
   open: true
   pull_from:
@@ -56,3 +59,14 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- citizenship
+- land
+- taxation
+- government
+tribes:
+- stockbridge-munsee-community
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1677-House_29_1_Document_128_Serial_483.PDF
+  captured: '2026-12-14'

@@ -2,7 +2,7 @@ key: federal-register-84-5304
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Law and Order on Indian Reservations; Listing of Courts of Indian Offenses
+  title: Law and Order on Indian Reservations; Listing of Courts of Indian Offenses, 25 CFR Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
@@ -25,7 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1984-02-29/pdf/FR-1984-02-29.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-84-5361
 - federal-register-84-5445
 file:
   storage_key: federal-register/1984/84-5304.pdf
@@ -39,13 +38,48 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- flandreau-santee-sioux-tribe-of-south-dakota
+- yankton-sioux-tribe-of-south-dakota
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- bois-forte-band
+- red-lake-band-of-chippewa-indians
+- cocopah-tribe-of-arizona
+- hopi-tribe-of-arizona
+- paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+- lovelock-paiute-tribe-of-the-lovelock-indian-colony
+- te-moak-tribe-of-western-shoshone-indians-of-nevada
+- yomba-shoshone-tribe-of-the-yomba-reservation
+- duckwater-shoshone-tribe
+- kootenai-tribe-of-idaho
+- shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation
+- hoopa-valley-tribe
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma
+- eastern-band-of-cherokee-indians
+- menominee-indian-tribe-of-wisconsin
+- sault-ste-marie-tribe-of-chippewa-indians
+- saginaw-chippewa-indian-tribe-of-michigan
+- fort-mojave-indian-tribe
+- yavapai-prescott-indian-tribe
+- reno-sparks-indian-colony
+- winnemucca-indian-colony-of-nevada
+- walker-river-paiute-tribe-of-the-walker-river-reservation
+- washoe-tribe-of-nevada-and-california
+topics:
+- law-enforcement
+- courts
+subjects:
+- criminal
+- tribal-courts
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Law and Order on Indian Reservations; Listing of Courts of Indian Offenses, 49 Fed. Reg. 7365 (Feb. 29, 1984). Cut from the day''s issue on GovInfo (FR-1984-02-29, pages 27-28 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Law and Order on Indian Reservations; Listing of Courts of Indian Offenses, 25 CFR Part 11, 49 Fed. Reg. 7365 (Feb. 29, 1984). Cut from the day''s issue on GovInfo (FR-1984-02-29, pages 27-28 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

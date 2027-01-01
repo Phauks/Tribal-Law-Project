@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readableDate } from '../src/lib/readable-date.ts';
+import { readableDate, readableSlashDates } from '../src/lib/readable-date.ts';
 
 describe('readableDate', () => {
 	it('writes a full date as the style guide does', () => {
@@ -14,5 +14,15 @@ describe('readableDate', () => {
 	it('leaves other text as it is', () => {
 		expect(readableDate('2020')).toBe('2020');
 		expect(readableDate('about 1990')).toBe('about 1990');
+	});
+});
+
+describe('readableSlashDates', () => {
+	it('writes the dates in a petition’s stage as the style guide does', () => {
+		expect(readableSlashDates('Letter of Intent to Petition 11/13/2000')).toBe('Letter of Intent to Petition Nov. 13, 2000');
+	});
+
+	it('leaves anything that is not a date alone', () => {
+		expect(readableSlashDates('Rules 13/45/2000 and 1/2')).toBe('Rules 13/45/2000 and 1/2');
 	});
 });

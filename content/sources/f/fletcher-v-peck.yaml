@@ -111,10 +111,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 10 U.S. (6 Cranch 87) 87 (1810). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep010/usrep010087/usrep010087.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1810-027), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: the tribes to the west of Georgia
+    reason: The opinions speak of the "Indian title" and of "the tribes to the west of Georgia" (Johnson, J., p. 146) but never name the nation or nations whose land the sale covered.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

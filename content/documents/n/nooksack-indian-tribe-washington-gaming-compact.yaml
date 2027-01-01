@@ -22,9 +22,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-wa-nooksack-indian-tribe-1992-01-17
+    locator: Interior's letter of Jan. 17, 1992
   source: compact-wa-nooksack-indian-tribe-1992-01-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1992.01.17  Disapproved Nooksack Compact Letter.pdf
     sha256: 3b6030820b5cbad9351825fb6d96798099a06a5a5a97200a902efb8d47860229
@@ -38,9 +40,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-wa-nooksack-indian-tribe-1992-05-22
+    locator: Interior's letter of May 1992
   source: compact-wa-nooksack-indian-tribe-1992-05-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_1992.05.22_nooksack_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: ed8eb76799e20f2a90b3b0818efa36255700bcf77a32c2eed101135ae50a4296
@@ -50,6 +54,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-06-15'
     listed: '1992-06-23'
   approval:
     authority: secretary-of-the-interior
@@ -74,12 +79,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1994-amendment
-  label: 1994 amendment
+  label: First amendment (1994)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '1994-07-11'
     listed: '1994-07-20'
     published: '1994-07-20'
   approval:
@@ -89,7 +95,7 @@ versions:
     locator: 59 Fed. Reg. 0 (July 20, 1994)
   source: compact-wa-nooksack-indian-tribe-1994-07-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1994.07.20 Nooksack Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -101,12 +107,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1995-amendment
-  label: 1995 amendment
+  label: Second amendment (1995)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '1995-04-03'
     listed: '1995-04-12'
     published: '1995-04-12'
   approval:
@@ -116,7 +123,7 @@ versions:
     locator: 60 Fed. Reg. 186704 (Apr. 12, 1995)
   source: compact-wa-nooksack-indian-tribe-1995-04-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.04.12 Nooksack Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -146,12 +153,13 @@ versions:
       earlier 15(d) text must be checked against the 1992 compact itself. The exception in 15(d)(ii)(4) for other
       tribes east of the Cascades requires the Tribe to show an adverse economic impact.'
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Third amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -161,7 +169,7 @@ versions:
     locator: 64 Fed. Reg. 4459 (Jan. 28, 1999)
   source: compact-wa-nooksack-indian-tribe-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Nooksack Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -207,12 +215,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2005-amendment
-  label: 2005 amendment
+  label: Fourth amendment (2005)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2005-11-21'
     listed: '2005-12-15'
     published: '2005-12-15'
   approval:
@@ -222,7 +231,7 @@ versions:
     locator: 70 Fed. Reg. 74331 (Dec. 15, 2005)
   source: compact-wa-nooksack-indian-tribe-2005-12-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2005.12.15 Nooksack Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -245,12 +254,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fifth amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -260,7 +270,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-nooksack-indian-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_nooksack_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: c40588cfc36d5243b87bd9f685f35c4e328194f5383cc1d84084cf04ef7373b8
@@ -278,12 +288,13 @@ versions:
     verification: inferred
     reviewer: larger model, second pass on the full text
 - id: 2019-amendment
-  label: 2019 amendment
+  label: Sixth amendment (2019)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2018-12-14'
     listed: '2019-01-02'
     published: '2019-01-02'
   approval:
@@ -293,7 +304,7 @@ versions:
     locator: 84 Fed. Reg. 2 (Jan. 2, 2019)
   source: compact-wa-nooksack-indian-tribe-2019-01-02
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2019_01.02_nooksack_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 34fa30e205e2c8d7748cf5bfe7d473d30ebc3c08c1b9dfecf3caff75c36715ec
@@ -321,12 +332,13 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass on the full text
 - id: 2019-amendment-2
-  label: 2019 amendment
+  label: Seventh amendment (2019)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2019-03-14'
     listed: '2019-04-16'
     published: '2019-04-16'
   approval:
@@ -336,7 +348,7 @@ versions:
     locator: 84 Fed. Reg. 15634 (Apr. 16, 2019)
   source: compact-wa-nooksack-indian-tribe-2019-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2019.04.16_nooksack_indian_tribe_and_state_of_washington_tribal_state_compact_0.pdf
     sha256: 317d442d31e5fa68f98876d58bdd7621b01fc0d97c1e0de93cd48e1b8bd814ab
@@ -347,7 +359,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-amendment
-  label: 2025 amendment
+  label: Eighth amendment (2025)
   event: amendment
   status: in-effect
   amends:
@@ -362,7 +374,7 @@ versions:
     locator: 90 Fed. Reg. 54365 (Nov. 26, 2025)
   source: compact-wa-nooksack-indian-tribe-2025-11-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/nooksack_deemed_approved_eighth_amendment_508_compliant_0.pdf
     sha256: a907c6c223ac41b6c50f7d9058b347c8f1267d8f0ff7e1d0f97e226ef2460b30

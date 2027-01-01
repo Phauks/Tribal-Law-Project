@@ -108,10 +108,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 215 U.S. 56 (1909). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep215/usrep215056/usrep215056.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1909-006), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, citizenship]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 57). The Chief of the Choctaws was a principal defendant, and the grant in dispute was to the Choctaw Nation.
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 57). The Governor of the Chickasaws was a principal defendant.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

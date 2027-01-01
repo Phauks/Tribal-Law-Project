@@ -195,15 +195,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 546 U.S. 95 (2005). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/546bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2005-011), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
+subjects: [taxation]
 tribes:
 - prairie-band-potawatomi-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: prairie-band-potawatomi-nation
     named_as: Prairie Band Potawatomi Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 99). The respondent, a federally recognized Tribe with a reservation in Jackson County, Kansas. The script's match is right.
+  not_linked:
+  - named_as: Citizen Band Potawatomi Tribe of Oklahoma
+    reason: Named only because two of its citizens brought an earlier Kansas case, Kaul (p. 104).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -434,7 +434,7 @@ gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -444,11 +444,11 @@ gaming:
     note: 'Listed as: "Elk Valley Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Elk Valley Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_elk_valley_rancheria_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-elk-valley-rancheria-2000-05-16)'
   - state: CA
     status: deemed-approved
-    approved: '2018-08-15'
     federal_register_citation: 83 FR 40549
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -458,8 +458,10 @@ gaming:
     note: 'Listed as: "Elk Valley Rancheria Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
       column: "Elk Valley Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.08.15_elk_valley_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/15/2018-17548/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated July 23, 2018. (source compact-ca-elk-valley-rancheria-2018-08-15)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice, the other party responds in writing
@@ -569,8 +571,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

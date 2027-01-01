@@ -202,10 +202,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 527 U.S. 173 (1999). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep527/usrep527173/usrep527173.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1998-072), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [gaming]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Cabazon Band of Mission Indians
+    reason: Named only in the title of an earlier case (p. 193). The opinion speaks of Tribal casinos in general and is not about any one nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

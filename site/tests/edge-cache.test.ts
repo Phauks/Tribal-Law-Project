@@ -22,7 +22,8 @@ describe('what the edge may keep', () => {
 		]) {
 			const policy = edgePolicy('GET', path, ok());
 			expect(policy.control, path).toMatch(/^public, max-age=\d+$/);
-			expect(policy.tags, path).toEqual(['record-pages']);
+			// A case's page leaves out the Tribal court opinions nations hid, so their choices purge it too.
+			expect(policy.tags, path).toEqual(path.startsWith('/cases/') ? ['record-pages', 'nation-restrictions'] : ['record-pages']);
 		}
 	});
 
@@ -91,7 +92,7 @@ describe('what the edge may keep', () => {
 	it('keeps a record page’s data despite SvelteKit’s own mark, and tells browsers to ask again', () => {
 		const mark = { 'cache-control': 'private, no-store' };
 		const data = edgePolicy('GET', '/cases/worcester-v-georgia/__data.json', ok(mark));
-		expect(data).toEqual({ control: 'public, max-age=86400', tags: ['record-pages'], browser: 'no-cache' });
+		expect(data).toEqual({ control: 'public, max-age=86400', tags: ['record-pages', 'nation-restrictions'], browser: 'no-cache' });
 		expect(edgePolicy('GET', '/laws/usc-25/1654/__data.json', ok(mark)).browser).toBe('no-cache');
 		// Only SvelteKit's mark on page data gives way: the page itself, other words, and other families stay as they say.
 		expect(edgePolicy('GET', '/cases/worcester-v-georgia', ok(mark)).control).toBe('no-store');
@@ -122,7 +123,7 @@ describe('the wrapper around the built Worker', () => {
 		const worker = withEdgeCachePolicy(inner(() => ok()));
 		const answer = await worker.fetch(new Request('https://triballawproject.org/cases/worcester-v-georgia'), {}, {});
 		expect(answer.headers.get(edgeHeader)).toMatch(/^public, max-age=\d+$/);
-		expect(answer.headers.get(tagHeader)).toBe('record-pages');
+		expect(answer.headers.get(tagHeader)).toBe('record-pages,nation-restrictions');
 		expect(await answer.text()).toBe('body');
 	});
 
@@ -131,7 +132,7 @@ describe('the wrapper around the built Worker', () => {
 		const answer = await worker.fetch(new Request('https://triballawproject.org/cases/worcester-v-georgia/__data.json?x-sveltekit-invalidated=01'), {}, {});
 		expect(answer.headers.get(edgeHeader)).toBe('public, max-age=86400');
 		expect(answer.headers.get('cache-control')).toBe('no-cache');
-		expect(answer.headers.get(tagHeader)).toBe('record-pages');
+		expect(answer.headers.get(tagHeader)).toBe('record-pages,nation-restrictions');
 	});
 
 	it('tells the edge even on an answer whose headers cannot change', async () => {

@@ -220,12 +220,18 @@ notes: >-
   pending; see research/pull-lists/2026-11-21-legal-history-westlaw.md.
 tribes:
 - minnesota-chippewa-tribe
+- leech-lake-band
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: minnesota-chippewa-tribe
     named_as: Minnesota Chippewa Tribe
     role: subject
+    note: Matched by an AI reader who read the whole case (p. 375).
+  - nation: leech-lake-band
+    named_as: Leech Lake Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 375). The home stood on the Leech Lake Reservation. The opinion does not name the Band; it is a component band of the Minnesota Chippewa Tribe.
 case_box:
   background: |-
     Russell Bryan, an enrolled member of the Minnesota Chippewa Tribe, lived in a mobile home on trust land on the Leech Lake Reservation. Itasca County assessed a personal property tax of $147.95 on the home, and Bryan sued, arguing that the county had no power to tax a reservation Indian's property there. The Minnesota courts upheld the tax, reading Public Law 280's grant of civil jurisdiction to include the power to tax [@bryan-v-itasca-county, pp. 375-379].

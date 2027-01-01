@@ -53,6 +53,8 @@ export interface FactGroup {
 	field: string;
 	label: string;
 	items: FactItem[];
+	/** How many of a long list's values show before "Show all" (FactGroups.svelte). */
+	shown?: number;
 }
 
 export type PortraitView = InfoPicture;

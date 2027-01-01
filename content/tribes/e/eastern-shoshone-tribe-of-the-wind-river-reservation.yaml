@@ -445,17 +445,17 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Eastern Shoshone Parental Responsibility Ordinance - 2017 Amendment
+  title: Eastern Shoshone Parental Responsibility Ordinance
   link: https://easternshoshone.org/wp-content/uploads/2021/01/2017amendedpro.pdf
   source: eastern-shoshone-tribe-of-the-wind-river-reservation-eastern-shoshone-parental-responsibility-ordinance-1fa4d92a
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -513,37 +513,37 @@ gaming:
   compacts:
   - state: WY
     status: deemed-approved
-    approved: '2016-08-22'
     federal_register_citation: 81 FR 56693
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2016-08-22'
     locator: result page 47 (?page=47), row 20
-    note: 'Listed as: "Eastern Shoshone Tribe of the Wind River Reservation Tribal State Gaming Compact"
-      (Deemed Approved); list''s Tribe column: "Eastern Shoshone Tribe of the Wind River Reservation,
-      Wyoming". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.08.22%20Eastern%20Shoshone%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Eastern Shoshone Tribe of the Wind River Reservation Tribal State Gaming Compact" (Deemed
+      Approved); list''s Tribe column: "Eastern Shoshone Tribe of the Wind River Reservation, Wyoming". Document:
+      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.08.22%20Eastern%20Shoshone%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/08/22/2016-19877/indian-gaming-approval-of-amendment-to-tribal-state-class-iii-gaming-compact-in-the-state-of-wyoming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 12, 2016. (source compact-wy-eastern-shoshone-tribe-of-the-wind-river-2016)'
   - state: WY
     status: approved
-    approved: '2006-07-14'
+    approved: '2006-06-02'
     federal_register_citation: 71 FR 40147
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2006-07-14'
     locator: result page 47 (?page=47), row 21
-    note: 'Listed as: "Eastern Shoshone Tribe of the Wind River Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Eastern Shoshone Tribe of the Wind River Reservation, Wyoming".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202006.07.14%20Eastern%20Shoshone%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Eastern Shoshone Tribe of the Wind River Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Eastern Shoshone Tribe of the Wind River Reservation, Wyoming". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202006.07.14%20Eastern%20Shoshone%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2006/07/14/E6-11138/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 2, 2006. (source compact-wy-eastern-shoshone-tribe-of-the-wind-river-reservation-2006-07-14)'
   - state: WY
     status: deemed-approved
-    approved: '2016-08-22'
     dispute_resolution_summary: If either party commits a substantial breach, the other may give written
       notice by certified mail and, unless the breach is corrected within 30 days, may terminate the compact
       (the State must instead suspend a severable activity pending resolution); the compact has no arbitration

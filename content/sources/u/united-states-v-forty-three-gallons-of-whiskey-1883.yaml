@@ -103,10 +103,40 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 108 U.S. 491 (1883). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep108/usrep108491/usrep108491.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1882-243), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, jurisdiction]
+tribes:
+- red-lake-band-of-chippewa-indians
+- turtle-mountain-band-of-chippewa-indians-of-north-dakota
+- little-shell-tribe-of-chippewa-indians-of-montana
+- chippewa-cree-indians-of-the-rocky-boys-reservation
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Red Lake and Pembina bands of Chippewa Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 491). The 1863 treaty is construed; the bands are not parties.
+  - nation: turtle-mountain-band-of-chippewa-indians-of-north-dakota
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 491), though which nation of today is meant is likely rather than certain. Same successor list and same caution as in the 1876 decision of this case (93 U.S. 188): the four come from the division of the Pembina judgment fund, not from the opinion, and need a check.'
+  - nation: little-shell-tribe-of-chippewa-indians-of-montana
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 491), though which nation of today is meant is likely rather than certain. Same successor list and same caution as in the 1876 decision of this case (93 U.S. 188): the four come from the division of the Pembina judgment fund, not from the opinion, and need a check.'
+  - nation: chippewa-cree-indians-of-the-rocky-boys-reservation
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 491), though which nation of today is meant is likely rather than certain. Same successor list and same caution as in the 1876 decision of this case (93 U.S. 188): the four come from the division of the Pembina judgment fund, not from the opinion, and need a check.'
+  - nation: white-earth-band
+    named_as: Pembina band of Chippewa Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 491), though which nation of today is meant is likely rather than certain. Same successor list and same caution as in the 1876 decision of this case (93 U.S. 188): the four come from the division of the Pembina judgment fund, not from the opinion, and need a check.'
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

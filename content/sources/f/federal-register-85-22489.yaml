@@ -2,13 +2,13 @@ key: federal-register-85-22489
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Wage and Hour Division Minimum Wages for Federal and Federally Assisted Construction; General Wage Determination Decisions, Notice Employment Standards
+  title: List of Designated Primary Care Health Manpower Shortage Areas (HMSAs); List of Withdrawals From Primary Care HMSA Designation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 38402-33502
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Health and Human Services, Health Resources and Services Administration
   number: FR Doc. 85-22489
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1985-09-20/pdf/FR-1985-09-20.pdf
@@ -36,13 +36,37 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- hopi-tribe-of-arizona
+- washoe-tribe-of-nevada-and-california
+- cher-ae-heights-indian-community-of-the-trinidad-rancheria
+- morongo-band-of-mission-indians
+- soboba-band-of-luiseno-indians
+- yuhaaviatam-of-san-manuel-nation
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- ho-chunk-nation-of-wisconsin
+- winnebago-tribe-of-nebraska
+- seneca-nation-of-indians
+- tonawanda-band-of-seneca
+- tuscarora-nation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- confederated-tribes-of-the-colville-reservation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+topics:
+- health
+- reservations
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Wage and Hour Division Minimum Wages for Federal and Federally Assisted Construction; General Wage Determination Decisions, Notice Employment Standards, 50 Fed. Reg. 38,402 (Sept. 20, 1985). Cut from the day''s issue on GovInfo (FR-1985-09-20, pages 282-380 of the scan), kept because it is about Indians or tribes (names Indians or tribes 41 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: List of Designated Primary Care Health Manpower Shortage Areas (HMSAs); List of Withdrawals From Primary Care HMSA Designation, 50 Fed. Reg. 38,402 (Sept. 20, 1985). Cut from the day''s issue on GovInfo (FR-1985-09-20, pages 282-380 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

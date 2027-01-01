@@ -2,11 +2,13 @@ key: federal-register-93-17316
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Record of Decision on Water Management Actions in the Columbia River System To Be Taken by the Bonneville Power Administration in 1993 for the Benefit of Snake River
+  title: Record of Decision on Water Management Actions in the Columbia River System To Be Taken in 1993 for the Benefit of Snake River Salmon
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: '39999'
+  author:
+  - literal: U.S. Department of Energy, Bonneville Power Administration
   number: FR Doc. 93-17316
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-07-26/pdf/FR-1993-07-26.pdf
@@ -38,13 +40,24 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-umatilla-indian-reservation
+- confederated-tribes-and-bands-of-the-yakama-nation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- nez-perce-tribe
+topics:
+- fisheries
+- water-and-irrigation
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Record of Decision on Water Management Actions in the Columbia River System To Be Taken by the Bonneville Power Administration in 1993 for the Benefit of Snake River, 58 Fed. Reg. 39,999 (July 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-26, pages 385-403 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Record of Decision on Water Management Actions in the Columbia River System To Be Taken in 1993 for the Benefit of Snake River Salmon, 58 Fed. Reg. 39,999 (July 26, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-26, pages 385-403 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

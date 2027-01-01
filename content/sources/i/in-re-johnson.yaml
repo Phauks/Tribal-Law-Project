@@ -114,10 +114,17 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 167 U.S. 120 (1897). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep167/usrep167120/usrep167120.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1896-190), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Chickasaw Nation
+    reason: The opinion says only that the crime happened somewhere in the area an 1889 act attached to the Eastern District of Texas, which took in the Chickasaw Nation, part of the Choctaw Nation and other land. It does not say in which nation.
+  - named_as: Choctaw Nation
+    reason: The opinion says only that the crime happened somewhere in the area an 1889 act attached to the Eastern District of Texas, which took in part of the Choctaw Nation. It does not say in which nation.
+  - named_as: five civilized tribes
+    reason: A phrase in the statute the Court quotes (page 122); the case is not about these nations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

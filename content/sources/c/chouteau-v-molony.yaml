@@ -118,10 +118,34 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 57 U.S. (16 How. 203) 203 (1854). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep057/usrep057203/usrep057203.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1853-041), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- sac-and-fox-nation
+- sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+- sac-and-fox-tribe-of-the-mississippi-in-iowa
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sac-and-fox-nation
+    named_as: the Fox Indians; the Foxes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 237). The Foxes (Meskwaki) of the upper Mississippi, who joined the Sac in treaties with the United States; their people are today in three Sac and Fox nations, most of all the Sac and Fox Tribe of the Mississippi in Iowa.
+  - nation: sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+    named_as: the Fox Indians; the Foxes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 237). The Foxes (Meskwaki) of the upper Mississippi, who joined the Sac in treaties with the United States; their people are today in three Sac and Fox nations, most of all the Sac and Fox Tribe of the Mississippi in Iowa.
+  - nation: sac-and-fox-tribe-of-the-mississippi-in-iowa
+    named_as: the Fox Indians; the Foxes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 237). The Foxes (Meskwaki) of the upper Mississippi, who joined the Sac in treaties with the United States; their people are today in three Sac and Fox nations, most of all the Sac and Fox Tribe of the Mississippi in Iowa.
+  not_linked:
+  - named_as: the Winnebagoes
+    reason: Named only in passing as neighbors east of the river who consulted Dubuque (p. 222).
+  - named_as: the Attacapas village
+    reason: Used only as an example of an earlier sale of Indian land that the Spanish governor cut down (p. 238).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

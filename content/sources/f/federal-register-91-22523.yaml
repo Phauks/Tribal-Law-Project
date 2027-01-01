@@ -2,13 +2,13 @@ key: federal-register-91-22523
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Joint Tribal/BIA/DOl Advisory Task Force on Bureau of Indian Affairs Reorganization, Public Meeting; Notice Joint Tribal/BIA/DO l Advisory Task Force on Bureau of Indian Affairs
+  title: Joint Tribal/BIA/DOI Advisory Task Force on Bureau of Indian Affairs Reorganization, Public Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 47668-47670
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior
   number: FR Doc. 91-22523
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1991-09-19/pdf/FR-1991-09-19.pdf
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+- meetings
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Joint Tribal/BIA/DOl Advisory Task Force on Bureau of Indian Affairs Reorganization, Public Meeting; Notice Joint Tribal/BIA/DO l Advisory Task Force on Bureau of Indian Affairs, 56 Fed. Reg. 47,668 (Sept. 19, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-19, pages 328-330 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Joint Tribal/BIA/DOI Advisory Task Force on Bureau of Indian Affairs Reorganization, Public Meeting, 56 Fed. Reg. 47,668 (Sept. 19, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-19, pages 328-330 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-82-9893
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Health Professions Eligible for Scholarship Consideration Under the Health Professions Preparatory Scholarship Program for Indians and * the Indian Health Scholarship Program
+  title: Allied Health Professions Eligible for Scholarship Consideration Under the Health Professions Preparatory Scholarship Program for Indians and the Indian Health Scholarship Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: '15912'
+  author:
+  - literal: Public Health Service, Indian Health Service
   number: FR Doc. 82-9893
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-04-13/pdf/FR-1982-04-13.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1982-04-13/pdf/FR-1982-04-13.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-82-9999
 file:
   storage_key: federal-register/1982/82-9893.pdf
   checksum: cfc09680cda62e916f0ca5c5332d191d188cd6eb3da7f81e8815f55dce90a9d3
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Health Professions Eligible for Scholarship Consideration Under the Health Professions Preparatory Scholarship Program for Indians and * the Indian Health Scholarship Program, 47 Fed. Reg. 15,912 (Apr. 13, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-13, pages 160-160 of the scan), kept because it is about Indians or tribes (heading: Scholarship Program for Indians and *). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Allied Health Professions Eligible for Scholarship Consideration Under the Health Professions Preparatory Scholarship Program for Indians and the Indian Health Scholarship Program, 47 Fed. Reg. 15,912 (Apr. 13, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-13, pages 160-160 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

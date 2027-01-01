@@ -19,6 +19,13 @@ import { collections } from './collections.ts';
  */
 const undatedByMaking = new Set(['united-states-code-sections', 'regulation-sections', 'land-cessions']);
 
+/**
+ * Lists of law in force today, each item dated by its last change: "1847–2027"
+ * beside them read as the years of the laws, one of them not yet begun. A
+ * group that holds one gives no years, and neither does its section.
+ */
+const lawInForce = new Set(['state-statutes', 'state-regulations']);
+
 /** Where one group's part of a decade's column leads, when a list of that decade's documents exists. */
 const decadeLists: Record<string, (decade: number) => string> = {
 	'executive-orders': (decade) => `/laws/executive-orders?decade=${decade}s`
@@ -94,7 +101,12 @@ export function sectionYears(key: string): Pick<FederalHome, 'years' | 'groupYea
 	const groupYears: Record<string, string> = {};
 	let first = Infinity;
 	let last = -Infinity;
+	let inForce = false;
 	for (const group of section?.groups ?? []) {
+		if (group.links.some((link) => link.count && lawInForce.has(link.count))) {
+			inForce = true;
+			continue;
+		}
 		const years = group.links
 			.flatMap((link) => (link.count && !undatedByMaking.has(link.count) ? (collections.find((candidate) => candidate.identifier === link.count)?.items() ?? []) : []))
 			.flatMap((item) => (item.year ? [item.year] : []));
@@ -105,5 +117,5 @@ export function sectionYears(key: string): Pick<FederalHome, 'years' | 'groupYea
 		first = Math.min(first, groupFirst);
 		last = Math.max(last, groupLast);
 	}
-	return { years: Number.isFinite(first) ? `${first}–${last}` : undefined, groupYears };
+	return { years: Number.isFinite(first) && !inForce ? `${first}–${last}` : undefined, groupYears };
 }

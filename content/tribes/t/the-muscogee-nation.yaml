@@ -1,7 +1,7 @@
 id: the-muscogee-nation
 entity_type: native-nation
 names:
-  official: The Muscogee Nation
+  official: The Muscogee (Creek) Nation
   official_source: bia-recognized-entities-2026
 recognition:
 - type: federal
@@ -11,7 +11,6 @@ recognition:
   verification: bulk-import
   as_of: '2026-01-30'
   locator: 91 Fed. Reg. 4105
-  note: 'The notice adds in parentheses: Creek.'
 - type: federal
   earliest_record: treaty
   legal_basis: Treaty with the Creeks, Aug. 7, 1790, 7 Stat. 35
@@ -573,15 +572,6 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.creeksupremecourt.com/mcn-code/) returned HTTP 404,
     so it is not recorded.'
-- kind: constitution
-  title: 1979 Constitution Vote
-  link: https://www.muscogeenation.com/wp-content/uploads/2022/08/1979-Constitution-Vote.pdf
-  source: the-muscogee-nation-1979-constitution-vote-1160a5c1
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (10 titles and ordinances on the nation's website)
   link: https://www.muscogeenation.com/secretary-of-the-nation/uniform-commercial-code/
@@ -714,7 +704,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -724,11 +714,12 @@ gaming:
     note: 'Listed as: "Muscogee (Creek) Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "The Muscogee (Creek) Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Muscogee%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Matched on the Tribe column because the title spelling did not match the roster. Federal Register
-      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Matched on the Tribe column because the title spelling did not match the roster. Federal Register citation
+      converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Aug. 9, 2018. (source compact-ok-the-muscogee-nation-2018-08-17)'
   - state: OK
     status: approved
-    approved: '2005-04-08'
+    approved: '2005-03-16'
     federal_register_citation: 70 FR 18041
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -737,11 +728,13 @@ gaming:
     locator: result page 28 (?page=28), row 10
     note: 'Listed as: "Muscogee (Creek) Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "The Muscogee (Creek) Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.04.08%20Muscogee%20Creek%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/04/08/05-6986/indian-gaming.
-      Matched on the Tribe column because the title spelling did not match the roster. Federal Register
-      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/04/08/05-6986/indian-gaming. Matched
+      on the Tribe column because the title spelling did not match the roster. Federal Register citation converted
+      from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Mar. 16, 2005. (source compact-ok-the-muscogee-nation-2005)'
   - state: OK
     status: approved
+    approved: '2005-03-16'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district
@@ -1694,6 +1687,19 @@ treaties:
   verification: inferred
   locator: p. 931 (Treaty with the Creeks, 1866; Kappler header "June 14, 1866. | 14 Stats., 785. | Ratified July 19, 1866. | Proclaimed Aug. 11, 1866.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Muscogee (Creek) Nation The page is the treaty's first page as the Oklahoma State University database's address gives it.
+- title: Treaty with the Comanche, etc., 1835
+  signed: '1835-08-24'
+  statutes_at_large: 7 Stat. 474
+  kappler:
+    volume: 2
+    page: 435
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-comanche-etc-1835-0435
+  signatory: Muscogee nation
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 435 (Treaty with the Comanche, etc., 1835; Kappler header "Aug. 24, 1835. | 7 Stat., 474. | Proclamation, May 19, 1836.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation. Roley McIntosh signed first of the Muscogees. No person has checked the match.
 memberships:
 - organization: Inter-Tribal Council of the Five Civilized Tribes
   source: inter-tribal-council-of-the-five-civilized-tribes-home

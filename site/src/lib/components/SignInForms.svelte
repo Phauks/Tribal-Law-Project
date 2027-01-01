@@ -281,7 +281,7 @@
 {/snippet}
 
 <div class="heading-row">
-	<svelte:element this={level === 1 ? 'h1' : 'h2'} class="heading">{heading}</svelte:element>
+	<svelte:element this={level === 1 ? 'h1' : 'h2'} class="heading" id="{prefix}heading">{heading}</svelte:element>
 	{#if onclose}
 		<button class="close" type="button" aria-label="Close" title="Close" onclick={onclose}><X size={22} /></button>
 	{/if}

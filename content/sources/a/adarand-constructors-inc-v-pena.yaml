@@ -197,10 +197,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 515 U.S. 200 (1995). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep515/usrep515200/usrep515200.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1994-069), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, government]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Native Americans
+    reason: Named only as one of the groups that federal contracting law presumes to be disadvantaged; no nation is a party or at issue (pp. 205, 207).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

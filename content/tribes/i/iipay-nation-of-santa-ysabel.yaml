@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Iipay Nation of Santa Ysabel, California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Santa Ysabel Band of Diegueno Mission Indians of the Santa Ysabel Reservation
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)
@@ -236,7 +244,7 @@ gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '2003-12-22'
+    approved: '2003-11-21'
     federal_register_citation: 68 FR 71131
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -246,10 +254,12 @@ gaming:
     note: 'Listed as: "Iipay Nation of Santa Ysabel Tribal State Gaming Compact" (Approve); list''s Tribe
       column: "Iipay Nation of Santa Ysabel, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.12.22%20Iipay%20Nation%20of%20Santa%20Ysabel%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/12/22/03-31474/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 21, 2003. (source compact-ca-iipay-nation-of-santa-ysabel-2003-12-22)'
   - state: CA
     status: approved
+    approved: '2003-11-21'
     dispute_resolution_summary: The parties give written notice and meet and confer not later than ten
       days after receipt of the notice; if the dispute is not resolved within thirty calendar days after
       the first meeting, either party may seek arbitration before one neutral arbitrator under the Commercial
@@ -331,8 +341,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

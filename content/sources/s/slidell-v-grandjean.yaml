@@ -115,10 +115,17 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 111 U.S. 412 (1883). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep111/usrep111412/usrep111412.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1883-002), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- united-houma-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: united-houma-nation
+    named_as: Houmas and Bayou Goula tribes
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 416), though which nation of today is meant is likely rather than certain. The Houmas grant began with these tribes' sale of their river land in 1774. The suit was between later claimants; the Houma are tied to today's United Houma Nation by name only, not by anything in the opinion. No present nation carries the Bayou Goula name.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

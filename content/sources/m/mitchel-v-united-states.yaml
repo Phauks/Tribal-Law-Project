@@ -102,10 +102,48 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 34 U.S. (9 Pet. 711) 711 (1835). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep034/usrep034711/usrep034711.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1835-038), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- the-seminole-nation-of-oklahoma
+- seminole-tribe-of-florida
+- miccosukee-tribe-of-indians
+- the-muscogee-nation
+- poarch-band-of-creek-indians
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: the Seminole Indians (also "Seminole or Tallapoosa Indians")
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 730, 737, 755). The Seminoles of Spanish Florida, whose land the case is about; their people are today in the Seminole Nation of Oklahoma, the Seminole Tribe of Florida and the Miccosukee Tribe.
+  - nation: seminole-tribe-of-florida
+    named_as: the Seminole Indians (also "Seminole or Tallapoosa Indians")
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 730, 737, 755). The Seminoles of Spanish Florida, whose land the case is about; their people are today in the Seminole Nation of Oklahoma, the Seminole Tribe of Florida and the Miccosukee Tribe.
+  - nation: miccosukee-tribe-of-indians
+    named_as: the Seminole Indians (also "Seminole or Tallapoosa Indians")
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 730, 737, 755). The Seminoles of Spanish Florida, whose land the case is about; their people are today in the Seminole Nation of Oklahoma, the Seminole Tribe of Florida and the Miccosukee Tribe.
+  - nation: the-muscogee-nation
+    named_as: various tribes of Indians belonging to the great Creek confederacy
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 716, 725), though which nation of today is meant is likely rather than certain. The opinion treats the sellers as Creek towns and Seminoles together. The Creek people of the time are today mainly in the Muscogee Nation and the Poarch Band of Creek Indians.
+  - nation: poarch-band-of-creek-indians
+    named_as: various tribes of Indians belonging to the great Creek confederacy
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 716, 725), though which nation of today is meant is likely rather than certain. The opinion treats the sellers as Creek towns and Seminoles together. The Creek people of the time are today mainly in the Muscogee Nation and the Poarch Band of Creek Indians.
+  not_linked:
+  - named_as: the Allachua Indians
+    reason: Mentioned only in distinguishing the Arredondo case (p. 742).
+  - named_as: the Chickasaw and Choctaw Indians
+    reason: Mentioned only for the 1765 treaty of Mobile (p. 749).
+  - named_as: the Cherokees
+    reason: Mentioned only for the 1773 treaty of Augusta (p. 750).
 review:
   status: unverified
   by: scripts/caselaw/supreme_court_native_cases.py

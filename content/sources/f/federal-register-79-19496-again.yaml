@@ -2,11 +2,13 @@ key: federal-register-79-19496-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Technical and Supervisory Assistance Grants Program; Implementation Farmers Home Administration Technical and Supervisory Assistance
+  title: Technical and Supervisory Assistance Grants Program; Implementation, 7 CFR Part 1944, Subpart K
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 36887-9
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 79-19496
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-06-22/pdf/FR-1979-06-22.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Technical and Supervisory Assistance Grants Program; Implementation Farmers Home Administration Technical and Supervisory Assistance, 44 Fed. Reg. 36,887 (June 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-22, pages 471-488 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Technical and Supervisory Assistance Grants Program; Implementation, 7 CFR Part 1944, Subpart K, 44 Fed. Reg. 36,887 (June 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-22, pages 471-488 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

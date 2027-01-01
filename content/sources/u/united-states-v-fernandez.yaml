@@ -107,10 +107,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 35 U.S. (10 Pet. 303) 303 (1836). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep035/usrep035303/usrep035303.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1836-015), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: the Indians in East Florida
+    reason: The opinion speaks only of land "within the Indian boundary" and "the possession of the Indians" in East Florida and never names a nation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

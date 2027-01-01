@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1983-11-23/pdf/FR-1983-11-23.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-83-31612
 file:
   storage_key: federal-register/1983/83-31505.pdf
   checksum: 6b2bb2f2a11c9a1fd0dae3b5f32913dd5bb3c255db0f2b1c0c3954fe17997a96
@@ -38,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- mississippi-band-of-choctaw-indians
+topics:
+- meetings
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Presidential Commission on Indian Reservation Economies; Meeting, 48 Fed. Reg. 52,984 (Nov. 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-11-23, pages 126-126 of the scan), kept because it is about Indians or tribes (heading: Presidential Commission on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Presidential Commission on Indian Reservation Economies; Meeting, 48 Fed. Reg. 52,984 (Nov. 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-11-23, pages 126-126 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

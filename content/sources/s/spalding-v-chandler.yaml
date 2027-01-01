@@ -114,10 +114,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 160 U.S. 394 (1896). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep160/usrep160394/usrep160394.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-085), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- sault-ste-marie-tribe-of-chippewa-indians
+- bay-mills-indian-community
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sault-ste-marie-tribe-of-chippewa-indians
+    named_as: Chippewa Indians at Sault Ste. Marie
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 395), though which nation of today is meant is likely rather than certain. The opinion decides how long the reserve kept under the treaty of June 16, 1820 lasted and what land it covered. It speaks only of the Chippewa; that the people of the Sault are today in these two nations is general knowledge and needs a check. They are not a party.
+  - nation: bay-mills-indian-community
+    named_as: Chippewa Indians at Sault Ste. Marie
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 395), though which nation of today is meant is likely rather than certain. The opinion decides how long the reserve kept under the treaty of June 16, 1820 lasted and what land it covered. It speaks only of the Chippewa; that the people of the Sault are today in these two nations is general knowledge and needs a check. They are not a party.
+  not_linked:
+  - named_as: Ottawa and Chippewa Nations (treaty of 1836)
+    reason: Named for a later cession that left the 1820 reserve unchanged; no land of the Ottawa is at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

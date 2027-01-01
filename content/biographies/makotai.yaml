@@ -1,14 +1,22 @@
 key: makotai
 name: Makotai
-lead: Signed two treaties with the United States for the Potawatamie nation of Indians, 1817–1818.
+lead: Signed three treaties with the United States for the Potawatamie nation of Indians, 1814–1818.
 living: false
 names:
 - name: Macota
   note: as the Treaty with the Potawatomi, 1818 prints it
   source: treaty-with-the-potawatomi-1818
   where: 7 Stat. 186
+- name: Mac-kor-ta
+  note: as the Treaty with the Wyandot, etc., 1814 prints it
+  source: treaty-with-the-wyandot-etc-1814
+  where: 7 Stat. 120
 cases: []
 events:
+- when: July 22, 1814
+  text: Signed the Treaty with the Wyandot, etc., 1814, for the Potawatamies.
+  source: treaty-with-the-wyandot-etc-1814
+  where: 7 Stat. 120
 - when: Sept. 29, 1817
   text: Signed the Treaty with the Wyandot, etc., 1817, for the Pattawatimas.
   source: treaty-with-the-wyandot-etc-1817
@@ -17,4 +25,4 @@ events:
   text: Signed the Treaty with the Potawatomi, 1818, for the Potawatamie nation of Indians.
   source: treaty-with-the-potawatomi-1818
   where: 7 Stat. 186
-checked: '2026-11-26'
+checked: '2026-12-24'

@@ -2,11 +2,13 @@ key: federal-register-78-2357
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 1901— PROGRAM RELATED INSTRUCTIONS Subpart N— Indian Outreach Program
+  title: Indian Outreach Program, 7 C.F.R. Part 1901, Subpart N
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 3697-3698
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 78-2357
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-01-27/pdf/FR-1978-01-27.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 1901— PROGRAM RELATED INSTRUCTIONS Subpart N— Indian Outreach Program, 43 Fed. Reg. 3697 (Jan. 27, 1978). Cut from the day''s issue on GovInfo (FR-1978-01-27, pages 19-20 of the scan), kept because it is about Indians or tribes (heading: Subpart N— Indian Outreach Program). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Outreach Program, 7 C.F.R. Part 1901, Subpart N, 43 Fed. Reg. 3697 (Jan. 27, 1978). Cut from the day''s issue on GovInfo (FR-1978-01-27, pages 19-20 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

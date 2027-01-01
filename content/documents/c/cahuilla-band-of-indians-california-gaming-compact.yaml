@@ -18,6 +18,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2024-05-10'
@@ -64,12 +65,12 @@ versions:
     ended: '2024-05-10'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-cahuilla-band-of-indians-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_cahuilla_band_of_indians_tribal_state_gaming_compact.pdf
     sha256: 19b58b0fca24a8e26849163c5647b5896906148ef4ae8a036d91734eee3d80e3
@@ -84,7 +85,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: superseded
   amends:
@@ -95,12 +96,12 @@ versions:
     ended: '2024-05-10'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28198
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ca-cahuilla-band-of-indians-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.22_cahuilla_band_of_indians_tribal_state_gaming_compact.pdf
     sha256: 03144b110a3661d0f6d33f8c41eee081c769dc6bd1bf9fa39d76508c80ace93b

@@ -112,10 +112,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 305 U.S. 382 (1939). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep305/usrep305382/usrep305382.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1938-118), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, jurisdiction, trust]
+tribes:
+- grand-portage-band
+- minnesota-chippewa-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: grand-portage-band
+    named_as: Band of Chippewa Indians of Lake Superior (Grand Portage Indian Reservation)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 383). The Band was not a party, but its attorney filed a brief supporting the State. The report also calls it the Grand Portage-Grand Marais Band.
+  - nation: minnesota-chippewa-tribe
+    named_as: Minnesota Chippewa Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 386), though which nation of today is meant is likely rather than certain. The Tribe took part as a friend of the court on the State's side; it was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

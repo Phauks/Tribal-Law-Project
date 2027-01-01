@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1993-02-19'
     listed: '1993-03-04'
   approval:
     authority: secretary-of-the-interior
@@ -54,16 +55,14 @@ versions:
   amends:
   - 1993-original
   dates:
+    approved: '1995-04-04'
     listed: '1995-04-20'
-    published: '1995-04-20'
   approval:
     authority: secretary-of-the-interior
     action: approved
-    source: federal-register-95-9818
-    locator: 60 Fed. Reg. 19822 (Apr. 20, 1995)
   source: compact-wa-upper-skagit-indian-tribe-1995-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.04.20 Upper Skagit Indian Tribe Gaming
       Compact..pdf
@@ -94,13 +93,15 @@ versions:
     compared_with: 1993-original
     change: not-compared
     verification: inferred
+  note: The notice the list links, 60 Fed. Reg. 19822 (Apr. 20, 1995), is about the Chehalis amendment.
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Third amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -110,7 +111,7 @@ versions:
     locator: 64 Fed. Reg. 4460 (Jan. 28, 1999)
   source: compact-wa-upper-skagit-indian-tribe-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Upper Skagit Indian Tribe Tribal
       State Gaming Compact.pdf
@@ -156,12 +157,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fourth amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -171,7 +173,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-upper-skagit-indian-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2007.05.31 Upper Skagit Indian Tribe Tribal
       State Gaming Compact.pdf
@@ -215,12 +217,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fifth amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -230,7 +233,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-upper-skagit-indian-tribe-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Upper Skagit Indian Tribe Tribal
       State Gaming Compact.pdf
@@ -269,7 +272,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2026-amendment
-  label: 2026 amendment
+  label: Sixth amendment (2026)
   event: amendment
   status: in-effect
   amends:
@@ -284,7 +287,7 @@ versions:
     locator: 91 Fed. Reg. 35537 (June 11, 2026)
   source: compact-wa-upper-skagit-indian-tribe-2026-06-11
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/2026.01.28_upper_skagit_and_washington_6th_amendment_0.pdf
     sha256: e93cc17b6d8070068fb154b4bdab3b623f14e128b16362d37138ca994f9b7964

@@ -43,6 +43,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- territorial-government
+- war-and-military
+- courts-and-crime
+- census-and-population
 access:
   open: true
   pull_from:
@@ -62,3 +66,6 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705183027/https://www.govinfo.gov/app/details/SERIALSET-01122_00_00-006-0036-0000
   captured: '2026-07-05'
+subjects:
+- government
+- criminal

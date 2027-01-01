@@ -306,18 +306,26 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 414 U.S. 661 (1974). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep414/usrep414661/usrep414661.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1973-045), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land, jurisdiction, treaties]
 tribes:
 - oneida-indian-nation
+- oneida-nation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: oneida-indian-nation
-    named_as: Oneida Indian Nation
+    named_as: Oneida Indian Nation of New York State
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 663).
+  - nation: oneida-nation
+    named_as: Oneida Indian Nation of Wisconsin
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 663). Today's Oneida Nation in Wisconsin.
   not_linked:
-  - named_as: Oneida Indian Nation of New York
-    reason: More than one of today's nations shares this name (oneida-indian-nation, oneida-nation); which the case concerns has not been checked.
+  - named_as: Seneca Nation, Tuscarora Nation, Onondaga and Cayuga Nations
+    reason: Named only in the discussion of treaties and earlier New York cases (pp. 664 n. 3, 671-675).
+  - named_as: Cherokee Nation, Choctaw and Chickasaw Indians
+    reason: Named only in the discussion of earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

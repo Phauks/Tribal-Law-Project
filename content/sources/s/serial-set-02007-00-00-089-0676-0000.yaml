@@ -48,6 +48,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- fisheries-and-hunting
+- reservations
 access:
   open: true
   pull_from:
@@ -67,3 +70,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705122149/https://www.govinfo.gov/app/details/SERIALSET-02007_00_00-089-0676-0000
   captured: '2026-07-05'
+subjects:
+- jurisdiction
+- criminal
+tribes:
+- pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation

@@ -105,10 +105,40 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 121 U.S. 278 (1887). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep121/usrep121278/usrep121278.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1886-215), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction, land]
+tribes:
+- red-lake-band-of-chippewa-indians
+- turtle-mountain-band-of-chippewa-indians-of-north-dakota
+- little-shell-tribe-of-chippewa-indians-of-montana
+- chippewa-cree-indians-of-the-rocky-boys-reservation
+- white-earth-band
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Red Lake and Pembina Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 279). The bands are not parties. The opinion treats this as the same reservation as in United States v. 43 Gallons of Whiskey, 93 U.S. 188 and 108 U.S. 491.
+  - nation: turtle-mountain-band-of-chippewa-indians-of-north-dakota
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 279), though which nation of today is meant is likely rather than certain. Same successor list and caution as in the two 43 Gallons of Whiskey cases: the four come from the division of the Pembina judgment fund, which is general knowledge and not in the opinion, and need a check.'
+  - nation: little-shell-tribe-of-chippewa-indians-of-montana
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 279), though which nation of today is meant is likely rather than certain. Same successor list and caution as in the two 43 Gallons of Whiskey cases: the four come from the division of the Pembina judgment fund, which is general knowledge and not in the opinion, and need a check.'
+  - nation: chippewa-cree-indians-of-the-rocky-boys-reservation
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 279), though which nation of today is meant is likely rather than certain. Same successor list and caution as in the two 43 Gallons of Whiskey cases: the four come from the division of the Pembina judgment fund, which is general knowledge and not in the opinion, and need a check.'
+  - nation: white-earth-band
+    named_as: Pembina Indians
+    role: subject
+    historical: true
+    note: 'Matched by an AI reader who read the whole case (p. 279), though which nation of today is meant is likely rather than certain. Same successor list and caution as in the two 43 Gallons of Whiskey cases: the four come from the division of the Pembina judgment fund, which is general knowledge and not in the opinion, and need a check.'
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

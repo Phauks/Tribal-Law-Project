@@ -2,11 +2,13 @@ key: federal-register-48-3789
 kind: federal-register-notice
 citation:
   type: legislation
-  title: tion District Organizations and are sub­
+  title: Order Fixing Operation and Maintenance Charges, Flathead Indian Irrigation Project, Montana
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '13'
   page: 2313-2314
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 48-3789
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1948-04-29/pdf/FR-1948-04-29.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1948-04-29/pdf/FR-1948-04-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-48-3803
-- federal-register-48-3862
 file:
   storage_key: federal-register/1948/48-3789.pdf
   checksum: c0882fa828a550cbe6ec90d0d35cd196cac51d27ebfb6ee2eb99bac378d3eebd
@@ -37,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+topics:
+- irrigation-charges
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: tion District Organizations and are sub­, 13 Fed. Reg. 2313 (Apr. 29, 1948). Cut from the day''s issue on GovInfo (FR-1948-04-29, pages 7-8 of the scan), kept because it is about Indians or tribes (heading: District, Flathead Indian Irrigation Proj­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Order Fixing Operation and Maintenance Charges, Flathead Indian Irrigation Project, Montana, 13 Fed. Reg. 2313 (Apr. 29, 1948). Cut from the day''s issue on GovInfo (FR-1948-04-29, pages 7-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -112,10 +112,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 151 U.S. 577 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep151/usrep151577/usrep151577.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1893-133), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, treaties, land]
+tribes:
+- lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+    named_as: Chippewa tribe of Indians (La Court Oreilles reservation)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 578). The reservation's boundaries under the 1854 treaty and the band's right of occupancy are decided. The band is not a party.
+  not_linked:
+  - named_as: Other Chippewa bands of the treaties of 1842 and 1854
+    reason: Parties to the treaties, but only the Lac Courte Oreilles reservation is at issue.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

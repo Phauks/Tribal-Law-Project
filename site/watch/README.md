@@ -7,7 +7,7 @@ The Worker `tribal-law-project-radar` looks for new and changed legal material a
 - `worker.ts` runs every minute. It starts the watchers that are due, each as its own Workflows instance (`WatchRun`), asks the models about a few waiting items, and writes `watch/progress.json` to the private bucket. It serves a progress page at `/` and the same figures at `/status.json`, counts only, never an item's title or text.
 - `host-desk.ts` is a Durable Object, one per host. Every request to a host asks its desk first. The desk reads robots.txt once a day, spaces requests (5 seconds for government hosts, 30 for any other, longer if robots.txt asks), and backs off when a host answers 429 or 503.
 - `watchers/` holds one file per source and the list of every collection and nation page part no watcher feeds yet, with the reason (`watchers/index.ts`). `tests/source-watch-guard.test.ts` fails when a new collection or nation profile field has neither.
-- `make-known-identifiers.ts` writes the index of the records the project already holds (Federal Register numbers, links, file hashes, nation names) to `known-identifiers.json`, which the Worker bundles. It runs in the build, so git does not keep the file.
+- `make-known-identifiers.ts` writes the index of the records the project already holds (Federal Register numbers, links, file hashes, nation names) to `known-identifiers.bin`, which the Worker carries as packed bytes and unpacks at the first use (`site/src/lib/server/watch/known-pack.ts`), so its start stays within Cloudflare's one second. It runs in the build, so git does not keep the file.
 - The shared code (the drivers, rules, matching, triage, storage) is in `site/src/lib/server/watch/`, so the site's workspace page uses the same code.
 
 ## Watchers

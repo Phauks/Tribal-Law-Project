@@ -2,7 +2,7 @@ key: federal-register-75-1490
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ALEXANDER CREEK, ALASKA Ineligibility of Unlisted Village
+  title: Ineligibility of Unlisted Native Village of Alexander Creek
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
@@ -32,7 +32,6 @@ shares_link_with:
 - federal-register-75-1496
 - federal-register-75-1497
 - federal-register-75-1498
-- federal-register-75-1500
 file:
   storage_key: federal-register/1975/75-1490.pdf
   checksum: f72c102a8ba99acd6cdd397447413224443d475ec14f4aa86bd9d2b4bb19563c
@@ -45,13 +44,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- recognition
+- claims
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ALEXANDER CREEK, ALASKA Ineligibility of Unlisted Village, 40 Fed. Reg. 2841 (Jan. 16, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-16, pages 61-62 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ineligibility of Unlisted Native Village of Alexander Creek, 40 Fed. Reg. 2841 (Jan. 16, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-16, pages 61-62 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

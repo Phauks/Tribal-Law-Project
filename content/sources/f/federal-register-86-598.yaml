@@ -2,11 +2,13 @@ key: federal-register-86-598
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Filed 1-13-86; 10:49 am) Presidential Documents Memorandum of January 10, 1986 Memorandum for the Director of the Office of Management and Budget
+  title: Uniform Federal Assistance Regulations; Subpart I—Audits, 7 C.F.R. Part 3015
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 1483-1488
+  author:
+  - literal: U.S. Department of Agriculture, Office of the Secretary
   number: FR Doc. 86-598
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1986-01-14/pdf/FR-1986-01-14.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Filed 1-13-86; 10:49 am) Presidential Documents Memorandum of January 10, 1986 Memorandum for the Director of the Office of Management and Budget, 51 Fed. Reg. 1483 (Jan. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-14, pages 9-14 of the scan), kept because it is about Indians or tribes (names Indians or tribes 34 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Uniform Federal Assistance Regulations; Subpart I—Audits, 7 C.F.R. Part 3015, 51 Fed. Reg. 1483 (Jan. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-14, pages 9-14 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

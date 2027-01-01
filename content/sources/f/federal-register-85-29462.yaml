@@ -2,11 +2,13 @@ key: federal-register-85-29462
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Natural Gas Act. The first three projects bum oil due to air pollution restrictions. Federal Energy Regulatory are competing to transport natural gas On August 23,1985, the FERC issued a pommission from various sources outside of notice of intent to prepare a draft California to the Bakerfield, Cali
+  title: Pipeline Projects To Supply Natural Gas for Enhanced Oil Recovery in California; Supplemental Notice of Intent To Prepare a Draft Environmental Impact Statement
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 50941-50945
+  author:
+  - literal: Federal Energy Regulatory Commission
   number: FR Doc. 85-29462
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1985-12-13/pdf/FR-1985-12-13.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- oil-and-gas
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Natural Gas Act. The first three projects bum oil due to air pollution restrictions. Federal Energy Regulatory are competing to transport natural gas On August 23,1985, the FERC issued a pommission from various sources outside of notice of intent to prepare a draft California to the Bakerfield, Cali, 50 Fed. Reg. 50,941 (Dec. 13, 1985). Cut from the day''s issue on GovInfo (FR-1985-12-13, pages 59-63 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Pipeline Projects To Supply Natural Gas for Enhanced Oil Recovery in California; Supplemental Notice of Intent To Prepare a Draft Environmental Impact Statement, 50 Fed. Reg. 50,941 (Dec. 13, 1985). Cut from the day''s issue on GovInfo (FR-1985-12-13, pages 59-63 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-85-8483
 kind: federal-register-notice
 citation:
   type: legislation
-  title: subject matter of the investigations to the Directpr, Office of Trade Adjustment Assistance, at the address shown below, not later than April 19,1985
+  title: 'Job Training Partnership Act Native American Programs: Proposed Allocations and Formula, Program Year 1985'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 14036-14045
+  author:
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 85-8483
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1985-04-09/pdf/FR-1985-04-09.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: subject matter of the investigations to the Directpr, Office of Trade Adjustment Assistance, at the address shown below, not later than April 19,1985, 50 Fed. Reg. 14,036 (Apr. 9, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-09, pages 82-91 of the scan), kept because it is about Indians or tribes (names Indians or tribes 140 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Job Training Partnership Act Native American Programs: Proposed Allocations and Formula, Program Year 1985, 50 Fed. Reg. 14,036 (Apr. 9, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-09, pages 82-91 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- depredations
 access:
   open: true
   pull_from:
@@ -62,3 +64,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705132606/https://www.govinfo.gov/app/details/SERIALSET-01511_00_00-015-0098-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- cheyenne-and-arapaho-tribes
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation

@@ -2,11 +2,13 @@ key: federal-register-68-6508
 kind: federal-register-notice
 citation:
   type: legislation
-  title: of sec. fifteen (15) ; and the north half 8:46 a.m.l The issuance of permits for the use of (Ny2) of the northeast quarter (NEVi), land for dwelling purposes within any and the northeast quarter (NE^4) of the
+  title: Government of Indian Villages, Osage Reservation, Okla., 25 C.F.R. Part 74
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '33'
   page: 8270-8271
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 68-6508
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1968-06-04/pdf/FR-1968-06-04.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1968-06-04/pdf/FR-1968-06-04.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-68-6516
 file:
   storage_key: federal-register/1968/68-6508.pdf
   checksum: 1bec9e60b222a16b5becef7bf97d89046a626b2a85e2e7c759c388276e298438
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- the-osage-nation
+topics:
+- reservations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: of sec. fifteen (15) ; and the north half 8:46 a.m.l The issuance of permits for the use of (Ny2) of the northeast quarter (NEVi), land for dwelling purposes within any and the northeast quarter (NE^4) of the, 33 Fed. Reg. 8270 (June 4, 1968). Cut from the day''s issue on GovInfo (FR-1968-06-04, pages 18-19 of the scan), kept because it is about Indians or tribes (heading: Title 25— INDIANS twenty-two (22), all in township twenty-). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Government of Indian Villages, Osage Reservation, Okla., 25 C.F.R. Part 74, 33 Fed. Reg. 8270 (June 4, 1968). Cut from the day''s issue on GovInfo (FR-1968-06-04, pages 18-19 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

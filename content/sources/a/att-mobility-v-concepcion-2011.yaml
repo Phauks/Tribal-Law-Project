@@ -13,6 +13,23 @@ citation:
   page: '333'
   accessed:
     date-parts: [[2026, 11, 21]]
+caption:
+  printed: "AT&T MOBILITY LLC v. CONCEPCION et ux."
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep563/usrep563333/usrep563333.pdf
+  checked: '2026-12-23'
+opinions:
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep563/usrep563333/usrep563333.pdf
+  checked: '2026-12-23'
+  list:
+  - kind: majority
+    justice: "Antonin Scalia"
+    page: 336
+  - kind: concurrence
+    justice: "Clarence Thomas"
+    page: 352
+  - kind: dissent
+    justice: "Stephen G. Breyer"
+    page: 357
 original_link: https://www.law.cornell.edu/supremecourt/text/09-893
 retrieved: 2026-11-21
 archives:
@@ -28,6 +45,23 @@ court_dates:
   printed: "Argued November 9, 2010—Decided April 27, 2011"
   source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep563/usrep563333/usrep563333.pdf
   checked: '2026-11-23'
+supreme_court:
+  court: Roberts Court
+  natural_court: Roberts Court (2010-2016)
+  decision_type: majority opinion
+  vote: {majority: 5, minority: 4}
+  justices:
+  - {name: "John G. Roberts, Jr.", vote: majority}
+  - {name: "Antonin Scalia", vote: majority, opinion: majority}
+  - {name: "Anthony M. Kennedy", vote: majority}
+  - {name: "Clarence Thomas", vote: majority, opinion: concurrence}
+  - {name: "Ruth Bader Ginsburg", vote: minority}
+  - {name: "Stephen G. Breyer", vote: minority, opinion: dissent}
+  - {name: "Samuel A. Alito, Jr.", vote: majority}
+  - {name: "Sonia Sotomayor", vote: minority}
+  - {name: "Elena Kagan", vote: minority}
+  source: https://api.oyez.org/cases/2010/09-893
+  checked: '2026-12-23'
 courtlistener:
   cluster: 2959735
   citation: "563 U.S. 333"
@@ -150,31 +184,18 @@ jurisdictions:
 - level: federal
 methods: [arbitration]
 topics: [federal-arbitration-act, preemption, class-action-waiver, unconscionability,
-  landmark-case]
+  landmark-case, consumer-and-employee-protection]
 annotation: >-
-  Concepcion (No. 09-893, decided Apr. 27, 2011) held that California's Discover
-  Bank rule, which treated class waivers in consumer arbitration agreements as unconscionable,
-  is preempted by the FAA. The Court read § 2's saving clause to permit invalidation
-  by "generally applicable contract defenses, such as fraud, duress, or unconscionability,"
-  but not by defenses that apply only to arbitration (563 U.S. at 339, 131 S. Ct.
-  at 1746). Although the saving clause preserves those defenses, "nothing in it suggests
-  an intent to preserve state-law rules that stand as an obstacle to the accomplishment
-  of the FAA's objectives" (id. at 343, 131 S. Ct. at 1748), and "[r]equiring the
-  availability of classwide arbitration interferes with fundamental attributes of
-  arbitration" (id. at 344, 131 S. Ct. at 1748). (project analysis) Important for
-  drafting any Tribal consumer- or employment-protection limits on arbitration: rules
-  that single out arbitration are the ones most exposed to an FAA preemption challenge
-  in non-Tribal forums.
+  The Court held, five to four, that the Federal Arbitration Act (FAA) preempts a California rule that treated most class-action waivers in consumer arbitration agreements as unconscionable (at 340, 343-44, 352). Section 2 leaves room for general contract defenses such as fraud, duress and unconscionability, but not for defenses that apply only to arbitration or that draw their meaning from it (at 339). A law that bars arbitration of a type of claim outright is displaced (at 341). So is a general doctrine used to demand procedures at odds with arbitration, such as court-style discovery, evidence rules or a jury (at 341-44). States may still require that a class waiver be highlighted (at 347 n.6). Justice Thomas would have limited the exception to defects in how the agreement was made (at 353-55). Justice Breyer, for four Justices, would have upheld the rule because it treated litigation and arbitration alike (at 357-67). The opinion addresses state law and does not mention Tribal courts or Tribal law. It helps mainly to predict how a consumer protection in a Native nation's arbitration law would fare in a federal or state court. (project analysis)
 access:
   open: true
   pull_from: [free-web]
   note: >-
-    Pinpoints were checked against a Westlaw copy that the lead author pulled on
-    2026-11-20 (563 U.S. 333, 131 S. Ct. 1740, 179 L. Ed. 2d 742). The copy is kept
-    privately for the project and is not redistributed.
+    Read in full, Dec. 23, 2026, in a Westlaw copy (563 U.S. 333, 131 S. Ct. 1740, 179 L. Ed. 2d 742); opinion pages checked against the official report. The copy is kept privately for the project and is not redistributed.
 found_in:
 - 2026-11-21-united-states-dispute-resolution
-notes: Read on the original page. Citator check not yet run.
+notes: >-
+  Read in full, Dec. 23, 2026. Page cites are to U.S. Reports. No citator result is recorded.
 nations_in_case:
   checked: '2026-11-23'
   named: []

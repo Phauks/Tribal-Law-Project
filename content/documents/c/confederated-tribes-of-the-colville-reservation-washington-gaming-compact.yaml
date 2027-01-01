@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2002-12-18'
     listed: '2003-01-08'
     published: '2003-01-08'
   approval:
@@ -55,12 +56,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2007-amendment
-  label: 2007 amendment
+  label: First amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 2003-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -70,7 +72,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-confederated-tribes-of-the-colville-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_confederated_tribes_of_the_colville_reservation_tribal_state_gaming_compact_0.pdf
     sha256: c3bb4f782d779c3d8a2fe870e3e09c024c1b3800a7a5eddb4b66d54c1440363b
@@ -115,12 +117,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Second amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2003-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -130,7 +133,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-confederated-tribes-of-the-colville-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2015.06.04_confederated_tribes_of_the_colville_reservation_tribal_state_gaming_compact.pdf
     sha256: d98f4b8b8538296108a92a6884877941cc3ef0e0e2ec2919e68ce13afac1422f
@@ -170,7 +173,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Third amendment (2021)
   event: amendment
   status: in-effect
   amends:
@@ -185,7 +188,7 @@ versions:
     locator: 86 Fed. Reg. 51373 (Sept. 15, 2021)
   source: compact-wa-confederated-tribes-of-the-colville-reservation-2021-09-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.15_confederated_tribes_of_the_colville_reservation_tribal_state_gamign_compact.pdf
     sha256: 6e276b6d6a46a6649456ef3a5d539b3684bdfc747f67a6f7f2f9833511ac3095

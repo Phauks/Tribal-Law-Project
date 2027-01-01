@@ -408,15 +408,6 @@ governance:
   as_of: '2026-11-23'
   locator: Section 4
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. The governing document as the nation''s website posts it; the page does not say whether it is the version now in effect. Reader''s note on the pages: Only the Revised Tribal Election Ordinance is saved as governing text (the constitution itself is not among the pages), its adoption year is unreadable in the scan, and the homepage agrees with it.'
-- aspect: amendment
-  value: Two-thirds vote of all Tribal Council seats
-  quote: suspended only by affirmative vote of two-thirds of all Tribal Council seats
-  source: northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-website-nct-legislative-district-20vote-tribalelection-pdf
-  confidence: medium
-  verification: read-in-full
-  as_of: '2026-11-23'
-  locator: Section 24
-  note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. The governing document as the nation''s website posts it; the page does not say whether it is the version now in effect. Reader''s note on the pages: Only the Revised Tribal Election Ordinance is saved as governing text (the constitution itself is not among the pages), its adoption year is unreadable in the scan, and the homepage agrees with it.'
 - aspect: secretarial-approval
   value: Required for amendments
   quote: ecnve until it shall have been approved by the Secretary of the
@@ -611,134 +602,144 @@ gaming:
   compacts:
   - state: MT
     status: approved
-    approved: '2013-03-21'
+    approved: '2013-03-08'
     federal_register_citation: 78 FR 17427
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2013-03-21'
     locator: result page 20 (?page=20), row 7
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.03.21_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.03.21_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2013/03/21/2013-06444/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 8, 2013. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-2013-03-21)'
   - state: MT
     status: approved
-    approved: '1993-12-27'
+    approved: '1993-12-15'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-12-27'
     locator: result page 20 (?page=20), row 8
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.12.27_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.12.27_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Dec. 15, 1993. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-1993-12-27)'
   - state: MT
     status: approved
-    approved: '1998-05-08'
+    approved: '1998-04-30'
     federal_register_citation: 63 FR 25518
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-05-08'
     locator: result page 20 (?page=20), row 9
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.05.08_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.05.08_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/05/08/98-12261/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Apr. 30, 1998. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-1998-05-08)'
   - state: MT
     status: approved
-    approved: '1993-05-03'
+    approved: '1993-04-15'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-05-03'
     locator: result page 20 (?page=20), row 10
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.05.03_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.05.03_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Apr. 15, 1993. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-1993-05-03)'
   - state: MT
-    status: deemed-approved
-    approved: '2007-04-30'
+    status: approved
+    approved: '2007-04-12'
     federal_register_citation: 72 FR 21284
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-04-30'
     locator: result page 20 (?page=20), row 11
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Deemed Approved); list''s Tribe column: "Northern Cheyenne Tribe of the Northern
-      Cheyenne Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.04.30_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2007/04/30/E7-8134/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Deemed Approved); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
+      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.04.30_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2007/04/30/E7-8134/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Apr. 12, 2007. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-2007-04-30)'
   - state: MT
     status: approved
-    approved: '1999-09-01'
+    approved: '1999-08-19'
     federal_register_citation: 64 FR 47858
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-09-01'
     locator: result page 20 (?page=20), row 12
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.09.01_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.09.01_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/09/01/99-22705/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 19, 1999. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-1999-09-01)'
   - state: MT
     status: approved
-    approved: '2002-08-05'
+    approved: '2002-07-19'
     federal_register_citation: 67 FR 50689
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2002-08-05'
     locator: result page 20 (?page=20), row 13
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.08.05_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.08.05_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/08/05/02-19641/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on July 19, 2002. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-2002-08-05)'
   - state: MT
     status: approved
-    approved: '2002-05-31'
+    approved: '2002-05-02'
     federal_register_citation: 67 FR 38145
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2002-05-31'
     locator: result page 20 (?page=20), row 14
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.05.31_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation,
+      Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2002.05.31_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/05/31/02-13650/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 2, 2002. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-2002-05-31)'
   - state: MT
     status: approved
-    approved: '2000-06-08'
+    approved: '2000-05-25'
     federal_register_citation: 65 FR 36461
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-06-08'
     locator: result page 20 (?page=20), row 15
-    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State
-      Gaming Compact" (Extensions); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne
-      Indian Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.06.08_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Northern Cheyenne Tribe of the Northern Cheyenne Indian Reservation Tribal State Gaming
+      Compact" (Extensions); list''s Tribe column: "Northern Cheyenne Tribe of the Northern Cheyenne Indian
+      Reservation, Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.06.08_northern_cheyenne_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/06/08/00-14504/indian-gaming.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      May 25, 2000. (source compact-mt-northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation-2000-06-08)'
   - state: MT
     status: approved
+    approved: '2013-03-08'
     dispute_resolution_summary: The Agreement has no arbitration, mediation or other dispute resolution
       clause; for a substantial and continuing default the other party may terminate after giving 90 days'
       written notice and an opportunity to cure, and on request the State will negotiate in good faith
@@ -805,7 +806,7 @@ jurisdiction:
   locator: Mont. Legis. Servs. Div. memo p. 1; Mont. Code Ann. § 2-1-301
   note: 'Secondary source (legislative staff). Statutory text names only Flathead in § 2-1-301. Little Shell has no reservation in the roster data. Turtle Mountain (ND-based) has MT presence only. Fort Peck: a state court allowed divorce under a 1938 tribal enactment (State ex rel. Iron Bear v. Dist. Ct., 162 Mont. 335, 512 P.2d 1292 (1973)); that is tribal consent in a domestic-relations setting, not Public Law 280; the research read only the opening. Also cites: montana-code-annotated-2-1-301.'
 - topic: public-law-280
-  value: optional-state
+  value: not-assumed
   detail: Montana law lets any other tribe request state jurisdiction by resolution to the governor, who must proclaim it within 60 days, but only after the tribe's own approval and the consent of each affected county commission. (Mont. Code Ann. § 2-1-302.)
   source: montana-code-annotated-2-1-301
   confidence: high
@@ -852,6 +853,15 @@ jurisdiction:
   verification: inferred
   as_of: '1992'
   locator: Congressional Research Service, R44148, Table 1, 1992
+- topic: public-law-280
+  value: not-assumed
+  detail: 'South Dakota holds no Public Law 280 jurisdiction: its 1957 act was never consented to, its 1961 act never took general effect, and the part of the 1961 act on highways was held invalid. (Rosebud Sioux Tribe v. South Dakota, 900 F.2d 1164, 1166-67, 1172 (8th Cir. 1990).) This covers the nation''s Indian country in South Dakota.'
+  source: rosebud-sioux-tribe-v-south-dakota-1990
+  confidence: medium
+  verification: inferred
+  as_of: '1990'
+  locator: 900 F.2d at 1166-67, 1172
+  note: The case concerned four other Tribes; its reading of the state statutes covers all Indian lands in the state. Nation placed in South Dakota by the Census Bureau's land areas.
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Montana Department of Public Health and Human Services

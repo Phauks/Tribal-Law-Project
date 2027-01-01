@@ -168,10 +168,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 463 U.S. 713 (1983). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep463/usrep463713/usrep463713.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1982-154), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, government]
+tribes:
+- pala-band-of-mission-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: pala-band-of-mission-indians
+    named_as: Pala Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 715-716). The respondent trader was a citizen of the Band (n. 2, p. 715) and ran a store on the Pala Reservation. The Band filed an amicus brief as the Pala Band of Mission Indians.
+  not_linked:
+  - named_as: Muckleshoot Indian Tribe
+    reason: Party only to a companion case in the court of appeals that was sent back and is not decided here (n. 5, pp. 716-717).
+  - named_as: Tulalip Tribes
+    reason: Party only to a companion case in the court of appeals that was sent back and is not decided here (n. 5, pp. 716-717).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,0 +1,57 @@
+key: federal-register-74-21582
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Hearing Order on Radio Licenses and Applications of a Telephone Company
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 33592-33596
+  author:
+  - literal: Federal Communications Commission
+  number: FR Doc. 74-21582
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-09-18/pdf/FR-1974-09-18.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 9
+      - 18
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-09-18/pdf/FR-1974-09-18.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1974/74-21582.pdf
+  checksum: ac0fbd00abb55611e78170b1e26df4b3afd3d9de7db297a0605d559e09729ef6
+  media_type: application/pdf
+  bytes: 1534415
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- navajo-nation
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Hearing Order on Radio Licenses and Applications of a Telephone Company, 39 Fed. Reg. 33,592 (Sept. 18, 1974). Cut from the day''s issue on GovInfo (FR-1974-09-18, pages 106-110 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-09-18 by script; not compared with the printed page

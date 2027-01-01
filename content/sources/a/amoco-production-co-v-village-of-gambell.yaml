@@ -195,16 +195,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 480 U.S. 531 (1987). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep480/usrep480531/usrep480531.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1986-055), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [environment, land]
 tribes:
 - native-village-of-gambell
+- stebbins-community-association
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2026-12-23'
   named:
   - nation: native-village-of-gambell
-    named_as: Village of Gambell
+    named_as: VILLAGE OF GAMBELL
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 535).
+  - nation: stebbins-community-association
+    named_as: Alaska Native villages of Gambell and Stebbins
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 535). The village of Stebbins was a plaintiff and respondent ("et al." in the caption); its federally recognized government is the Stebbins Community Association.
+  not_linked:
+  - named_as: Nunam Kitlutsisti
+    reason: The opinion describes it as an organization of Yukon Delta Natives that joined Gambell's second complaint, not as a Tribal government.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

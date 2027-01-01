@@ -43,7 +43,7 @@ class SouthCarolina(State):
     CODE_NAME = 'Code of Laws of South Carolina 1976'
     CODE_SHORT = 'S.C. Code Ann.'
     AUTHOR = 'South Carolina General Assembly'
-    EDITION = 2025
+    EDITION = 2026
     RETRIEVED = '2026-11-27'
     KEY_PREFIX = 'south-carolina-code'
     SOURCE_NOTE = "Text read from the South Carolina Legislative Services Agency's page for the section's chapter of the Code of Laws (scstatehouse.gov/code) on Nov. 27, 2026."

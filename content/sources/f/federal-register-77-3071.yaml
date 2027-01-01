@@ -1,0 +1,58 @@
+key: federal-register-77-3071
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Modernization Program—PHA-Owned Projects, 24 C.F.R. Part 868
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 63-6076
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Housing—Federal Housing Commissioner
+  number: FR Doc. 77-3071
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-02-01/pdf/FR-1977-02-01.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 2
+      - 1
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-02-01/pdf/FR-1977-02-01.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-77-2130
+file:
+  storage_key: federal-register/1977/77-3071.pdf
+  checksum: a2287f1313d817622ad45eb1e0ad6a63201a6d0f144e71cb54335b5bd3f8ba7a
+  media_type: application/pdf
+  bytes: 1707426
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Modernization Program—PHA-Owned Projects, 24 C.F.R. Part 868, 42 Fed. Reg. 63 (Feb. 1, 1977). Cut from the day''s issue on GovInfo (FR-1977-02-01, pages 79-92 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-02-01 by script; not compared with the printed page

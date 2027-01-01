@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Sisseton-Wahpeton Sioux Tribe of the Lake Traverse Reservation, South Dakota
+    source: bia-recognized-entities-2002
+    confidence: high
+    verification: bulk-import
+    as_of: '2002-07-12'
+    locator: 67 Fed. Reg. 46331
+    note: An earlier name, printed in the federal lists from 1980 to 2002.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -575,14 +583,14 @@ governing_documents:
   note: Matched by former name (Sisseton-Wahpeton Sioux Tribe); confirm. Historical text as originally
     approved; the nation may have amended or replaced it since.
 - kind: court-rules
-  title: Rules Of Appellate Procedure
+  title: Rules of Appellate Procedure
   link: https://swo-nsn.gov/media/xl2d1yk1/swo-supreme-court-rules-of-appellate-procedure.pdf
   source: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-rules-of-appellate-procedure-a02ed990
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (94 titles and ordinances on the nation's website)
   link: https://swo-nsn.gov/departments/justice-department/legal-department/
@@ -631,29 +639,31 @@ gaming:
   compacts:
   - state: ND
     status: approved
-    approved: '1993-02-03'
+    approved: '1993-01-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-02-03'
     locator: result page 20 (?page=20), row 24
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.02.03_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.'
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.02.03_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Jan. 25, 1993. (source compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1993-02-03)'
   - state: ND
     status: approved
-    approved: '1994-07-13'
+    approved: '1994-07-01'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1994-07-13'
     locator: result page 20 (?page=20), row 25
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.07.13_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.'
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.07.13_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on July 1, 1994. (source compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1994-07-13)'
   - state: ND
     status: approved
-    approved: '1997-07-24'
+    approved: '1997-07-16'
     federal_register_citation: 62 FR 39859
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -661,14 +671,15 @@ gaming:
     as_of: '1997-07-24'
     locator: result page 21 (?page=21), row 1
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1997.07.24_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1997.07.24_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1997/07/24/97-19430/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on July 16, 1997. (source compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1997-07-24)'
   - state: ND
     status: approved
-    approved: '2013-03-21'
+    approved: '2013-03-11'
     federal_register_citation: 78 FR 17427
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -676,14 +687,15 @@ gaming:
     as_of: '2013-03-21'
     locator: result page 21 (?page=21), row 2
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.03.21_sisseton_wahpeton_sioux_tribal_state_gaming_compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.03.21_sisseton_wahpeton_sioux_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2013/03/21/2013-06446/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 11, 2013. (source compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2013-03-21)'
   - state: ND
     status: approved
-    approved: '1999-11-23'
+    approved: '1999-11-01'
     federal_register_citation: 64 FR 65722
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -691,14 +703,15 @@ gaming:
     as_of: '1999-11-23'
     locator: result page 21 (?page=21), row 3
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.11.23_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.11.23_sisseton_wahpeton_oyate_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/11/23/99-30553/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 1, 1999. (source compact-nd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1999-11-23)'
   - state: ND
     status: approved
-    approved: '2022-12-19'
+    approved: '2022-12-13'
     federal_register_citation: 87 FR 77633
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -706,14 +719,14 @@ gaming:
     as_of: '2022-12-19'
     locator: result page 21 (?page=21), row 4
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.12.19_sisseton-wahpeton_oyate_tribal_state_gaming_compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.12.19_sisseton-wahpeton_oyate_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/12/19/2022-27471/indian-gaming-approval-of-tribal-state-class-iii-gaming-compacts-in-the-state-of-north-dakota.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 13, 2022. (source compact-nd-sisseton-wahpeton-oyate-of-the-lake-trav-2022)'
   - state: SD
     status: approved
-    approved: '2021-07-13'
     federal_register_citation: 86 FR 36765
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -721,14 +734,14 @@ gaming:
     as_of: '2021-07-13'
     locator: result page 36 (?page=36), row 13
     note: 'Listed as: "Sisseton Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.07.13%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.07.13%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/07/13/2021-14833/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-south-dakota.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2021-07-13)'
   - state: SD
     status: approved
-    approved: '2021-12-03'
     federal_register_citation: 86 FR 68682
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -736,14 +749,15 @@ gaming:
     as_of: '2021-12-03'
     locator: result page 36 (?page=36), row 14
     note: 'Listed as: "Sisseton Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.10.14%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.10.14%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/12/03/2021-26274/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-south-dakota.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2021-12-03)'
   - state: SD
     status: approved
-    approved: '1995-02-16'
+    approved: '1995-01-26'
     federal_register_citation: 60 FR 9258
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -751,24 +765,26 @@ gaming:
     as_of: '1995-02-16'
     locator: result page 36 (?page=36), row 15
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.02.16%20Sissteon%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact_0.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.02.16%20Sissteon%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact_0.pdf.
       (Source federal-register-api-gaming-notices.) Federal Register citation found by matching the listed
-      date to the only Indian Gaming notice published that day (not linked in the list).'
+      date to the only Indian Gaming notice published that day (not linked in the list). What the document
+      shows: The Interior Department approved it on Jan. 26, 1995. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1995-02-16)'
   - state: SD
     status: approved
-    approved: '1991-04-01'
+    approved: '1991-03-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-04-01'
     locator: result page 36 (?page=36), row 16
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.04.01%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.'
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.04.01%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Mar. 25, 1991. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1991-04-01)'
   - state: SD
     status: approved
-    approved: '2012-12-28'
+    approved: '2012-12-20'
     federal_register_citation: 77 FR 76513
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -776,25 +792,27 @@ gaming:
     as_of: '2012-12-28'
     locator: result page 36 (?page=36), row 17
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202012.12.28%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202012.12.28%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2012/12/28/2012-31180/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 20, 2012. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2012-12-28)'
   - state: SD
-    status: approved
-    approved: '1991-12-04'
+    status: deemed-approved
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-12-04'
     locator: result page 36 (?page=36), row 18
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.12.04%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact_0.pdf.'
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.12.04%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact_0.pdf.
+      What the document shows: The Interior Department did not act within 45 days, so it is considered approved
+      (25 U.S.C. § 2710(d)(8)(C)). (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1991-12-04)'
   - state: SD
     status: approved
-    approved: '1998-05-08'
+    approved: '1998-04-30'
     federal_register_citation: 63 FR 25519
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -802,14 +820,15 @@ gaming:
     as_of: '1998-05-08'
     locator: result page 36 (?page=36), row 19
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.05.08%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.05.08%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/05/08/98-12260/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Apr. 30, 1998. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1998-05-08)'
   - state: SD
     status: approved
-    approved: '2000-11-08'
+    approved: '2000-10-25'
     federal_register_citation: 65 FR 67016
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -817,25 +836,27 @@ gaming:
     as_of: '2000-11-08'
     locator: result page 36 (?page=36), row 20
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.11.08%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.11.08%20Sisseton%20Wahpeton%20Oyate%20of%20the%20Lake%20Traverse%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/11/08/00-28587/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 25, 2000. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-2000-11-08)'
   - state: SD
     status: approved
-    approved: '1993-10-07'
+    approved: '1993-09-24'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-10-07'
     locator: result page 36 (?page=36), row 21
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201993.10.07%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.'
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201993.10.07%20Sisseton%20Wahpeton%20Oyate%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Sept. 24, 1993. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-traverse-reservation-1993-10-07)'
   - state: SD
     status: approved
-    approved: '2019-04-01'
+    approved: '2019-03-13'
     federal_register_citation: 84 FR 12273
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -843,13 +864,15 @@ gaming:
     as_of: '2019-04-01'
     locator: result page 36 (?page=36), row 22
     note: 'Listed as: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South
-      Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2019.04.01_sisseton_wahpeton_oyate_of_the_lake_traverse_reservation_tribal_state_gaming_compact.1.pdf.
+      (Approve); list''s Tribe column: "Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota".
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2019.04.01_sisseton_wahpeton_oyate_of_the_lake_traverse_reservation_tribal_state_gaming_compact.1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/04/01/2019-06296/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-in-the-state-of-south.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 13, 2019. (source compact-sd-sisseton-wahpeton-oyate-of-the-lake-trav-2019)'
   - state: ND
     status: approved
+    approved: '2022-12-13'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if unresolved after
       90 days they must first try mediation (by an agreed mediator or under American Arbitration Association
       commercial mediation procedures in Bismarck), and once mediation fails or 180 days pass either party
@@ -868,7 +891,7 @@ gaming:
       list (2022-12-19).
   - state: SD
     status: approved
-    approved: '2019-04-01'
+    approved: '2019-03-13'
     dispute_resolution_summary: Either party may bring a dispute over interpretation of the compact in
       federal district court, while a separate three-person binding Arbitration Board that includes the
       chairs of the state and tribal gaming commissions decides contested license-suitability and slot
@@ -1000,7 +1023,7 @@ jurisdiction:
   confidence: medium
   verification: read-in-full
   locator: 900 F.2d at 1166-67; S.D. Codified Laws §§ 1-1-12, 1-1-18
-  note: 'Quote is the 1957 assumption text, § 1-1-12, shown because it is still printed in the code. Conclusion that nothing is in force is mine, drawn from Rosebud (1990) plus the statutes; the research did not find any later tribal consent election or any post-1990 South Dakota assumption. Goldberg (2010) fn. 4 reaches the same view. Also cites: south-dakota-codified-laws-1-1-12, south-dakota-codified-laws-1-1-18.'
+  note: 'The 1957 act, § 1-1-12, is still printed in the code. That nothing is in force is an inference from Rosebud (1990) plus the statutes; the research did not find any later tribal consent election or any post-1990 South Dakota assumption. Goldberg (2010) fn. 4 reaches the same view. Also cites: south-dakota-codified-laws-1-1-12, south-dakota-codified-laws-1-1-18.'
 - topic: public-law-280
   value: optional-state-consent-not-given
   detail: North Dakota's ch. 27-19 extends state civil jurisdiction over a reservation only on acceptance by its Indian citizens, and the Legislative Council staff reported in 2004 that no tribe had voted to consent after 1968. (N.D. Legis. Council Memo. 59215, at 3 (2004).)
@@ -1192,6 +1215,19 @@ treaties:
   verification: inferred
   locator: p. 956 (Treaty with the Sioux-Sisseton and Wahpeton Bands, 1867; Kappler header "Feb. 19, 1867. | 15 Stat., 505. | Ratified April 15, | 1867. | Proclaimed May 2, | 1867.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. The page is the treaty's first page as the Oklahoma State University database's address gives it.
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Sioux tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: Wabasha, Little Crow, Red Wing, Shakopee and Black Dog (Mdewakanton), "Wappitong" and "Supetong" (Wahpeton), "Sussitong" (Sisseton, with Sleepy Eyes) and "Wappacoota" (Wahpekute). The nations listed are the present homes of those four Dakota divisions, Fort Peck through its Sisseton and Wahpeton people; the match of band to nation is general knowledge. No person has checked the match.'
 land_establishment:
 - land_area: Lake Traverse Reservation, Dakota Territory
   method: treaty

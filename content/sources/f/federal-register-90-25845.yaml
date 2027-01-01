@@ -2,13 +2,13 @@ key: federal-register-90-25845
 kind: federal-register-notice
 citation:
   type: legislation
-  title: White Earth Reservation Land Settlement Act of 1985
+  title: White Earth Reservation Land Settlement Act of 1985; Determinations of the Heirs of Persons Who Died Entitled to Compensation, 43 C.F.R. Part 4
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 46530-46535
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of Hearings and Appeals
   number: FR Doc. 90-25845
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1990-11-05/pdf/FR-1990-11-05.pdf
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1990-11-05/pdf/FR-1990-11-05.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-90-25846
 file:
   storage_key: federal-register/1990/90-25845.pdf
   checksum: a89354401f6933de808b8e4fc1d421236d65ee0f534b1d9011717b60114e3cb6
@@ -38,13 +36,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- white-earth-band
+- minnesota-chippewa-tribe
+topics:
+- allotment
+- claims
+subjects:
+- land
+- trust
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: White Earth Reservation Land Settlement Act of 1985, 55 Fed. Reg. 46,530 (Nov. 5, 1990). Cut from the day''s issue on GovInfo (FR-1990-11-05, pages 46-51 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: White Earth Reservation Land Settlement Act of 1985; Determinations of the Heirs of Persons Who Died Entitled to Compensation, 43 C.F.R. Part 4, 55 Fed. Reg. 46,530 (Nov. 5, 1990). Cut from the day''s issue on GovInfo (FR-1990-11-05, pages 46-51 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- reservations
 access:
   open: true
   pull_from:
@@ -62,3 +64,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705191112/https://www.govinfo.gov/app/details/SERIALSET-04361_00_00-156-0558-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
+- kickapoo-tribe-of-oklahoma

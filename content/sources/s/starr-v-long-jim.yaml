@@ -105,10 +105,20 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 227 U.S. 613 (1913). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep227/usrep227613/usrep227613.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1912-130), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- confederated-tribes-of-the-colville-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: confederated-tribes-of-the-colville-reservation
+    named_as: Indians of the Columbia and Colville reservations
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 615), though which nation of today is meant is likely rather than certain. Under the 1883 Moses Agreement most people of the Columbia Reservation were to move to the Colville Reservation. The opinion does not name Long Jim's own band.
+  not_linked:
+  - named_as: Long Jim's band
+    reason: The opinion says that he was its chief but does not name it.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -2,11 +2,13 @@ key: federal-register-88-4864
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections
+  title: National Pollutant Discharge Elimination System Sewage Sludge Permit Regulations; State Sludge Management Program Requirements; Notice of Reproposal and Proposal
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 7629-7673
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 88-4864
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-03-09/pdf/FR-1988-03-09.pdf
@@ -37,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- tribal-government
+subjects:
+- environment
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections, 53 Fed. Reg. 7629 (Mar. 9, 1988). Cut from the day''s issue on GovInfo (FR-1988-03-09, pages 147-181 of the scan), kept because it is about Indians or tribes (names Indians or tribes 61 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Pollutant Discharge Elimination System Sewage Sludge Permit Regulations; State Sludge Management Program Requirements; Notice of Reproposal and Proposal, 53 Fed. Reg. 7629 (Mar. 9, 1988). Cut from the day''s issue on GovInfo (FR-1988-03-09, pages 147-181 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

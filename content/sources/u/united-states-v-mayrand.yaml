@@ -115,10 +115,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 154 U.S. 552 (1867). Official report scan: https://archive.org/download/sim_united-states-supreme-court-cases-adjudged_1894_154/sim_united-states-supreme-court-cases-adjudged_1894_154.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1866-135), the Caselaw Access Project''s text of the report and the Internet Archive scan named in research/supreme-court-coverage/other-scans.json; not yet read by a person. The case is printed in volume 154''s appendix of cases not reported before, which the Library of Congress did not scan; this is the Internet Archive''s scan of the volume.'
-tribes: []
+subjects: [criminal, jurisdiction]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: the Chippewa Tribe
+    reason: The opinion says only that the liquor was sold to "an Indian of the Chippewa Tribe" under a federal agent, in a case from Minnesota. It does not say which band or reservation, and seven or more Chippewa nations of today are in Minnesota.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,14 +1,7 @@
 id: wampanoag-tribe-of-gay-head
 entity_type: native-nation
 names:
-  official: Wampanoag Tribe of Gay Head
-  alternate:
-  - name: Wampanoag Tribe of Gay Head (Aquinnah)
-    source: wampanoag-tribe-of-gay-head-home
-    confidence: high
-    verification: title-only
-    as_of: '2026-11-21'
-    note: name as shown on the site
+  official: Wampanoag Tribe of Gay Head (Aquinnah)
   official_source: bia-recognized-entities-2026
 recognition:
 - type: federal
@@ -18,7 +11,6 @@ recognition:
   verification: bulk-import
   as_of: '2026-01-30'
   locator: 91 Fed. Reg. 4105
-  note: 'The notice adds in parentheses: Aquinnah.'
 - type: federal
   legal_basis: Final determination, 52 Fed. Reg. 4193 (Feb. 10, 1987) (acknowledgment under the federal acknowledgment regulations, now 25 C.F.R. pt. 83)
   petition_number: '76'
@@ -455,23 +447,14 @@ governing_documents:
   note: 'Last Amended: 2001. The National Indian Law Library page gives the table of contents (and may
     link to the nation''s own copy); full text is not hosted there.'
 - kind: law-code
-  title: Election Ordinance Comparison Chart
+  title: Election Ordinance (draft)
   link: https://wampanoagtribe-nsn.gov/s/2022-Listening-Session-Amendment-Comparison-Chart-Election-Ordinance.pdf
   source: wampanoag-tribe-of-gay-head-election-ordinance-comparison-chart-87dd770e
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Listening Session PPT
-  link: https://wampanoagtribe-nsn.gov/s/Listening-Session-Election-Ordinance-Revisions-2022-dspd.pdf
-  source: wampanoag-tribe-of-gay-head-listening-session-ppt-1c248075
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 dispute_resolution:
   provisions:
   - kind: peacemaking

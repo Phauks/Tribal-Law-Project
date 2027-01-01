@@ -2,11 +2,13 @@ key: federal-register-39-1312
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Stock Drivew ay Withdrawals Nos . 1 Ute Indian Reservation as extended by OFFICE OF SECRETARY OF IN TE ­ and 2, Colorado Nos . 1 and 2, Modi ­ departmental order of September 14, RIOR ; D IVISIO N OF GRAZING fied 1938, under sections 3 and 7 of the act
+  title: Stock Driveway Withdrawal No. 5, Colorado No. 3, Reduced
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '4'
   page: '1632'
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 39-1312
   URL: https://www.govinfo.gov/content/pkg/FR-1939-04-18/pdf/FR-1939-04-18.pdf
   issued:
@@ -33,13 +35,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+topics:
+- land-withdrawals
+- reservations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Stock Drivew ay Withdrawals Nos . 1 Ute Indian Reservation as extended by OFFICE OF SECRETARY OF IN TE ­ and 2, Colorado Nos . 1 and 2, Modi ­ departmental order of September 14, RIOR ; D IVISIO N OF GRAZING fied 1938, under sections 3 and 7 of the act, 4 Fed. Reg. 1632 (Apr. 18, 1939). Cut from the day''s issue on GovInfo (FR-1939-04-18, pages 8-8 of the scan), kept because it is about Indians or tribes (heading: Ute Indian Reservation as extended by). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Stock Driveway Withdrawal No. 5, Colorado No. 3, Reduced, 4 Fed. Reg. 1632 (Apr. 18, 1939). Cut from the day''s issue on GovInfo (FR-1939-04-18, pages 8-8 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

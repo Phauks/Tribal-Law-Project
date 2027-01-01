@@ -13,6 +13,13 @@ export function readableDate(date: string): string {
 	return match[3] ? `${month} ${Number(match[3])}, ${match[1]}` : `${month} ${match[1]}`;
 }
 
+/** Words that hold dates written "11/13/2000", as the Office of Federal Acknowledgment's lists do, with each written "Nov. 13, 2000". */
+export function readableSlashDates(text: string): string {
+	return text.replace(/(?<![\d/])(\d{1,2})\/(\d{1,2})\/(\d{4})(?![\d/])/g, (whole, month: string, day: string, year: string) =>
+		Number(month) >= 1 && Number(month) <= 12 && Number(day) >= 1 && Number(day) <= 31 ? readableDate(`${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`) : whole
+	);
+}
+
 /**
  * A stored time as the workspace lists show it: "Nov. 24, 2026" in the reader's
  * own time zone, or "" when there is none. Workspace pages used to write this

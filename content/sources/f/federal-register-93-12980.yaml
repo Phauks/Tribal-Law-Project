@@ -2,7 +2,7 @@ key: federal-register-93-12980
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Wind River Irrigation Project O&M Rate Increase; Notice Bureau of Indian Affaira Wind River Irrigation Project O&M Rate Increase
+  title: Wind River Irrigation Project O&M Rate Increase
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-03/pdf/FR-1993-06-03.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-93-13034
 file:
   storage_key: federal-register/1993/93-12980.pdf
   checksum: 69a4b281cdd56f3f76986aa66696a4eaf81376564312e5124a3d73b41f8d8702
@@ -38,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Wind River Irrigation Project O&M Rate Increase; Notice Bureau of Indian Affaira Wind River Irrigation Project O&M Rate Increase, 58 Fed. Reg. 31,642 (June 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-03, pages 192-194 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Wind River Irrigation Project O&M Rate Increase, 58 Fed. Reg. 31,642 (June 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-03, pages 192-194 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

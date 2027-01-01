@@ -17,7 +17,8 @@ import type { StoredCopy } from './src/lib/server/copy-list.ts';
 import { caseLinks } from './src/lib/server/case-previews.ts';
 import { textLinkIndex } from './src/lib/server/text-link-index.ts';
 import { buildFormCatalog } from './src/lib/server/form-catalog.ts';
-import { nationIndexRows } from './src/lib/server/nation-index.ts';
+import { nationIndexRows, otherNamesOf } from './src/lib/server/nation-index.ts';
+import { isNativeNation } from './src/lib/server/recognition-status.ts';
 import { followableBuild } from './src/lib/server/followable-build.ts';
 import { historyBuild } from './src/lib/server/page-history-build.ts';
 import { servablePortraits } from './src/lib/server/supreme-court-pictures.ts';
@@ -262,9 +263,10 @@ function sectionLists(): Plugin {
 		},
 		load(identifier) {
 			if (identifier !== resolvedSectionListsModule) return undefined;
+			const records = new Map(nations().map((record) => [record.id, record]));
 			const list = [...nationIndexRows()]
 				.sort((first, second) => first.name.localeCompare(second.name, 'en-US'))
-				.map((row) => [row.name, row.id]);
+				.map((row) => [row.name, row.id, otherNamesOf(row, records.get(row.id))]);
 			// The list also holds the Native Hawaiian community and the Indigenous
 			// peoples of the territories; the count beside "Native nations" leaves them out.
 			const nationCount = nationIndexRows().filter((row) => row.entityType === 'native-nation').length;
@@ -577,8 +579,8 @@ const sponsorshipCountsModule = 'virtual:sponsorship-counts';
 const resolvedSponsorshipCountsModule = `\0${sponsorshipCountsModule}`;
 
 /**
- * The counts the Sponsorship page shows (src/routes/sponsor/): nations with a
- * page, the nations the Every Nation Initiative's two levels count
+ * The counts the Sponsorship page shows (src/routes/sponsor/): Native nations
+ * with a page, the nations the Every Nation Initiative's two levels count
  * (federally recognized, then federally or state-recognized), and sources
  * recorded. The Worker renders that page, so it cannot read the
  * content files itself.
@@ -591,7 +593,8 @@ function sponsorshipCounts(): Plugin {
 		},
 		load(identifier) {
 			if (identifier !== resolvedSponsorshipCountsModule) return undefined;
-			const real = nations().filter((record) => !record.example);
+			// The Native Hawaiian community and the Indigenous peoples of the territories have pages too, but the site counts them apart from Native nations.
+			const real = nations().filter((record) => !record.example && isNativeNation(record));
 			const counts = {
 				nationPages: real.length,
 				federallyRecognized: real.filter((record) => (record.recognition ?? []).some((fact) => fact.type === 'federal')).length,

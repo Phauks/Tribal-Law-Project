@@ -109,10 +109,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 248 U.S. 169 (1918). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep248/usrep248169/usrep248169.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1918-007), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, land, family]
+tribes:
+- the-seminole-nation-of-oklahoma
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: Seminole Tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 170).
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 174).
+  not_linked:
+  - named_as: Seminole Indians of Florida
+    reason: Mentioned once, as people with the same custom from whom the Oklahoma Seminoles came.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

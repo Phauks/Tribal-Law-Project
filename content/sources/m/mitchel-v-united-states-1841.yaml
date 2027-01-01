@@ -116,10 +116,32 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 40 U.S. (15 Pet. 52) 52 (1841). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep040/usrep040052/usrep040052.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1841-008), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land]
+tribes:
+- the-seminole-nation-of-oklahoma
+- seminole-tribe-of-florida
+- miccosukee-tribe-of-indians
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: the Seminole Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 87), though which nation of today is meant is likely rather than certain. Quoted from the 1835 opinion. The case asks how much of the land the Seminoles sold was kept for the fort; the opinion otherwise says only "the Indians" or "the Florida Indians."
+  - nation: seminole-tribe-of-florida
+    named_as: the Seminole Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 87), though which nation of today is meant is likely rather than certain. Quoted from the 1835 opinion. The case asks how much of the land the Seminoles sold was kept for the fort; the opinion otherwise says only "the Indians" or "the Florida Indians."
+  - nation: miccosukee-tribe-of-indians
+    named_as: the Seminole Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 87), though which nation of today is meant is likely rather than certain. Quoted from the 1835 opinion. The case asks how much of the land the Seminoles sold was kept for the fort; the opinion otherwise says only "the Indians" or "the Florida Indians."
+  not_linked:
+  - named_as: the Creek Indians
+    reason: Named with the Seminoles only in the reporter's statement of the 1835 case (p. 52), not in the opinion.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

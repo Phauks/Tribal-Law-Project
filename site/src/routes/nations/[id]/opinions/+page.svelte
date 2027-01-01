@@ -37,7 +37,7 @@
 		{ key: 'decided', header: 'Decided', type: 'date', sortable: true },
 		{ key: 'citation', header: 'Citation', sortable: true, searchable: true },
 		...(allCited ? [] : [{ key: mentionsColumn, header: 'Mentions', sortable: true, searchable: true, filterable: true, custom: true }]),
-		{ key: 'removal', header: 'Remove', custom: true }
+		{ key: 'removal', header: 'Remove', custom: true, keepOutOfDownload: true }
 	]);
 
 	const opinions = $derived(data.opinions.filter((opinion) => levelOf(opinion.key) !== 'hide'));
@@ -61,6 +61,7 @@
 
 <svelte:head>
 	<title>Court opinions · {data.nation.name} · Tribal Law Project</title>
+	<meta name="description" content="Opinions of the courts of {data.nation.name} on this site, to search and read." />
 </svelte:head>
 
 <div class="reading">
@@ -73,7 +74,7 @@
 	/>
 	<h1>Court opinions: {data.nation.name}</h1>
 	<p>
-		These are the opinions of courts serving the nation that are published in the American Tribal Law Reporter or the Navajo Reporter, as the Caselaw Access Project at Harvard Law School Library released them in 2024.{#if restrictions.opinions.cited === 0} Each opens as its own page, with the publisher’s headnotes removed.{/if}
+		These are the opinions of courts serving the nation that are published in the American Tribal Law Reporter or the Navajo Reporter, as the Caselaw Access Project at Harvard Law School Library released them in 2024. {#if restrictions.opinions.cited === 0}Each opens as its own page, with the publisher’s headnotes removed.{/if}
 	</p>
 	{#if allCited}
 		<p>{opinionsNote(restrictions.opinions.kind, restrictions.opinions.cited, 0)}</p>
@@ -93,6 +94,7 @@
 {#key page.url.search}
 <DataTable
 	identifier={opinionsTable}
+	download="{data.nation.id}-court-opinions"
 	label="Table: court opinions, {data.nation.name}"
 	{columns}
 	{rows}
@@ -106,9 +108,9 @@
 		{#if column.key === 'name'}
 			{@const id = copyItemId(row.key)}
 			<span data-restrict-item={id}
-				>{#if restrictions.levels[id] === 'cite' && !row.cells.name.href}{row.cells.name.text}{:else if restrictions.levels[id] === 'cite'}<a class="original" href={row.cells.name.href} rel="noopener noreferrer"
-						>{row.cells.name.text}<ExternalLink size={14} aria-hidden="true" /></a
-					>{:else}<a href={row.cells.name.href}>{row.cells.name.text}</a>{/if}</span
+				>{#if restrictions.levels[id] === 'cite' && !row.cells.name.href}<i>{row.cells.name.text}</i>{:else if restrictions.levels[id] === 'cite'}<a class="original" href={row.cells.name.href} rel="noopener noreferrer"
+						><i>{row.cells.name.text}</i><ExternalLink size={14} aria-hidden="true" /></a
+					>{:else}<a href={row.cells.name.href}><i>{row.cells.name.text}</i></a>{/if}</span
 			>{#if row.cells.name.values?.length}
 				<span class="review-badge review-badge-verified names-replaced"><Shield size={14} strokeWidth={2} aria-hidden="true" />Names replaced</span>{/if}
 		{/if}

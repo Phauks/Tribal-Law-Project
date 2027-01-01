@@ -1,0 +1,60 @@
+key: federal-register-80-10181
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Farm Labor Contractor Registration; Documents Acceptable as Evidence of a Bona Fide Inquiry of Employability Status, 29 C.F.R. Part 40
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 35323-35325
+  author:
+  - literal: U.S. Department of Labor, Employment Standards Administration
+  number: FR Doc. 80-10181
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-05-27/pdf/FR-1980-05-27.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 5
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-05-27/pdf/FR-1980-05-27.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-15984
+- federal-register-80-16019
+file:
+  storage_key: federal-register/1980/80-10181.pdf
+  checksum: dcb9ec8d555766e8d82a379f3b573d142172ce9102876928e606296486c7171b
+  media_type: application/pdf
+  bytes: 933002
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+subjects:
+- citizenship
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Farm Labor Contractor Registration; Documents Acceptable as Evidence of a Bona Fide Inquiry of Employability Status, 29 C.F.R. Part 40, 45 Fed. Reg. 35,323 (May 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-27, pages 27-29 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-05-27 by script; not compared with the printed page
