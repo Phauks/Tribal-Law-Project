@@ -14,9 +14,13 @@ nations, people and places it is about, as the document names them.
            is linked to the federally recognized nations whose profiles carry that name as their official, alternate,
            former or own name, once case, plurals and words such as "Indians", "tribe" and "nation" are set aside;
            failing that, to the nations whose profiles link a treaty with a party of that name ("Creek Indians"); and
-           failing that, to the one nation whose official name holds it ("Umatilla", "Flathead"). A name that
+           failing that, to the one nation whose official name holds it ("Umatilla", "Flathead"). A name that links
+           none that way, such as an older spelling ("Camanches", "Moqui"), is linked to the nations of the people it
+           names (content/search/nation-names.yaml), unless the document is already linked to one of them. A name that
            fits more than four nations, or that many nations share today (GENERIC: "Sioux", "Chippewa", "Apache"),
            links none, so no document is tied to one nation that another was meant.
+  nations  links the table's names again, after names were added to the nations' profiles or to nation-names.yaml.
+
   records  writes the subjects, the topics (beside the free tags a record has) and the nation links into the records.
            People and places stay in the table: records have no field for them yet.
 
@@ -33,6 +37,7 @@ Types keep the rule's labels. The records stay Unverified.
 Usage:
   python3 scripts/law/serial_set_tags.py table --answers DIR [--pilot FILE]
   python3 scripts/law/serial_set_tags.py titles --checked DIR
+  python3 scripts/law/serial_set_tags.py nations
   python3 scripts/law/serial_set_tags.py records
 """
 from __future__ import annotations
@@ -49,6 +54,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nation_names import people_names  # noqa: E402
 from serial_set_reading import SUBJECTS, TOPICS  # noqa: E402
 from serial_set_titles import collection_records  # noqa: E402
 
@@ -125,8 +131,17 @@ def profile_names() -> tuple[dict[str, set[str]], dict[str, set[str]], dict[str,
     return found, by_treaty, officials
 
 
+def names_of_peoples() -> dict[str, set[str]]:
+    """Each normalized name of a people, singular or plural, to the nations it links (nation_names.people_names)."""
+    found: dict[str, list[set[str]]] = collections.defaultdict(list)
+    for name, nations in people_names():
+        for key in {normal(name), normal(name + "s")}:
+            found[key].append(nations)
+    return {key: set.union(*groups) for key, groups in found.items() if all(a & b for a in groups for b in groups)}
+
+
 def nations_for(name: str, names: dict[str, set[str]], by_treaty: dict[str, set[str]], officials: dict[str, str]) -> list[str]:
-    """The nations a document's name for a nation links, or none (see the module's note)."""
+    """The nations a document's name for a nation links by the nations' own records, or none (see the module's note)."""
     key = normal(name)
     if not key or key in GENERIC or key.split()[0] in GENERIC:
         return []
@@ -137,6 +152,36 @@ def nations_for(name: str, names: dict[str, set[str]], by_treaty: dict[str, set[
         if len(fits) > 1:
             return []
     return sorted(fits) if 0 < len(fits) <= MOST_PROFILES else []
+
+
+# Documents whose "Warm Springs" are the Apache of New Mexico, not the Confederated Tribes of the Warm Springs Reservation.
+NOT_IN_DOCUMENT = {
+    "serial-set-02030-00-00-053-0173-0000": "warm spring",
+    "serial-set-02449-00-00-008-0117-0000": "warm spring",
+    "serial-set-02743-00-00-027-0132-0000": "warm spring",
+}
+
+
+def document_nations(key: str, listed: list[str], records: tuple[dict, dict, dict], peoples: dict[str, set[str]],
+                     linked: list[str] | None = None) -> tuple[list[str], int]:
+    """The nations a document's list of names links, added to those it has, and how many of the names link one."""
+    found = list(linked or [])
+    unlinked = []
+    for name in listed:
+        fits = nations_for(name, *records)
+        found += fits
+        if not fits:
+            unlinked.append(name)
+    links = len(listed) - len(unlinked)
+    for name in unlinked:
+        word = normal(name)
+        fits = peoples.get(word, set())
+        if not 0 < len(fits) <= MOST_PROFILES or word in GENERIC or word.split()[0] in GENERIC or NOT_IN_DOCUMENT.get(key) == word:
+            continue
+        links += 1
+        if not fits & set(found):
+            found += sorted(fits)
+    return list(dict.fromkeys(found)), links
 
 
 def joined(answers: list[dict]) -> dict:
@@ -162,7 +207,7 @@ def table(args: argparse.Namespace) -> None:
     if args.pilot:
         for key, record in json.loads(Path(args.pilot).read_text(encoding="utf-8")).items():
             answers.setdefault(key, (record["model"], [piece["answer"] for piece in record["answers"]]))
-    names, by_treaty, officials = profile_names()
+    profiles, peoples = profile_names(), names_of_peoples()
     keys = {record["key"] for _, record in collection_records()}
     rows, skipped, linked = [], collections.Counter(), collections.Counter()
     for key, (model, pieces) in sorted(answers.items()):
@@ -175,18 +220,37 @@ def table(args: argparse.Namespace) -> None:
         answer = joined(pieces)
         subjects = [s for s in answer.get("subjects") or [] if s in SUBJECTS]
         topics = [t for t in answer.get("topics") or [] if t in TOPICS]
-        tribes: list[str] = []
-        for nation in answer.get("nations") or []:
-            fits = nations_for(nation, names, by_treaty, officials)
-            tribes += fits
-            linked["linked" if fits else "not linked"] += 1
-        rows.append([key, ";".join(subjects), ";".join(topics), ";".join(answer.get("nations") or []), ";".join(dict.fromkeys(tribes)),
+        listed = answer.get("nations") or []
+        tribes, links = document_nations(key, listed, profiles, peoples)
+        linked["linked"] += links
+        linked["not linked"] += len(listed) - links
+        rows.append([key, ";".join(subjects), ";".join(topics), ";".join(listed), ";".join(tribes),
                      ";".join(answer.get("people") or []), ";".join(answer.get("places") or []), model])
     with OUT.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["key", "subjects", "topics", "nations", "tribes", "people", "places", "model"])
         writer.writerows(rows)
     print(f"{len(rows)} documents; skipped {dict(skipped)}; nation names {dict(linked)}", file=sys.stderr)
+
+
+def nations(args: argparse.Namespace) -> None:
+    """Link the names the table already holds again, after nations' names were added. A link is only added: one the
+    table has stays, so a corrected name is corrected in the table by hand."""
+    profiles, peoples = profile_names(), names_of_peoples()
+    with OUT.open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    gained = first = 0
+    for row in rows:
+        before = [nation for nation in row["tribes"].split(";") if nation]
+        after, _ = document_nations(row["key"], [name for name in row["nations"].split(";") if name], profiles, peoples, before)
+        gained += after != before
+        first += bool(after and not before)
+        row["tribes"] = ";".join(after)
+    with OUT.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"{gained} documents gained a nation, {first} of them their first", file=sys.stderr)
 
 
 # Records whose scan, read by the checker, is a different paper from the one their listing names: the scan's title is
@@ -263,6 +327,7 @@ def main() -> None:
     step = steps.add_parser("titles")
     step.add_argument("--checked", required=True, help="the folder of batch-*.jsonl lines and the readers' verdict-*.json")
     step.set_defaults(run=titles)
+    steps.add_parser("nations").set_defaults(run=nations)
     steps.add_parser("records").set_defaults(run=records)
     args = parser.parse_args()
     args.run(args)

@@ -32,6 +32,18 @@ STATES = ("Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaw
           "South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming")
 
 
+def people_names() -> list[tuple[str, set[str]]]:
+    """What nations' peoples are called (content/search/nation-names.yaml), each name with the nations it links a
+    document to. A name two unrelated peoples share ("Gros Ventre") names neither, and a people whose list of nations
+    is partial links none."""
+    peoples = yaml.safe_load((ROOT / "content/search/nation-names.yaml").read_text(encoding="utf-8"))["peoples"]
+    found: dict[str, list[set[str]]] = {}
+    for people in peoples:
+        for name in people["names"]:
+            found.setdefault(name, []).append(set() if people.get("partial") else {entry["nation"] for entry in people["nations"]})
+    return [(name, set.union(*groups)) for name, groups in found.items() if all(first & second for first in groups for second in groups)]
+
+
 def normal(text: str) -> str:
     text = re.sub(r"\(([^)]*)\)", r" \1 ", text.lower())
     text = text.replace("&", " and ").replace("’", "'")

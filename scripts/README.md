@@ -53,6 +53,7 @@ Scripts that built the first profiles in `content/tribes/` from cited facts in `
 | `tribes/find_pronunciations.py` | Reads each nation's official website and lists passages that mention pronunciation, and linked audio, for review by hand; never writes to a profile | `scripts/requirements.txt` |
 | `tribes/find_official_images.py` | Reads each nation's official website and saves candidate seal, flag and logo images, and every sentence about reusing site content, to a private folder for review by hand; never writes to a profile | `scripts/requirements.txt` |
 | `tribes/write_official_images.py` | Writes the reviewed images, reuse signals and USPTO tribal insignia database entries from `research/raw/` into the profiles, with source records ([docs/official-images.md](../docs/official-images.md)) | `scripts/requirements.txt` |
+| `tribes/former_names.py` | Adds nations' former official names to their records (`names.former`) from `research/nation-names/former-official-names.csv`, after finding each name in the Bureau of Indian Affairs' yearly lists in the Federal Register; each fact says which lists print the name | `scripts/requirements.txt`, `pdftotext` |
 
 ## Outreach
 
@@ -147,6 +148,7 @@ Run by hand, never in continuous integration. They build [`research/tribal-law/`
 | `law/collect_law_texts.py` | `targets` lists every law code, court rules and dispute resolution link the profiles cite; `fetch` downloads each one and the chapters its index page links to, pacing each site; `scan` cuts the passages around dispute resolution terms into batches for reviewers; `merge` checks their quotations against the text and writes the provision files | `scripts/requirements.txt`, `curl`, `pdftotext`, `pandoc` |
 | `law/nation_site_documents.py` | `targets` lists every nation website the profiles give; `crawl` reads each site (robots.txt and its terms first, one request a second per host; run on GitHub in shards) and downloads the files its pages link as governing documents; `merge`, `classify`, `file` and `records` join the shards, name each file's kind, store and index the files, and write Unverified records, profile entries and governing-documents search logs (Dec. 13, 2026). Unlike the scripts above it, its copies are served (decision record 0031) | `requests`, `beautifulsoup4`, `boto3`, `pdftotext` |
 | `law/second_pass.py` | `prepare` writes review batches of the hard cases and a fixed random sample; `apply` writes the second reader's verdicts beside the provisions | Python 3 standard library |
+| `law/title_nations.py` | Links laws, reports and opinions that link no nation to the one their title names, by the nations' recorded names and their peoples' names (`content/search/nation-names.yaml`): `table` writes `research/nation-names/title-links.csv`, `records` writes the links | `scripts/requirements.txt` |
 
 ## Supreme Court people
 

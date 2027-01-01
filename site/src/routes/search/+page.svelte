@@ -45,7 +45,7 @@
 	import { extensionOf, fileOf, type SearchFiles } from '#lib/search-selection.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
 	import { offerSidebarTools } from '#lib/sidebar-tools.svelte.ts';
-	import { loadSearchIndex, otherNameToShow, prepareSearchIndex, type SearchEntry, type SearchResult } from '#lib/site-search.ts';
+	import { loadSearchIndex, matchNote, prepareSearchIndex, type SearchEntry, type SearchResult } from '#lib/site-search.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 
 	/** A result listed straight from the index; a story listed without words typed has no name that matched. */
@@ -242,7 +242,7 @@
 				title: result.title,
 				group,
 				...(result.detail ? { detail: result.detail } : {}),
-				...(otherNameToShow(result) ? { aside: `also called ${otherNameToShow(result)}` } : result.matchedGroup ? { aside: result.matchedGroup } : {}),
+				...(matchNote(result) ? { aside: matchNote(result) } : {}),
 				...(yearIn(result.detail) ? { year: yearIn(result.detail) } : {})
 			}))
 		)

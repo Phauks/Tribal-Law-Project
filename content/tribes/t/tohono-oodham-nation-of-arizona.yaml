@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Tohono O'odham Nation of Arizona
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Papago Tribe of the Sells, Gila Bend and San Xavier Reservations, Arizona
+    source: bia-recognized-entities-1986
+    confidence: high
+    verification: bulk-import
+    as_of: '1986-07-10'
+    locator: 51 Fed. Reg. 25117
+    note: An earlier name, printed in the federal lists from 1981 to 1986.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)

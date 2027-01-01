@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Citizen Potawatomi Nation, Oklahoma
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Citizen Band Potawatomi Indian Tribe of Oklahoma
+    source: bia-recognized-entities-1995
+    confidence: high
+    verification: bulk-import
+    as_of: '1995-02-16'
+    locator: 60 Fed. Reg. 9251
+    note: An earlier name, printed in the federal lists from 1986 to 1995.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)

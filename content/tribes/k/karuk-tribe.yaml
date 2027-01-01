@@ -3,6 +3,21 @@ entity_type: native-nation
 names:
   official: Karuk Tribe
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Karuk Tribe of California
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1985 to 2022.
+  - name: Karok Tribe of California
+    source: bia-recognized-entities-1983
+    confidence: high
+    verification: bulk-import
+    as_of: '1983-12-23'
+    locator: 48 Fed. Reg. 56863
+    note: An earlier name, printed in the federal lists from 1979 to 1983.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)

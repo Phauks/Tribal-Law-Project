@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { otherNameToShow, searchEntries, type SearchEntry } from '../src/lib/site-search.ts';
+import { matchNote, otherNameToShow, searchEntries, type SearchEntry } from '../src/lib/site-search.ts';
 
 const entries: SearchEntry[] = [
 	{ kind: 'nation', title: 'Big Pine Paiute Tribe of the Owens Valley', detail: 'California', link: '/nations/big-pine' },
@@ -89,6 +89,14 @@ describe('searchEntries', () => {
 		expect(otherNameToShow({ title: 'United States v. Kagama', matchedName: '118 U.S. 375', detail: 'Court case · 118 U.S. 375 (1886)' })).toBeUndefined();
 		expect(otherNameToShow({ title: '25 U.S.C. § 1903. Definitions', matchedName: 'Definitions', detail: 'Chapter 21' })).toBeUndefined();
 		expect(otherNameToShow({ title: 'Indian Child Welfare Act of 1978', matchedName: 'ICWA', detail: 'Statute · 1978' })).toBe('ICWA');
+	});
+
+	it('says why a result matched, and calls a former name former', () => {
+		const [nation] = searchEntries([{ kind: 'nation', title: 'Hopi Tribe', also: ['Hopitu', 'Moqui Pueblo'], former: ['Moqui Pueblo'], groups: [['Hopi', 'Moki']], link: '/hopi' }], 'moqui');
+		expect(matchNote(nation)).toBe('formerly called Moqui Pueblo');
+		expect(matchNote({ ...nation, matchedName: 'Hopitu' })).toBe('also called Hopitu');
+		expect(matchNote({ ...nation, matchedName: undefined, matchedGroup: 'Hopi' })).toBe('Hopi');
+		expect(matchNote({ ...nation, matchedName: undefined })).toBeUndefined();
 	});
 
 	it('gives the same answers when the same index is searched again', () => {

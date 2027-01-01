@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Potter Valley Tribe, California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Potter Valley Rancheria of Pomo Indians of California
+    source: bia-recognized-entities-2008
+    confidence: high
+    verification: bulk-import
+    as_of: '2008-04-04'
+    locator: 73 Fed. Reg. 18555
+    note: An earlier name, printed in the federal lists from 1986 to 2008.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)

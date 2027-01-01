@@ -1,0 +1,3243 @@
+# What each Native nation's people are called: the names, older names and
+# spellings that laws, treaties and reports use, each with the nations they name.
+# The site search (site/src/lib/server/search-index.ts) finds a nation by any of
+# these names and shows the first. Names here help readers find a nation; they
+# are not the nation's own name, and some are names outsiders gave. A nation's
+# former official names are in its own record (names.former).
+#
+# basis says where the names come from. A nation listed with no basis has the
+# name in its own record, as a name or a language; any other nation says where
+# it is tied to the name, by the Census Bureau's groupings or a page or treaty.
+# tests/nation-names.test.ts checks this. Only federally recognized nations are
+# listed: other nations are found by the names in their records. General slurs
+# are left out. partial marks a people that other nations include too, where no
+# basis has been found yet, so scripts don't link documents by its names. Schema: schemas/nation-names.schema.json.
+checked: 2027-01-01
+census:
+  citation: 'U.S. Census Bureau, 2010 Census Summary File 1: Technical Documentation (2012)'
+  link: https://www2.census.gov/programs-surveys/decennial/2010/technical-documentation/complete-tech-docs/summary-file/sf1.pdf
+peoples:
+  - names: [Aaniiih, Gros Ventre, Atsina, White Clay People, Gros Ventres]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85009370
+        words: Gros Ventre Indians (Mont.)
+    nations:
+      - nation: fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+  - names: [Ahtna, Ahtena, Atnatana]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85002536
+        words: Ahtena Indians
+    nations:
+      - nation: cheesh-na-tribe
+      - nation: chickaloon-native-village
+      - nation: gulkana-village-council
+      - nation: mentasta-traditional-council
+      - nation: native-village-of-cantwell
+      - nation: native-village-of-chitina
+      - nation: native-village-of-gakona
+      - nation: native-village-of-kluti-kaah
+      - nation: native-village-of-tazlina
+  - names: [Akimel O'odham, Pima, Akimel O'otham]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85102169
+        words: Pima Indians
+    nations:
+      - nation: ak-chin-indian-community
+        basis:
+          citation: Ak-Chin Indian Community, University of Arizona
+          link: https://naair.arizona.edu/ak-chin-indian-community
+          words: The Ak-Chin Indian Community consists of both Tohono O'odham and Pima Indians
+      - nation: gila-river-indian-community-of-the-gila-river-indian-reservation
+      - nation: salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+  - names: [Alabama, Alibamu]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85003493
+        words: Alabama Indians
+    nations:
+      - nation: alabama-coushatta-tribe-of-texas
+      - nation: alabama-quassarte-tribal-town
+  - names: [Aleut, Aleuts]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85003361
+        words: Aleuts
+    nations:
+      - nation: agdaagux-tribe-of-king-cove
+      - nation: alutiiq-tribe-of-old-harbor
+        census:
+          grouping: Aleut
+          code: R62
+          entry: Village of Old Harbor
+      - nation: chignik-bay-tribal-council
+        census:
+          grouping: Aleut
+          code: R29
+          entry: Chignik Bay Tribal Council (Native Village of Chignik)
+      - nation: chignik-lake-village
+        census:
+          grouping: Aleut
+          code: R30
+          entry: Chignik Lake Village
+      - nation: egegik-village
+        census:
+          grouping: Aleut
+          code: R31
+          entry: Egegik Village
+      - nation: igiugig-village
+        census:
+          grouping: Aleut
+          code: R32
+          entry: Igiugig Village
+      - nation: kaguyak-village
+        census:
+          grouping: Aleut
+          code: R96
+          entry: Kaguyak Village
+      - nation: king-salmon-tribe
+        census:
+          grouping: Aleut
+          code: R34
+          entry: King Salmon Tribe
+      - nation: kokhanok-village
+        census:
+          grouping: Aleut
+          code: R35
+          entry: Kokhanok Village
+      - nation: native-village-of-afognak
+        census:
+          grouping: Aleut
+          code: R17
+          entry: Native Village of Afognak
+      - nation: native-village-of-akhiok
+        census:
+          grouping: Aleut
+          code: R55
+          entry: Native Village of Akhiok
+      - nation: native-village-of-akutan
+      - nation: native-village-of-atka
+      - nation: native-village-of-belkofski
+      - nation: native-village-of-chenega
+        census:
+          grouping: Aleut
+          code: R43
+          entry: Native Village of Chanega (Chenega)
+      - nation: native-village-of-chignik-lagoon
+        census:
+          grouping: Aleut
+          code: R81
+          entry: Native Village of Chignik Lagoon
+      - nation: native-village-of-eyak
+        census:
+          grouping: Aleut
+          code: R51
+          entry: Native Village of Eyak (Cordova)
+      - nation: native-village-of-false-pass
+      - nation: native-village-of-kanatak
+        census:
+          grouping: Aleut
+          code: R58
+          entry: Native Village of Kanatak
+      - nation: native-village-of-karluk
+        census:
+          grouping: Aleut
+          code: R57
+          entry: Native Village of Karluk
+      - nation: native-village-of-larsen-bay
+        census:
+          grouping: Aleut
+          code: R61
+          entry: Native Village of Larsen Bay
+      - nation: native-village-of-nanwalek
+        census:
+          grouping: Aleut
+          code: R46
+          entry: Native Village of Nanwalek (English Bay)
+      - nation: native-village-of-nelson-lagoon
+      - nation: native-village-of-nikolski
+      - nation: native-village-of-ouzinkie
+        census:
+          grouping: Aleut
+          code: R63
+          entry: Native Village of Ouzinkie
+      - nation: native-village-of-perryville
+        census:
+          grouping: Aleut
+          code: R36
+          entry: Native Village of Perryville
+      - nation: native-village-of-pilot-point
+        census:
+          grouping: Aleut
+          code: R37
+          entry: Native Village of Pilot Point
+      - nation: native-village-of-port-graham
+        census:
+          grouping: Aleut
+          code: R47
+          entry: Native Village of Port Graham
+      - nation: native-village-of-port-heiden
+        census:
+          grouping: Aleut
+          code: R38
+          entry: Native Village of Port Heiden
+      - nation: native-village-of-port-lions
+        census:
+          grouping: Aleut
+          code: R64
+          entry: Native Village of Port Lions
+      - nation: native-village-of-tatitlek
+        census:
+          grouping: Aleut
+          code: R23
+          entry: Native Village of Tatitlek
+      - nation: native-village-of-unga
+      - nation: pauloff-harbor-village
+        census:
+          grouping: Aleut
+          code: R86
+          entry: Pauloff Harbor Village
+      - nation: qagan-tayagungin-tribe-of-sand-point
+      - nation: qawalangin-tribe-of-unalaska
+      - nation: sunaq-tribe-of-kodiak
+        census:
+          grouping: Aleut
+          code: R66
+          entry: Sun’aq Tribe of Kodiak
+      - nation: tangirnaq-native-village
+        census:
+          grouping: Aleut
+          code: R65
+          entry: Lesnoi Village (Woody Island)
+      - nation: ugashik-village
+        census:
+          grouping: Aleut
+          code: R24
+          entry: Ugashik Village
+  - names: [Alutiiq, Sugpiaq, Sugpiak]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh93002783
+        words: Pacific Gulf Yupik Eskimos
+    nations:
+      - nation: alutiiq-tribe-of-old-harbor
+      - nation: chignik-bay-tribal-council
+      - nation: chignik-lake-village
+      - nation: egegik-village
+      - nation: native-village-of-afognak
+      - nation: native-village-of-akhiok
+      - nation: native-village-of-chenega
+      - nation: native-village-of-chignik-lagoon
+      - nation: native-village-of-karluk
+      - nation: native-village-of-larsen-bay
+      - nation: native-village-of-nanwalek
+      - nation: native-village-of-ouzinkie
+      - nation: native-village-of-perryville
+      - nation: native-village-of-pilot-point
+      - nation: native-village-of-port-graham
+      - nation: native-village-of-port-heiden
+      - nation: native-village-of-port-lions
+      - nation: native-village-of-tatitlek
+      - nation: seldovia-village-tribe
+      - nation: sunaq-tribe-of-kodiak
+      - nation: ugashik-village
+  - names: [Apache]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85005883
+        words: Apache Indians
+    nations:
+      - nation: apache-tribe-of-oklahoma
+      - nation: fort-sill-chiricahua-warm-springs-apache-tribe
+      - nation: jicarilla-apache-nation
+      - nation: mescalero-apache-tribe-of-the-mescalero-reservation
+      - nation: san-carlos-apache-tribe-of-the-san-carlos-reservation
+      - nation: tonto-apache-tribe-of-arizona
+      - nation: white-mountain-apache-tribe-of-the-fort-apache-reservation
+      - nation: yavapai-apache-nation-of-the-camp-verde-indian-reservation
+  - names: [Apsáalooke, Crow, Absaroka, Apsaroke, Absahrokee, Apsaalooke]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85034326
+        words: Crow Indians
+    nations:
+      - nation: crow-tribe-of-montana
+  - names: [Arapaho, Arapahoe]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85006422
+        words: Arapaho Indians
+    nations:
+      - nation: cheyenne-and-arapaho-tribes
+      - nation: northern-arapaho-tribe-of-the-wind-river-reservation
+  - names: [Arikara, Sahnish, Arickaree, Arickara, Ree]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85007149
+        words: Arikara Indians
+      - citation: '2010 Census Summary File 1: Technical Documentation'
+        link: https://www2.census.gov/programs-surveys/decennial/2010/technical-documentation/complete-tech-docs/summary-file/sf1.pdf
+        words: Arikara (Sahnish)
+    nations:
+      - nation: three-affiliated-tribes-of-the-fort-berthold-reservation
+  - names: [Assiniboine, Assiniboin, Nakota, Stoney]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85008794
+        words: Assiniboine Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+      - nation: fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+        basis:
+          citation: Fort Belknap Indian Community
+          link: https://ftbelknap.org/
+          words: Fort Belknap Indian Reservation is homeland to the Assiniboine (Nakoda) and Gros Ventre (Aaniiih) Tribes.
+  - names: [Athabascan, Athabaskan, Athapaskan, Athapascan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85009107
+        words: Athapascan Indians
+    nations:
+      - nation: alatna-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M54
+          entry: Alatna Village
+      - nation: allakaket-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M56
+          entry: Allakaket Village
+      - nation: anvik-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M58
+          entry: Anvik Village
+      - nation: beaver-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M60
+          entry: Beaver Village
+      - nation: birch-creek-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: M61
+          entry: Birch Creek Tribe
+      - nation: chalkyitsik-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M63
+          entry: Chalkyitsik Village
+      - nation: cheesh-na-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: M65
+          entry: Cheesh-Na Tribe (Chistochina)
+      - nation: chickaloon-native-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M64
+          entry: Chickaloon Native Village
+      - nation: circle-native-community
+        census:
+          grouping: Alaskan Athabascan
+          code: M67
+          entry: Circle Native Community
+      - nation: eklutna-native-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M74
+          entry: Eklutna Native Village
+      - nation: evansville-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M75
+          entry: Evansville Village (Bettles Field)
+      - nation: gulkana-village-council
+        census:
+          grouping: Alaskan Athabascan
+          code: M80
+          entry: Gulkana Village
+      - nation: healy-lake-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M81
+          entry: Healy Lake Village
+      - nation: holy-cross-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: M82
+          entry: Holy Cross Village
+      - nation: hughes-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M83
+          entry: Hughes Village
+      - nation: huslia-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M84
+          entry: Huslia Village
+      - nation: kenaitze-indian-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: N24
+          entry: Kenaitze Indian Tribe
+      - nation: knik-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: M88
+          entry: Knik Tribe
+      - nation: koyukuk-native-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M89
+          entry: Koyukuk Native Village
+      - nation: lime-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M91
+          entry: Lime Village
+      - nation: louden-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: M78
+          entry: Galena Village (Louden Village)
+      - nation: manley-hot-springs-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M93
+          entry: Manley Village Council (Manley Hot Springs)
+      - nation: mcgrath-native-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M92
+          entry: McGrath Native Village
+      - nation: mentasta-traditional-council
+        census:
+          grouping: Alaskan Athabascan
+          code: M94
+          entry: Mentasta Traditional Council
+      - nation: native-village-of-cantwell
+        census:
+          grouping: Alaskan Athabascan
+          code: M62
+          entry: Native Village of Cantwell
+      - nation: native-village-of-chitina
+        census:
+          grouping: Alaskan Athabascan
+          code: M66
+          entry: Native Village of Chitina
+      - nation: native-village-of-eagle
+        census:
+          grouping: Alaskan Athabascan
+          code: M73
+          entry: Native Village of Eagle
+      - nation: native-village-of-fort-yukon
+        census:
+          grouping: Alaskan Athabascan
+          code: M76
+          entry: Native Village of Fort Yukon
+      - nation: native-village-of-gakona
+        census:
+          grouping: Alaskan Athabascan
+          code: M77
+          entry: Native Village of Gakona
+      - nation: native-village-of-kluti-kaah
+        census:
+          grouping: Alaskan Athabascan
+          code: M87
+          entry: Native Village of Kluti Kaah (Copper Center)
+      - nation: native-village-of-minto
+        census:
+          grouping: Alaskan Athabascan
+          code: M95
+          entry: Native Village of Minto
+      - nation: native-village-of-ruby
+        census:
+          grouping: Alaskan Athabascan
+          code: N05
+          entry: Native Village of Ruby
+      - nation: native-village-of-stevens
+        census:
+          grouping: Alaskan Athabascan
+          code: N10
+          entry: Native Village of Stevens
+      - nation: native-village-of-tanacross
+        census:
+          grouping: Alaskan Athabascan
+          code: N13
+          entry: Native Village of Tanacross
+      - nation: native-village-of-tanana
+        census:
+          grouping: Alaskan Athabascan
+          code: N15
+          entry: Native Village of Tanana
+      - nation: native-village-of-tazlina
+        census:
+          grouping: Alaskan Athabascan
+          code: N17
+          entry: Native Village of Tazlina
+      - nation: native-village-of-tetlin
+        census:
+          grouping: Alaskan Athabascan
+          code: N19
+          entry: Native Village of Tetlin
+      - nation: native-village-of-tyonek
+        census:
+          grouping: Alaskan Athabascan
+          code: N21
+          entry: Native Village of Tyonek
+      - nation: nenana-native-association
+        census:
+          grouping: Alaskan Athabascan
+          code: M96
+          entry: Nenana Native Association
+      - nation: nikolai-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M97
+          entry: Nikolai Village
+      - nation: ninilchik-village
+        census:
+          grouping: Alaskan Athabascan
+          code: M98
+          entry: Ninilchik Village Traditional Council
+      - nation: nondalton-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: M99
+          entry: Nondalton Village
+      - nation: northway-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N01
+          entry: Northway Village
+      - nation: nulato-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N02
+          entry: Nulato Village
+      - nation: organized-village-of-grayling
+        census:
+          grouping: Alaskan Athabascan
+          code: M79
+          entry: Organized Village of Grayling (Holikachuk)
+      - nation: pedro-bay-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N03
+          entry: Pedro Bay Village
+      - nation: rampart-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N04
+          entry: Rampart Village
+      - nation: seldovia-village-tribe
+        census:
+          grouping: Alaskan Athabascan
+          code: N07
+          entry: Seldovia Village Tribe
+      - nation: shageluk-native-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N09
+          entry: Shageluk Native Village
+      - nation: takotna-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N12
+          entry: Takotna Village
+      - nation: telida-village
+        census:
+          grouping: Alaskan Athabascan
+          code: N18
+          entry: Telida Village
+      - nation: village-of-dot-lake
+        census:
+          grouping: Alaskan Athabascan
+          code: M71
+          entry: Village of Dot Lake
+      - nation: village-of-iliamna
+        census:
+          grouping: Alaskan Athabascan
+          code: M85
+          entry: Village of Iliamna
+      - nation: village-of-kaltag
+        census:
+          grouping: Alaskan Athabascan
+          code: M86
+          entry: Village of Kaltag
+      - nation: village-of-stony-river
+        census:
+          grouping: Alaskan Athabascan
+          code: N11
+          entry: Village of Stony River
+  - names: [Bannock, Bannack]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85011677
+        words: Bannock Indians
+      - source: house-report-50-2431-session-1
+        citation: 'Shoshone and Bannack Indians: Report of the Committee on Indian Affairs'
+        link: https://www.govinfo.gov/app/details/SERIALSET-02604_00_00-181-2431-0000
+        words: 'Shoshone and Bannack Indians: Report of the Committee on Indian Affairs'
+    nations:
+      - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+  - names: [Biloxi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85014072
+        words: Biloxi Indians
+    nations:
+      - nation: tunica-biloxi-indian-tribe
+  - names: [Blackfeet, Blackfoot, Siksika, Piegan, Pikuni, Peigan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85122452
+        words: Siksika Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85102041
+        words: Piegan Indians
+    nations:
+      - nation: blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+  - names: [Cahto, Kato]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071744
+        words: Kato Indians
+    nations:
+      - nation: cahto-tribe-of-the-laytonville-rancheria
+  - names: [Cahuilla, Coahuila, Cohuilla, Kawia]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85018699
+        words: Cahuilla Indians
+    nations:
+      - nation: agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+      - nation: augustine-band-of-cahuilla-indians
+      - nation: cabazon-band-of-cahuilla-indians
+      - nation: cahuilla-band-of-indians
+      - nation: los-coyotes-band-of-cahuilla-and-cupeno-indians
+      - nation: morongo-band-of-mission-indians
+        census:
+          grouping: Cahuilla
+          code: A66
+          entry: Morongo Band of Cahuilla Mission Indians
+      - nation: ramona-band-of-cahuilla
+      - nation: santa-rosa-band-of-cahuilla-indians
+      - nation: soboba-band-of-luiseno-indians
+      - nation: torres-martinez-desert-cahuilla-indians
+  - names: [Capote]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85019994
+        words: Capote Indians
+    nations:
+      - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+        basis:
+          source: agreement-with-the-weeminuche-muache-and-capote-bands-of-ute-1888
+          citation: Agreement with the Weeminuche, Muache, and Capote bands of Ute, 1888
+          link: https://treaties.okstate.edu/treaties/agreement-with-the-weeminuche-muache-and-capote-bands-of-ute-1888-22327
+          words: Moaches and Capotes
+  - names: [Catawba, Kataba]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85020961
+        words: Catawba Indians
+    nations:
+      - nation: catawba-indian-nation
+  - names: [Cayuga]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85021559
+        words: Cayuga Indians
+    nations:
+      - nation: cayuga-nation
+      - nation: seneca-cayuga-nation
+  - names: [Cayuse]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85021562
+        words: Cayuse Indians
+    nations:
+      - nation: confederated-tribes-of-the-umatilla-indian-reservation
+  - names: [Chelan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh95009474
+        words: Chelan Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Chemehuevi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85022885
+        words: Chemehuevi Indians
+    nations:
+      - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
+      - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+        basis:
+          citation: Colorado River Indian Tribes, Inter Tribal Council of Arizona
+          link: https://itcaonline.com/member-tribes/colorado-river-indian-tribes/
+          words: The Indigenous people were the agricultural Mohaves and the Chemehuevis.
+  - names: [Cherokee, Tsalagi, Aniyvwiya, Keetoowah, Kituwah, Anigaduwagi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85023080
+        words: Cherokee Indians
+    nations:
+      - nation: cherokee-nation
+      - nation: eastern-band-of-cherokee-indians
+      - nation: united-keetoowah-band-of-cherokee-indians-in-oklahoma
+  - names: [Cheyenne, Tsitsistas, Tsistsistas, Suhtai, Suhtaio]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85023188
+        words: Cheyenne Indians
+    nations:
+      - nation: cheyenne-and-arapaho-tribes
+      - nation: northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+  - names: [Chickasaw, Chicasa, Chikasaw]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85023284
+        words: Chickasaw Indians
+    nations:
+      - nation: the-chickasaw-nation
+  - names: [Chinook, Chinookan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85024396
+        words: Chinook Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85024403
+        words: Chinookan Indians
+    partial: true
+    nations:
+      - nation: confederated-tribes-of-siletz-indians-of-oregon
+        basis:
+          citation: Tribes, Office of Tribal Affairs, Oregon Department of Human Services
+          link: https://www.oregon.gov/odhs/tribal-affairs/pages/tribes.aspx
+          words: include Clatsop, Chinook, Klickitat, Molala, Kalapuya, Tillamook, Alsea, Siuslaw/Lower Umpqua, Coos, Coquelle, Upper Umpqua, Tututni
+  - names: [Chiricahua Apache, Chiricahua, Warm Springs Apache, Warm Spring Apache, Chokonen, Mimbreño, Mimbreno]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh95010346
+        words: Chiricahua Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85145268
+        words: Warm Spring Apache Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85085448
+        words: Mimbreño Indians
+    nations:
+      - nation: fort-sill-chiricahua-warm-springs-apache-tribe
+      - nation: mescalero-apache-tribe-of-the-mescalero-reservation
+        basis:
+          citation: Mescalero Apache, Encyclopedia.com
+          link: https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/mescalero-apache
+          words: The Mescalero Apache Tribe includes Chiricahuas and Lipans.
+  - names: [Chitimacha, Shetimasha]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85024491
+        words: Chitimacha Indians
+    nations:
+      - nation: chitimacha-tribe-of-louisiana
+  - names: [Choctaw, Chahta]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85024609
+        words: Choctaw Indians
+    nations:
+      - nation: jena-band-of-choctaw-indians
+      - nation: mississippi-band-of-choctaw-indians
+      - nation: the-choctaw-nation-of-oklahoma
+  - names: [Chumash]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85025489
+        words: Chumash Indians
+    nations:
+      - nation: santa-ynez-band-of-chumash-mission-indians-of-the-santa-ynez-reservation
+  - names: [Cocopah, Cocopa, Cucapá, Cucupa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85027633
+        words: Cocopa Indians
+    nations:
+      - nation: cocopah-tribe-of-arizona
+  - names: [Coeur d'Alene, Schitsu'umsh, Skitswish]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85123215
+        words: Coeur d'Alene Indians
+    nations:
+      - nation: coeur-dalene-tribe
+  - names: [Comanche, Nemene, Numu Nu, Camanche, Nermernuh, Comanchee]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85028785
+        words: Comanche Indians
+      - source: house-report-18-82-session-2
+        citation: Report of the Committee on Indian Affairs, on the resolution of the Legislature of Illinois in relation to the Comanchee and other Indians
+        link: https://www.govinfo.gov/app/details/SERIALSET-00123_00_00-005-0082-0000
+        words: Report of the Committee on Indian Affairs, on the resolution of the Legislature of Illinois in relation to the Comanchee and other Indians
+    nations:
+      - nation: comanche-nation
+  - names: [Concow, Konkow, Concow Maidu]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2016000332
+        words: Konkow Indians
+    nations:
+      - nation: mooretown-rancheria-of-maidu-indians-of-california
+      - nation: round-valley-indian-tribes-round-valley-reservation
+        basis:
+          citation: About Us, Round Valley Indian Tribes
+          link: https://rvit.org/about/about-us
+          words: 'the confederated tribes of the Round Valley Indian Reservation are: Yuki: Yukian Family Pit River: Hokan Family Pomo: Hokan Family Nomlacki: Penutian Family Concow: Penutian Family Wailacki: Athabascan Family'
+  - names: [Coos, Kusan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85032248
+        words: Coos Indians
+    nations:
+      - nation: confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians
+  - names: [Coquille, Coquelle, Mishikhwutmetunne]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85032503
+        words: Coquille Indians
+    nations:
+      - nation: coquille-indian-tribe
+  - names: [Coushatta, Koasati, Coshatta, Quassarte]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072752
+        words: Koasati Indians
+    nations:
+      - nation: alabama-coushatta-tribe-of-texas
+      - nation: alabama-quassarte-tribal-town
+      - nation: coushatta-tribe-of-louisiana
+  - names: [Cree]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85033881
+        words: Cree Indians
+    partial: true
+    nations:
+      - nation: chippewa-cree-indians-of-the-rocky-boys-reservation
+  - names: [Cupeño, Cupeno]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85034823
+        words: Cupeño Indians
+    nations:
+      - nation: los-coyotes-band-of-cahuilla-and-cupeno-indians
+      - nation: pala-band-of-mission-indians
+  - names: [Dakota, Santee, Eastern Sioux]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85035484
+        words: Dakota Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85117400
+        words: Santee Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+      - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+      - nation: flandreau-santee-sioux-tribe-of-south-dakota
+      - nation: lower-sioux-indian-community-in-the-state-of-minnesota
+      - nation: prairie-island-indian-community-in-the-state-of-minnesota
+      - nation: santee-sioux-nation
+      - nation: shakopee-mdewakanton-sioux-community-of-minnesota
+      - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+      - nation: spirit-lake-tribe
+      - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+      - nation: upper-sioux-community
+        basis:
+          source: treaty-with-the-sisseton-wahpeton-and-wahpekute-bands-of-sioux-1841
+          citation: Treaty with the Sisseton, Wahpeton, and Wahpekute bands of Sioux, 1841
+          link: https://treaties.okstate.edu/treaties/treaty-with-the-sisseton-wahpeton-and-wahpekute-bands-of-sioux-1841-22751
+          words: Wofpato (Wahpeton) bands of the Dakota nation
+      - nation: yankton-sioux-tribe-of-south-dakota
+  - names: [Deg Hit'an, Ingalik]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85066337
+        words: Deg Hit'an Indians
+    nations:
+      - nation: anvik-village
+        basis:
+          citation: Deg Xinag, Alaska Native Language Center, University of Alaska Fairbanks
+          link: https://www.uaf.edu/anlc/languages-move/degxinag.php
+          words: Deg Xinag (also Deg Hit'an; formerly known by the pejorative Ingalik) is the Athabascan language of Shageluk and Anvik and of the Athabascans at Holy Cross
+      - nation: holy-cross-tribe
+        basis:
+          citation: Deg Xinag, Alaska Native Language Center, University of Alaska Fairbanks
+          link: https://www.uaf.edu/anlc/languages-move/degxinag.php
+          words: Deg Xinag (also Deg Hit'an; formerly known by the pejorative Ingalik) is the Athabascan language of Shageluk and Anvik and of the Athabascans at Holy Cross
+      - nation: shageluk-native-village
+        basis:
+          citation: Deg Xinag, Alaska Native Language Center, University of Alaska Fairbanks
+          link: https://www.uaf.edu/anlc/languages-move/degxinag.php
+          words: Deg Xinag (also Deg Hit'an; formerly known by the pejorative Ingalik) is the Athabascan language of Shageluk and Anvik and of the Athabascans at Holy Cross
+  - names: [Dena'ina, Tanaina, Denaina]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85132242
+        words: Dena'ina Indians
+    nations:
+      - nation: chickaloon-native-village
+      - nation: eklutna-native-village
+      - nation: kenaitze-indian-tribe
+      - nation: lime-village
+      - nation: native-village-of-tyonek
+      - nation: ninilchik-village
+      - nation: nondalton-tribe
+      - nation: seldovia-village-tribe
+  - names: [Entiat]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh95009478
+        words: Entiat Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Eyak]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85046638
+        words: Eyak Indians
+    nations:
+      - nation: native-village-of-eyak
+      - nation: yakutat-tlingit-tribe
+  - names: [Goshute, Gosiute]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85055978
+        words: Gosiute Indians
+    nations:
+      - nation: confederated-tribes-of-the-goshute-reservation
+      - nation: skull-valley-band-of-goshute-indians-of-utah
+  - names: [Gwich'in, Kutchin, Gwitchin, Loucheux]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85073509
+        words: Gwich'in Indians
+    nations:
+      - nation: beaver-village
+      - nation: birch-creek-tribe
+      - nation: chalkyitsik-village
+      - nation: circle-native-community
+      - nation: native-village-of-fort-yukon
+  - names: [Haida, Skittagetan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85058279
+        words: Haida Indians
+    nations:
+      - nation: central-council-of-the-tlingit-and-haida-indian-tribes
+      - nation: hydaburg-cooperative-association
+      - nation: organized-village-of-kasaan
+  - names: [Haudenosaunee, Iroquois, Six Nations, Five Nations]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85068260
+        words: Iroquois Indians
+      - citation: Who We Are, Haudenosaunee Confederacy
+        link: https://www.haudenosauneeconfederacy.com/who-we-are/
+        words: Called the Iroquois Confederacy by the French, and the League of Five Nations by the English, the confederacy is properly called the Haudenosaunee Confederacy meaning People of the long house.
+      - source: treaty-with-the-stockbridge-munsee-winnebago-iroquois-and-menominee-1821
+        citation: Treaty with the Stockbridge, Munsee, Winnebago, Iroquois, and Menominee, 1821
+        link: https://treaties.okstate.edu/treaties/treaty-with-the-stockbridge-munsee-winnebago-iroquois-and-menominee-1821-22918
+        words: Oneida nation (Six Nations of New York)
+    nations:
+      - nation: cayuga-nation
+        census:
+          grouping: Iroquois
+          code: D93
+          entry: Cayuga Nation
+      - nation: oneida-indian-nation
+        census:
+          grouping: Iroquois
+          code: D96
+          entry: Oneida
+      - nation: oneida-nation
+        census:
+          grouping: Iroquois
+          code: D96
+          entry: Oneida
+      - nation: onondaga-nation
+        census:
+          grouping: Iroquois
+          code: D97
+          entry: Onondaga Nation
+      - nation: saint-regis-mohawk-tribe
+        basis:
+          citation: Who We Are, Haudenosaunee Confederacy
+          link: https://www.haudenosauneeconfederacy.com/who-we-are/
+          words: Called the Iroquois Confederacy by the French, and the League of Five Nations by the English, the confederacy is properly called the Haudenosaunee Confederacy meaning People of the long house.
+      - nation: seneca-cayuga-nation
+        census:
+          grouping: Iroquois
+          code: E01
+          entry: Seneca-Cayuga Tribe of Oklahoma
+      - nation: seneca-nation-of-indians
+        census:
+          grouping: Iroquois
+          code: D98
+          entry: Seneca
+      - nation: tonawanda-band-of-seneca
+        census:
+          grouping: Iroquois
+          code: E02
+          entry: Tonawanda Band of Seneca Indians
+      - nation: tuscarora-nation
+        census:
+          grouping: Iroquois
+          code: E03
+          entry: Tuscarora Nation
+  - names: [Havasupai, Supai]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85059328
+        words: Havasupai Indians
+    nations:
+      - nation: havasupai-tribe-of-the-havasupai-reservation
+  - names: [Hidatsa, Minnetaree, Minitaree, Gros Ventre]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85060626
+        words: Hidatsa Indians
+    nations:
+      - nation: three-affiliated-tribes-of-the-fort-berthold-reservation
+  - names: [Ho-Chunk, Winnebago, Hocak, Hocąk, Ho-Chungra, Winebago, Winnebagoe]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2004006013
+        words: Ho-Chunk Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85147016
+        words: Winnebago Indians
+      - source: map-of-the-fox-river-and-that-part-of-the-1832
+        citation: Map of the Fox River and that part of the Winnebagoe Lake as contained within the limits of the cession of 1821 by the Menominie and Winnebago Indians to the New York tribes
+        link: https://www.loc.gov/item/2009580303/
+        words: Map of the Fox River and that part of the Winnebagoe Lake as contained within the limits of the cession of 1821 by the Menominie and Winnebago Indians to the New York tribes
+    nations:
+      - nation: ho-chunk-nation-of-wisconsin
+      - nation: winnebago-tribe-of-nebraska
+  - names: [Hopi, Moqui, Moki]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85061933
+        words: Hopi Indians
+    nations:
+      - nation: hopi-tribe-of-arizona
+  - names: [Hualapai, Walapai, Hualapi, Walapi, Hualpai]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85062726
+        words: Hualapai Indians
+      - source: executive-order-1883-01-04-hualapai-reservation
+        citation: Executive Order of Jan. 4, 1883 (Hualpai/Walapai Reserve, Arizona)
+        link: https://treaties.okstate.edu/treaties/executive-order-hualapai-(walapai)-reserve-january-4-1883
+        words: Executive Order of Jan. 4, 1883 (Hualpai/Walapai Reserve, Arizona)
+    nations:
+      - nation: hualapai-indian-tribe-of-the-hualapai-indian-reservation
+  - names: [Hunkpapa, Uncpapa, Unkpapa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85063092
+        words: Hunkpapa Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+        basis:
+          citation: Tribal History, Assiniboine and Sioux Tribes of the Fort Peck Reservation
+          link: https://fortpecktribes.org/visitor-opportunities/tribal-history/
+          words: The Sioux divisions of Sisseton, Wahpetons, the Yanktonais, and the Teton Hunkpapa are all represented.
+      - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+        basis:
+          citation: History, Standing Rock Sioux Tribe
+          link: https://www.standingrock.org/about/history/
+          words: two of these subdivisions, the Hunkpapa which means “Campers at the Horn” in English and Sihasapa or “Blackfeet,”
+  - names: [Hupa, Hoopa, Hoopah]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85063161
+        words: Hupa Indians
+    nations:
+      - nation: hoopa-valley-tribe
+  - names: [Inupiat, Iñupiat, Iñupiaq, Inupiaq]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh98007678
+        words: Inupiat
+    nations:
+      - nation: alatna-village
+      - nation: beaver-village
+      - nation: chinik-eskimo-community
+      - nation: inupiat-community-of-the-arctic-slope
+      - nation: kaktovik-village
+      - nation: king-island-native-community
+      - nation: native-village-of-ambler
+      - nation: native-village-of-atqasuk
+      - nation: native-village-of-barrow-inupiat-traditional-government
+      - nation: native-village-of-brevig-mission
+      - nation: native-village-of-buckland
+      - nation: native-village-of-deering
+      - nation: native-village-of-diomede
+      - nation: native-village-of-kiana
+      - nation: native-village-of-kivalina
+      - nation: native-village-of-kobuk
+      - nation: native-village-of-kotzebue
+      - nation: native-village-of-koyuk
+      - nation: native-village-of-marys-igloo
+      - nation: native-village-of-noatak
+      - nation: native-village-of-nuiqsut
+      - nation: native-village-of-point-hope
+      - nation: native-village-of-point-lay
+      - nation: native-village-of-selawik
+      - nation: native-village-of-shaktoolik
+      - nation: native-village-of-shishmaref
+      - nation: native-village-of-shungnak
+      - nation: native-village-of-teller
+      - nation: native-village-of-unalakleet
+      - nation: native-village-of-wales
+      - nation: native-village-of-white-mountain
+      - nation: nome-eskimo-community
+      - nation: noorvik-native-community
+      - nation: village-of-anaktuvuk-pass
+      - nation: village-of-solomon
+        census:
+          grouping: Inupiat
+          code: P18
+          entry: Village of Solomon
+      - nation: village-of-wainwright
+  - names: [Iowa, Ioway, Báxoje]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85067858
+        words: Iowa Indians
+    nations:
+      - nation: iowa-tribe-of-kansas-and-nebraska
+      - nation: iowa-tribe-of-oklahoma
+  - names: [Itazipco, Sans Arc]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85117315
+        words: Sans Arc Indians
+      - citation: Cheyenne River Agency, Bureau of Indian Affairs
+        link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+        words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+    nations:
+      - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+        basis:
+          citation: Cheyenne River Agency, Bureau of Indian Affairs
+          link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+          words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+  - names: [Jicarilla Apache, Jicarilla]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85070522
+        words: Jicarilla Indians
+    nations:
+      - nation: jicarilla-apache-nation
+  - names: [Kalapuya, Calapooya, Calapooia, Calapuya]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071330
+        words: Kalapuya Indians
+      - source: treaty-with-the-kalapuya-etc-1855
+        citation: Treaty with the Kalapuya, etc., Jan. 22, 1855, 10 Stat. 1143
+        link: https://www.govinfo.gov/link/statute/10/1143
+        words: Calapooia, Winnefelly, Mohawk, Tekopa, Chafan and Santiam bands of Calapooias
+    nations:
+      - nation: confederated-tribes-of-siletz-indians-of-oregon
+        basis:
+          citation: Tribes, Office of Tribal Affairs, Oregon Department of Human Services
+          link: https://www.oregon.gov/odhs/tribal-affairs/pages/tribes.aspx
+          words: include Clatsop, Chinook, Klickitat, Molala, Kalapuya, Tillamook, Alsea, Siuslaw/Lower Umpqua, Coos, Coquelle, Upper Umpqua, Tututni
+      - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+        basis:
+          citation: Confederated Tribes of Grand Ronde
+          link: https://www.grandronde.org/
+          words: The Confederated Tribes of Grand Ronde unite the Umpqua, Molalla, Rogue River, Kalapuya, and Chasta peoples.
+  - names: [Kalispel, Pend d'Oreille]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071350
+        words: Kalispel Indians
+    nations:
+      - nation: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+        basis:
+          source: treaty-with-the-blackfeet-1855
+          citation: Treaty with the Blackfeet, Oct. 17, 1855, 11 Stat. 657
+          link: https://www.govinfo.gov/link/statute/11/657
+          words: 'Flathead nation: Flathead, Upper Pend d''Oreille and Kootenay tribes'
+      - nation: kalispel-indian-community-of-the-kalispel-reservation
+  - names: [Karuk, Karok]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071664
+        words: Karuk Indians
+    nations:
+      - nation: karuk-tribe
+  - names: [Kashaya, Kashia]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071696
+        words: Kashaya Indians
+    nations:
+      - nation: kashia-band-of-pomo-indians-of-the-stewarts-point-rancheria
+  - names: [Kaskaskia]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071714
+        words: Kaskaskia Indians
+    nations:
+      - nation: peoria-tribe-of-indians-of-oklahoma
+        basis:
+          source: treaty-with-the-eel-river-etc-1803
+          citation: Treaty with the Eel River, etc., Aug. 7, 1803, 7 Stat. 77
+          link: https://www.govinfo.gov/link/statute/7/77
+          words: Kaskaskia
+  - names: [Kaw, Kansa, Kanza, Kanzas]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071505
+        words: Kansa Indians
+      - source: serial-set-00474-00-00-109-0302-0000
+        citation: Documents showing the amount required to carry into effect the Kanzas treaty, and to negotiate a treaty with the Chippewa and other Indians
+        link: https://www.govinfo.gov/app/details/SERIALSET-00474_00_00-109-0302-0000
+        words: Documents showing the amount required to carry into effect the Kanzas treaty, and to negotiate a treaty with the Chippewa and other Indians
+    nations:
+      - nation: kaw-nation
+  - names: [Keechi, Kichai, Kitsai]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071843
+        words: Keechi Indians
+    nations:
+      - nation: wichita-and-affiliated-tribes
+  - names: [Keres, Keresan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072050
+        words: Keres-speaking Pueblo peoples
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2026000779
+        words: Keresan languages
+    nations:
+      - nation: pueblo-of-acoma
+        basis:
+          citation: Acoma Pueblo, Library of Congress Subject Headings
+          link: https://id.loc.gov/authorities/subjects/sh85000568
+          words: 'Broader term: Keres-speaking Pueblo peoples'
+      - nation: pueblo-of-cochiti
+      - nation: pueblo-of-laguna
+        basis:
+          citation: Laguna Pueblo, Library of Congress Subject Headings
+          link: https://id.loc.gov/authorities/subjects/sh85073970
+          words: 'Broader term: Keres-speaking Pueblo peoples'
+      - nation: pueblo-of-san-felipe
+        basis:
+          citation: San Felipe Pueblo, Library of Congress Subject Headings
+          link: https://id.loc.gov/authorities/subjects/sh2026000734
+          words: 'Broader term: Keres-speaking Pueblo peoples'
+      - nation: pueblo-of-santa-ana
+      - nation: pueblo-of-zia
+      - nation: santo-domingo-pueblo
+  - names: [Kickapoo, Kikapú, Kikapoo, Kiikaapoa, Kiikaapoi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072238
+        words: Kickapoo Indians
+    nations:
+      - nation: kickapoo-traditional-tribe-of-texas
+      - nation: kickapoo-tribe-of-indians-of-the-kickapoo-reservation-in-kansas
+      - nation: kickapoo-tribe-of-oklahoma
+  - names: [Kiowa, Cáuigú, K'oigu, Kioway]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072494
+        words: Kiowa Indians
+      - source: serial-set-01193-00-00-013-0073-0000
+        citation: 'Appropriation and agent for Kioway, Apache, and Comanche Indians: Letter from the Secretary of the Interior, recommending the appointment of an Indian agent for the Kioway, Apache, and Comanche Indians, and an appropriation for the same'
+        link: https://www.govinfo.gov/app/details/SERIALSET-01193_00_00-013-0073-0000
+        words: 'Appropriation and agent for Kioway, Apache, and Comanche Indians: Letter from the Secretary of the Interior, recommending the appointment of an Indian agent for the Kioway, Apache, and Comanche Indians, and an appropriation for the same'
+    nations:
+      - nation: kiowa-tribe
+  - names: [Klallam, Clallam, S'Klallam]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85026541
+        words: Clallam Indians
+    nations:
+      - nation: jamestown-sklallam-tribe
+      - nation: lower-elwha-tribal-community
+      - nation: port-gamble-sklallam-tribe
+  - names: [Klamath]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072618
+        words: Klamath Indians
+    nations:
+      - nation: klamath-tribes
+  - names: [Klikitat, Klickitats, Klikatat]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072638
+        words: Klikitat Indians
+      - source: treaty-with-the-yakima-1855
+        citation: Treaty with the Yakama, June 9, 1855, 12 Stat. 951
+        link: https://www.govinfo.gov/link/statute/12/951
+        words: Yakama, Klikatat, Klinquit, Kow-was-say-ee, Li-ay-was, Skin-pah, Wish-ham, Shyiks, Oche-chotes, Kah-milt-pah and Se-ap-cat ("considered as one nation, under the
+    nations:
+      - nation: confederated-tribes-and-bands-of-the-yakama-nation
+        basis:
+          source: treaty-with-the-yakima-1855
+          citation: Treaty with the Yakama, June 9, 1855, 12 Stat. 951
+          link: https://www.govinfo.gov/link/statute/12/951
+          words: Yakama, Klikatat, Klinquit, Kow-was-say-ee, Li-ay-was, Skin-pah, Wish-ham, Shyiks, Oche-chotes, Kah-milt-pah and Se-ap-cat ("considered as one nation, under the
+  - names: [Kootenai, Ktunaxa, Kutenai, Kootenay, Ksanka]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85073511
+        words: Kootenai Indians
+    nations:
+      - nation: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+      - nation: kootenai-tribe-of-idaho
+  - names: [Koyukon, Denaakk'e]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85073215
+        words: Koyukon Indians
+    nations:
+      - nation: allakaket-village
+      - nation: beaver-village
+      - nation: hughes-village
+      - nation: huslia-village
+      - nation: koyukuk-native-village
+      - nation: louden-tribe
+      - nation: manley-hot-springs-village
+      - nation: native-village-of-ruby
+      - nation: native-village-of-stevens
+      - nation: native-village-of-tanana
+      - nation: nulato-village
+      - nation: rampart-village
+      - nation: village-of-kaltag
+  - names: [Kumeyaay, Diegueño, Diegueno, Kamia, Tipai, Kumiai]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85037776
+        words: Diegueño Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85071406
+        words: Kamia Indians
+    nations:
+      - nation: barona-group-of-capitan-grande-band-of-mission-indians
+        census:
+          grouping: Diegueno (Kumeyaay)
+          code: D05
+          entry: Barona Group of Capitan Grande Band
+      - nation: campo-band-of-diegueno-mission-indians-of-the-campo-indian-reservation
+      - nation: capitan-grande-band-of-diegueno-mission-indians-of-california
+      - nation: ewiiaapaayp-band-of-kumeyaay-indians
+      - nation: iipay-nation-of-santa-ysabel
+        census:
+          grouping: Diegueno (Kumeyaay)
+          code: D14
+          entry: Iipay Nation of Santa Ysabel
+      - nation: inaja-band-of-diegueno-mission-indians-of-the-inaja-and-cosmit-reservation
+      - nation: jamul-indian-village-of-california
+        census:
+          grouping: Diegueno (Kumeyaay)
+          code: D18
+          entry: Jamul Indian Village
+      - nation: la-posta-band-of-diegueno-mission-indians-of-the-la-posta-indian-reservation
+      - nation: manzanita-band-of-diegueno-mission-indians-of-the-manzanita-reservation
+      - nation: mesa-grande-band-of-diegueno-mission-indians-of-the-mesa-grande-reservation
+      - nation: san-pasqual-band-of-diegueno-mission-indians-of-california
+      - nation: sycuan-band-of-the-kumeyaay-nation
+      - nation: viejas-baron-long-group-of-capitan-grande-band-of-mission-indians
+        census:
+          grouping: Diegueno (Kumeyaay)
+          code: D16
+          entry: Viejas (Baron Long) Group of Capitan Grande Band
+  - names: [Lakota, Lakȟóta, Lakotah, Teton, Teton Sioux, Western Sioux]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85134175
+        words: Lakota Indians
+    nations:
+      - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+      - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+      - nation: oglala-sioux-tribe
+        basis:
+          citation: Oglala Sioux Tribe
+          link: https://www.oglala.gov/
+          words: The reorganized Lakota tribes included the Oglala Sioux Tribe, Cheyenne River Sioux Tribe, Rosebud Sioux Tribe, Lower Brule Sioux Tribe, and Standing Rock Sioux Tribe
+      - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+      - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+  - names: [Lenape, Delaware, Lenni Lenape, Linapi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85036546
+        words: Delaware Indians
+    nations:
+      - nation: delaware-nation
+      - nation: delaware-tribe-of-indians
+  - names: [Lipan, Lipan Apache]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85077286
+        words: Lipan Indians
+      - citation: '2010 Census Summary File 1: Technical Documentation'
+        link: https://www2.census.gov/programs-surveys/decennial/2010/technical-documentation/complete-tech-docs/summary-file/sf1.pdf
+        words: Lipan Apache
+    nations:
+      - nation: mescalero-apache-tribe-of-the-mescalero-reservation
+        basis:
+          citation: Lipan Apache, National Park Service
+          link: https://www.nps.gov/foda/learn/historyculture/lipan-apache.htm
+          words: In 1936 the Mescaleros Apaches approved a new constitution that made the Lipan full members of the Mescalero tribe.
+  - names: [Lower Umpqua, Kuitsh]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85073378
+        words: Kuitsh Indians
+    nations:
+      - nation: confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians
+  - names: [Luiseño, Luiseno]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85078768
+        words: Luiseño Indians
+    nations:
+      - nation: la-jolla-band-of-luiseno-indians
+      - nation: pala-band-of-mission-indians
+        census:
+          grouping: Luiseno
+          code: E68
+          entry: Pala Band of Luiseno Mission Indians
+      - nation: pauma-band-of-luiseno-mission-indians-of-the-pauma-and-yuima-reservation
+      - nation: pechanga-band-of-indians
+      - nation: rincon-band-of-luiseno-indians
+      - nation: soboba-band-of-luiseno-indians
+  - names: [Lumbee, Croatan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85078803
+        words: Lumbee Indians
+    nations:
+      - nation: lumbee-tribe-of-north-carolina
+  - names: [Lummi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85078844
+        words: Lummi Indians
+    nations:
+      - nation: lummi-tribe-of-the-lummi-reservation
+  - names: [Maidu]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85079871
+        words: Maidu Indians
+    nations:
+      - nation: berry-creek-rancheria-of-maidu-indians-of-california
+      - nation: enterprise-rancheria-of-maidu-indians-of-california
+      - nation: greenville-rancheria
+        census:
+          grouping: Maidu
+          code: E94
+          entry: Greenville Rancheria of Maidu Indians
+      - nation: mechoopda-indian-tribe-of-chico-rancheria
+      - nation: mooretown-rancheria-of-maidu-indians-of-california
+      - nation: susanville-indian-rancheria
+        basis:
+          citation: Susanville Indian Rancheria
+          link: https://www.sir-nsn.gov/
+          words: composed of the Mountain Maidu, Northern Paiute, Pit River, and Washoe Tribes
+      - nation: united-auburn-indian-community-of-the-auburn-rancheria-of-california
+        census:
+          grouping: Maidu
+          code: E86
+          entry: United Auburn Indian Community
+  - names: [Makah, Ozette]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85079986
+        words: Makah Indians
+    nations:
+      - nation: makah-indian-tribe-of-the-makah-indian-reservation
+  - names: [Maliseet, Malecite, Wolastoqey, Etchemin]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85080131
+        words: Malecite Indians
+    nations:
+      - nation: houlton-band-of-maliseet-indians
+  - names: [Mandan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85080414
+        words: Mandan Indians
+    nations:
+      - nation: three-affiliated-tribes-of-the-fort-berthold-reservation
+  - names: [Maricopa, Piipaash, Pee Posh, Cocomaricopa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85081082
+        words: Maricopa Indians
+    nations:
+      - nation: ak-chin-indian-community
+        census:
+          grouping: Ak-Chin
+          code: K77
+          entry: Ak-Chin Indian Community of the Maricopa Indian Reservation
+      - nation: gila-river-indian-community-of-the-gila-river-indian-reservation
+      - nation: salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+  - names: [Mdewakanton, Medawakanton]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85082659
+        words: Mdewakanton Indians
+    nations:
+      - nation: flandreau-santee-sioux-tribe-of-south-dakota
+        basis:
+          source: treaty-with-the-sioux-1837
+          citation: Treaty with the Sioux, Sept. 29, 1837, 7 Stat. 538
+          link: https://www.govinfo.gov/link/statute/7/538
+          words: 'Sioux nation of Indians: Medawakantons'
+      - nation: lower-sioux-indian-community-in-the-state-of-minnesota
+      - nation: prairie-island-indian-community-in-the-state-of-minnesota
+        basis:
+          citation: Who We Are, Prairie Island Indian Community
+          link: https://prairieisland.org/who-we-are
+          words: Our members descend from the Bdewakantunwan (Mdewakanton) Band of Eastern Dakota.
+      - nation: santee-sioux-nation
+        basis:
+          source: treaty-with-the-sioux-1837
+          citation: Treaty with the Sioux, Sept. 29, 1837, 7 Stat. 538
+          link: https://www.govinfo.gov/link/statute/7/538
+          words: 'Sioux nation of Indians: Medawakantons'
+      - nation: shakopee-mdewakanton-sioux-community-of-minnesota
+  - names: [Menominee, Menomonie, Menomonee, Menominie]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85083587
+        words: Menominee Indians
+      - source: treaty-with-the-chippewa-etc-1827
+        citation: Treaty with the Chippewa, etc., Aug. 11, 1827, 7 Stat. 303
+        link: https://www.govinfo.gov/link/statute/7/303
+        words: Menomonie tribe
+      - source: treaty-with-the-stockbridge-munsee-oneida-menomonee-mohawk-tuscarora-1822
+        citation: Treaty with the Stockbridge, Munsee, Oneida, Menomonee, Mohawk, Tuscarora, 1822
+        link: https://treaties.okstate.edu/treaties/treaty-with-the-stockbridge-munsee-oneida-menomonee-mohawk-tuscarora-1822-22921
+        words: Treaty with the Stockbridge, Munsee, Oneida, Menomonee, Mohawk, Tuscarora, 1822
+      - source: map-of-the-fox-river-and-that-part-of-the-1832
+        citation: Map of the Fox River and that part of the Winnebagoe Lake as contained within the limits of the cession of 1821 by the Menominie and Winnebago Indians to the New York tribes
+        link: https://www.loc.gov/item/2009580303/
+        words: Map of the Fox River and that part of the Winnebagoe Lake as contained within the limits of the cession of 1821 by the Menominie and Winnebago Indians to the New York tribes
+    nations:
+      - nation: menominee-indian-tribe-of-wisconsin
+  - names: [Mescalero Apache, Mescalero]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85083908
+        words: Mescalero Indians
+    nations:
+      - nation: mescalero-apache-tribe-of-the-mescalero-reservation
+  - names: [Meskwaki, Mesquakie, Fox]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85051119
+        words: Fox Indians
+    nations:
+      - nation: sac-and-fox-tribe-of-the-mississippi-in-iowa
+  - names: [Methow]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2003001925
+        words: Methow Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Mi'kmaq, Micmac, Mi'kmaw]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85084717
+        words: Micmac Indians
+    nations:
+      - nation: mikmaq-nation
+  - names: [Miami, Myaamia, Twightwee, Miamies]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85084652
+        words: Miami Indians
+      - source: serial-set-oklahoma-3955
+        citation: 'Lands in severalty to Peorias and Miamies: Report of the Committee on Indian Affairs'
+        link: https://digitalcommons.law.ou.edu/context/indianserialset/article/3955/viewcontent/House_46_2_Report_1319_Serial_1937.pdf
+        words: 'Lands in severalty to Peorias and Miamies: Report of the Committee on Indian Affairs'
+    nations:
+      - nation: miami-tribe-of-oklahoma
+  - names: [Miccosukee, Mikasuki]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85085084
+        words: Mikasuki Indians
+    nations:
+      - nation: miccosukee-tribe-of-indians
+  - names: [Miniconjou, Minneconjou, Minneconjon]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85085698
+        words: Miniconjou Indians
+      - citation: Cheyenne River Agency, Bureau of Indian Affairs
+        link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+        words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+    nations:
+      - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+        basis:
+          citation: Cheyenne River Agency, Bureau of Indian Affairs
+          link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+          words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+  - names: [Missouria, Niutachi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086233
+        words: Missouri Indians
+    nations:
+      - nation: otoe-missouria-tribe-of-indians
+  - names: [Miwok, Me-Wuk, Miwuk, Mewan, Mi-Wuk]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086315
+        words: Miwok Indians
+    nations:
+      - nation: buena-vista-rancheria-of-me-wuk-indians-of-california
+      - nation: california-valley-miwok-tribe
+      - nation: chicken-ranch-rancheria-of-me-wuk-indians-of-california
+      - nation: federated-indians-of-graton-rancheria
+      - nation: ione-band-of-miwok-indians-of-california
+      - nation: jackson-band-of-miwuk-indians
+      - nation: middletown-rancheria-of-pomo-indians-of-california
+      - nation: shingle-springs-band-of-miwok-indians-shingle-springs-rancheria
+      - nation: tuolumne-band-of-me-wuk-indians-of-the-tuolumne-rancheria-of-california
+      - nation: wilton-rancheria
+        basis:
+          citation: About, Wilton Rancheria
+          link: https://wiltonrancheria-nsn.gov/about/
+          words: Our citizens are primarily Miwok and Nisenan people
+  - names: [Modoc]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086452
+        words: Modoc Indians
+    nations:
+      - nation: klamath-tribes
+      - nation: modoc-nation
+  - names: [Mohawk, Kaniakehaka, Saint Regis, St. Regis, Akwesasne, Caughnawaga]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086500
+        words: Mohawk Indians
+      - source: treaty-with-the-new-york-indians-1838
+        citation: Treaty with the New York Indians, Jan. 15, 1838, 7 Stat. 550
+        link: https://www.govinfo.gov/link/statute/7/550
+        words: St. Regis
+      - citation: Saint Regis Mohawk Tribe
+        link: https://www.srmt-nsn.gov/
+        words: The Saint Regis Mohawk Tribe is the federally-recognized government of the Saint Regis Mohawk Reservation at Akwesasne.
+    nations:
+      - nation: saint-regis-mohawk-tribe
+  - names: [Mohegan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086506
+        words: Mohegan Indians
+    nations:
+      - nation: mohegan-tribe-of-indians-of-connecticut
+  - names: [Mohican, Mahican, Stockbridge, Housatonic, Muhhekaneew]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85079852
+        words: Mahican Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85128211
+        words: Stockbridge Indians
+    nations:
+      - nation: stockbridge-munsee-community
+  - names: [Mojave, Mohave, Aha Makav, AhaMakav]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086497
+        words: Mohave Indians
+    nations:
+      - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+        basis:
+          citation: Colorado River Indian Tribes, Inter Tribal Council of Arizona
+          link: https://itcaonline.com/member-tribes/colorado-river-indian-tribes/
+          words: The Indigenous people were the agricultural Mohaves and the Chemehuevis.
+      - nation: fort-mojave-indian-tribe
+  - names: [Molalla, Molala, Molel]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086538
+        words: Molala Indians
+      - citation: Confederated Tribes of Grand Ronde
+        link: https://www.grandronde.org/
+        words: The Confederated Tribes of Grand Ronde unite the Umpqua, Molalla, Rogue River, Kalapuya, and Chasta peoples.
+    nations:
+      - nation: confederated-tribes-of-siletz-indians-of-oregon
+        basis:
+          citation: Tribes, Office of Tribal Affairs, Oregon Department of Human Services
+          link: https://www.oregon.gov/odhs/tribal-affairs/pages/tribes.aspx
+          words: include Clatsop, Chinook, Klickitat, Molala, Kalapuya, Tillamook, Alsea, Siuslaw/Lower Umpqua, Coos, Coquelle, Upper Umpqua, Tututni
+      - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+        basis:
+          citation: Confederated Tribes of Grand Ronde
+          link: https://www.grandronde.org/
+          words: The Confederated Tribes of Grand Ronde unite the Umpqua, Molalla, Rogue River, Kalapuya, and Chasta peoples.
+  - names: [Mono]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086883
+        words: Mono Indians
+    partial: true
+    nations:
+      - nation: big-sandy-rancheria-of-western-mono-indians-of-california
+      - nation: cold-springs-rancheria-of-mono-indians-of-california
+      - nation: northfork-rancheria-of-mono-indians-of-california
+  - names: [Moses-Columbia, Sinkiuse-Columbia, Sinkiuse]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85122892
+        words: Sinkiuse-Columbia Indians
+      - citation: Confederated Tribes of the Colville Reservation
+        link: https://www.colvilletribes.com/
+        words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Muache, Moache]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85086362
+        words: Moache Indians
+    nations:
+      - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+        basis:
+          source: agreement-with-the-weeminuche-muache-and-capote-bands-of-ute-1888
+          citation: Agreement with the Weeminuche, Muache, and Capote bands of Ute, 1888
+          link: https://treaties.okstate.edu/treaties/agreement-with-the-weeminuche-muache-and-capote-bands-of-ute-1888-22327
+          words: Moaches and Capotes
+  - names: [Munsee, Muncie, Monsey, Minsi, Muncey]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85088508
+        words: Munsee Indians
+    nations:
+      - nation: stockbridge-munsee-community
+  - names: [Muscogee, Creek, Mvskoke, Muskogee, Mvskokvlke, Maskoki, Muskokee]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85033891
+        words: Creek Indians
+      - source: constitution-and-civil-and-criminal-code-of-the-muskokee-nation-1868
+        citation: Constitution and Civil and Criminal code of the Muskokee nation, approved at the Council ground Muskokee nation, October 12, 1867
+        link: https://www.loc.gov/item/28014186/
+        words: Constitution and Civil and Criminal code of the Muskokee nation, approved at the Council ground Muskokee nation, October 12, 1867
+    nations:
+      - nation: alabama-quassarte-tribal-town
+        census:
+          grouping: Creek
+          code: C65
+          entry: Alabama Quassarte Tribal Town
+      - nation: kialegee-tribal-town
+        census:
+          grouping: Creek
+          code: C69
+          entry: Kialegee Tribal Town
+      - nation: poarch-band-of-creek-indians
+      - nation: the-muscogee-nation
+      - nation: thlopthlocco-tribal-town
+        census:
+          grouping: Creek
+          code: C75
+          entry: Thlopthlocco Tribal Town
+  - names: [Narragansett, Narraganset]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85089830
+        words: Narragansett Indians
+    nations:
+      - nation: narragansett-indian-tribe
+  - names: [Navajo, Diné, Navaho, Navajoe]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85090345
+        words: Navajo Indians
+      - source: act-1864-06-30-ch-177
+        citation: An Act to aid in the Settlement, Subsistence, and Support of the Navajoe Indian Captives upon a Reservation in the Territory of New Mexico
+        link: https://www.govinfo.gov/app/details/STATUTE-13/STATUTE-13-Pg323
+        words: An Act to aid in the Settlement, Subsistence, and Support of the Navajoe Indian Captives upon a Reservation in the Territory of New Mexico
+    nations:
+      - nation: navajo-nation
+  - names: [Nespelem, Nespelim]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85090953
+        words: Nespelim Indians
+      - citation: Confederated Tribes of the Colville Reservation
+        link: https://www.colvilletribes.com/
+        words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Nez Perce, Nimiipuu, Nimiipu, Chopunnish, Nimi'ipuu]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85091647
+        words: Nez Percé Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+      - nation: nez-perce-tribe
+  - names: [Nisenan, Nishinam]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85092021
+        words: Nisenan Indians
+    nations:
+      - nation: wilton-rancheria
+        basis:
+          citation: About, Wilton Rancheria
+          link: https://wiltonrancheria-nsn.gov/about/
+          words: Our citizens are primarily Miwok and Nisenan people
+  - names: [Nisqually]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85092032
+        words: Nisqually Indians
+    nations:
+      - nation: nisqually-indian-tribe
+  - names: [Nomlaki, Noamlaki]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85092212
+        words: Nomlaki Indians
+    partial: true
+    nations:
+      - nation: paskenta-band-of-nomlaki-indians-of-california
+      - nation: round-valley-indian-tribes-round-valley-reservation
+        basis:
+          citation: About Us, Round Valley Indian Tribes
+          link: https://rvit.org/about/about-us
+          words: 'the confederated tribes of the Round Valley Indian Reservation are: Yuki: Yukian Family Pit River: Hokan Family Pomo: Hokan Family Nomlacki: Penutian Family Concow: Penutian Family Wailacki: Athabascan Family'
+  - names: [Nooksack]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85092381
+        words: Nooksack Indians
+    nations:
+      - nation: nooksack-indian-tribe
+  - names: [Northern Paiute, Paviotso, Owens Valley Paiute, Snake]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh96007665
+        words: Northern Paiute Indians
+      - citation: '2010 Census Summary File 1: Technical Documentation'
+        link: https://www2.census.gov/programs-surveys/decennial/2010/technical-documentation/complete-tech-docs/summary-file/sf1.pdf
+        words: Yahooskin Band of Snake
+    partial: true
+    nations:
+      - nation: burns-paiute-tribe
+      - nation: fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation
+      - nation: klamath-tribes
+        basis:
+          source: treaty-with-the-klamath-etc-1864
+          citation: Treaty with the Klamath, etc., Oct. 14, 1864, 16 Stat. 707
+          link: https://www.govinfo.gov/link/statute/16/707
+          words: Yahooskin band of Snake Indians
+      - nation: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+  - names: [Odawa, Ottawa, Outaouak, Tawa, Ottowa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85096087
+        words: Ottawa Indians
+      - source: attorney-general-opinion-3-op-atty-gen-55
+        citation: Patents for Ottowa, Chippewa, and Pottawatomie Reservations
+        link: https://archive.org/download/op-atty-gen/003.pdf#page=68
+        words: Patents for Ottowa, Chippewa, and Pottawatomie Reservations
+    nations:
+      - nation: grand-traverse-band-of-ottawa-and-chippewa-indians
+      - nation: little-river-band-of-ottawa-indians
+      - nation: little-traverse-bay-bands-of-odawa-indians
+      - nation: ottawa-tribe-of-oklahoma
+  - names: [Oglala, Ogallala, Ogalalla]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85094252
+        words: Oglala Indians
+      - source: serial-set-oklahoma-6504
+        citation: Statements of a delegation of Ogalalla Sioux before the Chairman of the Committee on Indian Affairs, United States Senate, April 29 and 30, 1897, relative to affairs at the Pine Ridge Agency, S. Dak
+        link: https://digitalcommons.law.ou.edu/context/indianserialset/article/6504/viewcontent/Senate_55_1_Document_61_Serial_3561.pdf
+        words: Statements of a delegation of Ogalalla Sioux before the Chairman of the Committee on Indian Affairs, United States Senate, April 29 and 30, 1897, relative to affairs at the Pine Ridge Agency, S. Dak
+    nations:
+      - nation: oglala-sioux-tribe
+  - names: [Ojibwe, Anishinaabe, Anishinabe, Ojibwa, Ojibway, Chippewa, Otchipwe, Saulteaux, Odjibway, Chippeway]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85024423
+        words: Ojibwa Indians
+      - source: serial-set-00186-00-00-043-0131-0000
+        citation: 'Indian treaties, Chippeways, Winnebagos, Pattawatimas, &c: Message from the President of the United States, transmitting copies of treaties with the Chippeway, Menomonie, Winnebago, and Pattawatima tribe of Indiana'
+        link: https://www.govinfo.gov/app/details/SERIALSET-00186_00_00-043-0131-0000
+        words: 'Indian treaties, Chippeways, Winnebagos, Pattawatimas, &c: Message from the President of the United States, transmitting copies of treaties with the Chippeway, Menomonie, Winnebago, and Pattawatima tribe of Indiana'
+    nations:
+      - nation: bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+      - nation: bay-mills-indian-community
+      - nation: bois-forte-band
+      - nation: chippewa-cree-indians-of-the-rocky-boys-reservation
+      - nation: fond-du-lac-band
+      - nation: grand-portage-band
+      - nation: grand-traverse-band-of-ottawa-and-chippewa-indians
+      - nation: keweenaw-bay-indian-community
+        census:
+          grouping: Chippewa
+          code: B75
+          entry: Keweenaw Bay Indian Community
+      - nation: lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+      - nation: lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
+      - nation: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-michigan
+      - nation: leech-lake-band
+      - nation: little-shell-tribe-of-chippewa-indians-of-montana
+      - nation: mille-lacs-band
+      - nation: minnesota-chippewa-tribe
+      - nation: red-cliff-band-of-lake-superior-chippewa-indians-of-wisconsin
+      - nation: red-lake-band-of-chippewa-indians
+      - nation: saginaw-chippewa-indian-tribe-of-michigan
+      - nation: sault-ste-marie-tribe-of-chippewa-indians
+      - nation: sokaogon-chippewa-community
+      - nation: st-croix-chippewa-indians-of-wisconsin
+      - nation: turtle-mountain-band-of-chippewa-indians-of-north-dakota
+      - nation: white-earth-band
+        census:
+          grouping: Chippewa
+          code: B92
+          entry: White Earth
+  - names: [Okanogan, Okanagan, Okanagon]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85094461
+        words: Okanagan Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+  - names: [Omaha]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85094665
+        words: Omaha Indians
+    nations:
+      - nation: omaha-tribe-of-nebraska
+  - names: [Oneida, 'Onyota’a:ka']
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85094780
+        words: Oneida Indians
+    nations:
+      - nation: oneida-indian-nation
+      - nation: oneida-nation
+  - names: [Onondaga]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85094815
+        words: Onondaga Indians
+    nations:
+      - nation: onondaga-nation
+  - names: [Oohenumpa, Oohenonpa, Two Kettle]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85094848
+        words: Oohenonpa Indians
+      - citation: Cheyenne River Agency, Bureau of Indian Affairs
+        link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+        words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+    nations:
+      - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+        basis:
+          citation: Cheyenne River Agency, Bureau of Indian Affairs
+          link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+          words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+  - names: [Osage, Wazhazhe]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85095861
+        words: Osage Indians
+    nations:
+      - nation: the-osage-nation
+  - names: [Otoe, Oto, Ottoe]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85096040
+        words: Oto Indians
+    nations:
+      - nation: otoe-missouria-tribe-of-indians
+  - names: [Paiute, Piute, Pah-Ute, Numu, Pi-Ute]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85096869
+        words: Paiute Indians
+      - source: serial-set-01565-00-00-048-0066-0000
+        citation: 'Pi-Ute Indians: Letter from the Acting Secretary of the Interior, relative to the condition of the Pi-Ute Indians'
+        link: https://www.govinfo.gov/app/details/SERIALSET-01565_00_00-048-0066-0000
+        words: 'Pi-Ute Indians: Letter from the Acting Secretary of the Interior, relative to the condition of the Pi-Ute Indians'
+    nations:
+      - nation: big-pine-paiute-tribe-of-the-owens-valley
+      - nation: bishop-paiute-tribe
+      - nation: bridgeport-indian-colony
+        census:
+          grouping: Paiute
+          code: G24
+          entry: Bridgeport Paiute Indian Colony
+      - nation: burns-paiute-tribe
+      - nation: cedarville-rancheria
+        census:
+          grouping: Paiute
+          code: G26
+          entry: Cedarville Rancheria
+      - nation: confederated-tribes-of-the-warm-springs-reservation-of-oregon
+        basis:
+          citation: History, Confederated Tribes of Warm Springs
+          link: https://warmsprings-nsn.gov/history/
+          words: The Paiutes lived in southeastern Oregon and spoke a Shoshonean dialect.
+      - nation: fort-bidwell-indian-community-of-the-fort-bidwell-reservation-of-california
+        census:
+          grouping: Paiute
+          code: G27
+          entry: Fort Bidwell Indian Community
+      - nation: fort-independence-indian-community-of-paiute-indians-of-the-fort-independence-reservation
+      - nation: fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation
+      - nation: kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation
+      - nation: klamath-tribes
+      - nation: las-vegas-tribe-of-paiute-indians-of-the-las-vegas-indian-colony
+      - nation: lone-pine-paiute-shoshone-tribe
+      - nation: lovelock-paiute-tribe-of-the-lovelock-indian-colony
+      - nation: moapa-band-of-paiute-indians-of-the-moapa-river-indian-reservation
+      - nation: paiute-indian-tribe-of-utah
+      - nation: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+      - nation: pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation
+      - nation: reno-sparks-indian-colony
+      - nation: san-juan-southern-paiute-tribe-of-arizona
+      - nation: shoshone-paiute-tribes-of-the-duck-valley-reservation
+      - nation: summit-lake-paiute-tribe-of-nevada
+      - nation: susanville-indian-rancheria
+        census:
+          grouping: Paiute
+          code: G47
+          entry: Susanville Indian Rancheria, California
+      - nation: utu-utu-gwaitu-paiute-tribe-of-the-benton-paiute-reservation
+      - nation: walker-river-paiute-tribe-of-the-walker-river-reservation
+      - nation: winnemucca-indian-colony-of-nevada
+        census:
+          grouping: Paiute
+          code: G48
+          entry: Winnemucca Indian Colony of Nevada
+      - nation: yerington-paiute-tribe-of-the-yerington-colony-and-campbell-ranch
+  - names: [Palus, Palouse, Paloos]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85097261
+        words: Paloos Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Passamaquoddy]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85098494
+        words: Passamaquoddy Indians
+    nations:
+      - nation: passamaquoddy-tribe
+  - names: [Patwin]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85098808
+        words: Patwin Indians
+    partial: true
+    nations:
+      - nation: yocha-dehe-wintun-nation
+  - names: [Pawnee]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85098887
+        words: Pawnee Indians
+    nations:
+      - nation: pawnee-nation-of-oklahoma
+  - names: [Peoria]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85099660
+        words: Peoria Indians
+    nations:
+      - nation: peoria-tribe-of-indians-of-oklahoma
+  - names: [Pequot]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85099700
+        words: Pequot Indians
+    nations:
+      - nation: mashantucket-pequot-indian-tribe
+  - names: [Piankashaw, Piankeshaw]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85101721
+        words: Piankashaw Indians
+    nations:
+      - nation: peoria-tribe-of-indians-of-oklahoma
+        basis:
+          source: treaty-with-the-eel-river-etc-1803
+          citation: Treaty with the Eel River, etc., Aug. 7, 1803, 7 Stat. 77
+          link: https://www.govinfo.gov/link/statute/7/77
+          words: Piankashaw
+  - names: [Pit River, Achomawi, Achumawi, Ajumawi, Atsugewi]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85000508
+        words: Achomawi Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85009372
+        words: Atsugewi Indians
+      - citation: Pit River Tribe
+        link: https://pitrivertribe.gov/
+        words: 'eleven (11) autonomous bands: Ajumawi, Atsugewi, Atwamsini, Ilmawi, Astarawi, Hammawi, Hewisedawi, Itsatawi, Aporige, Kosalektawi, and Madesi'
+    nations:
+      - nation: alturas-indian-rancheria
+        census:
+          grouping: Pit River
+          code: G97
+          entry: Alturas Indian Rancheria
+      - nation: pit-river-tribe
+  - names: [Plains Apache, Kiowa Apache, Naishan Dene, Kataka]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85072493
+        words: Kiowa Apache Indians
+    nations:
+      - nation: apache-tribe-of-oklahoma
+        basis:
+          citation: Apache, Encyclopedia of Oklahoma History and Culture, Oklahoma Historical Society
+          link: https://www.okhistory.org/publications/enc/entry?entry=AP002
+          words: the Apache Tribe of Oklahoma (sometimes called Plains Apache and often erroneously described as Kiowa-Apache)
+  - names: [Pomo, Kulanapan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85104765
+        words: Pomo Indians
+    nations:
+      - nation: big-valley-band-of-pomo-indians-of-the-big-valley-rancheria
+      - nation: cloverdale-rancheria-of-pomo-indians-of-california
+      - nation: coyote-valley-band-of-pomo-indians-of-california
+      - nation: dry-creek-rancheria-band-of-pomo-indians
+      - nation: elem-indian-colony-of-pomo-indians-of-the-sulphur-bank-rancheria
+      - nation: federated-indians-of-graton-rancheria
+        basis:
+          citation: Federated Indians of Graton Rancheria
+          link: https://gratonrancheria.com/
+          words: The Graton Rancheria community is a federation of Coast Miwok and Southern Pomo groups recognized as a tribe by the US Congress.
+      - nation: guidiville-rancheria-of-california
+        census:
+          grouping: Pomo
+          code: H11
+          entry: Guidiville Rancheria of California
+      - nation: habematolel-pomo-of-upper-lake
+      - nation: hopland-band-of-pomo-indians
+      - nation: kashia-band-of-pomo-indians-of-the-stewarts-point-rancheria
+      - nation: lytton-rancheria-of-california
+        census:
+          grouping: Pomo
+          code: H12
+          entry: Lytton Rancheria of California
+      - nation: manchester-band-of-pomo-indians-of-the-manchester-rancheria
+      - nation: middletown-rancheria-of-pomo-indians-of-california
+      - nation: pinoleville-pomo-nation
+      - nation: potter-valley-tribe
+        census:
+          grouping: Pomo
+          code: H93
+          entry: Potter Valley Tribe
+      - nation: redwood-valley-or-little-river-band-of-pomo-indians-of-the-redwood-valley-rancheria-california
+      - nation: robinson-rancheria
+        census:
+          grouping: Pomo
+          code: H95
+          entry: Robinson Rancheria of Pomo Indians
+      - nation: round-valley-indian-tribes-round-valley-reservation
+        basis:
+          citation: About Us, Round Valley Indian Tribes
+          link: https://rvit.org/about/about-us
+          words: 'the confederated tribes of the Round Valley Indian Reservation are: Yuki: Yukian Family Pit River: Hokan Family Pomo: Hokan Family Nomlacki: Penutian Family Concow: Penutian Family Wailacki: Athabascan Family'
+      - nation: scotts-valley-band-of-pomo-indians-of-california
+      - nation: sherwood-valley-rancheria-of-pomo-indians-of-california
+  - names: [Ponca, Ponka]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85104777
+        words: Ponca Indians
+    nations:
+      - nation: ponca-tribe-of-indians-of-oklahoma
+      - nation: ponca-tribe-of-nebraska
+  - names: [Potawatomi, Pottawatomie, Pottawatamie, Pottowatomie, Pottawattomie]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85105669
+        words: Potawatomi Indians
+      - source: treaty-with-the-potawatomi-1867
+        citation: Treaty with the Potawatomi, Feb. 27, 1867, 15 Stat. 531
+        link: https://www.govinfo.gov/link/statute/15/531
+        words: Pottawatomie tribe of Indians
+      - source: act-1888-04-04-ch-59
+        citation: An act to enable the Secretary of the Interior to pay certain creditors of the Pottawattomie Indians out of the funds of said Indians
+        link: https://www.govinfo.gov/app/details/STATUTE-25/STATUTE-25-Pg79
+        words: An act to enable the Secretary of the Interior to pay certain creditors of the Pottawattomie Indians out of the funds of said Indians
+    nations:
+      - nation: citizen-potawatomi-nation
+      - nation: forest-county-potawatomi-community
+      - nation: hannahville-indian-community
+        census:
+          grouping: Potawatomi
+          code: H23
+          entry: Hannahville Potawatomi Indian Tribe, Michigan
+      - nation: match-e-be-nash-she-wish-band-of-pottawatomi
+        census:
+          grouping: Potawatomi
+          code: H29
+          entry: Match-e-be-nash-she-wish Band of Pottawatomi Indians
+      - nation: nottawaseppi-huron-band-of-the-potawatomi
+      - nation: pokagon-band-of-potawatomi-indians
+      - nation: prairie-band-potawatomi-nation
+  - names: [Pueblo]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85108902
+        words: Pueblo peoples
+    nations:
+      - nation: ohkay-owingeh
+        census:
+          grouping: Pueblo
+          code: H53
+          entry: Ohkay Owingeh, New Mexico
+      - nation: pueblo-of-acoma
+      - nation: pueblo-of-cochiti
+      - nation: pueblo-of-isleta
+      - nation: pueblo-of-jemez
+      - nation: pueblo-of-laguna
+      - nation: pueblo-of-nambe
+      - nation: pueblo-of-picuris
+      - nation: pueblo-of-pojoaque
+      - nation: pueblo-of-san-felipe
+      - nation: pueblo-of-san-ildefonso
+      - nation: pueblo-of-sandia
+      - nation: pueblo-of-santa-ana
+      - nation: pueblo-of-santa-clara
+      - nation: pueblo-of-taos
+      - nation: pueblo-of-tesuque
+      - nation: pueblo-of-zia
+      - nation: santo-domingo-pueblo
+      - nation: ysleta-del-sur-pueblo
+      - nation: zuni-tribe-of-the-zuni-reservation
+        census:
+          grouping: Pueblo
+          code: H65
+          entry: Zuni Tribe of the Zuni Reservation
+  - names: [Puyallup]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85109258
+        words: Puyallup Indians
+    nations:
+      - nation: puyallup-tribe-of-the-puyallup-reservation
+  - names: [Quapaw, Ugaxpa, Ogàxpa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85109470
+        words: Quapaw Indians
+    nations:
+      - nation: quapaw-nation
+  - names: [Quechan, Yuma, Cuchan, Kwichan, Kwatsaan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149505
+        words: Yuma Indians
+      - citation: Fort Yuma Quechan Indian Tribe
+        link: https://www.quechantribe.com/
+        words: Kwatsáan (those who descended)
+    nations:
+      - nation: quechan-tribe-of-the-fort-yuma-indian-reservation
+  - names: [Quileute, Quillayute, Quillehute]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85109852
+        words: Quileute Indians
+    nations:
+      - nation: quileute-tribe-of-the-quileute-reservation
+  - names: [Quinault, Quinaielt, Kwinaiult]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85109870
+        words: Quinault Indians
+    nations:
+      - nation: quinault-indian-nation
+  - names: [Sac and Fox, Sauk, Sac, Fox, Outagami]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85117717
+        words: Sauk Indians (Algonquian)
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85051119
+        words: Fox Indians
+      - citation: '2010 Census Summary File 1: Technical Documentation'
+        link: https://www2.census.gov/programs-surveys/decennial/2010/technical-documentation/complete-tech-docs/summary-file/sf1.pdf
+        words: Sac and Fox Tribe of the Mississippi in Iowa
+    nations:
+      - nation: sac-and-fox-nation
+      - nation: sac-and-fox-nation-of-missouri-in-kansas-and-nebraska
+      - nation: sac-and-fox-tribe-of-the-mississippi-in-iowa
+  - names: [Salish, Flathead]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85116797
+        words: Salish Indians
+    nations:
+      - nation: confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+  - names: [Sanpoil]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85117310
+        words: Sanpoil Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Seminole]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85119939
+        words: Seminole Indians
+    nations:
+      - nation: seminole-tribe-of-florida
+      - nation: the-seminole-nation-of-oklahoma
+  - names: [Seneca]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85119990
+        words: Seneca Indians
+    nations:
+      - nation: seneca-cayuga-nation
+      - nation: seneca-nation-of-indians
+      - nation: tonawanda-band-of-seneca
+  - names: [Serrano, Yuhaviatam, People of the Pines]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85120321
+        words: Serrano Indians
+    partial: true
+    nations:
+      - nation: yuhaaviatam-of-san-manuel-nation
+        census:
+          grouping: Serrano
+          code: J58
+          entry: San Manuel Band of Serrano Mission Indians
+  - names: [Shasta, Chasta]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85022729
+        words: Shasta Indians
+    partial: true
+    nations:
+      - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+        basis:
+          citation: Confederated Tribes of Grand Ronde
+          link: https://www.grandronde.org/
+          words: The Confederated Tribes of Grand Ronde unite the Umpqua, Molalla, Rogue River, Kalapuya, and Chasta peoples.
+      - nation: quartz-valley-indian-community-of-the-quartz-valley-reservation-of-california
+        census:
+          grouping: Shasta
+          code: J63
+          entry: Quartz Valley Indian Reservation
+  - names: [Shawnee, Shawanoe, Shawanese]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85121176
+        words: Shawnee Indians
+    nations:
+      - nation: absentee-shawnee-tribe-of-indians-of-oklahoma
+      - nation: eastern-shawnee-tribe-of-oklahoma
+      - nation: shawnee-tribe
+  - names: [Shoshone, Shoshoni, Snake, Shoshonee]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85122078
+        words: Shoshoni Indians
+      - source: treaty-with-the-eastern-band-shoshoni-and-bannock-1868
+        citation: Treaty with the Eastern Band Shoshonees and Bannacks (Fort Bridger), July 3, 1868
+        link: https://www.govinfo.gov/link/statute/15/673
+        words: Treaty with the Eastern Band Shoshonees and Bannacks (Fort Bridger), July 3, 1868
+    nations:
+      - nation: bishop-paiute-tribe
+        census:
+          grouping: Paiute-Shoshone
+          code: K05
+          entry: Bishop Paiute Tribe
+      - nation: duckwater-shoshone-tribe
+      - nation: eastern-shoshone-tribe-of-the-wind-river-reservation
+      - nation: ely-shoshone-tribe-of-nevada
+      - nation: fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation
+      - nation: lone-pine-paiute-shoshone-tribe
+      - nation: northwestern-band-of-the-shoshone-nation
+      - nation: paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+      - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+      - nation: shoshone-paiute-tribes-of-the-duck-valley-reservation
+      - nation: te-moak-tribe-of-western-shoshone-indians-of-nevada
+      - nation: timbisha-shoshone-tribe
+      - nation: yomba-shoshone-tribe-of-the-yomba-reservation
+  - names: [Sicangu, Brulé, Brule]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85017309
+        words: Brulé Indians
+    nations:
+      - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+      - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+  - names: [Sihasapa, Blackfeet Sioux]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85122418
+        words: Sihasapa Indians
+      - source: agreement-with-the-sioux-1856
+        citation: Agreement with the Sioux, 1856
+        link: https://treaties.okstate.edu/treaties/agreement-with-the-sioux-1856-22269
+        words: Blackfeet Sioux
+    nations:
+      - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+        basis:
+          citation: Cheyenne River Agency, Bureau of Indian Affairs
+          link: https://www.bia.gov/regional-offices/great-plains/south-dakota/cheyenne-river-agency
+          words: consisting predominantly of the Minneconjou, SiHaSapa, Oohenumpa, and Itazipco bands of the Lakota or Great Sioux Nation
+      - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+        basis:
+          citation: History, Standing Rock Sioux Tribe
+          link: https://www.standingrock.org/about/history/
+          words: two of these subdivisions, the Hunkpapa which means “Campers at the Horn” in English and Sihasapa or “Blackfeet,”
+  - names: [Siletz]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85122492
+        words: Siletz Indians
+    nations:
+      - nation: confederated-tribes-of-siletz-indians-of-oregon
+  - names: [Sinixt, Arrow Lakes, Senijextee]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh00008614
+        words: Sinixt Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2001004540
+        words: Senijextee Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Sioux]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85035484
+        words: Dakota Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+      - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+      - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+      - nation: flandreau-santee-sioux-tribe-of-south-dakota
+      - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+      - nation: lower-sioux-indian-community-in-the-state-of-minnesota
+      - nation: oglala-sioux-tribe
+      - nation: prairie-island-indian-community-in-the-state-of-minnesota
+        census:
+          grouping: Sioux
+          code: K31
+          entry: Prairie Island Indian Community
+      - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+      - nation: santee-sioux-nation
+      - nation: shakopee-mdewakanton-sioux-community-of-minnesota
+      - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+        census:
+          grouping: Sioux
+          code: K37
+          entry: Sisseton-Wahpeton Oyate of the Lake Traverse Reservation, South Dakota
+      - nation: spirit-lake-tribe
+        census:
+          grouping: Sioux
+          code: K39
+          entry: Spirit Lake Tribe
+      - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+      - nation: upper-sioux-community
+      - nation: yankton-sioux-tribe-of-south-dakota
+  - names: [Sisseton]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85123001
+        words: Sisseton Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+        basis:
+          citation: Tribal History, Assiniboine and Sioux Tribes of the Fort Peck Reservation
+          link: https://fortpecktribes.org/visitor-opportunities/tribal-history/
+          words: The Sioux divisions of Sisseton, Wahpetons, the Yanktonais, and the Teton Hunkpapa are all represented.
+      - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+      - nation: spirit-lake-tribe
+        basis:
+          citation: History, Spirit Lake Tribe
+          link: http://www.spiritlakenation.com/history/
+          words: The Reservation is comprised of Sisseton, Wahpeton and the Cut-Head bands of Yanktonais
+  - names: [Siuslaw]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85123046
+        words: Siuslaw Indians
+    nations:
+      - nation: confederated-tribes-of-the-coos-lower-umpqua-and-siuslaw-indians
+  - names: [Skagit]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85123090
+        words: Skagit Indians
+    nations:
+      - nation: swinomish-indian-tribal-community
+        basis:
+          source: treaty-with-the-dwamish-suquamish-etc-1855
+          citation: Treaty of Point Elliott, Jan. 22, 1855, 12 Stat. 927
+          link: https://www.govinfo.gov/link/statute/12/927
+          words: Skagit, Nook-wa-chah-mish, Mee-see-qua-guilch, Cho-bah-ah-bish, Noo-wha-ha
+      - nation: upper-skagit-indian-tribe
+  - names: [Skokomish, Twana]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85123224
+        words: Skokomish Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85139008
+        words: Twana Indians
+    nations:
+      - nation: skokomish-indian-tribe
+  - names: [Snohomish]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh88007665
+        words: Snohomish Indians
+    nations:
+      - nation: tulalip-tribes-of-washington
+        basis:
+          citation: About Us, Tulalip Tribes
+          link: https://www.tulaliptribes-nsn.gov/WhoWeAre/AboutUs
+          words: successors in interest to the Snohomish, Snoqualmie, Skykomish, and other allied tribes and bands signatory to the 1855 Treaty of Point Elliott
+  - names: [Snoqualmie, Snoqualmoo]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2001000768
+        words: Snoqualmie Indians
+    nations:
+      - nation: snoqualmie-indian-tribe
+      - nation: tulalip-tribes-of-washington
+        basis:
+          citation: About Us, Tulalip Tribes
+          link: https://www.tulaliptribes-nsn.gov/WhoWeAre/AboutUs
+          words: successors in interest to the Snohomish, Snoqualmie, Skykomish, and other allied tribes and bands signatory to the 1855 Treaty of Point Elliott
+  - names: [Southern Paiute]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh96003533
+        words: Southern Paiute Indians
+    partial: true
+    nations:
+      - nation: paiute-indian-tribe-of-utah
+      - nation: san-juan-southern-paiute-tribe-of-arizona
+  - names: [Spokane, Spokan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85126844
+        words: Spokane Indians
+    nations:
+      - nation: spokane-tribe-of-the-spokane-reservation
+  - names: [Suquamish]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85130705
+        words: Suquamish Indians
+    nations:
+      - nation: suquamish-indian-tribe-of-the-port-madison-reservation
+  - names: [Takelma, Rogue River]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85132055
+        words: Takelma Indians
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85138996
+        words: Tututni Indians
+    nations:
+      - nation: confederated-tribes-of-siletz-indians-of-oregon
+        basis:
+          citation: Tribes, Office of Tribal Affairs, Oregon Department of Human Services
+          link: https://www.oregon.gov/odhs/tribal-affairs/pages/tribes.aspx
+          words: include Clatsop, Chinook, Klickitat, Molala, Kalapuya, Tillamook, Alsea, Siuslaw/Lower Umpqua, Coos, Coquelle, Upper Umpqua, Tututni
+      - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+        basis:
+          citation: Confederated Tribes of Grand Ronde
+          link: https://www.grandronde.org/
+          words: The Confederated Tribes of Grand Ronde unite the Umpqua, Molalla, Rogue River, Kalapuya, and Chasta peoples.
+      - nation: cow-creek-band-of-umpqua-tribe-of-indians
+  - names: [Tawakoni, Tawakonie, Towakarro]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85132800
+        words: Tawakoni Indians
+    nations:
+      - nation: wichita-and-affiliated-tribes
+  - names: [Tewa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85134247
+        words: Tewa-speaking Pueblo peoples
+    nations:
+      - nation: ohkay-owingeh
+      - nation: pueblo-of-pojoaque
+      - nation: pueblo-of-san-ildefonso
+        basis:
+          citation: San Ildefonso Pueblo, Library of Congress Subject Headings
+          link: https://id.loc.gov/authorities/subjects/sh2026000735
+          words: 'Broader term: Tewa-speaking Pueblo peoples'
+      - nation: pueblo-of-santa-clara
+      - nation: pueblo-of-tesuque
+  - names: [Tillamook, Killamook]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85135366
+        words: Tillamook Indians
+    partial: true
+    nations:
+      - nation: confederated-tribes-of-siletz-indians-of-oregon
+        basis:
+          citation: Tribes, Office of Tribal Affairs, Oregon Department of Human Services
+          link: https://www.oregon.gov/odhs/tribal-affairs/pages/tribes.aspx
+          words: include Clatsop, Chinook, Klickitat, Molala, Kalapuya, Tillamook, Alsea, Siuslaw/Lower Umpqua, Coos, Coquelle, Upper Umpqua, Tututni
+  - names: [Timbisha, Panamint, Panamint Shoshone, Koso, Coso]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2009002835
+        words: Panamint Indians
+    nations:
+      - nation: timbisha-shoshone-tribe
+  - names: [Tiwa, Tigua]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85135331
+        words: Tiwa-speaking Pueblo peoples
+    nations:
+      - nation: pueblo-of-isleta
+      - nation: pueblo-of-picuris
+        basis:
+          citation: Picuris Pueblo, Library of Congress Subject Headings
+          link: https://id.loc.gov/authorities/subjects/sh2024002784
+          words: 'Broader term: Tiwa-speaking Pueblo peoples'
+      - nation: pueblo-of-sandia
+      - nation: pueblo-of-taos
+        basis:
+          citation: Taos Pueblo, Library of Congress Subject Headings
+          link: https://id.loc.gov/authorities/subjects/sh85132400
+          words: 'Broader term: Tiwa-speaking Pueblo peoples'
+      - nation: ysleta-del-sur-pueblo
+  - names: [Tlingit, Lingít, Thlinket, Koloshi, Tlinkit]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85135689
+        words: Tlingit Indians
+    nations:
+      - nation: angoon-community-association
+      - nation: central-council-of-the-tlingit-and-haida-indian-tribes
+      - nation: chilkat-indian-village
+      - nation: chilkoot-indian-association
+      - nation: craig-tribal-association
+      - nation: douglas-indian-association
+      - nation: hoonah-indian-association
+      - nation: ketchikan-indian-community
+      - nation: klawock-cooperative-association
+      - nation: organized-village-of-kake
+      - nation: petersburg-indian-association
+      - nation: sitka-tribe-of-alaska
+      - nation: skagway-village
+      - nation: wrangell-cooperative-association
+      - nation: yakutat-tlingit-tribe
+  - names: [Tohono O'odham, Papago, Tohono O'otham]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85097543
+        words: Tohono O'odham Indians
+    nations:
+      - nation: ak-chin-indian-community
+        basis:
+          citation: Ak-Chin Indian Community, University of Arizona
+          link: https://naair.arizona.edu/ak-chin-indian-community
+          words: The Ak-Chin Indian Community consists of both Tohono O'odham and Pima Indians
+      - nation: tohono-oodham-nation-of-arizona
+  - names: [Tolowa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85135902
+        words: Tolowa Indians
+    partial: true
+    nations:
+      - nation: elk-valley-rancheria
+        census:
+          grouping: Tolowa
+          code: K89
+          entry: Elk Valley Rancheria
+      - nation: tolowa-dee-ni-nation
+  - names: [Towa]
+    nations:
+      - nation: pueblo-of-jemez
+  - names: [Tsimshian]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85138324
+        words: Tsimshian Indians
+    nations:
+      - nation: metlakatla-indian-community-annette-island-reserve
+  - names: [Tunica, Tonica]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85138636
+        words: Tunica Indians
+    nations:
+      - nation: tunica-biloxi-indian-tribe
+  - names: [Tuscarora]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85138970
+        words: Tuscarora Indians
+    nations:
+      - nation: tuscarora-nation
+  - names: [Uintah, Uinta]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85139327
+        words: Uinta Indians
+    nations:
+      - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+  - names: [Umatilla]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85139515
+        words: Umatilla Indians
+    nations:
+      - nation: confederated-tribes-of-the-umatilla-indian-reservation
+  - names: [Umpqua]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85139553
+        words: Umpqua Indians
+    nations:
+      - nation: confederated-tribes-of-the-grand-ronde-community-of-oregon
+        basis:
+          citation: Confederated Tribes of Grand Ronde
+          link: https://www.grandronde.org/
+          words: The Confederated Tribes of Grand Ronde unite the Umpqua, Molalla, Rogue River, Kalapuya, and Chasta peoples.
+      - nation: cow-creek-band-of-umpqua-tribe-of-indians
+  - names: [Unangan, Unangax̂, Unangas]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85003361
+        words: Aleuts
+    nations:
+      - nation: agdaagux-tribe-of-king-cove
+      - nation: native-village-of-akutan
+      - nation: native-village-of-atka
+      - nation: native-village-of-belkofski
+      - nation: native-village-of-false-pass
+      - nation: native-village-of-nelson-lagoon
+      - nation: native-village-of-nikolski
+      - nation: native-village-of-unga
+      - nation: qagan-tayagungin-tribe-of-sand-point
+      - nation: qawalangin-tribe-of-unalaska
+  - names: [Uncompahgre, Tabeguache, Uncompahgre Ute, Tabequache]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85131783
+        words: Tabeguache Indians
+      - source: agreement-with-the-confederated-bands-of-ute-1880
+        citation: Agreement with the Confederated Bands of Ute, 1880
+        link: https://treaties.okstate.edu/treaties/agreement-with-the-confederated-bands-of-ute-1880-22300
+        words: Uncompahgre Utes; White River Utes (confederated bands of Ute Indians)
+      - source: uinta-executive-committee-and-tabequache-executive-committee-v-65-ibia-291
+        citation: Uinta Executive Committee and Tabequache Executive Committee v. Uintah and Ouray Agency Superintendent, Bureau of Indian Affairs
+        link: https://www.oha.doi.gov/IBIA/Ibiadecisions/65ibia/65ibia291.pdf
+        words: Uinta Executive Committee and Tabequache Executive Committee v. Uintah and Ouray Agency Superintendent, Bureau of Indian Affairs
+    nations:
+      - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+        basis:
+          source: treaty-with-the-ute-1868
+          citation: Treaty with the Ute, 1868
+          link: https://treaties.okstate.edu/treaties/treaty-with-the-ute-1868-0990
+          words: Tabeguache band of Ute Indians
+  - names: [Ute, Nūche]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85141600
+        words: Ute Indians
+    nations:
+      - nation: southern-ute-indian-tribe-of-the-southern-ute-reservation
+      - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+      - nation: ute-mountain-ute-tribe
+  - names: [Waco]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85144497
+        words: Waco Indians
+    nations:
+      - nation: wichita-and-affiliated-tribes
+  - names: [Wahpeton]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85144818
+        words: Wahpeton Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+        basis:
+          citation: Tribal History, Assiniboine and Sioux Tribes of the Fort Peck Reservation
+          link: https://fortpecktribes.org/visitor-opportunities/tribal-history/
+          words: The Sioux divisions of Sisseton, Wahpetons, the Yanktonais, and the Teton Hunkpapa are all represented.
+      - nation: sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+      - nation: spirit-lake-tribe
+        basis:
+          citation: History, Spirit Lake Tribe
+          link: http://www.spiritlakenation.com/history/
+          words: The Reservation is comprised of Sisseton, Wahpeton and the Cut-Head bands of Yanktonais
+  - names: [Wailaki]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85144824
+        words: Wailaki Indians
+    partial: true
+    nations:
+      - nation: grindstone-indian-rancheria-of-wintun-wailaki-indians-of-california
+      - nation: round-valley-indian-tribes-round-valley-reservation
+        basis:
+          citation: About Us, Round Valley Indian Tribes
+          link: https://rvit.org/about/about-us
+          words: 'the confederated tribes of the Round Valley Indian Reservation are: Yuki: Yukian Family Pit River: Hokan Family Pomo: Hokan Family Nomlacki: Penutian Family Concow: Penutian Family Wailacki: Athabascan Family'
+  - names: [Walla Walla]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85144919
+        words: Walla Walla Indians
+    nations:
+      - nation: confederated-tribes-of-the-umatilla-indian-reservation
+  - names: [Wampanoag, Wôpanâak, Pokanoket]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85145063
+        words: Wampanoag Indians
+    nations:
+      - nation: mashpee-wampanoag-tribe
+      - nation: wampanoag-tribe-of-gay-head
+  - names: [Warm Springs, Tenino]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh2020010590
+        words: Tenino Indians
+    nations:
+      - nation: confederated-tribes-of-the-warm-springs-reservation-of-oregon
+  - names: [Wasco]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85145327
+        words: Wasco Indians
+    nations:
+      - nation: confederated-tribes-of-the-warm-springs-reservation-of-oregon
+        basis:
+          citation: History, Confederated Tribes of Warm Springs
+          link: https://warmsprings-nsn.gov/history/
+          words: The Paiutes lived in southeastern Oregon and spoke a Shoshonean dialect.
+  - names: [Washoe, Washo]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85145397
+        words: Washoe Indians
+    nations:
+      - nation: susanville-indian-rancheria
+        basis:
+          citation: Susanville Indian Rancheria
+          link: https://www.sir-nsn.gov/
+          words: composed of the Mountain Maidu, Northern Paiute, Pit River, and Washoe Tribes
+      - nation: washoe-tribe-of-nevada-and-california
+  - names: [Wea]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85145819
+        words: Wea Indians
+    nations:
+      - nation: peoria-tribe-of-indians-of-oklahoma
+        basis:
+          source: treaty-with-the-delawares-etc-1805
+          citation: Treaty with the Delawares, etc., Aug. 21, 1805, 7 Stat. 91
+          link: https://www.govinfo.gov/link/statute/7/91
+          words: Weas
+  - names: [Weeminuche, Wiminuche]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85146842
+        words: Wiminuche Indians
+    nations:
+      - nation: ute-mountain-ute-tribe
+        basis:
+          citation: Ute Mountain Ute Tribe
+          link: https://www.utemountainutetribe.com/
+          words: The Ute Mountain Ute Tribe are the Weenuche band of the Ute Nation of Indians.
+  - names: [Wenatchi, Wenatchee, Pisquow]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85146097
+        words: Wenatchi Indians
+    nations:
+      - nation: confederated-tribes-of-the-colville-reservation
+        basis:
+          citation: Confederated Tribes of the Colville Reservation
+          link: https://www.colvilletribes.com/
+          words: Chelan, Chief Joseph Band of Nez Perce, Colville, Entiat, Lakes, Methow, Moses-Columbia, Nespelem, Okanogan, Palus, San Poil, Wenatchi
+  - names: [Western Apache, Coyotero, Aravaipa]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh89004698
+        words: Western Apache Indians
+    partial: true
+    nations:
+      - nation: san-carlos-apache-tribe-of-the-san-carlos-reservation
+        basis:
+          source: treaty-with-the-tonto-pinal-sierra-mescal-and-aravipa-bands-of-apache-1866
+          citation: Treaty with the Tonto, Pinal, Sierra Mescal, and Aravipa Bands of Apache, 1866
+          link: https://treaties.okstate.edu/treaties/treaty-with-the-tonto-pinal-sierra-mescal-and-aravipa-bands-of-apache-1866-22651
+          words: Arivapa (Aravaipa) tribe of Apache Indians
+      - nation: tonto-apache-tribe-of-arizona
+        basis:
+          citation: Yavapai-Apache Nation, Inter Tribal Council of Arizona
+          link: https://itcaonline.com/member-tribes/yavapai-apache-nation/
+          words: The Western Apache group calling themselves, Dilzhe’e and popularly known as the “Tonto Apache”
+      - nation: yavapai-apache-nation-of-the-camp-verde-indian-reservation
+        basis:
+          citation: Yavapai-Apache Nation, Inter Tribal Council of Arizona
+          link: https://itcaonline.com/member-tribes/yavapai-apache-nation/
+          words: The Western Apache group calling themselves, Dilzhe’e and popularly known as the “Tonto Apache”
+  - names: [Wichita]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85146582
+        words: Wichita Indians
+    nations:
+      - nation: wichita-and-affiliated-tribes
+  - names: [Wintu]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh89003678
+        words: Wintu Indians
+    partial: true
+    nations:
+      - nation: redding-rancheria
+  - names: [Wintun, Wintoon, Copehan]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85147053
+        words: Wintun Indians
+    nations:
+      - nation: cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria
+      - nation: grindstone-indian-rancheria-of-wintun-wailaki-indians-of-california
+      - nation: kletsel-dehe-wintun-nation-of-the-cortina-rancheria
+      - nation: yocha-dehe-wintun-nation
+  - names: [Wiyot, Wishosk]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85147194
+        words: Wiyot Indians
+    partial: true
+    nations:
+      - nation: blue-lake-rancheria
+        census:
+          grouping: Wiyot
+          code: L74
+          entry: Blue Lake Rancheria
+      - nation: wiyot-tribe
+  - names: [Wyandot, Wyandotte, Huron, Wendat, Wandat, Wyandott]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85063182
+        words: Wyandot Indians
+      - source: attorney-general-opinion-11-op-atty-gen-197
+        citation: Sale of Lands of Incompetent Wyandott Indians
+        link: https://archive.org/download/op-atty-gen/011.pdf#page=214
+        words: Sale of Lands of Incompetent Wyandott Indians
+    nations:
+      - nation: wyandotte-nation
+  - names: [Yakama, Yakima]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85148920
+        words: Yakama Indians
+    nations:
+      - nation: confederated-tribes-and-bands-of-the-yakama-nation
+  - names: [Yankton, Ihanktonwan, Yancton]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85148997
+        words: Yankton Indians
+      - source: serial-set-01454-00-00-007-0066-0000
+        citation: 'C.E. Hedges: Letter from the Secretary of the Interior, in relation to the claim of C.E. Hedges for supplies furnished Yancton Sioux Indians'
+        link: https://www.govinfo.gov/app/details/SERIALSET-01454_00_00-007-0066-0000
+        words: 'C.E. Hedges: Letter from the Secretary of the Interior, in relation to the claim of C.E. Hedges for supplies furnished Yancton Sioux Indians'
+    nations:
+      - nation: yankton-sioux-tribe-of-south-dakota
+  - names: [Yanktonai, Yanktonnai]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85148998
+        words: Yanktonai Indians
+    nations:
+      - nation: assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+        basis:
+          citation: Tribal History, Assiniboine and Sioux Tribes of the Fort Peck Reservation
+          link: https://fortpecktribes.org/visitor-opportunities/tribal-history/
+          words: The Sioux divisions of Sisseton, Wahpetons, the Yanktonais, and the Teton Hunkpapa are all represented.
+      - nation: spirit-lake-tribe
+        basis:
+          citation: History, Spirit Lake Tribe
+          link: http://www.spiritlakenation.com/history/
+          words: The Reservation is comprised of Sisseton, Wahpeton and the Cut-Head bands of Yanktonais
+      - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+        basis:
+          citation: History, Standing Rock Sioux Tribe
+          link: https://www.standingrock.org/about/history/
+          words: two of these subdivisions, the Hunkpapa which means “Campers at the Horn” in English and Sihasapa or “Blackfeet,”
+  - names: [Yaqui, Hiaqui]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149014
+        words: Yaqui Indians
+    nations:
+      - nation: pascua-yaqui-tribe-of-arizona
+  - names: [Yavapai, Mohave Apache, Mohave-Apache]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149042
+        words: Yavapai Indians
+    nations:
+      - nation: fort-mcdowell-yavapai-nation
+      - nation: yavapai-apache-nation-of-the-camp-verde-indian-reservation
+      - nation: yavapai-prescott-indian-tribe
+  - names: [Yokuts, Yokut]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149206
+        words: Yokuts Indians
+      - citation: About, Santa Rosa Rancheria Tachi Yokut Tribe
+        link: https://www.tachi-yokut-nsn.gov/about
+        words: Santa Rosa Rancheria Tachi Yokut Tribe
+    partial: true
+    nations:
+      - nation: picayune-rancheria-of-chukchansi-indians-of-california
+        census:
+          grouping: Yokuts
+          code: M07
+          entry: Picayune Rancheria of Chukchansi Indians
+      - nation: santa-rosa-indian-community-of-the-santa-rosa-rancheria
+        basis:
+          citation: About, Santa Rosa Rancheria Tachi Yokut Tribe
+          link: https://www.tachi-yokut-nsn.gov/about
+          words: Santa Rosa Rancheria Tachi Yokut Tribe
+      - nation: table-mountain-rancheria
+        census:
+          grouping: Yokuts
+          code: M11
+          entry: Table Mountain Rancheria
+      - nation: tule-river-indian-tribe-of-the-tule-river-reservation
+  - names: [Yuchi, Euchee, Uchee]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149430
+        words: Yuchi Indians
+    nations:
+      - nation: the-muscogee-nation
+        basis:
+          source: agreement-with-the-cherokee-and-other-tribes-in-the-indian-territory-1865
+          citation: Agreement with the Cherokee and Other Tribes in the Indian Territory, 1865
+          link: https://treaties.okstate.edu/treaties/agreement-with-the-cherokee-and-other-tribes-in-the-indian-territory-1865-1050
+          words: Creeks (with an interpreter for the Euchees)
+  - names: [Yuki]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149497
+        words: Yuki Indians
+    nations:
+      - nation: round-valley-indian-tribes-round-valley-reservation
+        basis:
+          citation: About Us, Round Valley Indian Tribes
+          link: https://rvit.org/about/about-us
+          words: 'the confederated tribes of the Round Valley Indian Reservation are: Yuki: Yukian Family Pit River: Hokan Family Pomo: Hokan Family Nomlacki: Penutian Family Concow: Penutian Family Wailacki: Athabascan Family'
+  - names: [Yup'ik, Yupik, Yupiaq, Yupiat]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh89005230
+        words: Yupik Eskimos
+    nations:
+      - nation: akiachak-native-community
+      - nation: akiak-native-community
+      - nation: algaaciq-native-village
+      - nation: asacarsarmiut-tribe
+      - nation: chevak-native-village
+      - nation: chinik-eskimo-community
+      - nation: chuloonawick-native-village
+      - nation: curyung-tribal-council
+      - nation: egegik-village
+      - nation: emmonak-village
+      - nation: holy-cross-tribe
+      - nation: igiugig-village
+      - nation: iqugmiut-traditional-council
+      - nation: kasigluk-traditional-elders-council
+      - nation: kokhanok-village
+      - nation: levelock-village
+      - nation: manokotak-village
+      - nation: naknek-native-village
+      - nation: native-village-of-aleknagik
+      - nation: native-village-of-chuathbaluk
+      - nation: native-village-of-eek
+      - nation: native-village-of-ekuk
+        census:
+          grouping: Yup’ik
+          code: P56
+          entry: Native Village of Ekuk
+      - nation: native-village-of-ekwok
+      - nation: native-village-of-elim
+      - nation: native-village-of-goodnews-bay
+      - nation: native-village-of-hamilton
+        census:
+          grouping: Yup’ik
+          code: P50
+          entry: Native Village of Hamilton
+      - nation: native-village-of-hooper-bay
+      - nation: native-village-of-kipnuk
+      - nation: native-village-of-kongiganak
+      - nation: native-village-of-koyuk
+      - nation: native-village-of-kwigillingok
+      - nation: native-village-of-kwinhagak
+      - nation: native-village-of-marshall
+      - nation: native-village-of-mekoryuk
+      - nation: native-village-of-napaimute
+      - nation: native-village-of-napakiak
+      - nation: native-village-of-napaskiak
+      - nation: native-village-of-nightmute
+      - nation: native-village-of-nunam-iqua
+      - nation: native-village-of-nunapitchuk
+      - nation: native-village-of-paimiut
+      - nation: native-village-of-saint-michael
+      - nation: native-village-of-scammon-bay
+      - nation: native-village-of-south-naknek
+      - nation: native-village-of-tuntutuliak
+      - nation: native-village-of-tununak
+      - nation: native-village-of-unalakleet
+      - nation: new-koliganek-village-council
+      - nation: new-stuyahok-village
+      - nation: newhalen-village
+      - nation: newtok-village
+      - nation: nunakauyarmiut-tribe
+      - nation: organized-village-of-kwethluk
+      - nation: orutsararmiut-traditional-native-council
+      - nation: oscarville-traditional-village
+      - nation: pilot-station-traditional-village
+      - nation: pitkas-point-traditional-council
+      - nation: platinum-traditional-village
+      - nation: portage-creek-village
+        census:
+          grouping: Yup’ik
+          code: P89
+          entry: Portage Creek Village (Ohgsenakale)
+      - nation: stebbins-community-association
+      - nation: traditional-village-of-togiak
+      - nation: tuluksak-native-community
+      - nation: twin-hills-village
+      - nation: village-of-alakanuk
+      - nation: village-of-aniak
+      - nation: village-of-atmautluak
+      - nation: village-of-bill-moores-slough
+      - nation: village-of-chefornak
+      - nation: village-of-clarks-point
+      - nation: village-of-crooked-creek
+      - nation: village-of-iliamna
+      - nation: village-of-kalskag
+      - nation: village-of-kotlik
+      - nation: village-of-lower-kalskag
+      - nation: village-of-ohogamiut
+      - nation: village-of-red-devil
+        census:
+          grouping: Yup’ik
+          code: P91
+          entry: Village of Red Devil
+      - nation: village-of-sleetmute
+      - nation: yupiit-of-andreafski
+  - names: [Yurok]
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85149522
+        words: Yurok Indians
+    partial: true
+    nations:
+      - nation: cher-ae-heights-indian-community-of-the-trinidad-rancheria
+        basis:
+          citation: About, Cher-Ae Heights Indian Community of the Trinidad Rancheria
+          link: https://www.trinidad-rancheria.org/about
+          words: The Tribe has ancestral ties to the Yurok, Wiyot and Tolowa peoples.
+      - nation: pulikla-tribe-of-yurok-people
+      - nation: yurok-tribe-of-the-yurok-reservation
+  - names: [Zuni, Pueblo of Zuni, 'A:shiwi']
+    basis:
+      - citation: Library of Congress Subject Headings
+        link: https://id.loc.gov/authorities/subjects/sh85150060
+        words: Zuni Pueblo
+    nations:
+      - nation: zuni-tribe-of-the-zuni-reservation

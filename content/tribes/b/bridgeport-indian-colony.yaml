@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Bridgeport Indian Colony
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Bridgeport Paiute Indian Colony of California
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4637
+    note: An earlier name, printed in the federal lists from 1982 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)

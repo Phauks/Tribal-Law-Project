@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Seneca-Cayuga Nation
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Seneca-Cayuga Tribe of Oklahoma
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4639
+    note: An earlier name, printed in the federal lists from 1979 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)

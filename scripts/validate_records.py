@@ -109,6 +109,7 @@ RECORD_FOLDERS = [
     ("content/supreme-court/people.yaml", "supreme-court-people.schema.json"),
     ("content/supreme-court/pictures.yaml", "supreme-court-pictures.schema.json"),
     ("content/search/names.yaml", "search-names.schema.json"),
+    ("content/search/nation-names.yaml", "nation-names.schema.json"),
     ("research/sessions/*/*.md", "research-session.schema.json"),
     ("research/outreach/*.yaml", "outreach-organization.schema.json"),
     ("research/legal-help/providers/*.yaml", "legal-help-provider.schema.json"),
