@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- appropriations
+- war-and-military
 access:
   open: true
   pull_from:
@@ -56,3 +59,15 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- government
+tribes:
+- sac-and-fox-nation
+- sac-and-fox-tribe-of-the-mississippi-in-iowa
+- iowa-tribe-of-kansas-and-nebraska
+- iowa-tribe-of-oklahoma
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1296-Senate_26_1_Document_579_Serial_361.PDF
+  captured: '2026-12-14'

@@ -36,6 +36,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- war-and-military
 access:
   open: true
   pull_from:
@@ -56,3 +58,12 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government
+tribes:
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1278-Senate_26_1_Document_114_Serial_356.PDF
+  captured: '2026-12-14'

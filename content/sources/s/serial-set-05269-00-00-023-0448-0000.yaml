@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- education
+- liquor
 access:
   open: true
   pull_from:
@@ -62,3 +65,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705150801/https://www.govinfo.gov/app/details/SERIALSET-05269_00_00-023-0448-0000
   captured: '2026-07-05'
+subjects:
+- land
+- taxation
+- trust

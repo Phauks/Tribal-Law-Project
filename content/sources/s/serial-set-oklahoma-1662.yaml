@@ -36,6 +36,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- annuities-and-trust-funds
+- land-cessions
+- appropriations
+- allotment
 access:
   open: true
   pull_from:
@@ -56,3 +60,13 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- trust
+tribes:
+- the-chickasaw-nation
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1662-House_29_1_Document_107_Serial_483.PDF
+  captured: '2026-12-14'
