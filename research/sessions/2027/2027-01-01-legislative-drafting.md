@@ -38,7 +38,7 @@ Thread "Set drafting standards for the model code". The list, with the reason fo
 ## Taken
 
 - From Native nations: the Turtle Mountain Band's drafting manual, the codification ordinances of the Siletz Tribes and the Pascua Yaqui Tribe, and the Mississauga First Nation's legal development handbook. The Mille Lacs Band's and Lac Courte Oreilles' manuals were already held.
-- Model codes and guides written for Native nations: eight Tribal Law and Policy Institute resources, the Model Indian Juvenile Code, the guide to the Model Tribal Secured Transactions Act, the Justice Department's model registration code, the 1999 Tribal Housing Code, the National Indian Justice Center's code revision packet and an Environmental Protection Agency journal on waste codes.
+- Model codes and guides written for Native nations: eight Tribal Law and Policy Institute resources, the Model Indian Juvenile Code, the guide to the Model Tribal Secured Transactions Act, the Justice Department's model registration code, the 1999 Tribal Housing Code, the National Indian Justice Center's code revision packet (which reprints *Drafting Tribal Laws: A Manual for Tribal Governments*, written for the Northwest Intertribal Court System in 1986) and an Environmental Protection Agency journal on waste codes.
 - General drafting manuals: House, Senate, Office of the Federal Register, federal plain language, Montana, Texas, Maine, Minnesota, Utah, the United Kingdom and Canada, and slides that restate the Uniform Law Commission's 2012 rules.
 
 ## Kept privately or linked only
