@@ -187,7 +187,8 @@
 	</div>
 	{#if chart.partsOfWhole && interactive && shownAs === 'pie'}
 		<div class="pie-view">
-			<svg class="pie" viewBox="{-piePadding} {-piePadding} {(pieRadius + piePadding) * 2} {(pieRadius + piePadding) * 2}" role="img" aria-labelledby="{chart.identifier}-title">
+			<!-- SvelteKit cannot read the address of a link inside an SVG when it comes into view, and stops with an error; pointing at it loads its page instead. -->
+			<svg class="pie" data-sveltekit-preload-code="hover" viewBox="{-piePadding} {-piePadding} {(pieRadius + piePadding) * 2} {(pieRadius + piePadding) * 2}" role="img" aria-labelledby="{chart.identifier}-title">
 				{#each slices as slice (slice.label)}
 					{@const title = `${slice.label}: ${slice.value.toLocaleString('en-US')} (${shareText(slice.share)})`}
 					{#if slice.href}

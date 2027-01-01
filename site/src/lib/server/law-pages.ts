@@ -32,6 +32,8 @@ import type { FactGroup } from './justice-pages.ts';
 import { accountsOf, type AccountEntry } from './impact-accounts.ts';
 import { isoOf, nationsCiting, nationsListingTreaty, orderNumber, orderPresident, treatyStatus, type LawNation } from './law-facts.ts';
 import { isLawRecord, recordName } from './law-records.ts';
+import { otherTreaties, type OtherTreaties } from './law-places.ts';
+import { casesCiting, type CitingCases } from './cases-citing-law.ts';
 import { boundsOfCessions, cessionsOfTreaty, treatyMapData } from './land-cessions.ts';
 import { savedCopyFor } from './markdown.ts';
 import { codeSectionDocument, recordDocument, whereToRead } from './record-document.ts';
@@ -70,6 +72,12 @@ export interface LawPage {
 	signers: { name: string; link: string }[];
 	/** The people with a biography on this site who signed the treaty. */
 	treatySigners: { name: string; link: string; detail?: string }[];
+	/** For a treaty, the other treaties of its nations. */
+	otherTreaties?: OtherTreaties;
+	/** The cases whose saved opinions cite the law. */
+	citingCases?: CitingCases;
+	/** The land a treaty ceded, each cession on the Map page. */
+	cessions: { name: string; link: string }[];
 	/** A Title 25 chapter's or part's sections. */
 	sections?: SectionList;
 	/** The Title 25 sections the Act enacted. */
@@ -103,6 +111,8 @@ export interface LawMoved {
 
 /** A section of Title 25 on its own page, with what the site's older record of that section holds: its box, accounts and where the site cites it. */
 export interface SectionPageData extends SectionPage {
+	/** The cases whose saved opinions cite the section. */
+	citingCases?: CitingCases;
 	kept: Pick<LawPage, 'key' | 'name' | 'boxSections' | 'accounts' | 'essays' | 'nations' | 'sources'>[];
 	/**
 	 * The official text this site keeps for the section, for the Text card: its older record's (us_code_sections.py) when
@@ -119,6 +129,7 @@ export function sectionPageData(slug: string): SectionPageData {
 	const text = words ?? (page.status === 'in force' ? codeSectionDocument(slug, page.edition, page.name) : undefined) ?? kept[0];
 	return {
 		...page,
+		citingCases: casesCiting(`/laws/usc-25/${slug}`, ...page.movedFrom.flatMap((from) => from.link ?? [])),
 		kept: laws.map((law) => ({ key: law.key, name: law.name, boxSections: law.boxSections, accounts: law.accounts, essays: law.essays, nations: law.nations, sources: law.sources })),
 		text
 	};
@@ -358,6 +369,7 @@ function lawContent(key: string): LawPage {
 			text,
 			signers: [],
 			treatySigners: [],
+			cessions: [],
 			enacted: [],
 			legislativeHistory: [],
 			sources: box.sources,
@@ -386,6 +398,9 @@ function lawContent(key: string): LawPage {
 		// Who signed it with a page here, so a signature in its text links: an order's President, a treaty's signers.
 		signers: [...(president && presidentPage ? [{ name: president.name, link: presidentPage }] : []), ...(named.what === 'Treaty' ? signersOfTreaty(key).map(({ name, link }) => ({ name, link })) : [])],
 		treatySigners: named.what === 'Treaty' ? signersOfTreaty(key) : [],
+		otherTreaties: named.what === 'Treaty' ? otherTreaties(key) : undefined,
+		citingCases: isStateLaw(record) ? undefined : casesCiting(`/laws/${key}`),
+		cessions: ceded.map((cession) => ({ name: `Royce cession ${cession.royce}`, link: `/nations/map?cession=${cession.royce}` })),
 		sections,
 		enacted: record.kind === 'federal-statute' ? sectionsEnactedBy(key) : [],
 		legislativeHistory: record.kind === 'federal-statute' ? legislativeHistoryOf(key) : [],

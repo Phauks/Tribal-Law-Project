@@ -166,9 +166,7 @@
 	<ul>
 		{#each roles as role (role)}
 			<li>
-				{roleLabels[role]}: {accessLevelLabels[data.roleDefaultLevels[role]].toLocaleLowerCase('en-US')}
-				{#if role === 'nation-reviewer'}, except comment and approve on their own nation’s record{/if}
-				{#if role === 'lead-author'}, always{/if}
+				{roleLabels[role]}: {accessLevelLabels[data.roleDefaultLevels[role]].toLocaleLowerCase('en-US')}{role === 'nation-reviewer' ? ', except comment and approve on their own nation’s record' : role === 'lead-author' ? ', always' : ''}
 			</li>
 		{/each}
 	</ul>

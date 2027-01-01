@@ -14,15 +14,15 @@
 <Breadcrumbs
 	trail={[
 		{ label: 'Workspace', href: '/workspace' },
-		{ label: 'Essays', href: '/workspace/essays' },
+		{ label: 'Essays', href: '/essays' },
 		{ label: data.title, href: `/workspace/essays/${data.identifier}` }
 	]}
-	current={data.title}
+	current="Version {data.number}"
 />
 
 <div class="notice" role="note">
 	<p>
-		Version {data.number}, saved by {data.by}, {data.at}.{#if data.note} “{data.note}”{/if}
+		Version {data.number}, saved by {data.by}, {data.at}{data.note ? `. “${data.note}”` : '.'}
 		<span class="small muted">SHA-256 {data.sha256.slice(0, 16)}…</span>
 	</p>
 	{#if data.problems.length > 0}

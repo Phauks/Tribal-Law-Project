@@ -53,7 +53,7 @@
 <h1>Stubs <CountBadge count={data.stubs.length} /></h1>
 <p class="lead">Pages made from references, and pages too short to stand alone, most mentioned first.</p>
 
-<DataTable identifier="stubs" label="Table: stubs on this site" {columns} {rows} rowName={['stub', 'stubs']} download="stubs" filters>
+<DataTable identifier="stubs" label="Table: stubs on this site" {columns} {rows} rowName={['stub', 'stubs']} download="stubs" filters rowsAtATime={250}>
 	{#snippet cell(row: TableRow, column: TableColumn)}
 		{@const stub = byLink.get(row.key)}
 		{#if stub && column.key === 'expand'}<a class="icon-button" href={stubRequestLink(stub, 'write-up')} aria-label="Expand {stub.name}" title="Expand"><Pencil size={18} aria-hidden="true" /></a>{/if}
