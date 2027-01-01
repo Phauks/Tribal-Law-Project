@@ -16,7 +16,7 @@ repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(repo, 'scripts', 'biographies', 'signer_count'))
 from matching import fams  # noqa: E402
 
-CHECKED = '2026-11-27'
+CHECKED = '2027-01-01'
 REVIEW = f"{repo}/research/reviews/2026-11-27-treaty-signer-headings.csv"
 LISTS = {'stat': f"{repo}/research/biographies/2026-11-24/treaty-signers.json", 'kappler': f"{repo}/research/biographies/2026-11-26/treaty-signers-kappler-fill.json"}
 STOP = set('part on behalf the of and band bands tribe tribes nation nations indians indian chiefs chief headmen head men warriors great little upper lower confederated united signers signed for in on by a mississippi river lake'.split())
@@ -44,8 +44,28 @@ def stripped(nation):
 
 
 def nation_ids(treaty_key, printed):
+    if treaty_key == POINT_ELLIOTT:
+        return POINT_ELLIOTT_NATIONS.get(printed, [])
     want = set(tokens(printed))
     return sorted({l['roster_id'] for l in links[treaty_key] if l['confidence'] == 'high' and l['roster_id'] in roster and want & set(tokens(l['signatory_name_in_treaty']))})
+
+
+# The Treaty of Point Elliott prints each signer's own tribe. Its names reach today's nations through the links on the nations' own pages
+# (research/raw/2026-11-23/treaties.json), which spell them in other ways or hold them less surely, so they are listed here. A tribe not
+# listed (Skai-wha-mish, Noo-wha-ah and others) links to no nation.
+POINT_ELLIOTT = 'treaty-with-the-dwamish-suquamish-etc-1855-0669'
+SKAGIT = ['swinomish-indian-tribal-community', 'upper-skagit-indian-tribe']
+POINT_ELLIOTT_NATIONS = {
+    'Dwamish and Suquamish': ['suquamish-indian-tribe-of-the-port-madison-reservation'], 'Suquamish': ['suquamish-indian-tribe-of-the-port-madison-reservation'],
+    'Dwamish': ['muckleshoot-indian-tribe'], 'Lummi': ['lummi-tribe-of-the-lummi-reservation'], 'Lummi and other tribes': ['lummi-tribe-of-the-lummi-reservation'],
+    'Snoqualmoo': ['snoqualmie-indian-tribe'], 'Snoqualmoo, Snohomish and other tribes': ['snoqualmie-indian-tribe', 'tulalip-tribes-of-washington'],
+    'Snohomish': ['tulalip-tribes-of-washington'], 'Sk-tah-le-jum': ['tulalip-tribes-of-washington'], 'Skagit': SKAGIT, 'Skagit and other allied tribes': SKAGIT,
+    'Swinamish': ['swinomish-indian-tribal-community'], 'Sah-ku-meh-hu': ['sauk-suiattle-indian-tribe'],
+}
+# Held with less than high confidence on the nation's page.
+LESS_SURE = {('Dwamish', 'muckleshoot-indian-tribe'), ('Skagit', 'upper-skagit-indian-tribe'), ('Skagit and other allied tribes', 'upper-skagit-indian-tribe'),
+             ('Snohomish', 'tulalip-tribes-of-washington'), ('Snoqualmoo, Snohomish and other tribes', 'tulalip-tribes-of-washington'),
+             ('Sk-tah-le-jum', 'tulalip-tribes-of-washington'), ('Sah-ku-meh-hu', 'sauk-suiattle-indian-tribe')}
 
 
 def display(name):
@@ -107,6 +127,8 @@ for r in rows:
             for nation in nation_ids(r['key'], new_shown):
                 if nation not in {n['nation'] for n in kept}:
                     kept.append({'nation': nation, 'named_as': new_shown, 'source': source, 'where': where})
+                    if (new_shown, nation) in LESS_SURE and r['key'] == POINT_ELLIOTT:
+                        kept[-1] = {'nation': nation, 'named_as': new_shown, 'note': "linked by the tribe's name in the treaty, with medium confidence", 'source': source, 'where': where}
             page['nations'] = kept
             page['lead'] = page['lead'].replace(f" of the {old}, as listed in the {t['title']}", f" of the {new_shown}, as listed in the {t['title']}")
             if not any(f"for the {old}" in e['text'] for e in page['events']):
