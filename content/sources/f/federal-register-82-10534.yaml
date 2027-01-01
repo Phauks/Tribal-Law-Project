@@ -2,11 +2,13 @@ key: federal-register-82-10534
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sunshine Act Meetings 552b(e)(3). CONTENTS Items Civil Aeronautics Board..... ............1-3
+  title: Semiannual Agenda of Rules Scheduled for Review or Development
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 16926-16982
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 82-10534
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-04-20/pdf/FR-1982-04-20.pdf
@@ -34,13 +36,51 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- miccosukee-tribe-of-indians
+- seminole-tribe-of-florida
+- the-seminole-nation-of-oklahoma
+- navajo-nation
+- hopi-tribe-of-arizona
+- the-osage-nation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- cherokee-nation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- confederated-tribes-of-siletz-indians-of-oregon
+- eastern-band-of-cherokee-indians
+- pribilof-islands-aleut-communities-of-st-paul-and-st-george-islands
+- menominee-indian-tribe-of-wisconsin
+- torres-martinez-desert-cahuilla-indians
+- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+- cabazon-band-of-cahuilla-indians
+- augustine-band-of-cahuilla-indians
+- hoopa-valley-tribe
+- metlakatla-indian-community-annette-island-reserve
+- red-lake-band-of-chippewa-indians
+- native-village-of-karluk
+topics:
+- enrollment
+- judgment-funds
+- law-enforcement
+- education
+subjects:
+- land
+- environment
+- trust
+- criminal
+- family
+- culture
+- citizenship
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CONTENTS Items Civil Aeronautics Board..... ............1-3, 47 Fed. Reg. 16,926 (Apr. 20, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-20, pages 176-226 of the scan), kept because it is about Indians or tribes (names Indians or tribes 192 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Agenda of Rules Scheduled for Review or Development, 47 Fed. Reg. 16,926 (Apr. 20, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-20, pages 176-226 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

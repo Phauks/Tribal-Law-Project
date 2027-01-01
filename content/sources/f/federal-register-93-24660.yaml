@@ -2,11 +2,13 @@ key: federal-register-93-24660
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Kansas; Final Partial Program Determination of Adequacy of State/ Tribal Municipal Solid Waste Landfill Permit Program
+  title: Kansas; Final Partial Program Determination of Adequacy of State/Tribal Municipal Solid Waste Landfill Permit Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 52302-1
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 93-24660
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-10-07/pdf/FR-1993-10-07.pdf
@@ -39,13 +41,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Kansas; Final Partial Program Determination of Adequacy of State/ Tribal Municipal Solid Waste Landfill Permit Program, 58 Fed. Reg. 52,302 (Oct. 7, 1993). Cut from the day''s issue on GovInfo (FR-1993-10-07, pages 106-108 of the scan), kept because it is about Indians or tribes (heading: Tribal Municipal Solid Waste Landfill). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Kansas; Final Partial Program Determination of Adequacy of State/Tribal Municipal Solid Waste Landfill Permit Program, 58 Fed. Reg. 52,302 (Oct. 7, 1993). Cut from the day''s issue on GovInfo (FR-1993-10-07, pages 106-108 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

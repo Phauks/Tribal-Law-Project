@@ -2,13 +2,13 @@ key: federal-register-81-32594
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Work Group To Revise Isolation Manual for Hospital Infection Control Committees; Open Meeting
+  title: Announcement of Availability of Fiscal Years 1982 and 1983 Financial Assistance for Native American Projects
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 55779-55782
   author:
-  - literal: U.S. Department of Health and Human Services -
+  - literal: U.S. Department of Health and Human Services, Office of Human Development Services, Administration for Native Americans
   number: FR Doc. 81-32594
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-11-12/pdf/FR-1981-11-12.pdf
@@ -38,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- tribal-government
+- business-and-loans
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Work Group To Revise Isolation Manual for Hospital Infection Control Committees; Open Meeting, 46 Fed. Reg. 55,779 (Nov. 12, 1981). Cut from the day''s issue on GovInfo (FR-1981-11-12, pages 109-112 of the scan), kept because it is about Indians or tribes (names Indians or tribes 72 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Announcement of Availability of Fiscal Years 1982 and 1983 Financial Assistance for Native American Projects, 46 Fed. Reg. 55,779 (Nov. 12, 1981). Cut from the day''s issue on GovInfo (FR-1981-11-12, pages 109-112 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

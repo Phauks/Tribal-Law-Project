@@ -2,11 +2,13 @@ key: federal-register-58-3103
 kind: federal-register-notice
 citation:
   type: legislation
-  title: HI- Duties of the Judicial Officer, (a) to Indian Lands and Minerals” to read
+  title: Certain Land Transactions, Crow Reservation, Montana, and Colville and Yakima Reservations, Washington
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '23'
   page: '2817'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 58-3103
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1958-04-26/pdf/FR-1958-04-26.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-colville-reservation
+- confederated-tribes-and-bands-of-the-yakama-nation
+topics:
+- land-sales-and-leases
+- reservations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: HI- Duties of the Judicial Officer, (a) to Indian Lands and Minerals” to read, 23 Fed. Reg. 2817 (Apr. 26, 1958). Cut from the day''s issue on GovInfo (FR-1958-04-26, pages 35-35 of the scan), kept because it is about Indians or tribes (heading: HI- Duties of the Judicial Officer, (a) to Indian Lands and Minerals” to read). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Certain Land Transactions, Crow Reservation, Montana, and Colville and Yakima Reservations, Washington, 23 Fed. Reg. 2817 (Apr. 26, 1958). Cut from the day''s issue on GovInfo (FR-1958-04-26, pages 35-35 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

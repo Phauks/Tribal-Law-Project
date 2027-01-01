@@ -2,11 +2,13 @@ key: federal-register-91-6241
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Joint United States and Canadian Voluntary Guidelines for Control of Ballast-Water Discharges from Ships in the Great Lakes; Notice Coast Guard
+  title: Migratory Bird Hunting Regulations Proposals for Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Season, 50 C.F.R. Part 20
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 11328-11337
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 91-6241
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1991-03-15/pdf/FR-1991-03-15.pdf
@@ -34,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- mille-lacs-band
+topics:
+- hunting-and-wildlife
+- reservations
+subjects:
+- treaties
+- jurisdiction
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Joint United States and Canadian Voluntary Guidelines for Control of Ballast-Water Discharges from Ships in the Great Lakes; Notice Coast Guard, 56 Fed. Reg. 11,328 (Mar. 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-03-15, pages 286-295 of the scan), kept because it is about Indians or tribes (names Indians or tribes 57 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Migratory Bird Hunting Regulations Proposals for Certain Federal Indian Reservations and Ceded Lands for the 1991-92 Season, 50 C.F.R. Part 20, 56 Fed. Reg. 11,328 (Mar. 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-03-15, pages 286-295 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -8,7 +8,7 @@ citation:
   volume: '53'
   page: '26320'
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of Construction Management
   number: FR Doc. 88-15590
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-07-12/pdf/FR-1988-07-12.pdf
@@ -37,31 +37,54 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- mississippi-band-of-choctaw-indians
 - cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
-- standing-rock-sioux-tribe-of-north-and-south-dakota
-- lower-brule-sioux-tribe-of-the-lower-brule-reservation
-- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
-- san-carlos-apache-tribe-of-the-san-carlos-reservation
-- three-affiliated-tribes-of-the-fort-berthold-reservation
-- crow-creek-sioux-tribe-of-the-crow-creek-reservation
-- mescalero-apache-tribe-of-the-mescalero-reservation
-- ute-mountain-ute-tribe
-- otoe-missouria-tribe-of-indians
-- tohono-oodham-nation-of-arizona
-- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- navajo-nation
 - oglala-sioux-tribe
-- pascua-yaqui-tribe-of-arizona
+- ute-mountain-ute-tribe
+- tohono-oodham-nation-of-arizona
+- mississippi-band-of-choctaw-indians
+- zuni-tribe-of-the-zuni-reservation
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- three-affiliated-tribes-of-the-fort-berthold-reservation
 - quileute-tribe-of-the-quileute-reservation
+- mescalero-apache-tribe-of-the-mescalero-reservation
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- makah-indian-tribe-of-the-makah-indian-reservation
+- chippewa-cree-indians-of-the-rocky-boys-reservation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- confederated-tribes-and-bands-of-the-yakama-nation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
 - spokane-tribe-of-the-spokane-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- otoe-missouria-tribe-of-indians
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
 - tonkawa-tribe-of-indians-of-oklahoma
+- fort-mojave-indian-tribe
+- confederated-tribes-of-the-colville-reservation
+- pascua-yaqui-tribe-of-arizona
+- pueblo-of-picuris
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- spirit-lake-tribe
+- kaw-nation
+topics:
+- law-enforcement
+- appropriations-and-grants
+- child-welfare
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Ranking of Applications for Juvenile Detention Facilities for Indian Youth, 53 Fed. Reg. 26,320 (July 12, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-12, pages 112-112 of the scan), kept because it is about Indians or tribes (heading: Detention Facilities for Indian Youth). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ranking of Applications for Juvenile Detention Facilities for Indian Youth, 53 Fed. Reg. 26,320 (July 12, 1988). Cut from the day''s issue on GovInfo (FR-1988-07-12, pages 112-112 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

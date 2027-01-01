@@ -2,13 +2,13 @@ key: federal-register-87-5559
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Supplemental Security Income for die Aged, Blind, and Disabled—income and Resources; Age 16 and AHen Deeming
+  title: Supplemental Security Income for the Aged, Blind, and Disabled, Income and Resources; Age 18 and Alien Deeming, 20 CFR Part 416
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 8877-8889
   author:
-  - literal: U.S. Department of Health and Human Services
+  - literal: U.S. Department of Health and Human Services, Social Security Administration
   number: FR Doc. 87-5559
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-03-20/pdf/FR-1987-03-20.pdf
@@ -39,13 +39,33 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+- tohono-oodham-nation-of-arizona
+- grand-river-band-of-ottawa-indians
+- confederated-tribes-and-bands-of-the-yakama-nation
+- mescalero-apache-tribe-of-the-mescalero-reservation
+- wyandotte-nation
+- shawnee-tribe
+- miami-tribe-of-oklahoma
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- red-lake-band-of-chippewa-indians
+- pueblo-of-santa-ana
+- pueblo-of-zia
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+topics:
+- judgment-funds
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Supplemental Security Income for die Aged, Blind, and Disabled—income and Resources; Age 16 and AHen Deeming, 52 Fed. Reg. 8877 (Mar. 20, 1987). Cut from the day''s issue on GovInfo (FR-1987-03-20, pages 27-39 of the scan), kept because it is about Indians or tribes (names Indians or tribes 38 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Supplemental Security Income for the Aged, Blind, and Disabled, Income and Resources; Age 18 and Alien Deeming, 20 CFR Part 416, 52 Fed. Reg. 8877 (Mar. 20, 1987). Cut from the day''s issue on GovInfo (FR-1987-03-20, pages 27-39 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

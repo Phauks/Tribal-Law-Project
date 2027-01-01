@@ -2,11 +2,13 @@ key: federal-register-72-17656
 kind: federal-register-notice
 citation:
   type: legislation
-  title: erom eu yk endall other papers filed subsequently to the pe­ Chairman
+  title: Amendments to General Rules of Procedure of the Indian Claims Commission, 25 C.F.R. Part 503
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: '21939'
+  author:
+  - literal: Indian Claims Commission
   number: FR Doc. 72-17656
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1972-10-17/pdf/FR-1972-10-17.pdf
@@ -39,13 +41,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- claims
+subjects:
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: erom eu yk endall other papers filed subsequently to the pe­ Chairman, 37 Fed. Reg. 21,939 (Oct. 17, 1972). Cut from the day''s issue on GovInfo (FR-1972-10-17, pages 45-45 of the scan), kept because it is about Indians or tribes (heading: to, e.g., “ Plaintiff Doe Tribe’s Response). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Amendments to General Rules of Procedure of the Indian Claims Commission, 25 C.F.R. Part 503, 37 Fed. Reg. 21,939 (Oct. 17, 1972). Cut from the day''s issue on GovInfo (FR-1972-10-17, pages 45-45 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

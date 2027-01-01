@@ -2,11 +2,13 @@ key: federal-register-61-7231
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 6797 Proclamation 3423 WINEMA NATIONAL FOREST— OREGON
+  title: Proclamation 3423, Winema National Forest, Oregon
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '26'
   page: 6797-6802
+  author:
+  - literal: The President
   number: FR Doc. 61-7231
   URL: https://www.govinfo.gov/content/pkg/FR-1961-07-29/pdf/FR-1961-07-29.pdf
   issued:
@@ -33,13 +35,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- klamath-tribes
+topics:
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 6797 Proclamation 3423 WINEMA NATIONAL FOREST— OREGON, 26 Fed. Reg. 6797 (July 29, 1961). Cut from the day''s issue on GovInfo (FR-1961-07-29, pages 1-6 of the scan), kept because it is about Indians or tribes (heading: WHEREAS certain former tribal lands). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proclamation 3423, Winema National Forest, Oregon, 26 Fed. Reg. 6797 (July 29, 1961). Cut from the day''s issue on GovInfo (FR-1961-07-29, pages 1-6 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

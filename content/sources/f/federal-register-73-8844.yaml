@@ -2,11 +2,13 @@ key: federal-register-73-8844
 kind: federal-register-notice
 citation:
   type: legislation
-  title: f. Section 303 o f the Public Health sult in recommendations fo r regulatory Indian children and fo r special programs Service A ct (42 U.S.C. 242a) which re ­ decisions under the Federal Food, Drug, to improve educational opportunities for late to the authorization o f persons enand Cosmetic A ct a
+  title: Statement of Organization, Functions, and Delegations of Authority, Office of Education
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: 11119-11120
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 73-8844
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1973-05-04/pdf/FR-1973-05-04.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: f. Section 303 o f the Public Health sult in recommendations fo r regulatory Indian children and fo r special programs Service A ct (42 U.S.C. 242a) which re ­ decisions under the Federal Food, Drug, to improve educational opportunities for late to the authorization o f persons enand Cosmetic A ct a, 38 Fed. Reg. 11,119 (May 4, 1973). Cut from the day''s issue on GovInfo (FR-1973-05-04, pages 67-68 of the scan), kept because it is about Indians or tribes (heading: f. Section 303 o f the Public Health sult in recommendations fo r regulatory Ind). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Statement of Organization, Functions, and Delegations of Authority, Office of Education, 38 Fed. Reg. 11,119 (May 4, 1973). Cut from the day''s issue on GovInfo (FR-1973-05-04, pages 67-68 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

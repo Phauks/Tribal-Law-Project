@@ -2,13 +2,13 @@ key: federal-register-93-23414
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Permanent Regulatory Program ; Underground Mining Permit Application Requirements; Underground Mining Performance Standards; Proposed Rule Office of Surface Mining Reclamation
+  title: Underground Mining Permit Application Requirements; Underground Mining Performance Standards, 30 CFR Parts 701, 784 and 817
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 50172-50186
   author:
-  - literal: U.S. Department of the Interior________
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
   number: FR Doc. 93-23414
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1993-09-24/pdf/FR-1993-09-24.pdf
@@ -38,13 +38,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+- water-and-irrigation
+subjects:
+- land
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Permanent Regulatory Program ; Underground Mining Permit Application Requirements; Underground Mining Performance Standards; Proposed Rule Office of Surface Mining Reclamation, 58 Fed. Reg. 50,172 (Sept. 24, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-24, pages 282-296 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Underground Mining Permit Application Requirements; Underground Mining Performance Standards, 30 CFR Parts 701, 784 and 817, 58 Fed. Reg. 50,172 (Sept. 24, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-24, pages 282-296 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

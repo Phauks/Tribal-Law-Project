@@ -2,11 +2,13 @@ key: federal-register-88-1443
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Bureau o# Indian Affairs Pueblos in New Mexico; Transfer of Indian Owned Land
+  title: Transfer of Indian-Owned Land, Pueblos in New Mexico; Correction of Notice
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: '2095'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 88-1443
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-01-26/pdf/FR-1988-01-26.pdf
@@ -37,17 +39,21 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- pueblo-of-san-ildefonso
-- pueblo-of-san-felipe
 - pueblo-of-pojoaque
 - pueblo-of-sandia
+- pueblo-of-san-felipe
+- pueblo-of-san-ildefonso
+topics:
+- land-sales-and-leases
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Bureau o# Indian Affairs Pueblos in New Mexico; Transfer of Indian Owned Land, 53 Fed. Reg. 2095 (Jan. 26, 1988). Cut from the day''s issue on GovInfo (FR-1988-01-26, pages 107-107 of the scan), kept because it is about Indians or tribes (heading: Indian Owned Land). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Transfer of Indian-Owned Land, Pueblos in New Mexico; Correction of Notice, 53 Fed. Reg. 2095 (Jan. 26, 1988). Cut from the day''s issue on GovInfo (FR-1988-01-26, pages 107-107 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

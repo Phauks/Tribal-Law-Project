@@ -2,13 +2,13 @@ key: federal-register-90-19638
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Privacy Act of 1974— Revision of Notice of System of Records Pursuaiit to the provisions of the Privacy Act of 1974, as amended (5 U.S.C. 552a), notice is hereby given that
+  title: Privacy Act of 1974; Revision of Notice of System of Records
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 34085-34088
   author:
-  - literal: U.S. Department of Th E Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 90-19638
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1990-08-21/pdf/FR-1990-08-21.pdf
@@ -38,13 +38,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- child-welfare
+- law-enforcement
+- education
+- employment
+subjects:
+- criminal
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Privacy Act of 1974— Revision of Notice of System of Records Pursuaiit to the provisions of the Privacy Act of 1974, as amended (5 U.S.C. 552a), notice is hereby given that, 55 Fed. Reg. 34,085 (Aug. 21, 1990). Cut from the day''s issue on GovInfo (FR-1990-08-21, pages 85-88 of the scan), kept because it is about Indians or tribes (heading: maintained by the Bureau of Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Privacy Act of 1974; Revision of Notice of System of Records, 55 Fed. Reg. 34,085 (Aug. 21, 1990). Cut from the day''s issue on GovInfo (FR-1990-08-21, pages 85-88 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

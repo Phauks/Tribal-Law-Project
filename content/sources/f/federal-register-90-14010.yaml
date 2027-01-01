@@ -2,11 +2,13 @@ key: federal-register-90-14010
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Announcement of Funding Availability fo r Fiscal'Year 1990; Notice URBAN DEVELOPMENT Office of the Assistant Secretary for
+  title: Indian Housing Development, Announcement of Funding Availability for Fiscal Year 1990
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 24829-24835
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 90-14010
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1990-06-18/pdf/FR-1990-06-18.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- appropriations-and-grants
+- tribal-government
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Announcement of Funding Availability fo r Fiscal''Year 1990; Notice URBAN DEVELOPMENT Office of the Assistant Secretary for, 55 Fed. Reg. 24,829 (June 18, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-18, pages 291-297 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Housing Development, Announcement of Funding Availability for Fiscal Year 1990, 55 Fed. Reg. 24,829 (June 18, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-18, pages 291-297 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

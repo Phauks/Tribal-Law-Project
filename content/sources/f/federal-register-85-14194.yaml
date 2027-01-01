@@ -2,11 +2,13 @@ key: federal-register-85-14194
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Plan For the Use and Distribution of Paum a Band of Mission Indians Judgment Funds inD ock et 8 0 -A Be fore the United States Claim sCou rts
+  title: Plan for the Use and Distribution of Pauma Band of Mission Indians Judgment Funds in Docket 80-A Before the United States Claims Court
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 24707-24708
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 85-14194
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1985-06-12/pdf/FR-1985-06-12.pdf
@@ -37,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pauma-band-of-luiseno-mission-indians-of-the-pauma-and-yuima-reservation
+topics:
+- judgment-funds
+- claims
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Plan For the Use and Distribution of Paum a Band of Mission Indians Judgment Funds inD ock et 8 0 -A Be fore the United States Claim sCou rts, 50 Fed. Reg. 24,707 (June 12, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-12, pages 105-106 of the scan), kept because it is about Indians or tribes (heading: Paum a Band of M ission Indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Pauma Band of Mission Indians Judgment Funds in Docket 80-A Before the United States Claims Court, 50 Fed. Reg. 24,707 (June 12, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-12, pages 105-106 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

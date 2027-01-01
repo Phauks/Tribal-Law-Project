@@ -2,13 +2,13 @@ key: federal-register-81-5594
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Intent To Prepare an Environmental Impact Statement and To Hold Public Scoping Meetings on the Reclamation of the Jackpile-Paguate Uranium Mine Complex on the Laguna Indian
+  title: Intent To Prepare an Environmental Impact Statement and Hold Scoping Meetings on Reclamation of Jackpile-Paguate Uranium Mine, Laguna Indian Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: '13045'
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Geological Survey
   number: FR Doc. 81-5594
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-02-19/pdf/FR-1981-02-19.pdf
@@ -36,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pueblo-of-laguna
+topics:
+- mining
+- environmental-review
+subjects:
+- environment
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Intent To Prepare an Environmental Impact Statement and To Hold Public Scoping Meetings on the Reclamation of the Jackpile-Paguate Uranium Mine Complex on the Laguna Indian, 46 Fed. Reg. 13,045 (Feb. 19, 1981). Cut from the day''s issue on GovInfo (FR-1981-02-19, pages 113-113 of the scan), kept because it is about Indians or tribes (heading: Complex on the Laguna Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Intent To Prepare an Environmental Impact Statement and Hold Scoping Meetings on Reclamation of Jackpile-Paguate Uranium Mine, Laguna Indian Reservation, 46 Fed. Reg. 13,045 (Feb. 19, 1981). Cut from the day''s issue on GovInfo (FR-1981-02-19, pages 113-113 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

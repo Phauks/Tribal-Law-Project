@@ -2,11 +2,13 @@ key: federal-register-38-2142
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Fort Be rth old Indian Reserva tio n , North Dakota ORDER OF RESTORATION
+  title: Fort Berthold Indian Reservation, North Dakota, Order of Restoration
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '3'
   page: '1860'
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 38-2142
   URL: https://www.govinfo.gov/content/pkg/FR-1938-07-26/pdf/FR-1938-07-26.pdf
   issued:
@@ -35,13 +37,18 @@ jurisdictions:
 - level: federal
 tribes:
 - three-affiliated-tribes-of-the-fort-berthold-reservation
+topics:
+- reservations
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fort Be rth old Indian Reserva tio n , North Dakota ORDER OF RESTORATION, 3 Fed. Reg. 1860 (July 26, 1938). Cut from the day''s issue on GovInfo (FR-1938-07-26, pages 4-4 of the scan), kept because it is about Indians or tribes (heading: tion of the Fort Berthold Indian Reser­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fort Berthold Indian Reservation, North Dakota, Order of Restoration, 3 Fed. Reg. 1860 (July 26, 1938). Cut from the day''s issue on GovInfo (FR-1938-07-26, pages 4-4 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-72-16060
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PROJECT, ARIZ. Subpart 2650—-Alaska Native Grants Service Connections Generally Bureau of Land Management September 14,1972. § 2650.0—1 Purpo se
+  title: 'Notice of Proposed Rule Making: Alaska Native Grants, 43 C.F.R. Part 2650'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: 19634-19639
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 72-16060
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1972-09-21/pdf/FR-1972-09-21.pdf
@@ -34,13 +36,29 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- angoon-community-association
+- craig-tribal-association
+- hoonah-indian-association
+- hydaburg-cooperative-association
+- organized-village-of-kasaan
+- klawock-cooperative-association
+- chilkat-indian-village
+- organized-village-of-saxman
+- yakutat-tlingit-tribe
+topics:
+- alaska-native-corporations
+- land-withdrawals
+- enrollment
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PROJECT, ARIZ. Subpart 2650—-Alaska Native Grants Service Connections Generally Bureau of Land Management September 14,1972. § 2650.0—1 Purpo se, 37 Fed. Reg. 19,634 (Sept. 21, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-21, pages 34-39 of the scan), kept because it is about Indians or tribes (heading: PROJECT, ARIZ. Subpart 2650—-Alaska Native Grants). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Proposed Rule Making: Alaska Native Grants, 43 C.F.R. Part 2650, 37 Fed. Reg. 19,634 (Sept. 21, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-21, pages 34-39 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

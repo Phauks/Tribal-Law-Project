@@ -2,13 +2,13 @@ key: federal-register-83-19477
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Employment and Training Administration Title IV-A, Band Eof the Job Training Partnership Act (Pub. L. 97-300); Proposed Implementing Regulations Employment and Training
+  title: Title IV-A, B and E of the Job Training Partnership Act, Proposed Implementing Regulations, 20 C.F.R. Parts 632, 633, 634, and 684
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 33180-33222
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 83-19477
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1983-07-20/pdf/FR-1983-07-20.pdf
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
+- education
+- statistics
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Employment and Training Administration Title IV-A, Band Eof the Job Training Partnership Act (Pub. L. 97-300); Proposed Implementing Regulations Employment and Training, 48 Fed. Reg. 33,180 (July 20, 1983). Cut from the day''s issue on GovInfo (FR-1983-07-20, pages 214-256 of the scan), kept because it is about Indians or tribes (names Indians or tribes 298 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Title IV-A, B and E of the Job Training Partnership Act, Proposed Implementing Regulations, 20 C.F.R. Parts 632, 633, 634, and 684, 48 Fed. Reg. 33,180 (July 20, 1983). Cut from the day''s issue on GovInfo (FR-1983-07-20, pages 214-256 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

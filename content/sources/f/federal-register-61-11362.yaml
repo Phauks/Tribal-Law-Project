@@ -2,7 +2,7 @@ key: federal-register-61-11362
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Aberdeen, Billings, Gallup, and Portland Area Offices, Bureau of Indian Affairs TRANSFER OF LAND RECORDS
+  title: Transfer of Land Records to Aberdeen, Billings, Gallup and Portland Area Offices
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '26'
@@ -36,13 +36,43 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- ponca-tribe-of-indians-of-oklahoma
+- ponca-tribe-of-nebraska
+- lower-sioux-indian-community-in-the-state-of-minnesota
+- santee-sioux-nation
+- ho-chunk-nation-of-wisconsin
+- winnebago-tribe-of-nebraska
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
+- upper-sioux-community
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- pueblo-of-laguna
+- zuni-tribe-of-the-zuni-reservation
+- navajo-nation
+- confederated-tribes-of-the-colville-reservation
+- suquamish-indian-tribe-of-the-port-madison-reservation
+- tulalip-tribes-of-washington
+topics:
+- agency-organization
+- land-sales-and-leases
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Aberdeen, Billings, Gallup, and Portland Area Offices, Bureau of Indian Affairs TRANSFER OF LAND RECORDS, 26 Fed. Reg. 11,395 (Dec. 1, 1961). Cut from the day''s issue on GovInfo (FR-1961-12-01, pages 51-51 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Transfer of Land Records to Aberdeen, Billings, Gallup and Portland Area Offices, 26 Fed. Reg. 11,395 (Dec. 1, 1961). Cut from the day''s issue on GovInfo (FR-1961-12-01, pages 51-51 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

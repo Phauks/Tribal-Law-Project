@@ -2,11 +2,13 @@ key: federal-register-83-3871
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Availability and Public Meetings Draft Joint Management Plan; Chaco Archeological Protection Site System; Arizona, Colorado and New Mexico
+  title: Availability and Public Meetings Draft Joint Management Plan, Chaco Archeological Protection Site System, Arizona, Colorado and New Mexico
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: '6594'
+  author:
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 83-3871
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-02-14/pdf/FR-1983-02-14.pdf
@@ -36,13 +38,17 @@ jurisdictions:
 - level: federal
 tribes:
 - navajo-nation
+topics:
+- historic-preservation
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Availability and Public Meetings Draft Joint Management Plan; Chaco Archeological Protection Site System; Arizona, Colorado and New Mexico, 48 Fed. Reg. 6594 (Feb. 14, 1983). Cut from the day''s issue on GovInfo (FR-1983-02-14, pages 82-82 of the scan), kept because it is about Indians or tribes (heading: Navajo Tribe, the U.S. Forest Service,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Availability and Public Meetings Draft Joint Management Plan, Chaco Archeological Protection Site System, Arizona, Colorado and New Mexico, 48 Fed. Reg. 6594 (Feb. 14, 1983). Cut from the day''s issue on GovInfo (FR-1983-02-14, pages 82-82 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

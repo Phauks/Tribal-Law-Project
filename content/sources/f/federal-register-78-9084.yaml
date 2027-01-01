@@ -2,11 +2,13 @@ key: federal-register-78-9084
 kind: federal-register-notice
 citation:
   type: legislation
-  title: MOTOR CARRIER, BROKER, W ATER CARRIER AND FREIGHT FORW ARDER OPERATING RIGHTS APPLICATIONS Correction
+  title: Women and Minorities in Construction; Goals and Timetables for Female and Minority Participation in the Construction Industry
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 14793-14905
+  author:
+  - literal: U.S. Department of Labor, Office of Federal Contract Compliance Programs
   number: FR Doc. 78-9084
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-04-07/pdf/FR-1978-04-07.pdf
@@ -39,13 +41,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: MOTOR CARRIER, BROKER, W ATER CARRIER AND FREIGHT FORW ARDER OPERATING RIGHTS APPLICATIONS Correction, 43 Fed. Reg. 14,793 (Apr. 7, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-07, pages 169-249 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Women and Minorities in Construction; Goals and Timetables for Female and Minority Participation in the Construction Industry, 43 Fed. Reg. 14,793 (Apr. 7, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-07, pages 169-249 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

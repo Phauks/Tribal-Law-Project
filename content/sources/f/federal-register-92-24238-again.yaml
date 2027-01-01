@@ -2,11 +2,13 @@ key: federal-register-92-24238-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Notice of Fund Availability (NOFA) Hope for Public and Indian Housing Homeownership Program (HOPE 1) Implementation Grants
+  title: 'Notice of Fund Availability: Hope for Public and Indian Housing Homeownership Program (HOPE 1) Implementation Grants, Limited Reopening of Competition'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 46038-46039
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 92-24238
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-10-06/pdf/FR-1992-10-06.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Notice of Fund Availability (NOFA) Hope for Public and Indian Housing Homeownership Program (HOPE 1) Implementation Grants, 57 Fed. Reg. 46,038 (Oct. 6, 1992). Cut from the day''s issue on GovInfo (FR-1992-10-06, pages 76-77 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Fund Availability: Hope for Public and Indian Housing Homeownership Program (HOPE 1) Implementation Grants, Limited Reopening of Competition, 57 Fed. Reg. 46,038 (Oct. 6, 1992). Cut from the day''s issue on GovInfo (FR-1992-10-06, pages 76-77 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

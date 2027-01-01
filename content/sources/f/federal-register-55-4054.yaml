@@ -2,11 +2,13 @@ key: federal-register-55-4054
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Walker River Paiute Tribe of Nevada FEDERAL INDIAN LIQUOR LAW S
+  title: Federal Indian Liquor Laws, Walker River Paiute Tribe of Nevada Ordinance
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
   page: '3517'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 55-4054
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1955-05-19/pdf/FR-1955-05-19.pdf
@@ -39,13 +41,19 @@ jurisdictions:
 - level: federal
 tribes:
 - walker-river-paiute-tribe-of-the-walker-river-reservation
+topics:
+- liquor
+- law-enforcement
+subjects:
+- criminal
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Walker River Paiute Tribe of Nevada FEDERAL INDIAN LIQUOR LAW S, 20 Fed. Reg. 3517 (May 19, 1955). Cut from the day''s issue on GovInfo (FR-1955-05-19, pages 27-27 of the scan), kept because it is about Indians or tribes (heading: FEDERAL INDIAN LIQUOR LAW S). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Federal Indian Liquor Laws, Walker River Paiute Tribe of Nevada Ordinance, 20 Fed. Reg. 3517 (May 19, 1955). Cut from the day''s issue on GovInfo (FR-1955-05-19, pages 27-27 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '51'
   page: 20648-20650
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 86-12715
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1986-06-06/pdf/FR-1986-06-06.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Delegation of Authority to the State of New Mexico for New Source Performance Standards (NSPS) and National Emission Standards for Hazardous Air Pollutants (NESHAP), 51 Fed. Reg. 20,648 (June 6, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-06, pages 14-16 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority to the State of New Mexico for New Source Performance Standards (NSPS) and National Emission Standards for Hazardous Air Pollutants (NESHAP), 51 Fed. Reg. 20,648 (June 6, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-06, pages 14-16 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

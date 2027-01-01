@@ -2,11 +2,13 @@ key: federal-register-44-6067
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 24— Loans to India nC red it Associations MISCELLANEOUS AMENDMENTS
+  title: Loans to Indian Credit Associations, 25 C.F.R. Part 24
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '9'
   page: '4571'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 44-6067
   URL: https://www.govinfo.gov/content/pkg/FR-1944-05-02/pdf/FR-1944-05-02.pdf
   issued:
@@ -33,13 +35,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 24— Loans to India nC red it Associations MISCELLANEOUS AMENDMENTS, 9 Fed. Reg. 4571 (May 2, 1944). Cut from the day''s issue on GovInfo (FR-1944-05-02, pages 9-9 of the scan), kept because it is about Indians or tribes (heading: organized under the Oklahoma Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Loans to Indian Credit Associations, 25 C.F.R. Part 24, 9 Fed. Reg. 4571 (May 2, 1944). Cut from the day''s issue on GovInfo (FR-1944-05-02, pages 9-9 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

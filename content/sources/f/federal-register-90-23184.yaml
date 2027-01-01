@@ -2,11 +2,13 @@ key: federal-register-90-23184
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Pollutant Discharge Elimination System (NPDES) General Permit for Activities Related to Natural Gas Production Within the Geographical Boundaries of Southern
+  title: NPDES General Permit for Natural Gas Production Within the Southern Ute Indian Reservation, Colorado
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 40235-40237
+  author:
+  - literal: U.S. Environmental Protection Agency, Region VIII
   number: FR Doc. 90-23184
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1990-10-02/pdf/FR-1990-10-02.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+topics:
+- oil-and-gas
+- water-and-irrigation
+subjects:
+- environment
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Pollutant Discharge Elimination System (NPDES) General Permit for Activities Related to Natural Gas Production Within the Geographical Boundaries of Southern, 55 Fed. Reg. 40,235 (Oct. 2, 1990). Cut from the day''s issue on GovInfo (FR-1990-10-02, pages 95-97 of the scan), kept because it is about Indians or tribes (heading: Ute Indian Reservation as Located). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: NPDES General Permit for Natural Gas Production Within the Southern Ute Indian Reservation, Colorado, 55 Fed. Reg. 40,235 (Oct. 2, 1990). Cut from the day''s issue on GovInfo (FR-1990-10-02, pages 95-97 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

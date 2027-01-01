@@ -2,11 +2,13 @@ key: federal-register-93-22303
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Notice for Publication; F-40301, F - 40308, F-40311* F-40315, Alaska Native Claims Selection
+  title: Notice for Publication; Alaska Native Claims Selection
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: '47913'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 93-22303
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-09-13/pdf/FR-1993-09-13.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- alaska-native-corporations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Notice for Publication; F-40301, F - 40308, F-40311* F-40315, Alaska Native Claims Selection, 58 Fed. Reg. 47,913 (Sept. 13, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-13, pages 101-101 of the scan), kept because it is about Indians or tribes (heading: 14(h)(8) of the Alaska Native Claims). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice for Publication; Alaska Native Claims Selection, 58 Fed. Reg. 47,913 (Sept. 13, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-13, pages 101-101 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

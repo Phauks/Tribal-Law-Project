@@ -2,11 +2,13 @@ key: federal-register-82-13395
 kind: federal-register-notice
 citation:
   type: legislation
-  title: SMALL BUSINESS ADMINISTRATION Minority Small Business and Capital Ownership Development Assistance; Minority Group Consideration; Asian Indian Americans
+  title: Minority Group Consideration; Asian Indian Americans
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: '21372'
+  author:
+  - literal: U.S. Small Business Administration
   number: FR Doc. 82-13395
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-05-18/pdf/FR-1982-05-18.pdf
@@ -42,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: SMALL BUSINESS ADMINISTRATION Minority Small Business and Capital Ownership Development Assistance; Minority Group Consideration; Asian Indian Americans, 47 Fed. Reg. 21,372 (May 18, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-18, pages 150-150 of the scan), kept because it is about Indians or tribes (heading: request that it consider Asian Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Minority Group Consideration; Asian Indian Americans, 47 Fed. Reg. 21,372 (May 18, 1982). Cut from the day''s issue on GovInfo (FR-1982-05-18, pages 150-150 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

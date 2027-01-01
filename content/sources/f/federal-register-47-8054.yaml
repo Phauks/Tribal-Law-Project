@@ -2,11 +2,13 @@ key: federal-register-47-8054
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 4— Delegation of Authority
+  title: Functions Relating to Litigation Affecting Indians of the Five Civilized Tribes, 43 C.F.R. Part 4
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '12'
   page: '5815'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 47-8054
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1947-08-29/pdf/FR-1947-08-29.pdf
@@ -36,13 +38,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+topics:
+- courts
+subjects:
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 4— Delegation of Authority, 12 Fed. Reg. 5815 (Aug. 29, 1947). Cut from the day''s issue on GovInfo (FR-1947-08-29, pages 9-9 of the scan), kept because it is about Indians or tribes (heading: ING INDIANS OF THE FIVE CIVILIZED). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Functions Relating to Litigation Affecting Indians of the Five Civilized Tribes, 43 C.F.R. Part 4, 12 Fed. Reg. 5815 (Aug. 29, 1947). Cut from the day''s issue on GovInfo (FR-1947-08-29, pages 9-9 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-93-14041
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Applicant KENAI PENINSULA BOROUGH SCHOOL DISTRICT ................................................................. A K YUKON-KUSKOKWINN HEALTH CORPORATION ................ .................................................... A K BLACKBELT TELECOMMUNICATIONS CO NSO RTIUM ............................
+  title: Announcement of Applications Received Under the Distance Learning and Medical Link Grant Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 33067-33070
+  author:
+  - literal: U.S. Department of Agriculture, Rural Electrification Administration
   number: FR Doc. 93-14041
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-06-15/pdf/FR-1993-06-15.pdf
@@ -37,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- ak-chin-indian-community
+topics:
+- appropriations-and-grants
+- education
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Applicant KENAI PENINSULA BOROUGH SCHOOL DISTRICT ................................................................. A K YUKON-KUSKOKWINN HEALTH CORPORATION ................ .................................................... A K BLACKBELT TELECOMMUNICATIONS CO NSO RTIUM ............................, 58 Fed. Reg. 33,067 (June 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-15, pages 73-76 of the scan), kept because it is about Indians or tribes (heading: AK-CHIN INDIAN CO M M UN ITY......................................... ..........). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Announcement of Applications Received Under the Distance Learning and Medical Link Grant Program, 58 Fed. Reg. 33,067 (June 15, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-15, pages 73-76 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
