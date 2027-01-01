@@ -1,12 +1,16 @@
 key: chu-lioa
 name: Chu, lioa
-lead: Signed three treaties with the United States for the Cherokees, 1805–1816.
+lead: Signed four treaties with the United States for the Cherokees, 1791–1816.
 living: false
 names:
 - name: Chu, li, o, ah
   note: as the Treaty with the Cherokee, 1805 prints it
   source: treaty-with-the-cherokee-1805-oct-25
   where: 7 Stat. 94
+- name: Chuleoah
+  note: as the Treaty with the Cherokee, 1791 prints it
+  source: treaty-with-the-cherokee-1791
+  where: 7 Stat. 42
 nations:
 - nation: cherokee-nation
   named_as: Cherokees
@@ -14,6 +18,10 @@ nations:
   where: 7 Stat. 103
 cases: []
 events:
+- when: July 2, 1791
+  text: Signed the Treaty with the Cherokee, 1791, for the Cherokee nation.
+  source: treaty-with-the-cherokee-1791
+  where: 7 Stat. 42
 - when: Oct. 25, 1805
   text: Signed the Treaty with the Cherokee, 1805, for the Cherokees.
   source: treaty-with-the-cherokee-1805-oct-25
@@ -26,4 +34,4 @@ events:
   text: Signed the Treaty with the Cherokee, 1816, for the Cherokee nation.
   source: treaty-with-the-cherokee-1816-sept-14
   where: 7 Stat. 149
-checked: '2026-11-26'
+checked: '2026-12-24'

@@ -163,6 +163,20 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: 'Read from the nation''s own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author. Reader''s note on the pages: No governing document is among the saved pages, so the facts come from the government, council and election pages and the home page.'
+treaties:
+- title: Treaty with the Menominee, 1832
+  signed: '1832-10-27'
+  statutes_at_large: 7 Stat. 405
+  kappler:
+    volume: 2
+    page: 377
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-menominee-1832-0377
+  signatory: Brothertowns
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 377 (Treaty with the Menominee, 1832; Kappler header "Oct. 27, 1832. | 7 Stat., 405. | Proclamation, Mar. 13, 1833.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation. Accepted the terms in the appendix. The Brothertown are not federally recognized today. No person has checked the match.
 review:
   status: drafted-from-public-sources
   last_verified: '2026-11-21'

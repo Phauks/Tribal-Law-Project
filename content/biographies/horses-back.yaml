@@ -1,6 +1,6 @@
 key: horses-back
 name: Horse’s Back
-lead: Signed two treaties with the United States for the Comanches, 1867.
+lead: Second chief of the Camanche, as listed in the Treaty with the Comanche and Kiowa, 1865. Signed three treaties with the United States, 1865–1867.
 living: false
 names:
 - name: Tir-ha-yah-guahip
@@ -11,6 +11,10 @@ names:
   note: as the Treaty with the Kiowa, Comanche, and Apache, 1867 prints it
   source: treaty-with-the-kiowa-comanche-and-apache-1867
   where: 15 Stat. 591
+- name: Ta-ha-yer-quoip
+  note: as the Treaty with the Comanche and Kiowa, 1865 prints it
+  source: treaty-with-the-comanche-and-kiowa-1865
+  where: 14 Stat. 720
 nations:
 - nation: comanche-nation
   named_as: Comanches
@@ -18,6 +22,10 @@ nations:
   where: 15 Stat. 586
 cases: []
 events:
+- when: Oct. 18, 1865
+  text: Signed the Treaty with the Comanche and Kiowa, 1865, for the Camanche, listed as second chief.
+  source: treaty-with-the-comanche-and-kiowa-1865
+  where: 14 Stat. 720
 - when: Oct. 21, 1867
   text: Signed the Treaty with the Kiowa and Comanche, 1867, for the Comanches.
   source: treaty-with-the-kiowa-and-comanche-1867
@@ -26,4 +34,4 @@ events:
   text: Signed the Treaty with the Kiowa, Comanche, and Apache, 1867, for the Comanches.
   source: treaty-with-the-kiowa-comanche-and-apache-1867
   where: 15 Stat. 591
-checked: '2026-11-24'
+checked: '2026-11-27'

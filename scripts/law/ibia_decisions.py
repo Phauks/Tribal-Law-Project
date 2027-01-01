@@ -85,7 +85,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 CITE = re.compile(r"^(\d+) IBIA (\d+[A-Z]?)\s*\((\d{1,2})/\s*(\d{1,2})/\s*(\d{2,4})\)\s*$")
 DECIDED = re.compile(r"Decided:?\s+(" + "|".join(MONTHS) + r")\.?\s+(\d{1,2})\s*,\s*(\d{4})")
 CAPTION_DATE = re.compile(r"^[:\s]*(" + "|".join(MONTHS) + r")\.?\s+(\d{1,2})\s*,\s*(\d{4})\s*$")
-DOCKET = re.compile(r"\b(?:IBIA|Docket No\.?)\s+((?:IBIA\s+)?\d{2}-\d{1,4}(?:-[A-Z])?)")
+DOCKET = re.compile(r"\b(?:IBIA|Docket No\.?)\s+((?:IBIA\s+)?\d{2}-\d{1,4}(?:-[A-Z])?(?:-\d{1,2}(?![\d-]))?)")
 # A decision about a minor or a guardianship names a child: held back like the probate appeals.
 CHILD = re.compile(r"\b(minors?|conservator|guardianship|guardian ad litem|guardian of|juvenile)\b", re.IGNORECASE)
 # A probate appeal is held when its text is about a child or a protected person: any of these words ...
