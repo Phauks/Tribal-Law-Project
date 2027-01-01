@@ -1,0 +1,58 @@
+key: federal-register-85-14610
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Job Training Partnership Act Native American Programs; Final Allocations and Formulas for Program Year 1985
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: '25342'
+  author:
+  - literal: U.S. Department of Labor, Employment and Training Administration
+  number: FR Doc. 85-14610
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-06-18/pdf/FR-1985-06-18.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 6
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-06-18/pdf/FR-1985-06-18.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-85-14591
+file:
+  storage_key: federal-register/1985/85-14610.pdf
+  checksum: 253fcb0ce3f373661df163f1f8df2f576bab745f7efa94bf8a4406a8639542a5
+  media_type: application/pdf
+  bytes: 193330
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Job Training Partnership Act Native American Programs; Final Allocations and Formulas for Program Year 1985, 50 Fed. Reg. 25,342 (June 18, 1985). Cut from the day''s issue on GovInfo (FR-1985-06-18, pages 162-162 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-06-18 by script; not compared with the printed page

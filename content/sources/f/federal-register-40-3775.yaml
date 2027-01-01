@@ -1,0 +1,55 @@
+key: federal-register-40-3775
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Schedules of Civil Service Positions Excepted from Competitive Examination
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '5'
+  page: 3601-3606
+  number: FR Doc. 40-3775
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1940-09-10/pdf/FR-1940-09-10.pdf
+  issued:
+    date-parts:
+    - - 1940
+      - 9
+      - 10
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1940-09-10/pdf/FR-1940-09-10.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1940/40-3775.pdf
+  checksum: c39a731a829ca1504a742227b477f698e2bf84295c0e8e17fe16b23bad6e43e2
+  media_type: application/pdf
+  bytes: 8228878
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Schedules of Civil Service Positions Excepted from Competitive Examination, 5 Fed. Reg. 3601 (Sept. 10, 1940). Cut from the day''s issue on GovInfo (FR-1940-09-10, pages 1-6 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1940-09-10 by script; not compared with the printed page

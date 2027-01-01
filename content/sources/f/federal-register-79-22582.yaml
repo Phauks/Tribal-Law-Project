@@ -2,11 +2,13 @@ key: federal-register-79-22582
 kind: federal-register-notice
 citation:
   type: legislation
-  title: hearing on the emergency and proposed interest in the regulations governing the Salmon Fishery; Commercial and Pacific Ocean salmon fisheries for 1979, Recreational Salmon Fisheries off the the Assistant Administrator for
+  title: Commercial and Recreational Salmon Fisheries Off the Coasts of Washington, Oregon and California, 50 C.F.R. Part 661
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 42981-42987
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
   number: FR Doc. 79-22582
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-07-23/pdf/FR-1979-07-23.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-79-22592
 - federal-register-79-22614
-- federal-register-79-22682
 file:
   storage_key: federal-register/1979/79-22582.pdf
   checksum: dd866fee2d45cb2a3707284104d5d1c884d7a5f7748a6e7325ac041fa03caa97
@@ -38,13 +39,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- makah-indian-tribe-of-the-makah-indian-reservation
+- quileute-tribe-of-the-quileute-reservation
+- hoh-indian-tribe
+- quinault-indian-nation
+topics:
+- fisheries
+subjects:
+- treaties
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: hearing on the emergency and proposed interest in the regulations governing the Salmon Fishery; Commercial and Pacific Ocean salmon fisheries for 1979, Recreational Salmon Fisheries off the the Assistant Administrator for, 44 Fed. Reg. 42,981 (July 23, 1979). Cut from the day''s issue on GovInfo (FR-1979-07-23, pages 33-39 of the scan), kept because it is about Indians or tribes (names Indians or tribes 43 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Commercial and Recreational Salmon Fisheries Off the Coasts of Washington, Oregon and California, 50 C.F.R. Part 661, 44 Fed. Reg. 42,981 (July 23, 1979). Cut from the day''s issue on GovInfo (FR-1979-07-23, pages 33-39 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

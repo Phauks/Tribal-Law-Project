@@ -2,11 +2,13 @@ key: federal-register-93-15261
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ENVIRONMENTAL PROTECTION
+  title: California Program Adequacy Determination of State/Tribal Municipal Solid Waste Permit Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 34797-1
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 93-15261
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-06-29/pdf/FR-1993-06-29.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1993-06-29/pdf/FR-1993-06-29.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-93-15271
 file:
   storage_key: federal-register/1993/93-15261.pdf
   checksum: 76c071e6fe0398b60a40d8308102f3708e9dfc6643fcd505ead10d072a9a1782
@@ -36,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ENVIRONMENTAL PROTECTION, 58 Fed. Reg. 34,797 (June 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-29, pages 125-127 of the scan), kept because it is about Indians or tribes (heading: Determination o f State/Tribal Municipal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: California Program Adequacy Determination of State/Tribal Municipal Solid Waste Permit Program, 58 Fed. Reg. 34,797 (June 29, 1993). Cut from the day''s issue on GovInfo (FR-1993-06-29, pages 125-127 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

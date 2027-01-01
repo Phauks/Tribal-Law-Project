@@ -2,11 +2,13 @@ key: federal-register-92-4000
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Î CFD AN os.: 84.061C, 84.061D, 84.061E, 84.061F] Planning, Pilot, and Demonstration Projects for Indian Children; Educational Personnel Development'
+  title: Planning, Pilot, and Demonstration Projects for Indian Children; Educational Personnel Development; Notice Inviting Applications for New Awards for Fiscal Year 1992
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 6283-6284
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 92-4000
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-02-21/pdf/FR-1992-02-21.pdf
@@ -37,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Î CFD AN os.: 84.061C, 84.061D, 84.061E, 84.061F] Planning, Pilot, and Demonstration Projects for Indian Children; Educational Personnel Development, 57 Fed. Reg. 6283 (Feb. 21, 1992). Cut from the day''s issue on GovInfo (FR-1992-02-21, pages 113-114 of the scan), kept because it is about Indians or tribes (heading: Projects for Indian Children;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Planning, Pilot, and Demonstration Projects for Indian Children; Educational Personnel Development; Notice Inviting Applications for New Awards for Fiscal Year 1992, 57 Fed. Reg. 6283 (Feb. 21, 1992). Cut from the day''s issue on GovInfo (FR-1992-02-21, pages 113-114 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,13 +2,13 @@ key: federal-register-40-3334
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 1 Piled as a part of the original document, j 12:50 p, m.] offered for sale and sold, prohibited. "\ tion with the offering for sale, sale and TITLE 25—INDIANS (Sec. 5, 38 Stat. 719, as amended by sec
+  title: Klamath Tribal Loan Fund Emergency Assistance, 25 C.F.R. Part 28
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '5'
   page: 2819-2820
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 40-3334
   URL: https://www.govinfo.gov/content/pkg/FR-1940-08-13/pdf/FR-1940-08-13.pdf
   issued:
@@ -35,13 +35,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- klamath-tribes
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 1 Piled as a part of the original document, j 12:50 p, m.] offered for sale and sold, prohibited. "\ tion with the offering for sale, sale and TITLE 25—INDIANS (Sec. 5, 38 Stat. 719, as amended by sec, 5 Fed. Reg. 2819 (Aug. 13, 1940). Cut from the day''s issue on GovInfo (FR-1940-08-13, pages 7-8 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Klamath Tribal Loan Fund Emergency Assistance, 25 C.F.R. Part 28, 5 Fed. Reg. 2819 (Aug. 13, 1940). Cut from the day''s issue on GovInfo (FR-1940-08-13, pages 7-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

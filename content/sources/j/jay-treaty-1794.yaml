@@ -27,10 +27,10 @@ history:
   status: live
   last_checked: '2026-11-21'
 file:
-  storage_key: treaties/jay-treaty-1794.txt
-  checksum: 2075c7dec35104e00af3665e482101bc53de9b14efbb1b0a83ff0606ed931059
+  storage_key: treaties/jay-treaty-1794.ocr-2026-12-24.txt
+  checksum: 971e1492ae2d6b753a49f243e15cc3e3aea0a960934fb164885f482fead23604
   media_type: text/plain
-  bytes: 56739
+  bytes: 57231
 rights:
   status: no-permission-needed
   basis: us-government-work
@@ -54,4 +54,4 @@ access:
 found_in:
 - 2026-11-21-canada-dispute-resolution
 - 2026-11-28-treaty-texts
-notes: 'Read in the Avalon Project transcription (Yale Law School); the Statutes at Large page was not checked. Existing Wayback capture found by scripts/find_archived_copies.py. Stored text, Nov. 28, 2026 (scripts/law/treaty_texts.py): the pages that hold it in 8 Stat. 116 (pp. 116–129), from the GovInfo scan''s text layer; the database''s transcription is not copied.'
+notes: 'Read in the Avalon Project transcription (Yale Law School); the Statutes at Large page was not checked. Existing Wayback capture found by scripts/find_archived_copies.py. Stored text, Nov. 28, 2026 (scripts/law/treaty_texts.py): the pages that hold it in 8 Stat. 116 (pp. 116–129), read again from the GovInfo scan by scripts/law/ocr_vote.py; the database''s transcription is not copied.'

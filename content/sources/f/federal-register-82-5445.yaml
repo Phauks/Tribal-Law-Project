@@ -1,0 +1,61 @@
+key: federal-register-82-5445
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Agency Forms Under Review
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 9299-9306
+  author:
+  - literal: Office of Management and Budget
+  number: FR Doc. 82-5445
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-03-04/pdf/FR-1982-03-04.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 3
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-03-04/pdf/FR-1982-03-04.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-82-5380
+- federal-register-82-5821
+- federal-register-82-5866
+- federal-register-82-5867
+file:
+  storage_key: federal-register/1982/82-5445.pdf
+  checksum: 6bf352db965a440319ff8048636bc5ba9e50789a2ea21e5e03a855fdba275f9c
+  media_type: application/pdf
+  bytes: 2117955
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- information-collection
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Agency Forms Under Review, 47 Fed. Reg. 9299 (Mar. 4, 1982). Cut from the day''s issue on GovInfo (FR-1982-03-04, pages 123-130 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-03-04 by script; not compared with the printed page

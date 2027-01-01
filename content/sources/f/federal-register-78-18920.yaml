@@ -2,13 +2,13 @@ key: federal-register-78-18920
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Employment and Training Administration INDIAN AND NATIVE AMERICAN PROGRAMS Prime Sponsors Under Sections 302 and 304 of
+  title: $63 Million Supplemental for the Summer Program for Economically Disadvantaged Youth (SPEDY)
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 29841-29845
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 78-18920
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-07-11/pdf/FR-1978-07-11.pdf
@@ -26,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1978-07-11/pdf/FR-1978-07-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-78-19030
-- federal-register-78-19103
 - federal-register-78-19109
 file:
   storage_key: federal-register/1978/78-18920.pdf
@@ -50,13 +49,16 @@ tribes:
 - nez-perce-tribe
 - navajo-nation
 - apache-tribe-of-oklahoma
+topics:
+- employment
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Employment and Training Administration INDIAN AND NATIVE AMERICAN PROGRAMS Prime Sponsors Under Sections 302 and 304 of, 43 Fed. Reg. 29,841 (July 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-07-11, pages 89-93 of the scan), kept because it is about Indians or tribes (names Indians or tribes 121 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: $63 Million Supplemental for the Summer Program for Economically Disadvantaged Youth (SPEDY), 43 Fed. Reg. 29,841 (July 11, 1978). Cut from the day''s issue on GovInfo (FR-1978-07-11, pages 89-93 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

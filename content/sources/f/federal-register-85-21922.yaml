@@ -1,0 +1,59 @@
+key: federal-register-85-21922
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Audit Requirements for State and Local Governments, 34 CFR Part 74
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 37356-37361
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 85-21922
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-09-13/pdf/FR-1985-09-13.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 9
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-09-13/pdf/FR-1985-09-13.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-85-21958
+file:
+  storage_key: federal-register/1985/85-21922.pdf
+  checksum: 4a6b8491ddd8deec51b09c3332dcaa31aa1f56ea1ce027042667330f31d168c6
+  media_type: application/pdf
+  bytes: 1028978
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Audit Requirements for State and Local Governments, 34 CFR Part 74, 50 Fed. Reg. 37,356 (Sept. 13, 1985). Cut from the day''s issue on GovInfo (FR-1985-09-13, pages 22-27 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-09-13 by script; not compared with the printed page

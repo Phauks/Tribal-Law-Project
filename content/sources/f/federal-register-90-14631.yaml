@@ -2,11 +2,13 @@ key: federal-register-90-14631
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Regulation Revision; Interim Rule With Request for Comments ENVIRONMENTAL PROTECTION
+  title: Comprehensive Construction Grant Regulation Revision, 40 CFR Part 35
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 27090-27099
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 90-14631
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1990-06-29/pdf/FR-1990-06-29.pdf
@@ -38,13 +40,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- water-and-irrigation
+- tribal-government
+subjects:
+- environment
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Regulation Revision; Interim Rule With Request for Comments ENVIRONMENTAL PROTECTION, 55 Fed. Reg. 27,090 (June 29, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-29, pages 472-481 of the scan), kept because it is about Indians or tribes (names Indians or tribes 64 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Comprehensive Construction Grant Regulation Revision, 40 CFR Part 35, 55 Fed. Reg. 27,090 (June 29, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-29, pages 472-481 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

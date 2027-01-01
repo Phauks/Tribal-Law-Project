@@ -1,0 +1,57 @@
+key: federal-register-86-26464
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Ocean Salmon Fisheries off the Coasts of Washington, Oregon, and California, 50 CFR Part 661
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '51'
+  page: 42273-42276
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
+  number: FR Doc. 86-26464
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1986-11-24/pdf/FR-1986-11-24.pdf
+  issued:
+    date-parts:
+    - - 1986
+      - 11
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1986-11-24/pdf/FR-1986-11-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-86-25603
+file:
+  storage_key: federal-register/1986/86-26464.pdf
+  checksum: 05d5f3d93c36038ab1d09ba3bbc3b097742ddff65a97c99832c06c2575a1870d
+  media_type: application/pdf
+  bytes: 1914520
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- fisheries
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Ocean Salmon Fisheries off the Coasts of Washington, Oregon, and California, 50 CFR Part 661, 51 Fed. Reg. 42,273 (Nov. 24, 1986). Cut from the day''s issue on GovInfo (FR-1986-11-24, pages 80-86 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1986-11-24 by script; not compared with the printed page

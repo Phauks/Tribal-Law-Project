@@ -2,7 +2,7 @@ key: federal-register-75-5902
 kind: federal-register-notice
 citation:
   type: legislation
-  title: BY INDIAN TRIBAL CONTRACTORS Miscellaneous Amendments
+  title: Reservation Programs Performed by Indian Tribal Contractors, Miscellaneous Amendments, 41 C.F.R. Parts 14-3, 14-30, 14-55, 14-63
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: BY INDIAN TRIBAL CONTRACTORS Miscellaneous Amendments, 40 Fed. Reg. 10,467 (Mar. 6, 1975). Cut from the day''s issue on GovInfo (FR-1975-03-06, pages 43-44 of the scan), kept because it is about Indians or tribes (heading: BY INDIAN TRIBAL CONTRACTORS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Reservation Programs Performed by Indian Tribal Contractors, Miscellaneous Amendments, 41 C.F.R. Parts 14-3, 14-30, 14-55, 14-63, 40 Fed. Reg. 10,467 (Mar. 6, 1975). Cut from the day''s issue on GovInfo (FR-1975-03-06, pages 43-44 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

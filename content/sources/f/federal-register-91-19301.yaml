@@ -2,11 +2,13 @@ key: federal-register-91-19301
 kind: federal-register-notice
 citation:
   type: legislation
-  title: RESOLUTION TRUST CORPORATION RIN 3205-AA08 Minority* and Women-Owned Business Contracting Program
+  title: Minority- and Women-Owned Business Contracting Program, 12 C.F.R. Part 1617
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 40484-40494
+  author:
+  - literal: Resolution Trust Corporation
   number: FR Doc. 91-19301
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1991-08-15/pdf/FR-1991-08-15.pdf
@@ -23,7 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1991-08-15/pdf/FR-1991-08-15.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-91-19334
 - federal-register-91-19374
 - federal-register-91-19375
 - federal-register-91-19500
@@ -39,13 +40,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: RESOLUTION TRUST CORPORATION RIN 3205-AA08 Minority* and Women-Owned Business Contracting Program, 56 Fed. Reg. 40,484 (Aug. 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-15, pages 14-24 of the scan), kept because it is about Indians or tribes (names Indians or tribes 14 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Minority- and Women-Owned Business Contracting Program, 12 C.F.R. Part 1617, 56 Fed. Reg. 40,484 (Aug. 15, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-15, pages 14-24 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-65-5591
 kind: federal-register-notice
 citation:
   type: legislation
-  title: MONTANA POWER CO
+  title: Order Permitting Intervention and Extending Time for Filing Evidence and Time for Hearing, Project No. 5
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '30'
   page: '7202'
+  author:
+  - literal: Federal Power Commission
   number: FR Doc. 65-5591
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1965-05-28/pdf/FR-1965-05-28.pdf
@@ -38,13 +40,15 @@ jurisdictions:
 - level: federal
 tribes:
 - confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: MONTANA POWER CO, 30 Fed. Reg. 7202 (May 28, 1965). Cut from the day''s issue on GovInfo (FR-1965-05-28, pages 54-54 of the scan), kept because it is about Indians or tribes (heading: Tribes of the Flathead Reservation,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Order Permitting Intervention and Extending Time for Filing Evidence and Time for Hearing, Project No. 5, 30 Fed. Reg. 7202 (May 28, 1965). Cut from the day''s issue on GovInfo (FR-1965-05-28, pages 54-54 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

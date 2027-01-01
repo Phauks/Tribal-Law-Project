@@ -1,0 +1,59 @@
+key: federal-register-1977-page-37614
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Claims Commission Meeting Notice
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '37614'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-07-22/pdf/FR-1977-07-22.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 7
+      - 22
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-07-22/pdf/FR-1977-07-22.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-77-21053
+file:
+  storage_key: federal-register/1977/page-37614.pdf
+  checksum: 66ae5647fb25bbb2794b596872e98c2b83b98470bcae69c264d73a3c92521a50
+  media_type: application/pdf
+  bytes: 172670
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hopi-tribe-of-arizona
+topics:
+- claims
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Claims Commission Meeting Notice, 42 Fed. Reg. 37,614 (July 22, 1977). Cut from the day''s issue on GovInfo (FR-1977-07-22, pages 102-102 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-07-22 by script; not compared with the printed page

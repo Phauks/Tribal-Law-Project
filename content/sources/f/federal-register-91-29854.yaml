@@ -2,13 +2,13 @@ key: federal-register-91-29854
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Record of Decision on Contracts To Effect a Joint Venture Among the Bonneville Power Administration; the Washington Water Power Company, and the Northern California Power
+  title: Record of Decision on Contracts to Effect a Joint Venture with the Washington Water Power Company and the Northern California Power Agency
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 65048-65054
   author:
-  - literal: U.S. Department of Energy
+  - literal: U.S. Department of Energy, Bonneville Power Administration
   number: FR Doc. 91-29854
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-12-13/pdf/FR-1991-12-13.pdf
@@ -36,13 +36,29 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-colville-reservation
+- spokane-tribe-of-the-spokane-reservation
+- kalispel-indian-community-of-the-kalispel-reservation
+- coeur-dalene-tribe
+- nez-perce-tribe
+- kootenai-tribe-of-idaho
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+topics:
+- historic-preservation
+- graves-and-remains
+- environmental-review
+subjects:
+- culture
+- religion
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Record of Decision on Contracts To Effect a Joint Venture Among the Bonneville Power Administration; the Washington Water Power Company, and the Northern California Power, 56 Fed. Reg. 65,048 (Dec. 13, 1991). Cut from the day''s issue on GovInfo (FR-1991-12-13, pages 120-126 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Record of Decision on Contracts to Effect a Joint Venture with the Washington Water Power Company and the Northern California Power Agency, 56 Fed. Reg. 65,048 (Dec. 13, 1991). Cut from the day''s issue on GovInfo (FR-1991-12-13, pages 120-126 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -1,0 +1,59 @@
+key: federal-register-73-14753
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Filing of Plat of Survey and Dependent Resurvey, Arizona
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '19257'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 73-14753
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-07-19/pdf/FR-1973-07-19.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 7
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-07-19/pdf/FR-1973-07-19.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-73-14751
+file:
+  storage_key: federal-register/1973/73-14753.pdf
+  checksum: 47490b6d4903c9fec78c6bb7040b9276518dcf9b75b602e708043b4aadd295ff
+  media_type: application/pdf
+  bytes: 194169
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- reservations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Filing of Plat of Survey and Dependent Resurvey, Arizona, 38 Fed. Reg. 19,257 (July 19, 1973). Cut from the day''s issue on GovInfo (FR-1973-07-19, pages 61-61 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-07-19 by script; not compared with the printed page

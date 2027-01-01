@@ -2,11 +2,13 @@ key: federal-register-88-24464
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Public Housing Development; Cost Containment
+  title: Public Housing Development; Cost Containment, 24 CFR Parts 904 and 941
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 41597-41599
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 88-24464
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-10-24/pdf/FR-1988-10-24.pdf
@@ -42,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Public Housing Development; Cost Containment, 53 Fed. Reg. 41,597 (Oct. 24, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-24, pages 55-57 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Housing Development; Cost Containment, 24 CFR Parts 904 and 941, 53 Fed. Reg. 41,597 (Oct. 24, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-24, pages 55-57 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

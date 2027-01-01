@@ -2,13 +2,13 @@ key: federal-register-82-32110
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Strengthening Program; Special Needs Program; Notice of Closing Date for Requests for Designation as an Eligible Institution and as an Institution Whose Enrollment Is at Least 45
+  title: Strengthening and Special Needs Programs; Closing Date for Eligibility Designation Based on Hispanic and Native American Enrollment, Fiscal Year 1982
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 52495-52497
   author:
-  - literal: U.S. Department of Education
+  - literal: U.S. Department of Education, Office of Postsecondary Education
   number: FR Doc. 82-32110
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-11-22/pdf/FR-1982-11-22.pdf
@@ -38,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Strengthening Program; Special Needs Program; Notice of Closing Date for Requests for Designation as an Eligible Institution and as an Institution Whose Enrollment Is at Least 45, 47 Fed. Reg. 52,495 (Nov. 22, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-22, pages 99-101 of the scan), kept because it is about Indians or tribes (heading: Percent Hispanic and Native American). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Strengthening and Special Needs Programs; Closing Date for Eligibility Designation Based on Hispanic and Native American Enrollment, Fiscal Year 1982, 47 Fed. Reg. 52,495 (Nov. 22, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-22, pages 99-101 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-56-9879
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 1 “ That no duty shall be levied, collected, or payable under the Tariff Act o f 1930, as
+  title: Revocation of Part 1, Annette Islands Reserve, Alaska, 25 C.F.R. Part 1
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '21'
   page: 9564-9565
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 56-9879
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1956-12-04/pdf/FR-1956-12-04.pdf
@@ -37,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- reservations
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 1 “ That no duty shall be levied, collected, or payable under the Tariff Act o f 1930, as, 21 Fed. Reg. 9564 (Dec. 4, 1956). Cut from the day''s issue on GovInfo (FR-1956-12-04, pages 118-119 of the scan), kept because it is about Indians or tribes (heading: TITLE 25— INDIANS). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Revocation of Part 1, Annette Islands Reserve, Alaska, 25 C.F.R. Part 1, 21 Fed. Reg. 9564 (Dec. 4, 1956). Cut from the day''s issue on GovInfo (FR-1956-12-04, pages 118-119 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

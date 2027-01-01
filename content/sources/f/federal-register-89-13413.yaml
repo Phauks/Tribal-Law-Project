@@ -37,28 +37,43 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
-- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
-- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
-- reno-sparks-indian-colony
-- native-village-of-kotzebue
 - sac-and-fox-nation
+- ute-mountain-ute-tribe
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+- confederated-tribes-of-the-colville-reservation
+- confederated-tribes-of-the-umatilla-indian-reservation
 - san-carlos-apache-tribe-of-the-san-carlos-reservation
 - three-affiliated-tribes-of-the-fort-berthold-reservation
+- mississippi-band-of-choctaw-indians
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
 - mescalero-apache-tribe-of-the-mescalero-reservation
-- ute-mountain-ute-tribe
-- cocopah-tribe-of-arizona
-- oglala-sioux-tribe
-- pascua-yaqui-tribe-of-arizona
 - spokane-tribe-of-the-spokane-reservation
+- pascua-yaqui-tribe-of-arizona
+- native-village-of-kotzebue
+- mille-lacs-band
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- fort-mojave-indian-tribe
+- oglala-sioux-tribe
 - navajo-nation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- spirit-lake-tribe
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- cocopah-tribe-of-arizona
+- reno-sparks-indian-colony
+topics:
+- law-enforcement
+subjects:
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Ranking of Applicants for Planning of New Institutes, 54 Fed. Reg. 24,428 (June 7, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-07, pages 126-126 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ranking of Applicants for Planning of New Institutes, 54 Fed. Reg. 24,428 (June 7, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-07, pages 126-126 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

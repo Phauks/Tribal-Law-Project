@@ -2,11 +2,13 @@ key: federal-register-76-10319-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PUGET SOUND POWER AND LIGHT CO. Extension of Time
+  title: Extension of Time
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: '15118'
+  author:
+  - literal: Federal Power Commission
   number: FR Doc. 76-10319
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-04-09/pdf/FR-1976-04-09.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1976-04-09/pdf/FR-1976-04-09.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-76-10371
 file:
   storage_key: federal-register/1976/76-10319-again.pdf
   checksum: 909be11016e20feeb891357ed969ebbc435019ea99e243775b5efbea78a775ed
@@ -44,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PUGET SOUND POWER AND LIGHT CO. Extension of Time, 41 Fed. Reg. 15,118 (Apr. 9, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-09, pages 164-164 of the scan), kept because it is about Indians or tribes (heading: Indian Tribe filed a motion to extend). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Extension of Time, 41 Fed. Reg. 15,118 (Apr. 9, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-09, pages 164-164 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

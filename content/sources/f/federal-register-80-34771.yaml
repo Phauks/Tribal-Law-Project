@@ -1,0 +1,60 @@
+key: federal-register-80-34771
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alcoholism Services; Health Financing Research and Demonstration Grants; Special Solicitation
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 74453-74461
+  author:
+  - literal: U.S. Department of Health and Human Services, Health Care Financing Administration
+  number: FR Doc. 80-34771
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-11-07/pdf/FR-1980-11-07.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 11
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-11-07/pdf/FR-1980-11-07.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-34711
+- federal-register-80-34784
+- federal-register-80-34807
+file:
+  storage_key: federal-register/1980/80-34771.pdf
+  checksum: 28d8df144043a958f2e342f5b262338512c0497d4557bfd9387d6e0a27c43914
+  media_type: application/pdf
+  bytes: 1681156
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alcoholism Services; Health Financing Research and Demonstration Grants; Special Solicitation, 45 Fed. Reg. 74,453 (Nov. 7, 1980). Cut from the day''s issue on GovInfo (FR-1980-11-07, pages 563-571 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-11-07 by script; not compared with the printed page

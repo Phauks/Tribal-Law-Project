@@ -2,7 +2,7 @@ key: federal-register-93-27781
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Indian Gaming; San Carlos Apache Tribe and State of Arizona Gaming Compact; Notice Bureau of Indian Affairs Indian Gaming; San Carlos Apache
+  title: Indian Gaming; San Carlos Apache Tribe and State of Arizona Gaming Compact
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
@@ -41,13 +41,17 @@ jurisdictions:
 tribes:
 - san-carlos-apache-tribe-of-the-san-carlos-reservation
 - apache-tribe-of-oklahoma
+topics:
+- gaming
+subjects:
+- gaming
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Indian Gaming; San Carlos Apache Tribe and State of Arizona Gaming Compact; Notice Bureau of Indian Affairs Indian Gaming; San Carlos Apache, 58 Fed. Reg. 59,922 (Nov. 10, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-10, pages 294-296 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Gaming; San Carlos Apache Tribe and State of Arizona Gaming Compact, 58 Fed. Reg. 59,922 (Nov. 10, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-10, pages 294-296 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,13 +2,13 @@ key: federal-register-87-448
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Publication of Order in Accordance With Interior Board of Land Appeals Direction; Notice Bureau of Land Management Publication of Order in Accordance
+  title: Budget Rescissions and Deferrals
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 949-6
   author:
-  - literal: U.S. Department of the Interior
+  - literal: Executive Office of the President, Office of Management and Budget
   number: FR Doc. 87-448
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-01-09/pdf/FR-1987-01-09.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- fort-mcdowell-yavapai-nation
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Publication of Order in Accordance With Interior Board of Land Appeals Direction; Notice Bureau of Land Management Publication of Order in Accordance, 52 Fed. Reg. 949 (Jan. 9, 1987). Cut from the day''s issue on GovInfo (FR-1987-01-09, pages 183-411 of the scan), kept because it is about Indians or tribes (names Indians or tribes 28 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Budget Rescissions and Deferrals, 52 Fed. Reg. 949 (Jan. 9, 1987). Cut from the day''s issue on GovInfo (FR-1987-01-09, pages 183-411 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

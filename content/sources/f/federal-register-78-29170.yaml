@@ -1,0 +1,60 @@
+key: federal-register-78-29170
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian and Native American Youth Programs Under the Comprehensive Employment and Training Act, 29 C.F.R. Part 97
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 47934-47942
+  author:
+  - literal: U.S. Department of Labor
+  number: FR Doc. 78-29170
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-10-17/pdf/FR-1978-10-17.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 10
+      - 17
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-10-17/pdf/FR-1978-10-17.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-28742
+- federal-register-78-29122
+file:
+  storage_key: federal-register/1978/78-29170.pdf
+  checksum: 1f0d2a0fcb785b69060f4277d66b3f2aadea0ba771e46cef609741aaf030f92c
+  media_type: application/pdf
+  bytes: 2293906
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+- education
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian and Native American Youth Programs Under the Comprehensive Employment and Training Act, 29 C.F.R. Part 97, 43 Fed. Reg. 47,934 (Oct. 17, 1978). Cut from the day''s issue on GovInfo (FR-1978-10-17, pages 206-214 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-10-17 by script; not compared with the printed page

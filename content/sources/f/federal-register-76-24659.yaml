@@ -2,13 +2,13 @@ key: federal-register-76-24659
 kind: federal-register-notice
 citation:
   type: legislation
-  title: NATIONAL DIRECT STUDENT LOAN PRO­
+  title: Determination of Financial Need, 45 C.F.R. Parts 144, 175 and 176
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 36321-36322
   author:
-  - literal: U.S. Department of Health
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 76-24659
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1976-08-27/pdf/FR-1976-08-27.pdf
@@ -26,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1976-08-27/pdf/FR-1976-08-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-76-25208
-- federal-register-76-25268
 file:
   storage_key: federal-register/1976/76-24659.pdf
   checksum: 1ceec06101b8d66a45a3e0d7941a866e93658ada2e2fdc38641c98a1409dda39
@@ -39,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- judgment-funds
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NATIONAL DIRECT STUDENT LOAN PRO­, 41 Fed. Reg. 36,321 (Aug. 27, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-27, pages 117-118 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Determination of Financial Need, 45 C.F.R. Parts 144, 175 and 176, 41 Fed. Reg. 36,321 (Aug. 27, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-27, pages 117-118 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

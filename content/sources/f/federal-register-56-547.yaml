@@ -2,11 +2,13 @@ key: federal-register-56-547
 kind: federal-register-notice
 citation:
   type: legislation
-  title: of objects of antiquity on Indian reservations pursuant to 25 CFR Part 11. W . Barton Greenwood , Acting Commissioner. 8:45 a .m .]
+  title: Matter Concerning Objects of Antiquity on Indian Reservations, 25 C.F.R. Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '21'
   page: '546'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 56-547
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1956-01-24/pdf/FR-1956-01-24.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- historic-preservation
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: of objects of antiquity on Indian reservations pursuant to 25 CFR Part 11. W . Barton Greenwood , Acting Commissioner. 8:45 a .m .], 21 Fed. Reg. 546 (Jan. 24, 1956). Cut from the day''s issue on GovInfo (FR-1956-01-24, pages 36-36 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Matter Concerning Objects of Antiquity on Indian Reservations, 25 C.F.R. Part 11, 21 Fed. Reg. 546 (Jan. 24, 1956). Cut from the day''s issue on GovInfo (FR-1956-01-24, pages 36-36 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

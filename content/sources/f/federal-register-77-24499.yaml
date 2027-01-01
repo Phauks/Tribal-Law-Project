@@ -2,11 +2,13 @@ key: federal-register-77-24499
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PROTECTION OF PUBLIC HEALTH CARE RECIPIENTS Public Hearing Ethical principles and guidelines that
+  title: Plan for the Use and Distribution of Sisseton-Wahpeton (Devils Lake) Sioux Judgment Funds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 42716-42717
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 77-24499
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-08-24/pdf/FR-1977-08-24.pdf
@@ -36,13 +38,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
+topics:
+- judgment-funds
+- enrollment
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PROTECTION OF PUBLIC HEALTH CARE RECIPIENTS Public Hearing Ethical principles and guidelines that, 42 Fed. Reg. 42,716 (Aug. 24, 1977). Cut from the day''s issue on GovInfo (FR-1977-08-24, pages 54-55 of the scan), kept because it is about Indians or tribes (names Indians or tribes 24 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Sisseton-Wahpeton (Devils Lake) Sioux Judgment Funds, 42 Fed. Reg. 42,716 (Aug. 24, 1977). Cut from the day''s issue on GovInfo (FR-1977-08-24, pages 54-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

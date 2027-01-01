@@ -1,0 +1,56 @@
+key: federal-register-73-26792
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Road Projects, Public Hearings; Starting Date Correction, 25 C.F.R. Part 162
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 2271-2272
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 73-26792
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-01-18/pdf/FR-1974-01-18.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 1
+      - 18
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-01-18/pdf/FR-1974-01-18.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1974/73-26792.pdf
+  checksum: 79fe4861ff740bde8ad5a917200c565b1a3f5c712f27fe52237a2366e355e11a
+  media_type: application/pdf
+  bytes: 506177
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- roads-and-rights-of-way
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Road Projects, Public Hearings; Starting Date Correction, 25 C.F.R. Part 162, 39 Fed. Reg. 2271 (Jan. 18, 1974). Cut from the day''s issue on GovInfo (FR-1974-01-18, pages 13-14 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-01-18 by script; not compared with the printed page

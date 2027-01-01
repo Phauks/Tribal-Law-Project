@@ -1,0 +1,58 @@
+key: federal-register-90-12654
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Grants for Community Coalition Projects to Support Health and Human Service Needs of Minority Males
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 22310-22318
+  author:
+  - literal: U.S. Department of Health and Human Services, Public Health Service, Office of Minority Health
+  number: FR Doc. 90-12654
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-05-31/pdf/FR-1990-05-31.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 5
+      - 31
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-05-31/pdf/FR-1990-05-31.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-90-12518
+file:
+  storage_key: federal-register/1990/90-12654.pdf
+  checksum: edd82763554cb1b31e97619e85bf5c5bc4446959754d116f475b4d82bbace150
+  media_type: application/pdf
+  bytes: 10384736
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Grants for Community Coalition Projects to Support Health and Human Service Needs of Minority Males, 55 Fed. Reg. 22,310 (May 31, 1990). Cut from the day''s issue on GovInfo (FR-1990-05-31, pages 296-304 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-05-31 by script; not compared with the printed page

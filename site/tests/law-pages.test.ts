@@ -175,6 +175,31 @@ describe('A state statute’s stored text (decision record 0068)', () => {
 	});
 });
 
+describe('A Federal Register notice’s stored file', () => {
+	// Every notice cut from one day's issue links the whole issue.
+	it('is found by its record’s own file, never by the address it shares with the rest of the issue', async () => {
+		const { publicCopyFor, publicCopyWithDigest } = await import('#lib/server/content.ts');
+		const { savedCopyFor } = await import('#lib/server/markdown.ts');
+		const wrong: string[] = [];
+		let served = 0;
+		let withheld = 0;
+		for (const record of sources().values()) {
+			const file = (record as typeof record & { file?: { checksum?: string; storage_key?: string } }).file;
+			if (!file?.checksum || !file.storage_key?.startsWith('federal-register/')) continue;
+			const own = publicCopyWithDigest(file.checksum);
+			if (own) served += 1;
+			else withheld += 1;
+			const shown = savedCopyFor(record);
+			if (shown?.sha256 !== own?.sha256) wrong.push(record.key);
+			const linked = publicCopyFor(record.original_link);
+			if (linked?.topic === 'federal-register' && linked.sha256 !== file.checksum) wrong.push(`${record.key} (by its link)`);
+		}
+		expect(wrong).toEqual([]);
+		expect(served).toBeGreaterThan(5000);
+		expect(withheld).toBeGreaterThan(0);
+	});
+});
+
 describe('Title 25 as an outline', () => {
 	it('gives every section its own page, with its place, status and neighbors', async () => {
 		const { sectionPage, titleTwentyFiveSectionLink } = await import('#lib/server/code-outline.ts');

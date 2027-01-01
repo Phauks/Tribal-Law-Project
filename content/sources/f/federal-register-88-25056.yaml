@@ -8,7 +8,7 @@ citation:
   volume: '53'
   page: 43779-43784
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Bureau of International Labor Affairs
   number: FR Doc. 88-25056
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-10-28/pdf/FR-1988-10-28.pdf
@@ -36,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- tribal-government
+- employment
+- education
+- health
+subjects:
+- land
+- culture
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Partial Revision of the Indigenous and Tribal Populations Convention, 1957 (No. 107), International Labor Organization, 53 Fed. Reg. 43,779 (Oct. 28, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-28, pages 115-120 of the scan), kept because it is about Indians or tribes (heading: Tribal Populations Convention, 1957). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Partial Revision of the Indigenous and Tribal Populations Convention, 1957 (No. 107), International Labor Organization, 53 Fed. Reg. 43,779 (Oct. 28, 1988). Cut from the day''s issue on GovInfo (FR-1988-10-28, pages 115-120 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

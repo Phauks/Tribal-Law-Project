@@ -1,0 +1,59 @@
+key: federal-register-76-8776
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Exclusion from Income and Resources of Payments Received Under Statutes Other Than the Social Security Act, 20 C.F.R. Part 416
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 13336-13338
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Social Security Administration
+  number: FR Doc. 76-8776
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-03-30/pdf/FR-1976-03-30.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 3
+      - 30
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-03-30/pdf/FR-1976-03-30.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1976/76-8776.pdf
+  checksum: 10986c5815e59d27312ae6ae49db1a18e03da8b32d8e9b76ec58297e84fe8f17
+  media_type: application/pdf
+  bytes: 998435
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+topics:
+- judgment-funds
+- claims
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Exclusion from Income and Resources of Payments Received Under Statutes Other Than the Social Security Act, 20 C.F.R. Part 416, 41 Fed. Reg. 13,336 (Mar. 30, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-30, pages 18-20 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-03-30 by script; not compared with the printed page

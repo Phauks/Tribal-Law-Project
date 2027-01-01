@@ -2,11 +2,13 @@ key: federal-register-92-29387
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Subject: Delegation of Authority of Functions and Establishment of Responsibilities Relating to the Institute of American Indian Arts Dated: November 25,1992'
+  title: Delegation of Authority of Functions and Establishment of Responsibilities Relating to the Institute of American Indian Arts
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 57526-57527
+  author:
+  - literal: U.S. Department of the Treasury
   number: FR Doc. 92-29387
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-12-04/pdf/FR-1992-12-04.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- arts-and-crafts
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Subject: Delegation of Authority of Functions and Establishment of Responsibilities Relating to the Institute of American Indian Arts Dated: November 25,1992, 57 Fed. Reg. 57,526 (Dec. 4, 1992). Cut from the day''s issue on GovInfo (FR-1992-12-04, pages 214-215 of the scan), kept because it is about Indians or tribes (heading: Alaska Native Culture and Arts). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority of Functions and Establishment of Responsibilities Relating to the Institute of American Indian Arts, 57 Fed. Reg. 57,526 (Dec. 4, 1992). Cut from the day''s issue on GovInfo (FR-1992-12-04, pages 214-215 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-87-9313-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: IES-940-07-4520-13; ES-037308, Group 4] Filing of Plat of Dependent Resurvey; Maine
+  title: Shoshone District Advisory Council Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 13761-13762
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 87-9313
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1987-04-24/pdf/FR-1987-04-24.pdf
@@ -40,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: IES-940-07-4520-13; ES-037308, Group 4] Filing of Plat of Dependent Resurvey; Maine, 52 Fed. Reg. 13,761 (Apr. 24, 1987). Cut from the day''s issue on GovInfo (FR-1987-04-24, pages 143-144 of the scan), kept because it is about Indians or tribes (heading: trust for the Penobscot Indian Nation in). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Shoshone District Advisory Council Meeting, 52 Fed. Reg. 13,761 (Apr. 24, 1987). Cut from the day''s issue on GovInfo (FR-1987-04-24, pages 143-144 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

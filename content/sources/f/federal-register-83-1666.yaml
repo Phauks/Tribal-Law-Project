@@ -1,0 +1,58 @@
+key: federal-register-83-1666
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Rescission of Regulations Involving Consultation With State and Local Governments, 7 C.F.R. Parts 225, 227, 235, 246, 247, 250, and 253
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 3093-3094
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
+  number: FR Doc. 83-1666
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-01-24/pdf/FR-1983-01-24.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 1
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-01-24/pdf/FR-1983-01-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-83-1671
+- federal-register-83-1673
+file:
+  storage_key: federal-register/1983/83-1666.pdf
+  checksum: e25d9806f74ae446d347a18376df1fc58dbbafe24b37476bf3f73e795cf310a4
+  media_type: application/pdf
+  bytes: 456312
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Rescission of Regulations Involving Consultation With State and Local Governments, 7 C.F.R. Parts 225, 227, 235, 246, 247, 250, and 253, 48 Fed. Reg. 3093 (Jan. 24, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-24, pages 150-152 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-01-24 by script; not compared with the printed page

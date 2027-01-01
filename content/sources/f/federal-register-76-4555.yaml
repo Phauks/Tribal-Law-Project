@@ -2,11 +2,13 @@ key: federal-register-76-4555
 kind: federal-register-notice
 citation:
   type: legislation
-  title: E N TITL EMENT DATA Procedure for Improvement of Entitlement Data Correction
+  title: California State Advisory Board Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 7432-7434
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 76-4555
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1976-02-18/pdf/FR-1976-02-18.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1976-02-18/pdf/FR-1976-02-18.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-76-4750
 file:
   storage_key: federal-register/1976/76-4555.pdf
   checksum: c4322c44a1281858616e0d55f91f3161d3b2ff531d23432d0c111dbb5f0f316d
@@ -42,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: E N TITL EMENT DATA Procedure for Improvement of Entitlement Data Correction, 41 Fed. Reg. 7432 (Feb. 18, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-18, pages 62-64 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: California State Advisory Board Meeting, 41 Fed. Reg. 7432 (Feb. 18, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-18, pages 62-64 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

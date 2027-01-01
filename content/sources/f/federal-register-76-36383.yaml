@@ -2,11 +2,13 @@ key: federal-register-76-36383
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LLINOIS CENTRAL GULF RAILROAD COM­ PANY ABANDONMENT BE™ EEN ELCO AND MURPHYSBORO, IN ALEXANDER, UNION AND JACKSON COUNTIES, IL- LINOIS -
+  title: Emergency Jobs Programs Extension Act Implementing Regulations, 29 C.F.R. Parts 94, 95, 96, 98 and 99
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 54048-54078
+  author:
+  - literal: U.S. Department of Labor, Office of the Secretary
   number: FR Doc. 76-36383
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-12-10/pdf/FR-1976-12-10.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
+- tribal-government
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LLINOIS CENTRAL GULF RAILROAD COM­ PANY ABANDONMENT BE™ EEN ELCO AND MURPHYSBORO, IN ALEXANDER, UNION AND JACKSON COUNTIES, IL- LINOIS -, 41 Fed. Reg. 54,048 (Dec. 10, 1976). Cut from the day''s issue on GovInfo (FR-1976-12-10, pages 92-110 of the scan), kept because it is about Indians or tribes (names Indians or tribes 28 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Emergency Jobs Programs Extension Act Implementing Regulations, 29 C.F.R. Parts 94, 95, 96, 98 and 99, 41 Fed. Reg. 54,048 (Dec. 10, 1976). Cut from the day''s issue on GovInfo (FR-1976-12-10, pages 92-110 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

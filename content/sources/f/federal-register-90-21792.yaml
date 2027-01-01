@@ -2,11 +2,13 @@ key: federal-register-90-21792
 kind: federal-register-notice
 citation:
   type: legislation
-  title: In the matter of special projects and demonstrations for providing vocational rehabilitation services to individuals with severe handicaps; Vocational Rehabilitation
+  title: Grants; Combined Notice of Proposed Funding Priorities for Fiscal Year 1991
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 38211-38216
+  author:
+  - literal: U.S. Department of Education, Rehabilitation Services Administration
   number: FR Doc. 90-21792
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1990-09-17/pdf/FR-1990-09-17.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: In the matter of special projects and demonstrations for providing vocational rehabilitation services to individuals with severe handicaps; Vocational Rehabilitation, 55 Fed. Reg. 38,211 (Sept. 17, 1990). Cut from the day''s issue on GovInfo (FR-1990-09-17, pages 187-192 of the scan), kept because it is about Indians or tribes (names Indians or tribes 19 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Grants; Combined Notice of Proposed Funding Priorities for Fiscal Year 1991, 55 Fed. Reg. 38,211 (Sept. 17, 1990). Cut from the day''s issue on GovInfo (FR-1990-09-17, pages 187-192 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

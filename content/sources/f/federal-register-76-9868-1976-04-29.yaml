@@ -1,0 +1,59 @@
+key: federal-register-76-9868-1976-04-29
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Selections, 43 C.F.R. Part 2650; Correction
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '17909'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 76-9868
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-04-29/pdf/FR-1976-04-29.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-04-29/pdf/FR-1976-04-29.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-12444
+file:
+  storage_key: federal-register/1976/76-9868-1976-04-29.pdf
+  checksum: 52e2fdeabcbdbb4832ff3c98eddc38242137791844df473ef87ec8a5fcf4cdf5
+  media_type: application/pdf
+  bytes: 308031
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Selections, 43 C.F.R. Part 2650; Correction, 41 Fed. Reg. 17,909 (Apr. 29, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-29, pages 49-49 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-04-29 by script; not compared with the printed page

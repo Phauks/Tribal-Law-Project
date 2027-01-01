@@ -1,0 +1,60 @@
+key: federal-register-81-103
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Funding of Health-Related Facilities and Other Projects Under the Public Works and Development Facilities Program, 13 CFR Parts 305 and 309
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 859-861
+  author:
+  - literal: U.S. Department of Commerce, Economic Development Administration
+  number: FR Doc. 81-103
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-01-05/pdf/FR-1981-01-05.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 1
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-01-05/pdf/FR-1981-01-05.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-40756
+- federal-register-81-101
+- federal-register-81-207
+file:
+  storage_key: federal-register/1981/81-103.pdf
+  checksum: 6073a94b1298bda1e58340fb0ea064774145dd8fa20a6d91cffd5f8d59981675
+  media_type: application/pdf
+  bytes: 553967
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- health
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Funding of Health-Related Facilities and Other Projects Under the Public Works and Development Facilities Program, 13 CFR Parts 305 and 309, 46 Fed. Reg. 859 (Jan. 5, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-05, pages 11-13 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-01-05 by script; not compared with the printed page

@@ -1,0 +1,58 @@
+key: federal-register-80-16820
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Administration of Grants; Procurements by Grantees and Subgrantees, 45 CFR Part 74
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 37664-37672
+  author:
+  - literal: U.S. Department of Health and Human Services
+  number: FR Doc. 80-16820
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-06-03/pdf/FR-1980-06-03.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 6
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-06-03/pdf/FR-1980-06-03.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-16754
+- federal-register-80-16758
+file:
+  storage_key: federal-register/1980/80-16820.pdf
+  checksum: 3114c893c292eea99394cac80b565ebab0378b334d5495bc0578c15e7244942b
+  media_type: application/pdf
+  bytes: 2457591
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Administration of Grants; Procurements by Grantees and Subgrantees, 45 CFR Part 74, 45 Fed. Reg. 37,664 (June 3, 1980). Cut from the day''s issue on GovInfo (FR-1980-06-03, pages 248-256 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-06-03 by script; not compared with the printed page

@@ -2,7 +2,7 @@ key: federal-register-78-12412
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FEDERAL Bureau of Indian Affairs PREPARATION OF ROLLS OF CERTAIN TRIBES AN D BANDS OF INDIANS Qualifications for Enrollment and Deadline for
+  title: Preparation of Rolls of Certain Tribes and Bands of Indians, Qualifications for Enrollment and Deadline for Filing, 25 C.F.R. Part 41
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1978-05-08/pdf/FR-1978-05-08.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-78-12492
 file:
   storage_key: federal-register/1978/78-12412.pdf
   checksum: d9e7bc4977743deec7df675bbe2c9dd8b7ad52245d4695ae2db822e576015c08
@@ -40,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - saginaw-chippewa-indian-tribe-of-michigan
+topics:
+- enrollment
+- judgment-funds
+subjects:
+- citizenship
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FEDERAL Bureau of Indian Affairs PREPARATION OF ROLLS OF CERTAIN TRIBES AN D BANDS OF INDIANS Qualifications for Enrollment and Deadline for, 43 Fed. Reg. 19,674 (May 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-08, pages 42-43 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Preparation of Rolls of Certain Tribes and Bands of Indians, Qualifications for Enrollment and Deadline for Filing, 25 C.F.R. Part 41, 43 Fed. Reg. 19,674 (May 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-08, pages 42-43 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

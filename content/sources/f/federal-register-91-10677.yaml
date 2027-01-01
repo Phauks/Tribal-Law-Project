@@ -2,11 +2,13 @@ key: federal-register-91-10677
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Vocational Institutions Program; Notice Free Schools and Campuses). number equal to the total number of Description o f Program: The Tribally Indian students enrolled in each tribally'
+  title: Tribally Controlled Postsecondary Vocational Institutions Program; Notice Inviting Applications for New Awards for Fiscal Year 1991
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 21037-9
+  author:
+  - literal: U.S. Department of Education, Office of Vocational and Adult Education
   number: FR Doc. 91-10677
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1991-05-06/pdf/FR-1991-05-06.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Vocational Institutions Program; Notice Free Schools and Campuses). number equal to the total number of Description o f Program: The Tribally Indian students enrolled in each tribally, 56 Fed. Reg. 21,037 (May 6, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-06, pages 363-382 of the scan), kept because it is about Indians or tribes (heading: DEPARTMENT OF EDUCATION Workplace (Grants), and part 86 (Drug- (c) Indian studen). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Tribally Controlled Postsecondary Vocational Institutions Program; Notice Inviting Applications for New Awards for Fiscal Year 1991, 56 Fed. Reg. 21,037 (May 6, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-06, pages 363-382 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
