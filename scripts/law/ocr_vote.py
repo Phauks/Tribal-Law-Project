@@ -809,6 +809,48 @@ def vote(base_text: str, others: list[list[str]], engines: list[str] | None = No
     return "\n".join("".join(line) for line in out_lines), changes, unsettled
 
 
+def with_lost_signers(text: str, served: str) -> tuple[str, list[str]]:
+    """A new reading of a page with the signers' lines it skipped put back from the text it replaces, and those lines. A line
+    goes back only when it reads cleanly, nothing like it is in the new reading, and the lines above and below it are there
+    with no other line between them, so its place is sure."""
+    def bare(line: str) -> str:
+        return re.sub(r"[^a-z]", "", re.sub(r"\bhis x mark\b|\bx mark\b|\bseal\b", "", line.lower()))
+
+    def alike(one: str, other: str) -> float:
+        return difflib.SequenceMatcher(None, one, other, autojunk=False).ratio()
+
+    def name(line: str) -> bool:
+        words = re.sub(r"\bhis x mark\b|\[\s*SEAL\.?\s*\]", "", line, flags=re.I).split()
+        return ((2 <= len(words) <= 7 or "mark" in line) and len(bare(line)) >= 7 and not re.search(r"[^\w\s.,'’()\[\]-]|\d|_", line)
+                and sum(word[:1].isupper() for word in words) >= 0.6 * len(words) and not any(uneven(word) for word in words)
+                and any(len(letters(word)) >= 4 for word in words))
+    lines = text.split("\n")
+    plain_lines = [(number, bare(line)) for number, line in enumerate(lines) if line.strip()]
+    old = [(line.strip(), bare(line)) for line in served.split("\n") if len(bare(line)) >= 4]
+    whole = "".join(line for _, line in plain_lines)
+
+    def place(line: str) -> int | None:
+        """Where the line stands among the new reading's, when one of them is clearly the most like it."""
+        if len(line) < 5:
+            return None
+        found = sorted(((alike(line, other), index) for index, (_, other) in enumerate(plain_lines)), reverse=True)[:2]
+        return found[0][1] if found and found[0][0] >= 0.8 and (len(found) == 1 or found[1][0] < found[0][0] - 0.03) else None
+    lost = []
+    for at, (line, key) in enumerate(old):
+        if not name(line) or key in whole or any(alike(key, other) >= 0.6 or len(other) > len(key) and max(
+                alike(key, other[start:start + len(key)]) for start in range(len(other) - len(key) + 1)) >= 0.7 for _, other in plain_lines):
+            continue
+        above = next((where for _, other in reversed(old[max(0, at - 2):at]) if (where := place(other)) is not None), None)
+        below = next((where for _, other in old[at + 1:at + 3] if (where := place(other)) is not None), None)
+        # Nothing stands between the two, or only stray letters ("SBA.     a - da"), which the line replaces.
+        stray = above is not None and below == above + 2 and len(plain_lines[above + 1][1]) < 0.5 * len(key) and not name(lines[plain_lines[above + 1][0]])
+        if above is not None and (stray or below == above + 1):
+            lost.append((plain_lines[above][0], line, stray))
+    for number, line, stray in reversed(lost):
+        lines[number + 1:number + 1 + stray] = [line]
+    return "\n".join(lines), [line for _, line, _ in lost]
+
+
 def with_lost_lines(base_text: str, others: list[str]) -> str:
     """The base with the lines of plain English it lost put back from the other readings: PaddleOCR can skip a line, or
     read one in italics as a few stray letters. A line is put back only when two other readings have it and the base

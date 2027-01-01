@@ -423,7 +423,8 @@ def write(args: argparse.Namespace) -> None:
             log_rows.append([scan["key"], number, "replaced" if keep else "kept the served text", reading["words"], reading["misread"],
                              was_words, was_bad])
             if keep and served_pages is not None and number <= len(served_pages):
-                served_pages[number - 1] = reading["text"]
+                served_pages[number - 1], lost = ocr_vote.with_lost_signers(reading["text"], served_page)
+                counts["signers put back"] += len(lost)
                 replaced.append(number)
             elif keep:
                 replaced.append(number)
