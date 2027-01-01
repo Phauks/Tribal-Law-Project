@@ -441,15 +441,15 @@ governing_documents:
   note: Historical text as originally approved; the nation may have amended or replaced it since. Document
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation, title and year 1942; the second gap review also confirmed this link.
-- kind: constitution
-  title: Resolution-No.-02.05.2024.03-Action-to-Adopt-the-St.-Croix-Tribal-Youth-Council-Bylaws
+- kind: law-code
+  title: Tribal Council Action to Adopt the St. Croix Tribal Youth Council Bylaws
   link: https://stcroixojibwe-nsn.gov/wp-content/uploads/2025/03/Resolution-No.-02.05.2024.03-Action-to-Adopt-the-St.-Croix-Tribal-Youth-Council-Bylaws.pdf
   source: st-croix-chippewa-indians-of-wisconsin-resolution-no-02-05-2024-03-action-to-adopt-the-st-34f69cc0
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (8 titles and ordinances on the nation's website)
   link: https://stcroixojibwe-nsn.gov/codes/
@@ -488,21 +488,22 @@ gaming:
   compacts:
   - state: WI
     status: approved
-    approved: '2022-04-25'
+    approved: '2022-04-20'
     federal_register_citation: 87 FR 24339
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-04-25'
     locator: result page 47 (?page=47), row 8
-    note: 'Listed as: "St Croix Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.04.25_st._croix_chippewa_indians_tribal_state_gamign_compact.pdf.
+    note: 'Listed as: "St Croix Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.04.25_st._croix_chippewa_indians_tribal_state_gamign_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/04/25/2022-08736/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-wisconsin.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Apr. 20, 2022. (source compact-wi-st-croix-chippewa-indians-of-wisconsin-2022-04-25)'
   - state: WI
     status: deemed-approved
-    approved: '2003-09-16'
+    approved: '2003-09-09'
     federal_register_citation: 68 FR 54243
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -512,34 +513,39 @@ gaming:
     note: 'Listed as: "St. Croix Chippewa Indians Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%20%202003.09.16%20St%20Croix%20Deemed%20Approved%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/09/16/03-23578/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)), as of Sept. 9, 2003. (source
+      compact-wi-st-croix-chippewa-indians-of-wisconsin-2003-09-16)'
   - state: WI
     status: approved
-    approved: '1998-08-21'
+    approved: '1998-08-07'
     federal_register_citation: 63 FR 44921
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-08-21'
     locator: result page 47 (?page=47), row 10
-    note: 'Listed as: "St. Croix Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.08.21%20St%20Croix%20Gaming%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "St. Croix Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.08.21%20St%20Croix%20Gaming%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/08/21/98-22494/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 7, 1998. (source compact-wi-st-croix-chippewa-indians-of-wisconsin-1998-08-21)'
   - state: WI
     status: approved
-    approved: '1992-03-10'
+    approved: '1992-03-04'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-03-10'
     locator: result page 47 (?page=47), row 11
-    note: 'Listed as: "St. Croix Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.03.10%20St%20Croix%20Chippewa%20Tribal%20State%20Gaming%20Compact%20Compact.pdf.'
+    note: 'Listed as: "St. Croix Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "St. Croix Chippewa Indians of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.03.10%20St%20Croix%20Chippewa%20Tribal%20State%20Gaming%20Compact%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Mar. 4, 1992. (source compact-wi-st-croix-chippewa-indians-of-wisconsin-1992-03-10)'
   - state: WI
-    status: approved
+    status: deemed-approved
+    approved: '2003-09-09'
     dispute_resolution_summary: After written notice, representatives of the Governor and the Tribal Chairperson
       meet within 20 days, mediation is available only by written agreement, and if the dispute is unresolved
       30 days after notice either party may demand arbitration before a three-member panel (one arbitrator

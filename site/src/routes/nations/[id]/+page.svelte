@@ -6,7 +6,8 @@
 	import DataTable from '#lib/components/DataTable.svelte';
 	import { readableDate } from '#lib/readable-date.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
-	import type { Snippet } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import ContactCard from '#lib/components/ContactCard.svelte';
 	import DocumentHistoryList from '#lib/components/DocumentHistoryList.svelte';
@@ -160,6 +161,15 @@
 		}))
 	);
 	const casesByKey = $derived(new Map(data.cases.map((entry) => [entry.key, entry])));
+	// Cases whose decisions past the first the reader asked for, on a phone.
+	const unfoldedCases = new SvelteSet<string>();
+	async function showDecisions(key: string, event: MouseEvent) {
+		const decisions = (event.currentTarget as HTMLElement).parentElement;
+		unfoldedCases.add(key);
+		await tick();
+		// The button is gone, so the keyboard goes on from the first decision it showed.
+		decisions?.querySelector<HTMLElement>('.case-decision:nth-child(2) a')?.focus();
+	}
 	// The documents of the nation's federal acknowledgment petition (Trevor,
 	// Nov. 27, 2026: "if petitioning, we should show petitioning documents"),
 	// in the same three short columns as the cases table: under each
@@ -211,6 +221,7 @@
 
 <svelte:head>
 	<title>{page.officialName} · Nations · Tribal Law Project</title>
+	{#if !page.withdrawn}<meta name="description" content="{page.officialName}: its government, constitution and laws, courts and court opinions, languages and history, as far as published sources show, each with its source." />{/if}
 </svelte:head>
 
 <!-- For someone on the nation's team: Edit, History and Your nation's team in the masthead (decision record 0041). -->
@@ -413,10 +424,11 @@
 						{#if entry && column.key === 'name'}
 							<span class="case-name">{#if entry.link}<a href={entry.link}><i>{entry.name}</i></a>{:else}<i>{entry.name}</i>{/if}</span>
 							{#if entry.otherNations > 0}<span class="case-detail small muted">With {entry.otherNations} other {entry.otherNations === 1 ? 'nation' : 'nations'}</span>{/if}
-							<span class="case-detail case-decisions small muted"
+							{@const folded = entry.decisions.length > 2 && !unfoldedCases.has(row.key)}
+							<span class="case-detail case-decisions small muted" class:folded
 								>{#each entry.decisions as decision (decision.key)}<span class="case-decision"
 										>{#if decision.link}<a href={decision.link}>{decision.text}</a>{:else}{decision.text}{/if}<CitationMarks marks={decision.citations} /></span
-									>{/each}</span
+									>{/each}{#if folded}<button type="button" class="more-decisions" onclick={(event) => showDecisions(row.key, event)}>{entry.decisions.length - 1} more decisions</button>{/if}</span
 							>
 							<span class="case-detail case-phone small muted">{[entry.courts.map((court) => court.name).join(', '), entry.role, entry.verified ? 'Verified' : 'Unverified'].filter(Boolean).join(' · ')}</span>
 							{#if entry.namedAs || entry.note}
@@ -796,7 +808,26 @@
 	.case-decisions :global(.note-marker) {
 		padding: 5px 9px 5px 0.25em;
 	}
+	/* On a phone a case with many decisions shows its first, and the rest when asked (design/visitor-review); without scripts, all of them. */
+	.more-decisions {
+		display: none;
+	}
 	@media (max-width: 40rem) {
+		:global(html[data-scripts='on']) .folded .case-decision:nth-child(n + 2) {
+			display: none;
+		}
+		:global(html[data-scripts='on']) .folded .more-decisions {
+			display: inline-block;
+			border: 0;
+			padding: 0;
+			background: none;
+			color: var(--color-link);
+			font: inherit;
+			line-height: 26px;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			cursor: pointer;
+		}
 		.case-detail.case-phone {
 			display: block;
 		}

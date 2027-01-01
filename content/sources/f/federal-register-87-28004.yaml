@@ -2,11 +2,13 @@ key: federal-register-87-28004
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Health Facilities; Delegation of Authority
+  title: Public Health Service; Alaska Native Health Facilities; Delegation of Authority
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: '46417'
+  author:
+  - literal: U.S. Department of Health and Human Services
   number: FR Doc. 87-28004
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1987-12-07/pdf/FR-1987-12-07.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- land-sales-and-leases
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Health Facilities; Delegation of Authority, 52 Fed. Reg. 46,417 (Dec. 7, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-07, pages 81-81 of the scan), kept because it is about Indians or tribes (heading: Public Health Service; Alaska Native). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Health Service; Alaska Native Health Facilities; Delegation of Authority, 52 Fed. Reg. 46,417 (Dec. 7, 1987). Cut from the day''s issue on GovInfo (FR-1987-12-07, pages 81-81 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

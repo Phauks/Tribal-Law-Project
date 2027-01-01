@@ -1,0 +1,56 @@
+key: federal-register-64-1458
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Land Order, Withdrawing Lands for Indian School Purposes; Kimbeto School Site, New Mexico
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '29'
+  page: 2448-2449
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 64-1458
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1964-02-14/pdf/FR-1964-02-14.pdf
+  issued:
+    date-parts:
+    - - 1964
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1964-02-14/pdf/FR-1964-02-14.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1964/64-1458.pdf
+  checksum: 9137dc45bb75c5842faff055adff65f923b76f4112d51cb253404dfc82a2103b
+  media_type: application/pdf
+  bytes: 614550
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- land-withdrawals
+- education
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Land Order, Withdrawing Lands for Indian School Purposes; Kimbeto School Site, New Mexico, 29 Fed. Reg. 2448 (Feb. 14, 1964). Cut from the day''s issue on GovInfo (FR-1964-02-14, pages 4-5 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1964-02-14 by script; not compared with the printed page

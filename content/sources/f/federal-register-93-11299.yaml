@@ -1,0 +1,59 @@
+key: federal-register-93-11299
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Information Collection: Administration for Native Americans Objective Progress Report'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '28408'
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Children and Families
+  number: FR Doc. 93-11299
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-05-13/pdf/FR-1993-05-13.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 5
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-05-13/pdf/FR-1993-05-13.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-11298
+- federal-register-93-11297
+file:
+  storage_key: federal-register/1993/93-11299.pdf
+  checksum: 5ad9aa2bae9ae04d04187b3df9229ef183e44577f4f3a6a4530efcd74ee06c84
+  media_type: application/pdf
+  bytes: 1207926
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- information-collection
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Collection: Administration for Native Americans Objective Progress Report, 58 Fed. Reg. 28,408 (May 13, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-13, pages 84-84 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-05-13 by script; not compared with the printed page

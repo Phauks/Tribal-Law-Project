@@ -2,11 +2,13 @@ key: federal-register-91-5252
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Review of Applications fo r Housing Assistance and Allocation o f Housing Assistance Funds; Final Rule URBAN DEVELOPMENT Office of the Secretary
+  title: Review of Applications for Housing Assistance and Allocation of Housing Assistance Funds, 24 C.F.R. Part 791
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 9820-9830
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
   number: FR Doc. 91-5252
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-03-07/pdf/FR-1991-03-07.pdf
@@ -40,13 +42,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Review of Applications fo r Housing Assistance and Allocation o f Housing Assistance Funds; Final Rule URBAN DEVELOPMENT Office of the Secretary, 56 Fed. Reg. 9820 (Mar. 7, 1991). Cut from the day''s issue on GovInfo (FR-1991-03-07, pages 250-260 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Review of Applications for Housing Assistance and Allocation of Housing Assistance Funds, 24 C.F.R. Part 791, 56 Fed. Reg. 9820 (Mar. 7, 1991). Cut from the day''s issue on GovInfo (FR-1991-03-07, pages 250-260 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

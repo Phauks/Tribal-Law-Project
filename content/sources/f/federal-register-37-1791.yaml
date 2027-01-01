@@ -2,13 +2,13 @@ key: federal-register-37-1791
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Regulations of the Alaska Game Commission Relating to Guides , Poisons , and Resident Trapping Licenses
+  title: Regulations of the Alaska Game Commission Relating to Guides, Poisons, and Resident Trapping Licenses
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '2'
   page: 1233-1234
   author:
-  - literal: U.S. Department of Agriculture
+  - literal: U.S. Department of Agriculture, Alaska Game Commission
   number: FR Doc. 37-1791
   URL: https://www.govinfo.gov/content/pkg/FR-1937-06-16/pdf/FR-1937-06-16.pdf
   issued:
@@ -35,13 +35,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Regulations of the Alaska Game Commission Relating to Guides , Poisons , and Resident Trapping Licenses, 2 Fed. Reg. 1233 (June 16, 1937). Cut from the day''s issue on GovInfo (FR-1937-06-16, pages 3-4 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Regulations of the Alaska Game Commission Relating to Guides, Poisons, and Resident Trapping Licenses, 2 Fed. Reg. 1233 (June 16, 1937). Cut from the day''s issue on GovInfo (FR-1937-06-16, pages 3-4 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

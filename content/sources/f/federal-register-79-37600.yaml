@@ -1,0 +1,60 @@
+key: federal-register-79-37600
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Determinations by Jurisdictional Agencies Under the Natural Gas Policy Act of 1978
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 70540-70549
+  author:
+  - literal: Federal Energy Regulatory Commission
+  number: FR Doc. 79-37600
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-12-07/pdf/FR-1979-12-07.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 12
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-12-07/pdf/FR-1979-12-07.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-37746
+file:
+  storage_key: federal-register/1979/79-37600.pdf
+  checksum: ed454461867d50434586438f856b1580958e94034204c476c30679a19074e58e
+  media_type: application/pdf
+  bytes: 2113443
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- jicarilla-apache-nation
+- ute-mountain-ute-tribe
+topics:
+- oil-and-gas
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Determinations by Jurisdictional Agencies Under the Natural Gas Policy Act of 1978, 44 Fed. Reg. 70,540 (Dec. 7, 1979). Cut from the day''s issue on GovInfo (FR-1979-12-07, pages 100-109 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-12-07 by script; not compared with the printed page

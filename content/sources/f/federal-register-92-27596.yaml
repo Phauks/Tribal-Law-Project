@@ -8,7 +8,7 @@ citation:
   volume: '57'
   page: 54093-54095
   author:
-  - literal: Indian Health Service
+  - literal: Indian Health Service, Public Health Service, U.S. Department of Health and Human Services
   number: FR Doc. 92-27596
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-11-16/pdf/FR-1992-11-16.pdf
@@ -28,7 +28,6 @@ shares_link_with:
 - federal-register-92-27598
 - federal-register-92-27599
 - federal-register-92-27646
-- federal-register-92-27693
 file:
   storage_key: federal-register/1992/92-27596.pdf
   checksum: 4f4743a42aa073ef0f00cb5210b93a1ba9b30f07cb607ec462251bcc18d76f61
@@ -41,13 +40,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Availability of Funds for Loan Repayment Program for Health Professions Educational Loans, 57 Fed. Reg. 54,093 (Nov. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-16, pages 121-123 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Availability of Funds for Loan Repayment Program for Health Professions Educational Loans, 57 Fed. Reg. 54,093 (Nov. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-16, pages 121-123 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

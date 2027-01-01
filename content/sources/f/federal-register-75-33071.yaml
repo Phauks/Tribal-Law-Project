@@ -2,11 +2,13 @@ key: federal-register-75-33071
 kind: federal-register-notice
 citation:
   type: legislation
-  title: MOTOR CARRIER TEMPORARY and “ Sub” number and quoting the AUTHORITY APPLICATIONS particular portion o f authority upon D 9,1975. which it relies. Also, the protestant shall ecember specify the service it can and will provide
+  title: Community Education Program, 45 C.F.R. Part 160c
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 57889-57945
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 75-33071
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-12-12/pdf/FR-1975-12-12.pdf
@@ -36,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: MOTOR CARRIER TEMPORARY and “ Sub” number and quoting the AUTHORITY APPLICATIONS particular portion o f authority upon D 9,1975. which it relies. Also, the protestant shall ecember specify the service it can and will provide, 40 Fed. Reg. 57,889 (Dec. 12, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-12, pages 125-149 of the scan), kept because it is about Indians or tribes (names Indians or tribes 21 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Education Program, 45 C.F.R. Part 160c, 40 Fed. Reg. 57,889 (Dec. 12, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-12, pages 125-149 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

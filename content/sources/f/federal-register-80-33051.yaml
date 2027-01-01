@@ -1,0 +1,57 @@
+key: federal-register-80-33051
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Feed Grain Donations for the Fort Belknap Assiniboine and Gros Ventre Tribes in Montana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 70526-70527
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
+  number: FR Doc. 80-33051
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-10-24/pdf/FR-1980-10-24.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 10
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-10-24/pdf/FR-1980-10-24.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1980/80-33051.pdf
+  checksum: 1a8ab7c15e06c382762e4b3c006b050dbdbfdf67008e4031239308b3cf640cda
+  media_type: application/pdf
+  bytes: 544389
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+topics:
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Feed Grain Donations for the Fort Belknap Assiniboine and Gros Ventre Tribes in Montana, 45 Fed. Reg. 70,526 (Oct. 24, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-24, pages 108-109 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-10-24 by script; not compared with the printed page

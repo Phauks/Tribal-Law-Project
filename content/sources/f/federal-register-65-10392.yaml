@@ -1,0 +1,60 @@
+key: federal-register-65-10392
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Commissioner of Indian Affairs, Delegation of Authority
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '30'
+  page: 12499-12500
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  number: FR Doc. 65-10392
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1965-09-30/pdf/FR-1965-09-30.pdf
+  issued:
+    date-parts:
+    - - 1965
+      - 9
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1965-09-30/pdf/FR-1965-09-30.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-65-10389
+file:
+  storage_key: federal-register/1965/65-10392.pdf
+  checksum: 436cddf39a36e5e1834b649b4c9a4864e6b96afd50abff09597c69c6f01f67e6
+  media_type: application/pdf
+  bytes: 381117
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- judgment-funds
+- agency-organization
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Commissioner of Indian Affairs, Delegation of Authority, 30 Fed. Reg. 12,499 (Sept. 30, 1965). Cut from the day''s issue on GovInfo (FR-1965-09-30, pages 53-54 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1965-09-30 by script; not compared with the printed page

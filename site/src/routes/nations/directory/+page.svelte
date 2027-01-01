@@ -10,6 +10,7 @@
 
 <svelte:head>
 	<title>Directory of Native nations · Tribal Law Project</title>
+	<meta name="description" content="Every Native nation on this site, to search, sort and filter, with its state, recognition, constitution, code and court." />
 </svelte:head>
 
 <Breadcrumbs trail={[{ label: 'Nations', href: '/nations' }]} current="Directory" />

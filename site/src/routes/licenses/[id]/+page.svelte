@@ -21,6 +21,7 @@
 
 <svelte:head>
 	<title>{data.title} · Tribal Law Project</title>
+	<meta name="description" content="The full text of the {data.title}, one of the licenses this site’s materials are shared under." />
 </svelte:head>
 
 <InfoPage title={data.title} {glance} trail={[{ label: 'Licenses', href: '/licenses' }]}>

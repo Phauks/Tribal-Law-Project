@@ -10,33 +10,35 @@ jurisdictions:
   note: Class III gaming compact for United Keetoowah Band of Cherokee Indians in Oklahoma and the State of Oklahoma
     under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for United Keetoowah Band of
-  Cherokee Indians in Oklahoma and the State of Oklahoma as of Nov. 21, 2026: 1 extension and 1 original. The order,
-  the kind of each event and which version is in effect are inferred from the list (project analysis); clause summaries
-  and comparisons are a small model''s reading of excerpts.'
+  Cherokee Indians in Oklahoma and the State of Oklahoma as of Nov. 21, 2026: 1 original and 1 replacement. The
+  order, the kind of each event and which version is in effect are inferred from the list (project analysis); clause
+  summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 2020-extension
-  label: 2020 extension
-  event: extension
+  label: 2020 compact
+  event: original
   status: in-effect
   dates:
     listed: '2020-06-17'
     published: '2020-06-17'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-2020-13062
     locator: 85 Fed. Reg. 36609 (June 17, 2020)
   source: compact-ok-united-keetoowah-band-of-cherokee-indians-in-oklahoma-2020-06-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508_compliant_2020.06.17_united_keetoowah_band_tribal_state_gaming_compact.pdf
     sha256: 72506c2cb35dc868451735bf438430cb7e9778e0b5b64f4193a3acc879cfca42
     pages: 26
+  note: The document is the State's model compact with an extension of its term; the Federal Register notice announces
+    both as taking effect.
 - id: 2020-original
   label: 2020 compact
-  event: original
-  status: in-effect
+  event: replacement
+  status: unknown
   dates:
     listed: '2020-09-08'
     published: '2020-09-08'
@@ -67,5 +69,8 @@ versions:
       authorized through an amendment agreed by the parties.
     verification: read-in-full
     reviewer: small model, first pass
+  note: The Governor of Oklahoma signed this compact in 2020. The Oklahoma Supreme Court held it invalid under Oklahoma
+    law in Treat v. Stitt, 2021 OK 3 (source treat-v-stitt-2021). Whether anything in it still has effect under
+    federal law is not settled in the sources found.
 found_in:
 - 2026-11-21-gaming-compact-histories

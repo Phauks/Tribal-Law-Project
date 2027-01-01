@@ -1,0 +1,58 @@
+key: federal-register-78-34116
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Congressional Waiver Request on Proposed, Interim and Final Rules
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 57618-57622
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
+  number: FR Doc. 78-34116
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-12-08/pdf/FR-1978-12-08.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 12
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-12-08/pdf/FR-1978-12-08.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-78-34275
+file:
+  storage_key: federal-register/1978/78-34116.pdf
+  checksum: 061f3fff45285d26bb2de92b1a44469a7c3ea6882632556fdce4c2be46d4813a
+  media_type: application/pdf
+  bytes: 1441285
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Congressional Waiver Request on Proposed, Interim and Final Rules, 43 Fed. Reg. 57,618 (Dec. 8, 1978). Cut from the day''s issue on GovInfo (FR-1978-12-08, pages 142-146 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-12-08 by script; not compared with the printed page

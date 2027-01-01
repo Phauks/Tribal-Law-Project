@@ -32,9 +32,35 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- nez-perce-tribe
+- confederated-tribes-and-bands-of-the-yakama-nation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
 nations_in_case:
-  checked: '2026-11-27'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: nez-perce-tribe
+    named_as: Nez Perce
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 4 times; not yet checked.
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Yakima Indian Nation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 4 times; not yet checked.
+  - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+    named_as: Shoshone-Bannock Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
+  - nation: confederated-tribes-of-the-umatilla-indian-reservation
+    named_as: Confederated Tribes of the Umatilla Indian Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
+  - nation: confederated-tribes-of-the-warm-springs-reservation-of-oregon
+    named_as: Confederated Tribes of the Warm Springs Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 jurisdictions:
 - level: federal
 topics:

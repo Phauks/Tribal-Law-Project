@@ -2,11 +2,13 @@ key: federal-register-59-3310
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Pursuant to the Act o f August Tribe of Oklahoma. Disposition has been made of person on or from the proposed roll
+  title: Final Membership Roll, Peoria Tribe of Indians of Oklahoma
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '24'
   page: 3387-3393
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 59-3310
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1959-04-30/pdf/FR-1959-04-30.pdf
@@ -36,13 +38,17 @@ jurisdictions:
 - level: federal
 tribes:
 - peoria-tribe-of-indians-of-oklahoma
+topics:
+- enrollment
+subjects:
+- citizenship
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Pursuant to the Act o f August Tribe of Oklahoma. Disposition has been made of person on or from the proposed roll, 24 Fed. Reg. 3387 (Apr. 30, 1959). Cut from the day''s issue on GovInfo (FR-1959-04-30, pages 25-31 of the scan), kept because it is about Indians or tribes (heading: Tribe of Oklahoma.). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Final Membership Roll, Peoria Tribe of Indians of Oklahoma, 24 Fed. Reg. 3387 (Apr. 30, 1959). Cut from the day''s issue on GovInfo (FR-1959-04-30, pages 25-31 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

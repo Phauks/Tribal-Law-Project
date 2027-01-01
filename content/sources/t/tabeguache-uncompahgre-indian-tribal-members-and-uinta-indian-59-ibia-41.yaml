@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: ute-indian-tribe-of-the-uintah-and-ouray-reservation
+    named_as: Uncompahgre Indian Tribal
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 access:
   open: true
   pull_from:

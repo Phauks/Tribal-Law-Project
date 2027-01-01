@@ -2,11 +2,13 @@ key: federal-register-93-27077
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Announcement of Funding Awards for Fiscal Year 1992 Indian Applicants
+  title: Announcement of Funding Awards for Fiscal Year 1992 Indian Applicants Under the HOME Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 58873-58874
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 93-27077
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-11-04/pdf/FR-1993-11-04.pdf
@@ -39,20 +41,30 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
-- red-lake-band-of-chippewa-indians
 - eastern-band-of-cherokee-indians
+- red-lake-band-of-chippewa-indians
+- sault-ste-marie-tribe-of-chippewa-indians
 - stockbridge-munsee-community
-- pala-band-of-mission-indians
 - cherokee-nation
+- turtle-mountain-band-of-chippewa-indians-of-north-dakota
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- manzanita-band-of-diegueno-mission-indians-of-the-manzanita-reservation
+- pala-band-of-mission-indians
+- zuni-tribe-of-the-zuni-reservation
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+- pueblo-of-taos
+- confederated-tribes-of-the-colville-reservation
 - wiyot-tribe
+topics:
+- housing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Announcement of Funding Awards for Fiscal Year 1992 Indian Applicants, 58 Fed. Reg. 58,873 (Nov. 4, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-04, pages 149-150 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Announcement of Funding Awards for Fiscal Year 1992 Indian Applicants Under the HOME Program, 58 Fed. Reg. 58,873 (Nov. 4, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-04, pages 149-150 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

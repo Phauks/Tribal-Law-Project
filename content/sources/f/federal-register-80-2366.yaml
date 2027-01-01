@@ -2,11 +2,13 @@ key: federal-register-80-2366
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Pages 6353-6536
+  title: McDonnell Douglas DC-10 Series Airplanes; Airworthiness Directives, 14 CFR Part 39
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 1-6354
+  author:
+  - literal: U.S. Department of Transportation, Federal Aviation Administration
   number: FR Doc. 80-2366
   URL: https://www.govinfo.gov/content/pkg/FR-1980-01-28/pdf/FR-1980-01-28.pdf
   issued:
@@ -42,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Pages 6353-6536, 45 Fed. Reg. 1 (Jan. 28, 1980). Cut from the day''s issue on GovInfo (FR-1980-01-28, pages 1-10 of the scan), kept because it is about Indians or tribes (heading: 6477 Indian Education HEW/OE announces). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: McDonnell Douglas DC-10 Series Airplanes; Airworthiness Directives, 14 CFR Part 39, 45 Fed. Reg. 1 (Jan. 28, 1980). Cut from the day''s issue on GovInfo (FR-1980-01-28, pages 1-10 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

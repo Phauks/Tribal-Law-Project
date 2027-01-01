@@ -2,11 +2,13 @@ key: federal-register-91-26565
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Vol. 56, No. 212
+  title: 'Proclamation 6368: American Indian Heritage Month, 1991'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 56145-56146
+  author:
+  - literal: The President
   number: FR Doc. 91-26565
   URL: https://www.govinfo.gov/content/pkg/FR-1991-11-01/pdf/FR-1991-11-01.pdf
   issued:
@@ -36,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Vol. 56, No. 212, 56 Fed. Reg. 56,145 (Nov. 1, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-01, pages 7-8 of the scan), kept because it is about Indians or tribes (heading: National American Indian Heritage Month, 1991). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proclamation 6368: American Indian Heritage Month, 1991, 56 Fed. Reg. 56,145 (Nov. 1, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-01, pages 7-8 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

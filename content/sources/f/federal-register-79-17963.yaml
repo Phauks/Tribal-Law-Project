@@ -1,0 +1,59 @@
+key: federal-register-79-17963
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Food Stamp Act of 1977; Miscellaneous Amendments, 7 CFR Parts 271, 272, 273, 274, 276
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 33377-33386
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
+  number: FR Doc. 79-17963
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-06-08/pdf/FR-1979-06-08.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 6
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-06-08/pdf/FR-1979-06-08.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-10547-1979-06-08
+- federal-register-79-17804
+- federal-register-79-17805
+file:
+  storage_key: federal-register/1979/79-17963.pdf
+  checksum: 0aaede084e2d159ed5b9202ab969a7c6f9fac9447690c07a6092e376ded6f054
+  media_type: application/pdf
+  bytes: 2351197
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- grand-river-band-of-ottawa-indians
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Food Stamp Act of 1977; Miscellaneous Amendments, 7 CFR Parts 271, 272, 273, 274, 276, 44 Fed. Reg. 33,377 (June 8, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-08, pages 347-356 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-06-08 by script; not compared with the printed page

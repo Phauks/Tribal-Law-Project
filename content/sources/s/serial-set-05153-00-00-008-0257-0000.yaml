@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- reservations
 access:
   open: true
   pull_from:
@@ -62,3 +64,6 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705114702/https://www.govinfo.gov/app/details/SERIALSET-05153_00_00-008-0257-0000
   captured: '2026-07-05'
+subjects:
+- land
+- family

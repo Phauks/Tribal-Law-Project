@@ -22,8 +22,9 @@
 	import Search from '@lucide/svelte/icons/search';
 	import ShieldCheck from '@lucide/svelte/icons/shield-check';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-	import { clock, initials, partAt, turnAt, type TimedTurn } from '#lib/case-arguments.ts';
+	import { clock, initials, labelsWithRoom, partAt, turnAt, type TimedTurn } from '#lib/case-arguments.ts';
 	import { ownTranscriptNote, transcriptFileName, transcriptFormats, transcriptSavedName } from '#lib/argument-document.ts';
+	import { closeDetailsWhenLeft } from '#lib/close-when-left.ts';
 	import { pageFilesOnScreen } from '#lib/page-files-on-screen.svelte.ts';
 	import type { PageProps } from './$types';
 
@@ -51,6 +52,20 @@
 		...(day.span[0] > 60 ? [{ label: 'Earlier cases that day', t: 0 }] : []),
 		...day.sections.map((section) => ({ label: section.label, t: section.t }))
 	]);
+	let track: HTMLElement | undefined = $state();
+	let trackWidth = $state(0);
+	let roomFor = $state<boolean[]>([]);
+	// The names under the bar that would print over another are left off, worked out again as the bar's width changes.
+	$effect(() => {
+		if (!track || !trackWidth || marks.length === 0) return;
+		const start = track.getBoundingClientRect().left;
+		roomFor = labelsWithRoom(
+			[...track.querySelectorAll('button')].map((label, index) => {
+				const box = label.getBoundingClientRect();
+				return { left: box.left - start, right: box.right - start, yields: index === 0 && day.span[0] > 60 };
+			})
+		);
+	});
 	const headings = $derived(new Map(data.sections.map((section) => [section.turn, section])));
 	const counselHeading = (name: string) => {
 		const counsel = day.counsel.find((entry) => entry.name === name);
@@ -250,7 +265,7 @@
 			<span>Oral argument · {day.when} · {clock(day.total)}</span>
 			<span class="ap-seg" role="group" aria-label="Recording"><button type="button" aria-pressed="true">{day.source}</button></span>
 			<span class="ap-files">
-				<details class="ap-verify">
+				<details class="ap-verify" {@attach closeDetailsWhenLeft}>
 					<summary title="Verify file (SHA-256)" aria-label="Verify file"><ShieldCheck size={18} aria-hidden="true" /></summary>
 					<div class="ap-verify-menu">
 						{#each day.parts as part (part.key)}<a href={part.verify}>Verify the recording{day.parts.length > 1 ? `, part ${part.number}` : ''}</a>{/each}
@@ -279,8 +294,8 @@
 					<b style:left="{(now / day.total) * 100}%"></b>
 					<input type="range" min="0" max={day.total} step="1" value={now} aria-label="Position in the recording" aria-valuetext="{clock(now)} of {clock(day.total)}" oninput={onTrack} disabled={!ready} />
 				</div>
-				<div class="ap-marks">
-					{#each marks as mark, index (mark.t)}<button type="button" style:left="{(mark.t / day.total) * 100}%" class:last={index === marks.length - 1 && index > 0} onclick={() => seek(mark.t)}>{mark.label}</button>{/each}
+				<div class="ap-marks" bind:this={track} bind:clientWidth={trackWidth}>
+					{#each marks as mark, index (mark.t)}<button type="button" style:left="{(mark.t / day.total) * 100}%" class:last={index === marks.length - 1 && index > 0} class:crowded={roomFor[index] === false} onclick={() => seek(mark.t)}>{mark.label}</button>{/each}
 				</div>
 			</div>
 			<span class="ap-time">{clock(now)} / {clock(day.total)}</span>
@@ -619,6 +634,10 @@
 	}
 	.ap-marks button.last {
 		transform: translateX(-70%);
+	}
+	/* No room beside the name before it; it keeps its place, so its width can be measured again. */
+	.ap-marks button.crowded {
+		visibility: hidden;
 	}
 	.ap-time {
 		font-variant-numeric: tabular-nums;
@@ -1121,6 +1140,14 @@
 		}
 		.ap {
 			padding-bottom: 6rem;
+		}
+	}
+
+	/* In a short window, such as one at 400% zoom, the strip and the player would cover most of the transcript, so they scroll away with the page. */
+	@media (max-height: 30rem) {
+		.ap-player,
+		.ap-now-strip {
+			position: static;
 		}
 	}
 </style>

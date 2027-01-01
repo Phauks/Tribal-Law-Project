@@ -2,9 +2,14 @@ key: lummi-tribe-of-the-lummi-reservation-title-15-land-use-zoning-and-developme
 kind: tribal-code
 citation:
   type: legislation
-  title: 'Title 15: Land Use, Zoning and Development Code (Resolution #2015-090) 311.9KB (2015) LIBC'
+  title: Title 15, Land Use, Zoning and Development Code
   author:
   - literal: Lummi Tribe of the Lummi Reservation
+  issued:
+    date-parts:
+    - - 2015
+      - 7
+      - 7
   URL: https://www.lummi-nsn.gov/userfiles/393_Title_15__Land_Use__Zoning_and_Development_Code__Resolution__2015-090.pdf
   accessed:
     date-parts:
@@ -30,24 +35,36 @@ jurisdictions:
 - level: tribal
 topics:
 - nation-website-documents
+- land-use
+- environment
+- government-organization
+- courts
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-nation-sites
+- 2027-01-01-nation-laws-reading
 notes: 'Found on the nation''s own website: the page https://www.lummi-nsn.gov/node/Website.php?PageID=94 links
   to it as "Title 15: Land Use, Zoning and Development Code (Resolution #2015-090) 311.9KB (2015) LIBC". Generated
-  by scripts/law/nation_site_documents.py; the kind (code) and title were taken from the link and the document''s
-  opening text by script, and nobody has read the document against the record yet (Unverified).'
+  by scripts/law/nation_site_documents.py; an AI reader read the whole document, and its title, kind and date (the
+  date is the day it was last amended) were taken from the text and checked against it by script. No person has
+  checked them (Unverified). This is an older edition: the nation''s website also has one dated 2022-04-12 (lummi-tribe-of-the-lummi-reservation-2022-libc-title-15-land-use-zoning-and-development-437cfb90).'
 review:
   status: unverified
   by: scripts/law/nation_site_documents.py
   date: '2026-12-14'
   checks:
+  - check: title-page
+    result: settled
+    detail: Title, kind and date taken from the whole text by an AI reader and checked against it by script, Jan.
+      1, 2027
   - check: listing
     result: missing
-    detail: Kind and title read by script (link text or file name); the document was not read
+    detail: Kind and title read by script (link text or file name)
 archives:
 - service: wayback
   link: https://web.archive.org/web/20261216050613/https://www.lummi-nsn.gov/userfiles/393_Title_15__Land_Use__Zoning_and_Development_Code__Resolution__2015-090.pdf

@@ -43,6 +43,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- removal
+- reservations
+- appropriations
 access:
   open: true
   pull_from:
@@ -62,3 +65,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705184829/https://www.govinfo.gov/app/details/SERIALSET-01345_00_00-014-0308-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- navajo-nation

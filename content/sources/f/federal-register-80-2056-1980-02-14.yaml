@@ -1,0 +1,61 @@
+key: federal-register-80-2056-1980-02-14
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Selection, Notice for Publication, Corrections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: '9965'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 80-2056
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-02-14/pdf/FR-1980-02-14.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-02-14/pdf/FR-1980-02-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-80-4678
+- federal-register-80-4679
+- federal-register-80-4709
+file:
+  storage_key: federal-register/1980/80-2056-1980-02-14.pdf
+  checksum: 9eb1e627bdcb0c05a478b5c55b531644760f0a26286bc6750a9bf04b8a1e27d4
+  media_type: application/pdf
+  bytes: 298713
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Selection, Notice for Publication, Corrections, 45 Fed. Reg. 9965 (Feb. 14, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-14, pages 89-89 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-02-14 by script; not compared with the printed page

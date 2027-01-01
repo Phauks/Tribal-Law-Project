@@ -530,24 +530,24 @@ governing_documents:
   verification: title-only
   as_of: '1938'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
-- kind: constitution
-  title: Warm Springs Youth Council Constitution
+- kind: law-code
+  title: Code of Conduct of Warm Springs Youth Council
   link: https://warmsprings-nsn.gov/wp-content/uploads/2016/04/WS-Youth-Council-Code-of-Conduct-2015.08.11.15-ADOPTED.pdf
   source: confederated-tribes-of-the-warm-springs-reservation-of-orego-warm-springs-youth-council-constitution-fafb7267
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
-  title: Download PDF
+  title: Corporate Charter
   link: https://warmsprings-nsn.gov/wp-content/uploads/2016/02/Corporatecharter.pdf
   source: confederated-tribes-of-the-warm-springs-reservation-of-orego-download-pdf-31d49479
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Warm Springs Youth Council Code of Conduct
   link: https://warmsprings-nsn.gov/wp-content/uploads/2016/04/WS-Youth-Council-Code-of-Conduct-2015.08.11.15-ADOPTED-1.pdf
@@ -603,274 +603,275 @@ gaming:
   compacts:
   - state: OR
     status: approved
-    approved: '2024-12-13'
+    approved: '2024-12-12'
     federal_register_citation: 89 FR 101036
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2024-12-13'
     locator: result page 31 (?page=31), row 21
-    note: 'Listed as: "Confederated Tribes of the Warm Spring Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.12.13_confederated_tribes_of_the_warm_springs_reservation_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Spring Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.12.13_confederated_tribes_of_the_warm_springs_reservation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/12/13/2024-29450/indian-gaming-approval-of-the-tribal-state-class-iii-gaming-compact-amendment-between-the.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Dec. 12, 2024. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2024-12-13)'
   - state: OR
     status: approved
-    approved: '2019-04-16'
+    approved: '2019-03-13'
     federal_register_citation: 84 FR 15629
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2019-04-16'
     locator: result page 31 (?page=31), row 22
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant.2019.04.16%20Confederated%20Tribes%20Warm%20Springs%20and%20State%20of%20Oregon%20Tribal%20State%20Compact.%20Amdt%20I.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant.2019.04.16%20Confederated%20Tribes%20Warm%20Springs%20and%20State%20of%20Oregon%20Tribal%20State%20Compact.%20Amdt%20I.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2019/04/16/2019-07488/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-in-the-state-of-oregon.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 13, 2019. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2019-04-16)'
   - state: OR
     status: approved
-    approved: '1996-09-04'
+    approved: '1996-08-21'
     federal_register_citation: 61 FR 46662
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1996-09-04'
     locator: result page 31 (?page=31), row 23
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.09.04_confederated_tribes_of_the_warm_springs_reservation_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.09.04_confederated_tribes_of_the_warm_springs_reservation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/09/04/96-22439/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 21, 1996. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1996-09-04)'
   - state: OR
     status: approved
-    approved: '2003-02-27'
+    approved: '2003-02-12'
     federal_register_citation: 68 FR 9095
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2003-02-27'
     locator: result page 31 (?page=31), row 24
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.02.27%20Confederated%20Tribes%20of%20the%20Warm%20Spring%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2003/02/27/03-4655/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.02.27%20Confederated%20Tribes%20of%20the%20Warm%20Spring%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2003/02/27/03-4655/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 12, 2003. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2003-02-27)'
   - state: OR
     status: approved
-    approved: '1998-02-27'
+    approved: '1998-02-19'
     federal_register_citation: 63 FR 10035
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-02-27'
     locator: result page 31 (?page=31), row 25
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.02.27%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1998/02/27/98-5073/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.02.27%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1998/02/27/98-5073/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 19, 1998. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1998-02-27)'
   - state: OR
     status: approved
-    approved: '2002-02-19'
+    approved: '2002-02-06'
     federal_register_citation: 67 FR 7393
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2002-02-19'
     locator: result page 32 (?page=32), row 1
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.02.19%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2002/02/19/02-3859/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.02.19%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2002/02/19/02-3859/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 6, 2002. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2002-02-19)'
   - state: OR
     status: approved
-    approved: '2005-06-01'
+    approved: '2005-05-20'
     federal_register_citation: 70 FR 31499
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-06-01'
     locator: result page 32 (?page=32), row 2
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.06.01%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.06.01%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2005/06/01/05-10878/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 20, 2005. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2005-06-01)'
   - state: OR
     status: approved
-    approved: '2001-06-28'
+    approved: 2001-06
     federal_register_citation: 66 FR 34458
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2001-06-28'
     locator: result page 32 (?page=32), row 3
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.06.28%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.06.28%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2001/06/28/01-16214/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it in June 2001; the day is not readable in the document. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2001-06-28)'
   - state: OR
     status: deemed-approved
-    approved: '2011-03-01'
+    approved: '2011-01-07'
     federal_register_citation: 76 FR 11258
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2011-03-01'
     locator: result page 32 (?page=32), row 4
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Deemed Approved); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of
-      Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.03.01%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Deemed
+      Approved); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document:
+      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.03.01%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2011/03/01/2011-4522/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)), as of Jan. 7, 2011. (source
+      compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2011-03-01)'
   - state: OR
     status: approved
-    approved: '2001-04-20'
+    approved: '2001-03-16'
     federal_register_citation: 66 FR 20324
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2001-04-20'
     locator: result page 32 (?page=32), row 5
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.04.20%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2001/04/20/01-9802/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.04.20%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2001/04/20/01-9802/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 16, 2001. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2001-04-20)'
   - state: OR
     status: approved
-    approved: '1995-03-13'
+    approved: '1995-03-06'
     federal_register_citation: 60 FR 13568
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-03-13'
     locator: result page 32 (?page=32), row 6
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.03.13%20Confederated%20Tribes%20of%20Warm%20Springs%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/03/13/95-6412/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201995.03.13%20Confederated%20Tribes%20of%20Warm%20Springs%20Tribal%20State%20Gaming%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1995/03/13/95-6412/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 6, 1995. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1995-03-13)'
   - state: OR
     status: approved
-    approved: '1998-05-19'
+    approved: '1998-05-12'
     federal_register_citation: 63 FR 27585
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-05-19'
     locator: result page 32 (?page=32), row 7
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.05.19%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.05.19%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/05/19/98-13220/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 12, 1998. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1998-05-19)'
   - state: OR
     status: approved
-    approved: '1999-06-01'
     federal_register_citation: 64 FR 29333
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-06-01'
     locator: result page 32 (?page=32), row 8
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.06.01%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.06.01%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/06/01/99-13728/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1999-06-01)'
   - state: OR
     status: disapproved
-    approved: '2005-05-20'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-05-20'
     locator: result page 32 (?page=32), row 9
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Disapproved); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.05.20%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Disapproved);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.05.20%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated May 20, 2005. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2005-05-20)'
   - state: OR
     status: approved
-    approved: '2000-05-31'
+    approved: '2000-05-17'
     federal_register_citation: 65 FR 34726
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-31'
     locator: result page 32 (?page=32), row 10
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.31%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.31%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/31/00-13497/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 17, 2000. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2000-05-31)'
   - state: OR
     status: approved
-    approved: '2000-11-24'
+    approved: '2000-11-09'
     federal_register_citation: 65 FR 70609
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-11-24'
     locator: result page 32 (?page=32), row 11
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.11.24%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.11.24%20Confederated%20Tribes%20of%20the%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/11/24/00-30037/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 9, 2000. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2000-11-24)'
   - state: OR
     status: approved
-    approved: '2011-10-20'
+    approved: '2011-10-14'
     federal_register_citation: 76 FR 65208
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2011-10-20'
     locator: result page 32 (?page=32), row 12
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.10.20%20Confederated%20Tribe%20of%20the%20%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.10.20%20Confederated%20Tribe%20of%20the%20%20Warm%20Springs%20Reservation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2011/10/20/2011-27233/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 14, 2011. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-2011-10-20)'
   - state: OR
     status: approved
-    approved: '1996-02-06'
+    approved: '1996-01-26'
     federal_register_citation: 61 FR 4478
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1996-02-06'
     locator: result page 32 (?page=32), row 13
-    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201996.02.06%20Confederated%20Tribes%20of%20Warm%20Springs%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Confederated Tribes of the Warm Springs Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Confederated Tribes of the Warm Springs Reservation of Oregon". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201996.02.06%20Confederated%20Tribes%20of%20Warm%20Springs%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/02/06/96-2447/indian-gaming-oregon.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Jan. 26, 1996. (source compact-or-confederated-tribes-of-the-warm-springs-reservation-of-oregon-1996-02-06)'
   - state: OR
     status: approved
+    approved: '2011-10-14'
     dispute_resolution_summary: Either party may serve written notice of non-compliance and the parties
       meet within 30 calendar days; either party may sue in the United States District Court for the District
       of Oregon (or a state court if the federal court declines jurisdiction) with no 90-day waiting period

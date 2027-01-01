@@ -343,44 +343,46 @@ gaming:
   compacts:
   - state: CA
     status: disapproved
-    approved: '2011-02-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2011-02-25'
     locator: result page 9 (?page=9), row 23
-    note: 'Listed as: "Pinoleville Pomo Nation Tribal State Gaming Compact" (Disapproved); list''s Tribe
-      column: "Pinoleville Pomo Nation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2011.02.25_pinoleville_pomo_nation_tribal_state_gaming_compact_disapproval_letter_0.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Pinoleville Pomo Nation Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
+      "Pinoleville Pomo Nation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2011.02.25_pinoleville_pomo_nation_tribal_state_gaming_compact_disapproval_letter_0.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Feb. 25, 2011. (source compact-ca-pinoleville-pomo-nation-2011-02-25)'
   - state: CA
     status: deemed-approved
-    approved: '2026-01-26'
     federal_register_citation: 91 FR 3214
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2026-01-26'
     locator: result page 9 (?page=9), row 24
-    note: 'Listed as: "Pinoleville Pomo Nation Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Pinoleville Pomo Nation, California". Document: https://www.bia.gov/sites/default/files/media_document/pinoleville_pomo_nation_tribal_state_compact_amendment.pdf.
+    note: 'Listed as: "Pinoleville Pomo Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Pinoleville Pomo Nation, California". Document: https://www.bia.gov/sites/default/files/media_document/pinoleville_pomo_nation_tribal_state_compact_amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2026/01/26/2026-01395/indian-gaming-approval-by-operation-of-law-of-the-first-amendment-to-the-tribal-state-compact?utm_campaign=subscription+mailing+list&amp;utm_medium=email&amp;utm_source=federalregister.gov.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Jan. 21, 2026. (source compact-ca-pinoleville-pomo-nation-2026-01-26)'
   - state: CA
     status: deemed-approved
-    approved: '2012-02-03'
     federal_register_citation: 77 FR 5566
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2012-02-03'
     locator: result page 9 (?page=9), row 25
-    note: 'Listed as: "Pinoleville Pomo Nation Tribal-State Compact" (Deemed Approved); list''s Tribe
-      column: "Pinoleville Pomo Nation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.02.03_pinoleville_pomo_nation_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Pinoleville Pomo Nation Tribal-State Compact" (Deemed Approved); list''s Tribe column:
+      "Pinoleville Pomo Nation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.02.03_pinoleville_pomo_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2012/02/03/2012-2441/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Feb. 9, 2012. (source compact-ca-pinoleville-pomo-nation-2012-02-03)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days

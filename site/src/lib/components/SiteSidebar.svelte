@@ -95,8 +95,11 @@
 	const outlineOfHeadings = $derived(outlineItems.every((item) => item.link.startsWith('#')));
 	const outlineLabel = $derived(outlineOfHeadings ? 'On This Page' : 'Contents');
 
+	// ---- A page's own tools, such as the search page's filters (src/lib/sidebar-tools.svelte.ts) ----
+	const tools = $derived(sidebarTools.current);
+
 	// Whether the wide column has anything to show. The home page never has a column.
-	const columnEmpty = $derived(path === '/' || !(family || outlineItems.length > 0 || followedPage || editing?.work));
+	const columnEmpty = $derived(path === '/' || !(family || outlineItems.length > 0 || followedPage || editing?.work || tools));
 
 	// What the phone strip names beside "Menu".
 	const localTitle = $derived(
@@ -105,6 +108,17 @@
 			publishedOutline?.title ??
 			(path === '/' ? 'Home' : (pageTitle ?? ''))
 	);
+
+	// On a phone the strip also names the section being read, once the reader is into the page (design/visitor-review, long-page-new-phone.png).
+	let scrolledInto = $state(false);
+	const labelOf = (items: OutlineItem[], id: string): string | undefined => {
+		for (const item of items) {
+			const label = item.link === `#${id}` ? item.label : labelOf(item.children ?? [], id);
+			if (label) return label;
+		}
+		return undefined;
+	};
+	const sectionRead = $derived(scrolledInto && sidebar.activeHeading ? labelOf(outlineItems, sidebar.activeHeading) : undefined);
 
 	// ---- The headings ----
 	function isCurrentHeading(_item: OutlineItem): boolean {
@@ -224,9 +238,6 @@
 		});
 	});
 
-	// ---- A page's own tools, such as the search page's filters (src/lib/sidebar-tools.svelte.ts) ----
-	const tools = $derived(sidebarTools.current);
-
 	// ---- The phone sheets ----
 	let menuSheet: HTMLDetailsElement | undefined = $state();
 	let localSheet: HTMLDetailsElement | undefined = $state();
@@ -336,6 +347,7 @@
 </div>
 
 <svelte:window
+	onscroll={() => (scrolledInto = window.scrollY > 200)}
 	onkeydown={(event) => {
 		toggleFromKey(event);
 		closeOnEscape(event);
@@ -365,7 +377,11 @@
 	{#if family || outlineItems.length > 0}
 		<details class="sheet local-sheet" bind:this={localSheet} ontoggle={() => opened(localSheet)}>
 			<summary>
-				<span class="sheet-word where">{localTitle}</span>
+				{#if sectionRead && sectionRead !== localTitle}
+					<span class="sheet-word where"><span class="where-page">{localTitle}</span><span class="visually-hidden">, </span><span class="where-section">{sectionRead}</span></span>
+				{:else}
+					<span class="sheet-word where">{localTitle}</span>
+				{/if}
 				<ChevronDown size={20} aria-hidden="true" class="when-shut" />
 				<X size={24} aria-hidden="true" class="when-open" />
 				<span class="visually-hidden when-open">Close</span>
@@ -673,6 +689,20 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	/* The page above, small, and the section being read under it, in the strip's own height. */
+	.where-page,
+	.where-section {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		line-height: 1.25;
+	}
+
+	.where-page {
+		font-size: 0.75rem;
+		font-weight: var(--font-weight-regular);
 	}
 
 	.where.plain {

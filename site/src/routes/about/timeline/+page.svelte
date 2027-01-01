@@ -22,6 +22,7 @@
 
 <svelte:head>
 	<title>{data.title} · Tribal Law Project</title>
+	<meta name="description" content="Where the model code stands on the way to public review, step by step." />
 </svelte:head>
 
 <div class="timeline-page">
@@ -78,7 +79,6 @@
 					{/if}
 					<p class="meta">
 						<span class="visually-hidden">Step {index + 1}</span>
-						{#if step.gate}<span class="gate">{step.gate}</span>{/if}
 						<span class="status">{step.statusLabel}</span>
 					</p>
 					<h2>{step.title}</h2>
@@ -290,7 +290,6 @@
 		font-size: var(--font-size-small);
 	}
 
-	.gate,
 	.status {
 		border-radius: 999px;
 		padding: 0 var(--space-2);
@@ -310,11 +309,6 @@
 		color: var(--color-link);
 	}
 
-	.gate {
-		border-style: dashed;
-		color: var(--color-ink-muted);
-	}
-
 	.card h2 {
 		margin: var(--space-1) 0 0;
 		font-size: var(--font-size-heading-3);
@@ -330,7 +324,7 @@
 		margin: var(--space-2) 0;
 	}
 
-	/* The checks inside a gate. */
+	/* A step's checks. */
 	.checks {
 		margin-top: var(--space-3);
 	}

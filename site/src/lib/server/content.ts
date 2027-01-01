@@ -18,6 +18,7 @@ import { imageMayBeShown, type OfficialImageRecord, type ServableImage } from '.
 import { parseCsv } from '../csv.ts';
 import { readCaptureIndex } from './capture-index.ts';
 import { copiesByLink, copyPreference, isOfficeFile, linkForMatching, servedMediaTypes, type OfficeOriginal, type PublicCopy } from '../public-copies.ts';
+import { copyTitle } from '../readable-file-names.ts';
 import type { RecordBox } from '../essays/record-boxes.ts';
 import { applyRecordText, type RecordTextWords } from '../record-text.ts';
 
@@ -683,7 +684,7 @@ function indexedCopies(): PublicCopy[] {
 				bytes: Number(row.bytes),
 				links: row.link.split(/\s+/).filter((link) => linkForMatching(link)),
 				captured: row.captured.slice(0, 10),
-				title: row.title || row.key,
+				title: copyTitle(row.title, row.key, row.link.split(/\s+/)),
 				topic: row.topic || row.key.split('/')[0],
 				nations: row.nations.split(';').filter(Boolean),
 				rights: row.rights,
@@ -733,7 +734,7 @@ const opinionTopics = new Set(['state-court-opinions', 'caselaw-access-project',
 export function copyMoves(): Record<string, string> {
 	const rows = captureIndexRows();
 	if (!rows.length) return {};
-	const served = copiesByLink(withoutSharedStatuteLinks(publicCopies()));
+	const served = copiesByLink(withoutSharedLinks(publicCopies()));
 	const moves: Record<string, string> = {};
 	for (const row of rows) {
 		if (row.media_type !== 'text/html' || row.derived_from || opinionTopics.has(row.topic)) continue;
@@ -886,7 +887,7 @@ export function publicCopyFor(link: string | undefined): PublicCopy | undefined 
 	if (!matching) return undefined;
 	// Matched before withheld copies are taken out, so a page that cites no
 	// copy never has to read every nation record to find that out.
-	publicCopyLinks ??= copiesByLink(withoutSharedStatuteLinks(indexedCopies()));
+	publicCopyLinks ??= copiesByLink(withoutSharedLinks(indexedCopies()));
 	const copy = publicCopyLinks.get(matching);
 	return copy && !isWithheld(copy) ? copy : undefined;
 }
@@ -894,22 +895,48 @@ export function publicCopyFor(link: string | undefined): PublicCopy | undefined 
 /** The folder of the bucket that holds the stored texts of state statutes, one per record (scripts/law/state_statutes/texts.py). */
 const statuteTexts = 'state-statutes';
 
+/** The topics whose files can share one address with other documents: state statutes, and Federal Register notices cut from one day's issue. */
+const sharedAddressTopics = new Set([statuteTexts, 'federal-register']);
+
+let sharedLinkCache: Set<string> | undefined;
+
 /**
- * The copies, with each state statute text's links taken off where another
- * stored statute text has the same address. Many sections of a state's code
- * are linked at one page, such as an Oregon chapter page or a Colorado
- * title's PDF, or at one page with a different anchor for each, such as
- * Alaska's statutes page; a link to that page is not any one section's text,
- * so each section's record finds its text by its key instead
- * (storedStatuteText).
+ * The addresses that more than one stored document of sharedAddressTopics has.
+ * Withheld files count too, so a record whose own file is withheld never opens
+ * the one file still served from the same address.
  */
-function withoutSharedStatuteLinks(copies: PublicCopy[]): PublicCopy[] {
-	const claims = new Map<string, number>();
-	const isStatuteText = (copy: PublicCopy) => copy.topic === statuteTexts;
-	for (const copy of copies.filter(isStatuteText)) {
-		for (const link of new Set(copy.links.map(linkForMatching))) if (link) claims.set(link, (claims.get(link) ?? 0) + 1);
+function sharedLinks(): Set<string> {
+	if (!sharedLinkCache) {
+		const documentAt = new Map<string, string>();
+		sharedLinkCache = new Set();
+		for (const row of captureIndexRows()) {
+			if (!sharedAddressTopics.has(row.topic)) continue;
+			// A scan and the text taken from it are one document.
+			const document = row.derived_from || row.key;
+			for (const link of row.link.split(/\s+/).map(linkForMatching)) {
+				if (!link) continue;
+				if ((documentAt.get(link) ?? document) !== document) sharedLinkCache.add(link);
+				documentAt.set(link, document);
+			}
+		}
 	}
-	return copies.map((copy) => (isStatuteText(copy) ? { ...copy, links: copy.links.filter((link) => claims.get(linkForMatching(link) ?? '') === 1) } : copy));
+	return sharedLinkCache;
+}
+
+/**
+ * The copies, with each state statute text's and Federal Register notice's
+ * links taken off where another stored document of its kind has the same
+ * address. Many sections of a state's code are linked at one page, such as an
+ * Oregon chapter page or a Colorado title's PDF, or at one page with a
+ * different anchor for each, such as Alaska's statutes page; and every notice
+ * cut from one Federal Register issue is linked at the whole issue. A link to
+ * that page is not any one document's text, so each record finds its own by
+ * its key (storedStatuteText) or its file's SHA-256 (publicCopyWithDigest)
+ * instead.
+ */
+function withoutSharedLinks(copies: PublicCopy[]): PublicCopy[] {
+	const shared = sharedLinks();
+	return copies.map((copy) => (sharedAddressTopics.has(copy.topic) ? { ...copy, links: copy.links.filter((link) => !shared.has(linkForMatching(link) ?? '')) } : copy));
 }
 
 let statuteTextsByRecord: Map<string, PublicCopy> | undefined;

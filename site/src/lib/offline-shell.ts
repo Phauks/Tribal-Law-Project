@@ -8,21 +8,25 @@
 export const offlinePage = '/offline';
 
 /**
- * Pages saved on install. The search page and its index are kept too, so the masthead's search box works offline, and so is the Starred page, since stars and notes live on the device.
+ * Pages saved on install. The search page is kept too, and so is the Starred page, since stars and notes live on the device.
  */
 export const corePages = ['/', '/glossary', '/changelog', '/search', '/starred', '/starred/shared', offlinePage];
+
+/**
+ * The search index: 3.5 MB to download and more than 25 MB once saved, so a first visit does not fetch it. It is saved the first time the reader searches, or when the reader saves pages to read offline, and search then works offline.
+ */
+export const searchIndexFile = '/search/index.json';
 
 /** Each core page and its page data. */
 export const corePageFiles = corePages.flatMap((page) => [page, page === '/' ? '/__data.json' : `${page}/__data.json`]);
 
-/** Built files saved on install when the build has them: the core pages, the data the masthead and search read, and OpenDyslexic's small style sheet, so a reader who picked that font keeps it offline after an update (src/lib/reading-settings.ts). */
+/** Built files saved on install when the build has them: the core pages, the smaller data the masthead and search read, and OpenDyslexic's small style sheet, so a reader who picked that font keeps it offline after an update (src/lib/reading-settings.ts). */
 export const installCandidates = [
 	'/manifest.webmanifest',
 	'/icon.svg',
 	'/opendyslexic.css',
 	'/glossary/terms.json',
 	'/nations/previews.json',
-	'/search/index.json',
 	'/search/records.json',
 	...corePageFiles
 ];

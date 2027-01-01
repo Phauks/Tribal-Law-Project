@@ -2,13 +2,13 @@ key: federal-register-66-5768
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ALASKA Withdrawal of Land for the Bureau of Indian Affairs for School Purposes; Revocation of Prior Withdrawals Wholly or in Part
+  title: Withdrawal of Land for the Bureau of Indian Affairs for School Purposes; Revocation of Prior Withdrawals
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '31'
   page: '7567'
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior
   number: FR Doc. 66-5768
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1966-05-26/pdf/FR-1966-05-26.pdf
@@ -36,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- native-village-of-afognak
+- native-village-of-savoonga
+topics:
+- land-withdrawals
+- education
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ALASKA Withdrawal of Land for the Bureau of Indian Affairs for School Purposes; Revocation of Prior Withdrawals Wholly or in Part, 31 Fed. Reg. 7567 (May 26, 1966). Cut from the day''s issue on GovInfo (FR-1966-05-26, pages 21-21 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Withdrawal of Land for the Bureau of Indian Affairs for School Purposes; Revocation of Prior Withdrawals, 31 Fed. Reg. 7567 (May 26, 1966). Cut from the day''s issue on GovInfo (FR-1966-05-26, pages 21-21 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -36,6 +36,7 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- grazing-and-leasing
 access:
   open: true
   pull_from:
@@ -56,3 +57,9 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/4694-Senate_48_2_Miscellaneous_5_Pt1_Serial_2265.PDF
+  captured: '2026-12-14'

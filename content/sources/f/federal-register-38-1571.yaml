@@ -1,0 +1,60 @@
+key: federal-register-38-1571
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Modification of Regulations Governing Loans to Indian Chartered Corporations, Title to Property, Security, and Bills of Sale
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '3'
+  page: '1321'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 38-1571
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1938-06-07/pdf/FR-1938-06-07.pdf
+  issued:
+    date-parts:
+    - - 1938
+      - 6
+      - 7
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1938-06-07/pdf/FR-1938-06-07.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-38-1572
+- federal-register-38-1575
+- federal-register-38-1577
+- federal-register-38-1578
+file:
+  storage_key: federal-register/1938/38-1571.pdf
+  checksum: 4875c1273a7ab1de1ce391c5b859ba5d9aa7406bdfa387ebd68a9913c7e9eebf
+  media_type: application/pdf
+  bytes: 201847
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- business-and-loans
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Modification of Regulations Governing Loans to Indian Chartered Corporations, Title to Property, Security, and Bills of Sale, 3 Fed. Reg. 1321 (June 7, 1938). Cut from the day''s issue on GovInfo (FR-1938-06-07, pages 31-31 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1938-06-07 by script; not compared with the printed page

@@ -1,0 +1,57 @@
+key: federal-register-74-6548
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Marine Mammal Permit, Notice of Receipt of Application and Notice of Public Hearing
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: '10635'
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
+  number: FR Doc. 74-6548
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-03-21/pdf/FR-1974-03-21.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 3
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-03-21/pdf/FR-1974-03-21.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-74-6238
+file:
+  storage_key: federal-register/1974/74-6548.pdf
+  checksum: 44c93c8bc79655fe14d6d55acbf60d0a8fa14fa1201985a01a81b2f050d4c13e
+  media_type: application/pdf
+  bytes: 304824
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- hunting-and-wildlife
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Marine Mammal Permit, Notice of Receipt of Application and Notice of Public Hearing, 39 Fed. Reg. 10,635 (Mar. 21, 1974). Cut from the day''s issue on GovInfo (FR-1974-03-21, pages 89-89 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-03-21 by script; not compared with the printed page

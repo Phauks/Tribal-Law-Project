@@ -36,6 +36,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- war-and-military
+- appropriations
 access:
   open: true
   pull_from:
@@ -56,3 +58,12 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- treaties
+- government
+tribes:
+- comanche-nation
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1283-Senate_26_1_Document_451_Serial_360.PDF
+  captured: '2026-12-14'

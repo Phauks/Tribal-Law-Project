@@ -1,0 +1,63 @@
+key: federal-register-92-25158
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Withdrawal of Public Land for Anaktuvuk Pass Village Selection; Alaska
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: '47410'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 92-25158
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-10-16/pdf/FR-1992-10-16.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 10
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-10-16/pdf/FR-1992-10-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-24788
+- federal-register-92-25071
+file:
+  storage_key: federal-register/1992/92-25158.pdf
+  checksum: 795cf52841b61d27967af180d501d00c7d79220dd06e6eaf358a98ee30baeb41
+  media_type: application/pdf
+  bytes: 1101089
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- village-of-anaktuvuk-pass
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Withdrawal of Public Land for Anaktuvuk Pass Village Selection; Alaska, 57 Fed. Reg. 47,410 (Oct. 16, 1992). Cut from the day''s issue on GovInfo (FR-1992-10-16, pages 22-22 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-10-16 by script; not compared with the printed page

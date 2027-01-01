@@ -2,11 +2,13 @@ key: federal-register-55-2719
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FUNCTIONS RELATING TO LANDS AND . MINERALS Sec . 2.11 Tax exemption certificates
+  title: Area Director Redelegation of Authority over Leases, Permits, and Credit Matters
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
   page: 2091-2092
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 55-2719
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1955-04-02/pdf/FR-1955-04-02.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-sales-and-leases
+- health
+- agency-organization
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FUNCTIONS RELATING TO LANDS AND . MINERALS Sec . 2.11 Tax exemption certificates, 20 Fed. Reg. 2091 (Apr. 2, 1955). Cut from the day''s issue on GovInfo (FR-1955-04-02, pages 17-18 of the scan), kept because it is about Indians or tribes (heading: approval o f leases and permits o f tribal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Area Director Redelegation of Authority over Leases, Permits, and Credit Matters, 20 Fed. Reg. 2091 (Apr. 2, 1955). Cut from the day''s issue on GovInfo (FR-1955-04-02, pages 17-18 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

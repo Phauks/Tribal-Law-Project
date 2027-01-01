@@ -19,12 +19,20 @@ the R2 bucket and the project's private files, never in git.
             caption, lift the privacy hold, and record the opinion in
             research/tribal-court-opinions/redacted.csv. Also uploads the names
             map to the bucket's private key.
+    served  Rebuild the opinions that are already shown, and keep each page whose
+            words change: one that cites a redacted opinion by its parties' names,
+            or whose entry in the names map was corrected. Writes the new pages and
+            the changed words to a private folder. With --index, records them in the
+            capture index, opinions.csv and redacted.csv. The website serves a page
+            only when the bucket agrees with the index, so upload them as the site
+            deploys: relink_copies.py file --out FOLDER --upload.
 
 Run from the repository root, for example:
 
     python3 scripts/caselaw/redact_opinions.py merge --found FOLDER --map MAP.json [--fixes FIXES.json]
     python3 scripts/caselaw/redact_opinions.py check --map MAP.json --cache ~/caselaw-cache --report REPORT.json
     python3 scripts/caselaw/redact_opinions.py file --map MAP.json --cache ~/caselaw-cache --report REPORT.json [--keys K ...]
+    python3 scripts/caselaw/redact_opinions.py served --map MAP.json --cache ~/caselaw-cache --out FOLDER [--index]
 
 A nation's own restriction (Show, Cite only, Hide) is applied on top by the
 website and the stricter rule wins; filing a redacted page never loosens it.
@@ -33,11 +41,14 @@ website and the stricter rule wins; filing a redacted page never loosens it.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures as cf
 import csv
 import datetime
+import difflib
 import functools
 import hashlib
 import json
+import multiprocessing
 import re
 import sys
 import zipfile
@@ -45,8 +56,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from caselaw_sources import cap_case_link, cap_volume_zip  # noqa: E402
+from copy_links import CitationLinks  # noqa: E402
 from cited_captions import CitedCaptions, cited_case  # noqa: E402
-from redaction import NAMES_MAP_KEY, Redactor, leftovers, name_words, normalize, remaining_words, unlisted_words, visible_text  # noqa: E402
+from redaction import NAMES_MAP_KEY, Redactor, broken_markup, leftovers, name_words, normalize, remaining_words, unlisted_words, visible_text  # noqa: E402
 import tribal_court_opinions as opinions_script  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +68,7 @@ REDACTED = ROOT / "research" / "tribal-court-opinions" / "redacted.csv"
 REDACTED_FIELDS = ["key", "case_id", "status", "replaced", "checked"]
 HOLD_RIGHTS = opinions_script.HOLD_RIGHTS
 ORIGINALS_PREFIX = "private/redaction/originals/"
+SETTINGS: tuple = ()  # the names map, links, cited captions and volume folder, for the worker processes
 
 
 def held_keys() -> list[str]:
@@ -152,46 +165,80 @@ def suspects(text: str, entry: dict) -> list[str]:
 ADJACENT = re.compile(r"(?:\b[A-Z][a-z]{2,}\s+\[[^\]]+\]|\[[^\]]+\]\s+[A-Z][a-z]{2,}\b)")
 
 
+def built_page(key: str) -> tuple[dict, str, Redactor, bytes]:
+    """One opinion's page as the site would show it, with its case, case.law link and redactor."""
+    names, links, cited, cache = SETTINGS
+    entry = names.get(key, {"people": [], "keep": [], "details": []})
+    case, fragment, link = opinion_source(key, cache)
+    redactor = Redactor(entry)
+    return case, link, redactor, opinions_script.opinion_page(case, fragment, key, link, redactor, links, cited)
+
+
+def in_parallel(work, items: list, names: dict, cache: str, lifted: set[str]) -> list:
+    """work for each item, in one process for each core; the processes start with a copy of SETTINGS."""
+    global SETTINGS  # noqa: PLW0603
+    SETTINGS = (names, CitationLinks(lifted=lifted), cited_captions(names, Path(cache)), Path(cache))
+    with cf.ProcessPoolExecutor(mp_context=multiprocessing.get_context("fork")) as pool:
+        return list(pool.map(work, items, chunksize=8))
+
+
+def page_problems(page: str, entry: dict) -> list[str]:
+    return leftovers(visible_text(page), entry) + (["broken markup"] if broken_markup(page) else [])
+
+
+def checked_page(key: str) -> tuple[str, dict, bytes]:
+    names, _, cited, cache = SETTINGS
+    entry = names[key]
+    case, _, redactor, data = built_page(key)
+    page = data.decode("utf-8")
+    text = visible_text(page)
+    problems = page_problems(page, entry)
+    return key, {
+        "status": "pass" if not problems else "fail",
+        "problems": problems,
+        "replaced": redactor.count,
+        "people": len(entry.get("people", [])),
+        "unlisted": unlisted_words(text, entry),
+        "remaining": remaining_words(page, entry),
+        "cited": cited.rewrite(redactor.html(opinion_source(key, cache)[1], links=True), key)[1:],
+        # A bracket next to a capitalized word can mean a first name of someone who keeps their name was replaced.
+        "adjacent": sorted({m.group(0) for m in ADJACENT.finditer(text)})[:40],
+        "skipped": sorted(set(redactor.skipped))[:40],
+        "suspects": suspects(text, entry)[:40],
+        "caption": Redactor(entry).caption(case.get("name_abbreviation") or case.get("name") or "", case.get("name") or ""),
+    }, data
+
+
 def check(args) -> None:
     names = json.loads(Path(args.map).read_text(encoding="utf-8"))
-    report = {}
-    passed = 0
-    cited = cited_captions(names, Path(args.cache))
-    for key in held_keys():
-        entry = names.get(key)
-        if entry is None:
-            report[key] = {"status": "not in map"}
-            continue
-        case, fragment, link = opinion_source(key, Path(args.cache))
-        redactor = Redactor(entry)
-        page = opinions_script.opinion_page(case, fragment, key, link, redactor, cited=cited).decode("utf-8")
-        text = visible_text(page)
-        problems = leftovers(text, entry)
-        # A bracket next to a capitalized word can mean a first name of someone who keeps their name was replaced.
-        adjacent = sorted({m.group(0) for m in ADJACENT.finditer(text)})
-        report[key] = {
-            "status": "pass" if not problems else "fail",
-            "problems": problems,
-            "replaced": redactor.count,
-            "people": len(entry.get("people", [])),
-            "unlisted": unlisted_words(text, entry),
-            "remaining": remaining_words(page, entry),
-            "cited": cited.rewrite(redactor.html(fragment, links=True), key)[1:],
-            "adjacent": adjacent[:40],
-            "skipped": sorted(set(redactor.skipped))[:40],
-            "suspects": suspects(text, entry)[:40],
-            "caption": Redactor(entry).caption(case.get("name_abbreviation") or case.get("name") or "", case.get("name") or ""),
-        }
-        passed += not problems
+    held = held_keys()
+    known = [key for key in held if key in names]
+    report = {key: {"status": "not in map"} for key in held if key not in names}
+    for key, entry, data in in_parallel(checked_page, known, names, args.cache, set(known)):
+        report[key] = entry
         if args.pages:
             out = Path(args.pages) / (key.replace("/", "__"))
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(page, encoding="utf-8")
+            out.write_bytes(data)
     Path(args.report).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{passed} of {len(report)} pass", file=sys.stderr)
+    print(f"{sum(entry['status'] == 'pass' for entry in report.values())} of {len(report)} pass", file=sys.stderr)
 
 
 # ------------------------------------------------------------------ file
+
+def filed_page(key: str) -> tuple[str, dict, str, str, bytes]:
+    case, link, _, data = built_page(key)
+    return key, case, link, Redactor(SETTINGS[0][key]).caption(case.get("name_abbreviation") or case.get("name") or "", case.get("name") or ""), data
+
+
+def keep_original(filer, key: str) -> None:
+    """A redacted page replaces the original under the same key, so the original is first kept under a private key that the site never serves."""
+    original = ORIGINALS_PREFIX + key
+    try:
+        filer.s3.head_object(Bucket=filer.bucket, Key=original)
+    except filer.s3.exceptions.ClientError:
+        filer.s3.copy_object(Bucket=filer.bucket, Key=original, CopySource={"Bucket": filer.bucket, "Key": key})
+
 
 def file(args) -> None:
     names = json.loads(Path(args.map).read_text(encoding="utf-8"))
@@ -209,58 +256,117 @@ def file(args) -> None:
         with REDACTED.open(encoding="utf-8", newline="") as handle:
             done = {row["key"]: row for row in csv.DictReader(handle)}
     today = datetime.date.today().isoformat()
-    cited = cited_captions(names, Path(args.cache))
-    filed = 0
-    for key in held_keys():
-        if wanted is not None and key not in wanted:
-            continue
-        if report.get(key, {}).get("status") != "pass":
-            continue
-        entry = names[key]
-        case, fragment, link = opinion_source(key, Path(args.cache))
-        redactor = Redactor(entry)
-        data = opinions_script.opinion_page(case, fragment, key, link, redactor, cited=cited)
-        redacted = b'<p class="notice">' in data
-        problems = leftovers(visible_text(data.decode("utf-8")), entry)
-        if problems:  # checked again on the exact bytes that are filed
+    passing = [key for key in held_keys() if (wanted is None or key in wanted) and report.get(key, {}).get("status") == "pass"]
+    built = in_parallel(filed_page, passing, names, args.cache, set(passing))
+
+    def store(page: tuple[str, dict, str, str, bytes]) -> bool:
+        key, case, link, caption, data = page
+        if page_problems(data.decode("utf-8"), names[key]):  # checked again on the exact bytes that are filed
             print(f"not filed, still fails: {key}", file=sys.stderr)
-            continue
-        citations = [c["cite"] for c in case.get("citations", [])]
-        court = case["court"]["name"]
-        caption = Redactor(entry).caption(case.get("name_abbreviation") or case.get("name") or "", case.get("name") or "")
+            return False
+        redacted = b'<p class="notice">' in data
         row = by_key[key]
-        title = f"{caption}, {citations[0] if citations else ''} ({court}, {case.get('decision_date', '')[:4]})"
-        # The redacted page replaces the original under the same key, so the
-        # original is first kept under a private key that the site never serves.
-        original = ORIGINALS_PREFIX + key
-        try:
-            filer.s3.head_object(Bucket=filer.bucket, Key=original)
-        except filer.s3.exceptions.ClientError:
-            filer.s3.copy_object(Bucket=filer.bucket, Key=original, CopySource={"Bucket": filer.bucket, "Key": key})
+        row["name"] = caption
+        keep_original(filer, key)
         # The filer copies the override's hold into the row; the hold is lifted first.
         overrides.pop(key, None)
         filer.overrides.pop(key, None)
-        filer.file(key, data, {"topic": opinions_script.CAPTURE_TOPIC, "title": title[:300], "nations": row["nations"].replace("; ", ";"),
+        filer.file(key, data, {"topic": opinions_script.CAPTURE_TOPIC, "title": opinions_script.capture_title(row), "nations": row["nations"].replace("; ", ";"),
                                "link": "" if redacted else link,
                                "catalog": f"research/tribal-court-opinions/opinions.csv#{case['id']}",
                                "rights": opinions_script.OPINION_RIGHTS, "redistribution": "yes"})
-        row["name"] = caption
+        # A page that is the same as before is not filed again, so its hold is lifted in the index here.
+        filer.by_key[key].update(rights=opinions_script.OPINION_RIGHTS, redistribution="yes")
         # A page with names replaced has no link to the original (decision record 0057); a hold cleared the others'.
         row["link"] = "" if redacted else link
         done[key] = {"key": key, "case_id": str(case["id"]), "status": "redacted" if redacted else "nothing to replace",
-                     "replaced": str(redactor.count), "checked": today}
-        filed += 1
+                     "replaced": str(report[key]["replaced"]), "checked": today}
+        return True
+
+    with cf.ThreadPoolExecutor(16) as pool:
+        filed = sum(pool.map(store, built))
+    filer.added = max(filer.added, filed)
     filer.close()
     OVERRIDES.write_text(json.dumps(overrides, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    with OPINIONS.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=opinions_script.OPINION_FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(opinion_rows)
-    with REDACTED.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=REDACTED_FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(sorted(done.values(), key=lambda r: r["key"]))
+    write_opinions(opinion_rows, done)
     print(f"filed {filed} redacted opinions", file=sys.stderr)
+
+
+# ------------------------------------------------------------------ served
+
+def served_page(work: tuple[str, bytes]) -> tuple[str, dict | None]:
+    """One opinion as it would be built now, or None when its words are the same as the page now shown."""
+    from relink_copies import words  # noqa: PLC0415
+    key, page = work
+    names = SETTINGS[0]
+    entry = names.get(key, {"people": [], "keep": [], "details": []})
+    case, link, redactor, data = built_page(key)
+    text = data.decode("utf-8")
+    before, after = words(page.decode("utf-8")), words(text)
+    if before == after:
+        return key, None
+    steps = difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes()
+    return key, {
+        "data": data, "link": link, "replaced": redactor.count, "case_id": str(case["id"]),
+        "problems": page_problems(text, entry),
+        "name": Redactor(entry).caption(case.get("name_abbreviation") or case.get("name") or "", case.get("name") or "") if key in names else None,
+        "changes": [[" ".join(before[max(0, a - 6):b + 4]), " ".join(after[max(0, c - 6):d + 4])] for step, a, b, c, d in steps if step != "equal"],
+    }
+
+
+def served(args) -> None:
+    names = json.loads(Path(args.map).read_text(encoding="utf-8"))
+    out = Path(args.out)
+    filer = opinions_script.CaptureFiler()
+    with OPINIONS.open(encoding="utf-8", newline="") as handle:
+        opinion_rows = list(csv.DictReader(handle))
+    with REDACTED.open(encoding="utf-8", newline="") as handle:
+        done = {row["key"]: row for row in csv.DictReader(handle)}
+    today = datetime.date.today().isoformat()
+    shown = {row["copy_key"]: row for row in opinion_rows if filer.by_key.get(row["copy_key"], {}).get("redistribution") == "yes"}
+    with cf.ThreadPoolExecutor(16) as pool:
+        pages = list(pool.map(lambda key: (key, filer.s3.get_object(Bucket=filer.bucket, Key=key)["Body"].read()), shown))
+    built = {key: page for key, page in in_parallel(served_page, pages, names, args.cache, set()) if page is not None}
+    failing = [key for key, page in built.items() if page["problems"]]
+    report, changes = {}, {}
+    for key, page in built.items():
+        if key in failing:
+            continue
+        data = page["data"]
+        changes[key] = page["changes"]
+        report[key] = {"status": "changed", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        path = out / "pages" / key
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        if not args.index:
+            continue
+        keep_original(filer, key)
+        redacted = b'<p class="notice">' in data
+        row, index_row = shown[key], filer.by_key[key]
+        if page["name"] is not None:
+            row["name"] = page["name"]
+            index_row["title"] = opinions_script.capture_title(row)
+        row["link"] = index_row["link"] = "" if redacted else page["link"]
+        index_row.update(bytes=len(data), sha256=report[key]["sha256"], captured=today,
+                         obtained=f"built from the Caselaw Access Project's files, {today}")
+        done[key] = {"key": key, "case_id": page["case_id"], "status": "redacted" if redacted else "nothing to replace",
+                     "replaced": str(page["replaced"]), "checked": today}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.json").write_text(json.dumps({"pages": report}, indent=1) + "\n", encoding="utf-8")
+    (out / "changes.json").write_text(json.dumps(changes, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.index:
+        filer.mirror.write_index(filer.rows)
+        write_opinions(opinion_rows, done)
+    print(f"{len(report)} served opinions change; {len(failing)} fail the check and stay as they are: {' '.join(failing)}", file=sys.stderr)
+
+
+def write_opinions(opinion_rows: list[dict], done: dict[str, dict]) -> None:
+    for path, fields, rows in ((OPINIONS, opinions_script.OPINION_FIELDS, opinion_rows),
+                               (REDACTED, REDACTED_FIELDS, sorted(done.values(), key=lambda r: r["key"]))):
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
 
 
 def main() -> int:
@@ -281,8 +387,13 @@ def main() -> int:
     f.add_argument("--cache", required=True)
     f.add_argument("--report", required=True)
     f.add_argument("--keys", nargs="*", help="only these copy keys")
+    v = sub.add_parser("served")
+    v.add_argument("--map", required=True)
+    v.add_argument("--cache", required=True)
+    v.add_argument("--out", required=True, help="private folder for the new pages and the words that change")
+    v.add_argument("--index", action="store_true", help="record the new pages in the capture index, opinions.csv and redacted.csv")
     args = parser.parse_args()
-    {"merge": merge, "check": check, "file": file}[args.command](args)
+    {"merge": merge, "check": check, "file": file, "served": served}[args.command](args)
     return 0
 
 

@@ -16,8 +16,9 @@ versions:
 - id: 2011-original
   label: 2011 compact
   event: original
-  status: superseded
+  status: in-effect
   dates:
+    approved: '2011-07-08'
     listed: '2011-07-19'
     published: '2011-07-19'
   approval:
@@ -50,12 +51,11 @@ versions:
       A and E within 180 days of expiration of the term or any renewal.
     verification: read-in-full
     reviewer: small model, older version
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2020-replacement
   label: 2020 compact
   event: replacement
-  status: in-effect
-  supersedes:
-  - 2011-original
+  status: unknown
   dates:
     listed: '2020-09-08'
     published: '2020-09-08'
@@ -105,5 +105,8 @@ versions:
     compared_with: 2011-original
     change: not-compared
     verification: inferred
+  note: The Governor of Oklahoma signed this compact in 2020. The Oklahoma Supreme Court held it invalid under Oklahoma
+    law in Treat v. Stitt, 2021 OK 3 (source treat-v-stitt-2021). Whether anything in it still has effect under
+    federal law is not settled in the sources found.
 found_in:
 - 2026-11-21-gaming-compact-histories

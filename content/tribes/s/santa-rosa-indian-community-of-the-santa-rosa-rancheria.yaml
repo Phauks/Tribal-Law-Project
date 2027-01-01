@@ -355,7 +355,7 @@ gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -366,11 +366,11 @@ gaming:
       (Approve); list''s Tribe column: "Santa Rosa Indian Community of the Santa Rosa Rancheria, California".
       Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Santa%20Rosa%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2000-05-16)'
   - state: CA
     status: disapproved
-    approved: '2021-11-23'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -379,11 +379,11 @@ gaming:
     note: 'Listed as: "Santa Rosa Indian Community of the Santa Rosa Rancheria Tribal State Gaming Compact"
       (Disapproved); list''s Tribe column: "Santa Rosa Indian Community of the Santa Rosa Rancheria, California".
       Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.11.23%20Santa%20Rosa%20Tribal%20State%20Gaming%20Compact_0.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Nov. 23, 2021. (source compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2021-11-23)'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -396,10 +396,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2022-06-30)'
   - state: CA
     status: disapproved
-    approved: '2022-07-22'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -408,11 +408,12 @@ gaming:
     note: 'Listed as: "Santa Rosa Indian Community of the Santa Rosa Rancheria Tribal State Gaming Compact"
       (Disapproved); list''s Tribe column: "Santa Rosa Indian Community of the Santa Rosa Rancheria, California".
       Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.07.22_santa_rosa_indian_community_disapproval_letter_tribe.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated July 22, 2022. (source compact-ca-santa-rosa-indian-community-of-the-santa-rosa-rancheria-2022-07-22)'
   - state: CA
     status: approved
-    approved: '2022-11-23'
+    approved: '2022-11-17'
     federal_register_citation: 87 FR 71666
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -423,10 +424,12 @@ gaming:
       (Approve); list''s Tribe column: "Santa Rosa Indian Community of the Santa Rosa Rancheria, California".
       Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.11.17_santa_rosa_indian_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/11/23/2022-25617/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 17, 2022. (source compact-ca-santa-rosa-indian-community-of-the-santa-2022)'
   - state: CA
     status: approved
+    approved: '2022-11-17'
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
       and must meet and confer within 30 days; disputes still unresolved may be taken to the United States
       District Court (or a state court if federal jurisdiction is lacking) for injunctive, declaratory

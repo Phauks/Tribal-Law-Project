@@ -461,16 +461,6 @@ governing_documents:
   locator: Tribal Constitution section
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At Tribe''s
     website .".'
-- kind: law-code
-  title: Certification of Health Care Provider for Employee's Serious Health Condition Under the Family and Medical
-    Leave Act
-  link: https://www.redlakenation.org/wp-content/uploads/2021/09/WH-380-E.pdf
-  source: red-lake-band-of-chippewa-indians-certification-of-health-care-provider-for-employee-ddd18197
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -496,38 +486,41 @@ gaming:
   compacts:
   - state: MN
     status: approved
-    approved: '2009-04-22'
+    approved: '2009-03-30'
     federal_register_citation: 74 FR 18397
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2009-04-22'
     locator: result page 18 (?page=18), row 7
-    note: 'Listed as: "Red Lake Band of Chippewa Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Red Lake Band of Chippewa Indians, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2009.04.22_red_lake_band_of_chippewa_indians_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2009/04/22/E9-9263/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Red Lake Band of Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Red Lake Band of Chippewa Indians, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2009.04.22_red_lake_band_of_chippewa_indians_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2009/04/22/E9-9263/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 30, 2009. (source compact-mn-red-lake-band-of-chippewa-indians-2009-04-22)'
   - state: MN
     status: approved
-    approved: '1991-10-03'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-10-03'
     locator: result page 18 (?page=18), row 8
-    note: 'Listed as: "Red Lake Band of Chippewa Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Red Lake Band of Chippewa Indians, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_red_lake_band_of_chippewa_indians_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Red Lake Band of Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Red Lake Band of Chippewa Indians, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1991.10.03_red_lake_band_of_chippewa_indians_tribal_state_gaming_compact.pdf.
+      What the document shows: The document does not show the day the Interior Department approved it. (source
+      compact-mn-red-lake-band-of-chippewa-indians-1991-10-03)'
   - state: MN
     status: approved
-    approved: '1992-09-16'
+    approved: '1992-09-09'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-09-16'
     locator: result page 18 (?page=18), row 9
-    note: 'Listed as: "Red Lake Band of Chippewa Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Red Lake Band of Chippewa Indians, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.09.16_red_lake_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Red Lake Band of Chippewa Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Red Lake Band of Chippewa Indians, Minnesota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.09.16_red_lake_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Sept. 9, 1992. (source compact-mn-red-lake-band-of-chippewa-indians-1992-09-16)'
   - state: MN
     status: approved
     dispute_resolution_summary: The video games of chance compact has no general arbitration or mediation clause; when the State designates a machine as non-compliant, the nation may accept the finding, submit the device to an independent gaming test laboratory, or contest the finding in federal district court (or before the National Indian Gaming Commission or another court if jurisdiction is declined).

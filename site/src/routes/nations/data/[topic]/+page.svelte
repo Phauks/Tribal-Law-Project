@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.topic.title} · Data and charts</title>
+	<title>{data.topic.title} · Data and charts · Tribal Law Project</title>
 	<meta name="description" content={data.topic.description} />
 </svelte:head>
 

@@ -9,7 +9,7 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Seneca Nation of Indians and the State of New York under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Seneca Nation of Indians
-  and the State of New York as of Nov. 21, 2026: 1 original and 1 amendment. The order, the kind of each event and
+  and the State of New York as of Nov. 21, 2026: 1 original and 1 extension. The order, the kind of each event and
   which version is in effect are inferred from the list (project analysis); clause summaries and comparisons are
   a small model''s reading of excerpts.'
 versions:
@@ -53,12 +53,13 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass, whole document
 - id: 2023-amendment
-  label: 2023 amendment
-  event: amendment
+  label: 2023 extension
+  event: extension
   status: in-effect
   amends:
   - 2002-original
   dates:
+    approved: '2023-12-18'
     listed: '2023-12-22'
     published: '2023-12-22'
   approval:
@@ -68,7 +69,7 @@ versions:
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ny-seneca-nation-of-indians-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-york/508_compliant_2023.22.01_seneca_nation_tribal_state_gaming_compact.pdf
     sha256: 21f3007f189c591c5877fc7da45744f8b1d511721b5d160557fa430810d91d1e

@@ -3,12 +3,20 @@ import { defaultPrintChoice } from '#lib/book-order.ts';
 import { bookLine, kindsOf, statusOfBookOrder, type OrderSummary } from '#lib/orders.ts';
 import { addressFromPayment, needsAddressFromPayment } from '#lib/server/book-orders.ts';
 import { createCheckout } from '#lib/server/stripe.ts';
-import { merchandiseOnSale, standardFormats } from '#lib/store.ts';
+import { merchandiseOnSale, orderingIsOpen, standardFormats } from '#lib/store.ts';
 
 describe('the Store', () => {
 	it('sells the standard formats, each a choice Lulu can print', () => {
 		expect(standardFormats.map((format) => format.identifier)).toEqual(['paperback', 'hardcover', 'large-paperback']);
 		expect(new Set(standardFormats.map((format) => format.identifier)).size).toBe(standardFormats.length);
+	});
+
+	it('sells nothing until ordering is open, or when nothing answers', async () => {
+		const answering = (body: unknown, status = 200) => (async () => Response.json(body, { status })) as unknown as typeof fetch;
+		expect(await orderingIsOpen(answering({ open: true }))).toBe(true);
+		expect(await orderingIsOpen(answering({ open: false }))).toBe(false);
+		expect(await orderingIsOpen(answering({ open: true }, 503))).toBe(false);
+		expect(await orderingIsOpen((async () => Promise.reject(new Error('offline'))) as unknown as typeof fetch)).toBe(false);
 	});
 
 	it('lists merchandise only once it can be bought', () => {

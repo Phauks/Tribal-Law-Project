@@ -116,7 +116,7 @@
 			<label for="batch-name" class="visually-hidden">The batch’s name</label>
 			<input type="text" id="batch-name" name="name" value={batch.name} maxlength="120" required />
 			<button class="button" type="submit">Save</button>
-			<button class="button-quiet" type="button" onclick={() => (renaming = false)}>Cancel</button>
+			<button class="button button-quiet" type="button" onclick={() => (renaming = false)}>Cancel</button>
 		</form>
 	{:else}
 		<h1>{batch.name}</h1>

@@ -554,14 +554,14 @@ governing_documents:
   as_of: '1945'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
 - kind: constitution
-  title: Mississippi Band of Choctaw Indians’ Constitution
+  title: Constitution and Bylaws of the Mississippi Band of Choctaw Indians
   link: https://www.choctaw.org/wp-content/uploads/2024/02/Tribal-Constitution.pdf
   source: mississippi-band-of-choctaw-indians-mississippi-band-of-choctaw-indians-constitution-777643ea
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: Title VI – Rules of Civil Procedure
   link: https://www.choctaw.org/wp-content/uploads/2024/02/Title-06-Choctaw-Rules-of-Civil-Procedure.pdf
@@ -765,17 +765,18 @@ gaming:
   compacts:
   - state: MS
     status: approved
-    approved: '1993-01-29'
+    approved: '1993-01-15'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-01-29'
     locator: result page 18 (?page=18), row 25
     note: 'Listed as: "Mississippi Band of Choctaw Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Mississippi Band of Choctaw Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.01.29_mississippi_choctaw_band_of_indians_tribal_state_gaming_compact.pdf.'
+      Tribe column: "Mississippi Band of Choctaw Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.01.29_mississippi_choctaw_band_of_indians_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Jan. 15, 1993. (source compact-ms-mississippi-band-of-choctaw-indians-1993)'
   - state: MS
     status: approved
-    approved: '1996-07-15'
+    approved: '1996-07-08'
     federal_register_citation: 61 FR 36892
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -785,11 +786,12 @@ gaming:
     note: 'Listed as: "Mississippi Band of Choctaw Indians Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Mississippi Band of Choctaw Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.07.15_mississippi_choctaw_band_of_choctaw_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/07/15/96-17944/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on July 8, 1996. (source compact-ms-mississippi-band-of-choctaw-indians-1996-07-15)'
   - state: MS
     status: approved
-    approved: '1994-11-09'
+    approved: '1994-10-28'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -798,11 +800,12 @@ gaming:
     note: 'Listed as: "Mississippi Band of Choctaw Indians Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Mississippi Band of Choctaw Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.11.09_mississippi_band_of_choctaw_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1994/11/09/94-27729/indian-gaming-notice-department-of-the-interior.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 28, 1994. (source compact-ms-mississippi-band-of-choctaw-indians-1994-11-09)'
   - state: MS
     status: approved
-    approved: '1993-01-29'
+    approved: '1993-01-15'
     dispute_resolution_summary: After written notice the Governor and Tribal Chief or their designees
       meet within 30 days, and a dispute unresolved after 90 days goes to arbitration before one agreed
       arbitrator or a three-member panel, with the American Arbitration Association appointing the third

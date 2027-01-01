@@ -1,0 +1,59 @@
+key: federal-register-1980-page-85485
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Environmental Protection, 45 C.F.R. Part 1020
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 85485-85488
+  author:
+  - literal: Community Services Administration
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-12-29/pdf/FR-1980-12-29.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 12
+      - 29
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-29/pdf/FR-1980-12-29.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-80-40207
+- federal-register-80-40321
+file:
+  storage_key: federal-register/1980/page-85485.pdf
+  checksum: 8c81a4293351f331c59532a9f3bf792b2cef6007a1cd98704cdef6c1fd7ba1d2
+  media_type: application/pdf
+  bytes: 1211350
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- environmental-review
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Environmental Protection, 45 C.F.R. Part 1020, 45 Fed. Reg. 85,485 (Dec. 29, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-29, pages 59-62 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-12-29 by script; not compared with the printed page

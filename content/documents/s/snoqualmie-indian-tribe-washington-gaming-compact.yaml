@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2002-04-04'
     listed: '2002-04-15'
     published: '2002-04-15'
   approval:
@@ -51,12 +52,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 2007-amendment
-  label: 2007 amendment
+  label: First amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 2002-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -66,7 +68,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-snoqualmie-indian-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_snoqualmie_indian_tribe_tribal_state_gaming_compact_0.pdf
     sha256: a2c6a30252001651ac23c7fe624d64962d3b1b7c2ea5eea5db801af8defc241a
@@ -109,12 +111,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Second amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 2002-original
   dates:
+    approved: '2008-10-08'
     listed: '2008-10-22'
     published: '2008-10-22'
   approval:
@@ -124,7 +127,7 @@ versions:
     locator: 73 Fed. Reg. 63007 (Oct. 22, 2008)
   source: compact-wa-snoqualmie-indian-tribe-2008-10-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2008.10.22 Snoqualmie Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -140,12 +143,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Third amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2002-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -155,7 +159,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-snoqualmie-indian-tribe-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Snoqualmie Tribal State Gaming  Compact.pdf
     sha256: fdabc877ffa3736889c3f85f5689d81ace7851ff7d7e14afcb859cb948463c5c
@@ -193,7 +197,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Fourth amendment (2021)
   event: amendment
   status: in-effect
   amends:
@@ -208,7 +212,7 @@ versions:
     locator: 86 Fed. Reg. 36770 (July 13, 2021)
   source: compact-wa-snoqualmie-indian-tribe-2021-07-13
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.07.13_snoqualmie_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 919be0a09475149dfa82cc56ff4093c212b271297b09de1e9572c437e4e1e7ba
@@ -223,12 +227,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2021-amendment-2
-  label: 2021 amendment
+  label: Fifth amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 2002-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -238,7 +243,7 @@ versions:
     locator: 86 Fed. Reg. 49049 (Sept. 1, 2021)
   source: compact-wa-snoqualmie-indian-tribe-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_snoqualmie_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: fc2e75af31a2af2e3485f2f6424a9bd2715f86d1bfb6f545ec601d57b7bc57ec
@@ -259,6 +264,7 @@ versions:
   amends:
   - 2002-original
   dates:
+    approved: '2024-08-30'
     listed: '2024-09-05'
     published: '2024-09-05'
   approval:
@@ -268,7 +274,7 @@ versions:
     locator: 89 Fed. Reg. 72418 (Sept. 5, 2024)
   source: compact-wa-snoqualmie-indian-tribe-2024-09-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.09.05_snoqualmie_tribe_tribal_state_gaming_compact.pdf
     sha256: 2e5c6ebdbdbf913f5ef3681d5cff2c6c02ba8ed035891fd290a94db852ff7756
@@ -297,6 +303,7 @@ versions:
   amends:
   - 2002-original
   dates:
+    approved: '2025-09-10'
     listed: '2025-09-12'
     published: '2025-09-12'
   approval:
@@ -306,7 +313,7 @@ versions:
     locator: 90 Fed. Reg. 44216 (Sept. 12, 2025)
   source: compact-wa-snoqualmie-indian-tribe-2025-09-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/snoqualmie_indian_tribe_tribal_state_gaming_compact_508.pdf
     sha256: b3d944747f6c0d526632d2567709a2f8a5beed949578de8adceb646037ea1ad3

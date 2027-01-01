@@ -1,0 +1,61 @@
+key: federal-register-56-7202
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Redelegation of Authority With Respect to Investment of Funds of Osage Indians
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '21'
+  page: '6844'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 56-7202
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1956-09-08/pdf/FR-1956-09-08.pdf
+  issued:
+    date-parts:
+    - - 1956
+      - 9
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1956-09-08/pdf/FR-1956-09-08.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-56-7206
+file:
+  storage_key: federal-register/1956/56-7202.pdf
+  checksum: 145e4c9ec104dcd4f0f239f5e42a36336e1766f865cb7f8efe5cefbebcd63578
+  media_type: application/pdf
+  bytes: 398796
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- the-osage-nation
+topics:
+- agency-organization
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Redelegation of Authority With Respect to Investment of Funds of Osage Indians, 21 Fed. Reg. 6844 (Sept. 8, 1956). Cut from the day''s issue on GovInfo (FR-1956-09-08, pages 41-42 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1956-09-08 by script; not compared with the printed page

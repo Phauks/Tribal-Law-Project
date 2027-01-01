@@ -1,0 +1,58 @@
+key: federal-register-81-1586
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Law-Related Education Program, 34 C.F.R. Part 757
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 3877-3882
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 81-1586
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-01-16/pdf/FR-1981-01-16.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 1
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-01-16/pdf/FR-1981-01-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-81-1455
+- federal-register-81-1687
+file:
+  storage_key: federal-register/1981/81-1586.pdf
+  checksum: 79b24edc4208bdfcfeb5c9dc86802c6006a834fda1b439e35e36212da1ed471e
+  media_type: application/pdf
+  bytes: 1008049
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Law-Related Education Program, 34 C.F.R. Part 757, 46 Fed. Reg. 3877 (Jan. 16, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-16, pages 87-92 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-01-16 by script; not compared with the printed page

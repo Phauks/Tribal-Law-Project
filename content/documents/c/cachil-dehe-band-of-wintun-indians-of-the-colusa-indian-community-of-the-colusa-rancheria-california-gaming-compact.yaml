@@ -20,6 +20,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2024-05-10'
@@ -66,12 +67,12 @@ versions:
     ended: '2024-05-10'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_cachil_dehe_band_of_wintun_indians_tribal_state_gaming_compact.pdf
     sha256: 4e7a6d1d3ce6972d35db32c08dbdefac947bc91bb150d30d0f34c1eae9f80dd1
@@ -86,7 +87,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
   status: superseded
   amends:
@@ -97,12 +98,12 @@ versions:
     ended: '2024-05-10'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-28198
     locator: 88 Fed. Reg. 88640 (Dec. 22, 2023)
   source: compact-ca-cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.22_cachil_dehe_band_of_wintun_indians_tribal_state_gaming_compact.pdf
     sha256: 17ea3157e1fd340c25fe4b159a52835ca9dca88a8c283a0eee3440ef75da56de

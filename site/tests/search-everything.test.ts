@@ -60,6 +60,12 @@ describe('matchEverything', () => {
 		expect(countMatches(matchEverything(withStray, records, 'navajo'))).toBe(7);
 	});
 
+	it('puts the site’s own pages first when one matches better than anything else', () => {
+		const laws: SearchEntry[] = [...entries, { kind: 'law', title: 'Glossary of terms used in leasing', link: '/laws/leasing-glossary' }];
+		expect(matchEverything(laws, records, 'glossary').order[0]).toBe('page');
+		expect(matchEverything(laws, records, 'navajo').order).toEqual(resultGroups);
+	});
+
 	it('finds nothing without words', () => {
 		expect(countMatches(matchEverything(entries, records, '   '))).toBe(0);
 	});

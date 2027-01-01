@@ -19,6 +19,25 @@ export const standardFormats: StandardFormat[] = [
 	{ identifier: 'large-paperback', label: 'Large paperback', detail: '8.5 × 11 in', choice: { ...defaultPrintChoice, size: 'us-letter' } }
 ];
 
+/** What the Store and the special order say until printed copies can be ordered. */
+export const notYetAvailable = 'Printed copies are not yet available. The book is still being written.';
+
+/**
+ * Whether printed copies can be ordered yet. The pages are built ahead of
+ * time and ordering is opened by a setting of the Worker
+ * (src/lib/server/book-orders.ts), so the page asks once it is open in the
+ * browser, and sells nothing when there is no answer.
+ */
+export async function orderingIsOpen(fetcher: typeof fetch = fetch): Promise<boolean> {
+	try {
+		const response = await fetcher('/book/quote', { headers: { accept: 'application/json' } });
+		return response.ok && (await response.json()).open === true;
+	} catch {
+		// expected: without a connection nothing can be ordered, and the page says that copies are not yet available.
+		return false;
+	}
+}
+
 /** Until the first edition exists, prices on the Store use this page count, as /book does. */
 export const estimatePages = 300;
 

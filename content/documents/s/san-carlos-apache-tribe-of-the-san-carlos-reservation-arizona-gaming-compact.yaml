@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1993-10-25'
     listed: '1993-11-10'
   approval:
     authority: secretary-of-the-interior
@@ -57,6 +58,7 @@ versions:
   supersedes:
   - 1993-original
   dates:
+    approved: '2003-01-24'
     listed: '2003-02-05'
     published: '2003-02-05'
   approval:
@@ -112,6 +114,7 @@ versions:
   supersedes:
   - 2003-replacement
   dates:
+    approved: '2021-05-21'
     listed: '2021-05-24'
     published: '2021-05-24'
   approval:
@@ -174,6 +177,7 @@ versions:
   amends:
   - 2021-restatement
   dates:
+    approved: '2022-06-09'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -183,7 +187,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-az-san-carlos-apache-tribe-of-the-san-carlos-reservation-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2022.06.14_san_carlos_apache_tribe_gaming_compact.pdf
     sha256: 9f6a638d4a38193014e3eb9bdbb1ed59115607f1101bed22fb97285b320ce26b

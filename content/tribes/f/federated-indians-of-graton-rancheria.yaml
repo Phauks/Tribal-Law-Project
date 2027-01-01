@@ -402,29 +402,10 @@ governing_documents:
   locator: Tribal Constitution section
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At tribe''s
     website (pdf).".'
-- kind: law-code
-  title: Graton Rancheria TFAP Amendment Final 2.23.2024
-  link: https://gratonrancheria.com/wp-content/uploads/2026/01/Graton-Rancheria-TFAP-Amendment-Final-2.23.2024.pdf
-  source: federated-indians-of-graton-rancheria-graton-rancheria-tfap-amendment-final-2-23-2024-61e09013
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Graton Rancheria-TFAP Amendment 3.11.2022
-  link: http://gratonrancheria.com/wp-content/uploads/2023/02/Graton-Rancheria-TFAP-Amendment-3.11.2022.pdf
-  source: federated-indians-of-graton-rancheria-graton-rancheria-tfap-amendment-3-11-2022-ee040d62
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2012-07-12'
     federal_register_citation: 77 FR 41200
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -434,11 +415,12 @@ gaming:
     note: 'Listed as: "Federated Indians of Graton Rancheria Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.07.12_federated_indian_of_graton_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2012/07/12/2012-17042/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated July 13, 2012. (source compact-ca-federated-indians-of-graton-rancheria-2012-07-12)'
   - state: CA
     status: deemed-approved
-    approved: '2018-01-22'
     federal_register_citation: 83 FR 3015
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -448,24 +430,28 @@ gaming:
     note: 'Listed as: "Federated Indians of Graton Rancheria Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2001.22.2018%20Federated%20Indians%20of%20Graton%20Rancheria.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/01/22/2018-01058/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Dec. 15, 2017. (source compact-ca-federated-indians-of-graton-rancheria-2018-01-22)'
   - state: CA
     status: approved
-    approved: '2023-07-14'
+    approved: '2023-07-07'
     federal_register_citation: 88 FR 45245
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2023-07-14'
     locator: result page 7 (?page=7), row 9
-    note: 'Listed as: "Federated Indians of the Graton Rancheria Tribal State Gaming Compact" (Approve);
-      list''s Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.07.14_federated_indians_of_the_graton_rancheria_tribal_state_gaming_compact_1.pdf.
+    note: 'Listed as: "Federated Indians of the Graton Rancheria Tribal State Gaming Compact" (Approve); list''s
+      Tribe column: "Federated Indians of Graton Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.07.14_federated_indians_of_the_graton_rancheria_tribal_state_gaming_compact_1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/07/14/2023-14894/indian-gaming-approval-of-tribal-state-class-iii-gaming-compacts-in-the-state-of-california.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on July 7, 2023. (source compact-ca-federated-indians-of-graton-rancheria-ca-2023)'
   - state: CA
     status: approved
+    approved: '2023-07-07'
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
       and must meet and confer within 30 days; disputes still unresolved may be taken to the United States
       District Court (or a state court if federal jurisdiction is lacking) for injunctive, declaratory

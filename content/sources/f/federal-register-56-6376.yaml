@@ -1,0 +1,58 @@
+key: federal-register-56-6376
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation and Maintenance Charges, San Carlos Indian Irrigation Project, Arizona
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '21'
+  page: '5932'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 56-6376
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1956-08-08/pdf/FR-1956-08-08.pdf
+  issued:
+    date-parts:
+    - - 1956
+      - 8
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1956-08-08/pdf/FR-1956-08-08.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1956/56-6376.pdf
+  checksum: dbe02f096cf8581ed8417d1397b8ef9c9a2c5d15cb005c221a0a13e1db939152
+  media_type: application/pdf
+  bytes: 842609
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+topics:
+- irrigation-charges
+- water-and-irrigation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation and Maintenance Charges, San Carlos Indian Irrigation Project, Arizona, 21 Fed. Reg. 5932 (Aug. 8, 1956). Cut from the day''s issue on GovInfo (FR-1956-08-08, pages 47-50 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1956-08-08 by script; not compared with the printed page

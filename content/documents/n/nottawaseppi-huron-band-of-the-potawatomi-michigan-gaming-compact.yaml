@@ -23,7 +23,7 @@ versions:
     published: '1999-02-18'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-99-4005
     locator: 64 Fed. Reg. 8111 (Feb. 18, 1999)
   source: compact-mi-nottawaseppi-huron-band-of-the-potawatomi-1999-02-18
@@ -58,6 +58,7 @@ versions:
   amends:
   - 1999-original
   dates:
+    approved: '2009-09-04'
     listed: '2009-10-08'
     published: '2009-10-08'
   approval:
@@ -67,7 +68,7 @@ versions:
     locator: 74 Fed. Reg. 51875 (Oct. 8, 2009)
   source: compact-mi-nottawaseppi-huron-band-of-the-potawatomi-2009-10-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/michigan/508_compliant_2009.10.08_nottawaseppi_huron_band_of_potawatomi_tribal_state_gaming_compact.pdf
     sha256: 8d746d94df09b64c47a547741d58d8a77c2347d6055eb77ff7fd7de9882ac1b5
@@ -111,12 +112,13 @@ versions:
       17(C)(3), so later amended sections beyond those shown (including whether Section 7 or Section 16 are amended)
       cannot be confirmed; Section 12(A) makes the compact binding until October 31, 2030.'
 - id: 2016-amendment
-  label: 2016 amendment
+  label: Second amendment (2016)
   event: amendment
   status: in-effect
   amends:
   - 1999-original
   dates:
+    approved: '2016-11-28'
     listed: '2016-12-12'
     published: '2016-12-12'
   approval:
@@ -126,7 +128,7 @@ versions:
     locator: 81 Fed. Reg. 89504 (Dec. 12, 2016)
   source: compact-mi-nottawaseppi-huron-band-of-the-potawatomi-2016-12-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/michigan/508 Compliant 2016.12.12 Nottawaseppi Huron Band Gaming Compact.pdf
     sha256: 4aaf73cf7551a1ed6b6337629f67a0a06bf4dd8648b91e2d8abc4798a31d5556

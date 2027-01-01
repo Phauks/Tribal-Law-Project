@@ -2,11 +2,13 @@ key: federal-register-93-20602
 kind: federal-register-notice
 citation:
   type: legislation
-  title: concern receiving the notice at approximately BILLING CODE 66S0-6O-Fthe same time it is published. We hope that this extraordinary notification [FRL-4698-2] enort, and the deferral of cancellations
+  title: Kansas; Adequacy Determinations of State/Tribe Municipal Solid Waste Landfill Permit Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 44833-44835
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 93-20602
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-08-25/pdf/FR-1993-08-25.pdf
@@ -36,13 +38,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- environment
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: concern receiving the notice at approximately BILLING CODE 66S0-6O-Fthe same time it is published. We hope that this extraordinary notification [FRL-4698-2] enort, and the deferral of cancellations, 58 Fed. Reg. 44,833 (Aug. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-08-25, pages 101-103 of the scan), kept because it is about Indians or tribes (heading: serve to prevent any avoidable loss of State/Tribe Municipal Solid Waste). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Kansas; Adequacy Determinations of State/Tribe Municipal Solid Waste Landfill Permit Program, 58 Fed. Reg. 44,833 (Aug. 25, 1993). Cut from the day''s issue on GovInfo (FR-1993-08-25, pages 101-103 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

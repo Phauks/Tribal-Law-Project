@@ -355,8 +355,20 @@
 			gap: var(--space-2);
 		}
 
+		/* With larger text the name takes a second line, so More, which holds the settings, stays on the screen. */
+		.wordmark {
+			min-width: 0;
+		}
+
 		.wordmark a {
+			white-space: normal;
+			line-height: 1.2;
 			font-size: var(--font-size-body);
+		}
+
+		.masthead-controls {
+			flex: none;
+			flex-wrap: nowrap;
 		}
 
 		.more-button {

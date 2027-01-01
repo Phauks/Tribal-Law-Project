@@ -149,7 +149,7 @@ class Redactor:
         self.entry = entry
         self.people = people_of(entry)
         self.spelling = spellings(self.people)
-        self.keep = sorted({self._spelled(k) for k in entry.get("keep", []) if k and k.strip()}, key=len, reverse=True)
+        self.keep = sorted({self._spelled(k) for k in entry.get("keep", []) if k and k.strip()}, key=longest_first)
         # Names match without regard to case ("Doe", "DOE"), so the forms are gathered the same way: a form two
         # people share in any capitalization is one form, and the build gives the same page on every run (the
         # forms used to be kept apart by case, and which label won then depended on Python's hash seed).
@@ -184,7 +184,7 @@ class Redactor:
         self.lookup = {r.text.lower(): r for r in self.replacements}
         self.pattern = compile_alternation([r.text for r in self.replacements])
         self.keep_pattern = compile_alternation(self.keep)
-        self.word_forms = {fold_word(word): word for r in self.replacements if not r.detail for word in r.text.split(" ")}
+        self.word_forms = {fold_word(word): word for r in self.replacements if not r.detail for word in r.text.replace(",", "").split(" ")}
         self.plural_labels = self._plural_labels()
         for plural in self.plural_labels:
             self.word_forms.setdefault(fold_word(plural), plural[:1].upper() + plural[1:])
@@ -205,8 +205,13 @@ class Redactor:
 
     def _spelled(self, form: str) -> str:
         """A listed form with each word spelled one way, as mend leaves it in the text: finders sometimes listed a
-        name as the scan broke it ("Exam-ple")."""
-        return " ".join(self.spelling.get(fold_word(word), word) if len(letters(word)) > 2 else word for word in normalize(form).split(" "))
+        name as the scan broke it ("Exam-ple"). A comma after a word ("EXAMPLE, Jane") stays."""
+
+        def spelled(word: str) -> str:
+            bare = word.rstrip(",")
+            return self.spelling.get(fold_word(bare), bare) + word[len(bare):] if len(letters(bare)) > 2 else word
+
+        return " ".join(spelled(word) for word in normalize(form).split(" "))
 
     def _is_kept(self, text: str) -> bool:
         return any(text.lower() == k.lower() for k in self.keep)
@@ -375,10 +380,15 @@ def names_official(text: str, start: int, end: int) -> bool:
 WORD_END = r"(?![^\W\d_\u00b2\u00b3\u00b9\u00bc-\u00be\u2070-\u209f\u2150-\u215f])"
 
 
+def longest_first(text: str) -> tuple[int, str]:
+    """Sorts the longest form first, and forms of one length the same way on every run."""
+    return -len(text), text
+
+
 def compile_alternation(texts: list[str], gap: str = r"\s+") -> re.Pattern:
     if not texts:
         return re.compile(r"(?!x)x")
-    pieces = [gap.join(re.escape(word) for word in t.split(" ")) for t in sorted(texts, key=len, reverse=True)]
+    pieces = [gap.join(re.escape(word) for word in t.split(" ")) for t in sorted(texts, key=longest_first)]
     return re.compile(r"(?<![\w])(?:" + "|".join(pieces) + ")" + WORD_END, re.IGNORECASE)
 
 
@@ -413,9 +423,9 @@ def spellings(people: list[Person]) -> dict[str, str]:
     """One spelling for each word of the protected names: the full name's, or else the form with no break in it."""
     chosen: dict[str, str] = {}
     for person in people:
-        for word in normalize(person.full_name).split(" "):
+        for word in normalize(person.full_name).replace(",", "").split(" "):
             chosen.setdefault(fold_word(word), word)
-    listed = {word for person in people for form in person.variants for word in normalize(form).split(" ")}
+    listed = {word for person in people for form in person.variants for word in normalize(form).replace(",", "").split(" ")}
     for word in sorted(listed, key=lambda word: ("-" in word, word.isupper(), word)):
         chosen.setdefault(fold_word(word), word)
     return chosen
@@ -424,7 +434,7 @@ def spellings(people: list[Person]) -> dict[str, str]:
 def broken_words(words) -> re.Pattern:
     """Each word in any printing of it. A break inside the word needs four letters or more, two on each side."""
     forms = []
-    for word in sorted(set(words), key=len, reverse=True):
+    for word in sorted(set(words), key=longest_first):
         word = unicodedata.normalize("NFC", word)
         if len(re.sub(r"[\W\d_]", "", word)) < 3:
             continue
@@ -444,7 +454,7 @@ def broken_words(words) -> re.Pattern:
 def plural_surnames(plurals) -> re.Pattern:
     if not plurals:
         return re.compile(r"(?!x)x")
-    either = "|".join(re.escape(p) for p in sorted(plurals, key=len, reverse=True))
+    either = "|".join(re.escape(p) for p in sorted(plurals, key=longest_first))
     apostrophe = "[" + re.escape(APOSTROPHES) + "]"
     return re.compile(r"(?P<lead>\b(?:the|Mr\.|Ms\.|Mrs\.|Miss)\s+(?=(?-i:[A-Z]))|(?=\b(?-i:[A-Z])[^\s]*" + apostrophe + r"(?!\w)))(?<!\w)(?P<name>" + either + r")(?!\w)", re.IGNORECASE)
 
@@ -456,6 +466,14 @@ def escape_text(text: str) -> str:
 def visible_text(fragment: str) -> str:
     fragment = re.sub(r"<(style|script)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
     return normalize(html.unescape(re.sub(r"<[^>]*>", " ", fragment)))
+
+
+BROKEN_TAG = re.compile(r"<[^<>]*(?:<|$)|<[^<>]*&[gl]t;[^<>]*>|&lt;/?(?:a|p|em)\b")
+
+
+def broken_markup(page: str) -> bool:
+    """Whether a replacement cut into a tag, which would hide the words after it from a reader and from the check."""
+    return bool(BROKEN_TAG.search(page.split("<main>", 1)[-1]))
 
 
 def leftovers(text: str, entry: dict) -> list[str]:
@@ -508,7 +526,7 @@ def remaining_words(page: str, entry: dict) -> list[tuple[str, str]]:
     words = {word for person in redactor.people for form in [person.full_name, *person.variants] for word in name_words(form)
              if word[:1].isupper() and "." not in word and word.lower() not in NOT_SURNAMES | NOT_NAMES}
     found = {}
-    for word in words:
+    for word in sorted(words):
         letters_only = re.sub(r"[^a-z]", "", plain(word).lower())
         if len(letters_only) < 4:
             if len(letters_only) > 1:

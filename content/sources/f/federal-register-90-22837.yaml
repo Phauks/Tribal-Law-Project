@@ -1,0 +1,60 @@
+key: federal-register-90-22837
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Information Collection: 25 C.F.R. 23.13, Payment for Appointed Counsel in State Indian Child Custody Proceedings'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: '33866'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 90-22837
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-09-21/pdf/FR-1990-09-21.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 9
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-09-21/pdf/FR-1990-09-21.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-90-22386
+file:
+  storage_key: federal-register/1990/90-22837.pdf
+  checksum: 71885cdecc17b9f5fb0ce6ea5d14a41f7aabe5d6a186b2baefb24c64510d8a63
+  media_type: application/pdf
+  bytes: 1187369
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- child-welfare
+- courts
+subjects:
+- family
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Collection: 25 C.F.R. 23.13, Payment for Appointed Counsel in State Indian Child Custody Proceedings, 55 Fed. Reg. 33,866 (Sept. 21, 1990). Cut from the day''s issue on GovInfo (FR-1990-09-21, pages 86-86 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-09-21 by script; not compared with the printed page

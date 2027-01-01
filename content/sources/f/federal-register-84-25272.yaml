@@ -2,13 +2,13 @@ key: federal-register-84-25272
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Discretionary Grant Programs Under the Indian Education Act of 1972, as Amended; Application Notice Establishing Closing Dates for Transmittal of Certain Fiscal Year 1985
+  title: Discretionary Grant Programs Under the Indian Education Act of 1972; Closing Dates for Fiscal Year 1985 Applications
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 37442-37446
   author:
-  - literal: U.S. Department of Education
+  - literal: U.S. Department of Education, Office of Elementary and Secondary Education
   number: FR Doc. 84-25272
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1984-09-24/pdf/FR-1984-09-24.pdf
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Discretionary Grant Programs Under the Indian Education Act of 1972, as Amended; Application Notice Establishing Closing Dates for Transmittal of Certain Fiscal Year 1985, 49 Fed. Reg. 37,442 (Sept. 24, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-24, pages 82-86 of the scan), kept because it is about Indians or tribes (heading: the Indian Education Act of 1972, as). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Discretionary Grant Programs Under the Indian Education Act of 1972; Closing Dates for Fiscal Year 1985 Applications, 49 Fed. Reg. 37,442 (Sept. 24, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-24, pages 82-86 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

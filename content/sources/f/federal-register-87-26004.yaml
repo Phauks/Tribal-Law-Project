@@ -1,0 +1,60 @@
+key: federal-register-87-26004
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Proposed Funding Priorities for Fiscal Year 1988
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 7-43305
+  author:
+  - literal: U.S. Department of Education, National Institute on Disability and Rehabilitation Research
+  number: FR Doc. 87-26004
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-11-10/pdf/FR-1987-11-10.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 11
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-11-10/pdf/FR-1987-11-10.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-26008
+- federal-register-87-26012
+file:
+  storage_key: federal-register/1987/87-26004.pdf
+  checksum: 406fed2c580120646cec8d0eb6bc6cdacc6584915f9813b1e5ae62603da9a46e
+  media_type: application/pdf
+  bytes: 1940720
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- employment
+- education
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Proposed Funding Priorities for Fiscal Year 1988, 52 Fed. Reg. 7 (Nov. 10, 1987). Cut from the day''s issue on GovInfo (FR-1987-11-10, pages 123-131 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-11-10 by script; not compared with the printed page

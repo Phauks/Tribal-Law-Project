@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1995-03-15'
     listed: '1995-03-22'
     published: '1995-03-22'
   approval:
@@ -40,6 +41,7 @@ versions:
   supersedes:
   - 1995-original
   dates:
+    approved: '2001-11-30'
     listed: '2001-12-14'
     published: '2001-12-14'
   approval:
@@ -54,6 +56,9 @@ versions:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_2001.12.14_pueblo_of_tesuque_tribal_state_gaming_compact.pdf
     sha256: 120ea9b7fd0906a68ec7cdec5adf34a9a752265b1ce4b0b0205b3ecd165668f6
     pages: 46
+  note: The file the list gives for this row is a copy of the compact sent to the Department in 2015, not the 2001
+    compact. The approval date is from the Department's letter on the San Felipe and Tesuque compacts, in the San
+    Felipe file (source compact-nm-pueblo-of-san-felipe-2001-12-14).
 - id: 2007-replacement
   label: 2007 compact
   event: replacement
@@ -61,6 +66,7 @@ versions:
   supersedes:
   - 2001-replacement
   dates:
+    approved: '2007-06-18'
     listed: '2007-07-05'
     published: '2007-07-05'
   approval:

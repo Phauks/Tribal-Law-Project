@@ -14,6 +14,7 @@ import {
 	insideWindow,
 	listBatches,
 	outreachAudience,
+	outreachConversations,
 	outreachCounts,
 	runOutreach,
 	saveBatchDraft,
@@ -664,6 +665,13 @@ describe('outreach', () => {
 		expect(thread!.tags.map((tag) => tag.name)).toContain('Outreach reply');
 		expect(thread!.outreach).toMatchObject({ status: 'replied' });
 		expect(thread!.remindAt).toBeNull();
+
+		// Outreach's Replies lists it, with and without a search, and nothing needs following up.
+		expect(await outreachConversations(context, 'replies')).toMatchObject([{ subject: mail.subject }]);
+		expect(await outreachConversations(context, 'replies', 'Example Nation')).toHaveLength(1);
+		expect(await outreachConversations(context, 'replies', 'no such words')).toEqual([]);
+		expect(await outreachConversations(context, 'follow')).toEqual([]);
+		expect(await outreachConversations(context, 'follow', 'Example Nation')).toEqual([]);
 
 		// The other recipient unsubscribes by address before their turn comes.
 		const waiting = await context.database.prepare(`SELECT identifier, email FROM outreach_recipients WHERE status = 'queued'`).first<{ identifier: string; email: string }>();

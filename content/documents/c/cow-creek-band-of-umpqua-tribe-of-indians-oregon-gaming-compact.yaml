@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1992-11-20'
     listed: '1992-11-30'
   approval:
     authority: secretary-of-the-interior
@@ -51,12 +52,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1995-amendment
-  label: 1995 amendment
+  label: Amendment I (1995)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1995-01-17'
     listed: '1995-01-30'
     published: '1995-01-30'
   approval:
@@ -66,7 +68,7 @@ versions:
     locator: 60 Fed. Reg. 5812 (Jan. 30, 1995)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-1995-01-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1995.01.30 Cow Creek Band of Umpqua Indian Tribe
       Tribal State Gaming Compact.pdf
@@ -108,12 +110,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1996-amendment
-  label: 1996 amendment
+  label: Second amendment (1996)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1995-12-19'
     listed: '1996-02-06'
     published: '1996-02-06'
   approval:
@@ -123,7 +126,7 @@ versions:
     locator: 61 Fed. Reg. 4477 (Feb. 6, 1996)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-1996-02-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508_compliant_1996.02.06_cow_creek_band_of_umpqua_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 89368f6072bd5fcf36059835e997c224ecaa210f11681b7006f36eeee5a2529b
@@ -155,12 +158,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1996-amendment-2
-  label: 1996 amendment
+  label: Third amendment (1996)
   event: amendment
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1996-08-13'
     listed: '1996-09-04'
     published: '1996-09-04'
   approval:
@@ -170,7 +174,7 @@ versions:
     locator: 61 Fed. Reg. 46662 (Sept. 4, 1996)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-1996-09-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.09.04 Cow Creek Band of Umpqua Indian Tribe
       Tribal State Gaming Compact.pdf
@@ -207,6 +211,7 @@ versions:
   - 1996-amendment
   - 1996-amendment-2
   dates:
+    approved: '1997-06-19'
     listed: '1997-06-27'
     published: '1997-06-27'
   approval:
@@ -216,7 +221,7 @@ versions:
     locator: 62 Fed. Reg. 34771 (June 27, 1997)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-1997-06-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1997.06.27 Cow Creek Band of Umpqua Indian Tribe
       Tribal State Gaming Compact.pdf
@@ -273,6 +278,7 @@ versions:
   supersedes:
   - 1997-restatement
   dates:
+    approved: '2007-02-08'
     listed: '2007-03-19'
     published: '2007-03-19'
   approval:
@@ -336,7 +342,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2012-amendment
-  label: 2012 amendment
+  label: First amendment (2012)
   event: amendment
   status: in-effect
   amends:
@@ -351,7 +357,7 @@ versions:
     locator: 77 Fed. Reg. 59641 (Sept. 28, 2012)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-2012-09-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2012.09.28 Cow Creek Band of Umpqua Tribe of Indians
       Tribal State Gaming Compact.pdf
@@ -377,12 +383,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Second amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2007-replacement
   dates:
+    approved: '2015-04-02'
     listed: '2015-04-08'
     published: '2015-04-08'
   approval:
@@ -392,7 +399,7 @@ versions:
     locator: 80 Fed. Reg. 18863 (Apr. 8, 2015)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-2015-04-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2015.04.08 Cow Creek Band of Umpqua Tribe of Indians
       Tribal State Gaming Compact.pdf
@@ -418,12 +425,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2018-amendment
-  label: 2018 amendment
+  label: Third amendment (2018)
   event: amendment
   status: in-effect
   amends:
   - 2007-replacement
   dates:
+    approved: '2018-08-29'
     listed: '2018-09-27'
     published: '2018-09-27'
   approval:
@@ -433,7 +441,7 @@ versions:
     locator: 83 Fed. Reg. 48862 (Sept. 27, 2018)
   source: compact-or-cow-creek-band-of-umpqua-tribe-of-indians-2018-09-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2018.09.27 Cow Creek Band of Umpqua Indians.pdf
     sha256: e5246b793ed8763bed0cc9ba7197f737ce97968bc8ba80da7a143f86482d81d6

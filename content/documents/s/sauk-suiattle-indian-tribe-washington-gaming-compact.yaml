@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2000-09-07'
     listed: '2000-09-22'
     published: '2000-09-22'
   approval:
@@ -52,12 +53,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 2007-amendment
-  label: 2007 amendment
+  label: First amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 2000-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -67,7 +69,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-sauk-suiattle-indian-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_sauk-suiattle_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 75c6f5b9692c002b13524e484dfb13b3a670f6c3734876f7a3a46ea0698ff7c7
@@ -111,12 +113,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Second amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 2000-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -126,7 +129,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-sauk-suiattle-indian-tribe-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant  2015.06.04 Sauk-Suiattle Indian Tribe Tribal
       State Gaming Compact.pdf
@@ -167,12 +170,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2022-amendment
-  label: 2022 amendment
+  label: Third amendment (2022)
   event: amendment
   status: in-effect
   amends:
   - 2000-original
   dates:
+    approved: '2022-06-07'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -182,7 +186,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-wa-sauk-suiattle-indian-tribe-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2022.06.14_sauk-suiattle_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: bfd7e6e38f72a4297d8314c457e3260d0dd8dfdb006074e3ca531d1d6af984f3

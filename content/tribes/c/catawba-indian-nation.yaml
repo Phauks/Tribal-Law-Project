@@ -460,24 +460,24 @@ governing_documents:
   note: Historical text as originally approved; the nation may have amended or replaced it since. Document
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation, title and year 1944; the second gap review also confirmed this link.
-- kind: constitution
-  title: TRANSPARENCY ORDINANCE
+- kind: law-code
+  title: Transparency Ordinance
   link: https://www.catawba.com/storage/app/media/transparency_ordinance.pdf
   source: catawba-indian-nation-transparency-ordinance-d101ba91
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: Oversight By-Laws.pdf
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
+- kind: law-code
+  title: Oversight Committee Bylaws
   link: https://www.catawba.com/storage/app/media/GC%20Approved-Oversight%20Committee%20Bylaws.pdf
   source: catawba-indian-nation-oversight-by-laws-pdf-845d3a19
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (5 titles and ordinances on the nation's website)
   link: https://www.catawba.com/tribal-courts
@@ -502,7 +502,6 @@ gaming:
   compacts:
   - state: NC
     status: deemed-approved
-    approved: '2025-12-15'
     federal_register_citation: 90 FR 58049
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -512,11 +511,12 @@ gaming:
     note: 'Listed as: "Catawba Indian Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
       column: "Catawba Indian Nation (aka Catawba Indian Tribe of South Carolina)". Document: https://www.bia.gov/sites/default/files/media_document/catawba_tribal_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2025/12/15/2025-22803/indian-gaming-approval-by-operation-of-law-of-the-tribal-state-compact-amendment-between-the-catawba.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-nc-catawba-indian-nation-2025-12-15)'
   - state: NC
     status: approved
-    approved: '2021-03-25'
+    approved: '2021-03-19'
     federal_register_citation: 86 FR 15958
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -526,11 +526,11 @@ gaming:
     note: 'Listed as: "Catawba Indian Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Catawba Indian Nation (aka Catawba Indian Tribe of South Carolina)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.03.25%20Catawba%20Indian%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/03/25/2021-06111/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-north-carolina.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 19, 2021. (source compact-nc-catawba-indian-nation-2021)'
   - state: NC
     status: deemed-approved
-    approved: '2025-12-15'
     dispute_resolution_summary: After written notice the parties meet within 30 days, and if the dispute
       is unresolved within 90 days either party may pursue any remedy otherwise available under federal
       or state law, with mediation or arbitration only by mutual agreement; a separate procedure lets

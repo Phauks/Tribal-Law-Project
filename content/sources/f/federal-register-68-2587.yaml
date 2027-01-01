@@ -2,11 +2,13 @@ key: federal-register-68-2587
 kind: federal-register-notice
 citation:
   type: legislation
-  title: BARONA INDIAN RESERVATION, such act or transaction is in conformity with CALIF. both the laws of the State in which such act or transaction occurs and with an ordinance Ordinance Legalizing the Introduction, duly adopted by the tribe having jurisdiction over such area of Indian country, certified by
+  title: Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants, Viejas (Baron Long) Indian Reservation, Calif.
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '33'
   page: '4114'
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 68-2587
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1968-03-02/pdf/FR-1968-03-02.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- viejas-baron-long-group-of-capitan-grande-band-of-mission-indians
+topics:
+- liquor
+subjects:
+- jurisdiction
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: BARONA INDIAN RESERVATION, such act or transaction is in conformity with CALIF. both the laws of the State in which such act or transaction occurs and with an ordinance Ordinance Legalizing the Introduction, duly adopted by the tribe having jurisdiction over such area of Indian country, certified by, 33 Fed. Reg. 4114 (Mar. 2, 1968). Cut from the day''s issue on GovInfo (FR-1968-03-02, pages 28-28 of the scan), kept because it is about Indians or tribes (heading: ferred to as the Federal Indian liquor laws,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ordinance Legalizing the Introduction, Sale, or Possession of Intoxicants, Viejas (Baron Long) Indian Reservation, Calif., 33 Fed. Reg. 4114 (Mar. 2, 1968). Cut from the day''s issue on GovInfo (FR-1968-03-02, pages 28-28 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

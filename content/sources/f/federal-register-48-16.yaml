@@ -1,0 +1,61 @@
+key: federal-register-48-16
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Deposit and Expenditure of Individual Funds of Members of the Osage Tribe of Indians Who Do Not Have Certificates of Competency, 25 C.F.R. Part 222
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '13'
+  page: 476-480
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 48-16
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1948-02-03/pdf/FR-1948-02-03.pdf
+  issued:
+    date-parts:
+    - - 1948
+      - 2
+      - 3
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1948-02-03/pdf/FR-1948-02-03.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1948/48-16.pdf
+  checksum: 3cef72e065a0bef8ebc2114e7caa0093f649cc526aa9e002aea5f8041a8bdb45
+  media_type: application/pdf
+  bytes: 1710000
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- the-osage-nation
+topics:
+- appropriations-and-grants
+subjects:
+- trust
+- family
+- taxation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Deposit and Expenditure of Individual Funds of Members of the Osage Tribe of Indians Who Do Not Have Certificates of Competency, 25 C.F.R. Part 222, 13 Fed. Reg. 476 (Feb. 3, 1948). Cut from the day''s issue on GovInfo (FR-1948-02-03, pages 10-14 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1948-02-03 by script; not compared with the printed page

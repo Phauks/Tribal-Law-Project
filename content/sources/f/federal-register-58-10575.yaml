@@ -2,7 +2,7 @@ key: federal-register-58-10575
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 91— General Credit to I ndians loans to Withdrawing members of KLAMATH TRIBE A new section is hereby added to Part 91—General Credit to Indians. This
+  title: Loans to Withdrawing Members of the Klamath Tribe, 25 C.F.R. Part 91
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '23'
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- klamath-tribes
+topics:
+- business-and-loans
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 91— General Credit to I ndians loans to Withdrawing members of KLAMATH TRIBE A new section is hereby added to Part 91—General Credit to Indians. This, 23 Fed. Reg. 10,123 (Dec. 24, 1958). Cut from the day''s issue on GovInfo (FR-1958-12-24, pages 5-5 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Loans to Withdrawing Members of the Klamath Tribe, 25 C.F.R. Part 91, 23 Fed. Reg. 10,123 (Dec. 24, 1958). Cut from the day''s issue on GovInfo (FR-1958-12-24, pages 5-5 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

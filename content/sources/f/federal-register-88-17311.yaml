@@ -2,11 +2,13 @@ key: federal-register-88-17311
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Plan for the Use of the Navajo Tribe’s Indian Judgment Funds in Dockets 69 and 299,256-69 and 377-70, and 588- 83L Before the United States Claims Court
+  title: Plan for the Use of the Navajo Tribe's Indian Judgment Funds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 29089-29090
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 88-17311
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-08-02/pdf/FR-1988-08-02.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+topics:
+- judgment-funds
+- tribal-government
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Plan for the Use of the Navajo Tribe’s Indian Judgment Funds in Dockets 69 and 299,256-69 and 377-70, and 588- 83L Before the United States Claims Court, 53 Fed. Reg. 29,089 (Aug. 2, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-02, pages 99-100 of the scan), kept because it is about Indians or tribes (heading: Plan for the Use of the Navajo Tribe’s). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use of the Navajo Tribe''s Indian Judgment Funds, 53 Fed. Reg. 29,089 (Aug. 2, 1988). Cut from the day''s issue on GovInfo (FR-1988-08-02, pages 99-100 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

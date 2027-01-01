@@ -377,7 +377,6 @@ gaming:
   compacts:
   - state: NM
     status: deemed-approved
-    approved: '2015-06-22'
     federal_register_citation: 80 FR 35668
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -387,20 +386,22 @@ gaming:
     note: 'Listed as: "Pueblo of Jemez Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Pueblo of Jemez, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2015.06.22_pueblo_of_jemez_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/22/2015-15207/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated June 9, 2015. (source compact-nm-pueblo-of-jemez-new-mexico-2015)'
   - state: NM
     status: disapproved
-    approved: '2014-08-27'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2014-08-27'
     locator: result page 22 (?page=22), row 24
-    note: 'Listed as: "Pueblo of Jemez Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
-      "Pueblo of Jemez, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2014.08.27_pueblo_of_jemez_disapproval_letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Pueblo of Jemez Tribal State Gaming Compact" (Disapproved); list''s Tribe column: "Pueblo
+      of Jemez, New Mexico". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2014.08.27_pueblo_of_jemez_disapproval_letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Aug. 27, 2014. (source compact-nm-pueblo-of-jemez-2014-08-27)'
   - state: NM
     status: deemed-approved
     dispute_resolution_summary: Within two years of a discovered violation a party serves written notice,
@@ -533,23 +534,23 @@ sensitivity:
   restricted: false
 governing_documents:
 - kind: court-rules
-  title: Rules of Criminal Procedure
+  title: Title II, Rules of Criminal Procedure
   link: https://www.jemezpueblo.org/wp-content/uploads/2026/04/2.-Title-II-Rules-of-Criminal-Procedure.pdf
   source: pueblo-of-jemez-rules-of-criminal-procedure-546b2288
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Rules of Civil Procedure
+  title: Title XVIII, Rules of Civil Procedure
   link: https://www.jemezpueblo.org/wp-content/uploads/2026/06/18.-Title-XVIII-Rule-of-Civil-Procedures.pdf
   source: pueblo-of-jemez-rules-of-civil-procedure-2a54a4ea
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (20 titles and ordinances on the nation's website)
   link: https://www.jemezpueblo.org/government/tribal-court/

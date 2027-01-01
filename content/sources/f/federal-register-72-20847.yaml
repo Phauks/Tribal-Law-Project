@@ -2,11 +2,13 @@ key: federal-register-72-20847
 kind: federal-register-notice
 citation:
   type: legislation
-  title: in its discretion, may grant or deny re­ Postponement of Conference quests for conference
+  title: Emergency School Aid Act, Minority Group Isolation; Grants or Contracts, 45 C.F.R. Part 185
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: 25730-25765
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 72-20847
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1972-12-02/pdf/FR-1972-12-02.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+- voting-and-civil-rights
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: in its discretion, may grant or deny re­ Postponement of Conference quests for conference, 37 Fed. Reg. 25,730 (Dec. 2, 1972). Cut from the day''s issue on GovInfo (FR-1972-12-02, pages 38-73 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Emergency School Aid Act, Minority Group Isolation; Grants or Contracts, 45 C.F.R. Part 185, 37 Fed. Reg. 25,730 (Dec. 2, 1972). Cut from the day''s issue on GovInfo (FR-1972-12-02, pages 38-73 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -436,61 +436,61 @@ gaming:
   compacts:
   - state: CA
     status: disapproved
-    approved: '2021-11-23'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2021-11-23'
     locator: result page 8 (?page=8), row 15
-    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Disapproved);
-      list''s Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.10.14%20Middleton%20Rancheria%20Tribal%20State%20Gaming%20Compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Disapproved); list''s
+      Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.10.14%20Middleton%20Rancheria%20Tribal%20State%20Gaming%20Compact.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Nov. 23, 2021. (source compact-ca-middletown-rancheria-of-pomo-indians-of-california-2021-11-23)'
   - state: CA
     status: disapproved
-    approved: '2022-07-22'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-07-22'
     locator: result page 8 (?page=8), row 16
-    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Disapproved);
-      list''s Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.07.22_middletown_rancheria_disapproval_letter_tribe.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Disapproved); list''s
+      Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.07.22_middletown_rancheria_disapproval_letter_tribe.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated July 22, 2022. (source compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-07-22)'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
-    federal_register_citation: 88 FR 42386
+    status: expired
+    federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-06-30'
     locator: result page 8 (?page=8), row 17
-    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Extensions);
-      list''s Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_middletown_rancheria_of_pomo_indians_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Extensions); list''s
+      Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_middletown_rancheria_of_pomo_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/06/30/2023-14084/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-middletown-rancheria-of-pomo.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-middletown-rancheria-of-pomo-indians-of-california-2022-06-30)'
   - state: CA
-    status: approved
-    approved: '2023-06-30'
+    status: expired
     federal_register_citation: 88 FR 42386
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2023-06-30'
     locator: result page 8 (?page=8), row 18
-    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Extensions);
-      list''s Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.06.30_middletown_rancheria_of_pomo_indians_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Middletown Rancheria of Pomo Indians Tribal State Gaming Compact" (Extensions); list''s
+      Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.06.30_middletown_rancheria_of_pomo_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/06/30/2023-14084/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-middletown-rancheria-of-pomo.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-middletown-rancheria-of-pomo-indians-of-california-2023-06-30)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -500,10 +500,12 @@ gaming:
     note: 'Listed as: "Middletown Rancheria of Pomo lndians Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Middletown Rancheria of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Middletown%20Rancheria%20of%20Pomo%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Matched on the Tribe column because the title spelling did not match the roster. Federal Register
-      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Matched on the Tribe column because the title spelling did not match the roster. Federal Register citation
+      converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on May 5, 2000. (source compact-ca-middletown-rancheria-of-pomo-indians-of-california-2000-05-16)'
   - state: CA
     status: approved
+    approved: '2000-05-05'
     dispute_resolution_summary: After written notice the parties meet and confer within 10 days, and if
       not resolved within 30 calendar days of the first meeting either party may seek arbitration under
       American Arbitration Association commercial rules (one neutral arbitrator, or three if either side

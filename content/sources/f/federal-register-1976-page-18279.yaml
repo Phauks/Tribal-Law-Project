@@ -2,7 +2,7 @@ key: federal-register-1976-page-18279
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: U.S. Government Manual Advertisement
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
@@ -22,7 +22,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1976-04-30/pdf/FR-1976-04-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-76-12618
-- federal-register-76-12675
 file:
   storage_key: federal-register/1976/page-18279.pdf
   checksum: e37bc293ae86fd2b07d752ab2aea6cd62bb48abe02b1b7722a64eaf3422eb296
@@ -41,7 +40,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 41 Fed. Reg. 18,279 (Apr. 30, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-30, pages 205-208 of the scan), kept because it is about Indians or tribes (heading: American Indians? (page 817)). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: U.S. Government Manual Advertisement, 41 Fed. Reg. 18,279 (Apr. 30, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-30, pages 205-208 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

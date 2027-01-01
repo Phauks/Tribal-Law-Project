@@ -2,11 +2,13 @@ key: federal-register-93-15798
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Notice of Fund Availability (N O FA ) for Fiscal Year 1993, and Notice of Program Guidelines for the Family Unification Demonstration Program
+  title: Family Unification Demonstration Program, Notice of Funding Availability for Fiscal Year 1993
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 36264-8
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 93-15798
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-07-06/pdf/FR-1993-07-06.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- child-welfare
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Notice of Fund Availability (N O FA ) for Fiscal Year 1993, and Notice of Program Guidelines for the Family Unification Demonstration Program, 58 Fed. Reg. 36,264 (July 6, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-06, pages 158-182 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Family Unification Demonstration Program, Notice of Funding Availability for Fiscal Year 1993, 58 Fed. Reg. 36,264 (July 6, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-06, pages 158-182 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

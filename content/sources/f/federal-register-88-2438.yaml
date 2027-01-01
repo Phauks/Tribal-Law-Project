@@ -8,7 +8,7 @@ citation:
   volume: '53'
   page: '3236'
   author:
-  - literal: U.S. Department of Education
+  - literal: U.S. Department of Education, National Advisory Council on Indian Education
   number: FR Doc. 88-2438
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-02-04/pdf/FR-1988-02-04.pdf
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Advisory Council on Indian Education; Meeting, 53 Fed. Reg. 3236 (Feb. 4, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-04, pages 62-62 of the scan), kept because it is about Indians or tribes (heading: National Advisory Council on Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Advisory Council on Indian Education; Meeting, 53 Fed. Reg. 3236 (Feb. 4, 1988). Cut from the day''s issue on GovInfo (FR-1988-02-04, pages 62-62 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

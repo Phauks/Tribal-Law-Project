@@ -93,7 +93,8 @@ describe('the treaties dataset', () => {
 		const signed = column(dataset, 'signed');
 		const dates = dataset.rows.map((row) => (row[signed] as string | null) ?? '');
 		expect(dates).toEqual([...dates].sort((first, second) => first.localeCompare(second)));
-		const keys = dataset.rows.map((row) => `${row[column(dataset, 'title')]}|${row[signed]}`);
+		// Two treaties signed on one day can share a title, so the page in the Statutes at Large tells them apart.
+		const keys = dataset.rows.map((row) => `${row[column(dataset, 'title')]}|${row[signed]}|${row[column(dataset, 'statutes-at-large')] ?? ''}`);
 		expect(new Set(keys).size).toBe(keys.length);
 		for (const row of dataset.rows) {
 			const year = row[column(dataset, 'year')] as string | null;

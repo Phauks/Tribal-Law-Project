@@ -2,11 +2,13 @@ key: federal-register-79-8704
 kind: federal-register-notice
 citation:
   type: legislation
-  title: INDIAN CREEK WATERSHED PROJECT, INDIANA Intent Not To Prepare an Environmental Impact Statement for Deauthorization of Funding of the Indian Creek Watershed
+  title: Intent Not to Prepare an Environmental Impact Statement, Indian Creek Watershed Project, Indiana
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: '17541'
+  author:
+  - literal: U.S. Department of Agriculture, Soil Conservation Service
   number: FR Doc. 79-8704
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1979-03-22/pdf/FR-1979-03-22.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1979-03-22/pdf/FR-1979-03-22.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-79-8956
 file:
   storage_key: federal-register/1979/79-8704.pdf
   checksum: 466865c1831fed39eec3ae2f485409eb97ddef3aa592a2932f2bc77a948f64fd
@@ -42,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: INDIAN CREEK WATERSHED PROJECT, INDIANA Intent Not To Prepare an Environmental Impact Statement for Deauthorization of Funding of the Indian Creek Watershed, 44 Fed. Reg. 17,541 (Mar. 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-03-22, pages 79-79 of the scan), kept because it is about Indians or tribes (heading: INDIAN CREEK WATERSHED PROJECT,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Intent Not to Prepare an Environmental Impact Statement, Indian Creek Watershed Project, Indiana, 44 Fed. Reg. 17,541 (Mar. 22, 1979). Cut from the day''s issue on GovInfo (FR-1979-03-22, pages 79-79 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

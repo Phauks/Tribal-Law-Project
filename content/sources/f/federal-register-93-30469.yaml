@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '58'
   page: 65406-65407
+  author:
+  - literal: National Indian Gaming Commission
   number: FR Doc. 93-30469
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-12-14/pdf/FR-1993-12-14.pdf
@@ -35,32 +37,43 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
-- forest-county-potawatomi-community
-- mississippi-band-of-choctaw-indians
-- stockbridge-munsee-community
-- lower-sioux-indian-community-in-the-state-of-minnesota
-- sokaogon-chippewa-community
-- white-mountain-apache-tribe-of-the-fort-apache-reservation
-- bay-mills-indian-community
-- chitimacha-tribe-of-louisiana
-- reno-sparks-indian-colony
-- standing-rock-sioux-tribe-of-north-and-south-dakota
 - apache-tribe-of-oklahoma
-- nooksack-indian-tribe
-- yavapai-apache-nation-of-the-camp-verde-indian-reservation
-- tohono-oodham-nation-of-arizona
+- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+- bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+- bay-mills-indian-community
+- chippewa-cree-indians-of-the-rocky-boys-reservation
+- chitimacha-tribe-of-louisiana
+- forest-county-potawatomi-community
 - grand-portage-band
 - hoopa-valley-tribe
+- lower-sioux-indian-community-in-the-state-of-minnesota
+- mississippi-band-of-choctaw-indians
+- nooksack-indian-tribe
+- pascua-yaqui-tribe-of-arizona
+- reno-sparks-indian-colony
+- seneca-cayuga-nation
+- shakopee-mdewakanton-sioux-community-of-minnesota
+- soboba-band-of-luiseno-indians
+- sokaogon-chippewa-community
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- stockbridge-munsee-community
+- swinomish-indian-tribal-community
+- tohono-oodham-nation-of-arizona
 - tonto-apache-tribe-of-arizona
-- bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+- white-earth-band
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- yavapai-apache-nation-of-the-camp-verde-indian-reservation
+topics:
+- gaming
+subjects:
+- gaming
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Approval of Class III Tribal Gaming Ordinances, 58 Fed. Reg. 65,406 (Dec. 14, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-14, pages 140-141 of the scan), kept because it is about Indians or tribes (heading: Approval of Class III Tribal Gaming). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Approval of Class III Tribal Gaming Ordinances, 58 Fed. Reg. 65,406 (Dec. 14, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-14, pages 140-141 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

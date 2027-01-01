@@ -484,6 +484,8 @@ def records(args) -> None:
     written = 0
     held = []
     for item in decisions:
+        if item["name"] == "Blank Page":  # 52 IBIA 272: a page the Board left blank, listed in its index
+            continue
         if item["held"]:
             held.append(item)
             continue

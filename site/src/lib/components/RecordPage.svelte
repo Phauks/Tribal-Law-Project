@@ -124,6 +124,8 @@
 	 */
 	.record-glance {
 		max-width: max(var(--layout-measure), calc(var(--layout-measure) / var(--text-scale)));
+		/* Above the text on a narrow page, where a first section that opens with a paragraph, as a form's does, sat right against the box. */
+		margin-bottom: var(--space-4);
 	}
 
 	/*

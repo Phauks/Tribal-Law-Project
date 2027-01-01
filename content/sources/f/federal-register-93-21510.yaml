@@ -2,11 +2,13 @@ key: federal-register-93-21510
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Fiscal Year 1994 Program Announcement; Availability of Funds and Request for Applications: Request for Applications T o Establish and Conduct National Resource Centers'
+  title: Request for Applications To Establish and Conduct National Resource Centers for Older Indians, Native Alaskans, and Native Hawaiians
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: '46974'
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration on Aging
   number: FR Doc. 93-21510
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-09-03/pdf/FR-1993-09-03.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fiscal Year 1994 Program Announcement; Availability of Funds and Request for Applications: Request for Applications T o Establish and Conduct National Resource Centers, 58 Fed. Reg. 46,974 (Sept. 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-03, pages 226-226 of the scan), kept because it is about Indians or tribes (heading: for Older Indians, Native Alaskans, and). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Request for Applications To Establish and Conduct National Resource Centers for Older Indians, Native Alaskans, and Native Hawaiians, 58 Fed. Reg. 46,974 (Sept. 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-03, pages 226-226 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

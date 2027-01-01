@@ -509,23 +509,23 @@ governing_documents:
   locator: page of the nation's website that lists them
   note: The page links 4 files of this kind, each kept as its own record (found by script, Unverified).
 - kind: court-rules
-  title: Court of Appeals Court Rules Eff 2023
+  title: Court of Appeals Court Rules
   link: https://www.colvilletribes.com/s/BRN3C2AF44FF359_002689.pdf
   source: confederated-tribes-of-the-colville-reservation-court-of-appeals-court-rules-eff-2023-895a5374
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Court Rules, Eff 01-01-19
+  title: Court of Appeals Court Rules
   link: https://www.colvilletribes.com/s/COACR-TOC-Rules-packet-Eff-01-01-191.pdf
   source: confederated-tribes-of-the-colville-reservation-court-rules-eff-01-01-19-4698c4ac
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (10 titles and ordinances on the nation's website)
   link: https://www.colvilletribes.com/enrollment
@@ -630,7 +630,6 @@ gaming:
   compacts:
   - state: WA
     status: approved
-    approved: '2021-09-15'
     federal_register_citation: 86 FR 51373
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -640,11 +639,12 @@ gaming:
     note: 'Listed as: "Confederated Tribes of the Colville Reservation Tribal State Gaming Compact" (Approve);
       list''s Tribe column: "Confederated Tribes of the Colville Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.09.15_confederated_tribes_of_the_colville_reservation_tribal_state_gamign_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/09/15/2021-19842/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-washington.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-wa-confederated-tribes-of-the-colville-reservation-2021-09-15)'
   - state: WA
     status: approved
-    approved: '2003-01-08'
+    approved: '2002-12-18'
     federal_register_citation: 68 FR 1068
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -653,12 +653,13 @@ gaming:
     locator: result page 38 (?page=38), row 6
     note: 'Listed as: "Confederated Tribes of the Colville Reservation Tribal State Gaming Compact" (Approve);
       list''s Tribe column: "Confederated Tribes of the Colville Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2003.01.08_confederated_tribes_of_the_colville_reservation_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2003/01/08/03-339/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2003/01/08/03-339/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 18, 2002. (source compact-wa-confederated-tribes-of-the-colville-reservation-2003-01-08)'
   - state: WA
     status: approved
-    approved: '2015-06-04'
+    approved: '2015-05-29'
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -668,11 +669,12 @@ gaming:
     note: 'Listed as: "Confederated Tribes of the Colville Reservation Tribal State Gaming Compact" (Approve);
       list''s Tribe column: "Confederated Tribes of the Colville Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2015.06.04_confederated_tribes_of_the_colville_reservation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13712/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 29, 2015. (source compact-wa-confederated-tribes-of-the-colville-reservation-2015-06-04)'
   - state: WA
     status: approved
-    approved: '2007-05-31'
+    approved: '2007-05-17'
     federal_register_citation: 72 FR 30392
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -682,10 +684,12 @@ gaming:
     note: 'Listed as: "Confederated Tribes of the Colville Reservation Tribal State Gaming Compact" (Approve);
       list''s Tribe column: "Confederated Tribes of the Colville Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.05.31_confederated_tribes_of_the_colville_reservation_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/05/31/E7-10397/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 17, 2007. (source compact-wa-confederated-tribes-of-the-colville-reservation-2007-05-31)'
   - state: WA
     status: approved
+    approved: '2002-12-18'
     dispute_resolution_summary: After written notice the parties meet and confer within 10 business days;
       if the dispute is unresolved 20 business days after the first meeting they may at their option use
       formal mediation and then, if both choose it, arbitration, and a party not satisfied after those

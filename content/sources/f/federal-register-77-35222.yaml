@@ -2,11 +2,13 @@ key: federal-register-77-35222
 kind: federal-register-notice
 citation:
   type: legislation
-  title: NATIONAL ADVISORY COUNCIL ON INDIAN EDUCATION Cancellation of Public Committee Meeting
+  title: Cancellation of Public Committee Meeting, National Advisory Council on Indian Education
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: '62207'
+  author:
+  - literal: Office of Education
   number: FR Doc. 77-35222
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-12-09/pdf/FR-1977-12-09.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1977-12-09/pdf/FR-1977-12-09.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-77-35303
 file:
   storage_key: federal-register/1977/77-35222.pdf
   checksum: b9bb4edd83ad823f7444799ee25a975e23cb0a07d50f0bc9a76fbdd2c41f34c7
@@ -36,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NATIONAL ADVISORY COUNCIL ON INDIAN EDUCATION Cancellation of Public Committee Meeting, 42 Fed. Reg. 62,207 (Dec. 9, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-09, pages 93-93 of the scan), kept because it is about Indians or tribes (heading: NATIONAL ADVISORY COUNCIL ON INDIAN). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Cancellation of Public Committee Meeting, National Advisory Council on Indian Education, 42 Fed. Reg. 62,207 (Dec. 9, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-09, pages 93-93 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

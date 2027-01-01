@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { clock, initials, partAt, turnAt } from '#lib/case-arguments.ts';
+import { clock, initials, labelsWithRoom, partAt, turnAt } from '#lib/case-arguments.ts';
 import { argumentDays } from '#lib/server/case-arguments.ts';
 import { withArgumentLine } from '#lib/server/case-pages.ts';
 import { sources } from '#lib/server/content.ts';
@@ -40,6 +40,14 @@ describe('argument player helpers', () => {
 		];
 		expect(partAt(parts, 100)).toEqual({ index: 0, within: 100 });
 		expect(partAt(parts, 6000)).toEqual({ index: 1, within: 336 });
+	});
+
+	it('leaves off a name under the time bar that would print over another', () => {
+		// Two advocates with room, then a rebuttal that starts under the second's name.
+		expect(labelsWithRoom([{ left: 0, right: 60 }, { left: 200, right: 260 }, { left: 250, right: 300 }])).toEqual([true, true, false]);
+		// "Earlier cases that day" gives way to the first advocate.
+		expect(labelsWithRoom([{ left: 0, right: 140, yields: true }, { left: 40, right: 90 }, { left: 95, right: 150 }])).toEqual([false, true, false]);
+		expect(labelsWithRoom([])).toEqual([]);
 	});
 });
 

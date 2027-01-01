@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- reservations
 access:
   open: true
   pull_from:
@@ -62,3 +64,8 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705122446/https://www.govinfo.gov/app/details/SERIALSET-08105_00_00-022-0155-0000
   captured: '2026-07-05'
+subjects:
+- government
+tribes:
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- san-carlos-apache-tribe-of-the-san-carlos-reservation

@@ -1,0 +1,63 @@
+key: federal-register-84-12587
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Flood Insurance Program; Final Flood Elevation Determinations, 44 CFR Part 67
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 20004-20015
+  author:
+  - literal: Federal Emergency Management Agency
+  number: FR Doc. 84-12587
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-05-11/pdf/FR-1984-05-11.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 5
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-05-11/pdf/FR-1984-05-11.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-84-12330
+- federal-register-84-12580
+- federal-register-84-12871
+file:
+  storage_key: federal-register/1984/84-12587.pdf
+  checksum: 806ee80e70458973d07353c5f31aae1d84b02c75e976555dc217cde830829756
+  media_type: application/pdf
+  bytes: 2282148
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- burns-paiute-tribe
+topics:
+- water-and-irrigation
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Flood Insurance Program; Final Flood Elevation Determinations, 44 CFR Part 67, 49 Fed. Reg. 20,004 (May 11, 1984). Cut from the day''s issue on GovInfo (FR-1984-05-11, pages 58-69 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-05-11 by script; not compared with the printed page

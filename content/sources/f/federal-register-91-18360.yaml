@@ -1,0 +1,58 @@
+key: federal-register-91-18360
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Contract Procedures, 23 C.F.R. Part 635
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 37000-37011
+  author:
+  - literal: U.S. Department of Transportation, Federal Highway Administration
+  number: FR Doc. 91-18360
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-08-02/pdf/FR-1991-08-02.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 8
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-08-02/pdf/FR-1991-08-02.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-18352
+file:
+  storage_key: federal-register/1991/91-18360.pdf
+  checksum: 412aaa4f40c5e5152c49320a7ce94e04b3c99592fec717d0959cdec0950708d2
+  media_type: application/pdf
+  bytes: 15199052
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+- roads-and-rights-of-way
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Contract Procedures, 23 C.F.R. Part 635, 56 Fed. Reg. 37,000 (Aug. 2, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-02, pages 14-25 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-08-02 by script; not compared with the printed page

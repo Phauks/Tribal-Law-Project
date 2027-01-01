@@ -1,0 +1,59 @@
+key: federal-register-66-7639
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Redelegation of Authority With Respect to Forestry Matters, Red Lake Agency
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '31'
+  page: 9552-9553
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 66-7639
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1966-07-14/pdf/FR-1966-07-14.pdf
+  issued:
+    date-parts:
+    - - 1966
+      - 7
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1966-07-14/pdf/FR-1966-07-14.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1966/66-7639.pdf
+  checksum: e1c12fb8667ba917e4a0e03e4935178075e790ed39b6d9910b2717ff89842788
+  media_type: application/pdf
+  bytes: 483558
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- timber
+- agency-organization
+subjects:
+- land
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Redelegation of Authority With Respect to Forestry Matters, Red Lake Agency, 31 Fed. Reg. 9552 (July 14, 1966). Cut from the day''s issue on GovInfo (FR-1966-07-14, pages 20-21 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1966-07-14 by script; not compared with the printed page

@@ -2,11 +2,13 @@ key: federal-register-71-2627
 kind: federal-register-notice
 citation:
   type: legislation
-  title: AND ORDER FUNCTIONS TAHOE NATIONAL FOREST, CALIF. Notice of Determination
+  title: Indian Tribes Performing Law and Order Functions, Notice of Determination
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '36'
   page: '3531'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 71-2627
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1971-02-26/pdf/FR-1971-02-26.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1971-02-26/pdf/FR-1971-02-26.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-71-2628
 file:
   storage_key: federal-register/1971/71-2627.pdf
   checksum: 4b5dba54d2537f24e5adb4e7f4ff9f18f427a875a11eb95d7d03cd18b2751b92
@@ -36,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- omaha-tribe-of-nebraska
+topics:
+- law-enforcement
+- tribal-government
+subjects:
+- jurisdiction
+- criminal
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: AND ORDER FUNCTIONS TAHOE NATIONAL FOREST, CALIF. Notice of Determination, 36 Fed. Reg. 3531 (Feb. 26, 1971). Cut from the day''s issue on GovInfo (FR-1971-02-26, pages 29-29 of the scan), kept because it is about Indians or tribes (heading: Order of Transfer of Administrative The listing of Indian tribes perform­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Tribes Performing Law and Order Functions, Notice of Determination, 36 Fed. Reg. 3531 (Feb. 26, 1971). Cut from the day''s issue on GovInfo (FR-1971-02-26, pages 29-29 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

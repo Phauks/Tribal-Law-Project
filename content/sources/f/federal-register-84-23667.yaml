@@ -2,13 +2,13 @@ key: federal-register-84-23667
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Community Development Block Grants for Indian Tribes and Alaskan Native Villages
+  title: Community Development Block Grants for Indian Tribes and Alaskan Native Villages, 24 C.F.R. Part 571
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 35367-35379
   author:
-  - literal: U.S. Department of Housing and Urban Development
+  - literal: U.S. Department of Housing and Urban Development, Office of Assistant Secretary for Community Planning and Development
   number: FR Doc. 84-23667
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1984-09-07/pdf/FR-1984-09-07.pdf
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Community Development Block Grants for Indian Tribes and Alaskan Native Villages, 49 Fed. Reg. 35,367 (Sept. 7, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-07, pages 43-55 of the scan), kept because it is about Indians or tribes (heading: for Indian Tribes and Alaskan Native). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Community Development Block Grants for Indian Tribes and Alaskan Native Villages, 24 C.F.R. Part 571, 49 Fed. Reg. 35,367 (Sept. 7, 1984). Cut from the day''s issue on GovInfo (FR-1984-09-07, pages 43-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

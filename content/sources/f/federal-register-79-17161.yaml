@@ -1,0 +1,60 @@
+key: federal-register-79-17161
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Commercial and Recreational Salmon Fisheries off Washington, Oregon, and California; Supplemental Notice of Proposed Rulemaking, 50 C.F.R. Part 661
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 32012-32013
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
+  number: FR Doc. 79-17161
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-06-04/pdf/FR-1979-06-04.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 6
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-06-04/pdf/FR-1979-06-04.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-17031
+- federal-register-79-17464
+file:
+  storage_key: federal-register/1979/79-17161.pdf
+  checksum: bf0890476227ee3a4f4c9bc79f45337494804b3bb01d206b2b115279e23821e8
+  media_type: application/pdf
+  bytes: 554967
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- makah-indian-tribe-of-the-makah-indian-reservation
+topics:
+- fisheries
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Commercial and Recreational Salmon Fisheries off Washington, Oregon, and California; Supplemental Notice of Proposed Rulemaking, 50 C.F.R. Part 661, 44 Fed. Reg. 32,012 (June 4, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-04, pages 82-83 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-06-04 by script; not compared with the printed page

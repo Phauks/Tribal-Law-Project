@@ -2,11 +2,13 @@ key: federal-register-78-9815
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CENTRAL AND HELD ORGAN IZA TION FUNCTIONS
+  title: Central and Field Organization Functions
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 15791-15800
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 78-9815
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-04-14/pdf/FR-1978-04-14.pdf
@@ -23,7 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1978-04-14/pdf/FR-1978-04-14.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-78-9920
 - federal-register-78-9966
 file:
   storage_key: federal-register/1978/78-9815.pdf
@@ -43,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CENTRAL AND HELD ORGAN IZA TION FUNCTIONS, 43 Fed. Reg. 15,791 (Apr. 14, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-14, pages 201-210 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Central and Field Organization Functions, 43 Fed. Reg. 15,791 (Apr. 14, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-14, pages 201-210 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

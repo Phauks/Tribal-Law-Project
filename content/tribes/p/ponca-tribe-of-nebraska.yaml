@@ -576,15 +576,15 @@ governing_documents:
   note: Historical text as originally approved; the nation may have amended or replaced it since. Document
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation, title and year 1936; the second gap review also confirmed this link.
-- kind: constitution
-  title: CONSTITUTION AND BYLAWS
+- kind: law-code
+  title: Constitution and Bylaws of Osni Ponka Youth Council
   link: https://poncatribe-ne.gov/wp-content/uploads/2026/06/YouthCouncil_Constitution_Bylaws_021525.pdf
   source: ponca-tribe-of-nebraska-constitution-and-bylaws-ea735785
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: TITLE VI
   link: https://poncatribe-ne.gov/wp-content/uploads/2023/05/law_code_titleVI_230523.pdf
@@ -670,21 +670,20 @@ gaming:
   compacts:
   - state: IA
     status: deemed-approved
-    approved: '2021-03-05'
     federal_register_citation: 86 FR 12965
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2021-03-05'
     locator: result page 14 (?page=14), row 8
-    note: 'Listed as: "Ponca Tribe of Nebraska Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Ponca Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.03.05%20Ponca%20Tribe%20Tribal%20State%20Gaming%20Compact_0.pdf.
+    note: 'Listed as: "Ponca Tribe of Nebraska Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Ponca Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.03.05%20Ponca%20Tribe%20Tribal%20State%20Gaming%20Compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/03/05/2021-04499/indian-gaming-tribal-state-class-iii-gaming-compact-taking-effect-in-the-state-of-iowa.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ia-ponca-tribe-of-nebraska-2021)'
   - state: IA
     status: deemed-approved
-    approved: '2021-03-05'
     dispute_resolution_summary: For a non-material breach the parties meet and confer within 15 days of
       written notice, the complaining party may then make a written demand, a refused demand goes to mediation
       under American Arbitration Association commercial mediation rules, and issues left in the mediator's

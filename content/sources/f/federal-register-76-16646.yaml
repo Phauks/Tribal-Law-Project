@@ -1,0 +1,59 @@
+key: federal-register-76-16646
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: State of Alaska, Revised Notice of Public Hearings and Prehearing Order
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 21832-21834
+  number: FR Doc. 76-16646
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-05-28/pdf/FR-1976-05-28.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 5
+      - 28
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-05-28/pdf/FR-1976-05-28.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-15497-1976-05-28
+- federal-register-76-15692
+file:
+  storage_key: federal-register/1976/76-16646.pdf
+  checksum: df030b3820f4083b2916ed2a897298c7738b15201bdf7b8fd30f0aa93d321fe1
+  media_type: application/pdf
+  bytes: 883913
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- hunting-and-wildlife
+subjects:
+- environment
+- jurisdiction
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: State of Alaska, Revised Notice of Public Hearings and Prehearing Order, 41 Fed. Reg. 21,832 (May 28, 1976). Cut from the day''s issue on GovInfo (FR-1976-05-28, pages 90-92 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-05-28 by script; not compared with the printed page

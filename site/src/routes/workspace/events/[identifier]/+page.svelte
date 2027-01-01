@@ -3,6 +3,7 @@
 	import DataTable from '#lib/components/DataTable.svelte';
 	import Dropdown from '#lib/components/Dropdown.svelte';
 	import SearchableDropdown from '#lib/components/SearchableDropdown.svelte';
+	import TimeField from '#lib/components/TimeField.svelte';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import Download from '@lucide/svelte/icons/download';
 	import EventFields from '#lib/components/EventFields.svelte';
@@ -199,11 +200,11 @@
 	<div class="row-form first">
 		<div class="field">
 			<label for="session-starts">Starts at</label>
-			<input type="time" id="session-starts" name="starts" required />
+			<TimeField id="session-starts" name="starts" required />
 		</div>
 		<div class="field">
 			<label for="session-ends">Ends at <span class="hint">(optional)</span></label>
-			<input type="time" id="session-ends" name="ends" />
+			<TimeField id="session-ends" name="ends" />
 		</div>
 	</div>
 	<div class="field">

@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '45'
   page: 81265-81273
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 80-38307
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-12-10/pdf/FR-1980-12-10.pdf
@@ -34,13 +36,31 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- ak-chin-indian-community
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+- tohono-oodham-nation-of-arizona
+- fort-mcdowell-yavapai-nation
+- yavapai-apache-nation-of-the-camp-verde-indian-reservation
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+- pascua-yaqui-tribe-of-arizona
+- tonto-apache-tribe-of-arizona
+- yavapai-prescott-indian-tribe
+topics:
+- water-and-irrigation
+- reservations
+- environmental-review
+subjects:
+- trust
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Central Arizona Project; Allocations of Project Water to Indian Tribes, 45 Fed. Reg. 81,265 (Dec. 10, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-10, pages 75-83 of the scan), kept because it is about Indians or tribes (heading: Project W ater to Indian Tribes). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Central Arizona Project; Allocations of Project Water to Indian Tribes, 45 Fed. Reg. 81,265 (Dec. 10, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-10, pages 75-83 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
