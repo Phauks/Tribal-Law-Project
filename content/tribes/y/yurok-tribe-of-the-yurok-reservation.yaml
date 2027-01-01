@@ -643,7 +643,6 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2007-11-02'
     federal_register_citation: 72 FR 62264
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -653,11 +652,12 @@ gaming:
     note: 'Listed as: "Yurok Tribe of the Yurok Reservation Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Yurok Tribe of the Yurok Reservation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.11.02_yurok_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/11/02/E7-21624/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-yurok-tribe-of-the-yurok-reservation-2007-11-02)'
   - state: CA
     status: approved
-    approved: '2016-10-31'
+    approved: '2016-10-21'
     federal_register_citation: 81 FR 75427
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -667,11 +667,11 @@ gaming:
     note: 'Listed as: "Yurok Tribe of the Yurok Reservation Tribal State Gaming Compact" (Approve); list''s
       Tribe column: "Yurok Tribe of the Yurok Reservation, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202016.10.31%20Yurok%20Tribe%202016%20Compact%20Packet.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2016/10/31/2016-26251/indian-gaming-approval-of-amendment-to-tribal-state-class-iii-gaming-compact-in-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 21, 2016. (source compact-ca-yurok-tribe-of-the-yurok-reservation-2016-10-31)'
   - state: CA
-    status: approved
-    approved: '2026-07-07'
+    status: in-effect
     federal_register_citation: 91 FR 41655
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -683,9 +683,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2026/07/07/2026-13701/indian-gaming-extension-of-tribal-state-class-iii-gaming-compact-between-the-yurok-tribe-of-the.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-yurok-tribe-of-the-yurok-reservation-2026-07-07)'
   - state: CA
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
       and must meet and confer within 30 days; if unresolved either party may seek arbitration before
       a single arbitrator under the American Arbitration Association Commercial Arbitration Rules, though
@@ -733,8 +734,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

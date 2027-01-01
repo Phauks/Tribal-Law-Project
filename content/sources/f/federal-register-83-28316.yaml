@@ -1,0 +1,60 @@
+key: federal-register-83-28316
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: State Grants; Amendments to Alaska State Grant Regulations, 43 C.F.R. Part 2620
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 48398-48403
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 83-28316
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-10-18/pdf/FR-1983-10-18.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 10
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-10-18/pdf/FR-1983-10-18.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-83-28225
+file:
+  storage_key: federal-register/1983/83-28316.pdf
+  checksum: 62db05fb01bedaa1e696a5d730f01585ac75f0d566ae3f01011dd7f5d031ac6a
+  media_type: application/pdf
+  bytes: 912316
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- land-sales-and-leases
+- alaska-native-corporations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: State Grants; Amendments to Alaska State Grant Regulations, 43 C.F.R. Part 2620, 48 Fed. Reg. 48,398 (Oct. 18, 1983). Cut from the day''s issue on GovInfo (FR-1983-10-18, pages 176-181 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-10-18 by script; not compared with the printed page

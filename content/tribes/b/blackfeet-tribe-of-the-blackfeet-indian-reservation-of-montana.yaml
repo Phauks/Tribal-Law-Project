@@ -567,14 +567,14 @@ governing_documents:
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation, title and year 1936; the second gap review also confirmed this link.
 - kind: constitution
-  title: National IndianLaw Library
+  title: Constitution and By-Laws for the Blackfeet Tribe of the Blackfeet Indian Reservation of Montana
   link: https://blackfeetnation.com/wp-content/uploads/2026/12/Blackfeet-Constitution-single-pages.pdf
   source: blackfeet-tribe-of-the-blackfeet-indian-reservation-of-monta-national-indianlaw-library-2e971394
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (8 titles and ordinances on the nation's website)
   link: https://blackfeetnation.com/2021/12/21/notice-of-opportunity-to-comment-civil-commitment-code-domestic-violence-code/
@@ -676,21 +676,22 @@ gaming:
   compacts:
   - state: MT
     status: approved
-    approved: '1996-10-25'
+    approved: '1996-10-10'
     federal_register_citation: 61 FR 55312
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1996-10-25'
     locator: result page 19 (?page=19), row 16
-    note: 'Listed as: "Blackfeet Tribe of the Blackfeet Indian Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Blackfeet Tribe of the Blackfeet Indian Reservation of Montana".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.10.25_blackfeet_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Blackfeet Tribe of the Blackfeet Indian Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Blackfeet Tribe of the Blackfeet Indian Reservation of Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.10.25_blackfeet_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/10/25/96-27424/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 10, 1996. (source compact-mt-blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana-1996-10-25)'
   - state: MT
     status: approved
+    approved: '1996-10-10'
     dispute_resolution_summary: The interim agreement has no arbitration, mediation or other dispute resolution
       procedure; for substantial failure either party may terminate after giving 30 days' written notice
       and an opportunity to cure.
@@ -766,7 +767,7 @@ jurisdiction:
   locator: 400 U.S. at 425
   note: 'Quote as printed in the official report (dash punctuation as in the PDF text). Holding at 427: the Tribal Council''s unilateral action was insufficient under the 1953 Act.'
 - topic: public-law-280
-  value: optional-state
+  value: not-assumed
   detail: Montana law lets any other tribe request state jurisdiction by resolution to the governor, who must proclaim it within 60 days, but only after the tribe's own approval and the consent of each affected county commission. (Mont. Code Ann. § 2-1-302.)
   source: montana-code-annotated-2-1-301
   confidence: high
@@ -853,32 +854,6 @@ treaties:
   confidence: medium
   verification: inferred
   locator: p. 736 (Treaty with the Blackfeet, 1855; Kappler header "Oct. 17, 1855. | 11 Stat., 657. | Ratified Apr. 15, 1856. | Proclaimed Apr. 25, 1856.")
-  note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Piegan (Blackfeet Tribe of Montana) The page is the treaty's first page as the Oklahoma State University database's address gives it.
-- title: Treaty with the Blackfeet Sioux, 1865
-  signed: '1865-10-19'
-  statutes_at_large: 14 Stat. 727
-  kappler:
-    volume: 2
-    page: 898
-    link: https://treaties.okstate.edu/treaties/treaty-with-the-blackfeet-sioux-1865-0898
-  signatory: Blackfeet
-  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
-  confidence: medium
-  verification: inferred
-  locator: p. 898 (Treaty with the Blackfeet Sioux, 1865; Kappler header "Oct. 19, 1865. | 14 Stat., 727. | Ratified Mar. 5, 1866. | Proclaimed Mar. 17, 1866.")
-  note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Piegan (Blackfeet Tribe of Montana) The page is the treaty's first page as the Oklahoma State University database's address gives it.
-- title: Treaty with the Sioux-Brule, Oglala, Miniconjou, Yanktonai, Hunkpapa, Blackfeet, Cuthead, Two Kettle, Sans Arcs, and Santee-and Arapaho, 1868
-  signed: '1868-04-29'
-  statutes_at_large: 15 Stat. 635
-  kappler:
-    volume: 2
-    page: 998
-    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-brule-oglala-miniconjou-yanktonai-hunkpapa-blackfeet-cuthead-two-kettle-sans-arcs-and-santee-and-arapaho-1868-0998
-  signatory: Blackfeet
-  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
-  confidence: medium
-  verification: inferred
-  locator: p. 998 (Treaty with the Sioux-Brule, Oglala, Miniconjou, Yanktonai, Hunkpapa, Blackfeet, Cuthead, Two Kettle, Sans Arcs, and Santee-and Arapaho, 1868; Kappler header "Apr. 29, 1868. | 15 Stats., 635. | Ratified, Feb. 16, 1869. | Proclaimed, Feb. 24, 1869.")
   note: The nation's official name carries the name the treaty gives this party. Linked to the nation by Claude (AI assistant) from the treaty's text and the nation's name, not from a source that names the successor; not yet checked against a second source. Piegan (Blackfeet Tribe of Montana) The page is the treaty's first page as the Oklahoma State University database's address gives it.
 land_establishment:
 - land_area: Blackfeet Reserve, Montana (as then bounded)

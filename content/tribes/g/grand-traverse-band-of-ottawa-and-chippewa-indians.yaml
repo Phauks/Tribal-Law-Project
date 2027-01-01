@@ -577,15 +577,15 @@ governing_documents:
   as_of: '2022'
   locator: Michigan section, entry 'Grand Traverse Band of Ottawa and Chippewa Indians'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
-- kind: constitution
-  title: NREC By-Laws
+- kind: law-code
+  title: Treaty Rights, Natural Resource and Environmental Committee By-Laws
   link: https://www.gtbindians.org/downloads/nrec_bylaws.pdf
   source: grand-traverse-band-of-ottawa-and-chippewa-indians-nrec-by-laws-45b8ea22
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: corporate-charter
   title: Appendix A (CORA Charter)
   link: https://www.gtbindians.org/downloads/appendix_a_cora_charter_1.pdf
@@ -605,24 +605,23 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: ORDER FORMALLY ADOPTING SUBCHAPTER 4.800 (ELECTION CASES) OF GTB TRIBAL COURT RULES, AND RECOGNIZING THAT
-    SUBCHAPTER'S PRECEDENCE UNDER LAW
+  title: Order Formally Adopting Subchapter 4.800 (Election Cases) of GTB Tribal Court Rules
   link: https://www.gtbindians.org/downloads/tribal_court_rules_committee.pdf
   source: grand-traverse-band-of-ottawa-and-chippewa-indians-order-formally-adopting-subchapter-4-800-election-1f11e154
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Click Here to see the GTB Tribal Court Rules Subchapter 8.500 SDVCJ Jury, Rights, and Pool
+  title: Subchapter 8.500, SDVCJ Jury, Rights, and Pool
   link: https://www.gtbindians.org/downloads/2019_4_2.pdf
   source: grand-traverse-band-of-ottawa-and-chippewa-indians-click-here-to-see-the-gtb-tribal-court-rules-subch-7dae0d31
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (12 titles and ordinances on the nation's website)
   link: https://www.gtbindians.org/gamingcommission.asp
@@ -738,17 +737,18 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-11-30'
     locator: result page 16 (?page=16), row 9
-    note: 'Listed as: "Grand Traverse Band of Ottawa and Chippewa Indians Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Grand Traverse Band of Ottawa and Chippewa Indians, Michigan".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_grand_traverse_band_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Grand Traverse Band of Ottawa and Chippewa Indians Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Grand Traverse Band of Ottawa and Chippewa Indians, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_grand_traverse_band_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-grand-traverse-band-of-ottawa-and-chippe-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules

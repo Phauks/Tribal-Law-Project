@@ -2,11 +2,13 @@ key: federal-register-1976-page-46996
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Programs Under Comprehensive Employment and Training Act, 29 C.F.R. Parts 94, 95, 96, 98, 99
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 46996-47022
+  author:
+  - literal: U.S. Department of Labor, Office of the Secretary
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1976-10-26/pdf/FR-1976-10-26.pdf
   issued:
@@ -21,8 +23,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1976-10-26/pdf/FR-1976-10-26.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-76-31082
 file:
   storage_key: federal-register/1976/page-46996.pdf
   checksum: 37d3479f95a5dee195743cd0e417bd6444856cbfb2720116743a592a641e7de0
@@ -35,13 +35,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 41 Fed. Reg. 46,996 (Oct. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-26, pages 142-168 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Programs Under Comprehensive Employment and Training Act, 29 C.F.R. Parts 94, 95, 96, 98, 99, 41 Fed. Reg. 46,996 (Oct. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-10-26, pages 142-168 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

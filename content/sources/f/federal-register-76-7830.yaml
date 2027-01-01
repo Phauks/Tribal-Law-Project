@@ -1,0 +1,57 @@
+key: federal-register-76-7830
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Law Enforcement Standards; Extension of Comment Period, 25 C.F.R. Part 11
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 11529-11530
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 76-7830
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-03-19/pdf/FR-1976-03-19.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 3
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-03-19/pdf/FR-1976-03-19.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1976/76-7830.pdf
+  checksum: 43d51007d2dd605cb0d0badab517ebb6dc3be896430f1b1c2362b31a9d9378cf
+  media_type: application/pdf
+  bytes: 445854
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- law-enforcement
+subjects:
+- criminal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Law Enforcement Standards; Extension of Comment Period, 25 C.F.R. Part 11, 41 Fed. Reg. 11,529 (Mar. 19, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-19, pages 77-78 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-03-19 by script; not compared with the printed page

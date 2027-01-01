@@ -2,11 +2,13 @@ key: federal-register-65-13084
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'PART 213— EXCEPTED SERVICE . Part 213 is revised to read as follows: Subpart A— General Provisions Sec. 213.101 D e fin itions'
+  title: Excepted Service, 5 C.F.R. Part 213
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '30'
   page: 15057-15080
+  author:
+  - literal: U.S. Civil Service Commission
   number: FR Doc. 65-13084
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1965-12-07/pdf/FR-1965-12-07.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 213— EXCEPTED SERVICE . Part 213 is revised to read as follows: Subpart A— General Provisions Sec. 213.101 D e fin itions, 30 Fed. Reg. 15,057 (Dec. 7, 1965). Cut from the day''s issue on GovInfo (FR-1965-12-07, pages 5-28 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Excepted Service, 5 C.F.R. Part 213, 30 Fed. Reg. 15,057 (Dec. 7, 1965). Cut from the day''s issue on GovInfo (FR-1965-12-07, pages 5-28 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

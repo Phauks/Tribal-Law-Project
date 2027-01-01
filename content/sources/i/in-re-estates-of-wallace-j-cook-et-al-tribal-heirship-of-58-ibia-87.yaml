@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- absentee-shawnee-tribe-of-indians-of-oklahoma
+- shawnee-tribe
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: absentee-shawnee-tribe-of-indians-of-oklahoma
+    named_as: Absentee Shawnee Allotments
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: shawnee-tribe
+    named_as: Shawnees
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 24 times; not yet checked.
 access:
   open: true
   pull_from:

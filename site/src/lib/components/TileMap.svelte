@@ -91,7 +91,7 @@
 	//
 	// Small land areas get a dot until their outline is big enough to see, and nearby dots are grouped into numbered circles when zoomed out. Selecting a place goes to its row in the table.
 	import { tick, untrack } from 'svelte';
-	import type { Map as MapLibreMap, StyleSpecification, LayerSpecification, SourceSpecification, ExpressionSpecification, FilterSpecification } from 'maplibre-gl';
+	import type { Map as MapLibreMap, StyleSpecification, LayerSpecification, SourceSpecification, ExpressionSpecification, FilterSpecification, SymbolLayerSpecification } from 'maplibre-gl';
 	import type { TileMapData } from '#lib/server/nations-map.ts';
 	import { motionDuration, motionEasing } from '#lib/motion.ts';
 	import { censusYearFor, writeCessionsSwitch } from '#lib/historic-map.ts';
@@ -617,9 +617,13 @@
 				{ id: 'routes', type: 'line', source: 'routes', 'source-layer': 'routes', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': colors.action, 'line-width': 2.5 } }
 			);
 		};
+		/** The states' shade, strong where a reader compares states and faint close in, where it would hide the towns' names. */
+		const stateFade: ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 6, 0.85, 9, 0.35];
+		/** Where a state's name goes: its middle, else a little to one side, so the small states of the East keep theirs. States with more nations are placed first. */
+		const stateNamePlaces = { 'text-variable-anchor': ['center', 'left', 'right', 'top', 'bottom', 'bottom-left', 'top-left'], 'text-radial-offset': 0.9, 'symbol-sort-key': ['-', 0, ['get', 'count']] } as const;
 		/** Each state shaded by its number of nations, with its name and number. */
 		const addStatesByCount = () => {
-			fills.push({ id: 'states', type: 'fill', source: 'places', 'source-layer': 'states', paint: { 'fill-color': hovered(stateShade), 'fill-opacity': 0.85 } });
+			fills.push({ id: 'states', type: 'fill', source: 'places', 'source-layer': 'states', paint: { 'fill-color': hovered(stateShade), 'fill-opacity': stateFade } });
 			tops.push({ id: 'states-lines', type: 'line', source: 'places', 'source-layer': 'states', paint: { 'line-color': colors.line, 'line-width': 0.8 } });
 			// Each state's name and its number of nations, as on the approved States view (map engine mockup 4). On the two darkest shades the words are paper with an ink halo, so they keep their contrast, as on the drawn map.
 			const onDark: ExpressionSpecification = ['>=', ['get', 'countClass'], 3];
@@ -627,7 +631,7 @@
 				id: 'states-names',
 				type: 'symbol',
 				source: 'state-names',
-				layout: { 'text-field': ['concat', ['get', 'name'], '\n', ['to-string', ['get', 'count']]], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-max-width': 8, 'text-padding': 2 },
+				layout: { 'text-field': ['concat', ['get', 'name'], '\n', ['to-string', ['get', 'count']]], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-max-width': 8, 'text-padding': 1, ...stateNamePlaces } as unknown as SymbolLayerSpecification['layout'],
 				paint: { 'text-color': ['case', onDark, colors.paper, colors.ink], 'text-halo-color': ['case', onDark, colors.ink, colors.paper], 'text-halo-width': 1.5 }
 			});
 		};
@@ -651,7 +655,7 @@
 			const byStateShade = (entries.length > 0
 				? ['match', ['get', 'code'], ...entries.flatMap(([code, state]) => [code, colors.classes[state.shade]]), colors.classes[0]]
 				: colors.classes[0]) as unknown as ExpressionSpecification;
-			fills.push({ id: 'states', type: 'fill', source: 'places', 'source-layer': 'states', paint: { 'fill-color': hovered(byStateShade), 'fill-opacity': 0.85 } });
+			fills.push({ id: 'states', type: 'fill', source: 'places', 'source-layer': 'states', paint: { 'fill-color': hovered(byStateShade), 'fill-opacity': stateFade } });
 			const stateShadeNumber = (entries.length > 0 ? ['match', ['get', 'code'], ...entries.flatMap(([code, state]) => [code, state.shade]), 0] : ['literal', 0]) as unknown as ExpressionSpecification;
 			fills.push(patternOver('states-patterns', { source: 'places', 'source-layer': 'states' }, stateShadeNumber));
 			tops.push({ id: 'states-lines', type: 'line', source: 'places', 'source-layer': 'states', paint: { 'line-color': colors.line, 'line-width': 0.8 } });
@@ -666,7 +670,7 @@
 					id: 'states-names',
 					type: 'symbol',
 					source: 'state-names',
-					layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-max-width': 8, 'text-padding': 2 },
+					layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-max-width': 8, 'text-padding': 1, ...stateNamePlaces } as unknown as SymbolLayerSpecification['layout'],
 					paint: { 'text-color': colors.ink, 'text-halo-color': colors.paper, 'text-halo-width': 1.5 }
 				}
 			);
@@ -881,6 +885,13 @@
 			);
 		}
 		if (journeys) addJourneys(journeys);
+		// The states' names go over the office and land area dots, which would cover them, and the base map leaves out its own names for the same states.
+		const stateNames = tops.findIndex((layer) => layer.id === 'states-names');
+		if (stateNames !== -1) {
+			tops.push(...tops.splice(stateNames, 1));
+			const theirs = over.find((layer): layer is SymbolLayerSpecification => layer.id === 'places_region');
+			if (theirs) theirs.filter = ['all', theirs.filter ?? true, ['!in', 'name', ...Object.values(data.states).map((state) => state.name)]] as unknown as FilterSpecification;
+		}
 		const landAreaLayers = new Set(['land-areas', 'land-areas-patterns', 'land-areas-lines']);
 		const dotLayers = new Set(['area-groups', 'area-group-counts', 'area-dots', 'area-names']);
 		// The offices mark nations with no land area today, so they go with today's map too.

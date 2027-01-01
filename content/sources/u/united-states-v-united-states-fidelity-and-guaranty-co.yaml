@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 309 U.S. 506 (1940). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep309/usrep309506/usrep309506.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1939-047), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [sovereign-immunity, jurisdiction]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw and Chickasaw Nations
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 510). The United States sued on the Nations' behalf, and the disputed judgment ran against the Nations.
+  - nation: the-chickasaw-nation
+    named_as: Choctaw and Chickasaw Nations
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 510). The United States sued on the Nations' behalf, and the disputed judgment ran against the Nations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

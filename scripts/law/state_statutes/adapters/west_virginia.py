@@ -131,8 +131,15 @@ class WestVirginia(State):
             time.sleep(self.PAUSE)
         print(f'WV: {len(missing)} sections missing from the combined answers, {len(failed)} failed', *failed[:40], flush=True)
 
+    # The code numbers sections within articles (§1-1-1 is chapter 1, article 1): the side column lists the article.
+    UNIT = ('Article',)
+    REFERENCE = (r'§\s?(\d+[A-Z]?-\d+[A-Z]?-\d+[a-z]?(?:\.\d+)?)\b', SITE + '/{number}/')
+
+    def printed_label(self, number: str) -> str:
+        return f'§{number}'
+
     def parse(self, raw: Path) -> Iterator[Section]:
-        seen, titles = set(), {}
+        seen, titles, outline = set(), {}, {}
         chapters = list(dict.fromkeys(CHAPTER_LINK.findall((raw / 'sitemap.xml').read_text())))
         for chapter in chapters:
             page_path = raw / 'chapters' / f'{chapter}.html'
@@ -151,24 +158,27 @@ class WestVirginia(State):
                 title_name = f'Chapter {chapter}: {chapter_name} / Article {article}: {article_name}'
                 titles[f'{chapter}-{article}'] = title_name
                 answer = json.loads(path.read_text()).get('html') or ''
-                for number, heading, text in self.split(answer, f'{chapter}-{article}-'):
+                levels = [['Chapter', chapter, chapter_name], ['Article', article, article_name]]
+                outline[f'{chapter}-{article}'] = levels
+                for number, heading, text, lines in self.split(answer, f'{chapter}-{article}-'):
                     if number.upper() in seen:
                         continue
                     seen.add(number.upper())
-                    yield self.section(number, heading, text, chapter, article, title_name)
+                    yield self.section(number, heading, text, chapter, article, title_name, lines, levels)
         # A few sections are left out of their article's combined answer; each was saved from its own page.
         for path in sorted((raw / 'sections').glob('*.html')) if (raw / 'sections').exists() else []:
             page = path.read_text(errors='replace')
             body = re.search(r"<div class='sectiontext[^']*'>(.*?)</div>", page, re.S)
             chapter, article = path.stem.split('-')[:2]
-            for number, heading, text in self.split(body.group(1) if body else '', f'{chapter}-{article}-'):
+            for number, heading, text, lines in self.split(body.group(1) if body else '', f'{chapter}-{article}-'):
                 if number.upper() in seen or number.upper() != path.stem.upper():
                     continue
                 seen.add(number.upper())
-                yield self.section(number, heading, text, chapter, article, titles.get(f'{chapter}-{article}', ''))
+                yield self.section(number, heading, text, chapter, article, titles.get(f'{chapter}-{article}', ''), lines,
+                                   outline.get(f'{chapter}-{article}', [['Chapter', chapter, ''], ['Article', article, '']]))
 
     @staticmethod
-    def split(answer: str, prefix: str) -> Iterator[tuple[str, str, str]]:
+    def split(answer: str, prefix: str) -> Iterator[tuple[str, str, str, list[str]]]:
         """Split an article's combined answer into (number, heading, text). A section's head is usually an <h4>
         ("§1-1-1. Counties comprising state of West Virginia."), but some articles print it as an <h2> or as a paragraph,
         with the heading in the same paragraph or none at all ("§31-1-1." and then "Repealed.")."""
@@ -182,21 +192,21 @@ class WestVirginia(State):
             head = HEAD.match(mended)
             if head and head.group(1).upper().startswith(prefix.upper()) and len(line) < 1000:
                 if current:
-                    yield current[0], current[1], clean(' '.join(parts))
+                    yield current[0], current[1], clean(' '.join(parts)), [clean(part) for part in parts]
                 chapter, article, rest = head.group(1).rstrip('.').split('-', 2)
                 current, parts = (f'{chapter.upper()}-{article.upper()}-{rest}', (head.group(2) or '').rstrip('.').strip()), []
             elif current and line and block.group(1) == 'p':
                 # Headings (h2 to h4) that are not a section's head are part and subpart titles ("PART 5. TEMPORARY RELIEF ...").
                 parts.append(line)
         if current:
-            yield current[0], current[1], clean(' '.join(parts))
+            yield current[0], current[1], clean(' '.join(parts)), [clean(part) for part in parts]
 
     @staticmethod
-    def section(number, heading, text, chapter, article, title_name) -> Section:
+    def section(number, heading, text, chapter, article, title_name, lines, levels) -> Section:
         status = 'live'
         if GONE.match(heading) or GONE.match(text[:40]) or not text:
             status = 'reserved' if heading.lower().startswith('reserved') else 'repealed'
         return Section(number=number, heading=heading, text=text, url=f'{SITE}/{number}/', status=status,
-                       title=f'{chapter}-{article}', title_name=title_name)
+                       title=f'{chapter}-{article}', title_name=title_name, lines=lines, path=levels)
 
 ADAPTER = WestVirginia()

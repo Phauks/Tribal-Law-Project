@@ -2,11 +2,13 @@ key: federal-register-57-1495
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 27— Loans to Chippewa Ind ian Marketing Associatio nP art 30— Authority of Commissioner and Superintendent REVOCATION OF PARTS
+  title: Revocation of Parts 27 and 30, Loans to Chippewa Indian Marketing Association
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '22'
   page: '1218'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 57-1495
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1957-02-28/pdf/FR-1957-02-28.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 27— Loans to Chippewa Ind ian Marketing Associatio nP art 30— Authority of Commissioner and Superintendent REVOCATION OF PARTS, 22 Fed. Reg. 1218 (Feb. 28, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-28, pages 54-54 of the scan), kept because it is about Indians or tribes (heading: Subchapter E— Credit to Indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Revocation of Parts 27 and 30, Loans to Chippewa Indian Marketing Association, 22 Fed. Reg. 1218 (Feb. 28, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-28, pages 54-54 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

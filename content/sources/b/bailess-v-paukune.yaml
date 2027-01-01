@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 344 U.S. 171 (1952). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep344/usrep344171/usrep344171.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1952-020), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, land, trust]
+tribes:
+- apache-tribe-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: apache-tribe-of-oklahoma
+    named_as: Apache Indian, Paukune
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 171), though which nation of today is meant is likely rather than certain. The case is about the allotment of an Apache man in Caddo County. The place and the 1901 date point to today's Apache Tribe of Oklahoma, but the opinion does not name the nation or the reservation. The nation was not a party.
+  not_linked:
+  - named_as: Osage
+    reason: Named only in discussing Levindale Lead Co. v. Coleman.
+  - named_as: Fort Sill Apache Tribe
+    reason: The opinion says only "Apache"; the 1901 allotment makes this nation unlikely.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

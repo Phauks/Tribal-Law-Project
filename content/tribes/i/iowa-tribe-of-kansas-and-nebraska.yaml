@@ -474,23 +474,14 @@ governing_documents:
   as_of: '1937'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
 - kind: law-code
-  title: Site Terms & Conditions
-  link: https://iowatribeofkansasandnebraska.com/wp-content/uploads/2025/03/Terms-and-Conditions-for-Citizen-Portal.pdf
-  source: iowa-tribe-of-kansas-and-nebraska-site-terms-conditions-23d2fb9a
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Conservation Code Chapter 35
+  title: Chapter 35, Conservation Code
   link: https://iowatribeofkansasandnebraska.com//wp-content/uploads/2020/05/Fish-and-Wildlife-Code-Book.pdf
   source: iowa-tribe-of-kansas-and-nebraska-conservation-code-chapter-35-18a2811a
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -525,7 +516,6 @@ gaming:
   compacts:
   - state: KS
     status: deemed-approved
-    approved: '2026-02-06'
     federal_register_citation: 91 FR 5509
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -535,24 +525,27 @@ gaming:
     note: 'Listed as: "Iowa Tribe of Kansas and Nebraska - Kansas Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Iowa Tribe of Kansas and Nebraska". Document: https://www.bia.gov/sites/default/files/media_document/iowa_tribe_of_kansas_and_nebraska-kansas_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2026/02/06/2026-02379/indian-gaming-approval-by-operation-of-law-of-the-amendment-to-the-iowa-tribe-of-kansas-and.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ks-iowa-tribe-of-kansas-and-nebraska-2026-02-06)'
   - state: KS
     status: approved
-    approved: '1995-07-06'
+    approved: '1995-06-23'
     federal_register_citation: 60 FR 35320
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-07-06'
     locator: result page 14 (?page=14), row 25
-    note: 'Listed as: "Iowa Tribe of Kansas and Nebraska Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Iowa Tribe of Kansas and Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.07.06_iowa_tribe_of_kansas_nebraska_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Iowa Tribe of Kansas and Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Iowa Tribe of Kansas and Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.07.06_iowa_tribe_of_kansas_nebraska_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1995/07/06/95-16599/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 23, 1995. (source compact-ks-iowa-tribe-of-kansas-and-nebraska-1995-07-06)'
   - state: KS
-    status: deemed-approved
+    status: approved
+    approved: '1995-06-23'
     dispute_resolution_summary: The parties must use best efforts to negotiate for at least 14 days, after
       which either party may refer the dispute to binding arbitration before a sole agreed arbitrator
       or a three-member panel, with judicial enforcement in the United States District Court for Kansas.
@@ -663,8 +656,7 @@ jurisdiction:
   verification: bulk-import
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Nebraska"
-  note: Statute is primary; nation matched to Nebraska by state named in the nation's official name in
-    the 2026 list (multi-state nation), so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Nebraska by state named in the nation's official name in the 2026 list (multi-state nation), so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

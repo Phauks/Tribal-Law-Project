@@ -2,11 +2,13 @@ key: federal-register-84-6391-1984-04-19-5
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Current and Projected Rulemakings Timetable
+  title: Current and Projected Rulemakings for Indian Affairs Programs
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 15989-16002
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 84-6391
   URL: https://www.govinfo.gov/content/pkg/FR-1984-04-19/pdf/FR-1984-04-19.pdf
   issued:
@@ -42,13 +44,33 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- hoopa-valley-tribe
+- navajo-nation
+- the-osage-nation
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+topics:
+- education
+- child-welfare
+- enrollment
+- land-sales-and-leases
+subjects:
+- family
+- government
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Current and Projected Rulemakings Timetable, 49 Fed. Reg. 15,989 (Apr. 19, 1984). Cut from the day''s issue on GovInfo (FR-1984-04-19, pages 415-428 of the scan), kept because it is about Indians or tribes (names Indians or tribes 120 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Current and Projected Rulemakings for Indian Affairs Programs, 49 Fed. Reg. 15,989 (Apr. 19, 1984). Cut from the day''s issue on GovInfo (FR-1984-04-19, pages 415-428 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

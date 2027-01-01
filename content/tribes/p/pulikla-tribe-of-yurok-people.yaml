@@ -10,6 +10,13 @@ names:
     as_of: '2026-01-30'
     locator: 91 Fed. Reg. 4104
     note: Listed in the notice as a previous name.
+  - name: Coast Indian Community of Yurok Indians of the Resighini Rancheria, California
+    source: bia-recognized-entities-1997
+    confidence: high
+    verification: bulk-import
+    as_of: '1997-10-23'
+    locator: 62 Fed. Reg. 55271
+    note: An earlier name, printed in the federal lists from 1981 to 1997.
   official_source: bia-recognized-entities-2026
 recognition:
 - type: federal
@@ -303,8 +310,7 @@ justice_institutions:
 gaming:
   compacts:
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -312,30 +318,30 @@ gaming:
     as_of: '2022-06-30'
     locator: result page 10 (?page=10), row 13
     note: 'Listed as: "Resighini Rancheria Tribal State Gaming Compact" (Extensions); list''s Tribe column:
-      "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_resighini_rancheria_tribal_state_gaming_compact.pdf.
+      "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_resighini_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
-      The Office of Indian Gaming lists this action under Extensions (extension of compact term). Name
-      matched to roster by spelling variant. Federal Register citation converted from the linked document
-      number through the Federal Register API (source federal-register-api-gaming-notices).'
+      The Office of Indian Gaming lists this action under Extensions (extension of compact term). Name matched
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: It only
+      extends the term of a compact, which needs no approval by the Interior Department (25 C.F.R. § 293.5).
+      (source compact-ca-pulikla-tribe-of-yurok-people-2022-06-30)'
   - state: CA
     status: deemed-approved
-    approved: '2024-01-23'
     federal_register_citation: 89 FR 4333
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2024-01-23'
     locator: result page 10 (?page=10), row 14
-    note: 'Listed as: "Resighini Rancheria Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
-      column: "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.01.23_resighini_rancheria_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Resighini Rancheria Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
+      "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.01.23_resighini_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/01/23/2024-01231/indian-gaming-approval-by-operation-of-law-of-amendment-to-class-iii-tribal-state-gaming-compacts.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). (source compact-ca-pulikla-tribe-of-yurok-people-2024)'
   - state: CA
-    status: approved
-    approved: '2023-12-28'
+    status: expired
     federal_register_citation: 88 FR 89723
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -343,27 +349,28 @@ gaming:
     as_of: '2023-12-28'
     locator: result page 10 (?page=10), row 15
     note: 'Listed as: "Resighini Rancheria Tribal State Gaming Compact" (Extensions); list''s Tribe column:
-      "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.12.28_resighini_rancheria_tribal_state_gaming_compact.pdf.
+      "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.12.28_resighini_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/12/28/2023-28711/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
-      The Office of Indian Gaming lists this action under Extensions (extension of compact term). Name
-      matched to roster by spelling variant. Federal Register citation converted from the linked document
-      number through the Federal Register API (source federal-register-api-gaming-notices).'
+      The Office of Indian Gaming lists this action under Extensions (extension of compact term). Name matched
+      to roster by spelling variant. Federal Register citation converted from the linked document number through
+      the Federal Register API (source federal-register-api-gaming-notices). What the document shows: It only
+      extends the term of a compact, which needs no approval by the Interior Department (25 C.F.R. § 293.5).
+      (source compact-ca-pulikla-tribe-of-yurok-people-2023-12-28)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2000-05-16'
     locator: result page 10 (?page=10), row 16
-    note: 'Listed as: "Resighini Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "PuliklaTribe of Yurok People (previously listed as Resighini Rancheria, California)". Document:
-      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Resighini%20Rancheria%20Tribal%20State%20Gaming%20Compact_0.pdf.
+    note: 'Listed as: "Resighini Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column: "PuliklaTribe
+      of Yurok People (previously listed as Resighini Rancheria, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Resighini%20Rancheria%20Tribal%20State%20Gaming%20Compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on May 5, 2000. (source compact-ca-pulikla-tribe-of-yurok-people-2000-05-16)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -403,8 +410,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

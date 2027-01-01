@@ -109,15 +109,25 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 301 U.S. 358 (1937). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep301/usrep301358/usrep301358.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1936-120), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, trust]
+tribes:
+- minnesota-chippewa-tribe
+- red-lake-band-of-chippewa-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewa Indians of Minnesota
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 359). The plaintiffs were all the Chippewa Indians in Minnesota covered by the 1889 Act. Their claim was pressed against the Red Lake Band's interest, so it is linked to today's Minnesota Chippewa Tribe (White Earth, Leech Lake, Mille Lacs, Fond du Lac, Grand Portage and Bois Forte).
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Red Lake Band of Chippewas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 360). The Band joined the case on the side of the United States, and its reservation was the land at issue.
   not_linked:
-  - named_as: Chippewa Indians of Minnesota
-    reason: More than one of today's nations shares this name (bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation, burt-lake-band-of-ottawa-and-chippewa-indians, chippewa-cree-indians-of-the-rocky-boys-reservation, christian-pembina-chippewa-indians, grand-traverse-band-of-ottawa-and-chippewa-indians, kah-bay-kah-nong and 15 more); which the case concerns has not been checked.
-  - named_as: Chippewa Indians
-    reason: More than one of today's nations shares this name (bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation, burt-lake-band-of-ottawa-and-chippewa-indians, chippewa-cree-indians-of-the-rocky-boys-reservation, christian-pembina-chippewa-indians, grand-traverse-band-of-ottawa-and-chippewa-indians, kah-bay-kah-nong and 15 more); which the case concerns has not been checked.
+  - named_as: Pembina band
+    reason: The opinion treats it as joined with the Red Lake Band on the Red Lake Reservation and does not say which nation continues it.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

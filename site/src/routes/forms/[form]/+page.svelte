@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { beforeNavigate } from '$app/navigation';
 	import FileDownload from '#lib/components/FileDownload.svelte';
 	import { fileName } from '#lib/checksums.ts';
 	import { fileExtension } from '#lib/downloads.ts';
@@ -6,6 +7,7 @@
 	import FormDocument from '#lib/components/FormDocument.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
 	import { formHtml } from '#lib/forms.ts';
+	import { sentence } from '#lib/sentence.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -59,11 +61,25 @@
 	function printPage() {
 		window.print();
 	}
+
+	/** Answers are typed and not yet sent. They are kept nowhere, so leaving or reloading the page would lose them. */
+	let unsent = $state(false);
+
+	/** Has the browser ask before a reload or a closed tab loses the answers. Sending the form is not leaving it. */
+	function warnBeforeLeaving(event: BeforeUnloadEvent) {
+		if (unsent) event.preventDefault();
+	}
+
+	beforeNavigate((navigation) => {
+		if (unsent && !navigation.willUnload && navigation.to?.url.pathname !== navigation.from?.url.pathname && !window.confirm('Leave this form? What you typed will be lost.')) navigation.cancel();
+	});
 </script>
+
+<svelte:window onbeforeunload={warnBeforeLeaving} />
 
 <svelte:head>
 	<title>{template.title} · Forms · Tribal Law Project</title>
-	<meta name="description" content="{template.title}. When to use it: {template.summary}." />
+	<meta name="description" content="{template.title}. When to use it: {sentence(template.summary)}" />
 </svelte:head>
 
 {#snippet fieldError(errors: Record<string, string>, prefix: string, name: string)}
@@ -145,9 +161,12 @@
 			{:else}
 				Fill in the form and print it, or save it as a PDF from the Print window. Nothing you type is sent
 				to us.
+				{#if template.html.includes('[')}Words in brackets, such as [number], are for each court to set. Ask the clerk what they are.{/if}
 			{/if}
 		</p>
-		<p class="small muted no-print">You can say no to any part of the form. Leave out anything you would rather not answer.</p>
+		{#if data.sendable}
+			<p class="small muted no-print">You can say no to any part of the form. Leave out anything you would rather not answer.</p>
+		{/if}
 		{#if template.downloads}
 			<section class="form-downloads no-print" aria-labelledby="form-downloads-heading">
 				<h2 id="form-downloads-heading">Download</h2>
@@ -182,8 +201,8 @@
 			</div>
 		{/if}
 
-		<form method="post" action="?/send" novalidate>
-			<FormDocument html={formHtml(template, 'online', onlineValues)} mode="online" />
+		<form method="post" action="?/send" novalidate oninput={() => (unsent = true)} onsubmit={() => (unsent = false)}>
+			<FormDocument html={formHtml(template, 'online', onlineValues)} mode="online" courtPaper={!data.sendable} />
 
 			{#if data.sendable}
 				<fieldset id="send" class="panel no-print">

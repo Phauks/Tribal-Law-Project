@@ -110,10 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 324 U.S. 316 (1945). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep324/usrep324316/usrep324316.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1944-048), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- the-osage-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-osage-nation
+    named_as: Osage
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 316). The case is about an inherited Osage allotment and an Act on Osage land; the Nation was not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

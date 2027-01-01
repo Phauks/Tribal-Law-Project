@@ -108,10 +108,29 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 64 U.S. (23 How. 457) 457 (1860). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep064/usrep064457/usrep064457.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1859-115), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- citizen-potawatomi-nation
+- prairie-band-potawatomi-nation
+- pokagon-band-of-potawatomi-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: citizen-potawatomi-nation
+    named_as: the Pottawatomie nation; the Pottawatomie tribe of Indians of the State of Indiana and Michigan Territory
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 463), though which nation of today is meant is likely rather than certain. The Potawatomi of Indiana, Illinois and Michigan in the treaty of October 27, 1832. Most were later moved west and are today in the Citizen Potawatomi Nation and the Prairie Band Potawatomi Nation; the Pokagon Band stayed in the ceded country. Other Potawatomi nations of today may also descend from the signers, and the opinion does not say which bands signed.
+  - nation: prairie-band-potawatomi-nation
+    named_as: the Pottawatomie nation; the Pottawatomie tribe of Indians of the State of Indiana and Michigan Territory
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 463), though which nation of today is meant is likely rather than certain. The Potawatomi of Indiana, Illinois and Michigan in the treaty of October 27, 1832. Most were later moved west and are today in the Citizen Potawatomi Nation and the Prairie Band Potawatomi Nation; the Pokagon Band stayed in the ceded country. Other Potawatomi nations of today may also descend from the signers, and the opinion does not say which bands signed.
+  - nation: pokagon-band-of-potawatomi-indians
+    named_as: the Pottawatomie nation; the Pottawatomie tribe of Indians of the State of Indiana and Michigan Territory
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 463), though which nation of today is meant is likely rather than certain. The Potawatomi of Indiana, Illinois and Michigan in the treaty of October 27, 1832. Most were later moved west and are today in the Citizen Potawatomi Nation and the Prairie Band Potawatomi Nation; the Pokagon Band stayed in the ceded country. Other Potawatomi nations of today may also descend from the signers, and the opinion does not say which bands signed.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

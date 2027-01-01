@@ -1,0 +1,62 @@
+key: federal-register-83-33420
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Impact Aid Policy; Opportunity for Public Comment
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 55763-55766
+  author:
+  - literal: U.S. Department of Energy, Bonneville Power Administration
+  number: FR Doc. 83-33420
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-12-15/pdf/FR-1983-12-15.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 12
+      - 15
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-12-15/pdf/FR-1983-12-15.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-83-33255
+- federal-register-83-33335
+- federal-register-83-33336
+- federal-register-83-33404
+file:
+  storage_key: federal-register/1983/83-33420.pdf
+  checksum: c13779b1209c55ea33ab1466d6f76179742e8a21157673061848668985a912e3
+  media_type: application/pdf
+  bytes: 774673
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Impact Aid Policy; Opportunity for Public Comment, 48 Fed. Reg. 55,763 (Dec. 15, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-15, pages 53-56 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-12-15 by script; not compared with the printed page

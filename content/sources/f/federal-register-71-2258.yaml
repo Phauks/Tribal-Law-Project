@@ -2,11 +2,13 @@ key: federal-register-71-2258
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 2 0 , 1971 CUMULATIVE LIST OF PARTS AFFECTED— FEBRUARY
+  title: National Register of Historic Places
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '36'
   page: 3304-3340
+  author:
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 71-2258
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1971-02-20/pdf/FR-1971-02-20.pdf
@@ -34,13 +36,38 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- hopi-tribe-of-arizona
+- tohono-oodham-nation-of-arizona
+- zuni-tribe-of-the-zuni-reservation
+- pueblo-of-taos
+- pueblo-of-acoma
+- pueblo-of-santa-clara
+- san-carlos-apache-tribe-of-the-san-carlos-reservation
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
+- oglala-sioux-tribe
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma
+- pawnee-nation-of-oklahoma
+- nez-perce-tribe
+topics:
+- historic-preservation
+subjects:
+- culture
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 2 0 , 1971 CUMULATIVE LIST OF PARTS AFFECTED— FEBRUARY, 36 Fed. Reg. 3304 (Feb. 20, 1971). Cut from the day''s issue on GovInfo (FR-1971-02-20, pages 58-96 of the scan), kept because it is about Indians or tribes (names Indians or tribes 33 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Register of Historic Places, 36 Fed. Reg. 3304 (Feb. 20, 1971). Cut from the day''s issue on GovInfo (FR-1971-02-20, pages 58-96 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -108,10 +108,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 74 U.S. (7 Wall. 113) 113 (1869). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep074/usrep074113/usrep074113.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1868-017), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: the Western Cherokees; the Cherokee tribe
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 113), though which nation of today is meant is likely rather than certain. The Western Cherokees, or Old Settlers, had moved west before 1835 and by 1843 were part of the Cherokee Nation in Indian Territory. The United Keetoowah Band also has citizens who descend from them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -102,10 +102,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 103 U.S. 44 (1881). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep103/usrep103044/usrep103044.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1880-099), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, treaties, land]
+tribes:
+- sac-and-fox-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: sac-and-fox-nation
+    named_as: confederate tribes of Sacs and Foxes of the Mississippi
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 44). The treaties of 1859 and 1867 are construed. The opinion says the tribes removed from Kansas to the Indian Territory, "where they now reside," which is the Sac and Fox Nation in Oklahoma. The Sac and Fox Tribe of the Mississippi in Iowa shares the older name but is not the government that removed under the 1867 treaty.
+  not_linked:
+  - named_as: The Kansas Indians (5 Wall. 737)
+    reason: This is the name of an earlier case that the Court distinguishes.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,0 +1,59 @@
+key: federal-register-59-7344
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Finding and Order Vacating Withdrawal Under Federal Water Power Act, Utah
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: '7149'
+  author:
+  - literal: Federal Power Commission
+  number: FR Doc. 59-7344
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-09-03/pdf/FR-1959-09-03.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 9
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-09-03/pdf/FR-1959-09-03.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1959/59-7344.pdf
+  checksum: 41dfeece705c67ff52eb8b13116313c886275266e77b3d7a385b11c87185cf62
+  media_type: application/pdf
+  bytes: 340923
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+topics:
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Finding and Order Vacating Withdrawal Under Federal Water Power Act, Utah, 24 Fed. Reg. 7149 (Sept. 3, 1959). Cut from the day''s issue on GovInfo (FR-1959-09-03, pages 23-23 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-09-03 by script; not compared with the printed page

@@ -119,15 +119,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 474 U.S. 9 (1985). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep474/usrep474009/usrep474009.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1985-003), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [taxation]
 tribes:
 - chemehuevi-indian-tribe-of-the-chemehuevi-reservation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: chemehuevi-indian-tribe-of-the-chemehuevi-reservation
     named_as: Chemehuevi Indian Tribe
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 10). Plaintiff and respondent.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -109,10 +109,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 191 U.S. 93 (1903). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep191/usrep191093/usrep191093.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-045), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, jurisdiction]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 99). The Choctaw and Chickasaw Nations argued as respondents (p. 96); the writ was sought against the Choctaw and Chickasaw Citizenship Court.
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 100). Argued as a respondent with the Choctaw Nation (p. 96); the petitioner claimed Chickasaw citizenship.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

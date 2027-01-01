@@ -552,32 +552,14 @@ governing_documents:
     2026-11-21: the link the source gives (http://courts.menominee-nsn.gov/pdf/constitutionAndBylaws.pdf)
     returned HTTP 404, so it is not recorded.'
 - kind: constitution
-  title: MITW Constitution & Bylaws
+  title: Constitution and Bylaws
   link: https://menominee-nsn.gov/GovernmentPages/Documents/Tribal%20Constitution.pdf
   source: menominee-indian-tribe-of-wisconsin-mitw-constitution-bylaws-426a7f22
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Administrative Flowchart
-  link: https://menominee-nsn.gov/GovernmentPages/MITWAdministrativeFlowchart.pdf
-  source: menominee-indian-tribe-of-wisconsin-administrative-flowchart-e5e899d9
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Committee Flowchart
-  link: https://menominee-nsn.gov/GovernmentPages/MITWCommittee.pdf
-  source: menominee-indian-tribe-of-wisconsin-committee-flowchart-75a95e3c
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -677,7 +659,7 @@ gaming:
   compacts:
   - state: WI
     status: approved
-    approved: '1999-02-01'
+    approved: '1999-01-21'
     federal_register_citation: 64 FR 4890
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -686,12 +668,13 @@ gaming:
     locator: result page 46 (?page=46), row 9
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.02.01%20Menominee%20Indian%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/02/01/99-2278/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1999/02/01/99-2278/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 21, 1999. (source compact-wi-menominee-indian-tribe-of-wisconsin-1999-02-01)'
   - state: WI
     status: approved
-    approved: '1999-04-29'
+    approved: '1999-04-21'
     federal_register_citation: 64 FR 23096
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -701,21 +684,23 @@ gaming:
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.04.29%20Menominee%20Indian%20Tribe%20Gaming%20Compact%20Amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/04/29/99-10676/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Apr. 21, 1999. (source compact-wi-menominee-indian-tribe-of-wisconsin-1999-04-29)'
   - state: WI
     status: approved
-    approved: '1992-08-10'
+    approved: '1992-08-03'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-08-10'
     locator: result page 46 (?page=46), row 11
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.08.10%20Menominee%20Indian%20Tribe%20Gaming%20Compact.pdf.'
+      "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.08.10%20Menominee%20Indian%20Tribe%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Aug. 3, 1992. (source compact-wi-menominee-indian-tribe-of-wisconsin-1992)'
   - state: WI
     status: approved
-    approved: '2011-01-03'
+    approved: '2010-12-22'
     federal_register_citation: 76 FR 165
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -725,37 +710,39 @@ gaming:
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202011.01.03%20Menominee%20Indian%20Tribe%20of%20Wisconsin%202010%20Amendments%20to%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2011/01/03/2010-33094/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 22, 2010. (source compact-wi-menominee-indian-tribe-of-wisconsin-2011-01-03)'
   - state: WI
     status: deemed-approved
-    approved: '2003-07-22'
     federal_register_citation: 68 FR 43366
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2003-07-22'
     locator: result page 46 (?page=46), row 13
-    note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.07.22%20Menominee%20Indian%20Tribe%20Gaming%20Compact%20Amendments.pdf.
+    note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.07.22%20Menominee%20Indian%20Tribe%20Gaming%20Compact%20Amendments.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/07/22/03-18631/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 13, 2003. (source compact-wi-menominee-indian-tribe-of-wisconsin-2003-07-22)'
   - state: WI
     status: disapproved
-    approved: '2015-03-12'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2015-03-12'
     locator: result page 46 (?page=46), row 14
-    note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe
-      column: "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%20Menominee%20Indian%20Tribe%20Disapproved%202015%20Compact%20Amendment.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
+      "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%20Menominee%20Indian%20Tribe%20Disapproved%202015%20Compact%20Amendment.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Mar. 12, 2015. (source compact-wi-menominee-indian-tribe-of-wisconsin-2015-03-12)'
   - state: WI
     status: approved
-    approved: '2013-05-08'
+    approved: '2013-05-01'
     federal_register_citation: 78 FR 26801
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -765,11 +752,12 @@ gaming:
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202013.05.08%20Menominee%20Indian%20Tribe%20Compact%20Amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2013/05/08/2013-10923/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 1, 2013. (source compact-wi-menominee-indian-tribe-of-wisconsin-2013-05-08)'
   - state: WI
     status: approved
-    approved: '2000-10-19'
+    approved: '2000-10-04'
     federal_register_citation: 65 FR 62749
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -779,11 +767,12 @@ gaming:
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.10.19%20Menominee%20Indian%20Tribe%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/10/19/00-26882/indian-gaming-notice-of-approved-amended-tribal-state-compact.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 4, 2000. (source compact-wi-menominee-indian-tribe-of-wisconsin-2000-10-19)'
   - state: WI
     status: approved
-    approved: '2022-10-05'
+    approved: '2022-09-30'
     federal_register_citation: 87 FR 60409
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -793,11 +782,12 @@ gaming:
     note: 'Listed as: "Menominee Indian Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "Menominee Indian Tribe of Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.10.05_menominee_indian_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/10/05/2022-21607/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-wisconsin.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 30, 2022. (source compact-wi-menominee-indian-tribe-of-wisconsin-2022-10-05)'
   - state: WI
     status: approved
-    approved: '1992-08-10'
+    approved: '1992-08-03'
     dispute_resolution_summary: After written notice the State and Tribe meet within 30 days, and if the
       dispute is unresolved after 90 days either party may pursue any otherwise available remedy, with
       mediation or arbitration only by mutual agreement.
@@ -816,6 +806,19 @@ gaming:
       (for example the Ho-Chunk Nation fourth amendment), so the current text may differ. This fact describes
       the 1992 compact on purpose, because the 2000 amended and restated compact and the 2003 amendments replaced
       this Section XXIII (see the document history), so it does not describe the compact in effect.
+  - state: WI
+    status: deemed-approved
+    dispute_resolution_summary: A party that receives a written notice of dispute answers in writing within 7 days, and the State and Tribe meet within 10 days. If one negotiation session does not settle it, either party may demand non-binding mediation of at least two sessions, and after that arbitration by one arbitrator whose award binds both. The United States District Court can compel arbitration and confirm an award. Disputes over authorized games, dispute resolution, sovereign immunity, payments to the State and the State's costs go to a court instead of arbitration, unless the parties agree otherwise.
+    dispute_resolution_locator: Section XXIII (Dispute Resolution), as replaced by paragraph 33 of the 2003 amendments, printed pp. 8-11 (PDF pp. 10-13)
+    source: compact-wi-menominee-indian-tribe-of-wisconsin-2003-07-22
+    confidence: high
+    verification: read-in-full
+    as_of: '2003-07-22'
+    locator: 2003 amendments, paragraph 33, printed pp. 8-11 (PDF pp. 10-13)
+    document_version:
+      document: menominee-indian-tribe-of-wisconsin-wisconsin-gaming-compact
+      version: 2003-amendment
+    note: Dispute-resolution clause read from this nation's own compact amendments by Claude (AI assistant) on Dec. 23, 2026. The amendments the project holds from 2010, 2013 and 2022 do not replace this section; the 2010 amendments send disagreements over a new compact term to last best offer arbitration under it. The Interior Department disapproved the 2015 amendment.
   ordinances:
   - approved: '1994-02-02'
     link: https://www.nigc.gov?wpdmdl=10260&ind=10276
@@ -870,8 +873,9 @@ jurisdiction:
     March 1, 1976. Wisconsin is otherwise a mandatory state. (41 FR 8516)
   source: federal-register-1976-menominee-retrocession
   confidence: high
-  verification: inferred
+  verification: read-in-full
   as_of: '1976-03-01'
+  locator: 41 FR at 8516
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

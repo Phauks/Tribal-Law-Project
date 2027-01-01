@@ -2,11 +2,13 @@ key: federal-register-77-2229
 kind: federal-register-notice
 citation:
   type: legislation
-  title: D EVELO PMENT ALD ISA B ILITIES PROGRAM Regulations on Grants to States, Nonprofit Agencies, Colleges and Other Organizations
+  title: 'Developmental Disabilities Program: Regulations on Grants to States, Nonprofit Agencies, Colleges and Other Organizations, 45 CFR Parts 1385, 1386, 1387'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 5219-5292
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Human Development
   number: FR Doc. 77-2229
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-01-27/pdf/FR-1977-01-27.pdf
@@ -37,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- health
+subjects:
+- government
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: D EVELO PMENT ALD ISA B ILITIES PROGRAM Regulations on Grants to States, Nonprofit Agencies, Colleges and Other Organizations, 42 Fed. Reg. 5219 (Jan. 27, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-27, pages 211-234 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Developmental Disabilities Program: Regulations on Grants to States, Nonprofit Agencies, Colleges and Other Organizations, 45 CFR Parts 1385, 1386, 1387, 42 Fed. Reg. 5219 (Jan. 27, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-27, pages 211-234 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

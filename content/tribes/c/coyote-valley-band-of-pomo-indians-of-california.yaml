@@ -493,7 +493,6 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2004-12-20'
     federal_register_citation: 69 FR 76004
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -503,11 +502,11 @@ gaming:
     note: 'Listed as: "Coyote Valley Band of Pomo Indians Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Coyote Valley Band of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_12.20.2004_coyote_valley_band_of_pomo_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2004/12/20/04-27712/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-coyote-valley-band-of-pomo-indians-of-california-2004-12-20)'
   - state: CA
     status: deemed-approved
-    approved: '2012-12-28'
     federal_register_citation: 77 FR 76514
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -517,8 +516,9 @@ gaming:
     note: 'Listed as: "Coyote Valley Band of Pomo Indians Tribal State Gaming Compact" (Deemed Approved);
       list''s Tribe column: "Coyote Valley Band of Pomo Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.12.28_coyote_valley_band_of_pomo_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2012/12/28/2012-31181/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-coyote-valley-band-of-pomo-indians-of-california-2012-12-28)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -660,8 +660,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

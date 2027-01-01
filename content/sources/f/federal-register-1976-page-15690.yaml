@@ -1,0 +1,60 @@
+key: federal-register-1976-page-15690
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Education Professions Development Programs, Adoption of Mandatory Requirements, 45 C.F.R. Part 174
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 15690-15698
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-04-14/pdf/FR-1976-04-14.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 4
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-04-14/pdf/FR-1976-04-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-10691
+- federal-register-76-10884
+file:
+  storage_key: federal-register/1976/page-15690.pdf
+  checksum: b9c248dabd8830666bd2286a4bd7829be8dad15368d7694ad7a0a3a8a9ee0611
+  media_type: application/pdf
+  bytes: 2767585
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- appropriations-and-grants
+subjects:
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Education Professions Development Programs, Adoption of Mandatory Requirements, 45 C.F.R. Part 174, 41 Fed. Reg. 15,690 (Apr. 14, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-14, pages 24-32 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-04-14 by script; not compared with the printed page

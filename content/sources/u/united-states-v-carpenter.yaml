@@ -103,10 +103,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 111 U.S. 347 (1884). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep111/usrep111347/usrep111347.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1883-224), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, culture]
+tribes:
+- yankton-sioux-tribe-of-south-dakota
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: yankton-sioux-tribe-of-south-dakota
+    named_as: Yankton tribe of Sioux or Dacotah Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 347). The Yankton treaty right to the Red Pipestone Quarry in Minnesota is enforced; the United States sued and the Tribe is not a party.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

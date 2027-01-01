@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Brule Sioux Tribal Council
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Lower Brule Sioux Tribal Council
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 access:
   open: true
   pull_from:

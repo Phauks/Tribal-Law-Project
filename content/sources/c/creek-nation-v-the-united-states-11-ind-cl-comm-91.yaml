@@ -34,9 +34,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- poarch-band-of-creek-indians
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: poarch-band-of-creek-indians
+    named_as: Creek Nation East of the Mississippi
+    role: party
+    note: Matched by the script from the caption; not yet checked.
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +65,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/717'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d021_v11_p091.pdf
+  captured: '2026-11-27'

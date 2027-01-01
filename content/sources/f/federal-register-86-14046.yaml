@@ -2,11 +2,13 @@ key: federal-register-86-14046
 kind: federal-register-notice
 citation:
   type: legislation
-  title: GENERAL SERVICES ADMINISTRATION Renewal of Advisory Panel on Procurement and Supply Correction
+  title: Garrison Unit Joint Tribal Advisory Committee; Re-Establishment
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 22867-22868
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 86-14046
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1986-06-23/pdf/FR-1986-06-23.pdf
@@ -37,13 +39,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- three-affiliated-tribes-of-the-fort-berthold-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+topics:
+- water-and-irrigation
+- meetings
+subjects:
+- government
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: GENERAL SERVICES ADMINISTRATION Renewal of Advisory Panel on Procurement and Supply Correction, 51 Fed. Reg. 22,867 (June 23, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-23, pages 85-86 of the scan), kept because it is about Indians or tribes (heading: Garrison Unit Joint Tribal Advisory). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Garrison Unit Joint Tribal Advisory Committee; Re-Establishment, 51 Fed. Reg. 22,867 (June 23, 1986). Cut from the day''s issue on GovInfo (FR-1986-06-23, pages 85-86 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

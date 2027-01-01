@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1996-07-25'
     listed: '1996-08-02'
     published: '1996-08-02'
   approval:
@@ -49,6 +50,7 @@ versions:
   amends:
   - 1996-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -58,7 +60,7 @@ versions:
     locator: 64 Fed. Reg. 4461 (Jan. 28, 1999)
   source: compact-wa-confederated-tribes-and-bands-of-the-yakama-nation-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Confederated Tribes and Bands of
       the Yakama Nation Tribal State Gaming Compact.pdf
@@ -105,12 +107,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Second amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -120,7 +123,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-confederated-tribes-and-bands-of-the-yakama-nation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_confederated_tribes_and_bands_of_the_yakama_nation_tribal_state_gaming_compact.pdf
     sha256: 546aa83498cd70cc268e670199675c4d43aa086198f90bcacf10c4e55614c9e1
@@ -165,12 +168,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Third amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -180,7 +184,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-confederated-tribes-and-bands-of-the-yakama-nation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2015.06.04_confederated_tribes_and_band_of_the_yakama_nation_tribal_state_gaming_compact.pdf
     sha256: 1e8700eaeccdde39b9e03243030d813a7482f1fd9c4e8c5ba14cda79de7b9766
@@ -212,12 +216,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2022-amendment
-  label: 2022 amendment
+  label: Fourth amendment (2022)
   event: amendment
   status: in-effect
   amends:
   - 1996-original
   dates:
+    approved: '2022-11-17'
     listed: '2022-11-25'
     published: '2022-11-25'
   approval:
@@ -227,7 +232,7 @@ versions:
     locator: 87 Fed. Reg. 72505 (Nov. 25, 2022)
   source: compact-wa-confederated-tribes-and-bands-of-the-yakama-nation-2022-11-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2022.11.17_confederated_tribes_and_bands_of_the_yakama_nation_gaming_compact_4th_amendment.pdf
     sha256: 9eb472a25a9d723df7c278a7c0cd3a88f48091b83d69de0e6831a6a93e44b1b2

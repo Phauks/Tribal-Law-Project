@@ -50,6 +50,7 @@ ALLOWED_HOSTS = {"web.archive.org", "archive.org"}
 HEADERS = {"User-Agent": "model-tribal-adr-code archived-copy fetcher (GitHub Actions)"}
 WORKERS = 4
 SECONDS_BETWEEN_SAVES = 20
+SAVE_TIMEOUT = 120  # a save answers when the capture is made, often after a minute or more
 MAX_BYTES = 60_000_000
 
 
@@ -57,11 +58,11 @@ def allowed(url: str) -> bool:
     return urllib.parse.urlsplit(url).hostname in ALLOWED_HOSTS
 
 
-def fetch(url: str) -> tuple[int, bytes, str, str]:
+def fetch(url: str, timeout: int = 60) -> tuple[int, bytes, str, str]:
     last = None
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as response:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=timeout) as response:
                 return response.status, response.read(MAX_BYTES + 1), response.headers.get("content-type", ""), response.url
         except urllib.error.HTTPError as error:
             if error.code in (404, 403, 410):
@@ -74,7 +75,7 @@ def fetch(url: str) -> tuple[int, bytes, str, str]:
 
 
 def save(url: str) -> dict:
-    status, _, _, final = fetch("https://web.archive.org/save/" + url)
+    status, _, _, final = fetch("https://web.archive.org/save/" + url, SAVE_TIMEOUT)
     match = re.search(r"/web/(\d{14})[a-z_]*/", final or "")
     if status == 200 and match:
         return {"capture": final, "timestamp": match.group(1)}

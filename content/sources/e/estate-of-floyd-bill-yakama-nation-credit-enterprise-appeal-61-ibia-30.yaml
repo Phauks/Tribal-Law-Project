@@ -7,7 +7,7 @@ citation:
   volume: '61'
   page: '30'
   authority: Interior Board of Indian Appeals
-  number: IBIA 12-159
+  number: IBIA 12-159-1
   issued:
     date-parts:
     - - 2015
@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Yakama Nation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 access:
   open: true
   pull_from:

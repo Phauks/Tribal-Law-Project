@@ -21,6 +21,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1990-06-22'
     listed: '1990-06-29'
   approval:
     authority: secretary-of-the-interior
@@ -50,6 +51,7 @@ versions:
   supersedes:
   - 1990-original
   dates:
+    approved: '1998-10-29'
     listed: '1998-11-06'
     published: '1998-11-06'
   approval:
@@ -92,6 +94,7 @@ versions:
   supersedes:
   - 1998-replacement
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -143,6 +146,7 @@ versions:
   amends:
   - 2000-replacement
   dates:
+    approved: '2004-08-20'
     listed: '2004-09-02'
     published: '2004-09-02'
   approval:
@@ -152,7 +156,7 @@ versions:
     locator: 69 Fed. Reg. 53733 (Sept. 2, 2004)
   source: compact-ca-viejas-baron-long-group-of-capitan-grande-band-of-mission-indians-2004-09-02
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2004.09.02_viejas_group_of_capitan_grande_band_of_mission_indians_tribal_state_gaming_compact_0.pdf
     sha256: 009453b72487426e4ef114d6602e398ed4e999f9e8615fafe70c55dd9bd21d5d
@@ -196,7 +200,7 @@ versions:
     locator: 79 Fed. Reg. 72200 (Dec. 5, 2014)
   source: compact-ca-viejas-baron-long-group-of-capitan-grande-band-of-mission-indians-2014-12-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2014.12.05_viejas_band_of_kumeyaay_indians_indians_tribal_state_gaming_compact.pdf
     sha256: c266f3aca4dc07d32d01183b084382512bfb7eb9b2750e87256dc0cfb2885641

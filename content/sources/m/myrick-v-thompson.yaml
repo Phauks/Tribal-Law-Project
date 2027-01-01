@@ -108,10 +108,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 99 U.S. 291 (1879). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep099/usrep099291/usrep099291.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1878-121), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: half-breeds of the Sioux nation
+    reason: The scrip came from the 1830 Treaty of Prairie du Chien's reservation for people of mixed Sioux descent; the opinion does not say which Dakota band or present nation they belonged to, and the dispute was between two private land dealers.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

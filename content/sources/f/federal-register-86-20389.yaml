@@ -2,13 +2,13 @@ key: federal-register-86-20389
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Resolution and Order Approving the Application of the Lummi Indian Business Council for a Foreign-Trade Zone on the Lummi Indian Reservation, Whatcom County, WA
+  title: Resolution and Order Approving the Application of the Lummi Indian Business Council for a Foreign-Trade Zone on the Lummi Indian Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 32237-32238
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Commerce, Foreign-Trade Zones Board
   number: FR Doc. 86-20389
   URL: https://www.govinfo.gov/content/pkg/FR-1986-09-10/pdf/FR-1986-09-10.pdf
   issued:
@@ -35,13 +35,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- lummi-tribe-of-the-lummi-reservation
+topics:
+- reservations
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Resolution and Order Approving the Application of the Lummi Indian Business Council for a Foreign-Trade Zone on the Lummi Indian Reservation, Whatcom County, WA, 51 Fed. Reg. 32,237 (Sept. 10, 1986). Cut from the day''s issue on GovInfo (FR-1986-09-10, pages 55-56 of the scan), kept because it is about Indians or tribes (heading: Application of the Lummi Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Resolution and Order Approving the Application of the Lummi Indian Business Council for a Foreign-Trade Zone on the Lummi Indian Reservation, 51 Fed. Reg. 32,237 (Sept. 10, 1986). Cut from the day''s issue on GovInfo (FR-1986-09-10, pages 55-56 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

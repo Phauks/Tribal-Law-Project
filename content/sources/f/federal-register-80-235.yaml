@@ -2,13 +2,13 @@ key: federal-register-80-235
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Nisqually Tribe of Indians; Plan for the Use and Distribution of the Nisqually Tribe of Indians’ Judgment Funds in Docket 197 Before the Indian Claims Commission
+  title: Plan for the Use and Distribution of Nisqually Tribe of Indians Judgment Funds, Docket 197
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: '20164'
   author:
-  - literal: Indian Claims Commission
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 80-235
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-03-27/pdf/FR-1980-03-27.pdf
@@ -25,7 +25,6 @@ citation:
 original_link: https://www.govinfo.gov/content/pkg/FR-1980-03-27/pdf/FR-1980-03-27.pdf
 retrieved: '2026-12-13'
 shares_link_with:
-- federal-register-80-238
 - federal-register-80-8276
 - federal-register-80-9234
 - federal-register-80-9238
@@ -41,13 +40,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- nisqually-indian-tribe
+topics:
+- judgment-funds
+- land-sales-and-leases
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Nisqually Tribe of Indians; Plan for the Use and Distribution of the Nisqually Tribe of Indians’ Judgment Funds in Docket 197 Before the Indian Claims Commission, 45 Fed. Reg. 20,164 (Mar. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-27, pages 128-128 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianclaimscommission). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Plan for the Use and Distribution of Nisqually Tribe of Indians Judgment Funds, Docket 197, 45 Fed. Reg. 20,164 (Mar. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-03-27, pages 128-128 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

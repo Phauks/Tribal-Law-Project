@@ -481,6 +481,8 @@ def records(args) -> None:
         when = f" ({date[:4]})" if date else ""
         short = title if len(title) < 140 else ("Act of " + long_date(date) if date else title)
         indigo = f"{short}, {number + ', ' if number else ''}{volume} Stat. {page}{when}"
+        if item["class"] == "PROCLAMATION" and number and date and short.startswith("Act of "):
+            indigo = f"{number}, {volume} Stat. {page} ({long_date(date)})"
         record["notes"] = (f"Indigo Book citation: {indigo}. Statutes at Large, volume {volume}, page {page} ({granule} on GovInfo"
                            + (f", where it is {kind}" if kind else "") + "). "
                            + ("The stored copy is that slip of the Statutes at Large. " if copy else "No copy is stored; the page links GovInfo's. ")

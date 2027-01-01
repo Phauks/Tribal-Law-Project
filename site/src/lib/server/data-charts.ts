@@ -26,7 +26,7 @@ import type { TableColumn, TableRow } from '../tables/table-definition.ts';
 import { nations, publicCopyFor, repositoryRoot, type CitedFact, type NationRecord } from './content.ts';
 import { recourseRows } from './recourse.ts';
 import { SourceUses, type SourceEntry } from './source-uses.ts';
-import { byName, chartRecordsPath, webLink, nationCells, nationColumn, nationLink, nationName, statesColumn, topicChartRecords, topicCharts } from './data-topic-charts.ts';
+import { byName, chartRecordsPath, governingDocumentsOn, webLink, nationCells, nationColumn, nationLink, nationName, statesColumn, topicChartRecords, topicCharts } from './data-topic-charts.ts';
 
 export { chartRecordsPath };
 
@@ -88,7 +88,8 @@ const decisionWords: Record<string, string> = {
 	'deemed-approved': 'Deemed approved (not acted on within 45 days)',
 	extension: 'Extension',
 	disapproved: 'Disapproved',
-	'secretarial-procedures': 'Secretarial Procedures issued in place of a compact'
+	'secretarial-procedures': 'Secretarial Procedures issued in place of a compact',
+	'not-recorded': 'Decision not recorded'
 };
 
 /** The steps a compact's dispute clause can name, in the order a dispute meets them. */
@@ -134,7 +135,7 @@ function inputs(): ChartInputs {
 			byIdentifier: new Map(records.map((record) => [record.id, record])),
 			constitutionRows: readCsv('research/constitutions/coverage.csv'),
 			compacts: readCsv('research/gaming/compact-clauses.csv').filter((row) => row.document_is === 'full-compact'),
-			compactDocuments: readCsv('research/gaming/compact-documents.csv').filter((row) => row.decision !== '')
+			compactDocuments: readCsv('research/gaming/compact-documents.csv').map((row) => ({ ...row, decision: row.decision || 'not-recorded' }))
 		};
 	}
 	return inputCache;
@@ -387,14 +388,12 @@ export function chartRecords(chartKey: string, barKey: string, uses = new Source
 			const record = byIdentifier.get(row.nation);
 			if (!record) return [];
 			const name = nationName(record);
-			const documents = (record.governing_documents ?? [])
-				.filter((fact) => fact.kind === 'constitution' || fact.kind === 'articles-of-association')
-				.map((fact) => {
+			const documents = governingDocumentsOn(record)
+				.filter((document) => document.kind === 'constitution' || document.kind === 'articles-of-association')
+				.map((document) => {
 					const citations: CitationMark[] = [];
-					const text = [fact.title ?? 'Constitution', fact.year ? `(${fact.year})` : ''].filter(Boolean).join(' ');
-					uses.citeFact(fact, 'Constitutions on record', `${name}: ${text}`, citations);
-					const copy = publicCopyFor(fact.link);
-					return { text, href: copy ? copyPagePath(copy) : fact.link, citations };
+					uses.citeFact(document, 'Constitutions on record', `${name}: ${document.text}`, citations);
+					return { text: document.text, href: document.href, citations };
 				});
 			items[record.id] = { documents };
 			return [{

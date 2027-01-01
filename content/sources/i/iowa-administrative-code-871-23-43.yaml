@@ -22,7 +22,10 @@ citation:
       - 15
 original_link: https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.871.23.43.pdf
 retrieved: '2026-12-15'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219065133/https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.871.23.43.pdf
+  captured: '2026-12-19'
 history:
   status: live
   last_checked: '2026-12-15'
@@ -41,7 +44,7 @@ topics:
 - state-indian-law
 found_in:
 - 2026-12-15-state-rules-sweep
-notes: 'Indigo Book citation: Iowa Admin. Code r. 871-23.43 (2026). History: This rule is intended to implement Iowa Code sections 96.3(7), 96.5(1), 96.6(2), 96.7, 96.8(5), 96.9(5), 96.11(1), 96.16(4) and 96.29. [ARC 8848C, IAB 1/22/25, effective 2/26/25]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code of {date} (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: indian; tribal); AI reader''s verdict incidental: Charges 100 percent of extended benefits to Indian tribal employers'' accounts. Unverified.'
+notes: 'Indigo Book citation: Iowa Admin. Code r. 871-23.43 (2026). History: This rule is intended to implement Iowa Code sections 96.3(7), 96.5(1), 96.6(2), 96.7, 96.8(5), 96.9(5), 96.11(1), 96.16(4) and 96.29. [ARC 8848C, IAB 1/22/25, effective 2/26/25]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: indian; tribal); AI reader''s verdict incidental: Charges 100 percent of extended benefits to Indian tribal employers'' accounts. Unverified.'
 review:
   status: unverified
   by: scripts/law/state_rules/run.py

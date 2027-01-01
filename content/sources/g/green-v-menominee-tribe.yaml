@@ -110,16 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 233 U.S. 558 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep233/usrep233558/usrep233558.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-135), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [trust, government]
 tribes:
 - menominee-indian-tribe-of-wisconsin
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: menominee-indian-tribe-of-wisconsin
-    named_as: Menominee Tribe
+    named_as: Menominee tribe of Indians in Wisconsin
     role: party
-    historical: true
-    note: Matched by the script to the only nation record sharing this name; not yet checked against the case's history.
+    note: Matched by an AI reader who read the whole case (p. 562). The same nation as today, so it is not historical.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

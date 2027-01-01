@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 233 U.S. 587 (1914). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep233/usrep233587/usrep233587.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1913-138), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- cahuilla-band-of-indians
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cahuilla-band-of-indians
+    named_as: Cahuilla Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 588). The opinion names the reservation in Riverside County, California, not the band. Other Cahuilla nations have separate reservations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

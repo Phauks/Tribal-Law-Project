@@ -54,6 +54,7 @@ versions:
   amends:
   - 1993-original
   dates:
+    approved: '1995-03-10'
     listed: '1995-03-22'
     published: '1995-03-22'
   approval:
@@ -63,7 +64,7 @@ versions:
     locator: 60 Fed. Reg. 15194 (Mar. 22, 1995)
   source: compact-wa-jamestown-sklallam-tribe-1995-03-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.03.22 Jamestown S'Klallam Tribe Tribal
       State Gaming Compact.pdf
@@ -117,12 +118,13 @@ versions:
       The 1993 excerpt cuts off within Section XV(I)(2). The moratorium''s OCR text is garbled in places, so the
       quotation uses the clean words only.'
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Third amendment (1999)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -132,7 +134,7 @@ versions:
     locator: 64 Fed. Reg. 4459 (Jan. 28, 1999)
   source: compact-wa-jamestown-sklallam-tribe-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Jamestown S'Klallam Tribe Tribal
       State Gaming Compact.pdf
@@ -165,12 +167,13 @@ versions:
       (January 14, 1999) refers to a Section 14.2 charitable donation provision and a Section 14.4.2 in the amendment,
       but the amendment text in the excerpts contains neither; check whether the file has the complete amendment.'
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fourth amendment (2007)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -180,7 +183,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-jamestown-sklallam-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2007.05.31 Jamestown S'Klallam Tribe State
       Gaming Compact.pdf
@@ -214,12 +217,13 @@ versions:
       the excerpts and could change the answer. The Secretary''s letter dated May 17, 2007 refers to a Fourth Amendment
       executed March 30, 2007.'
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Fifth amendment (2015)
   event: amendment
   status: superseded
   amends:
   - 1993-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -229,7 +233,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-jamestown-sklallam-tribe-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Jamestown S'Klallam Tribe Tribal
       State Gaming Compact.pdf
@@ -263,6 +267,7 @@ versions:
   - 2007-amendment
   - 2015-amendment
   dates:
+    approved: '2017-09-22'
     listed: '2017-10-20'
     published: '2017-10-20'
   approval:
@@ -308,12 +313,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Seventh amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 2017-replacement
   dates:
+    approved: '2021-12-22'
     listed: '2021-12-28'
     published: '2021-12-28'
   approval:
@@ -323,7 +329,7 @@ versions:
     locator: 86 Fed. Reg. 73800 (Dec. 28, 2021)
   source: compact-wa-jamestown-sklallam-tribe-2021-12-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.12.28_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf
     sha256: 907eb4280aebd0f9e919b183a251d3b7e097c9c18302e2cb8a0ec8f98d91a377
@@ -355,12 +361,13 @@ versions:
       excerpts that are the earlier side are the replacement compact''s dispute article, which is shown in full
       only in part.'
 - id: 2023-amendment
-  label: 2023 amendment
+  label: Eighth amendment (2023)
   event: amendment
   status: in-effect
   amends:
   - 2017-replacement
   dates:
+    approved: '2023-09-18'
     listed: '2023-09-25'
     published: '2023-09-27'
   approval:
@@ -370,7 +377,7 @@ versions:
     locator: 88 Fed. Reg. 66500 (Sept. 27, 2023)
   source: compact-wa-jamestown-sklallam-tribe-2023-09-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.09.27_jamestown_s_klallam_tribe_tribal_state_gaming_compact.pdf
     sha256: 8b2097ceb7beddfa1b09c64199c2c82b12da7e8bdfe4b666cf87b8cfdd0adc4e

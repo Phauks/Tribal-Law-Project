@@ -2,7 +2,7 @@ key: federal-register-93-30958
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Bone surfaces ___ ___________ __ 0.03 distribution the quantity committed BILLING CODE 6 6 6 0 -S 0 -P
+  title: Morongo Band of Mission Indians; Alcohol Beverage Control Law; Southern California
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
@@ -40,13 +40,23 @@ jurisdictions:
 - level: federal
 tribes:
 - morongo-band-of-mission-indians
+topics:
+- liquor
+- taxation
+- law-enforcement
+- reservations
+subjects:
+- jurisdiction
+- criminal
+- taxation
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Bone surfaces ___ ___________ __ 0.03 distribution the quantity committed BILLING CODE 6 6 6 0 -S 0 -P, 58 Fed. Reg. 66,416 (Dec. 20, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-20, pages 178-183 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Morongo Band of Mission Indians; Alcohol Beverage Control Law; Southern California, 58 Fed. Reg. 66,416 (Dec. 20, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-20, pages 178-183 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -55,3 +65,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1993-12-20 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216002524/https://www.govinfo.gov/content/pkg/FR-1993-12-20/pdf/FR-1993-12-20.pdf
+  captured: '2026-12-16'

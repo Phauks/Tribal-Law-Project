@@ -345,7 +345,7 @@ def apply():
                     appeal = court.get("appeals_to") or {}
                     listed_name = listed_names.get(comparable_name(existing or ""))
                     if listed_name and appeal.get("url") and appeal.get("court") and court.get("confidence") != "low":
-                        appeals_source, _ = source_for(appeal["url"], court.get("evidence_title") or "", court.get("evidence_publisher") or "", nation["id"])
+                        appeals_source, _ = source_for(appeal["url"], appeal.get("title") or appeal["court"], court.get("evidence_publisher") or "", nation["id"])
                         listed_appeals.append((listed_name, appeal, appeals_source, court))
                         decision["result"] += "; its path of appeal is added to the listed court"
                     decisions.append(decision)
@@ -361,8 +361,9 @@ def apply():
             source, _ = source_for(court["evidence_url"], court.get("evidence_title") or "", court.get("evidence_publisher") or "", nation["id"])
             appeals_source = None
             appeal = court.get("appeals_to") or {}
+            # The appeal page is its own page: it takes its own title, never the title of the trial court's page.
             if appeal.get("url") and appeal.get("court"):
-                appeals_source, _ = source_for(appeal["url"], court.get("evidence_title") or "", court.get("evidence_publisher") or "", nation["id"])
+                appeals_source, _ = source_for(appeal["url"], appeal.get("title") or appeal["court"], court.get("evidence_publisher") or "", nation["id"])
             fact = fact_for(court, source, appeals_source, None, names)
             facts.append(fact)
             decision["result"] = "added" if own not in listed_names else "added: where it sits, for a listed court"

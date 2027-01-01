@@ -1,0 +1,61 @@
+key: federal-register-73-21423
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Draft Environmental Statement for Strip Mining of Coal on Coal Reserves of the Crow Indians, Notice of Public Hearing
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '27629'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 73-21423
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-10-05/pdf/FR-1973-10-05.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 10
+      - 5
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-10-05/pdf/FR-1973-10-05.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1973/73-21423.pdf
+  checksum: 16cb06c26cb3bd20db01dfefa5018ffda6b3d89dacbce0b68a6279b31fded19d
+  media_type: application/pdf
+  bytes: 204578
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- crow-tribe-of-montana
+topics:
+- mining
+- environmental-review
+subjects:
+- land
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Draft Environmental Statement for Strip Mining of Coal on Coal Reserves of the Crow Indians, Notice of Public Hearing, 38 Fed. Reg. 27,629 (Oct. 5, 1973). Cut from the day''s issue on GovInfo (FR-1973-10-05, pages 55-55 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-10-05 by script; not compared with the printed page

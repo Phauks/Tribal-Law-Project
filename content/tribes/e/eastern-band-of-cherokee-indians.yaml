@@ -253,14 +253,6 @@ governance:
   verification: read-in-full
   as_of: '2026-11-23'
   note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
-- aspect: governing-body-size
-  value: 6 seats, by community
-  quote: 'Tribal Council Seats: Big Cove, Birdtown, Painttown, Snowbird/Cherokee County, Wolftown/Big Y and Yellowhill'
-  source: eastern-band-of-cherokee-indians-website-election-board
-  confidence: high
-  verification: read-in-full
-  as_of: '2026-11-23'
-  note: Read from the nation's own website by an AI reader (Claude Haiku); the quoted words were found in the saved page by scripts/governance/apply.py. Not yet checked by the lead author.
 - aspect: governing-body-selection
   value: Elected in tribal election
   quote: '2027 Tribal Election for:'
@@ -382,14 +374,14 @@ governing_documents:
   locator: North Carolina section, entry 'Eastern Band of Cherokee'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
 - kind: law-code
-  title: Chapter 25
+  title: Chapter 25, Judgment Collection
   link: https://www.ebci.gov/wp-content/uploads/2024/11/Chapter-25.pdf
   source: eastern-band-of-cherokee-indians-chapter-25-bdd71dbd
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -493,75 +485,81 @@ gaming:
   compacts:
   - state: NC
     status: approved
-    approved: '2021-03-02'
+    approved: '2021-02-25'
     federal_register_citation: 86 FR 12204
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2021-03-02'
     locator: result page 20 (?page=20), row 19
-    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.03.02%20Eastern%20Band%20Cherokee%20Tribal%20State%20Gaming%20Compact%20Amendment.pdf.
+    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202021.03.02%20Eastern%20Band%20Cherokee%20Tribal%20State%20Gaming%20Compact%20Amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/03/02/2021-04254/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-north-carolina.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Feb. 25, 2021. (source compact-nc-eastern-band-of-cherokee-indians-2021-03-02)'
   - state: NC
     status: approved
-    approved: '2012-08-13'
+    approved: '2012-08-03'
     federal_register_citation: 77 FR 48167
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2012-08-13'
     locator: result page 20 (?page=20), row 20
-    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.08.13_eastern_band_of_cherokee_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2012.08.13_eastern_band_of_cherokee_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2012/08/13/2012-19726/approved-tribal-state-class-iii-gaming-compact-indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 3, 2012. (source compact-nc-eastern-band-of-cherokee-indians-2012-08-13)'
   - state: NC
     status: approved
-    approved: '2001-01-17'
+    approved: '2000-12-28'
     federal_register_citation: 66 FR 4038
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2001-01-17'
     locator: result page 20 (?page=20), row 21
-    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2001.01.17_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2001/01/17/01-1260/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2001.01.17_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2001/01/17/01-1260/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 28, 2000. (source compact-nc-eastern-band-of-cherokee-indians-2001-01-17)'
   - state: NC
     status: approved
-    approved: '1996-07-09'
+    approved: '1996-06-28'
     federal_register_citation: 61 FR 36078
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1996-07-09'
     locator: result page 20 (?page=20), row 22
-    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.07.09_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.07.09_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/07/09/96-17429/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 28, 1996. (source compact-nc-eastern-band-of-cherokee-indians-1996-07-09)'
   - state: NC
     status: approved
-    approved: '1994-10-03'
+    approved: '1994-09-22'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1994-10-03'
     locator: result page 20 (?page=20), row 23
-    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.10.03_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Eastern Band of Cherokee Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Eastern Band of Cherokee Indians". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.10.03_eastern_band_of_cherokee_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1994/10/03/94-24337/indian-gaming-notice-department-of-the-interior.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 22, 1994. (source compact-nc-eastern-band-of-cherokee-indians-1994-10-03)'
   - state: NC
     status: approved
+    approved: '2021-02-25'
     dispute_resolution_summary: The State may notify the Tribe in writing to cease a gaming activity it
       considers in violation, and the Tribe must respond in writing within twenty days; after written
       notice of other noncompliance the parties meet within thirty days, and if the dispute is unresolved

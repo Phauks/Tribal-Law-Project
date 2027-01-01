@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import name_case, Section, clean
 
 SITE = 'https://malegislature.gov'
 PARTS = ('I', 'II', 'III', 'IV', 'V')
@@ -42,6 +42,26 @@ class Massachusetts(State):
     PLACE_NAMES = ('Mashpee River', 'town of Mashpee', 'Town of Mashpee', 'Mashpee Commons', 'town of Aquinnah', 'Town of Aquinnah', 'Gay Head Light',
                    'Nipmuck Pond', 'Natick', 'Indian Head', 'Indian Orchard', 'Indian Pond', 'Indian Lake', 'Indian Hill')
     WORKERS = 12
+
+    def section_label(self, number: str) -> str:
+        return f'§ {split_number(number)[1]}'
+
+    def printed_label(self, number: str) -> str:
+        return f'Section {split_number(number)[1]}'
+
+    def names(self, raw: Path) -> dict:
+        """The parts' and titles' names ("ADMINISTRATION OF THE GOVERNMENT"), which the chapter listing leaves out: from the parts'
+        pages, kept in raw/names.json."""
+        path = raw / 'names.json'
+        if not path.exists():
+            names = {'parts': {}, 'titles': {}}
+            for part in PARTS:
+                names['parts'][part] = json.loads(self.get(f'{SITE}/api/Parts/{part}'))['Name']
+                page = self.get(f'{SITE}/Laws/GeneralLaws/Part{part}').decode('utf-8', 'replace')
+                for code, name in re.findall(r">Title ([IVXLC]+)</a>\s*</h4>\s*</div>\s*<div[^>]*>\s*<h4[^>]*>\s*<a[^>]*>(.*?)</a>", page, re.S):
+                    names['titles'][f'{part}-{code}'] = text_of(name)
+            path.write_text(json.dumps(names, indent=1))
+        return json.loads(path.read_text())
 
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
@@ -93,20 +113,34 @@ class Massachusetts(State):
 
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
+        names = self.names(raw)
         for row in json.loads((raw / 'sections.json').read_text()):
             number = f"{row['chapter']}:{row['section']}"
             if number in seen:
                 continue
             seen.add(number)
+            levels = [['Part', row['part'], name_case(names['parts'].get(row['part'], ''))],
+                      ['Title', row['title'], name_case(names['titles'].get(f"{row['part']}-{row['title']}", ''))],
+                      ['Chapter', row['chapter'], name_case(re.sub(r'^Chapter \S+\s+', '', row['name']))]]
             common = dict(number=number, url=f"{SITE}{row['path']}/Section{row['section'].replace(' ', '').replace('/', '~')}", title=row['chapter'],
-                          title_name=f"Part {row['part']}, Title {row['title']} / Chapter {row['chapter']}: {re.sub(r'^Chapter \S+\s+', '', row['name'])}")
+                          title_name=f"Part {row['part']}, Title {row['title']} / Chapter {row['chapter']}: {re.sub(r'^Chapter \S+\s+', '', row['name'])}",
+                          path=levels)
             path = raw / 'sections' / f"{row['chapter']}-{re.sub(r'[^0-9A-Za-z]+', '_', row['section'])}.json"
             if not path.exists():
+                if '/' in row['section']:  # "51 3/4": the service answers 400 for a fraction in a section's number
+                    continue
                 raise SystemExit(f'MA {number} was not downloaded: run fetch again')
             data = json.loads(path.read_text())
             heading = clean(data.get('Name') or '').rstrip('.').strip()
-            text = clean(html.unescape(data.get('Text') or '').replace('\xa0', ' '))
+            printed = html.unescape(data.get('Text') or '').replace('\xa0', ' ')
+            text = clean(printed)
             text = re.sub(r'^Section\s+' + re.escape(row['section']) + r'\.\s*', '', text)
+            # The service keeps the paragraphs, a blank line apart.
+            lines = [clean(part) for part in re.split(r'\r?\n\s*\r?\n', printed)]
+            lines = [line for line in lines if line]
+            if lines:
+                lines[0] = re.sub(r'^Section\s+' + re.escape(row['section']) + r'\.\s*', '', lines[0])
+            common['lines'] = [line for line in lines if line]
             if data.get('IsRepealed') or re.match(r'^(?:Repealed|Expired|Transferred|Struck)\b', heading, re.I) and len(text) < 200:
                 yield Section(heading=heading, text='', status='repealed', **common)
                 continue

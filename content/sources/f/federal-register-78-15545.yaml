@@ -2,11 +2,13 @@ key: federal-register-78-15545
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Unsurveyed T. 30 S., R. 29 W ., Sec. 25 (fractional), all
+  title: Alaska Native Claims Selection, Lands Within the Kodiak National Wildlife Refuge
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 24609-24614
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 78-15545
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-06-06/pdf/FR-1978-06-06.pdf
@@ -36,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - native-village-of-larsen-bay
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Unsurveyed T. 30 S., R. 29 W ., Sec. 25 (fractional), all, 43 Fed. Reg. 24,609 (June 6, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-06, pages 105-110 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Alaska Native Claims Selection, Lands Within the Kodiak National Wildlife Refuge, 43 Fed. Reg. 24,609 (June 6, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-06, pages 105-110 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

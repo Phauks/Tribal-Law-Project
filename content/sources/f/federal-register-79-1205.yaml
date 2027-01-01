@@ -2,11 +2,13 @@ key: federal-register-79-1205
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FEDERAL
+  title: Payment Under Medicare for Items and Services Furnished by Indian Health Service Hospitals and Skilled Nursing Facilities, 42 C.F.R. Part 405
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 2592-2593
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Health Care Financing Administration
   number: FR Doc. 79-1205
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-01-12/pdf/FR-1979-01-12.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FEDERAL, 44 Fed. Reg. 2592 (Jan. 12, 1979). Cut from the day''s issue on GovInfo (FR-1979-01-12, pages 42-43 of the scan), kept because it is about Indians or tribes (heading: and Services Furnished by Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Payment Under Medicare for Items and Services Furnished by Indian Health Service Hospitals and Skilled Nursing Facilities, 42 C.F.R. Part 405, 44 Fed. Reg. 2592 (Jan. 12, 1979). Cut from the day''s issue on GovInfo (FR-1979-01-12, pages 42-43 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

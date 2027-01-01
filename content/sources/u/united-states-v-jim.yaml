@@ -114,10 +114,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 409 U.S. 80 (1972). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep409/usrep409080/usrep409080.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1972-010), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- navajo-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: navajo-nation
+    named_as: Navajo Tribe of Indians
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 80). The Tribe took part as amicus. The appellees were residents of the Aneth Extension of the Navajo Reservation in Utah.
+  not_linked:
+  - named_as: Piute
+    reason: The dissent says that the Aneth residents were Navajos with some Piute ancestry. It names no Paiute nation (pp. 83-84).
+  - named_as: Cherokee, Creek, Shoshone and Arapaho
+    reason: Named only in the discussion of earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,0 +1,55 @@
+key: federal-register-81-35659
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Private Attorney Involvement by Recipients of Funding
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 61017-61019
+  author:
+  - literal: Legal Services Corporation
+  number: FR Doc. 81-35659
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-12-14/pdf/FR-1981-12-14.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 12
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-12-14/pdf/FR-1981-12-14.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1981/81-35659.pdf
+  checksum: a66e7b8d1f790a6b9c28267b816f5f89048d3ce948a362e4fa958ae923fc5717
+  media_type: application/pdf
+  bytes: 583157
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Private Attorney Involvement by Recipients of Funding, 46 Fed. Reg. 61,017 (Dec. 14, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-14, pages 227-229 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-12-14 by script; not compared with the printed page

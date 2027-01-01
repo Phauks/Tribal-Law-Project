@@ -7,7 +7,7 @@ citation:
   volume: '65'
   page: '164'
   authority: Interior Board of Indian Appeals
-  number: IBIA 17-135
+  number: IBIA 17-135-1
   issued:
     date-parts:
     - - 2018
@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pala-band-of-mission-indians
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: pala-band-of-mission-indians
+    named_as: Pala Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
 access:
   open: true
   pull_from:

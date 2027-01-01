@@ -2,13 +2,13 @@ key: federal-register-82-32406
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Native American Relationships Policy; Management Policy National Park Service Native American Relationships Policy; Management Policy
+  title: Native American Relationships Policy; Management Policy
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 53685-53691
   author:
-  - literal: U.S. Department of the Interior___________
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 82-32406
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-11-26/pdf/FR-1982-11-26.pdf
@@ -36,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- religious-freedom
+- graves-and-remains
+- historic-preservation
+- hunting-and-wildlife
+subjects:
+- religion
+- culture
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Native American Relationships Policy; Management Policy National Park Service Native American Relationships Policy; Management Policy, 47 Fed. Reg. 53,685 (Nov. 26, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-26, pages 371-377 of the scan), kept because it is about Indians or tribes (heading: Native American Relationships Policy;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Native American Relationships Policy; Management Policy, 47 Fed. Reg. 53,685 (Nov. 26, 1982). Cut from the day''s issue on GovInfo (FR-1982-11-26, pages 371-377 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

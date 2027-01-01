@@ -109,10 +109,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 116 U.S. 28 (1885). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep116/usrep116028/usrep116028.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1885-061), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, jurisdiction, treaties]
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+    named_as: Bannack tribe and Eastern Band of Shoshonees (Fort Hall Indian Reservation)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 29). The report prints "Fort Hill" for Fort Hall throughout. The 1868 treaty was also with the Eastern Band of Shoshonees, whose own reservation was elsewhere; the land taxed was at Fort Hall, so the Eastern Shoshone Tribe is not linked.
+  not_linked:
+  - named_as: Eastern Band of Shoshonees
+    reason: A party to the 1868 treaty, but the reservation and railroad in this case were at Fort Hall, not on that band's own reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

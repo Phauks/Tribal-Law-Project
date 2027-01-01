@@ -100,12 +100,12 @@ contacts:
   as_of: '2026-11-20'
   locator: Lime Village
 - kind: phone
-  value: (907) 526-5236
+  value: (907) 717-3859
   label: Tribal government office
   source: bia-tribal-leaders-directory-2026
   confidence: high
   verification: bulk-import
-  as_of: '2026-11-20'
+  as_of: '2026-12-23'
   locator: Lime Village
 - kind: mailing-address
   value: PO Box LVD, McGrath, AK 99627
@@ -125,6 +125,14 @@ contacts:
   locator: 'record "Lime Village" (community: Lime Village, object 116)'
   note: Office mailbox from the state contacts list; personal-looking addresses in the same record were
     left out.
+- kind: physical-address
+  value: 1 Main Road, Lime Village, AK 99627-8999
+  label: Tribal government office
+  source: bia-tribal-leaders-directory-2026
+  confidence: high
+  verification: bulk-import
+  as_of: '2026-12-23'
+  locator: Lime Village
 languages:
 - name: Dena'ina
   language_tag: tfn
@@ -191,16 +199,13 @@ justice_institutions:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Alaska. Applies to the nation''s Indian country
-    within Alaska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Alaska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Alaska; the criminal section adds that on the Annette Islands the Metlakatla Indian Community may exercise jurisdiction over offenses committed by Indians as Tribes do where state jurisdiction has not been extended. Applies to the nation''s Indian country within Alaska; the statute itself does not identify which lands are Indian country.'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Alaska"
-  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Alaska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

@@ -44,3 +44,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20251221214458/https://www.oregonlegislature.gov/cis/GovToGovReports/OYA-2007.pdf
+  captured: '2025-12-21'

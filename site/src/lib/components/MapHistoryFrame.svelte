@@ -72,7 +72,8 @@
 		pointer-events: none;
 	}
 
-	.explorer > :global(*) {
+	/* The strip that holds the map's top controls lets clicks through to the map and to the Key button under it. */
+	.explorer > :global(*:not(.explorer-top)) {
 		pointer-events: auto;
 	}
 

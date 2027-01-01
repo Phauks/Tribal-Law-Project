@@ -2,13 +2,13 @@ key: federal-register-86-757
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Food and Drug Adminstration Determination of Regulatory Review Period for Purposes of Patent Extension; Hexabrix Injection Correction
+  title: Tonto Apache Indian Reservation, AZ.; Ordinance Providing for the Introduction of Intoxicating Liquors
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 1560-1565
   author:
-  - literal: U.S. Department of Health and Human Services
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 86-757
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1986-01-14/pdf/FR-1986-01-14.pdf
@@ -39,13 +39,24 @@ jurisdictions:
 tribes:
 - tonto-apache-tribe-of-arizona
 - apache-tribe-of-oklahoma
+topics:
+- liquor
+- taxation
+- courts
+- law-enforcement
+subjects:
+- criminal
+- taxation
+- tribal-courts
+- sovereign-immunity
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Food and Drug Adminstration Determination of Regulatory Review Period for Purposes of Patent Extension; Hexabrix Injection Correction, 51 Fed. Reg. 1560 (Jan. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-14, pages 86-91 of the scan), kept because it is about Indians or tribes (names Indians or tribes 132 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Tonto Apache Indian Reservation, AZ.; Ordinance Providing for the Introduction of Intoxicating Liquors, 51 Fed. Reg. 1560 (Jan. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-01-14, pages 86-91 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

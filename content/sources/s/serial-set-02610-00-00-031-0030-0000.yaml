@@ -43,6 +43,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- alaska
+- fisheries-and-hunting
+- census-and-population
+- education
+- health
 access:
   open: true
   pull_from:
@@ -62,3 +67,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705171256/https://www.govinfo.gov/app/details/SERIALSET-02610_00_00-031-0030-0000
   captured: '2026-07-05'
+subjects:
+- government
+tribes:
+- pribilof-islands-aleut-communities-of-st-paul-and-st-george-islands

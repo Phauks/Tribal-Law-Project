@@ -110,13 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 314 U.S. 339 (1941). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep314/usrep314339/usrep314339.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1941-016), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, trust]
+tribes:
+- hualapai-indian-tribe-of-the-hualapai-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: hualapai-indian-tribe-of-the-hualapai-indian-reservation
+    named_as: Walapai (Hualpai) Tribe in Arizona
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 343). The United States sued as the Tribe's guardian. Today's Hualapai Indian Tribe.
   not_linked:
-  - named_as: Hualpai Indians of Arizona
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  - named_as: Indians of the Colorado River reservation (Yumas, Mojaves, Yavapais, Chemehuevis)
+    reason: Discussed because Congress offered that reservation to the Hualapai and others in 1865; no claim or land of those nations was at issue.
+  - named_as: Apache Nation, Tabeguache Band of Utah Indians, Ute Indians, Navajo Tribe
+    reason: Named in a footnote listing treaties that show federal policy.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -36,6 +36,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- boundaries-and-surveys
+- appropriations
 access:
   open: true
   pull_from:
@@ -56,3 +58,9 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1181-Senate_25_3_Document_17_Pt2_Serial_338.PDF
+  captured: '2026-12-14'

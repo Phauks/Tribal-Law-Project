@@ -145,10 +145,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 380 U.S. 685 (1965). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep380/usrep380685/usrep380685.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1964-093), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [taxation, jurisdiction]
+tribes:
+- navajo-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: navajo-nation
+    named_as: Navajo Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 685-686). The opinion relies on the Navajo treaty of June 1, 1868 (p. 686).
+  not_linked:
+  - named_as: Hopi tribe
+    reason: Mentioned only with the Navajo in a note on federal spending (p. 690 n. 17).
+  - named_as: Delaware Nation
+    reason: Mentioned only for its 1778 treaty, an early example of a promise about trade (p. 687 n. 4).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

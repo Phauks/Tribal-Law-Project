@@ -571,14 +571,14 @@ governing_documents:
   note: 'Listed on the National Indian Law Library page under ''Tribal Constitution'' as: "At NILL website
     . See NILL catalog record for all available versions of the constitution.".'
 - kind: law-code
-  title: TERO Ordinance
+  title: Tribal Employment Rights Ordinance
   link: https://pitrivertribe.gov/wp-content/uploads/2022/03/TERO-Ordinance.pdf
   source: pit-river-tribe-tero-ordinance-bce4b5ca
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: peacemaking-program
   name: Youth Reclamation Program – The Peacemaker Program
@@ -665,40 +665,40 @@ gaming:
       Status value is outside the contract enum because the list records a disapproval or secretarial
       procedures rather than an approved compact.'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-06-30'
     locator: result page 10 (?page=10), row 2
-    note: 'Listed as: "Pit River Tribe Tribal State Gaming Compact" (Extensions); list''s Tribe column:
-      "Pit River Tribe, California (includes XL Ranch, Big Bend, Likely, Lookout, Montgomery Creek, and
-      Roaring Creek Rancherias)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_pit_river_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Pit River Tribe Tribal State Gaming Compact" (Extensions); list''s Tribe column: "Pit
+      River Tribe, California (includes XL Ranch, Big Bend, Likely, Lookout, Montgomery Creek, and Roaring
+      Creek Rancherias)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.06.30_pit_river_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-pit-river-tribe-2022-06-30)'
   - state: CA
-    status: approved
-    approved: '2024-01-08'
+    status: expired
     federal_register_citation: 89 FR 944
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2024-01-08'
     locator: result page 10 (?page=10), row 3
-    note: 'Listed as: "Pit River Tribe Tribal State Gaming Compact" (Extensions); list''s Tribe column:
-      "Pit River Tribe, California (includes XL Ranch, Big Bend, Likely, Lookout, Montgomery Creek, and
-      Roaring Creek Rancherias)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.01.08_pit_river_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Pit River Tribe Tribal State Gaming Compact" (Extensions); list''s Tribe column: "Pit
+      River Tribe, California (includes XL Ranch, Big Bend, Likely, Lookout, Montgomery Creek, and Roaring
+      Creek Rancherias)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.01.08_pit_river_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/01/08/2024-00107/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-pit-river-tribe-2024-01-08)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -709,8 +709,9 @@ gaming:
       River Tribe, California (includes XL Ranch, Big Bend, Likely, Lookout, Montgomery Creek, and Roaring
       Creek Rancherias)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Pit%20River%20Tribe%20Tribal%20State%20Gaming%20Compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-pit-river-tribe-2000-05-16)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior
@@ -811,8 +812,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

@@ -2,11 +2,13 @@ key: federal-register-72-16399
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CIVIL SERVICE COMMISSION PHYSICIAN’S ASSISTANT; PUBLIC HEALTH SERVICE Manpower Shortage; Notice of Listing
+  title: Physician's Assistant, Public Health Service, Manpower Shortage; Notice of Listing
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: '20194'
+  author:
+  - literal: U.S. Civil Service Commission
   number: FR Doc. 72-16399
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1972-09-27/pdf/FR-1972-09-27.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CIVIL SERVICE COMMISSION PHYSICIAN’S ASSISTANT; PUBLIC HEALTH SERVICE Manpower Shortage; Notice of Listing, 37 Fed. Reg. 20,194 (Sept. 27, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-27, pages 50-50 of the scan), kept because it is about Indians or tribes (heading: ice, Indian Health Clinics at Peach). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Physician''s Assistant, Public Health Service, Manpower Shortage; Notice of Listing, 37 Fed. Reg. 20,194 (Sept. 27, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-27, pages 50-50 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

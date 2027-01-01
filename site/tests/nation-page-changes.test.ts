@@ -212,7 +212,8 @@ describe('changes in the database', () => {
 		const [waiting] = await waitingChanges(database, navajo);
 		expect(waiting.kind).toBe('contacts');
 		// After three days it is live without anyone's approval.
-		expect((await liveChanges(database, navajo, '2026-12-31T00:00:00.000Z')).contacts).toBeDefined();
+		const afterThreeDays = new Date(Date.now() + 73 * 60 * 60 * 1000).toISOString();
+		expect((await liveChanges(database, navajo, afterThreeDays)).contacts).toBeDefined();
 		await approveEarly(database, waiting, second);
 		expect((await liveChanges(database, navajo)).contacts?.approvedByName).toBe('f');
 	});

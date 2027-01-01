@@ -8,7 +8,7 @@ citation:
   volume: '44'
   page: '22137'
   author:
-  - literal: U.S. Department of Agriculture
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
   number: FR Doc. 79-11131
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1979-04-13/pdf/FR-1979-04-13.pdf
@@ -39,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- crow-tribe-of-montana
+topics:
+- grazing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Feed Grain Donations for the Crow Indian Tribe in Montana, 44 Fed. Reg. 22,137 (Apr. 13, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-13, pages 121-121 of the scan), kept because it is about Indians or tribes (heading: Indian Tribe in Montana). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Crow Indian Tribe in Montana, 44 Fed. Reg. 22,137 (Apr. 13, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-13, pages 121-121 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

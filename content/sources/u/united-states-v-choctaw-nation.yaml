@@ -111,17 +111,39 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 179 U.S. 494 (1900). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep179/usrep179494/usrep179494.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1900-051), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
+- wichita-and-affiliated-tribes
+- caddo-nation-of-oklahoma
+- delaware-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 499). Plaintiff in the Court of Claims, and both appellant and appellee here.
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 499). Plaintiff in the Court of Claims, and both appellant and appellee here.
+  - nation: wichita-and-affiliated-tribes
+    named_as: Wichita and Affiliated Bands of Indians
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 499). Defendant with the United States in the Court of Claims, and an appellant here. The land in dispute was their reservation.
+  - nation: caddo-nation-of-oklahoma
+    named_as: Caddoes (one of the Affiliated Bands)
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 501), though which nation of today is meant is likely rather than certain. The Court says about half of the people of the Affiliated Bands were Caddo. They are the Caddo Nation today, which is separate from the Wichita and Affiliated Tribes.
+  - nation: delaware-nation
+    named_as: Delawares (one of the Affiliated Bands)
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 501), though which nation of today is meant is likely rather than certain. These are the Delaware people of the Wichita reservation, today the Delaware Nation at Anadarko and not the Delaware Tribe of Indians. The opinion names them only as one of the bands.
   not_linked:
-  - named_as: Choctaw Nation
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
-  - named_as: Affiliated Bands of Indians
-    reason: More than one of today's nations shares this name (affiliated-ute-citizens-of-the-state-of-utah, three-affiliated-tribes-of-the-fort-berthold-reservation, tlaxcalteca-nation-and-affiliated-tribes, wichita-and-affiliated-tribes); which the case concerns has not been checked.
+  - named_as: Creeks, Seminoles, Cheyennes and Arapahoes, Quapaws and others
+    reason: Named only in the history of earlier treaties, or because their treaties were compared with this one.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

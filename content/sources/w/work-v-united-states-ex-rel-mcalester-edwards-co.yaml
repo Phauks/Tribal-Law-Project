@@ -105,13 +105,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 262 U.S. 200 (1923). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep262/usrep262200/usrep262200.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1922-181), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, government]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaws and Chickasaws
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 206). The caption names Johnson, Governor of the Chickasaw Nation, among the officers sued.
+  - nation: the-chickasaw-nation
+    named_as: Choctaws and Chickasaws
+    role: government
+    note: Matched by an AI reader who read the whole case (p. 206). The caption names Johnson, Governor of the Chickasaw Nation, among the officers sued.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

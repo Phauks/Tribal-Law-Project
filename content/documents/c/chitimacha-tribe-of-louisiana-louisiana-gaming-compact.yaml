@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Chitimacha Tribe of Louisiana and the State of Louisiana under 25 U.S.C. §
     2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Chitimacha Tribe of Louisiana
-  and the State of Louisiana as of Nov. 21, 2026: 1 original, 2 replacements, 1 extension and 2 amendments. The
-  order, the kind of each event and which version is in effect are inferred from the list (project analysis); clause
-  summaries and comparisons are a small model''s reading of excerpts.'
+  and the State of Louisiana as of Nov. 21, 2026: 1 original, 2 replacements, 1 extension, 1 other document and
+  1 amendment. The order, the kind of each event and which version is in effect are inferred from the list (project
+  analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1993-original
   label: 1993 compact
   event: original
   status: superseded
   dates:
+    approved: '1993-06-18'
     listed: '1993-07-06'
   approval:
     authority: secretary-of-the-interior
@@ -58,6 +59,7 @@ versions:
   supersedes:
   - 1993-original
   dates:
+    approved: '2000-08-24'
     listed: '2000-09-11'
     published: '2000-09-11'
   approval:
@@ -116,6 +118,7 @@ versions:
     locator_after: 13(B)
     verification: read-in-full
     reviewer: small model, version comparison
+  note: Interior's letter approves the compact except section 12(C).
 - id: 2001-replacement
   label: 2001 compact
   event: replacement
@@ -123,6 +126,7 @@ versions:
   supersedes:
   - 2000-replacement
   dates:
+    approved: '2001-04-06'
     listed: '2001-04-20'
     published: '2001-04-20'
   approval:
@@ -193,10 +197,10 @@ versions:
     listed: '2008-04-18'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
   source: compact-la-chitimacha-tribe-of-louisiana-2008-04-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2008.04.18_chitimacha_tribe_tribal_state_gaming_compact_2.pdf
     sha256: 205771e7a61ec6928037ac8b5ed4c4d1583b0fb46ece488f96875c49fa16fa9c
@@ -211,11 +215,9 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-amendment
-  label: 2025 amendment
-  event: amendment
+  label: 2025 letter
+  event: other
   status: in-effect
-  amends:
-  - 2001-replacement
   dates:
     listed: '2025-03-20'
     published: '2025-03-20'
@@ -226,7 +228,7 @@ versions:
     locator: 90 Fed. Reg. 13192 (Mar. 20, 2025)
   source: compact-la-chitimacha-tribe-of-louisiana-2025-03-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2025.03.13_signed_approval_by_operation_of_law_to_chitimacha_chairman_melissa_darden.pdf
     sha256: 2739e409ff3d78f9004b54c079c687b2fe2b8f0ba605569690ef0338b8e805ba
@@ -256,7 +258,7 @@ versions:
     locator: 90 Fed. Reg. 13192 (Mar. 20, 2025)
   source: compact-la-chitimacha-tribe-of-louisiana-2025-03-20-2
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no profile cites this list row.'
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2025.03.20_chitimacha_compact_amendment.pdf

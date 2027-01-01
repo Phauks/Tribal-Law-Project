@@ -1,19 +1,22 @@
 key: nabun-ageezhig
 name: Nabun Ageezhig
-lead: Signed two treaties with the United States for the Ottawa and Chippewa nations of Indians, 1826–1836.
+lead: Signed three treaties with the United States for the Ottawa and Chippewa nations of Indians, 1825–1836.
 living: false
 names:
 - name: Naubunaygeezhig
   note: as the Treaty with the Chippewa, 1826 prints it
   source: treaty-with-the-chippewa-1826
   where: 7 Stat. 293
-nations:
-- nation: lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
-  named_as: Fond du Lac
-  source: treaty-with-the-chippewa-1826
-  where: 7 Stat. 293
+- name: Nau-bun, Aqueezhiok
+  note: as the Treaty with the Sioux, etc., 1825 prints it
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 276
 cases: []
 events:
+- when: Aug. 19, 1825
+  text: Signed the Treaty with the Sioux, etc., 1825, for the Chipaways.
+  source: treaty-with-the-sioux-etc-1825
+  where: 7 Stat. 276
 - when: Aug. 5, 1826
   text: Signed the Treaty with the Chippewa, 1826, for the Fond du Lac.
   source: treaty-with-the-chippewa-1826
@@ -22,4 +25,4 @@ events:
   text: Signed the Treaty with the Ottawa, etc., 1836, for the Ottawa and Chippewa nations of Indians.
   source: treaty-with-the-ottawa-etc-1836
   where: 7 Stat. 495
-checked: '2026-11-26'
+checked: '2026-12-24'

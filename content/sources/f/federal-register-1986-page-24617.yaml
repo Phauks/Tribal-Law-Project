@@ -2,11 +2,13 @@ key: federal-register-1986-page-24617
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: National Center on Child Abuse and Neglect; Availability of Fiscal Year 1986 Financial Assistance
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 24617-24639
+  author:
+  - literal: U.S. Department of Health and Human Services, Office of Human Development Services, Administration for Children, Youth and Families
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1986-07-07/pdf/FR-1986-07-07.pdf
   issued:
@@ -35,13 +37,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- child-welfare
+- appropriations-and-grants
+- health
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 51 Fed. Reg. 24,617 (July 7, 1986). Cut from the day''s issue on GovInfo (FR-1986-07-07, pages 117-139 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Center on Child Abuse and Neglect; Availability of Fiscal Year 1986 Financial Assistance, 51 Fed. Reg. 24,617 (July 7, 1986). Cut from the day''s issue on GovInfo (FR-1986-07-07, pages 117-139 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-02-06'
     listed: '1992-02-13'
   approval:
     authority: secretary-of-the-interior
@@ -49,6 +50,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1998-04-09'
     listed: '1998-04-20'
     published: '1998-04-20'
   approval:
@@ -58,7 +60,7 @@ versions:
     locator: 63 Fed. Reg. 19508 (Apr. 20, 1998)
   source: compact-wi-sokaogon-chippewa-community-1998-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1998.04.20  Sokaogon Chippewa Community Tribal
       State Gaming Compact.pdf
@@ -90,7 +92,7 @@ versions:
       and creates Sections XXXII to XXXV. The file cuts off during the seventh numbered item, so later amendment
       items are not visible. The earlier excerpts show Section XXII but not the Section XXX amendment clause.'
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Second amendment (2003)
   event: amendment
   status: in-effect
   amends:
@@ -105,7 +107,7 @@ versions:
     locator: 68 Fed. Reg. 39964 (July 3, 2003)
   source: compact-wi-sokaogon-chippewa-community-2003-07-03
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.07.03 Sokaogan Chippewa Community Tribal
       State Gaming Compact.pdf
@@ -163,6 +165,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2014-05-27'
     listed: '2014-06-09'
     published: '2014-06-09'
   approval:
@@ -172,7 +175,7 @@ versions:
     locator: 79 Fed. Reg. 32975 (June 9, 2014)
   source: compact-wi-sokaogon-chippewa-community-2014-06-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2014.06.09 Sokaogon Chippewa Tribal State Gaming
       Compact.pdf
@@ -214,12 +217,13 @@ versions:
       may differ from the 1992 excerpt quoted here). The 2013 amendment is unchanged in its other sections by its
       own terms. The Department of the Interior letter approves it and the page shows a DRAFT header in the excerpt.'
 - id: 2022-amendment
-  label: 2022 amendment
+  label: Third amendment (2022)
   event: amendment
   status: in-effect
   amends:
   - 1992-original
   dates:
+    approved: '2022-11-09'
     listed: '2022-11-17'
     published: '2022-11-17'
   approval:
@@ -229,7 +233,7 @@ versions:
     locator: 87 Fed. Reg. 69040 (Nov. 17, 2022)
   source: compact-wi-sokaogon-chippewa-community-2022-11-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_202.11.17_sokaogon_chippewa_community_tribal_state_gaming_compact.pdf
     sha256: 313ee58e53167e2bd851379b7b8771e1f06eb359fe7eae9619d270a1ce8f9099

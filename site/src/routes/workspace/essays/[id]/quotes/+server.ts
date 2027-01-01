@@ -13,7 +13,8 @@ import { largestEssayBytes } from '#lib/server/essays.ts';
 import { essayAccess } from '#lib/server/essay-workspace.ts';
 import { workerEnvironment } from '#lib/server/environment.ts';
 import { sourceLibraryOf } from '#lib/server/source-library.ts';
-import { checkQuotation, type ParagraphCache, type QuotationCheck } from '#lib/server/quote-context.ts';
+import { openCopies } from '#lib/server/open-copies.ts';
+import { checkQuotation, type OpenCopiesOf, type ParagraphCache, type QuotationCheck } from '#lib/server/quote-context.ts';
 import { can } from '#lib/permissions.ts';
 import { quotationsIn } from '#lib/quote-context.ts';
 import { splitFrontMatter } from '#lib/essays/syntax.ts';
@@ -37,8 +38,9 @@ export const POST: RequestHandler = async (event) => {
 	const seesPrivateText = can(person, 'search-source-library');
 	const checks: QuotationCheck[] = [];
 	const cache: ParagraphCache = new Map();
+	const openOf: OpenCopiesOf = (listed) => openCopies(workerEnvironment().database, listed);
 	for (const quotation of quotations) {
-		const check = await checkQuotation(library, { ...quotation, line: quotation.line + offset }, cache);
+		const check = await checkQuotation(library, { ...quotation, line: quotation.line + offset }, openOf, cache);
 		if (!seesPrivateText && !check.readersCanOpen) check.differences = [];
 		checks.push(check);
 	}

@@ -2,11 +2,13 @@ key: federal-register-91-5210
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Semiannual Regulatory Agenda
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 17978-18067
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 91-5210
   URL: https://www.govinfo.gov/content/pkg/FR-1991-04-22/pdf/FR-1991-04-22.pdf
   issued:
@@ -36,13 +38,25 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- the-osage-nation
+topics:
+- tribal-government
+- water-and-irrigation
+- oil-and-gas
+- appropriations-and-grants
+subjects:
+- government
+- environment
+- jurisdiction
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 56 Fed. Reg. 17,978 (Apr. 22, 1991). Cut from the day''s issue on GovInfo (FR-1991-04-22, pages 1113-1202 of the scan), kept because it is about Indians or tribes (names Indians or tribes 39 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Regulatory Agenda, 56 Fed. Reg. 17,978 (Apr. 22, 1991). Cut from the day''s issue on GovInfo (FR-1991-04-22, pages 1113-1202 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -51,3 +65,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1991-04-22 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216002427/https://www.govinfo.gov/content/pkg/FR-1991-04-22/pdf/FR-1991-04-22.pdf
+  captured: '2026-12-16'

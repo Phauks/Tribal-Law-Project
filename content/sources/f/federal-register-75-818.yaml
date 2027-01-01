@@ -1,0 +1,56 @@
+key: federal-register-75-818
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Programs Under Title VI of the Comprehensive Employment and Training Act, 29 C.F.R. Part 99
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 2358-2369
+  author:
+  - literal: U.S. Department of Labor, Office of the Secretary
+  number: FR Doc. 75-818
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-01-10/pdf/FR-1975-01-10.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 1
+      - 10
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-01-10/pdf/FR-1975-01-10.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1975/75-818.pdf
+  checksum: b13721251f0fc3254c7ef0c5a15afecacd2e3d2f545f38abd86bbd0edca401ef
+  media_type: application/pdf
+  bytes: 2307900
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- employment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Programs Under Title VI of the Comprehensive Employment and Training Act, 29 C.F.R. Part 99, 40 Fed. Reg. 2358 (Jan. 10, 1975). Cut from the day''s issue on GovInfo (FR-1975-01-10, pages 162-173 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-01-10 by script; not compared with the printed page

@@ -157,10 +157,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 489 U.S. 838 (1989). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep489/usrep489838/usrep489838.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1988-065), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, sovereign-immunity, taxation]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 839). A defendant and respondent ("et al." in the caption). The opinion uses both "Chickasaw Nation" and "Chickasaw Tribe."
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

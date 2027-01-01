@@ -14,11 +14,11 @@
 import { fileSize } from './file-size.ts';
 import { requestLink } from './report-request.ts';
 import { fileName, verifyLink } from './checksums.ts';
-import { copyPagePath, copyPath, nameRequestPath, removalRequestPath, type PublicCopy } from './public-copies.ts';
+import { copyPagePath, copyPath, nameRequestPath, officeFileName, officeMediaTypes, removalRequestPath, type PublicCopy } from './public-copies.ts';
 import { readableDate } from './readable-date.ts';
 
 /** How far the words of a copy can be trusted (the trust label). */
-export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr';
+export type TrustKind = 'official' | 'publisher' | 'transcription' | 'ocr' | 'extract' | 'pdf-text' | 'made';
 
 export interface TrustLabel {
 	kind: TrustKind;
@@ -60,10 +60,17 @@ export interface DocumentFile {
 	/** For a text or a saved web page: the reading version's address without its extension (.json, .md, .html) and the name a download of it takes. */
 	reading?: { path: string; name: string };
 	trust: TrustLabel;
-	/** Another copy of the same document as a PDF, shown beside the text ("Scan"), with the page it opens at. */
-	scan?: { file: string; name: string; pages?: number; page?: number };
+	/** Another copy of the same document as a PDF, shown beside the text ("Scan"), with the page it opens at, and its size and SHA-256 for the download menu. */
+	scan?: { file: string; name: string; pages?: number; page?: number; size?: string; sha256?: string };
+	/** The text was taken from the words in its scan, so the scan, not the text, is the file as published. */
+	fromScan?: boolean;
 	/** The Code title the text belongs to, such as "25", so "section 5321 of this title" links. */
 	codeTitle?: string;
+	/**
+	 * For a PDF made from a Word or Excel file: that file, offered as a download
+	 * only when it passed every check, else the reason it is kept private.
+	 */
+	madeFrom?: { extension: string; file?: string; name?: string; size: string; sha256: string; verify?: string; keptPrivate?: string };
 }
 
 const extensions: Record<string, string> = { 'application/pdf': '.pdf', 'text/plain': '.txt', 'text/html': '.html', 'image/jpeg': '.jpg' };
@@ -129,10 +136,37 @@ function isGovernmentHost(host: string | undefined): boolean {
 }
 
 /** How far a copy's words can be trusted, from where it was published and what kind of file it is. */
-export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'derivedFrom'>>): TrustLabel {
+export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<Pick<PublicCopy, 'key' | 'derivedFrom' | 'madeFrom'>>): TrustLabel {
 	const host = hostOf(copy.links.at(-1) ?? copy.links[0] ?? '');
 	const publisher = host ? (publisherName(`https://${host}/`) ?? host) : 'its publisher';
-	if (copy.derivedFrom) {
+	if (copy.madeFrom) {
+		const format = officeMediaTypes[copy.madeFrom.mediaType] ?? '';
+		return {
+			kind: 'made',
+			label: 'PDF made from the original',
+			detail: `Made by this site from the ${format} file ${publisher} published, so it reads in any browser. The words are the file’s own; the layout can differ a little from what Word or Excel shows.`,
+			verified: false
+		};
+	}
+	// A state statute's text is the section's words taken from the legislature's page (scripts/law/state_statutes/texts.py), not
+	// that page's own file: the card shows no badge for it (design/state-statute-outline, approved Dec. 18, 2026). The key says
+	// which copies these are, because the Worker's own list of copies keeps no topic (src/lib/server/copy-list.ts).
+	const folder = copy.key?.split('/')[0];
+	if (folder === 'state-statutes') {
+		return { kind: 'extract', label: 'Text from the official site', detail: `The section’s words, paragraphs and history line as ${publisher} prints them, taken from its page without the page itself or its notes.`, verified: false };
+	}
+	// A treaty's text is taken from the words in the printing's scan (scripts/law/treaty_texts.py), so its address is the scan's.
+	const textOfScan = copy.mediaType === 'text/plain' && /\.pdf(?:#|$)/i.test(copy.links.at(-1) ?? '');
+	if (copy.derivedFrom || textOfScan) {
+		// From 1994 on a Federal Register PDF is a digital file, not a scan, so its words are its own (none of 20 opened from 1995 to 2023 was a scan, Dec. 23, 2026).
+		if (copy.links.some((link) => Number(/\/FR-(\d{4})-\d\d-\d\d\//.exec(link)?.[1]) >= 1994)) {
+			return {
+				kind: 'pdf-text',
+				label: 'Text from the PDF',
+				detail: `Taken by computer from the words in the PDF ${publisher} published. Tables and columns can fall out of order, so check a quotation against the PDF.`,
+				verified: false
+			};
+		}
 		return {
 			kind: 'ocr',
 			label: 'Text from the scan, unchecked',
@@ -148,11 +182,17 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 			verified: false
 		};
 	}
+	// Collected from the nations' own websites, whatever the address ends in (scripts/captures/nation_site_documents.py).
+	if (copy.key?.startsWith('tribal-law/nation-sites/')) {
+		return { kind: 'official', label: 'Official text', detail: `The nation’s own published file, byte for byte as ${publisher} published it.`, verified: true };
+	}
 	if (isGovernmentHost(host)) {
 		return { kind: 'official', label: 'Official text', detail: `The government’s own published file, byte for byte as ${publisher} published it.`, verified: true };
 	}
 	if (copy.mediaType === 'application/pdf' || copy.mediaType === 'image/jpeg') {
-		return { kind: 'publisher', label: 'Publisher’s file', detail: `The file byte for byte as ${publisher} published it, which is not the government’s own copy.`, verified: false };
+		// The publisher of a nation's law can be the nation itself at a .com or .org address, so the label does not say it is not.
+		const nationsLaw = folder === 'tribal-law' || folder === 'constitutions';
+		return { kind: 'publisher', label: 'Publisher’s file', detail: `The file byte for byte as ${publisher} published it${nationsLaw ? '' : ', which is not the government’s own copy'}.`, verified: false };
 	}
 	return {
 		kind: 'transcription',
@@ -162,18 +202,35 @@ export function trustOf(copy: Pick<PublicCopy, 'mediaType' | 'links'> & Partial<
 	};
 }
 
+/** A copy of a whole volume of the United States Reports, as the Court publishes its bound volumes and preliminary prints. */
+export const wholeVolume = /^supremecourt\.gov\/opinions\/(?:boundvolumes|preliminaryprint)\//;
+
+/** The sites whose saved web page is the opinion itself. Other pages, such as a court's viewer, can hold none of its words. */
+const opinionPageHosts = new Set(['static.case.law', 'law.resource.org', 'wicourts.gov']);
+
+/**
+ * Whether a saved copy holds one opinion and nothing else, so it can be read
+ * as the case's Text. The site's own pages of lower federal opinions are left
+ * out: one with an opinion in it is listed by opinionTextsOf, so one that is
+ * not holds only the case's name.
+ */
+export function isOpinionCopy(copy: Pick<PublicCopy, 'key' | 'mediaType' | 'links'>): boolean {
+	if (copy.mediaType === 'application/pdf') return !wholeVolume.test(copy.key);
+	return copy.mediaType === 'text/html' && !copy.key.startsWith('federal-court-opinions/') && copy.links.some((link) => opinionPageHosts.has(hostOf(link) ?? ''));
+}
+
 /** The details the card needs that a served copy's own entry may lack. */
 export interface DocumentFileOptions {
 	/** The record's title, for the PDF viewer's bar and the downloads. */
 	title: string;
-	/** Another copy of the same document as a PDF, for the Scan view. */
-	scan?: Pick<PublicCopy, 'key' | 'pages'> & { page?: number };
+	/** Another copy of the same document as a PDF, for the Scan view and the download menu. */
+	scan?: Pick<PublicCopy, 'key' | 'pages'> & Partial<Pick<PublicCopy, 'bytes' | 'sha256'>> & { page?: number; name?: string };
 	codeTitle?: string;
 }
 
 /** The Text card's details for one served copy. */
 export function documentFile(
-	copy: Pick<PublicCopy, 'key' | 'mediaType' | 'sha256' | 'bytes' | 'links'> & Partial<Pick<PublicCopy, 'captured' | 'namesReplaced' | 'pages' | 'derivedFrom'>> & { name?: string },
+	copy: Pick<PublicCopy, 'key' | 'mediaType' | 'sha256' | 'bytes' | 'links'> & Partial<Pick<PublicCopy, 'captured' | 'namesReplaced' | 'pages' | 'derivedFrom' | 'madeFrom'>> & { name?: string },
 	options: DocumentFileOptions
 ): DocumentFile {
 	const file = copyPath(copy);
@@ -205,10 +262,30 @@ export function documentFile(
 		...(shown === 'text' || shown === 'page' ? { reading: { path: readingPath(copy.key), name: base } } : {}),
 		trust: trustOf(copy),
 		...(options.scan && scanFile
-			? { scan: { file: scanFile, name: fileName(scanFile), ...(options.scan.pages ? { pages: options.scan.pages } : {}), ...(options.scan.page ? { page: options.scan.page } : {}) } }
+			? {
+					scan: {
+						file: scanFile,
+						name: options.scan.name || fileName(scanFile),
+						...(options.scan.pages ? { pages: options.scan.pages } : {}),
+						...(options.scan.page ? { page: options.scan.page } : {}),
+						...(options.scan.bytes ? { size: fileSize(options.scan.bytes) } : {}),
+						...(options.scan.sha256 ? { sha256: options.scan.sha256 } : {})
+					}
+				}
 			: {}),
-		...(options.codeTitle ? { codeTitle: options.codeTitle } : {})
+		...(options.scan && copy.derivedFrom === options.scan.key ? { fromScan: true } : {}),
+		...(options.codeTitle ? { codeTitle: options.codeTitle } : {}),
+		...(copy.madeFrom ? { madeFrom: madeFromFile(copy.madeFrom, base) } : {})
 	};
+}
+
+/** The Text card's details of the Word or Excel file a PDF was made from, saved under the PDF's name with its own extension. */
+function madeFromFile(original: NonNullable<PublicCopy['madeFrom']>, base: string): NonNullable<DocumentFile['madeFrom']> {
+	const extension = officeMediaTypes[original.mediaType] ?? '';
+	const facts = { extension, size: fileSize(original.bytes), sha256: original.sha256 };
+	if (original.keptPrivate) return { ...facts, keptPrivate: original.keptPrivate };
+	const name = officeFileName(base, original.mediaType);
+	return { ...facts, file: copyPath(original), name, verify: verifyLink(original.sha256, name) };
 }
 
 /** Request a Change, filled in to offer something a copy lacks, such as a drawing its text refers to (docs/requests.md, "contribute"). */

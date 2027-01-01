@@ -183,13 +183,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 538 U.S. 701 (2003). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep538/usrep538701/usrep538701.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2002-054), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [sovereign-immunity, jurisdiction]
+tribes:
+- bishop-paiute-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
-  not_linked:
-  - named_as: Paiute-shoshone Indians of the Bishop Community
-    reason: No nation record matches this name; it may be a historical name or a group that is not a recognized nation today.
+  checked: '2026-12-23'
+  named:
+  - nation: bishop-paiute-tribe
+    named_as: Bishop Paiute Tribe (Paiute-Shoshone Indians of the Bishop Community of the Bishop Colony)
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 704). The caption uses the Tribe's formal name at the time; the opinion calls it the Bishop Paiute Tribe. Its wholly owned Bishop Paiute Gaming Corporation is also a respondent.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

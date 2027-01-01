@@ -472,8 +472,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: corporate-charter
   title: Finance Committee Charter
   link: https://ionemiwok.net/wp-content/uploads/2026/03/Finance-Committee-Charter.rs_.pdf
@@ -497,7 +497,6 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2020-12-11'
     federal_register_citation: 85 FR 80142
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -507,8 +506,9 @@ gaming:
     note: 'Listed as: "Ione Band of Miwok Indians Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Ione Band of Miwok Indians of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202020.12.11%20Ione%20Band%20of%20Miwok%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2020/12/11/2020-27221/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ca-ione-band-of-miwok-indians-of-california-2020-12-11)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
@@ -561,8 +561,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

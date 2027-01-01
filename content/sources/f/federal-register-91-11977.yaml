@@ -1,0 +1,58 @@
+key: federal-register-91-11977
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Request for Public Comment on Data Issues Related to Minority Health
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 23298-23299
+  author:
+  - literal: U.S. Department of Health and Human Services, Public Health Service
+  number: FR Doc. 91-11977
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-21/pdf/FR-1991-05-21.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-21/pdf/FR-1991-05-21.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-11919
+file:
+  storage_key: federal-register/1991/91-11977.pdf
+  checksum: 4c4b3cf6923e134ff40fbc31e58a735fa333caffb48d05db83ff082fda94701f
+  media_type: application/pdf
+  bytes: 264641
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- statistics
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Request for Public Comment on Data Issues Related to Minority Health, 56 Fed. Reg. 23,298 (May 21, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-21, pages 120-121 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-21 by script; not compared with the printed page

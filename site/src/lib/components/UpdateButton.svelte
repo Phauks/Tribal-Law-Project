@@ -71,7 +71,7 @@
 		title={label}
 		onclick={place}
 	>
-		<RefreshCw size={24} aria-hidden="true" />
+		<RefreshCw size={20} strokeWidth={1.75} aria-hidden="true" />
 		{#if changes.length > 0}
 			<span class="update-count" aria-hidden="true">{changes.length > 99 ? '99+' : changes.length}</span>
 		{/if}

@@ -22,7 +22,10 @@ citation:
       - 15
 original_link: https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.281.120.601.pdf
 retrieved: '2026-12-15'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219062637/https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.281.120.601.pdf
+  captured: '2026-12-19'
 history:
   status: live
   last_checked: '2026-12-15'
@@ -41,7 +44,7 @@ topics:
 - state-indian-law
 found_in:
 - 2026-12-15-state-rules-sweep
-notes: 'Indigo Book citation: Iowa Admin. Code r. 281-120.601 (2026). History: [ARC 7805C, IAB 4/17/24, effective 5/22/24]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code of {date} (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: indian education; indian health; tribal council; indian; tribal; tribe); AI reader''s verdict incidental: Early intervention council may include BIE, IHS or tribe representative. Unverified.'
+notes: 'Indigo Book citation: Iowa Admin. Code r. 281-120.601 (2026). History: [ARC 7805C, IAB 4/17/24, effective 5/22/24]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: indian education; indian health; tribal council; indian; tribal; tribe); AI reader''s verdict incidental: Early intervention council may include BIE, IHS or tribe representative. Unverified.'
 review:
   status: unverified
   by: scripts/law/state_rules/run.py

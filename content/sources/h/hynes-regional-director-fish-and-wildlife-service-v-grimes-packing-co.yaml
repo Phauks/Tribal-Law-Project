@@ -114,10 +114,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 337 U.S. 86 (1949). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep337/usrep337086/usrep337086.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1948-080), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, environment, government]
+tribes:
+- native-village-of-karluk
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: native-village-of-karluk
+    named_as: Native Village of Karluk
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 91). The case is about the Karluk Reservation and the village's fishing rights and permits. The village was not a party (p. 135).
+  not_linked:
+  - named_as: Metlakahtla Indians (Annette Islands)
+    reason: Their reservation is discussed only as an earlier example, from Alaska Pacific Fisheries v. United States.
+  - named_as: Sioux Tribe, Shoshone Tribe, Alcea Band of Tillamooks
+    reason: Named only in earlier cases.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

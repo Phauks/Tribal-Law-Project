@@ -21,7 +21,7 @@ Boxes labeled "Analysis" give a short reading of an entry's place in the law. Th
 
 ### Sources and Words
 
-Each entry cites its sources in the notes at the end of the chapter. Quotations were checked word for word against the official reports, the court's own publication or the statute as enacted. Where only an unofficial copy of an opinion was available, the quotation is cited without a page. Older opinions use language about Native people that is offensive today; quotations are chosen for their legal content and are reproduced as written. Holdings use the courts' own legal categories, such as "non-Indian" and "nonmember," because the rule depends on them.
+Each entry cites its sources in the notes at the end of the chapter. Most quotations were checked word for word against the official reports, the court's own publication or the statute as enacted; *Gaps and Open Questions* lists what still needs checking. Where only an unofficial copy of an opinion was available, the quotation is cited without a page. Older opinions use language about Native people that is offensive today; quotations are chosen for their legal content and are reproduced as written. Holdings use the courts' own legal categories, such as "non-Indian" and "nonmember," because the rule depends on them.
 
 Statutes and opinions use "Indian," "tribe" and "member." Those words appear in quotations and legal terms (for example [[indian-country]]); elsewhere the text follows the [terminology guide](../../docs/terminology.md). Each nation named here exists today. Events are in the past tense, with dates.
 
@@ -38,7 +38,7 @@ The National Congress of American Indians (NCAI) divides federal Indian policy i
 | [Removal](/foundations/legal-history-timeline-02-removal) | 1830 to about 1850 | Removal is split out; the end year is editorial |
 | [Reservations and allotment](/foundations/legal-history-timeline-03-reservations-and-allotment) | 1871 to 1934 | Starts in 1871 so the 1883 Courts of Indian Offenses and the 1885 Major Crimes Act fall inside it |
 | [Reorganization](/foundations/legal-history-timeline-04-reorganization) | 1934 to 1946 | Ends in 1946 to include the Indian Claims Commission Act |
-| [Termination](/foundations/legal-history-timeline-05-termination) | 1946 to 1968 | Same as NCAI |
+| [Termination](/foundations/legal-history-timeline-05-termination) | 1946 to 1968 | Starts in 1946, after the Indian Claims Commission Act, not in 1945 |
 | [Self-determination](/foundations/legal-history-timeline-06-self-determination) | 1968 to 1987 | Ends where the modern statutory framework begins |
 | [Modern era](/foundations/legal-history-timeline-07-modern-era) | 1988 to the present | Starts with the Indian Gaming Regulatory Act rather than 2000 |
 
@@ -56,11 +56,11 @@ A particular nation's justice system is described from that nation's own publish
 
 - The treaty clauses in the treaty era chapter are a sample of nine treaties. A full survey of clauses on crimes and injuries across Kappler's volume 2 has not been done, and each treaty's Kappler page is taken from the treaty database rather than a page image.
 - The Hawaiʻi entries rely on one treatise current to about 2014 and on primary records; the treatise's print page numbers are not yet available, so it is cited by chapter and section.
-- The U.S. Virgin Islands are not yet covered. For the Northern Mariana Islands, Guam and American Samoa, the Commonwealth Constitution's own text, the Chamorro Land Trust Act's 1975 enactment date, and the official text of the American Samoa and Guam codes (read here from mirrors) still need confirming.
-- Several state rules (Arizona, Michigan's adoption date, California's sunset clause) need their official text confirmed.
+- The U.S. Virgin Islands are not yet covered. The official text of the American Samoa Code (read here from mirrors) still needs confirming.
+- Two state rules (Arizona, and Michigan's adoption date) need their official text confirmed.
 - The quotations from federal courts of appeals read from unofficial copies need their reporter pages, and later treatment has been confirmed in a citator for only some of the cases.
 - For some nineteenth-century Supreme Court cases, the official report names only the author and any dissenter; the other justices are counted in the majority because the report notes no one as not participating. For *Cherokee Nation v. Georgia* the report does not say how Justices McLean and Duvall voted.
 - Self-governance compact dispute clauses have not been collected; gaming compact clauses are compared in *Comparing model codes and dispute frameworks*.
 - Several subjects of general Indian law are covered briefly or not yet: taking land into trust and *Carcieri v. Salazar*, repatriation under the Native American Graves Protection and Repatriation Act, environmental regulation (including "treatment as a state"), religious freedom, the trust responsibility and *Cobell*, and the Tribal jurisdiction the Violence Against Women Act restored in 2013 and 2022.
-- No Indian law merits decision of the Supreme Court after *Becerra* (2024) was found through Nov. 21, 2026.
-- The era quotations from the NCAI guide were read from page images and should be checked against the PDF before publication. Several Statutes at Large quotations were matched only against scanned text, which is too noisy to confirm word for word.
+- No Indian law merits decision of the Supreme Court after *Becerra* (2024) was found through Dec. 23, 2026.
+- Several Statutes at Large quotations were matched only against scanned text, which is too noisy to confirm word for word.

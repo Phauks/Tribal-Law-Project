@@ -39,13 +39,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fiscal Year 1988 Plan for Services to Indian Infants and Toddlers With Handicaps, and to Their Families, 54 Fed. Reg. 24,595 (June 8, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-08, pages 63-64 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fiscal Year 1988 Plan for Services to Indian Infants and Toddlers With Handicaps, and to Their Families, 54 Fed. Reg. 24,595 (June 8, 1989). Cut from the day''s issue on GovInfo (FR-1989-06-08, pages 63-64 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -54,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1989-06-08 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250505132505/https://www.govinfo.gov/content/pkg/FR-1989-06-08/pdf/FR-1989-06-08.pdf
+  captured: '2025-05-05'

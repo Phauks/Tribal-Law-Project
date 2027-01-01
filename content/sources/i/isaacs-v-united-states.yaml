@@ -107,10 +107,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 159 U.S. 487 (1895). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep159/usrep159487/usrep159487.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1895-018), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Cherokee (Webber Isaacs, "a Cherokee Indian")
+    reason: Only the defendant's identity is stated. The report says that the killing was in the Indian country, not in which nation, and decides only questions of evidence and trial practice.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

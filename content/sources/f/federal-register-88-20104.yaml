@@ -1,0 +1,56 @@
+key: federal-register-88-20104
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Consolidated Application Package, Fiscal Year 1989; Notice Inviting Applications
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 34877-34895
+  author:
+  - literal: U.S. Department of Education, Office of Special Education and Rehabilitative Services, National Institute on Disability and Rehabilitation Research
+  number: FR Doc. 88-20104
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-09-08/pdf/FR-1988-09-08.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 9
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-09-08/pdf/FR-1988-09-08.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1988/88-20104.pdf
+  checksum: 66ffd1f1b9998211ce1c48d67aab7c997130f0965e895c55ee724f42055906ed
+  media_type: application/pdf
+  bytes: 4319088
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- education
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Consolidated Application Package, Fiscal Year 1989; Notice Inviting Applications, 53 Fed. Reg. 34,877 (Sept. 8, 1988). Cut from the day''s issue on GovInfo (FR-1988-09-08, pages 175-193 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-09-08 by script; not compared with the printed page

@@ -43,6 +43,16 @@ export function safeReturnPath(candidate: string | null | undefined): string {
 }
 
 /**
+ * Where someone goes after confirming a new account in a different browser
+ * from the one where they chose its password: the password page, to choose it
+ * again, unless the account has one already or the second step comes first.
+ */
+export function passwordPageFor(account: Account, destination: string): string {
+	if (account.hasPassword || destination.startsWith('/sign-in/two-step')) return destination;
+	return `/profile/password?${new URLSearchParams({ choose: 'again', returnTo: destination })}`;
+}
+
+/**
  * Sets the session cookie: HTTP-only, so page scripts cannot read it;
  * SameSite=Lax; and Secure, which its `__Host-` name requires. Browsers treat
  * http://localhost as secure, so this works on a copy running on this

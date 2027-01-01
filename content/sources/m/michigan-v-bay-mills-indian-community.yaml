@@ -212,11 +212,17 @@ notes: >-
 tribes:
 - bay-mills-indian-community
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: bay-mills-indian-community
     named_as: Bay Mills Indian Community
     role: party
+    note: Matched by an AI reader who read the whole case (p. 785).
+  not_linked:
+  - named_as: Little Traverse Bay Bands of Odawa Indians
+    reason: It brought its own suit over the same casino, which was joined with Michigan's in the lower courts, but it dismissed that suit and did not take part in the Supreme Court (p. 788, n. 3).
+  - named_as: Kiowa Tribe; Citizen Potawatomi Nation; Puyallup Tribe; Seminole Tribe of Florida; Crow Tribe; Yakama Nation; other Tribes
+    reason: Named only as parties to earlier cases, as examples in the separate opinions, or as authors of friend-of-the-court briefs.
 case_box:
   background: |-
     The Indian Gaming Regulatory Act allows class III gaming only on Indian lands and under a compact with the State [@michigan-v-bay-mills-indian-community, p. 785]. In 2010 the Bay Mills Indian Community opened a casino in Vanderbilt, Michigan, about 125 miles from its reservation, on land bought with interest from a federal payment for the Tribe's 19th-century land losses. The Community said the land was Indian land; Michigan disagreed and sued to close the casino [@michigan-v-bay-mills-indian-community, pp. 786-787].

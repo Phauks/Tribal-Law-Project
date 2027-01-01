@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -65,12 +66,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-sherwood-valley-rancheria-of-pomo-indians-of-california-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_sherwood_valley_rancheria_of_pomo_indians_tribal_state_gamign_compact.pdf
     sha256: d356147f39157fc195556f1474e16f451e4b4382fdbe6b23d39353991ac9f66d

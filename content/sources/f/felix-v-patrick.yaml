@@ -107,10 +107,13 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 145 U.S. 317 (1892). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep145/usrep145317/usrep145317.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1891-236), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, citizenship]
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named: []
+  not_linked:
+  - named_as: Sioux or Dakota nation of Indians ("their reservation in the State of Minnesota")
+    reason: The opinion says that Sophia Felix and her heirs were members of the Sioux nation living on a reservation in Minnesota who took allotments in 1887 under the 1868 treaty. It does not name the band or the reservation, and those facts do not point to one nation of today.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -44,3 +44,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261128195554/https://goia.wa.gov/sites/default/files/2025-10/2021%20Centennial%20Accord%20Agency%20Highlights.pdf
+  captured: '2026-11-28'

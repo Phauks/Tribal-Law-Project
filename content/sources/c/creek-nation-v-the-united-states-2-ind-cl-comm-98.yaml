@@ -34,9 +34,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- the-muscogee-nation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: the-muscogee-nation
+    named_as: Creek Nation
+    role: party
+    note: Matched by the script from the caption; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +60,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/346'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d021_v02_p098.pdf
+  captured: '2026-11-27'

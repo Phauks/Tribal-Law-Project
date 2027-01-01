@@ -1,0 +1,58 @@
+key: federal-register-67-12787
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Tribal and Trust Patent Indian Lands of San Carlos Project, Arizona, Proposed Basic Charge, 25 C.F.R. Part 221
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '32'
+  page: '14395'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 67-12787
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1967-10-18/pdf/FR-1967-10-18.pdf
+  issued:
+    date-parts:
+    - - 1967
+      - 10
+      - 18
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1967-10-18/pdf/FR-1967-10-18.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1967/67-12787.pdf
+  checksum: 845590ed2cb6ab7dfb4b3be512a0bae9dfb35e33b3f22a1dbd376e9661f73cc4
+  media_type: application/pdf
+  bytes: 376234
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Tribal and Trust Patent Indian Lands of San Carlos Project, Arizona, Proposed Basic Charge, 25 C.F.R. Part 221, 32 Fed. Reg. 14,395 (Oct. 18, 1967). Cut from the day''s issue on GovInfo (FR-1967-10-18, pages 36-37 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1967-10-18 by script; not compared with the printed page

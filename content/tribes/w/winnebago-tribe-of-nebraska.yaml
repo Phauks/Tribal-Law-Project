@@ -668,15 +668,15 @@ governing_documents:
   verification: title-only
   as_of: '1936'
   note: Historical text as originally approved; the nation may have amended or replaced it since.
-- kind: constitution
-  title: Winnebago Tribe of Nebraska Police Commission Bylaws
+- kind: law-code
+  title: Resolution No. 25-194, Amendments to the Winnebago Tribal Code, Adoption of Title 3, Article 16
   link: https://winnebagotribe.com/wp-content/uploads/2026/01/Winnebago-Public-Safety-Commission-Bylaws.pdf
   source: winnebago-tribe-of-nebraska-winnebago-tribe-of-nebraska-police-commission-byla-8340fecc
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: Title 01 - Court Rules
   link: https://winnebagotribe.com/wp-content/uploads/2025/07/2025-07-07-TITLE-1-Court-Rules.pdf
@@ -717,48 +717,52 @@ gaming:
   compacts:
   - state: IA
     status: approved
-    approved: '2005-02-22'
+    approved: '2005-01-21'
     federal_register_citation: 70 FR 8608
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-02-22'
     locator: result page 14 (?page=14), row 12
-    note: 'Listed as: "Winnebago Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Winnebago Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.02.22_winnebago_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/02/22/05-3227/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Winnebago Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Winnebago Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.02.22_winnebago_tribe_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2005/02/22/05-3227/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 21, 2005. (source compact-ia-winnebago-tribe-of-nebraska-2005-02-22)'
   - state: IA
     status: approved
-    approved: '1995-12-18'
+    approved: '1995-11-13'
     federal_register_citation: 60 FR 65064
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1995-12-18'
     locator: result page 14 (?page=14), row 13
-    note: 'Listed as: "Winnebago Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Winnebago Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.12.18_winnebago_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Winnebago Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Winnebago Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1995.12.18_winnebago_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1995/12/18/95-30655/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 13, 1995. (source compact-ia-winnebago-tribe-of-nebraska-1995-12-18)'
   - state: IA
     status: approved
-    approved: '1998-10-19'
+    approved: '1998-10-07'
     federal_register_citation: 63 FR 55888
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-10-19'
     locator: result page 14 (?page=14), row 14
-    note: 'Listed as: "Winnebago Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Winnebago Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.19_winnebago_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Winnebago Tribe of Nebraska Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Winnebago Tribe of Nebraska". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.19_winnebago_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/10/19/98-27935/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 7, 1998. (source compact-ia-winnebago-tribe-of-nebraska-1998-10-19)'
   - state: IA
     status: approved
+    approved: '2005-01-21'
     dispute_resolution_summary: For a non-material breach the parties meet and confer within 15 days of
       written notice, the complaining party may then make a written demand, and if the demand is rejected
       or unanswered within 10 days either party may request binding arbitration before one agreed arbitrator
@@ -846,16 +850,13 @@ gaming:
 jurisdiction:
 - topic: public-law-280
   value: mandatory-state
-  detail: 'Nebraska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil)
-    extend state jurisdiction to all Indian country within Nebraska. Applies to the nation''s Indian country
-    within Nebraska; the statute itself does not identify which lands are Indian country.'
+  detail: 'Nebraska is a mandatory state: 18 U.S.C. § 1162(a) (criminal) and 28 U.S.C. § 1360(a) (civil) extend state jurisdiction to all Indian country within Nebraska. Applies to the nation''s Indian country within Nebraska; the statute itself does not identify which lands are Indian country. Criminal jurisdiction over the Winnebago Reservation was returned to the United States in 1986 (see the retrocession fact).'
   source: us-code-title-18-section-1162
   confidence: medium
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Nebraska"
-  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Nebraska by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: public-law-280
   value: retroceded
   detail: Interior accepted retrocession of all criminal jurisdiction exercised by Nebraska over the Winnebago
@@ -864,6 +865,7 @@ jurisdiction:
   confidence: high
   verification: read-in-full
   as_of: '1986-07-03'
+  locator: 51 FR at 24234
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.
@@ -884,6 +886,14 @@ jurisdiction:
   verification: inferred
   as_of: '2021-01-19'
   locator: 'Table of approvals by Tribe, column "Regulatory Programs": "WQS Program"'
+- topic: public-law-280
+  value: not-assumed
+  detail: Iowa took Public Law 280 jurisdiction only over the Sac and Fox settlement in Tama County, and only for civil matters (Iowa Code § 1.12), so it has none over this nation's Indian country in Iowa.
+  source: iowa-code-1-12
+  confidence: medium
+  verification: inferred
+  locator: Iowa Code § 1.12
+  note: Inferred from the statute's limit to one settlement. Nation placed in Iowa by the Census Bureau's land areas.
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: Nebraska Department of Health and Human Services, Division of Children and Family Services

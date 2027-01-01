@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -62,9 +63,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2021-11-05
+    locator: Interior's letter of Nov. 5, 2021
   source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2021-11-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2021.11.05 Letter to Picayune Rancheria of
       Chukchansi Indians.pdf
@@ -73,20 +76,21 @@ versions:
 - id: 2022-extension
   label: 2022 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2000-original
   dates:
     listed: '2022-06-30'
     published: '2022-06-30'
+    ended: '2023-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_picayune_rancheria_of_chukchansi_indians_tribal_state_gaming_compact.pdf
     sha256: da81cea729093d6ffc63d4bb9b1740d39523832afa42d689280a82c9e7067643
@@ -101,22 +105,23 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Second extension (2023)
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2000-original
   dates:
     listed: '2023-12-15'
     published: '2023-12-15'
+    ended: '2024-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-27539
     locator: 88 Fed. Reg. 86924 (Dec. 15, 2023)
   source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2023-12-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2023.12.15_picayune_rancheria_of_chukchansi_indians_tribal_state_gaming_compact.pdf
     sha256: 233edccc8441e0311cb136e80f810fe84ccf3010136fa4d1e37da25298b3f9bf
@@ -131,22 +136,23 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-extension
-  label: 2025 extension
+  label: Third extension (2025)
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2000-original
   dates:
     listed: '2025-02-20'
     published: '2025-02-20'
+    ended: '2025-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2025-02848
     locator: 90 Fed. Reg. 9973 (Feb. 20, 2025)
   source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2025-02-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2025.02.20_picayune_rancheria_of_chukchansi_indians_tribal_state_gaming_compact_third_amendment).pdf
     sha256: 6efb3bb5204001b4cd2af080cc0b9e6d88cd5d5b0cfd52a661543520bf178098
@@ -161,7 +167,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2026-amendment
-  label: 2026 amendment
+  label: Fourth amendment (2026)
   event: amendment
   status: in-effect
   amends:
@@ -176,7 +182,7 @@ versions:
     locator: 91 Fed. Reg. 3213 (Jan. 26, 2026)
   source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2026-01-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/fourth_amendment_to_picayune_and_ca_compact.pdf
     sha256: 4de3acde226d2e67664226d71bc7fb9274503344224e98d758fcbc62c3184559
@@ -191,7 +197,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2026-extension
-  label: 2026 extension
+  label: Fifth extension (2026)
   event: extension
   status: in-effect
   amends:
@@ -201,12 +207,12 @@ versions:
     published: '2026-11-18'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2026-23404
     locator: 91 Fed. Reg. 74187 (Nov. 18, 2026)
   source: compact-ca-picayune-rancheria-of-chukchansi-indians-of-california-2026-11-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/picayune_rancheria_fifth_amendment_compact_extension_508.pdf
     sha256: 210717d002d5e2cd4dff7a09728665641fc12f0ee5c6eb156566d0a17f9ee562

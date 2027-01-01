@@ -48,6 +48,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- indian-service
 access:
   open: true
   pull_from:
@@ -67,3 +69,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705173120/https://www.govinfo.gov/app/details/SERIALSET-01838_00_00-075-0768-0000
   captured: '2026-07-05'
+subjects:
+- government
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation

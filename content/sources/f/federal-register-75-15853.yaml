@@ -2,11 +2,13 @@ key: federal-register-75-15853
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Minority Business Enterprise Programs
+  title: Minority Business Enterprise Programs, 41 C.F.R. Parts 1-1 and 1-16
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 25674-25676
+  author:
+  - literal: U.S. General Services Administration
   number: FR Doc. 75-15853
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1975-06-18/pdf/FR-1975-06-18.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Minority Business Enterprise Programs, 40 Fed. Reg. 25,674 (June 18, 1975). Cut from the day''s issue on GovInfo (FR-1975-06-18, pages 24-26 of the scan), kept because it is about Indians or tribes (names Indians or tribes 20 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Minority Business Enterprise Programs, 41 C.F.R. Parts 1-1 and 1-16, 40 Fed. Reg. 25,674 (June 18, 1975). Cut from the day''s issue on GovInfo (FR-1975-06-18, pages 24-26 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

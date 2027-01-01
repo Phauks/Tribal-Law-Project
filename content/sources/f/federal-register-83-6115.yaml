@@ -2,11 +2,13 @@ key: federal-register-83-6115
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Fish and Wildlife Service Development of an Agreement on Interpretation and Implementation of a Protocol on Subsistence Hunting of Migratory Birds
+  title: Development of an Agreement on Interpretation and Implementation of a Protocol on Subsistence Hunting of Migratory Birds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 10101-10103
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 83-6115
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1983-03-10/pdf/FR-1983-03-10.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1983-03-10/pdf/FR-1983-03-10.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-83-6429
 file:
   storage_key: federal-register/1983/83-6115.pdf
   checksum: 2be3afe5f903eb6fa0edbcd16b118b1c679d540c73643d0c0c345d8b912c7af7
@@ -36,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
+subjects:
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fish and Wildlife Service Development of an Agreement on Interpretation and Implementation of a Protocol on Subsistence Hunting of Migratory Birds, 48 Fed. Reg. 10,101 (Mar. 10, 1983). Cut from the day''s issue on GovInfo (FR-1983-03-10, pages 77-79 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Development of an Agreement on Interpretation and Implementation of a Protocol on Subsistence Hunting of Migratory Birds, 48 Fed. Reg. 10,101 (Mar. 10, 1983). Cut from the day''s issue on GovInfo (FR-1983-03-10, pages 77-79 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

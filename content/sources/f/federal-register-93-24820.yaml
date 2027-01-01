@@ -2,11 +2,13 @@ key: federal-register-93-24820
 kind: federal-register-notice
 citation:
   type: legislation
-  title: South Dakota; Final Determination of Adequacy of State/Tribal Municipal Solid Waste Permit Program
+  title: 'South Dakota: Final Determination of Adequacy of State/Tribal Municipal Solid Waste Permit Program'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 52486-52489
+  author:
+  - literal: U.S. Environmental Protection Agency, Region VIII
   number: FR Doc. 93-24820
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-10-08/pdf/FR-1993-10-08.pdf
@@ -34,13 +36,30 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- flandreau-santee-sioux-tribe-of-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- oglala-sioux-tribe
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
+- upper-sioux-community
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- yankton-sioux-tribe-of-south-dakota
+topics:
+- reservations
+subjects:
+- jurisdiction
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: South Dakota; Final Determination of Adequacy of State/Tribal Municipal Solid Waste Permit Program, 58 Fed. Reg. 52,486 (Oct. 8, 1993). Cut from the day''s issue on GovInfo (FR-1993-10-08, pages 100-103 of the scan), kept because it is about Indians or tribes (heading: Adequacy of State/Tribal Municipal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: South Dakota: Final Determination of Adequacy of State/Tribal Municipal Solid Waste Permit Program, 58 Fed. Reg. 52,486 (Oct. 8, 1993). Cut from the day''s issue on GovInfo (FR-1993-10-08, pages 100-103 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

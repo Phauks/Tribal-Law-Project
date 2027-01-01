@@ -86,7 +86,8 @@ import {
 	withoutBuild,
 	type Fingerprints
 } from '#lib/offline-fingerprints.ts';
-import { corePages, offlinePage, scriptsIn } from '#lib/offline-shell.ts';
+import { corePages, offlinePage, scriptsIn, searchIndexFile } from '#lib/offline-shell.ts';
+import { asksSomething } from '#lib/address-questions.ts';
 import { sendProblem } from '#lib/problem-reports.ts';
 
 const cacheName = cacheNameOf(version);
@@ -536,6 +537,14 @@ async function tidyOldCaches(): Promise<void> {
 	}
 }
 
+/** Whether this build made this address as a file. When the list of files cannot be read, no: the network then answers. */
+async function isBuiltFile(path: string): Promise<boolean> {
+	return builtPaths().then(
+		(built) => built.has(path),
+		() => /* expected: offline before the list was read; the saved copy still answers. */ false
+	);
+}
+
 async function respond(request: Request): Promise<Response> {
 	const url = new URL(request.url);
 	const cache = await caches.open(cacheName);
@@ -559,11 +568,23 @@ async function respond(request: Request): Promise<Response> {
 		}
 	}
 
+	// A page the Worker draws answers what its address asks: a list's filters, search, sorting and how much to show. The saved copy matches whatever is
+	// asked (ignoreSearch), so it would answer every question with the first one's answer. These come from the network and are not saved; offline,
+	// the page as last saved answers. A built page is the same file whatever its address asks, and its own script reads the question.
+	if (asksSomething(url.search) && !(await isBuiltFile(url.pathname))) {
+		try {
+			return await fetch(request);
+		} catch {
+			// expected: offline: the saved copy below, as for any page.
+		}
+	}
+
 	// Pages and page data: answer from the saved copy at once, refresh it in the background.
 	const saved = await cache.match(request, { ignoreSearch: true });
 	const refreshed = fetch(request)
 		.then(async (response) => {
-			if (await isFromThisBuild(response)) await cache.put(request, response.clone());
+			// A built page is one file whatever its address asks, so it is saved once, under its plain address.
+			if (await isFromThisBuild(response)) await cache.put(url.search && (await isBuiltFile(url.pathname)) ? url.pathname : request, response.clone());
 			return response;
 		})
 		.catch(() => /* expected: offline; the saved copy, or the offline page, answers below. */ undefined);
@@ -871,7 +892,7 @@ function saveChosen(keys: string[], port: MessagePort | undefined): Promise<void
 						await cache.put(file, response);
 					}
 					// Removed while its files were on the way.
-					if (!stillChosen.has(page.path)) for (const file of filesOf(page)) if (!precachedSet.has(file)) await cache.delete(file);
+					if (!stillChosen.has(page.path)) for (const file of filesOf(page)) if (!precachedSet.has(file)) await cache.delete(file, { ignoreSearch: true });
 				}
 				if (saving) saving.done += 1;
 				if ((saving?.done ?? 0) % 10 === 0 || queue.length === 0) reportSaving();
@@ -880,6 +901,7 @@ function saveChosen(keys: string[], port: MessagePort | undefined): Promise<void
 			await Promise.all(Array.from({ length: 6 }, next));
 			await saveMissing(cache, scripts);
 		}
+		await saveSearchIndex(cache);
 		await writeFlag(cache, unfinishedKey, false);
 	})().finally(() => {
 		savingJob = undefined;
@@ -887,6 +909,13 @@ function saveChosen(keys: string[], port: MessagePort | undefined): Promise<void
 		savingListeners.clear();
 	});
 	return savingJob;
+}
+
+/** Saves the search index for a reader who saves pages to read offline, so search finds them there. Search still works online without it. */
+async function saveSearchIndex(cache: Cache): Promise<void> {
+	if (await cache.match(searchIndexFile)) return;
+	const response = await fetch(searchIndexFile);
+	if (await isFromThisBuild(response)) await cache.put(searchIndexFile, response);
 }
 
 async function readFlag(cache: Cache, key: string): Promise<boolean> {
@@ -905,7 +934,8 @@ async function removePages(cache: Cache, pages: Iterable<CatalogPage>): Promise<
 		stillChosen.delete(page.path);
 		for (const file of filesOf(page)) {
 			changed.delete(file);
-			if (!precachedSet.has(file)) await cache.delete(file);
+			// Page data can be saved under an address with words after "?" (src/lib/address-questions.ts).
+			if (!precachedSet.has(file)) await cache.delete(file, { ignoreSearch: true });
 		}
 	}
 	await setChangedPages(cache, [...changed]);

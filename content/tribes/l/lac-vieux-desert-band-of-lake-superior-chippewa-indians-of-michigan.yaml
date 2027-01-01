@@ -511,23 +511,23 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the site did not respond.'
 - kind: constitution
-  title: LVD Constitution
+  title: Constitution
   link: https://lvd-nsn.gov//media/banners/LVD%20Constitution1.pdf
   source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-lvd-constitution-9ea6f6c1
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: LVD Court Rules of 2022 Chapter 1. General Provisions
+  title: LVD Court Rules of 2022
   link: https://lvd-nsn.gov///media/banners/Lac%20Vieux%20Desert%20Tribal%20Court%20Rules.pdf
   source: lac-vieux-desert-band-of-lake-superior-chippewa-indians-of-m-lvd-court-rules-of-2022-chapter-1-general-provisio-bbbc61df
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (13 titles and ordinances on the nation's website)
   link: https://lvd-nsn.gov/Content/Codes--Ordinances.cfm
@@ -582,7 +582,7 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -590,9 +590,11 @@ gaming:
     locator: result page 16 (?page=16), row 12
     note: 'Listed as: "Lac Vieux Desert Band of Lake Superior Chippewa Indians Tribal State Gaming Compact"
       (Approve); list''s Tribe column: "Lac Vieux Desert Band of Lake Superior Chippewa Indians of Michigan".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_lac_vieux_desert_band_tribal_state_gaming_compact.pdf.'
+      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_lac_vieux_desert_band_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-lac-vieux-desert-band-of-lake-superior-c-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules
@@ -709,6 +711,19 @@ treaties:
   verification: inferred
   locator: p. 648 (Treaty with the Chippewa, 1854; Kappler header "Sept. 30, 1854. | 10 Stats., 1109. | Ratified Jan. 10, 1855. | Proclaimed Jan. 29, 1855.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty names the nation; the list is in the page''s source but is no longer displayed while the database reviews it. Lake Superior Chippewa bands (Wisconsin, Michigan, Minnesota) signed jointly; modern band attribution follows the nation''s name ("Lake Superior Chippewa"). The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Chippewa, 1826
+  signed: '1826-08-05'
+  statutes_at_large: 7 Stat. 290
+  kappler:
+    volume: 2
+    page: 268
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-chippewa-1826-0268
+  signatory: Chippewa Tribe of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 268 (Treaty with the Chippewa, 1826; Kappler header "Aug. 5, 1826. | 7 Stat., 290. | Proclamation, Feb. 7, 1827.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: St. Mary''s (Sault Ste. Marie), La Pointe (Bad River and Red Cliff), Ontonagon (Keweenaw Bay and Lac Vieux Desert), Fond du Lac, Sandy Lake (Mille Lacs), Snake River and River St. Croix (St. Croix and Mille Lacs), Ottoway L., which is Ottawa Lake or Lac Courte Oreilles, Lac du Flambeau, and Vermillion Lake and Rainy Lake (Bois Forte). The match of band to nation is general knowledge. No person has checked the match.'
 land_establishment:
 - land_area: L'Anse and Vieux Desert tracts, Michigan
   method: treaty

@@ -13,6 +13,14 @@ names:
     locator: About Us, first sentence
     note: The Tribes' home page writes the same respelling without the second apostrophe (Tuh'lay-lup).
       Undated page on the nation's own website; as_of is the access date.
+  former:
+  - name: Tulalip Tribes of the Tulalip Reservation, Washington
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4639
+    note: An earlier name, printed in the federal lists from 1979 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -694,7 +702,7 @@ gaming:
   compacts:
   - state: WA
     status: approved
-    approved: '2007-12-10'
+    approved: '2007-11-13'
     federal_register_citation: 72 FR 69706
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -704,11 +712,12 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202007.12.10%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/12/10/E7-23886/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 13, 2007. (source compact-wa-tulalip-tribes-of-washington-2007-12-10)'
   - state: WA
     status: approved
-    approved: '2007-05-31'
+    approved: '2007-05-17'
     federal_register_citation: 72 FR 30392
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -718,11 +727,12 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202007.05.31%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.%20Amdt%20VII.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/05/31/E7-10397/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 17, 2007. (source compact-wa-tulalip-tribes-of-washington-2007-05-31)'
   - state: WA
     status: approved
-    approved: '2009-10-08'
+    approved: '2009-09-21'
     federal_register_citation: 74 FR 51874
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -732,21 +742,23 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202009.10.08%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2009/10/08/E9-24300/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Sept. 21, 2009. (source compact-wa-tulalip-tribes-of-washington-2009-10-08)'
   - state: WA
     status: deemed-approved
-    approved: '1993-12-20'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-12-20'
     locator: result page 44 (?page=44), row 14
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
-      "Tulalip Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201993.12.20%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.'
+      "Tulalip Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201993.12.20%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department did not act within 45 days, so it is considered approved
+      (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Dec. 7, 1993. (source compact-wa-tulalip-tribes-of-washington-1993-12-20)'
   - state: WA
     status: approved
-    approved: '1999-01-28'
+    approved: '1999-01-14'
     federal_register_citation: 64 FR 4460
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -755,22 +767,24 @@ gaming:
     locator: result page 44 (?page=44), row 15
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.01.28%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1999/01/28/99-1928/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1999/01/28/99-1928/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 14, 1999. (source compact-wa-tulalip-tribes-of-washington-1999-01-28)'
   - state: WA
     status: approved
-    approved: '1992-07-24'
+    approved: '1992-07-20'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-07-24'
     locator: result page 44 (?page=44), row 16
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
-      Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.07.24%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.'
+      Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.07.24%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on July 20, 1992. (source compact-wa-tulalip-tribes-of-washington-1992-07-24)'
   - state: WA
     status: approved
-    approved: '2002-08-09'
+    approved: '2002-07-30'
     federal_register_citation: 67 FR 51868
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -780,11 +794,12 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202002.08.09%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/08/09/02-20142/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on July 30, 2002. (source compact-wa-tulalip-tribes-of-washington-2002-08-09)'
   - state: WA
     status: approved
-    approved: '1995-03-31'
+    approved: '1995-03-17'
     federal_register_citation: 60 FR 16764
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -793,22 +808,24 @@ gaming:
     locator: result page 44 (?page=44), row 18
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant1995.03.31%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1995/03/31/95-7940/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/1995/03/31/95-7940/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 17, 1995. (source compact-wa-tulalip-tribes-of-washington-1995-03-31)'
   - state: WA
     status: approved
-    approved: '1991-10-03'
+    approved: '1991-09-25'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1991-10-03'
     locator: result page 44 (?page=44), row 19
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
-      Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.10.03%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.'
+      Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201991.10.03%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Sept. 25, 1991. (source compact-wa-tulalip-tribes-of-washington-1991-10-03)'
   - state: WA
     status: approved
-    approved: '2015-06-04'
+    approved: '2015-05-29'
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -818,11 +835,12 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%2006.04.2015%20Tulalip%20Tribes%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13712/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 29, 2015. (source compact-wa-tulalip-tribes-of-washington-2015-06-04)'
   - state: WA
     status: approved
-    approved: '2021-09-01'
+    approved: '2021-08-26'
     federal_register_citation: 86 FR 49054
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -832,11 +850,12 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.09.01_tulalip_tribes_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/09/01/2021-18821/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-washington.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 26, 2021. (source compact-wa-tulalip-tribes-of-washington-2021-09-01)'
   - state: WA
     status: approved
-    approved: '2003-04-08'
+    approved: '2003-03-13'
     federal_register_citation: 68 FR 17072
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -845,12 +864,13 @@ gaming:
     locator: result page 44 (?page=44), row 22
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2003.04.08_tulalip_tribes_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2003/04/08/03-8560/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2003/04/08/03-8560/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 13, 2003. (source compact-wa-tulalip-tribes-of-washington-2003-04-08)'
   - state: WA
     status: approved
-    approved: '2024-02-06'
+    approved: '2024-01-30'
     federal_register_citation: 89 FR 8238
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -860,10 +880,12 @@ gaming:
     note: 'Listed as: "Tulalip Tribes Tribal State Gaming Compact" (Approve); list''s Tribe column: "Tulalip
       Tribes of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.02.06_tulalip_tribes_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2024/02/06/2024-02350/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendment-between-the-tulalip-tribes.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Jan. 30, 2024. (source compact-wa-tulalip-tribes-of-washington-2024-02-06)'
   - state: WA
     status: approved
+    approved: '2009-09-21'
     dispute_resolution_summary: After written notice the parties meet and confer within 10 business days;
       if the dispute is unresolved 20 business days after the first meeting they may by agreement use
       formal mediation, arbitration or both, and a party not satisfied after those steps, or once 20 days
@@ -1071,6 +1093,7 @@ jurisdiction:
   confidence: high
   verification: read-in-full
   as_of: '2000-11-21'
+  locator: 65 FR at 75948; correction, 65 FR at 77905
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

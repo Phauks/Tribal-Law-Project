@@ -33,9 +33,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- quinault-indian-nation
+- quileute-tribe-of-the-quileute-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: quinault-indian-nation
+    named_as: Quinault Reservation
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 72 times; not yet checked.
+  - nation: quileute-tribe-of-the-quileute-reservation
+    named_as: Quileute Tribe
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 54 times; not yet checked.
 access:
   open: true
   pull_from:

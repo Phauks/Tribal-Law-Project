@@ -18,8 +18,8 @@
 	// non-modal dialog: focus moves into it when it opens. Every change
 	// applies at once and is kept on this device, through
 	// src/lib/reading-settings.ts, as in the dialog. On phones the cog sits in
-	// the More panel and the popover opens across the screen under the
-	// masthead, over the More panel. Without scripts the cog is hidden, since
+	// the More menu and the popover opens across the screen under the
+	// masthead, over the More menu. Without scripts the cog is hidden, since
 	// the settings cannot work (the needs-scripts class in global.css).
 	import { tick } from 'svelte';
 	import Moon from '@lucide/svelte/icons/moon';
@@ -117,14 +117,15 @@
 
 <button
 	bind:this={cog}
-	class="icon-button page-settings-button needs-scripts"
+	class="icon-button masthead-button page-settings-button needs-scripts"
 	type="button"
 	popovertarget="page-settings"
 	aria-label="Settings"
 	title="Settings"
 	onclick={place}
 >
-	<Settings size={24} />
+	<Settings size={20} strokeWidth={1.75} />
+	<span class="masthead-button-name" aria-hidden="true">Settings</span>
 </button>
 <div
 	bind:this={panel}
@@ -267,7 +268,7 @@
 		}
 	}
 
-	/* Phones: under the one-row masthead, across the screen, over the More panel. */
+	/* Phones: under the one-row masthead, across the screen, over the More menu. */
 	@media (max-width: 40rem) {
 		.page-settings {
 			inset: 3.5rem var(--space-2) auto;

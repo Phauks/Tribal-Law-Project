@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Hannahville Indian Community, Michigan
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Hannahville Indian Community of Wisconsin Potawatomie Indians of Michigan
+    source: bia-recognized-entities-2002
+    confidence: high
+    verification: bulk-import
+    as_of: '2002-07-12'
+    locator: 67 Fed. Reg. 46329
+    note: An earlier name, printed in the federal lists from 1981 to 2002.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)
@@ -499,16 +507,18 @@ gaming:
   compacts:
   - state: MI
     status: approved
-    approved: '1993-11-30'
+    approved: '1993-11-19'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-11-30'
     locator: result page 16 (?page=16), row 10
     note: 'Listed as: "Hannahville Indian Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Hannahville Indian Community, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_hannahville_indian_community_tribal_state_gaming_compact.pdf.'
+      column: "Hannahville Indian Community, Michigan". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.11.30_hannahville_indian_community_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Nov. 19, 1993. (source compact-mi-hannahville-indian-community-michigan-1993)'
   - state: MI
     status: approved
+    approved: '1993-11-19'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if a State allegation
       is unresolved after 90 days the State may serve a notice to cease the disputed games and the tribe
       may either stop them or invoke arbitration under American Arbitration Association commercial rules

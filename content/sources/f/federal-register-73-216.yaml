@@ -1,0 +1,58 @@
+key: federal-register-73-216
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Medicaid Program, 45 C.F.R. Parts 208, 249 and 252
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: 12112-12113
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Social and Rehabilitation Service
+  number: FR Doc. 73-216
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-05-09/pdf/FR-1973-05-09.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 5
+      - 9
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-05-09/pdf/FR-1973-05-09.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-73-9084
+- federal-register-73-9265
+file:
+  storage_key: federal-register/1973/73-216.pdf
+  checksum: f4541785ac2b1bc07fee91bd0f193136f1c171d562f1dc68375f974660f9ce82
+  media_type: application/pdf
+  bytes: 395105
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Medicaid Program, 45 C.F.R. Parts 208, 249 and 252, 38 Fed. Reg. 12,112 (May 9, 1973). Cut from the day''s issue on GovInfo (FR-1973-05-09, pages 28-29 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-05-09 by script; not compared with the printed page

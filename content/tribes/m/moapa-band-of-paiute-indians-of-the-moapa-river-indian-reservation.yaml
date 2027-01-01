@@ -493,35 +493,38 @@ gaming:
   compacts:
   - state: NV
     status: approved
-    approved: '1994-12-22'
+    approved: '1994-12-09'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1994-12-22'
     locator: result page 24 (?page=24), row 22
-    note: 'Listed as: "Moapa Band of Paiute Indians of the Moapa River Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Moapa Band of Paiute Indians of the Moapa River
-      Indian Reservation, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.12.22_moapa_band_of_paiute_indians_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Moapa Band of Paiute Indians of the Moapa River Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Moapa Band of Paiute Indians of the Moapa River Indian Reservation,
+      Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1994.12.22_moapa_band_of_paiute_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1994/12/22/94-31375/indian-gaming-notice-department-of-the-interior.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 9, 1994. (source compact-nv-moapa-band-of-paiute-indians-of-the-moapa-river-indian-reservation-1994-12-22)'
   - state: NV
     status: approved
-    approved: '2000-01-07'
+    approved: '1999-12-09'
     federal_register_citation: 65 FR 1167
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-01-07'
     locator: result page 24 (?page=24), row 23
-    note: 'Listed as: "Moapa Band of Paiute Indians of the Moapa River Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Moapa Band of Paiute Indians of the Moapa River
-      Indian Reservation, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.01.07_moapa_band_of_paiute_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2000/01/07/00-324/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Moapa Band of Paiute Indians of the Moapa River Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Moapa Band of Paiute Indians of the Moapa River Indian Reservation,
+      Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.01.07_moapa_band_of_paiute_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2000/01/07/00-324/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 9, 1999. (source compact-nv-moapa-band-of-paiute-indians-of-the-moapa-river-indian-reservation-2000-01-07)'
   - state: NV
     status: approved
+    approved: '1999-12-09'
     dispute_resolution_summary: A party alleging a substantial and continuing default gives written notice
       with 90 days to cure, the parties then meet within 30 days, and if unresolved 30 days after meeting
       either party may pursue any lawful remedy including an action under 25 U.S.C. 2710(d)(7)(A), with
@@ -603,12 +606,13 @@ jurisdiction:
     matched word for word in machine-read text.'
 - topic: public-law-280
   value: not-assumed
-  detail: The 1975 retrocession notice lists only the areas over which Nevada had acquired jurisdiction; Fallon, Walker River, Duck Valley, Fort McDermitt, Moapa, Las Vegas, Summit Lake, Yerington, Fort Mojave and Timbisha lands are not on it, and the notice does not say why. (40 Fed. Reg. 27,501.)
-  source: federal-register-1975-nevada-retrocession
-  confidence: low
-  verification: inferred
-  locator: 40 Fed. Reg. at 27,501
-  note: 'INFERENCE, not stated in any source the research read: because the notice covers only jurisdiction "acquired by the State," a nation absent from it was not under state jurisdiction in 1975. The 1976 AIPRC report (fn. 21) lists the previously covered areas and omits these nations. The 1955 act let counties exclude Indian country by Governor''s proclamation (Pyramid Lake did); the research did not locate the proclamations or minutes for the other counties, so the reason for each nation is unconfirmed. Fort Mojave also has AZ/CA lands; Duck Valley ID; Fort McDermitt OR. Also cites: american-indian-policy-review-commission-task-force-four-1976, goldberg-2010-tribal-jurisdictional-status-analysis.'
+  detail: 'Nevada''s 1955 act did not reach this nation''s Indian country: the counties that asked the Governor to leave their Indian country out of the act included all of Clark County, so the federal government kept jurisdiction. Since 1974 the act applies only where a Tribe has consented (Nev. Rev. Stat. § 41.430(3)-(4)).'
+  source: congressional-hearing-94shrg63950op1
+  confidence: high
+  verification: read-in-full
+  as_of: '1972-09-27'
+  locator: p. 265 (PDF p. 271) and n.127, reporting a letter of the Nevada Attorney General's office, September 27, 1972
+  note: 'A 1961 hearing lists the areas the Governor excluded by name: Fallon, Walker River, Moapa, Las Vegas Colony, Duck Valley, Fort McDermitt, Summit Lake, Yerington, Campbell Ranch, Lovelock and Pyramid Lake (congressional-hearing-87shrg76907p1, p. 258). The 1975 retrocession notice (40 FR 27501) does not list this nation. Also cites: nevada-revised-statutes-41-430.'
 - topic: environmental-treatment-as-a-state
   value: clean-air-act-administrative-functions
   detail: 'EPA has approved the nation for treatment in a similar manner as a state to perform administrative functions under the Clean Air Act: §§ 107(d)(3); 112(r)(7)(B)(iii); 126; 169B; 176A; 184; 505(a)(2).'

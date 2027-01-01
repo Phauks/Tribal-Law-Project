@@ -1,0 +1,62 @@
+key: federal-register-76-25266
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Issuance of Specific Exemption To Use DDT To Suppress Flea Vectors of Plague
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 36250-36251
+  author:
+  - literal: U.S. Environmental Protection Agency
+  number: FR Doc. 76-25266
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-08-27/pdf/FR-1976-08-27.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 8
+      - 27
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-08-27/pdf/FR-1976-08-27.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-24658
+- federal-register-76-24659
+- federal-register-76-25178
+- federal-register-76-25208
+file:
+  storage_key: federal-register/1976/76-25266.pdf
+  checksum: 793a7073e54e8ce8130a175b71893e8319dbbb9c1b50dc5fa9a98640b0042233
+  media_type: application/pdf
+  bytes: 671469
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Issuance of Specific Exemption To Use DDT To Suppress Flea Vectors of Plague, 41 Fed. Reg. 36,250 (Aug. 27, 1976). Cut from the day''s issue on GovInfo (FR-1976-08-27, pages 70-71 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-08-27 by script; not compared with the printed page

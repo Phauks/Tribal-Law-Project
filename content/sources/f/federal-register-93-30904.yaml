@@ -2,11 +2,13 @@ key: federal-register-93-30904
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Arizona____________ 62.67 66.40 located in or near Public or Indian Arkansas ___________ 65.00 73.75 Housing developments so that the low- California__________« 50.00 50.00 Administration for Children and income parents or guardians of infants, Colorado________ _ 50.00 53.10 Families toddlers, presc
+  title: Head Start Public and Indian Housing Child Care Demonstration Project; Grants Availability
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 3-66380
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Children and Families, Administration on Children, Youth and Families
   number: FR Doc. 93-30904
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-12-20/pdf/FR-1993-12-20.pdf
@@ -37,13 +39,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
+- child-welfare
+- employment
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Arizona____________ 62.67 66.40 located in or near Public or Indian Arkansas ___________ 65.00 73.75 Housing developments so that the low- California__________« 50.00 50.00 Administration for Children and income parents or guardians of infants, Colorado________ _ 50.00 53.10 Families toddlers, presc, 58 Fed. Reg. 3 (Dec. 20, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-20, pages 125-142 of the scan), kept because it is about Indians or tribes (heading: Arizona____________ 62.67 66.40 located in or near Public or Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Head Start Public and Indian Housing Child Care Demonstration Project; Grants Availability, 58 Fed. Reg. 3 (Dec. 20, 1993). Cut from the day''s issue on GovInfo (FR-1993-12-20, pages 125-142 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -52,3 +61,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1993-12-20 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216002524/https://www.govinfo.gov/content/pkg/FR-1993-12-20/pdf/FR-1993-12-20.pdf
+  captured: '2026-12-16'

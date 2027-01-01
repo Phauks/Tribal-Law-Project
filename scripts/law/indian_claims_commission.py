@@ -24,11 +24,15 @@ Steps:
            Writes --work/decisions.json.
   file     Store each PDF in the bucket and add it to the capture index.
   records  Write content/sources/<letter>/<key>.yaml for each decision.
+  fix      Correct the records already written, in place: the characters the
+           catalog lost and the dates in DATES_PRINTED. Needs no download, and
+           a second run changes nothing.
 
 Usage:
   python3 scripts/law/indian_claims_commission.py fetch --work DIR
   python3 scripts/law/indian_claims_commission.py file --work DIR
   python3 scripts/law/indian_claims_commission.py records --work DIR
+  python3 scripts/law/indian_claims_commission.py fix
 """
 from __future__ import annotations
 
@@ -146,8 +150,19 @@ def fetch(args) -> None:
     print(f"{sum(1 for i in items if i.get('file'))} downloaded, {sum(i.get('bytes', 0) for i in items) / 1e9:.2f} GB")
 
 
+def restore_characters(value: str) -> str:
+    """The catalog's text with the curly quotes it lost (U+FFFD) put back: an apostrophe inside a word or after a plural
+    ("Attorneys' Fees", "Rocky Boy's", "S'Klallam"), quotation marks around a nickname, and nothing where the character was a stray mark."""
+    lost = "\ufffd"
+    value = re.sub(rf"(?<=[A-Za-z]){lost}(?=s\b|Klallam)", "'", value)
+    value = re.sub(rf"\b(Attorneys|Plaintiffs|Petitioners|Defendants){lost}(?= )", r"\1'", value)
+    value = re.sub(rf"(?<= ){lost}(Frank){lost}(?= )", r'"\1"', value)
+    value = re.sub(rf"(?<=,){lost}(?=\w)", " ", value)
+    return re.sub(rf" ?{lost}(?=,)|{lost}", "", value)
+
+
 def text(value) -> str:
-    return value.strip() if isinstance(value, str) else ""
+    return restore_characters(value).strip() if isinstance(value, str) else ""
 
 
 def dockets_of(item: dict) -> str:
@@ -161,7 +176,7 @@ def dockets_of(item: dict) -> str:
 
 def case_name(title: str) -> str:
     """The parties as the volume prints them, less the roles: "Kaw Tribe of Indians ... v. United States"."""
-    name = re.sub(r"\s+", " ", title).strip().rstrip(".")
+    name = re.sub(r"\s+", " ", restore_characters(title)).strip().rstrip(".")
     name = re.sub(r",?\s*(?:Petitioners?|Plaintiffs?|Defendants?|Claimants?|Appellants?|Appellees?|Intervenors?)\b\.?", "", name, flags=re.I)
     name = re.sub(r"\bvs?\.\s+", "v. ", name)
     name = re.sub(r"\bv\. (?:the )?United States of America\b", "v. United States", name, flags=re.I)
@@ -202,6 +217,22 @@ DATE_DOUBTS = {
     "oksd_icc_d014_v01_p644": "volume 1's other items are dated 1948 to 1951",
 }
 
+# The date the decision itself prints, where the catalog gives another day. Each was read twice (the scan's text layer and a
+# second reading of the page image, Dec. 23, 2026) and fits the dates printed around it in the volume.
+DATES_PRINTED = {
+    "assiniboine-indian-tribe-v-the-united-states-1-ind-cl-comm-530": "1951-04-27",
+    "josephine-peters-mitchell-v-united-states-1-ind-cl-comm-683": "1951-12-19",
+    "iowa-tribe-of-the-iowa-reservation-in-kansas-and-nebraska-v-7-ind-cl-comm-115a": "1959-02-18",
+    "duwamish-tribe-of-indians-v-united-states-7-ind-cl-comm-725": "1959-07-06",
+    "duwamish-tribe-of-indians-v-united-states-7-ind-cl-comm-739": "1959-07-06",
+    "duwamish-tribe-of-indians-v-united-states-7-ind-cl-comm-746a": "1959-07-06",
+    "clyde-f-thompson-v-united-states-8-ind-cl-comm-194c": "1959-12-07",
+    "iowa-tribe-of-the-iowa-reservation-in-kansas-and-nebraska-v-15-ind-cl-comm-378": "1965-05-18",
+    "creek-nation-v-united-states-16-ind-cl-comm-431": "1965-12-15",
+    "kiowa-v-united-states-18-ind-cl-comm-640": "1968-01-29",
+    "kiowa-v-united-states-18-ind-cl-comm-658": "1968-01-29",
+}
+
 
 def assign_keys(items: list[dict]) -> list[dict]:
     """The items to keep, one per catalog identifier, each with its record key. Two
@@ -220,12 +251,18 @@ def assign_keys(items: list[dict]) -> list[dict]:
     for item in kept:
         base = record_key(item)
         item["key"] = f"{base}-docket-{slug(parse_identifier(item['identi'])['docket_code'])}" if counts[base] > 1 else base
+        if item["key"] in DATES_PRINTED and item["date"] != DATES_PRINTED[item["key"]]:
+            item["catalog_date"], item["date"] = item["date"], DATES_PRINTED[item["key"]]
     return kept
 
 
 def long_date(value: str) -> str:
     day = dt.date.fromisoformat(value)
     return f"{day:%B} {day.day}, {day.year}"
+
+
+def date_check(printed: str, catalog: str) -> dict:
+    return {"check": "decided", "result": "confirmed", "detail": f"The decision prints {long_date(printed)}; the library's catalog gives {long_date(catalog)}"}
 
 
 def record_for(item: dict, copy: dict | None, named: list[tuple[str, str]], others: list[str]) -> dict:
@@ -262,7 +299,8 @@ def record_for(item: dict, copy: dict | None, named: list[tuple[str, str]], othe
         "found_in": [SESSION],
         "notes": notes,
         "review": {"status": "unverified", "by": SCRIPT, "date": "2026-11-26",
-                   "checks": [{"check": "listing", "result": "missing", "detail": f"Only the library's catalog entry was read: {item_page(item['pointer'])}"}]},
+                   "checks": [{"check": "listing", "result": "missing", "detail": f"Only the library's catalog entry was read: {item_page(item['pointer'])}"}]
+                   + ([date_check(item["date"], item["catalog_date"])] if item.get("catalog_date") else [])},
     })
     return record
 
@@ -360,13 +398,53 @@ def records(args) -> None:
     print(f"wrote {written} records")
 
 
+def fix(args) -> None:
+    """The same corrections in the records already written, as edits to their text, so nothing else in a file changes."""
+    restored = dated = 0
+    for path in sorted(SOURCES.rglob("*-ind-cl-comm-*.yaml")):
+        before = path.read_text(encoding="utf-8")
+        if SCRIPT not in before:
+            continue
+        lines = before.split("\n")
+        for number, line in enumerate(lines):
+            if "\ufffd" in line:
+                fixed = restore_characters(line)
+                if re.match(r"\s*(?:- )?[\w-]+: '", line):  # an apostrophe is doubled inside a single-quoted value
+                    fixed = restore_characters(line.replace("'", "\x00")).replace("'", "''").replace("\x00", "'")
+                lines[number] = fixed
+        after = "\n".join(lines)
+        restored += after != before
+        printed = DATES_PRINTED.get(path.stem)
+        if printed:
+            found = re.search(r"  issued:\n    date-parts:\n    - - (\d+)\n      - (\d+)\n      - (\d+)\n", after)
+            if not found:
+                raise SystemExit(f"{path}: no full date to correct")
+            catalog = "{:04d}-{:02d}-{:02d}".format(*(int(part) for part in found.groups()))
+            if catalog != printed:
+                year, month, day = (int(part) for part in printed.split("-"))
+                after = after.replace(found.group(0), f"  issued:\n    date-parts:\n    - - {year}\n      - {month}\n      - {day}\n", 1)
+                after = after.replace(f"dated {long_date(catalog)}", f"dated {long_date(printed)}", 1)
+                after = after.replace(f" ({catalog[:4]}). ", f" ({year}). ", 1)
+                check = date_check(printed, catalog)
+                listing = re.search(r"  - check: listing\n    result: missing\n    detail: .*\n", after)
+                if not listing:
+                    raise SystemExit(f"{path}: no listing check to add to")
+                line = f"  - check: {check['check']}\n    result: {check['result']}\n    detail: {check['detail']}\n"
+                after = after[:listing.end()] + line + after[listing.end():]
+                dated += 1
+        if after != before:
+            path.write_text(after, encoding="utf-8")
+    print(f"characters restored in {restored} records, dates corrected in {dated}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("fetch", "file", "records"):
         sub.add_parser(name).add_argument("--work", required=True)
+    sub.add_parser("fix")
     args = parser.parse_args()
-    {"fetch": fetch, "file": file, "records": records}[args.command](args)
+    {"fetch": fetch, "file": file, "records": records, "fix": fix}[args.command](args)
 
 
 if __name__ == "__main__":

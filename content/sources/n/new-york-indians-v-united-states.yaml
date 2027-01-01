@@ -110,10 +110,68 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 170 U.S. 1 (1898). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep170/usrep170001/usrep170001.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1897-101), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land]
+tribes:
+- seneca-nation-of-indians
+- onondaga-nation
+- cayuga-nation
+- tuscarora-nation
+- oneida-indian-nation
+- oneida-nation
+- saint-regis-mohawk-tribe
+- stockbridge-munsee-community
+- brothertown-indians-of-wisconsin
+- tonawanda-band-of-seneca
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: seneca-nation-of-indians
+    named_as: Senecas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. The Tonawanda band had already settled its share with the United States by an 1857 treaty.
+  - nation: onondaga-nation
+    named_as: Onondagas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. Both those at Onondaga and those living on the Seneca reservation.
+  - nation: cayuga-nation
+    named_as: Cayugas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. They lived with the Senecas in New York at the time of the treaty.
+  - nation: tuscarora-nation
+    named_as: Tuscaroras
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek.
+  - nation: oneida-indian-nation
+    named_as: Oneidas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. The Court of Claims found that both the Oneidas in New York and those at Green Bay, Wisconsin, were parties to the treaty; they are now two nations.
+  - nation: oneida-nation
+    named_as: Oneidas
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. The Court of Claims found that both the Oneidas in New York and those at Green Bay, Wisconsin, were parties to the treaty; they are now two nations.
+  - nation: saint-regis-mohawk-tribe
+    named_as: St. Regis
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. The Saint Regis Mohawk Tribe today.
+  - nation: stockbridge-munsee-community
+    named_as: Stockbridges and Munsees
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek. Named separately in the treaty; one nation today.
+  - nation: brothertown-indians-of-wisconsin
+    named_as: Brothertowns
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 26). One of the New York Indians who sued under the 1838 treaty of Buffalo Creek.
+  - nation: tonawanda-band-of-seneca
+    named_as: Tonawandas
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 30), though which nation of today is meant is likely rather than certain. Not a claimant here. The Court relied on the 1857 treaty with the Tonawanda band as proof that the United States still recognized the treaty right, and took their share out of the judgment.
+  not_linked:
+  - named_as: Menominee and Winnebago nations
+    reason: Named only as the nations that sold the Wisconsin land the New York Indians later gave up; not parties.
+  - named_as: Mohawks
+    reason: The findings say the Mohawks withdrew to Canada after 1780; the Mohawks in this case are the St. Regis, who are listed.
+  - named_as: Caddo nation of Indians
+    reason: Named only in the description of an earlier case (pages 16-17).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,0 +1,58 @@
+key: federal-register-93-12327
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Family Self-Sufficiency Program; Final Rule, 24 CFR Parts 905, 962, 984
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 30903-2
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
+  number: FR Doc. 93-12327
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-05-27/pdf/FR-1993-05-27.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 5
+      - 27
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-05-27/pdf/FR-1993-05-27.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-93-12326
+- federal-register-93-12496
+file:
+  storage_key: federal-register/1993/93-12327.pdf
+  checksum: 4b31a3b3e7691149b57878ba3d7338b1dece8bf94e97b892865f553eee0d9197
+  media_type: application/pdf
+  bytes: 5469693
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Family Self-Sufficiency Program; Final Rule, 24 CFR Parts 905, 962, 984, 58 Fed. Reg. 30,903 (May 27, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-27, pages 219-224 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-05-27 by script; not compared with the printed page

@@ -107,10 +107,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 241 U.S. 591 (1916). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep241/usrep241591/usrep241591.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1915-157), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, citizenship, jurisdiction]
+tribes:
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Rosebud Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 595). The opinion calls him "a member of the Sioux tribe"; his allotment was on the Rosebud Reservation.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

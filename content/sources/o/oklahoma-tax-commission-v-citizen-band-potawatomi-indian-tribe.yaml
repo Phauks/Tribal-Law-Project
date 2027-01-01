@@ -168,19 +168,22 @@ notes: >-
 tribes:
 - citizen-potawatomi-nation
 nations_in_case:
-  checked: '2026-11-23'
+  checked: '2026-12-23'
   named:
   - nation: citizen-potawatomi-nation
     named_as: Citizen Band Potawatomi Indian Tribe of Oklahoma
     role: party
     note: Named by its former name; the nation is now the Citizen Potawatomi Nation.
+  not_linked:
+  - named_as: Cheyenne-Arapaho Tribes of Oklahoma; Sac and Fox Nation; Seneca-Cayuga Tribe of Oklahoma
+    reason: They filed friend-of-the-court briefs only; the case is not about them (p. 507, footnote).
 case_box:
   background: |-
     The Citizen Band Potawatomi Indian Tribe of Oklahoma ran a convenience store on land held in trust for it and sold cigarettes there without collecting the state cigarette tax. In 1987 the Oklahoma Tax Commission demanded $2.7 million in taxes for sales from 1982 to 1986. The Tribe sued in federal court to stop the assessment, and the Commission counterclaimed to collect the tax [@oklahoma-tax-commission-v-citizen-band-potawatomi-indian-tribe, pp. 507-508].
   question: |-
     Did the Nation waive its sovereign immunity from the State's counterclaim to collect cigarette taxes by suing to enjoin the tax assessment?
   holding: |-
-    No. The Court held that Tribal sovereign immunity barred the State's counterclaim absent clear waiver or congressional abrogation, but that the State could tax sales to nonmembers and had other remedies, including agreements with the Tribe.
+    No. The Court held that Tribal sovereign immunity barred the State's counterclaim absent clear waiver or congressional abrogation, and that the State could not tax the Tribe's sales to its members. It added that the State could tax sales to nonmembers and had other remedies, including agreements with the Tribe.
   quotes:
   - text: "Suits against Indian tribes are thus barred by sovereign immunity absent a clear waiver by the tribe or congressional abrogation."
     pinpoint: "p. 509"

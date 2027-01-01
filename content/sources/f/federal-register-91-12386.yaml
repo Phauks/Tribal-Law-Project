@@ -1,0 +1,59 @@
+key: federal-register-91-12386
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Waiver of Regulations for Calista Corporation Land Selections
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: '23930'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 91-12386
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-05-24/pdf/FR-1991-05-24.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 5
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-05-24/pdf/FR-1991-05-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-12348-again
+file:
+  storage_key: federal-register/1991/91-12386.pdf
+  checksum: 615b330de7e3bbdf27e35fdcc5672d0a4071564c8030510bfad0d9b479c851d3
+  media_type: application/pdf
+  bytes: 1200309
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Waiver of Regulations for Calista Corporation Land Selections, 56 Fed. Reg. 23,930 (May 24, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-24, pages 167-167 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-05-24 by script; not compared with the printed page

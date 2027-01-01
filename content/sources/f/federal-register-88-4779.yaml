@@ -1,0 +1,63 @@
+key: federal-register-88-4779
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Decisions and Orders on Special Redress, Exception and Refund Applications
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '53'
+  page: 7013-7017
+  author:
+  - literal: U.S. Department of Energy, Office of Hearings and Appeals
+  number: FR Doc. 88-4779
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1988-03-04/pdf/FR-1988-03-04.pdf
+  issued:
+    date-parts:
+    - - 1988
+      - 3
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1988-03-04/pdf/FR-1988-03-04.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-88-4511
+- federal-register-88-4868
+file:
+  storage_key: federal-register/1988/88-4779.pdf
+  checksum: 83413d0e2fcecc3dd6546a4738a16a22fe4a7a93e0d4ed9e5c59bb7f789a9df6
+  media_type: application/pdf
+  bytes: 1388854
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- yankton-sioux-tribe-of-south-dakota
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+topics:
+- claims
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Decisions and Orders on Special Redress, Exception and Refund Applications, 53 Fed. Reg. 7013 (Mar. 4, 1988). Cut from the day''s issue on GovInfo (FR-1988-03-04, pages 57-61 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1988-03-04 by script; not compared with the printed page

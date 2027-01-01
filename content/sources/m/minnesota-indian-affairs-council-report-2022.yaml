@@ -43,3 +43,7 @@ review:
   - check: 'Report in the state''s official series: title, year and agency as the listing gives them'
     result: missing
     detail: the listing was read; the report's text was not
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219084712/https://www.lrl.mn.gov/docs/2023/mandated/232018.pdf
+  captured: '2026-12-19'

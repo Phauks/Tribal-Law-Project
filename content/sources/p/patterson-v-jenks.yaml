@@ -102,10 +102,41 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 27 U.S. (2 Pet. 216) 216 (1829). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep027/usrep027216/usrep027216.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1829-014), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- the-muscogee-nation
+- poarch-band-of-creek-indians
+- cherokee-nation
+- eastern-band-of-cherokee-indians
+- united-keetoowah-band-of-cherokee-indians-in-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-muscogee-nation
+    named_as: the Creek Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 228-29). The Creek Nation of the 1780s, before removal. Most of its people were removed to Indian Territory (today the Muscogee Nation); some stayed in Alabama (today the Poarch Band of Creek Indians). That succession is history, not stated in the opinion.
+  - nation: poarch-band-of-creek-indians
+    named_as: the Creek Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 228-29). The Creek Nation of the 1780s, before removal. Most of its people were removed to Indian Territory (today the Muscogee Nation); some stayed in Alabama (today the Poarch Band of Creek Indians). That succession is history, not stated in the opinion.
+  - nation: cherokee-nation
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 228), though which nation of today is meant is likely rather than certain. The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band. The Cherokee treaties of Augusta (1783) and Hopewell (1785) were construed along with the Creek treaties to find the same line.
+  - nation: eastern-band-of-cherokee-indians
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 228), though which nation of today is meant is likely rather than certain. The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band. The Cherokee treaties of Augusta (1783) and Hopewell (1785) were construed along with the Creek treaties to find the same line.
+  - nation: united-keetoowah-band-of-cherokee-indians-in-oklahoma
+    named_as: the Cherokee Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 228), though which nation of today is meant is likely rather than certain. The Cherokee Nation before the removal of 1838-39; its people are today in the Cherokee Nation, the Eastern Band of Cherokee Indians and the United Keetoowah Band. The Cherokee treaties of Augusta (1783) and Hopewell (1785) were construed along with the Creek treaties to find the same line.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

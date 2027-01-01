@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Delaware Nation, Oklahoma
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Delaware Tribe of Western Oklahoma
+    source: bia-recognized-entities-2003
+    confidence: high
+    verification: bulk-import
+    as_of: '2003-12-05'
+    locator: 68 Fed. Reg. 68181
+    note: An earlier name, printed in the federal lists from 1979 to 2003.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)
@@ -551,7 +559,6 @@ gaming:
   compacts:
   - state: OK
     status: deemed-approved
-    approved: '2005-06-01'
     federal_register_citation: 70 FR 31499
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -561,11 +568,12 @@ gaming:
     note: 'Listed as: "Delaware Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Delaware Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/2005.06.01%20Delaware%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2005/06/01/05-10877/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ok-delaware-nation-oklahoma-2005)'
   - state: OK
     status: approved
-    approved: '2023-01-24'
+    approved: '2023-01-13'
     federal_register_citation: 88 FR 4204
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -575,10 +583,11 @@ gaming:
     note: 'Listed as: "Delaware Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Delaware
       Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023_01.24_delaware_nation_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/01/24/2023-01279/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Jan. 13, 2023. (source compact-ok-delaware-nation-2023-01-24)'
   - state: OK
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

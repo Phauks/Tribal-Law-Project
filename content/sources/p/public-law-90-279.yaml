@@ -2,7 +2,7 @@ key: public-law-90-279
 kind: federal-statute
 citation:
   type: legislation
-  title: An Act to provide that the United States shall hold certain Chilocco Indian School lands at Chilocco, Okla., in trust for the Cherokee Nations upon payment by the Cherokee Nation of $3.75 per acre to the Federal Government
+  title: An Act to convey certain Chilocco Indian School lands at Chilocco, Oklahoma, to the Cherokee Nation
   container-title: United States Statutes at Large
   volume: '82'
   page: '70'
@@ -22,7 +22,10 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/app/details/STATUTE-82/STATUTE-82-Pg70
 retrieved: '2026-12-13'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216140520/https://www.govinfo.gov/app/details/STATUTE-82/STATUTE-82-Pg70
+  captured: '2026-12-16'
 file:
   storage_key: govinfo/STATUTE-82/STATUTE-82-Pg70.pdf
   checksum: 5bc3e27b5e0fb9cd796860b99f8e64a23000876d09bce811d9ed1699c5d5d25c
@@ -33,6 +36,8 @@ rights:
   basis: us-government-work
   basis_note: Federal statutes and regulations are works of the U.S. government (17 U.S.C. § 105).
   redistribution: true
+tribes:
+- cherokee-nation
 jurisdictions:
 - level: federal
 topics:

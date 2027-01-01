@@ -47,12 +47,13 @@ versions:
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2023-amendment
-  label: 2023 amendment
+  label: Third amendment (2023)
   event: amendment
   status: in-effect
   amends:
   - 1991-original
   dates:
+    approved: '2023-12-15'
     listed: '2023-12-22'
     published: '2023-12-22'
   approval:
@@ -62,7 +63,7 @@ versions:
     locator: 88 Fed. Reg. 88639 (Dec. 22, 2023)
   source: compact-mn-leech-lake-band-2023-12-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/minnesota/508_compliant_2023.12.22_leech_lake_band_of_chippewa_indians_tribal_state_gaming_compact_blackjack.pdf
     sha256: c7f1ae2f03a27ffbdb871c9e78ac87c05a527967d62a04c1db76274eada8ff10

@@ -221,10 +221,19 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 570 U.S. 637 (2013). Official report scan: https://www.supremecourt.gov/opinions/boundvolumes/570bv.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 2012-075), the Caselaw Access Project''s text of the report and the Court''s bound volume; not yet read by a person.'
-tribes: []
+subjects: [family, citizenship]
+tribes:
+- cherokee-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cherokee-nation
+    named_as: Cherokee Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 645). A respondent in the Supreme Court, with its own brief (p. 639); the father is a citizen of the Cherokee Nation (p. 643).
+  not_linked:
+  - named_as: Navajo Nation; Seminole Nation of Oklahoma; Seminole Tribe of Florida; Lower Sioux Indian Community; other Tribes
+    reason: They filed friend-of-the-court briefs (pp. 640-641); the case is not about them.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

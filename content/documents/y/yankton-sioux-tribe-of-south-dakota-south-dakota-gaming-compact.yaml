@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1991-06-13'
     listed: '1991-06-19'
   approval:
     authority: secretary-of-the-interior
@@ -50,15 +51,14 @@ versions:
   status: disapproved
   dates:
     listed: '1999-03-26'
-    published: '1999-03-26'
   approval:
     authority: secretary-of-the-interior
     action: disapproved
-    source: federal-register-99-7514
-    locator: 64 Fed. Reg. 14746 (Mar. 26, 1999)
+    source: compact-sd-yankton-sioux-tribe-of-south-dakota-1999-03-26
+    locator: Interior's letter of Mar. 26, 1999
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-1999-03-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 1999.03.26 Yankton Sioux Tribe Disapproval
       Letter.pdf
@@ -73,9 +73,11 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-sd-yankton-sioux-tribe-of-south-dakota-1999-06-11
+    locator: Interior's letter of June 11, 1999
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-1999-06-11
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 1999.06.11 Yankton Sioux Tribe Disapproval
       Letter.pdf
@@ -88,6 +90,7 @@ versions:
   amends:
   - 1991-original
   dates:
+    approved: '2001-05-01'
     listed: '2001-05-04'
     published: '2001-05-04'
   approval:
@@ -97,7 +100,7 @@ versions:
     locator: 66 Fed. Reg. 22594 (May 4, 2001)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2001-05-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2001.05.04 Yankton Sioux Tribe Tribal State
       Gaming Compact.pdf
@@ -141,20 +144,22 @@ versions:
 - id: 2013-extension
   label: 2013 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 1991-original
   dates:
+    approved: '2013-08-30'
     listed: '2013-09-05'
     published: '2013-09-05'
+    ended: '2013-10-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-2013-21644
     locator: 78 Fed. Reg. 54670 (Sept. 5, 2013)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2013-09-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/south-dakota/508_compliant_2013.09.05_yankton_sioux_tribe_tribal_state_gaming_compact.pdf
@@ -172,12 +177,14 @@ versions:
 - id: 2013-extension-2
   label: 2013 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 1991-original
   dates:
+    approved: '2013-12-11'
     listed: '2013-12-26'
     published: '2013-12-26'
+    ended: '2014-04-29'
   approval:
     authority: secretary-of-the-interior
     action: approved
@@ -185,7 +192,7 @@ versions:
     locator: 78 Fed. Reg. 78377 (Dec. 26, 2013)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2013-12-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2013.12.26 Yankton Sioux Tribe Tribal State
       Gaming Compact.pdf
@@ -203,20 +210,21 @@ versions:
 - id: 2014-extension
   label: 2014 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 1991-original
   dates:
     listed: '2014-05-16'
     published: '2014-05-16'
+    ended: '2014-10-25'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2014-11323
     locator: 79 Fed. Reg. 28538 (May 16, 2014)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2014-05-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2014.05.16 Yankton Sioux Tribal State Gaming
@@ -235,20 +243,21 @@ versions:
 - id: 2014-extension-2
   label: 2014 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 1991-original
   dates:
     listed: '2014-11-14'
     published: '2014-11-14'
+    ended: '2015-04-23'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2014-27004
     locator: 79 Fed. Reg. 68291 (Nov. 14, 2014)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2014-11-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2014.11.14 Yankton Sioux Tribe Tribal State
       Gaming Compact.pdf
@@ -266,20 +275,21 @@ versions:
 - id: 2015-extension
   label: 2015 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 1991-original
   dates:
     listed: '2015-06-04'
     published: '2015-06-04'
+    ended: '2015-10-20'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2015-13715
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2015.06.04 Yankton Sioux Tribe Tribal State
@@ -298,20 +308,21 @@ versions:
 - id: 2015-extension-2
   label: 2015 extension
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 1991-original
   dates:
     listed: '2015-11-24'
     published: '2015-11-24'
+    ended: '2016-04-19'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2015-29911
     locator: 80 Fed. Reg. 73208 (Nov. 24, 2015)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2015-11-24
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508_compliant_2015.11.24_yankton_sioux_tribe_tribal_state_gaming_compact.pdf
     sha256: 465af6eacdc6ecd3d976a28050ef91aa2000c863618477f7450aec213d4ae06f
@@ -332,6 +343,7 @@ versions:
   amends:
   - 1991-original
   dates:
+    approved: '2016-10-21'
     listed: '2016-10-31'
     published: '2016-10-31'
   approval:
@@ -341,7 +353,7 @@ versions:
     locator: 81 Fed. Reg. 75427 (Oct. 31, 2016)
   source: compact-sd-yankton-sioux-tribe-of-south-dakota-2016
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/south-dakota/508 Compliant 2016.10.31 Yankton Sioux  Compact.pdf
     sha256: 8088edb4f2ff91d69008e65215aa3f100ad85dbb00b88a61f15e4c915e9631f0

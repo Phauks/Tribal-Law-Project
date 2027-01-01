@@ -2,13 +2,13 @@ key: federal-register-91-10832
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmospheric Administration Ocean Salmon Fisheries Off the Coasts of Washington, Oregon, and California
+  title: Ocean Salmon Fisheries Off the Coasts of Washington, Oregon, and California, 50 C.F.R. Part 661
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 21311-21328
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
   number: FR Doc. 91-10832
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1991-05-08/pdf/FR-1991-05-08.pdf
@@ -38,13 +38,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- makah-indian-tribe-of-the-makah-indian-reservation
+- quileute-tribe-of-the-quileute-reservation
+- hoh-indian-tribe
+- quinault-indian-nation
+topics:
+- fisheries
+subjects:
+- treaties
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Ocean Salmon Fisheries Off the Coasts of Washington, Oregon, and California, 56 Fed. Reg. 21,311 (May 8, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-08, pages 65-82 of the scan), kept because it is about Indians or tribes (names Indians or tribes 38 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Ocean Salmon Fisheries Off the Coasts of Washington, Oregon, and California, 50 C.F.R. Part 661, 56 Fed. Reg. 21,311 (May 8, 1991). Cut from the day''s issue on GovInfo (FR-1991-05-08, pages 65-82 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -53,3 +63,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1991-05-08 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261216003716/https://www.govinfo.gov/content/pkg/FR-1991-05-08/pdf/FR-1991-05-08.pdf
+  captured: '2026-12-16'

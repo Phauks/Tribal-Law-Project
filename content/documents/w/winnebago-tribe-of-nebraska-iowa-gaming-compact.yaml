@@ -14,10 +14,11 @@ summary: 'The Class III gaming compact documents the Office of Indian Gaming lis
   are a small model''s reading of excerpts.'
 versions:
 - id: 1995-amendment
-  label: 1995 amendment
+  label: Second amendment (1995)
   event: amendment
   status: superseded
   dates:
+    approved: '1995-11-13'
     listed: '1995-12-18'
     published: '1995-12-18'
   approval:
@@ -27,7 +28,7 @@ versions:
     locator: 60 Fed. Reg. 65064 (Dec. 18, 1995)
   source: compact-ia-winnebago-tribe-of-nebraska-1995-12-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/iowa/508_compliant_1995.12.18_winnebago_tribe_tribal_state_gaming_compact.pdf
     sha256: 8425ca10856021cc32641179f8524ec8ae6caff563bacee3771ee390ebae5b8f
@@ -46,6 +47,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-10-07'
     listed: '1998-10-19'
     published: '1998-10-19'
   approval:
@@ -68,6 +70,7 @@ versions:
   - 1995-amendment
   - 1998-original
   dates:
+    approved: '2005-01-21'
     listed: '2005-02-22'
     published: '2005-02-22'
   approval:

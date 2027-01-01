@@ -12,6 +12,8 @@
  *    SHA-256, and the item carries a short difference of the text.
  */
 import type { R2Bucket } from '@cloudflare/workers-types/index.ts';
+import { messageOf } from '../../../problems.ts';
+import { bodyOf, type PoliteAnswer } from '../polite-fetch.ts';
 import type { CheckContext, Feed, FoundItem } from '../watcher.ts';
 import { mainText, shortDifference } from './markup.ts';
 import { sha256Hex } from '#lib/hex-digest.ts';
@@ -33,6 +35,8 @@ export interface PageCheck {
 export type PageOutcome =
 	| { outcome: 'unchanged' }
 	| { outcome: 'first-visit' }
+	/** The address could not be read this time (a refusal, no answer, a host that says wait, a file too large), so nothing is known about a change. */
+	| { outcome: 'not-checked'; reason: string }
 	| { outcome: 'changed'; item: FoundItem }
 	| { outcome: 'gone'; status: number; item: FoundItem };
 
@@ -67,10 +71,17 @@ function isWebPage(mediaType: string): boolean {
 export async function checkPage(context: CheckContext, watcher: string, check: PageCheck): Promise<PageOutcome> {
 	const texts = context.pageTexts;
 	const memory = await context.pages.read(check.address);
-	const { response, modelMayRead } = await context.fetch(check.address, {
-		conditional: memory ? { entityTag: memory.entityTag, lastModified: memory.lastModified } : undefined,
-		spacingSeconds: check.spacingSeconds
-	});
+	let answer: PoliteAnswer;
+	try {
+		answer = await context.fetch(check.address, {
+			conditional: memory ? { entityTag: memory.entityTag, lastModified: memory.lastModified } : undefined,
+			spacingSeconds: check.spacingSeconds
+		});
+	} catch (problem) {
+		return { outcome: 'not-checked', reason: messageOf(problem) };
+	}
+	const { response, modelMayRead } = answer;
+	const host = new URL(check.address).hostname;
 	const checkedAt = context.now.toISOString();
 	const sourceIdentifier = check.sourceIdentifier ?? check.address;
 	if (response.status === 304 && memory) {
@@ -90,10 +101,17 @@ export async function checkPage(context: CheckContext, watcher: string, check: P
 	}
 	if (!response.ok) {
 		await response.body?.cancel();
-		throw new Error(`${new URL(check.address).hostname} answered ${response.status}`);
+		await context.pages.write(check.address, { ...(memory ?? { entityTag: null, lastModified: null, sha256: null, captureKey: null }), status: response.status, checkedAt });
+		return { outcome: 'not-checked', reason: `${host} answered ${response.status}` };
 	}
 	const mediaType = response.headers.get('content-type') ?? 'application/octet-stream';
-	const bytes = await response.arrayBuffer();
+	let bytes: ArrayBuffer | null;
+	try {
+		bytes = await bodyOf(response);
+	} catch (problem) {
+		return { outcome: 'not-checked', reason: `${host} stopped answering: ${messageOf(problem)}` };
+	}
+	if (!bytes) return { outcome: 'not-checked', reason: `${host} sent a file too large to compare` };
 	const entityTag = response.headers.get('etag');
 	const lastModified = response.headers.get('last-modified');
 	const webPage = isWebPage(mediaType);
@@ -106,7 +124,7 @@ export async function checkPage(context: CheckContext, watcher: string, check: P
 
 	let captureKey = memory?.captureKey ?? null;
 	let difference: string | undefined;
-	if (changed || !memory) {
+	if (changed || !memory?.sha256) {
 		if (text !== null) await texts.write(pageTextKey(watcher, sha256), text);
 	}
 	if (changed) {
@@ -118,7 +136,7 @@ export async function checkPage(context: CheckContext, watcher: string, check: P
 		}
 	}
 	await context.pages.write(check.address, { entityTag, lastModified, sha256, captureKey, status: response.status, checkedAt });
-	if (!changed) return memory ? { outcome: 'unchanged' } : { outcome: 'first-visit' };
+	if (!changed) return memory?.sha256 ? { outcome: 'unchanged' } : { outcome: 'first-visit' };
 	return {
 		outcome: 'changed',
 		item: {

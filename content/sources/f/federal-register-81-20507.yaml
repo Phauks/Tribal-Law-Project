@@ -1,0 +1,59 @@
+key: federal-register-81-20507
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Loan and Grant Disbursement; Supervised Bank Accounts, 7 CFR Parts 1622, 1823, and 1902
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '46'
+  page: 36105-36113
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
+  number: FR Doc. 81-20507
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1981-07-14/pdf/FR-1981-07-14.pdf
+  issued:
+    date-parts:
+    - - 1981
+      - 7
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1981-07-14/pdf/FR-1981-07-14.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-81-20511
+- federal-register-81-20591
+file:
+  storage_key: federal-register/1981/81-20507.pdf
+  checksum: 5e844c242c3c7128b2d3775766e2dd83d9100ea0d5d00e85ee7ffa8c3db047e0
+  media_type: application/pdf
+  bytes: 1585392
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- business-and-loans
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Loan and Grant Disbursement; Supervised Bank Accounts, 7 CFR Parts 1622, 1823, and 1902, 46 Fed. Reg. 36,105 (July 14, 1981). Cut from the day''s issue on GovInfo (FR-1981-07-14, pages 9-17 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1981-07-14 by script; not compared with the printed page

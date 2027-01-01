@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- war-and-military
+- appropriations
+- private-claims
 access:
   open: true
   pull_from:
@@ -56,3 +59,12 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- government
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/2225-House_34_1_Miscellaneous_64_Serial_866.PDF
+  captured: '2026-12-14'
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation

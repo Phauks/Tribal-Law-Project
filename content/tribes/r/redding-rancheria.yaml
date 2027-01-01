@@ -492,21 +492,21 @@ gaming:
   compacts:
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 10 (?page=10), row 9
-    note: 'Listed as: "Redding Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Redding Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_redding_rancheria_tribal_state_gaming_compact_1.pdf.
+    note: 'Listed as: "Redding Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column: "Redding
+      Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_redding_rancheria_tribal_state_gaming_compact_1.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-redding-rancheria-2000-05-16)'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -518,37 +518,40 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-redding-rancheria-2022-06-30)'
   - state: CA
     status: approved
-    approved: '1998-10-19'
     federal_register_citation: 63 FR 55887
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-10-19'
     locator: result page 10 (?page=10), row 11
-    note: 'Listed as: "Redding Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Redding Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.19_redding_rancheria_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Redding Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column: "Redding
+      Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1998.10.19_redding_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/10/19/98-27934/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-ca-redding-rancheria-1998-10-19)'
   - state: CA
     status: approved
-    approved: '2023-11-30'
+    approved: '2023-11-24'
     federal_register_citation: 88 FR 83576
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2023-11-30'
     locator: result page 10 (?page=10), row 12
-    note: 'Listed as: "Redding Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Redding Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.11.30_redding_rancheria_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Redding Rancheria Tribal State Gaming Compact" (Approve); list''s Tribe column: "Redding
+      Rancheria, California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2023.11.30_redding_rancheria_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2023/11/30/2023-26376/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-between-redding-rancheria-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 24, 2023. (source compact-ca-redding-rancheria-california-2023)'
   - state: CA
     status: approved
+    approved: '2023-11-24'
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days
       and must meet and confer within 30 days; disputes still unresolved may be taken to the United States
       District Court (or a state court if federal jurisdiction is lacking) for injunctive, declaratory
@@ -655,8 +658,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "California"
-  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to California by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

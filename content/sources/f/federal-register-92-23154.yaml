@@ -2,11 +2,13 @@ key: federal-register-92-23154
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections ADM INISTRATIVE CON FEREN CE OF THE UN ITEO STATES
+  title: Assistance to States for the Education of Children with Disabilities Program and Preschool Grants for Children with Disabilities, 34 C.F.R. Parts 300 and 301
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 44790-44852
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 92-23154
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-09-29/pdf/FR-1992-09-29.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+- tribal-government
+- reservations
+subjects:
+- government
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections ADM INISTRATIVE CON FEREN CE OF THE UN ITEO STATES, 57 Fed. Reg. 44,790 (Sept. 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-29, pages 150-212 of the scan), kept because it is about Indians or tribes (names Indians or tribes 35 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Assistance to States for the Education of Children with Disabilities Program and Preschool Grants for Children with Disabilities, 34 C.F.R. Parts 300 and 301, 57 Fed. Reg. 44,790 (Sept. 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-29, pages 150-212 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -1,0 +1,71 @@
+key: federal-register-87-6609-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Regulatory Agenda Listing Bureau of Land Management and Office of the Secretary Rulemakings
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: '14471'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 87-6609
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-04-27/pdf/FR-1987-04-27.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 4
+      - 27
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-04-27/pdf/FR-1987-04-27.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-1987-page-15250
+- federal-register-87-6604
+- federal-register-87-6608
+- federal-register-87-6609
+- federal-register-87-6609-1987-04-27
+- federal-register-87-6609-1987-04-27-4
+- federal-register-87-6609-1987-04-27-5
+- federal-register-87-6609-1987-04-27-7
+- federal-register-87-7123
+- federal-register-87-8054
+file:
+  storage_key: federal-register/1987/87-6609-again.pdf
+  checksum: 1a3804d3ff88292c03b0a1f4a6d5c23924b40579d520b037eb087b48384c5886
+  media_type: application/pdf
+  bytes: 2192543
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- allotment
+- oil-and-gas
+- land-sales-and-leases
+- mining
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Regulatory Agenda Listing Bureau of Land Management and Office of the Secretary Rulemakings, 52 Fed. Reg. 14,471 (Apr. 27, 1987). Cut from the day''s issue on GovInfo (FR-1987-04-27, pages 457-465 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-04-27 by script; not compared with the printed page

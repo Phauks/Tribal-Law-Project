@@ -109,10 +109,59 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 266 U.S. 481 (1925). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep266/usrep266481/usrep266481.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1924-063), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [trust, land, government]
+tribes:
+- white-earth-band
+- leech-lake-band
+- mille-lacs-band
+- fond-du-lac-band
+- bois-forte-band
+- grand-portage-band
+- red-lake-band-of-chippewa-indians
+- minnesota-chippewa-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: white-earth-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: leech-lake-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: mille-lacs-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: fond-du-lac-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: bois-forte-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: grand-portage-band
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: red-lake-band-of-chippewa-indians
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
+  - nation: minnesota-chippewa-tribe
+    named_as: Chippewa Indians of Minnesota
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 482), though which nation of today is meant is likely rather than certain. The act of 1889 covered all the Chippewa Indians in Minnesota; these are today's Chippewa nations in the State. The opinion names only the White Earth and Red Lake reservations.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

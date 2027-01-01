@@ -1,0 +1,61 @@
+key: federal-register-82-27927
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Regulatory Agenda, 5 CFR Chapter I
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '47'
+  page: 48823-48834
+  author:
+  - literal: U.S. Office of Personnel Management
+  number: FR Doc. 82-27927
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1982-10-28/pdf/FR-1982-10-28.pdf
+  issued:
+    date-parts:
+    - - 1982
+      - 10
+      - 28
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1982-10-28/pdf/FR-1982-10-28.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-82-27728
+- federal-register-82-28102
+- federal-register-82-29626
+- federal-register-82-29741
+- federal-register-82-29745
+file:
+  storage_key: federal-register/1982/82-27927.pdf
+  checksum: 0d2b38c752ef60b9432e52fb00aa25f47191fa9da0177e656eba25b510fc5c9e
+  media_type: application/pdf
+  bytes: 2280332
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- employment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Regulatory Agenda, 5 CFR Chapter I, 47 Fed. Reg. 48,823 (Oct. 28, 1982). Cut from the day''s issue on GovInfo (FR-1982-10-28, pages 711-722 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1982-10-28 by script; not compared with the printed page

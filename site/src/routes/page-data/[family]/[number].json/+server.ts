@@ -9,12 +9,13 @@ import { building } from '$app/env';
 import { error } from '@sveltejs/kit';
 import { stringify } from 'devalue';
 import { pageDataFamilies, pageDataFileCounts, pageDataFileNumber, type PageDataFamily } from '#lib/page-data.ts';
-import { biographies, biographyPage } from '#lib/server/biographies.ts';
+import { biographyKeys, biographyPageOrMoved } from '#lib/server/biographies.ts';
 import { browseCollection, browseKeys } from '#lib/server/browse-collections.ts';
 import { caseKeys, casePage } from '#lib/server/case-pages.ts';
 import { sectionKeys } from '#lib/server/code-outline.ts';
 import { justiceKeys, justicePage, presidentKeys, presidentPage } from '#lib/server/justice-pages.ts';
 import { lawKeys, lawPage, sectionPageData } from '#lib/server/law-pages.ts';
+import { lawPlace, lawPlaceKeys } from '#lib/server/law-places.ts';
 import { courtPage, courtsWithPages } from '#lib/server/supreme-court-pages.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
 
@@ -24,8 +25,9 @@ const families: Record<PageDataFamily, { keys: () => string[]; page: (key: strin
 	cases: { keys: caseKeys, page: casePage },
 	laws: { keys: lawKeys, page: lawPage },
 	collections: { keys: browseKeys, page: browseCollection },
+	places: { keys: lawPlaceKeys, page: lawPlace },
 	sections: { keys: sectionKeys, page: sectionPageData },
-	biographies: { keys: () => biographies().map((person) => person.key), page: biographyPage },
+	biographies: { keys: biographyKeys, page: biographyPageOrMoved },
 	justices: { keys: justiceKeys, page: justicePage },
 	presidents: { keys: presidentKeys, page: presidentPage },
 	courts: { keys: () => courtsWithPages().map((court) => court.key), page: courtPage }

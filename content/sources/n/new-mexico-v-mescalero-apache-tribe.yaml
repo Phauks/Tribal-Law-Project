@@ -164,15 +164,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 462 U.S. 324 (1983). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep462/usrep462324/usrep462324.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1982-106), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [jurisdiction, environment, government]
 tribes:
 - mescalero-apache-tribe-of-the-mescalero-reservation
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: mescalero-apache-tribe-of-the-mescalero-reservation
     named_as: Mescalero Apache Tribe
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 325). Respondent.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

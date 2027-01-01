@@ -109,15 +109,24 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 155 U.S. 196 (1894). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep155/usrep155196/usrep155196.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1894-021), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [citizenship, land, treaties]
 tribes:
 - cherokee-nation
+- delaware-tribe-of-indians
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: cherokee-nation
     named_as: Cherokee Nation
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 206). Defendant below and appellant. Link confirmed.
+  - nation: delaware-tribe-of-indians
+    named_as: Delawares (Charles Journeycake, Principal Chief)
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 204), though which nation of today is meant is likely rather than certain. The Delawares who moved from Kansas to the Cherokee Nation under the agreement of April 8, 1867 sued through Principal Chief Journeycake. The Court held that they had been absorbed into the Cherokee Nation as individual citizens; that their government today is the Delaware Tribe of Indians is general knowledge and needs a check. The next case (p. 218) gives Journeycake's title.
+  not_linked:
+  - named_as: Creeks, Seminoles, Choctaws, Chickasaws and Osage
+    reason: Named only for the prices and dates of other land sales.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

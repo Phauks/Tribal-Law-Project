@@ -1,0 +1,61 @@
+key: federal-register-83-2107
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Quarterly Status Tabulation of Water Service and Repayment Contract Negotiations; Proposed Contractual Actions
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: 3659-3663
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Reclamation
+  number: FR Doc. 83-2107
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-01-26/pdf/FR-1983-01-26.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 1
+      - 26
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-01-26/pdf/FR-1983-01-26.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1983/83-2107.pdf
+  checksum: 9e3b18f46730bc38d1568487994cdaa8b929b05a159c61e7c17836f6fae9ad91
+  media_type: application/pdf
+  bytes: 884858
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
+topics:
+- water-and-irrigation
+- appropriations-and-grants
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Quarterly Status Tabulation of Water Service and Repayment Contract Negotiations; Proposed Contractual Actions, 48 Fed. Reg. 3659 (Jan. 26, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-26, pages 87-91 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-01-26 by script; not compared with the printed page

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Iterator
 
 from adapters.base import State
-from core import Section, clean
+from core import Section, clean, paragraphs
 
 BASE = 'https://www.revisor.mn.gov/statutes/'
 LAW = re.compile(r'(\d{4}) c (\d+)')
@@ -61,8 +61,26 @@ class Minnesota(State):
         page = self.get(url).decode('utf-8', 'replace')
         return re.findall(r'href="https://www\.revisor\.mn\.gov/statutes/cite/([0-9A-Z]+)"', page)
 
+    REFERENCE = (r'\bsections? (\d+[A-Z]?\.\d+[0-9A-Za-z]*)\b', BASE + 'cite/{number}')
+
+    def printed_label(self, number: str) -> str:
+        return number
+
+    def parts(self, raw: Path) -> list[dict]:
+        """The index's groups of chapters ("3 - 3E", "LEGISLATURE"), each with its chapters, saved as raw/parts.json."""
+        listing = raw / 'parts.json'
+        if not listing.exists():
+            index = self.get(BASE).decode('utf-8', 'replace')
+            rows = re.findall(r'<a href="(https://www\.revisor\.mn\.gov/statutes/part/[^"]+)">\s*([^<]*?)\s*</a>\s*</td>\s*<td>([^<]*)</td>', index)
+            with concurrent.futures.ThreadPoolExecutor(self.WORKERS) as pool:
+                found = list(pool.map(self.chapters_of, [url for url, _, _ in rows]))
+            listing.write_text(json.dumps([{'range': clean(span).replace(' - ', '–'), 'name': title_case(clean(html.unescape(name))), 'chapters': chapters}
+                                           for (_, span, name), chapters in zip(rows, found)]))
+        return json.loads(listing.read_text())
+
     def fetch(self, raw: Path) -> None:
         raw.mkdir(parents=True, exist_ok=True)
+        self.parts(raw)
         listing = raw / 'chapters.json'
         if not listing.exists():
             index = self.get(BASE).decode('utf-8', 'replace')
@@ -77,13 +95,16 @@ class Minnesota(State):
 
     def parse(self, raw: Path) -> Iterator[Section]:
         seen = set()
+        part_of = {chapter: ['Chapters', part['range'], part['name']] for part in self.parts(raw) for chapter in part['chapters']}
         for chapter in json.loads((raw / 'chapters.json').read_text()):
             path = raw / 'chapters' / f'{chapter}.html'
             if not path.exists():
                 raise SystemExit(f'MN chapter {chapter} was not downloaded: run fetch again')
             page = path.read_text(errors='replace')
             name = re.search(r'<h2 class="chapter_title">(.*?)</h2>', page, re.S)
-            chapter_name = 'Chapter ' + chapter + ': ' + title_case(re.sub(r'^CHAPTER \S+\s*', '', text_of(name.group(1)))) if name else ''
+            bare_name = title_case(re.sub(r'^CHAPTER \S+\s*', '', text_of(name.group(1)))) if name else ''
+            chapter_name = 'Chapter ' + chapter + ': ' + bare_name if name else ''
+            levels = ([part_of[chapter]] if chapter in part_of else []) + [['Chapter', chapter, bare_name]]
             starts = list(START.finditer(page))
             for index, start in enumerate(starts):
                 end = starts[index + 1].start() if index + 1 < len(starts) else len(page)
@@ -97,12 +118,15 @@ class Minnesota(State):
                 body = chunk[:history_match.start()] if history_match else chunk
                 url = f'{BASE}cite/{number}'
                 if kind == 'sr':  # "[Repealed, 1961 c 561 s 17]", "[Renumbered 3.99]"
-                    yield Section(number=number, heading='', text=text_of(body), url=url, title=chapter, title_name=chapter_name, status='repealed')
+                    yield Section(number=number, heading='', text=text_of(body), url=url, title=chapter, title_name=chapter_name, status='repealed',
+                                  lines=[text_of(body)], path=levels)
                     continue
                 head = re.search(r'<h1[^>]*>(.*?)</h1>', body, re.S)
                 heading = text_of(head.group(1)) if head else ''
                 heading = re.sub(r'^' + re.escape(number) + r'\s*', '', heading).rstrip('.').strip()
                 text = text_of(body[head.end():] if head else body)
+                lines = [re.sub(r'^§\s*', '', line) for line in paragraphs(body[head.end():] if head else body)]
+                lines = [line for line in lines if line and line != '§']
                 text = re.sub(r'(?:^|\s)§(?=\s)', ' ', text).strip()
                 gone = r'^\[?(?:Repealed|Renumbered|Expired|Obsolete|Reserved)\b'
                 status = 'live'
@@ -114,7 +138,8 @@ class Minnesota(State):
                 # first enacted before the Revised Laws of 1905, and 1983 c 359 only amended it.
                 law = LAW.search(history.split(';')[0])
                 yield Section(number=number, heading=title_case(heading), text=text, url=url, title=chapter, title_name=chapter_name, history=history,
-                              status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None)
+                              status=status, act=f'{law.group(1)}-{law.group(2)}' if law else '', enacted=[int(law.group(1))] if law else None,
+                              lines=lines, path=levels)
 
 
 ADAPTER = Minnesota()

@@ -110,15 +110,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 193 U.S. 115 (1904). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep193/usrep193115/usrep193115.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1903-207), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, treaties, land]
+tribes:
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 115).
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 126).
   not_linked:
-  - named_as: Choctaw Nation
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
-  - named_as: Chickasaw Nation
-    reason: More than one of today's nations shares this name (chaloklowa-chickasaw-indian-people, georgia-band-of-chickasaw-indians, the-chickasaw-nation); which the case concerns has not been checked.
+  - named_as: Chickasaw freedmen
+    reason: They were a party, but as people formerly held in slavery by the Chickasaws and their descendants, not as a nation; no nation of today stands for them.
+  - named_as: Creeks, Cherokees and Seminoles
+    reason: Named only in the history of the 1865 Fort Smith treaty.
+  - named_as: Wichita and other tribes
+    reason: Named only as peoples settled on the leased district.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

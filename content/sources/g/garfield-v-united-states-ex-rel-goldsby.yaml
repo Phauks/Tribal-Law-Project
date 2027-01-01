@@ -110,10 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 211 U.S. 249 (1908). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep211/usrep211249/usrep211249.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1908-020), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [citizenship, land]
+tribes:
+- the-chickasaw-nation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-chickasaw-nation
+    named_as: Chickasaw Nation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 255).
+  not_linked:
+  - named_as: Choctaw Nation
+    reason: Named because it held land jointly with the Chickasaw Nation and shared the same rolls law; the case is about the Chickasaw roll.
+  - named_as: Cherokee Nation
+    reason: Appears once, on p. 257, in describing a commission decision about the Goldsby family; the rest of the opinion says Chickasaw.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

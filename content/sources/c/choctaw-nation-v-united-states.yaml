@@ -115,13 +115,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 119 U.S. 1 (1886). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep119/usrep119001/usrep119001.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1886-014), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [treaties, land, dispute-resolution]
+tribes:
+- the-choctaw-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-choctaw-nation-of-oklahoma
+    named_as: Choctaw Nation
+    role: party
+    note: 'Matched by an AI reader who read the whole case (p. 25). Both appellant and appellee: the Nation in the Indian Territory, which sued under the act of March 3, 1881. This settles the record''s "not linked" entry.'
   not_linked:
-  - named_as: Choctaw Nation
-    reason: More than one of today's nations shares this name (bayou-lafourche-band-of-biloxi-chitimacha-choctaw, callattakapa-choctaw-tribe, cherokee-choctaw-nation-of-st-francis-and-black-rivers, choctaw-allen-tribe, choctaw-apache-tribe-of-ebarb, choctaw-nation-of-florida and 9 more); which the case concerns has not been checked.
+  - named_as: Choctaws who remained in Mississippi
+    reason: Much of the claim concerned families denied land in Mississippi under article 14 of the 1830 treaty, but the Nation in the Indian Territory brought the suit; the opinion treats them as Choctaw claimants, not as a separate government.
+  - named_as: Chickasaws
+    reason: Named only as co-parties to the 1855 treaty.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

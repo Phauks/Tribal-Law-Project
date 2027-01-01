@@ -49,3 +49,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the manual site''s listings and the page itself were read: https://www.ihs.gov/ihm/'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219045123/https://www.ihs.gov/ihm/circulars/1987/patient-classification-and-nurse-staffing-system/
+  captured: '2026-12-19'

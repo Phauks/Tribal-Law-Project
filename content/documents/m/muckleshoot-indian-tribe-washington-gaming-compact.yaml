@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1993-04-23'
     listed: '1993-05-06'
   approval:
     authority: secretary-of-the-interior
@@ -51,12 +52,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1995-amendment
-  label: 1995 amendment
+  label: First amendment (1995)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1995-08-14'
     listed: '1995-08-21'
     published: '1995-08-21'
   approval:
@@ -66,7 +68,7 @@ versions:
     locator: 60 Fed. Reg. 43512 (Aug. 21, 1995)
   source: compact-wa-muckleshoot-indian-tribe-1995-08-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1995.08.21 Muckleshoot Indian Tribe Tribal
       State Gaming Compact Amdt I.pdf
@@ -110,12 +112,13 @@ versions:
       are the cover and Section III pages. The earlier excerpts are from the 1993 compact text. The XII.C no-expansion
       sentence is a new rule tied to the III.H.2 dispute, not a change to the dispute steps.'
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Second amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -125,7 +128,7 @@ versions:
     locator: 64 Fed. Reg. 4459 (Jan. 28, 1999)
   source: compact-wa-muckleshoot-indian-tribe-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_1999.01.28_muckleshoot_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: c48ea2940fec88dadaa2fe39a8b02c622b73db733507e88cbc915723d8c80c44
@@ -170,12 +173,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2002-amendment
-  label: 2002 amendment
+  label: Third amendment (2002)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2002-02-08'
     listed: '2002-02-19'
     published: '2002-02-19'
   approval:
@@ -185,7 +189,7 @@ versions:
     locator: 67 Fed. Reg. 7393 (Feb. 19, 2002)
   source: compact-wa-muckleshoot-indian-tribe-2002-02-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2002.02.19  Muckleshoot Indian Tribe Tribal
       State Gaming Compact Amdt III.pdf
@@ -210,12 +214,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Fourth amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -225,7 +230,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-muckleshoot-indian-tribe-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2007.05.31 Muckleshoot Indian Tribe Tribal
       State Gaming Compact.pdf
@@ -270,7 +275,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2019-amendment
-  label: 2019 amendment
+  label: Fifth amendment (2019)
   event: amendment
   status: in-effect
   amends:
@@ -285,7 +290,7 @@ versions:
     locator: 84 Fed. Reg. 15630 (Apr. 16, 2019)
   source: compact-wa-muckleshoot-indian-tribe-2019-04-16
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2019.04.16_muckleshoot_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 5f40b3eaa16ad8ab3ed3918d17a77dad611695b32e4d3436c2b2eca4e3b3c182
@@ -323,7 +328,7 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Sixth amendment (2021)
   event: amendment
   status: in-effect
   amends:
@@ -338,7 +343,7 @@ versions:
     locator: 86 Fed. Reg. 51370 (Sept. 15, 2021)
   source: compact-wa-muckleshoot-indian-tribe-2021-09-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2021.09.15 Muckleshoot Indian Tribe Tribal
       State Gaming Compact.pdf
@@ -354,12 +359,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2021-amendment-2
-  label: 2021 amendment
+  label: Seventh amendment (2021)
   event: amendment
   status: in-effect
   amends:
   - 1993-original
   dates:
+    approved: '2021-12-20'
     listed: '2021-12-27'
     published: '2021-12-27'
   approval:
@@ -369,7 +375,7 @@ versions:
     locator: 86 Fed. Reg. 73313 (Dec. 27, 2021)
   source: compact-wa-muckleshoot-indian-tribe-2021-12-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2021.12.20 Muckleshoot Indian Tribe Tribal
       State Gaming Compact.pdf

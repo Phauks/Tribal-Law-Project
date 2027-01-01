@@ -45,7 +45,9 @@ def write_state_sources(table: list[dict]) -> None:
         notes = (f"The {name} judiciary's list of its {row['trial_court'].lower()}s, used to name the state trial court for each county a nation's Census area lies in. "
                  + ("The page was opened on Nov. 23, 2026." if opened else "A bot check blocked the page from the research environment; its address and title were taken from a search listing on Nov. 23, 2026."))
         suffix = ".pdf" if row["directory"].lower().endswith(".pdf") else ".html"
-        write_source(state_key(row["state"]), "web-page", f"{name} state courts: {row['trial_court']}", f"{name} Judicial Branch",
+        # The page's own title; the words of the review only for a page that was never opened.
+        title = row["page_title"] or f"{name} state courts: {row['trial_court']}"
+        write_source(state_key(row["state"]), "web-page", title, f"{name} Judicial Branch",
                      row["directory"], None, "fact-only", notes, suffix=suffix, save_copy=opened)
 
 

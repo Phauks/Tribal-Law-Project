@@ -1,0 +1,61 @@
+key: federal-register-1936-page-1523
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Amendment of the Regulations Governing the Leasing of the Segregated Coal and Asphalt Deposits in the Choctaw and Chickasaw Nations, in Oklahoma
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '1'
+  page: '1523'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1936-09-09/pdf/FR-1936-09-09.pdf
+  issued:
+    date-parts:
+    - - 1936
+      - 9
+      - 9
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1936-09-09/pdf/FR-1936-09-09.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1936/page-1523.pdf
+  checksum: a93dea9c08ca0c68be499909f12a72cb14c9b4872cc3f9a2be5599977574b7a4
+  media_type: application/pdf
+  bytes: 197806
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma
+- the-chickasaw-nation
+topics:
+- mining
+- land-sales-and-leases
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Amendment of the Regulations Governing the Leasing of the Segregated Coal and Asphalt Deposits in the Choctaw and Chickasaw Nations, in Oklahoma, 1 Fed. Reg. 1523 (Sept. 9, 1936). Cut from the day''s issue on GovInfo (FR-1936-09-09, pages 3-3 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1936-09-09 by script; not compared with the printed page

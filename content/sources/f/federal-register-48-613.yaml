@@ -2,11 +2,13 @@ key: federal-register-48-613
 kind: federal-register-notice
 citation:
   type: legislation
-  title: The foregoing proposed changes are to
+  title: Notice of Proposed Irrigation Charge Changes for the 1948 Season, Portland, Oregon Office
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '13'
   page: '315'
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 48-613
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1948-01-22/pdf/FR-1948-01-22.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- irrigation-charges
+- water-and-irrigation
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: The foregoing proposed changes are to, 13 Fed. Reg. 315 (Jan. 22, 1948). Cut from the day''s issue on GovInfo (FR-1948-01-22, pages 9-9 of the scan), kept because it is about Indians or tribes (heading: rector, U. S. Indian Service, Building 34,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Proposed Irrigation Charge Changes for the 1948 Season, Portland, Oregon Office, 13 Fed. Reg. 315 (Jan. 22, 1948). Cut from the day''s issue on GovInfo (FR-1948-01-22, pages 9-9 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
@@ -49,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1948-01-22 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260123033320/https://www.govinfo.gov/content/pkg/FR-1948-01-22/pdf/FR-1948-01-22.pdf
+  captured: '2026-01-23'

@@ -33,9 +33,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- yavapai-apache-nation-of-the-camp-verde-indian-reservation
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: yavapai-apache-nation-of-the-camp-verde-indian-reservation
+    named_as: Yavapai-Apache
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 5 times; not yet checked.
 access:
   open: true
   pull_from:

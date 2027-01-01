@@ -13,7 +13,7 @@
 	<title>Glossary · Tribal Law Project</title>
 	<meta
 		name="description"
-		content="Terms the Model Tribal ADR Code defines, how it uses them, and what to write instead."
+		content="Terms of federal Indian law and Tribal justice, what each means, how this website uses it, and what to write instead."
 	/>
 </svelte:head>
 

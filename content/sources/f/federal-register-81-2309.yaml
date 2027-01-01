@@ -2,11 +2,13 @@ key: federal-register-81-2309
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Vol. 46, N o. 14 / Thu rsd ay , January 22, 1981 / Propo sed Rules
+  title: Special Impact Aid Provisions for Local Educational Agencies That Claim Entitlements Based on the Number of Children Residing on Indian Lands, 34 C.F.R. Part 223
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 7194-7205
+  author:
+  - literal: U.S. Department of Education, Office of Elementary and Secondary Education
   number: FR Doc. 81-2309
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-01-22/pdf/FR-1981-01-22.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+- tribal-government
+subjects:
+- land
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Vol. 46, N o. 14 / Thu rsd ay , January 22, 1981 / Propo sed Rules, 46 Fed. Reg. 7194 (Jan. 22, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-22, pages 322-333 of the scan), kept because it is about Indians or tribes (heading: Children Residing on Indian Lands). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Special Impact Aid Provisions for Local Educational Agencies That Claim Entitlements Based on the Number of Children Residing on Indian Lands, 34 C.F.R. Part 223, 46 Fed. Reg. 7194 (Jan. 22, 1981). Cut from the day''s issue on GovInfo (FR-1981-01-22, pages 322-333 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

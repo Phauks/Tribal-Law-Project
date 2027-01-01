@@ -1,0 +1,65 @@
+key: federal-register-79-23824
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Improving Government Regulations; Semiannual Agenda of Significant Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 45340-45350
+  author:
+  - literal: U.S. Department of Housing and Urban Development
+  number: FR Doc. 79-23824
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-08-01/pdf/FR-1979-08-01.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 8
+      - 1
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-08-01/pdf/FR-1979-08-01.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-23633
+- federal-register-79-23648
+- federal-register-79-23649
+- federal-register-79-23650
+- federal-register-79-23678
+- federal-register-79-23718
+- federal-register-79-23818
+- federal-register-79-23834
+file:
+  storage_key: federal-register/1979/79-23824.pdf
+  checksum: 3ef2529d4afdf231b49ec98ab8a8610ac4c5d74dc51cc18c6cfa1362cd4a82c3
+  media_type: application/pdf
+  bytes: 2700563
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- housing
+- voting-and-civil-rights
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Improving Government Regulations; Semiannual Agenda of Significant Regulations, 44 Fed. Reg. 45,340 (Aug. 1, 1979). Cut from the day''s issue on GovInfo (FR-1979-08-01, pages 232-242 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-08-01 by script; not compared with the printed page

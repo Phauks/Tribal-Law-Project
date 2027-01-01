@@ -165,13 +165,56 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 448 U.S. 371 (1980). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep448/usrep448371/usrep448371.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1979-150), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties, trust]
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+- oglala-sioux-tribe
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 374), though which nation of today is meant is likely rather than certain. The case is about the whole Great Sioux Nation and the Great Sioux Reservation. The opinion does not list the Tribes that brought the claim. These six are the nations of the reservations the Great Sioux Reservation became, listed under the house rule, not from the opinion. Other nations whose people signed the 1868 treaty may also have been claimants; the Court of Claims and Indian Claims Commission papers would settle that.
+  - nation: standing-rock-sioux-tribe-of-north-and-south-dakota
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 374), though which nation of today is meant is likely rather than certain. The case is about the whole Great Sioux Nation and the Great Sioux Reservation. The opinion does not list the Tribes that brought the claim. These six are the nations of the reservations the Great Sioux Reservation became, listed under the house rule, not from the opinion. Other nations whose people signed the 1868 treaty may also have been claimants; the Court of Claims and Indian Claims Commission papers would settle that.
+  - nation: lower-brule-sioux-tribe-of-the-lower-brule-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 374), though which nation of today is meant is likely rather than certain. The case is about the whole Great Sioux Nation and the Great Sioux Reservation. The opinion does not list the Tribes that brought the claim. These six are the nations of the reservations the Great Sioux Reservation became, listed under the house rule, not from the opinion. Other nations whose people signed the 1868 treaty may also have been claimants; the Court of Claims and Indian Claims Commission papers would settle that.
+  - nation: crow-creek-sioux-tribe-of-the-crow-creek-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 374), though which nation of today is meant is likely rather than certain. The case is about the whole Great Sioux Nation and the Great Sioux Reservation. The opinion does not list the Tribes that brought the claim. These six are the nations of the reservations the Great Sioux Reservation became, listed under the house rule, not from the opinion. Other nations whose people signed the 1868 treaty may also have been claimants; the Court of Claims and Indian Claims Commission papers would settle that.
+  - nation: rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 374), though which nation of today is meant is likely rather than certain. The case is about the whole Great Sioux Nation and the Great Sioux Reservation. The opinion does not list the Tribes that brought the claim. These six are the nations of the reservations the Great Sioux Reservation became, listed under the house rule, not from the opinion. Other nations whose people signed the 1868 treaty may also have been claimants; the Court of Claims and Indian Claims Commission papers would settle that.
+  - nation: oglala-sioux-tribe
+    named_as: Sioux Nation
+    role: party
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 374), though which nation of today is meant is likely rather than certain. The case is about the whole Great Sioux Nation and the Great Sioux Reservation. The opinion does not list the Tribes that brought the claim. These six are the nations of the reservations the Great Sioux Reservation became, listed under the house rule, not from the opinion. Other nations whose people signed the 1868 treaty may also have been claimants; the Court of Claims and Indian Claims Commission papers would settle that.
   not_linked:
-  - named_as: Sioux Nation of Indians
-    reason: More than one of today's nations shares this name (assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation, cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation, crow-creek-sioux-tribe-of-the-crow-creek-reservation, flandreau-santee-sioux-tribe-of-south-dakota, lower-brule-sioux-tribe-of-the-lower-brule-reservation, lower-sioux-indian-community-in-the-state-of-minnesota and 7 more); which the case concerns has not been checked.
+  - named_as: Three Tribes of Fort Berthold Reservation
+    reason: Named only as the title of an earlier Court of Claims case whose test the Court approved (pp. 386, 408-409).
+  - named_as: Cherokee Nation
+    reason: Named only in discussion of earlier cases (pp. 395-398).
+  - named_as: Choctaw Nation
+    reason: Named only in discussion of an earlier case (pp. 419-420).
+  - named_as: Kiowa, Comanche, and Apache Tribes
+    reason: Named only in discussion of Lone Wolf v. Hitchcock (pp. 410-413).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

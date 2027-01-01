@@ -109,10 +109,28 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 201 U.S. 202 (1906). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep201/usrep201202/usrep201202.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1905-147), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+- lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation
+    named_as: La Pointe or Bad River Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 202).
+  - nation: lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin
+    named_as: Flambeau Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 215).
+  not_linked:
+  - named_as: La Court Orielles Reservation
+    reason: Discussed only as the reservation at issue in the earlier Thomas case, which the Court followed.
+  - named_as: Chippewa Indians of the Mississippi and Lake Superior
+    reason: The treaty party as a whole; only the Bad River and Lac du Flambeau reservations were at issue.
+  - named_as: Fond du Lac and Sandy Lake bands
+    reason: Named only in quoted treaty text.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

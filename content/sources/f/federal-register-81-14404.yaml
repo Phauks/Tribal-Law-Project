@@ -2,11 +2,13 @@ key: federal-register-81-14404
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Leasing of Lands on Crow Indian Reservation, Montana* for Mining
+  title: Leasing of Lands on Crow Indian Reservation, Montana, for Mining, 25 C.F.R. Part 173
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 26475-26476
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 81-14404
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-05-13/pdf/FR-1981-05-13.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Leasing of Lands on Crow Indian Reservation, Montana* for Mining, 46 Fed. Reg. 26,475 (May 13, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-13, pages 13-14 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Leasing of Lands on Crow Indian Reservation, Montana, for Mining, 25 C.F.R. Part 173, 46 Fed. Reg. 26,475 (May 13, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-13, pages 13-14 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

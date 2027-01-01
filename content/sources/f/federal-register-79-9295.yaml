@@ -2,11 +2,13 @@ key: federal-register-79-9295
 kind: federal-register-notice
 citation:
   type: legislation
-  title: NEW MEXICO Transfer of Jurisdiction to Pueblo of Santa Ana
+  title: Transfer of Jurisdiction to Pueblo of Santa Ana
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: '18565'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 79-9295
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1979-03-28/pdf/FR-1979-03-28.pdf
@@ -22,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1979-03-28/pdf/FR-1979-03-28.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-79-9329
 file:
   storage_key: federal-register/1979/79-9295.pdf
   checksum: d208fc38b0c5388c27c3915d8d610f290e9b8dc664ba7df8a84a42b8af1cf9e2
@@ -38,13 +38,19 @@ jurisdictions:
 - level: federal
 tribes:
 - pueblo-of-santa-ana
+topics:
+- land-withdrawals
+- reservations
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NEW MEXICO Transfer of Jurisdiction to Pueblo of Santa Ana, 44 Fed. Reg. 18,565 (Mar. 28, 1979). Cut from the day''s issue on GovInfo (FR-1979-03-28, pages 117-117 of the scan), kept because it is about Indians or tribes (heading: Transfer of Jurisdiction to Pueblo of Santa Ana). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Transfer of Jurisdiction to Pueblo of Santa Ana, 44 Fed. Reg. 18,565 (Mar. 28, 1979). Cut from the day''s issue on GovInfo (FR-1979-03-28, pages 117-117 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

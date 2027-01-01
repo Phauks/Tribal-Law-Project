@@ -2,13 +2,13 @@ key: federal-register-59-2449
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Section 11 of Order No. 2508, as amended (14 FJEt. 258; 16 F.R. 473,11620; 17 F.R. 1570; 19 F.R. 34, 4585 ; 20 F.R. 167; 22 F.R. 646, 1263), is further
+  title: Delegation of Authority Relating to Liquidation of Hoonah War Housing Project, Alaska
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '24'
   page: '2282'
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 59-2449
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1959-03-24/pdf/FR-1959-03-24.pdf
@@ -38,13 +38,17 @@ jurisdictions:
 - level: federal
 tribes:
 - hoonah-indian-association
+topics:
+- housing
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Section 11 of Order No. 2508, as amended (14 FJEt. 258; 16 F.R. 473,11620; 17 F.R. 1570; 19 F.R. 34, 4585 ; 20 F.R. 167; 22 F.R. 646, 1263), is further, 24 Fed. Reg. 2282 (Mar. 24, 1959). Cut from the day''s issue on GovInfo (FR-1959-03-24, pages 16-16 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority Relating to Liquidation of Hoonah War Housing Project, Alaska, 24 Fed. Reg. 2282 (Mar. 24, 1959). Cut from the day''s issue on GovInfo (FR-1959-03-24, pages 16-16 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

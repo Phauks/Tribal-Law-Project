@@ -22,7 +22,10 @@ citation:
       - 15
 original_link: https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.125.4.pdf
 retrieved: '2026-12-15'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219063034/https://www.legis.iowa.gov/docs/iac/rule/06-10-2026.441.125.4.pdf
+  captured: '2026-12-19'
 history:
   status: live
   last_checked: '2026-12-15'
@@ -41,7 +44,7 @@ topics:
 - state-indian-law
 found_in:
 - 2026-12-15-state-rules-sweep
-notes: 'Indigo Book citation: Iowa Admin. Code r. 441-125.4 (2026). History: [ARC 0110D, IAB 3/4/26, effective 5/1/26; Editorial change: IAC Supplement 6/10/26]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code of {date} (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: alaska native; american indian; indian; native; tribal); AI reader''s verdict incidental: Kinship foster home study: tribal home studies must be accepted for Native children. Unverified.'
+notes: 'Indigo Book citation: Iowa Admin. Code r. 441-125.4 (2026). History: [ARC 0110D, IAB 3/4/26, effective 5/1/26; Editorial change: IAC Supplement 6/10/26]. Text read from the Iowa Legislative Services Agency''s file of the chapter in the Iowa Administrative Code (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026. Found by the state rules sweep (terms: alaska native; american indian; indian; native; tribal); AI reader''s verdict incidental: Kinship foster home study: tribal home studies must be accepted for Native children. Unverified.'
 review:
   status: unverified
   by: scripts/law/state_rules/run.py

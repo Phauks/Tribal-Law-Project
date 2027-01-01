@@ -27,7 +27,7 @@ import { activePersonBySubject } from '#lib/server/people.ts';
 import { emailDelivery, signInMessage } from '#lib/server/sign-in-email.ts';
 import { newPasswordProblem, timesBreached } from '#lib/server/password-checks.ts';
 import { passwordHash, randomCode } from '#lib/server/sign-in-secrets.ts';
-import { finishSignIn, safeReturnPath } from '#lib/server/sign-in.ts';
+import { finishSignIn, passwordPageFor, safeReturnPath } from '#lib/server/sign-in.ts';
 import { testDatabase } from './database.ts';
 import { sha256Hex } from '#lib/hex-digest.ts';
 
@@ -163,6 +163,14 @@ describe('signing in with a code or a link', () => {
 			expect((await useCode(database, 'person@example.org', wrong)).outcome).toBe('wrong');
 		}
 		expect((await useCode(database, 'person@example.org', wrong)).outcome).toBe('too-many');
+		expect((await useCode(database, 'person@example.org', issued.code!)).outcome).toBe('too-many');
+	});
+
+	it('counts wrong codes sent at the same moment one by one', async () => {
+		const issued = await issueCode(database, 'person@example.org', 'email');
+		const wrong = issued.code === '000000' ? '111111' : '000000';
+		const outcomes = await Promise.all(Array.from({ length: maximumWrongAttempts * 2 }, () => useCode(database, 'person@example.org', wrong)));
+		expect(outcomes.filter((result) => result.outcome === 'wrong')).toHaveLength(maximumWrongAttempts - 1);
 		expect((await useCode(database, 'person@example.org', issued.code!)).outcome).toBe('too-many');
 	});
 
@@ -422,7 +430,7 @@ describe('creating an account', () => {
 		expect(row?.hash).toBe(chosen.hash);
 		expect(row?.hash).not.toContain('kettle');
 
-		const result = await useCode(database, 'new@example.org', issued.code!);
+		const result = await useCode(database, 'new@example.org', issued.code!, issued.identifier);
 		expect(result).toEqual({ outcome: 'accepted', email: 'new@example.org', newPassword: chosen });
 		const account = await verifiedAccount(database, 'new@example.org');
 		expect(await adoptWaitingPassword(database, account.identifier, chosen)).toBe(true);
@@ -434,7 +442,7 @@ describe('creating an account', () => {
 	it('gives the chosen password through the link in the email too', async () => {
 		const chosen = await waitingPassword('kettle river paper moon', undefined);
 		const issued = await issueCode(database, 'new@example.org', 'email', null, chosen);
-		const result = await useLink(database, issued.linkToken);
+		const result = await useLink(database, issued.linkToken, issued.identifier);
 		expect(result).toEqual({ outcome: 'accepted', email: 'new@example.org', origin: 'email', newPassword: chosen });
 	});
 
@@ -449,13 +457,36 @@ describe('creating an account', () => {
 
 	it('keeps the chosen password when a new code is sent from the confirm step', async () => {
 		const chosen = await waitingPassword('kettle river paper moon', undefined);
-		await issueCode(database, 'new@example.org', 'email', null, chosen);
-		const kept = await waitingPasswordFor(database, 'New@example.org');
+		const first = await issueCode(database, 'new@example.org', 'email', null, chosen);
+		const kept = await waitingPasswordFor(database, 'New@example.org', first.identifier);
 		expect(kept).toEqual(chosen);
 		const again = await issueCode(database, 'new@example.org', 'email', null, kept);
-		const result = await useCode(database, 'new@example.org', again.code!);
+		const result = await useCode(database, 'new@example.org', again.code!, again.identifier);
 		expect(result).toEqual({ outcome: 'accepted', email: 'new@example.org', newPassword: chosen });
-		expect(await waitingPasswordFor(database, 'other@example.org')).toBeUndefined();
+		expect(await waitingPasswordFor(database, 'other@example.org', first.identifier)).toBeUndefined();
+	});
+
+	it('gives the chosen password only in the browser where it was chosen', async () => {
+		const chosen = await waitingPassword('kettle river paper moon', undefined);
+		const byCode = await issueCode(database, 'new@example.org', 'email', null, chosen);
+		expect(await waitingPasswordFor(database, 'new@example.org', undefined)).toBeUndefined();
+		expect(await waitingPasswordFor(database, 'new@example.org', 'another-browser')).toBeUndefined();
+		expect(await useCode(database, 'new@example.org', byCode.code!)).toEqual({ outcome: 'accepted', email: 'new@example.org', passwordLeftOut: true });
+
+		const byLink = await issueCode(database, 'new@example.org', 'email', null, chosen);
+		expect(await useLink(database, byLink.linkToken, byCode.identifier)).toEqual({
+			outcome: 'accepted',
+			email: 'new@example.org',
+			origin: 'email',
+			passwordLeftOut: true
+		});
+	});
+
+	it('sends someone who confirmed in another browser to choose a password', async () => {
+		const account = await verifiedAccount(database, 'new@example.org');
+		expect(passwordPageFor(account, '/nations/navajo-nation')).toBe('/profile/password?choose=again&returnTo=%2Fnations%2Fnavajo-nation');
+		expect(passwordPageFor(account, '/sign-in/two-step?returnTo=%2Fprofile')).toBe('/sign-in/two-step?returnTo=%2Fprofile');
+		expect(passwordPageFor({ ...account, hasPassword: true }, '/profile')).toBe('/profile');
 	});
 
 	it('drops a waiting password when a plain code is asked for after it', async () => {

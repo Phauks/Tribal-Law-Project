@@ -20,7 +20,10 @@ citation:
       - 15
 original_link: https://static.case.law/us-ct-cl/46/html/0372-01.html
 retrieved: '2026-12-15'
-archives: []
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261219081620/https://static.case.law/us-ct-cl/46/html/0372-01.html
+  captured: '2026-12-19'
 history:
   status: live
   last_checked: '2026-12-15'
@@ -29,9 +32,15 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- comanche-nation
 nations_in_case:
-  checked: '2026-12-15'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: comanche-nation
+    named_as: Comanche Indians
+    role: subject
+    note: Matched by the script from the whole opinion, which names it twice; not yet checked.
   not_linked:
   - named_as: Comanche Indians
     reason: More than one of today's nations shares this name (comanche-nation, comanche-penateka-tribe); which the case concerns has not been checked.

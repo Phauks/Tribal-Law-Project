@@ -107,10 +107,17 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 203 U.S. 233 (1906). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep203/usrep203233/usrep203233.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1906-022), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- saginaw-chippewa-indian-tribe-of-michigan
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: saginaw-chippewa-indian-tribe-of-michigan
+    named_as: Chippewa Nation of Indians
+    role: subject
+    historical: true
+    note: Matched by an AI reader who read the whole case (p. 237), though which nation of today is meant is likely rather than certain. The treaty signed at Saginaw in 1819 calls the people the Chippewa Nation; the land is on the Kawkawlin River near Saginaw Bay, and the Saginaw Chippewa Indian Tribe is the nation there today.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -110,13 +110,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 316 U.S. 310 (1942). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep316/usrep316310/usrep316310.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1941-125), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [land, treaties]
+tribes:
+- the-seminole-nation-of-oklahoma
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: the-seminole-nation-of-oklahoma
+    named_as: Seminole Nation
+    role: party
+    note: Matched by an AI reader who read the whole case (p. 310). Today's Seminole Nation of Oklahoma.
   not_linked:
-  - named_as: Seminole Nation
-    reason: More than one of today's nations shares this name (calusa-seminole-nation, oklewaha-band-of-yamassee-seminole-indians, seminole-nation-of-florida, seminole-tribe-of-florida, the-seminole-nation-of-oklahoma, united-mascogo-seminole-tribe-of-texas); which the case concerns has not been checked.
+  - named_as: Creek Nation
+    reason: The land came from the Creek Nation in 1866 and 1882, but no Creek claim was at issue.
+  - named_as: Pottawatomie tribe
+    reason: The United States allotted the land just west of the Seminole line to Potawatomi people; the Nation was not a party and its title was not in question.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

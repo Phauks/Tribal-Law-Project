@@ -2,13 +2,13 @@ key: federal-register-80-3105
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Indian and Native American Programs; Native American Grantees Under
+  title: Indian and Native American Programs; Native American Grantees Under Section 302 of the Comprehensive Employment and Training Act of 1973, as Amended
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: '7321'
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 80-3105
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-02-01/pdf/FR-1980-02-01.pdf
@@ -24,8 +24,6 @@ citation:
       - 13
 original_link: https://www.govinfo.gov/content/pkg/FR-1980-02-01/pdf/FR-1980-02-01.pdf
 retrieved: '2026-12-13'
-shares_link_with:
-- federal-register-80-3464
 file:
   storage_key: federal-register/1980/80-3105.pdf
   checksum: 47863448034871f507d6764c96223c65eb3aea1095c48484c5e47a117c3663bb
@@ -38,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Indian and Native American Programs; Native American Grantees Under, 45 Fed. Reg. 7321 (Feb. 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-01, pages 103-103 of the scan), kept because it is about Indians or tribes (heading: Native American Grantees Under). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian and Native American Programs; Native American Grantees Under Section 302 of the Comprehensive Employment and Training Act of 1973, as Amended, 45 Fed. Reg. 7321 (Feb. 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-02-01, pages 103-103 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

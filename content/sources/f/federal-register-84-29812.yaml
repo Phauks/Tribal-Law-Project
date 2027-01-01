@@ -2,11 +2,13 @@ key: federal-register-84-29812
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Underground Injection Control Program: Federally-Administered Programs; Final Rule ENVIRONMENTAL PROTECTION'
+  title: 'Underground Injection Control Program: Federally-Administered Programs, 40 C.F.R. Parts 124, 144, 146 and 147'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 45290-45318
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 84-29812
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1984-11-15/pdf/FR-1984-11-15.pdf
@@ -25,7 +27,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-84-29880
 - federal-register-84-29906-again
-- federal-register-84-29952
 - federal-register-84-29977
 file:
   storage_key: federal-register/1984/84-29812.pdf
@@ -39,13 +40,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- the-osage-nation
+topics:
+- oil-and-gas
+- water-and-irrigation
+- reservations
+subjects:
+- environment
+- jurisdiction
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Underground Injection Control Program: Federally-Administered Programs; Final Rule ENVIRONMENTAL PROTECTION, 49 Fed. Reg. 45,290 (Nov. 15, 1984). Cut from the day''s issue on GovInfo (FR-1984-11-15, pages 192-220 of the scan), kept because it is about Indians or tribes (names Indians or tribes 114 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Underground Injection Control Program: Federally-Administered Programs, 40 C.F.R. Parts 124, 144, 146 and 147, 49 Fed. Reg. 45,290 (Nov. 15, 1984). Cut from the day''s issue on GovInfo (FR-1984-11-15, pages 192-220 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

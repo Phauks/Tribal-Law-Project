@@ -177,15 +177,21 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 472 U.S. 237 (1985). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep472/usrep472237/usrep472237.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1984-119), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
+subjects: [land]
 tribes:
 - pueblo-of-santa-ana
 nations_in_case:
-  checked: '2026-11-24'
+  checked: '2026-12-23'
   named:
   - nation: pueblo-of-santa-ana
     named_as: Pueblo of Santa Ana
     role: party
-    note: Matched by the script to the nation record of the same name; not yet checked.
+    note: Matched by an AI reader who read the whole case (p. 239). Plaintiff and respondent.
+  not_linked:
+  - named_as: Pueblo Indians of New Mexico
+    reason: The 1924 Act covered all the Pueblos then in New Mexico and the ruling reads that Act, but only the Pueblo of Santa Ana's easement was at issue. The other Pueblos are not named as subjects (pp. 240, 246).
+  - named_as: Pueblo of Laguna
+    reason: Mentioned only for an earlier quiet title case (p. 244, n. 17).
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

@@ -1,0 +1,62 @@
+key: federal-register-93-8494
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Endangered and Threatened Wildlife and Plants: Proposed Establishment of a Nonessential Experimental Population of Black-Footed Ferrets in North-Central Montana, 50 C.F.R. Part 17'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 2-19231
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
+  number: FR Doc. 93-8494
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-04-13/pdf/FR-1993-04-13.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 4
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-04-13/pdf/FR-1993-04-13.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1993/93-8494.pdf
+  checksum: 605a2089b037918c14eb969018edcab66ed6bcd1d48d1f10dba12ffa76e8049c
+  media_type: application/pdf
+  bytes: 14220465
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+topics:
+- hunting-and-wildlife
+- environmental-review
+- oil-and-gas
+- grazing
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Endangered and Threatened Wildlife and Plants: Proposed Establishment of a Nonessential Experimental Population of Black-Footed Ferrets in North-Central Montana, 50 C.F.R. Part 17, 58 Fed. Reg. 2 (Apr. 13, 1993). Cut from the day''s issue on GovInfo (FR-1993-04-13, pages 36-47 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-04-13 by script; not compared with the printed page

@@ -1,0 +1,63 @@
+key: federal-register-91-3566
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Serving of Official Correspondence Issued By the Royalty Management Program, 30 C.F.R. Part 243
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 5946-5950
+  author:
+  - literal: U.S. Department of the Interior, Minerals Management Service
+  number: FR Doc. 91-3566
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-02-14/pdf/FR-1991-02-14.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-02-14/pdf/FR-1991-02-14.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-3494
+- federal-register-91-3500
+- federal-register-91-3542
+- federal-register-91-3561
+- federal-register-91-3564
+- federal-register-91-3565
+file:
+  storage_key: federal-register/1991/91-3566.pdf
+  checksum: d0020167d661551f55b902fb23c40b0b316020c52727943e4c7f180fa9b39788
+  media_type: application/pdf
+  bytes: 6278278
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- oil-and-gas
+- mining
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Serving of Official Correspondence Issued By the Royalty Management Program, 30 C.F.R. Part 243, 56 Fed. Reg. 5946 (Feb. 14, 1991). Cut from the day''s issue on GovInfo (FR-1991-02-14, pages 34-38 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-02-14 by script; not compared with the printed page

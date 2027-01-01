@@ -16,6 +16,14 @@ names:
     as_of: '2026-11-21'
     note: '"also known as the Lost Tribe"'
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Sokoagon Chippewa Community of the Mole Lake Band of Chippewa Indians, Wisconsin
+    source: bia-recognized-entities-1995
+    confidence: high
+    verification: bulk-import
+    as_of: '1995-02-16'
+    locator: 60 Fed. Reg. 9253
+    note: An earlier name, printed in the federal lists from 1980 to 1995.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -427,23 +435,14 @@ governing_documents:
   note: Printed by the Office of Indian Affairs; the Library of Congress's copy is served on this site (decision
     record 0031). Found by script (Unverified).
 - kind: constitution
-  title: View the WTJA By-Laws.
-  link: http://www.wtja.org/assets/pages/WTJA%20-%20By-Laws-Amended-7-11-14.doc
-  source: sokaogon-chippewa-community-view-the-wtja-by-laws-892f4047
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: constitution
-  title: Mole Lake Constitution
+  title: Constitution and By-Laws of the Sokaogon Chippewa Community
   link: https://sokaogonchippewa.com/wp-content/uploads/2026/12/Mole-Lake-Constitution-With-Seal-compressed.pdf
   source: sokaogon-chippewa-community-mole-lake-constitution-412aa480
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (9 titles and ordinances on the nation's website)
   link: https://sokaogonchippewa.com/tribal-court/
@@ -531,21 +530,21 @@ gaming:
   compacts:
   - state: WI
     status: approved
-    approved: '1998-04-20'
+    approved: '1998-04-09'
     federal_register_citation: 63 FR 19508
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1998-04-20'
     locator: result page 47 (?page=47), row 3
-    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.04.20%20%20Sokaogon%20Chippewa%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201998.04.20%20%20Sokaogon%20Chippewa%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1998/04/20/98-10260/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Apr. 9, 1998. (source compact-wi-sokaogon-chippewa-community-1998-04-20)'
   - state: WI
     status: deemed-approved
-    approved: '2003-07-03'
     federal_register_citation: 68 FR 39964
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -555,48 +554,53 @@ gaming:
     note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Deemed Approved); list''s
       Tribe column: "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202003.07.03%20Sokaogan%20Chippewa%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2003/07/03/03-16825/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Aug. 13, 2003. (source compact-wi-sokaogon-chippewa-community-2003-07-03)'
   - state: WI
     status: approved
-    approved: '1992-02-13'
+    approved: '1992-02-06'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-02-13'
     locator: result page 47 (?page=47), row 5
-    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.02.13%20Sokaogan%20Chippewa%20Community%20Tribal%20State%20Gaming%20Compact.pdf.'
+    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201992.02.13%20Sokaogan%20Chippewa%20Community%20Tribal%20State%20Gaming%20Compact.pdf.
+      What the document shows: The Interior Department approved it on Feb. 6, 1992. (source compact-wi-sokaogon-chippewa-community-1992-02-13)'
   - state: WI
     status: approved
-    approved: '2014-06-09'
+    approved: '2014-05-27'
     federal_register_citation: 79 FR 32975
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2014-06-09'
     locator: result page 47 (?page=47), row 6
-    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202014.06.09%20Sokaogon%20Chippewa%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202014.06.09%20Sokaogon%20Chippewa%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2014/06/09/2014-13284/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 27, 2014. (source compact-wi-sokaogon-chippewa-community-2014-06-09)'
   - state: WI
     status: approved
-    approved: '2022-11-17'
+    approved: '2022-11-09'
     federal_register_citation: 87 FR 69040
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-11-17'
     locator: result page 47 (?page=47), row 7
-    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_202.11.17_sokaogon_chippewa_community_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Sokaogon Chippewa Community Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Sokaogon Chippewa Community, Wisconsin". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_202.11.17_sokaogon_chippewa_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/11/17/2022-25038/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-wisconsin.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 9, 2022. (source compact-wi-sokaogon-chippewa-community-2022-11-17)'
   - state: WI
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice a written response is due within 7 days and the parties
       meet within 10 days, and if unresolved either party may demand non-binding mediation and then binding
       arbitration before an agreed arbitrator (or a third chosen by two party-selected arbitrators), with
@@ -654,8 +658,7 @@ jurisdiction:
   verification: inferred
   as_of: '2010-07-29'
   locator: 18 U.S.C. § 1162(a) and 28 U.S.C. § 1360(a), entry "Wisconsin"
-  note: Statute is primary; nation matched to Wisconsin by office state in the BIA Tribal Leaders Directory,
-    so confidence is medium. Cited jointly with us-code-title-28-section-1360.
+  note: Statute is primary; nation matched to Wisconsin by office state in the BIA Tribal Leaders Directory, so confidence is medium. The civil provision, 28 U.S.C. § 1360, began as section 4 of the 1953 act (public-law-83-280).
 - topic: indian-child-welfare-act
   value: designated-agent-listed
   detail: Listed with a designated Tribal agent for service of notice under 25 CFR 23.12.

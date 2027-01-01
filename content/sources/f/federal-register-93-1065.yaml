@@ -2,11 +2,13 @@ key: federal-register-93-1065
 kind: federal-register-notice
 citation:
   type: legislation
-  title: REN 3141-A A Q 2 Compliance and Enforcement Procedures Under the Indian Gaming Regulatory Act
+  title: Compliance and Enforcement Procedures Under the Indian Gaming Regulatory Act, 25 C.F.R. Parts 571, 573, 575, 577
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 5833-5847
+  author:
+  - literal: National Indian Gaming Commission
   number: FR Doc. 93-1065
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1993-01-22/pdf/FR-1993-01-22.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- gaming
+- law-enforcement
+subjects:
+- gaming
+- jurisdiction
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: REN 3141-A A Q 2 Compliance and Enforcement Procedures Under the Indian Gaming Regulatory Act, 58 Fed. Reg. 5833 (Jan. 22, 1993). Cut from the day''s issue on GovInfo (FR-1993-01-22, pages 283-297 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Compliance and Enforcement Procedures Under the Indian Gaming Regulatory Act, 25 C.F.R. Parts 571, 573, 575, 577, 58 Fed. Reg. 5833 (Jan. 22, 1993). Cut from the day''s issue on GovInfo (FR-1993-01-22, pages 283-297 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

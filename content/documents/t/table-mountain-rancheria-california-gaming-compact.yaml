@@ -19,15 +19,14 @@ versions:
   status: disapproved
   dates:
     listed: '1998-10-07'
-    published: '1998-12-22'
   approval:
     authority: secretary-of-the-interior
     action: disapproved
-    source: federal-register-98-33798
-    locator: 63 Fed. Reg. 70792 (Dec. 22, 1998)
+    source: compact-ca-table-mountain-rancheria-1998-10-07
+    locator: Interior's letter of Oct. 7, 1998
   source: compact-ca-table-mountain-rancheria-1998-10-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 1998.10.07 Table Mountain Rancheria Disapproval.pdf
     sha256: c58424dbf1d864eeeafb55a99f6763bea1773b6defe13071c959620d0fbb681e
@@ -37,6 +36,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1998-12-11'
     listed: '1998-12-22'
     published: '1998-12-22'
   approval:
@@ -79,6 +79,7 @@ versions:
   supersedes:
   - 1998-original
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
   approval:
@@ -148,12 +149,12 @@ versions:
     published: '2022-06-30'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-table-mountain-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_table_mountain_rancheria_tribal_state_gaming_comapct.pdf
     sha256: ce68647654bc1d22e4e19b6d2ca1aef1cbdccadb8730135eaa72a79671a9a940
@@ -168,7 +169,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2024-extension
-  label: 2024 extension
+  label: Second extension (2024)
   event: extension
   status: superseded
   amends:
@@ -178,12 +179,12 @@ versions:
     published: '2024-07-01'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2024-14350
     locator: 89 Fed. Reg. 54496 (July 1, 2024)
   source: compact-ca-table-mountain-rancheria-2024-07-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2024.07.01_table_mountain_rancheria_tribal_state_gaming_compact.pdf
     sha256: bda290c46807bad9142b4c8a2b578bce8710df6419fb0fc93728cdab1caa9f50

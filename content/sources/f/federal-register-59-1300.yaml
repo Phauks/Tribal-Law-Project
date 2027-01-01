@@ -2,11 +2,13 @@ key: federal-register-59-1300
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 8:48 ajn.] tendent, Klamath Agency, may approve applications for loans and modifications of loans (subject to the availability of |unds) by the United States to with-
+  title: Redelegation of Authority With Respect to Credit Matters, Klamath Tribe
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '24'
   page: '1139'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 59-1300
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1959-02-13/pdf/FR-1959-02-13.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- klamath-tribes
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 8:48 ajn.] tendent, Klamath Agency, may approve applications for loans and modifications of loans (subject to the availability of |unds) by the United States to with-, 24 Fed. Reg. 1139 (Feb. 13, 1959). Cut from the day''s issue on GovInfo (FR-1959-02-13, pages 19-19 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Redelegation of Authority With Respect to Credit Matters, Klamath Tribe, 24 Fed. Reg. 1139 (Feb. 13, 1959). Cut from the day''s issue on GovInfo (FR-1959-02-13, pages 19-19 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

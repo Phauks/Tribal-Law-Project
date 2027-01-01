@@ -1,0 +1,64 @@
+key: federal-register-80-39059
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Contracts and Property Management; Federal Standards for Federally Funded Grants and Agreements, 41 C.F.R. Part 29-70
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 82826-82838
+  author:
+  - literal: U.S. Department of Labor
+  number: FR Doc. 80-39059
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 12
+      - 16
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-12-16/pdf/FR-1980-12-16.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-80-38690
+- federal-register-80-38703
+- federal-register-80-38838
+- federal-register-80-38940
+- federal-register-80-38994
+- federal-register-80-39035
+- federal-register-80-39086
+file:
+  storage_key: federal-register/1980/80-39059.pdf
+  checksum: 05f152ea1cdcc94b474ec9db7f8dcfa35f9418f70619a962531bb6d7c75a5d56
+  media_type: application/pdf
+  bytes: 3376119
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- employment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Contracts and Property Management; Federal Standards for Federally Funded Grants and Agreements, 41 C.F.R. Part 29-70, 45 Fed. Reg. 82,826 (Dec. 16, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-16, pages 178-190 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-12-16 by script; not compared with the printed page

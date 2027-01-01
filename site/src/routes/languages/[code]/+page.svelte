@@ -19,7 +19,7 @@
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, params }: PageProps = $props();
 	const columns: TableColumn[] = [
 		{ key: 'nation', header: 'Nation', isRowHeader: true, sortable: true, searchable: true, custom: true },
 		{ key: 'name', header: 'Name in the record', sortable: true, searchable: true, custom: true }
@@ -83,6 +83,7 @@
 
 <svelte:head>
 	<title>{data.title} · Languages · Tribal Law Project</title>
+	<meta name="description" content="{data.title}: its language family, its codes and the Native nations whose records name it." />
 </svelte:head>
 
 <InfoPage
@@ -96,7 +97,7 @@
 >
 	<Collapsible heading="Where to learn it" identifier="learn" count={data.programs.length}>
 		{#if data.programs.length > 0}
-			<DataTable identifier="language-programs" label="Table: where to learn it" columns={programColumns} rows={programRows} defaultSort={{ key: 'program', direction: 'ascending' }} rowName={['program', 'programs']} searchLabel="Search programs">
+			<DataTable identifier="language-programs" download="{params.code}-where-to-learn" label="Table: where to learn it" columns={programColumns} rows={programRows} defaultSort={{ key: 'program', direction: 'ascending' }} rowName={['program', 'programs']} searchLabel="Search programs">
 				{#snippet cell(row: TableRow, column: TableColumn)}
 					{@const program = programs.get(row.key)}
 					{#if column.key === 'program'}
@@ -111,7 +112,7 @@
 		{/if}
 	</Collapsible>
 	<Collapsible heading="Nations that name this language" identifier="nations-naming" count={data.count}>
-		<DataTable identifier="language-nations" label="Table: nations that name this language" {columns} {rows} defaultSort={{ key: 'nation', direction: 'ascending' }} rowName={['nation', 'nations']} searchLabel="Search nations">
+		<DataTable identifier="language-nations" download="{params.code}-nations" label="Table: nations that name this language" {columns} {rows} defaultSort={{ key: 'nation', direction: 'ascending' }} rowName={['nation', 'nations']} searchLabel="Search nations">
 			{#snippet cell(row: TableRow, column: TableColumn)}
 				{#if column.key === 'nation'}
 					<a href={row.cells.nation.href}>{row.cells.nation.text}</a>
@@ -131,7 +132,7 @@
 	<Collapsible heading="Related languages" identifier="related" count={data.related.length}>
 		{#if data.languageFamily}<p>Other languages of the <a href={data.languageFamily.href}>{data.languageFamily.name}</a> family that nations’ records name.</p>{/if}
 		{#if data.related.length > 0}
-			<DataTable identifier="related-languages" label="Table: related languages" columns={relatedColumns} rows={relatedRows} defaultSort={{ key: 'language', direction: 'ascending' }} rowName={['language', 'languages']} searchLabel="Search languages">
+			<DataTable identifier="related-languages" download="{params.code}-related-languages" label="Table: related languages" columns={relatedColumns} rows={relatedRows} defaultSort={{ key: 'language', direction: 'ascending' }} rowName={['language', 'languages']} searchLabel="Search languages">
 				{#snippet cell(row: TableRow, column: TableColumn)}
 					{#if column.key === 'language'}<a href={row.cells.language.href}>{row.cells.language.text}</a>{/if}
 				{/snippet}
@@ -145,7 +146,7 @@
 			<p class="muted">{noneIdentified.text}</p>
 		{:else}
 		<p class="muted">This site holds no copies of these works. Libraries searches WorldCat for libraries that hold each one; Glottolog opens its catalog entry.</p>
-		<DataTable identifier="language-works" label="Table: grammars and dictionaries" columns={workColumns} rows={workRows} defaultSort={{ key: 'year', direction: 'descending' }} rowName={['work', 'works']} searchLabel="Search works">
+		<DataTable identifier="language-works" download="{params.code}-grammars-and-dictionaries" label="Table: grammars and dictionaries" columns={workColumns} rows={workRows} defaultSort={{ key: 'year', direction: 'descending' }} rowName={['work', 'works']} searchLabel="Search works">
 			{#snippet cell(row: TableRow, column: TableColumn)}
 				{@const work = works.get(row.key)}
 				{#if column.key === 'work'}

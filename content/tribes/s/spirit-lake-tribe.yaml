@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Spirit Lake Tribe, North Dakota
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Devils Lake Sioux Tribe of the Devils Lake Sioux Reservation, North Dakota
+    source: bia-recognized-entities-1996
+    confidence: high
+    verification: bulk-import
+    as_of: '1996-11-13'
+    locator: 61 Fed. Reg. 58212
+    note: An earlier name, printed in the federal lists from 1980 to 1996.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)
@@ -685,69 +693,74 @@ gaming:
   compacts:
   - state: ND
     status: approved
-    approved: '2022-12-19'
+    approved: '2022-12-13'
     federal_register_citation: 87 FR 77633
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2022-12-19'
     locator: result page 21 (?page=21), row 5
-    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Spirit Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.12.19_spirit_lake_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Spirit
+      Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2022.12.19_spirit_lake_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2022/12/19/2022-27471/indian-gaming-approval-of-tribal-state-class-iii-gaming-compacts-in-the-state-of-north-dakota.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Dec. 13, 2022. (source compact-nd-spirit-lake-tribe-2022)'
   - state: ND
     status: approved
-    approved: '1993-08-18'
+    approved: '1993-08-03'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-08-18'
     locator: result page 21 (?page=21), row 6
-    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Spirit Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.08.18_spirit_lake_tribe_tribal_gaming_compact.pdf.'
+    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Spirit
+      Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.08.18_spirit_lake_tribe_tribal_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Aug. 3, 1993. (source compact-nd-spirit-lake-tribe-1993-08-18)'
   - state: ND
     status: approved
-    approved: '1992-12-30'
+    approved: '1992-12-17'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-12-30'
     locator: result page 21 (?page=21), row 7
-    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Spirit Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.12.30_spirit_lake_tribe_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Spirit
+      Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.12.30_spirit_lake_tribe_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Dec. 17, 1992. (source compact-nd-spirit-lake-tribe-1992-12-30)'
   - state: ND
     status: approved
-    approved: '2013-03-21'
+    approved: '2013-03-11'
     federal_register_citation: 78 FR 17427
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2013-03-21'
     locator: result page 21 (?page=21), row 8
-    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Spirit Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.03.21_spirit_lake_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Spirit
+      Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.03.21_spirit_lake_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2013/03/21/2013-06446/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Mar. 11, 2013. (source compact-nd-spirit-lake-tribe-2013-03-21)'
   - state: ND
     status: approved
-    approved: '1999-11-26'
+    approved: '1999-11-17'
     federal_register_citation: 64 FR 66488
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-11-26'
     locator: result page 21 (?page=21), row 9
-    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Spirit Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.11.26_spirit_lake_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Spirit Lake Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Spirit
+      Lake Tribe, North Dakota". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1999.11.26_spirit_lake_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/11/26/99-30727/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 17, 1999. (source compact-nd-spirit-lake-tribe-1999-11-26)'
   - state: ND
     status: approved
-    approved: '2022-12-19'
+    approved: '2022-12-13'
     dispute_resolution_summary: After written notice the parties meet within 30 days; if unresolved after
       90 days they must first try mediation (by an agreed mediator or under American Arbitration Association
       commercial mediation procedures in Bismarck), and once mediation fails or 180 days pass either party
@@ -808,7 +821,7 @@ jurisdiction:
   confidence: medium
   verification: read-in-full
   locator: S. Rep. 116-130, Legislative History (p. 2)
-  note: '"Not repealed" rests on absence: the Congress.gov API list of enacted laws for the 116th-119th Congresses (checked 2026-11-23; 119th list showed 144 laws) contains no repeal; govinfo BILLSTATUS for S. 2159 ends 2019-10-16 (placed on calendar) and for H.R. 3831 at 2019-08-02 (committee referral). The research did not find a 117th-119th Congress repeal bill. Verify before publishing. Also cites: statutes-at-large-60-229.'
+  note: '"Not repealed" rests on absence: the Congress.gov API list of enacted laws for the 116th-119th Congresses (checked 2026-11-23; 119th list showed 144 laws) contains no repeal; govinfo BILLSTATUS for S. 2159 ends 2019-10-16 (placed on calendar) and for H.R. 3831 at 2019-08-02 (committee referral). The research did not find a 117th-119th Congress repeal bill. Also cites: statutes-at-large-60-229.'
 jurisdiction_agreements:
 - kind: child-welfare-agreement
   other_party: North Dakota Department of Human Services
@@ -927,6 +940,58 @@ treaties:
   verification: inferred
   locator: p. 956 (Treaty with the Sioux-Sisseton and Wahpeton Bands, 1867; Kappler header "Feb. 19, 1867. | 15 Stat., 505. | Ratified April 15, | 1867. | Proclaimed May 2, | 1867.")
   note: 'The nation is one successor of the party the treaty names. Linked to the nation by Claude (AI assistant) from the treaty''s text. Checked on Nov. 23, 2026: The Oklahoma State University Tribal Treaties Database''s successor list for this treaty (no longer displayed) does not name the nation, so no second source names it; the relation rests on the treaty''s text and the history of the nation''s people. Sisseton/Wahpeton of Devils Lake to Spirit Lake Tribe. The page is the treaty''s first page as the Oklahoma State University database''s address gives it.'
+- title: Treaty with the Sioux, etc., 1825
+  signed: '1825-08-19'
+  statutes_at_large: 7 Stat. 272
+  kappler:
+    volume: 2
+    page: 250
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-etc-1825-0250
+  signatory: Sioux tribe
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 250 (Treaty with the Sioux, etc., 1825; Kappler header "Aug. 19, 1825. | 7 Stat., 272. | Proclamation. Feb. 6, 1826.")
+  note: 'An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The signature list gives the bands: Wabasha, Little Crow, Red Wing, Shakopee and Black Dog (Mdewakanton), "Wappitong" and "Supetong" (Wahpeton), "Sussitong" (Sisseton, with Sleepy Eyes) and "Wappacoota" (Wahpekute). The nations listed are the present homes of those four Dakota divisions, Fort Peck through its Sisseton and Wahpeton people; the match of band to nation is general knowledge. No person has checked the match.'
+- title: Treaty with the Sioux-Upper Yanktonai Band, 1865
+  signed: '1865-10-28'
+  statutes_at_large: 14 Stat. 743
+  kappler:
+    volume: 2
+    page: 905
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-upper-yanktonai-band-1865-0905
+  signatory: Upper Yanktonais band of Dakota or Sioux Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 905 (Treaty with the Sioux-Upper Yanktonai Band, 1865; Kappler header "Oct. 28, 1865. | 14 Stats., 743. | Ratified Mar. 5, 1866. | Proclaimed, Mar. 17, 1866.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The text names no reservation. Upper Yanktonai people settled mostly at Standing Rock, with others at Fort Peck and Spirit Lake; Crow Creek is mostly Lower Yanktonai, so that link is the weakest. No person has checked the match.
+- title: Treaty with the Sioux-Yanktonai Band, 1865
+  signed: '1865-10-20'
+  statutes_at_large: 14 Stat. 735
+  kappler:
+    volume: 2
+    page: 903
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-sioux-yanktonai-band-1865-0903
+  signatory: Yanktonai band of Dakota or Sioux Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 903 (Treaty with the Sioux-Yanktonai Band, 1865; Kappler header "Oct. 20, 1865. | 14 Stat., 735. | Ratified, Mar. 5, 1866. | Proclaimed, Mar. 17, 1866.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The text names no reservation. Yanktonai people settled at Crow Creek (mostly Lower Yanktonai), Standing Rock and Fort Peck, and some at Spirit Lake. The Senate resolution calls them the Upper Yanktonai band, but the treaty itself says Yanktonai; Two Bears and Bone Necklace are among the signers. No person has checked the match.
+- title: Treaty with the Teton, etc., Sioux, 1825
+  signed: '1825-06-22'
+  statutes_at_large: 7 Stat. 250
+  kappler:
+    volume: 2
+    page: 227
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-teton-etc-sioux-1825-0227
+  signatory: Yanctonies band
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 227 (Treaty with the Teton, etc., Sioux, 1825; Kappler header "June 22, 1825. | 7 Stat., 250. | Proclamation, Feb. 6, 1826.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Yanktonai people are today mainly at Standing Rock, Crow Creek, Fort Peck and Spirit Lake. The signature page prints only Yancton and Teton headings. No person has checked the match.
 memberships:
 - organization: Great Plains Tribal Leaders Health Board
   source: great-plains-tribal-leaders-health-board-member-tribes

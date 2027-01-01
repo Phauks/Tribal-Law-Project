@@ -2,11 +2,13 @@ key: federal-register-82-18803
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Coeur d’ Alene Tribe; For the Use of ! the Judgment Funds awarded to the Coeur d’Alene Tribe of Indians of Idaho in Dockets 523-71 and 524-71 Before the United States Court of
+  title: Coeur d'Alene Tribe; For the Use of the Judgment Funds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 30295-30296
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 82-18803
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-07-13/pdf/FR-1982-07-13.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1982-07-13/pdf/FR-1982-07-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-82-18804
-- federal-register-82-18857
 - federal-register-82-18915
 - federal-register-82-18917
 file:
@@ -41,13 +42,18 @@ jurisdictions:
 - level: federal
 tribes:
 - coeur-dalene-tribe
+topics:
+- judgment-funds
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Coeur d’ Alene Tribe; For the Use of ! the Judgment Funds awarded to the Coeur d’Alene Tribe of Indians of Idaho in Dockets 523-71 and 524-71 Before the United States Court of, 47 Fed. Reg. 30,295 (July 13, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-13, pages 75-76 of the scan), kept because it is about Indians or tribes (heading: Coeur d’ Alene Tribe; For the Use of !). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Coeur d''Alene Tribe; For the Use of the Judgment Funds, 47 Fed. Reg. 30,295 (July 13, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-13, pages 75-76 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

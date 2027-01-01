@@ -2,12 +2,13 @@ import { isHttpError, isRedirect } from '@sveltejs/kit';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SignedInPerson } from '#lib/server/people.ts';
 import { receiveMail } from '#lib/server/mail/inbound.ts';
-import { requireMail, requireMessage, requireThread } from '#lib/server/mail/inbox-access.ts';
+import { namedInThread, requireMail, requireMessage, requireThread } from '#lib/server/mail/inbox-access.ts';
 import { addInboxMember, createInbox, removeInboxMember } from '#lib/server/mail/inboxes.ts';
-import { rawMessage, testContext } from './mail-fixtures.ts';
+import { addAddressBook, addContact, rawMessage, testContext } from './mail-fixtures.ts';
 
 const bindings = vi.hoisted(() => ({}) as Record<string, unknown>);
 vi.mock('cloudflare:workers', () => ({ env: bindings, waitUntil: () => undefined }));
+vi.mock('virtual:mail-nations', () => ({ mailNations: [] }));
 
 const clock = { now: new Date('2026-11-24T17:00:00Z') };
 const encoder = new TextEncoder();
@@ -139,5 +140,33 @@ describe('requireMessage', () => {
 		expect(await requireMessage(event(rosa), messageIdentifier)).toBe(rosa);
 		await removeInboxMember(context, 'lead', 'requests', 'rosa');
 		expect(await refusal(requireMessage(event(rosa), messageIdentifier))).toBe(404);
+	});
+});
+
+describe('namedInThread, for forms on a conversation’s page', () => {
+	it('names a message only in its own conversation', async () => {
+		const first = await arrive('contact@example.org', 'One');
+		const second = await arrive('requests@example.org', 'Two');
+		expect(await namedInThread(first.threadIdentifier, 'message', first.messageIdentifier)).toBe(first.messageIdentifier);
+		expect(await namedInThread(first.threadIdentifier, 'message', second.messageIdentifier)).toBeNull();
+		expect(await namedInThread(first.threadIdentifier, 'attachment', first.messageIdentifier)).toBeNull();
+		expect(await namedInThread(first.threadIdentifier, 'message', null)).toBeNull();
+	});
+});
+
+describe('writing a new message', () => {
+	it('gives the private address book’s people only to whoever may read it', async () => {
+		const { load } = await import('../src/routes/workspace/inbox/new/+page.server.ts');
+		await addAddressBook(context.database);
+		await addContact(context.database, { identifier: 'c1', name: 'Example Office', nation: 'example-nation', email: 'office@nation.example' });
+		await addInboxMember(context, 'lead', 'requests', 'rosa');
+		const open = async (person: SignedInPerson) =>
+			(await load(event(person) as unknown as Parameters<typeof load>[0])) as { suggestions: unknown[]; writing: { mergeValues: Record<string, unknown> } };
+		const forLead = await open(lead);
+		expect(forLead.suggestions).toHaveLength(1);
+		expect(Object.keys(forLead.writing.mergeValues)).toEqual(['office@nation.example']);
+		const forRosa = await open(rosa);
+		expect(forRosa.suggestions).toEqual([]);
+		expect(forRosa.writing.mergeValues).toEqual({});
 	});
 });

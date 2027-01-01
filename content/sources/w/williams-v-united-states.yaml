@@ -109,10 +109,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 327 U.S. 711 (1946). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep327/usrep327711/usrep327711.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1945-043), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [criminal, jurisdiction]
+tribes:
+- colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: colorado-river-indian-tribes-of-the-colorado-river-indian-reservation
+    named_as: Colorado River Indian Reservation
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 713), though which nation of today is meant is likely rather than certain. The offense was committed on the Colorado River Reservation in Arizona. The opinion does not name the Tribes, who were not a party, and does not say to which nation the victim belonged.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

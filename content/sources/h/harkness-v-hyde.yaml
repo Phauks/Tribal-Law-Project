@@ -110,10 +110,16 @@ rights:
 found_in:
 - 2026-11-24-supreme-court-native-cases
 notes: 'Full citation: 98 U.S. 476 (1879). Official report scan: https://tile.loc.gov/storage-services/service/ll/usrep/usrep098/usrep098476/usrep098476.pdf. Written by scripts/caselaw/supreme_court_native_cases.py from the Supreme Court Database (case 1878-171), the Caselaw Access Project''s text of the report and the Library of Congress scan; not yet read by a person.'
-tribes: []
+subjects: [jurisdiction, treaties]
+tribes:
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
 nations_in_case:
-  checked: '2026-11-24'
-  named: []
+  checked: '2026-12-23'
+  named:
+  - nation: shoshone-bannock-tribes-of-the-fort-hall-reservation
+    named_as: Shoshonee reservation (Idaho)
+    role: subject
+    note: Matched by an AI reader who read the whole case (p. 477). The opinion does not use the name Fort Hall, but places the reservation in Oneida County, Idaho Territory, under the 1868 treaty with the Shoshonee; Utah & Northern Railway v. Fisher, 116 U.S. 28, 29-30 (1885), discusses this case as one about the Fort Hall reservation in that county. The treaty clause the Court quotes (article 2) is the one that described the Wyoming reservation of the Eastern Shoshone, which is not where the papers were served.
 review:
   status: verified
   by: scripts/caselaw/supreme_court_native_cases.py

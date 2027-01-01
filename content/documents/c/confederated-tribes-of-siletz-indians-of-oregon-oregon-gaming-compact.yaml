@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1995-03-14'
     listed: '1995-03-22'
     published: '1995-03-22'
   approval:
@@ -54,12 +55,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1996-amendment
-  label: 1996 amendment
+  label: First amendment (1996)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-01-19'
     listed: '1996-02-06'
     published: '1996-02-06'
   approval:
@@ -69,7 +71,7 @@ versions:
     locator: 61 Fed. Reg. 4477 (Feb. 6, 1996)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-1996-02-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.02.06 Confederated Tribes of Siletz Tribal
       State Gaming Compact.pdf
@@ -94,12 +96,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1996-amendment-2
-  label: 1996 amendment
+  label: Second amendment (1996)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1996-08-21'
     listed: '1996-09-04'
     published: '1996-09-04'
   approval:
@@ -109,7 +112,7 @@ versions:
     locator: 61 Fed. Reg. 46662 (Sept. 4, 1996)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-1996-09-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.09.04 Confederated Tribes of Siletz Indians
       Tribal State Gaming Compact.pdf
@@ -143,12 +146,13 @@ versions:
       between the Tribe and the State. The new Section 13(H) reserves the Tribe''s right to take advantage of federal
       changes that permit gaming without a compact.'
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Third amendment (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-02-19'
     listed: '1998-02-27'
     published: '1998-02-27'
   approval:
@@ -158,7 +162,7 @@ versions:
     locator: 63 Fed. Reg. 10035 (Feb. 27, 1998)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-1998-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.02.27 Confederated Tribes of Siletz Indians
       Tribal State Gaming Compact.pdf
@@ -184,12 +188,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1998-amendment-2
-  label: 1998 amendment
+  label: Fourth amendment (1998)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1998-05-09'
     listed: '1998-05-19'
     published: '1998-05-19'
   approval:
@@ -199,7 +204,7 @@ versions:
     locator: 63 Fed. Reg. 27585 (May 19, 1998)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-1998-05-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.05.19 Confederated Tribes of the Siletz Indians
       Tribal State Gaming Compact.pdf
@@ -223,12 +228,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Fifth amendment (1999)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1999-05-14'
     listed: '1999-06-01'
     published: '1999-06-01'
   approval:
@@ -238,7 +244,7 @@ versions:
     locator: 64 Fed. Reg. 29333 (June 1, 1999)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-1999-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.06.01 Confederated Tribes of Siletz Indians
       Tribal State Gaming Compact.pdf
@@ -270,12 +276,13 @@ versions:
       the assessment dispute route. The state assessment itself is set out in Section 10.A and B, which the excerpt
       shows only in part.'
 - id: 1999-amendment-2
-  label: 1999 amendment
+  label: Sixth amendment (1999)
   event: amendment
   status: superseded
   amends:
   - 1995-original
   dates:
+    approved: '1999-06-25'
     listed: '1999-07-07'
     published: '1999-07-07'
   approval:
@@ -285,7 +292,7 @@ versions:
     locator: 64 Fed. Reg. 36713 (July 7, 1999)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-1999-07-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.07.07 Confederated Tribes of Siletz Indians
       Tribal State Gaming Compact.pdf
@@ -323,6 +330,7 @@ versions:
   - 1999-amendment
   - 1999-amendment-2
   dates:
+    approved: '1999-10-29'
     listed: '1999-11-12'
     published: '1999-11-12'
   approval:
@@ -382,12 +390,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2000-amendment
-  label: 2000 amendment
+  label: First amendment (2000)
   event: amendment
   status: in-effect
   amends:
   - 1999-replacement
   dates:
+    approved: '2000-11-27'
     listed: '2000-12-06'
     published: '2000-12-06'
   approval:
@@ -397,7 +406,7 @@ versions:
     locator: 65 Fed. Reg. 76278 (Dec. 6, 2000)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-2000-12-06
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.12.06  Confederated Tribes of Siletz Tribal
       State Gaming Compact.pdf
@@ -421,12 +430,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Second amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 1999-replacement
   dates:
+    approved: '2008-02-28'
     listed: '2008-03-17'
     published: '2008-03-17'
   approval:
@@ -436,7 +446,7 @@ versions:
     locator: 73 Fed. Reg. 14267 (Mar. 17, 2008)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-2008-03-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2008.03.17 Confederated Tribes of Siletz Indians
       Tribal State Gaming Compact.pdf
@@ -462,12 +472,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2010-amendment
-  label: 2010 amendment
+  label: Third amendment (2010)
   event: amendment
   status: in-effect
   amends:
   - 1999-replacement
   dates:
+    approved: '2010-10-29'
     listed: '2010-11-09'
     published: '2010-11-09'
   approval:
@@ -477,7 +488,7 @@ versions:
     locator: 75 Fed. Reg. 68823 (Nov. 9, 2010)
   source: compact-or-confederated-tribes-of-siletz-indians-of-oregon-2010-11-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2010.11.09 Confederated Tribes of the Siletz Indians
       of Oregon Tribal State Gaming Compact_0.pdf

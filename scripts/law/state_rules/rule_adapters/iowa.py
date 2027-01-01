@@ -67,8 +67,8 @@ class Iowa(Rules):
     EDITION = 2026
     RETRIEVED = '2026-12-15'
     KEY_PREFIX = 'iowa-administrative-code'
-    SOURCE_NOTE = ("Text read from the Iowa Legislative Services Agency's file of the chapter in the Iowa Administrative Code of "
-                   "{date} (legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026.")
+    SOURCE_NOTE = ("Text read from the Iowa Legislative Services Agency's file of the chapter in the Iowa Administrative Code "
+                   "(legis.iowa.gov/law/administrativeRules) on Dec. 15, 2026.")
     NATION_NAMES = ('Meskwaki', 'Sac and Fox', 'Mesquakie', 'Tama Settlement', 'Omaha Tribe', 'Winnebago Tribe', 'Ho-Chunk', 'Ioway', 'Iowa Tribe',
                     'Ponca Tribe', 'Indian settlement')
     PLACE_NAMES = ('Sac County', 'Sac City', 'Winnebago County', 'Pottawattamie County', 'Pottawatomie County', 'Sioux County', 'Sioux City',
@@ -114,8 +114,6 @@ class Iowa(Rules):
     def parse(self, raw: Path) -> Iterator[Section]:
         listed = json.loads((raw / 'agencies.json').read_text())
         date = listed['date']
-        month, day, year = date.split('-')
-        self.SOURCE_NOTE = self.SOURCE_NOTE.format(date=f'{int(month)}/{int(day)}/{year}')
         seen = set()
         parent = ''
         for agency, facts in listed['agencies'].items():
