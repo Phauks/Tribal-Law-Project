@@ -1,0 +1,63 @@
+key: federal-register-47-1805
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Title 5, Administrative Personnel; Chapter I, Civil Service Commission, Revision of Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '12'
+  page: 1270-1346
+  author:
+  - literal: U.S. Civil Service Commission
+  number: FR Doc. 47-1805
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1947-02-25/pdf/FR-1947-02-25.pdf
+  issued:
+    date-parts:
+    - - 1947
+      - 2
+      - 25
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1947-02-25/pdf/FR-1947-02-25.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-47-1826
+file:
+  storage_key: federal-register/1947/47-1805.pdf
+  checksum: c98e5ec3ce227eee7d3faefd41efbb80fe78a77e7b11d590b01161855d3b7d74
+  media_type: application/pdf
+  bytes: 28309885
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- employment
+- health
+- agency-organization
+subjects:
+- government
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Title 5, Administrative Personnel; Chapter I, Civil Service Commission, Revision of Regulations, 12 Fed. Reg. 1270 (Feb. 25, 1947). Cut from the day''s issue on GovInfo (FR-1947-02-25, pages 12-88 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1947-02-25 by script; not compared with the printed page

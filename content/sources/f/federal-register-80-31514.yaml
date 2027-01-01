@@ -2,11 +2,13 @@ key: federal-register-80-31514
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'abou t w hom the record is m aintained . 6. Rou tin e Use— Priv at eRe lie fL eg isla tio n : The inform ation con tain edina FEMA system o f reco rds may bed isclo sed as a routine use to the Office'
+  title: National Defense Student Loan Program and National Direct Student Loan Program; Cancellation of Loan for Teaching Service
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 67860-68326
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 80-31514
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1980-10-14/pdf/FR-1980-10-14.pdf
@@ -34,13 +36,27 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- hopi-tribe-of-arizona
+- zuni-tribe-of-the-zuni-reservation
+- santo-domingo-pueblo
+- pueblo-of-laguna
+- pueblo-of-acoma
+- saint-regis-mohawk-tribe
+- lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+- menominee-indian-tribe-of-wisconsin
+topics:
+- education
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: abou t w hom the record is m aintained . 6. Rou tin e Use— Priv at eRe lie fL eg isla tio n : The inform ation con tain edina FEMA system o f reco rds may bed isclo sed as a routine use to the Office, 45 Fed. Reg. 67,860 (Oct. 14, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-14, pages 240-574 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Defense Student Loan Program and National Direct Student Loan Program; Cancellation of Loan for Teaching Service, 45 Fed. Reg. 67,860 (Oct. 14, 1980). Cut from the day''s issue on GovInfo (FR-1980-10-14, pages 240-574 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

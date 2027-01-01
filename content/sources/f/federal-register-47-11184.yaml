@@ -1,0 +1,62 @@
+key: federal-register-47-11184
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Adopting and Promulgating Codification and Reissuance of General Rules, Including Rules of Practice and Procedure
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '12'
+  page: 8461-8660
+  author:
+  - literal: Federal Power Commission
+  number: FR Doc. 47-11184
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1947-12-19/pdf/FR-1947-12-19.pdf
+  issued:
+    date-parts:
+    - - 1947
+      - 12
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1947-12-19/pdf/FR-1947-12-19.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1947/47-11184.pdf
+  checksum: a8721f3b690ffd7e473751b02a932e6889daf965a5d18e1d62f93dc951df543c
+  media_type: application/pdf
+  bytes: 66899927
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+topics:
+- reservations
+- land-sales-and-leases
+subjects:
+- land
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Adopting and Promulgating Codification and Reissuance of General Rules, Including Rules of Practice and Procedure, 12 Fed. Reg. 8461 (Dec. 19, 1947). Cut from the day''s issue on GovInfo (FR-1947-12-19, pages 7-206 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1947-12-19 by script; not compared with the printed page

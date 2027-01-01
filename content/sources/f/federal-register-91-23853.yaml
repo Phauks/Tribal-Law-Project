@@ -2,11 +2,13 @@ key: federal-register-91-23853
 kind: federal-register-notice
 citation:
   type: legislation
-  title: State Vocational and Applied Technology Education Programs and National Discretionary Programs o f Vocational Education; Proposed Rule 4 06 ,40 7 ,408,409,410,411,412,413
+  title: State Vocational and Applied Technology Education Programs and National Discretionary Programs of Vocational Education, 34 C.F.R. Parts 400-428
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 51445-51557
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 91-23853
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-10-11/pdf/FR-1991-10-11.pdf
@@ -37,13 +39,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+- tribal-government
+- employment
+subjects:
+- government
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: State Vocational and Applied Technology Education Programs and National Discretionary Programs o f Vocational Education; Proposed Rule 4 06 ,40 7 ,408,409,410,411,412,413, 56 Fed. Reg. 51,445 (Oct. 11, 1991). Cut from the day''s issue on GovInfo (FR-1991-10-11, pages 137-249 of the scan), kept because it is about Indians or tribes (names Indians or tribes 148 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: State Vocational and Applied Technology Education Programs and National Discretionary Programs of Vocational Education, 34 C.F.R. Parts 400-428, 56 Fed. Reg. 51,445 (Oct. 11, 1991). Cut from the day''s issue on GovInfo (FR-1991-10-11, pages 137-249 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

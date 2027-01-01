@@ -1,0 +1,77 @@
+key: federal-register-1972-page-4482
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Guide to Record Retention Requirements, 1 CFR Appendix A, Revision as of January 1, 1972
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '37'
+  page: 4482-4576
+  author:
+  - literal: Office of the Federal Register
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1972-03-03/pdf/FR-1972-03-03.pdf
+  issued:
+    date-parts:
+    - - 1972
+      - 3
+      - 3
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1972-03-03/pdf/FR-1972-03-03.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-72-3154
+file:
+  storage_key: federal-register/1972/page-4482.pdf
+  checksum: cc92a12cbfc7ee97f7b85df7174ac09430858cdc5a983b8f140119266fda0cb2
+  media_type: application/pdf
+  bytes: 24522755
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- crow-tribe-of-montana
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+- the-osage-nation
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- navajo-nation
+- zuni-tribe-of-the-zuni-reservation
+- hopi-tribe-of-arizona
+topics:
+- mining
+- oil-and-gas
+- business-and-loans
+- employment
+subjects:
+- land
+- government
+- culture
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Guide to Record Retention Requirements, 1 CFR Appendix A, Revision as of January 1, 1972, 37 Fed. Reg. 4482 (Mar. 3, 1972). Cut from the day''s issue on GovInfo (FR-1972-03-03, pages 58-152 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1972-03-03 by script; not compared with the printed page
