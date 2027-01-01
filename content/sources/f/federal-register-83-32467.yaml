@@ -2,11 +2,13 @@ key: federal-register-83-32467
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Confederated Salish and Kootenai Tribes— Boulder Creek Hydroelectric Project; Application for Commission Certification of Quaiifying Status of a Small Power Production Facility
+  title: Confederated Salish and Kootenai Tribes, Boulder Creek Hydroelectric Project; Application for Qualifying Small Power Production Facility Status
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 54682-54683
+  author:
+  - literal: Federal Energy Regulatory Commission
   number: FR Doc. 83-32467
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-12-06/pdf/FR-1983-12-06.pdf
@@ -36,13 +38,15 @@ jurisdictions:
 - level: federal
 tribes:
 - confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+topics:
+- water-and-irrigation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Confederated Salish and Kootenai Tribes— Boulder Creek Hydroelectric Project; Application for Commission Certification of Quaiifying Status of a Small Power Production Facility, 48 Fed. Reg. 54,682 (Dec. 6, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-06, pages 114-115 of the scan), kept because it is about Indians or tribes (heading: Tribes— Boulder Creek Hydroelectric). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Confederated Salish and Kootenai Tribes, Boulder Creek Hydroelectric Project; Application for Qualifying Small Power Production Facility Status, 48 Fed. Reg. 54,682 (Dec. 6, 1983). Cut from the day''s issue on GovInfo (FR-1983-12-06, pages 114-115 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

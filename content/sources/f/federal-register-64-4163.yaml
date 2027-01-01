@@ -2,7 +2,7 @@ key: federal-register-64-4163
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FORT SILL APACHE, AND KIOW A
+  title: Transfer of Land Records to Custody of Anadarko Area Office, Fort Sill Apache and Kiowa, Comanche, and Apache Reservations
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '29'
@@ -36,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- fort-sill-chiricahua-warm-springs-apache-tribe
+- kiowa-tribe
+- comanche-nation
+topics:
+- agency-organization
+subjects:
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FORT SILL APACHE, AND KIOW A, 29 Fed. Reg. 5645 (Apr. 28, 1964). Cut from the day''s issue on GovInfo (FR-1964-04-28, pages 21-21 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Transfer of Land Records to Custody of Anadarko Area Office, Fort Sill Apache and Kiowa, Comanche, and Apache Reservations, 29 Fed. Reg. 5645 (Apr. 28, 1964). Cut from the day''s issue on GovInfo (FR-1964-04-28, pages 21-21 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

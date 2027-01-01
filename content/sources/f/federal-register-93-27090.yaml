@@ -2,13 +2,13 @@ key: federal-register-93-27090
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LATE CHARGES AND COLLECTION COSTS If I fail to make an installment payment within ten days after it becomes due, the U.S. Department of Education may collect a late charge that will not exceed six cents feu each dollar of each late installment. If I default on a loan
+  title: Indian Education National Advisory Council Meeting, Notice of Open Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 58853-58854
   author:
-  - literal: U.S. Department of Education May Collect A Late Charge That Will Not
+  - literal: U.S. Department of Education, National Advisory Council on Indian Education
   number: FR Doc. 93-27090
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-11-04/pdf/FR-1993-11-04.pdf
@@ -39,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LATE CHARGES AND COLLECTION COSTS If I fail to make an installment payment within ten days after it becomes due, the U.S. Department of Education may collect a late charge that will not exceed six cents feu each dollar of each late installment. If I default on a loan, 58 Fed. Reg. 58,853 (Nov. 4, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-04, pages 129-130 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Education National Advisory Council Meeting, Notice of Open Meeting, 58 Fed. Reg. 58,853 (Nov. 4, 1993). Cut from the day''s issue on GovInfo (FR-1993-11-04, pages 129-130 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

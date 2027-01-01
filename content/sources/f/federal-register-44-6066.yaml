@@ -2,11 +2,13 @@ key: federal-register-44-6066
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 23 — Loans to Indian Cooperative Associations Sections 23.1 to 23.27, inclusive, are
+  title: Loans to Indian Cooperative Associations, 25 C.F.R. Part 23
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '9'
   page: 4570-4571
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
   number: FR Doc. 44-6066
   URL: https://www.govinfo.gov/content/pkg/FR-1944-05-02/pdf/FR-1944-05-02.pdf
   issued:
@@ -35,13 +37,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 23 — Loans to Indian Cooperative Associations Sections 23.1 to 23.27, inclusive, are, 9 Fed. Reg. 4570 (May 2, 1944). Cut from the day''s issue on GovInfo (FR-1944-05-02, pages 8-9 of the scan), kept because it is about Indians or tribes (heading: under the title “Loans to Indian Coopera­). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Loans to Indian Cooperative Associations, 25 C.F.R. Part 23, 9 Fed. Reg. 4570 (May 2, 1944). Cut from the day''s issue on GovInfo (FR-1944-05-02, pages 8-9 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

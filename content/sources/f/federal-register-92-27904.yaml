@@ -2,7 +2,7 @@ key: federal-register-92-27904
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Intent to Prepare an Environmental Impact Statement for the Livestock Grazing and Prairie Dog Management Programs for the Cheyenne River and Rosebud Sioux Indian Reservations, SD
+  title: Notice of Intent to Prepare an Environmental Impact Statement for the Livestock Grazing and Prairie Dog Management Programs for the Cheyenne River and Rosebud Sioux Indian Reservations, South Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
@@ -43,13 +43,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+- rosebud-sioux-tribe-of-the-rosebud-indian-reservation
+topics:
+- grazing
+- environmental-review
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Intent to Prepare an Environmental Impact Statement for the Livestock Grazing and Prairie Dog Management Programs for the Cheyenne River and Rosebud Sioux Indian Reservations, SD, 57 Fed. Reg. 54,465 (Nov. 18, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-18, pages 189-193 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Notice of Intent to Prepare an Environmental Impact Statement for the Livestock Grazing and Prairie Dog Management Programs for the Cheyenne River and Rosebud Sioux Indian Reservations, South Dakota, 57 Fed. Reg. 54,465 (Nov. 18, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-18, pages 189-193 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

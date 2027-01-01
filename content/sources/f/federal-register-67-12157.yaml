@@ -2,11 +2,13 @@ key: federal-register-67-12157
 kind: federal-register-notice
 citation:
   type: legislation
-  title: SOUTH DAKOTA Restoration of Lands to Ownership of Cheyenne River Sioux Tribe of Indians
+  title: Restoration of Lands to Ownership of Cheyenne River Sioux Tribe of Indians, South Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '32'
   page: '14276'
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 67-12157
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1967-10-14/pdf/FR-1967-10-14.pdf
@@ -36,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - cheyenne-river-sioux-tribe-of-the-cheyenne-river-reservation
+topics:
+- reservations
+- land-withdrawals
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: SOUTH DAKOTA Restoration of Lands to Ownership of Cheyenne River Sioux Tribe of Indians, 32 Fed. Reg. 14,276 (Oct. 14, 1967). Cut from the day''s issue on GovInfo (FR-1967-10-14, pages 16-16 of the scan), kept because it is about Indians or tribes (heading: of Cheyenne River Sioux Tribe of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Restoration of Lands to Ownership of Cheyenne River Sioux Tribe of Indians, South Dakota, 32 Fed. Reg. 14,276 (Oct. 14, 1967). Cut from the day''s issue on GovInfo (FR-1967-10-14, pages 16-16 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

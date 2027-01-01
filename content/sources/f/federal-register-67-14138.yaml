@@ -2,11 +2,13 @@ key: federal-register-67-14138
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Bernardino meridian, city of Palm with respect to the petition filed by the
+  title: Delegation of Authority to Dedicate Certain Streets, Alleys, and Strips of Land on the Agua Caliente Indian Reservation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '32'
   page: '17443'
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 67-14138
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1967-12-05/pdf/FR-1967-12-05.pdf
@@ -34,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+topics:
+- roads-and-rights-of-way
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Bernardino meridian, city of Palm with respect to the petition filed by the, 32 Fed. Reg. 17,443 (Dec. 5, 1967). Cut from the day''s issue on GovInfo (FR-1967-12-05, pages 27-27 of the scan), kept because it is about Indians or tribes (heading: of Mission Indians and within 1 year the Hearing Clerk, U.S. Department of). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority to Dedicate Certain Streets, Alleys, and Strips of Land on the Agua Caliente Indian Reservation, 32 Fed. Reg. 17,443 (Dec. 5, 1967). Cut from the day''s issue on GovInfo (FR-1967-12-05, pages 27-27 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

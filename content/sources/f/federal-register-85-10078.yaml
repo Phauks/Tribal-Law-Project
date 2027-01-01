@@ -2,11 +2,13 @@ key: federal-register-85-10078
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'SEC U R ITIES AN D EXCHANGE COMM ISSION PREVIOUS AN NOUN CEM EN T: (50 FR 15275'
+  title: Grant Programs for Schools and Hospitals and for Buildings Owned by Units of Local Government and Public Care Institutions, 10 CFR Part 455
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 18346-18368
+  author:
+  - literal: U.S. Department of Energy, Conservation and Renewable Energy Office
   number: FR Doc. 85-10078
   URL: https://www.govinfo.gov/content/pkg/FR-1985-04-30/pdf/FR-1985-04-30.pdf
   issued:
@@ -37,13 +39,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: SEC U R ITIES AN D EXCHANGE COMM ISSION PREVIOUS AN NOUN CEM EN T: (50 FR 15275, 50 Fed. Reg. 18,346 (Apr. 30, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-30, pages 136-158 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Grant Programs for Schools and Hospitals and for Buildings Owned by Units of Local Government and Public Care Institutions, 10 CFR Part 455, 50 Fed. Reg. 18,346 (Apr. 30, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-30, pages 136-158 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

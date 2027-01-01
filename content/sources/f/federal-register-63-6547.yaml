@@ -2,13 +2,13 @@ key: federal-register-63-6547
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 8:48 atn .] Office of the Secretary SAN CARLOS INDIAN RESERVATION, A RIZO N A Order for Restoration of Mineral, Oil
+  title: Order for Restoration of Mineral, Oil and Gas Resources in Certain Lands, San Carlos Indian Reservation, Arizona
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '28'
   page: 6407-6408
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 63-6547
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1963-06-21/pdf/FR-1963-06-21.pdf
@@ -39,13 +39,18 @@ jurisdictions:
 tribes:
 - san-carlos-apache-tribe-of-the-san-carlos-reservation
 - apache-tribe-of-oklahoma
+topics:
+- oil-and-gas
+- mining
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 8:48 atn .] Office of the Secretary SAN CARLOS INDIAN RESERVATION, A RIZO N A Order for Restoration of Mineral, Oil, 28 Fed. Reg. 6407 (June 21, 1963). Cut from the day''s issue on GovInfo (FR-1963-06-21, pages 19-20 of the scan), kept because it is about Indians or tribes (heading: SAN CARLOS INDIAN RESERVATION,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Order for Restoration of Mineral, Oil and Gas Resources in Certain Lands, San Carlos Indian Reservation, Arizona, 28 Fed. Reg. 6407 (June 21, 1963). Cut from the day''s issue on GovInfo (FR-1963-06-21, pages 19-20 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-81-19135
 kind: federal-register-notice
 citation:
   type: legislation
-  title: GENERAL SERVICES ADMINISTRATION Subcontracting Report Forms, Standard Forms 294 and 295
+  title: Motor Carriers of Property; Minimum Amounts of Bodily Injury and Property Damage Liability Insurance, 49 C.F.R. Parts 1003 and 1043
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 33270-33278
+  author:
+  - literal: Interstate Commerce Commission
   number: FR Doc. 81-19135
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1981-06-29/pdf/FR-1981-06-29.pdf
@@ -42,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: GENERAL SERVICES ADMINISTRATION Subcontracting Report Forms, Standard Forms 294 and 295, 46 Fed. Reg. 33,270 (June 29, 1981). Cut from the day''s issue on GovInfo (FR-1981-06-29, pages 62-70 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Motor Carriers of Property; Minimum Amounts of Bodily Injury and Property Damage Liability Insurance, 49 C.F.R. Parts 1003 and 1043, 46 Fed. Reg. 33,270 (June 29, 1981). Cut from the day''s issue on GovInfo (FR-1981-06-29, pages 62-70 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

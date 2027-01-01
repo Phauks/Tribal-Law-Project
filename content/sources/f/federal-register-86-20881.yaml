@@ -2,10 +2,12 @@ key: federal-register-86-20881
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 182 / Friday, Sep tem b er 19, 1988 7 Sunshine ActM eetin a s 33341-33345
+  title: List of Lands Affected by White Earth Reservation Land Settlement Act of 1985; Notice
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 86-20881
   URL: https://www.govinfo.gov/content/pkg/FR-1986-09-19/pdf/FR-1986-09-19.pdf
   issued:
@@ -35,13 +37,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- white-earth-band
+topics:
+- allotment
+- claims
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 182 / Friday, Sep tem b er 19, 1988 7 Sunshine ActM eetin a s 33341-33345, 51 Fed. Reg. (Sept. 19, 1986). Cut from the day''s issue on GovInfo (FR-1986-09-19, pages 117-181 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: List of Lands Affected by White Earth Reservation Land Settlement Act of 1985; Notice, 51 Fed. Reg. (Sept. 19, 1986). Cut from the day''s issue on GovInfo (FR-1986-09-19, pages 117-181 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

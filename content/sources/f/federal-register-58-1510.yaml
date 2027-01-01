@@ -2,11 +2,13 @@ key: federal-register-58-1510
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Part 13— Digest of Cease and D e sist Orders „ WARSON PRODUCTS CORP. ET AL
+  title: Operation and Maintenance Charges, Colorado River Indian Irrigation Project, Arizona, 25 C.F.R. Part 221
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '23'
   page: 1254-1256
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 58-1510
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1958-02-28/pdf/FR-1958-02-28.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Part 13— Digest of Cease and D e sist Orders „ WARSON PRODUCTS CORP. ET AL, 23 Fed. Reg. 1254 (Feb. 28, 1958). Cut from the day''s issue on GovInfo (FR-1958-02-28, pages 16-18 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Operation and Maintenance Charges, Colorado River Indian Irrigation Project, Arizona, 25 C.F.R. Part 221, 23 Fed. Reg. 1254 (Feb. 28, 1958). Cut from the day''s issue on GovInfo (FR-1958-02-28, pages 16-18 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

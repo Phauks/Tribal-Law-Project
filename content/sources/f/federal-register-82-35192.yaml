@@ -2,11 +2,13 @@ key: federal-register-82-35192
 kind: federal-register-notice
 citation:
   type: legislation
-  title: NAVAJO AND HOP! INDIAN RELOCATION COMMISSION Commission Operations and Relocation Procedures; Discretionary Funds; Revision of Regulations
+  title: Commission Operations and Relocation Procedures; Discretionary Funds; Revision of Regulations, 25 C.F.R. Part 700
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 57915-57919
+  author:
+  - literal: Navajo and Hopi Indian Relocation Commission
   number: FR Doc. 82-35192
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-12-29/pdf/FR-1982-12-29.pdf
@@ -36,13 +38,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- hopi-tribe-of-arizona
+topics:
+- appropriations-and-grants
+- employment
+- business-and-loans
+- housing
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NAVAJO AND HOP! INDIAN RELOCATION COMMISSION Commission Operations and Relocation Procedures; Discretionary Funds; Revision of Regulations, 47 Fed. Reg. 57,915 (Dec. 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-12-29, pages 17-21 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (25cfr). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Commission Operations and Relocation Procedures; Discretionary Funds; Revision of Regulations, 25 C.F.R. Part 700, 47 Fed. Reg. 57,915 (Dec. 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-12-29, pages 17-21 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

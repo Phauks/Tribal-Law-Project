@@ -2,11 +2,13 @@ key: federal-register-92-27758
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'FUN 2577-AB00 Financial Standards for Housing Authority-Owned Insurance Entitles AQENCY: Office of the Assistant Secretary for Public and Indian Housing'
+  title: Financial Standards for Housing Authority-Owned Insurance Entities, 24 C.F.R. Parts 905 and 965
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 54196-54202
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 92-27758
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1992-11-17/pdf/FR-1992-11-17.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FUN 2577-AB00 Financial Standards for Housing Authority-Owned Insurance Entitles AQENCY: Office of the Assistant Secretary for Public and Indian Housing, 57 Fed. Reg. 54,196 (Nov. 17, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-17, pages 40-46 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Financial Standards for Housing Authority-Owned Insurance Entities, 24 C.F.R. Parts 905 and 965, 57 Fed. Reg. 54,196 (Nov. 17, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-17, pages 40-46 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

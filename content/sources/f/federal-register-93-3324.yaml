@@ -2,11 +2,13 @@ key: federal-register-93-3324
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Clean Water Act; Section 404 Tribal Regulations; Rule ENVIRONMENTAL PROTECTION
+  title: Determination of Areas of Undue Concentration of Poverty-Level Population, and Conforming Amendments; Notice of Withdrawal of Interim Rule
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 8169-8186
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
   number: FR Doc. 93-3324
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1993-02-11/pdf/FR-1993-02-11.pdf
@@ -40,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Clean Water Act; Section 404 Tribal Regulations; Rule ENVIRONMENTAL PROTECTION, 58 Fed. Reg. 8169 (Feb. 11, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-11, pages 227-244 of the scan), kept because it is about Indians or tribes (heading: Clean Water Act; Section 404 Tribal). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Determination of Areas of Undue Concentration of Poverty-Level Population, and Conforming Amendments; Notice of Withdrawal of Interim Rule, 58 Fed. Reg. 8169 (Feb. 11, 1993). Cut from the day''s issue on GovInfo (FR-1993-02-11, pages 227-244 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

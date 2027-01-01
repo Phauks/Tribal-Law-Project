@@ -2,11 +2,13 @@ key: federal-register-92-16188
 kind: federal-register-notice
 citation:
   type: legislation
-  title: iS tEF ** ge______ of Nfti • l*LA * * '* * « “ / July 109 1992
+  title: Indian Gaming; Notice of Approved Tribal-State Compact
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 30850-30852
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 92-16188
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-07-10/pdf/FR-1992-07-10.pdf
@@ -38,13 +40,17 @@ jurisdictions:
 - level: federal
 tribes:
 - ute-mountain-ute-tribe
+topics:
+- gaming
+subjects:
+- gaming
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: iS tEF ** ge______ of Nfti • l*LA * * ''* * « “ / July 109 1992, 57 Fed. Reg. 30,850 (July 10, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-10, pages 226-228 of the scan), kept because it is about Indians or tribes (heading: Indian Gaming; Notice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Gaming; Notice of Approved Tribal-State Compact, 57 Fed. Reg. 30,850 (July 10, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-10, pages 226-228 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

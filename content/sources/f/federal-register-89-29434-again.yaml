@@ -2,13 +2,13 @@ key: federal-register-89-29434-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Surface Coal Mining and Reclamation Operations; Exemption for Coal Extraction Incidental to the Extraction of Other Minerals; Final Rule Office of Surface Mining Reclamation
+  title: Surface Coal Mining and Reclamation Operations; Exemption for Coal Extraction Incidental to the Extraction of Other Minerals, 30 C.F.R. Part 702
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '54'
   page: 52089-52123
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
   number: FR Doc. 89-29434
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1989-12-20/pdf/FR-1989-12-20.pdf
@@ -40,13 +40,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+subjects:
+- land
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Surface Coal Mining and Reclamation Operations; Exemption for Coal Extraction Incidental to the Extraction of Other Minerals; Final Rule Office of Surface Mining Reclamation, 54 Fed. Reg. 52,089 (Dec. 20, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-20, pages 89-123 of the scan), kept because it is about Indians or tribes (names Indians or tribes 16 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Surface Coal Mining and Reclamation Operations; Exemption for Coal Extraction Incidental to the Extraction of Other Minerals, 30 C.F.R. Part 702, 54 Fed. Reg. 52,089 (Dec. 20, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-20, pages 89-123 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-72-15784
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ALASKA Amendment of Public Land Order No. 5171, and Public Land Order No. 5179, a$ Amended by Public Land Order No. 5192
+  title: Public Land Order 5253, Amendment of Public Land Orders 5171 and 5179, Alaska
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: '18914'
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 72-15784
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1972-09-16/pdf/FR-1972-09-16.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- native-village-of-kotzebue
+topics:
+- land-withdrawals
+- alaska-native-corporations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ALASKA Amendment of Public Land Order No. 5171, and Public Land Order No. 5179, a$ Amended by Public Land Order No. 5192, 37 Fed. Reg. 18,914 (Sept. 16, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-16, pages 32-32 of the scan), kept because it is about Indians or tribes (heading: the Alaska Native Claims Settlement Act). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Land Order 5253, Amendment of Public Land Orders 5171 and 5179, Alaska, 37 Fed. Reg. 18,914 (Sept. 16, 1972). Cut from the day''s issue on GovInfo (FR-1972-09-16, pages 32-32 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

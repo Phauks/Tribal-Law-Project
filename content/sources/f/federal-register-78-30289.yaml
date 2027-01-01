@@ -2,7 +2,7 @@ key: federal-register-78-30289
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 11— LAW AND ORDER O N INDIAN RESERVATIONS Listing of Courts of Indian Offenses
+  title: Listing of Courts of Indian Offenses, 25 C.F.R. Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
@@ -36,13 +36,48 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- flandreau-santee-sioux-tribe-of-south-dakota
+- yankton-sioux-tribe-of-south-dakota
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- menominee-indian-tribe-of-wisconsin
+- saginaw-chippewa-indian-tribe-of-michigan
+- sault-ste-marie-tribe-of-chippewa-indians
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma
+- cocopah-tribe-of-arizona
+- fort-mojave-indian-tribe
+- kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation
+- yavapai-prescott-indian-tribe
+- paiute-shoshone-tribe-of-the-fallon-reservation-and-colony
+- lovelock-paiute-tribe-of-the-lovelock-indian-colony
+- reno-sparks-indian-colony
+- te-moak-tribe-of-western-shoshone-indians-of-nevada
+- walker-river-paiute-tribe-of-the-walker-river-reservation
+- washoe-tribe-of-nevada-and-california
+- winnemucca-indian-colony-of-nevada
+- yomba-shoshone-tribe-of-the-yomba-reservation
+- kootenai-tribe-of-idaho
+- shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation
+- hopi-tribe-of-arizona
+- hoopa-valley-tribe
+- coeur-dalene-tribe
+- navajo-nation
+topics:
+- courts
+- law-enforcement
+subjects:
+- tribal-courts
+- criminal
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 11— LAW AND ORDER O N INDIAN RESERVATIONS Listing of Courts of Indian Offenses, 43 Fed. Reg. 49,981 (Oct. 26, 1978). Cut from the day''s issue on GovInfo (FR-1978-10-26, pages 23-24 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Listing of Courts of Indian Offenses, 25 C.F.R. Part 11, 43 Fed. Reg. 49,981 (Oct. 26, 1978). Cut from the day''s issue on GovInfo (FR-1978-10-26, pages 23-24 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

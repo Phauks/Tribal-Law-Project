@@ -2,11 +2,13 @@ key: federal-register-67-13459
 kind: federal-register-notice
 citation:
   type: legislation
-  title: public inspection at the above address
+  title: Redelegations of Authority, Assistant Area Directors et al., Albuquerque Area
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '32'
   page: 15763-15765
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 67-13459
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1967-11-16/pdf/FR-1967-11-16.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+- land-sales-and-leases
+- oil-and-gas
+- grazing
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: public inspection at the above address, 32 Fed. Reg. 15,763 (Nov. 16, 1967). Cut from the day''s issue on GovInfo (FR-1967-11-16, pages 21-23 of the scan), kept because it is about Indians or tribes (names Indians or tribes 34 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Redelegations of Authority, Assistant Area Directors et al., Albuquerque Area, 32 Fed. Reg. 15,763 (Nov. 16, 1967). Cut from the day''s issue on GovInfo (FR-1967-11-16, pages 21-23 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

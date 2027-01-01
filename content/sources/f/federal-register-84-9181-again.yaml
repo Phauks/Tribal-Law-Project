@@ -2,11 +2,13 @@ key: federal-register-84-9181-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Current and Projected Rulemakings 79. FOOD DISTRIBUTION PROGRAM Legal Authority: 7 USC 61 2c; 15 USC 713c; 42 USC 1755; 42 USC 1758; 7 USC 1431 and Note; 22 USC 1922; 7 USC 1859; 7'
+  title: Food and Nutrition Service Agenda of Current and Projected Rulemakings
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '49'
   page: 15726-15733
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
   number: FR Doc. 84-9181
   URL: https://www.govinfo.gov/content/pkg/FR-1984-04-19/pdf/FR-1984-04-19.pdf
   issued:
@@ -33,13 +35,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Current and Projected Rulemakings 79. FOOD DISTRIBUTION PROGRAM Legal Authority: 7 USC 61 2c; 15 USC 713c; 42 USC 1755; 42 USC 1758; 7 USC 1431 and Note; 22 USC 1922; 7 USC 1859; 7, 49 Fed. Reg. 15,726 (Apr. 19, 1984). Cut from the day''s issue on GovInfo (FR-1984-04-19, pages 152-159 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Food and Nutrition Service Agenda of Current and Projected Rulemakings, 49 Fed. Reg. 15,726 (Apr. 19, 1984). Cut from the day''s issue on GovInfo (FR-1984-04-19, pages 152-159 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

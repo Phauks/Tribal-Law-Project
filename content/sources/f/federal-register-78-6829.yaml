@@ -2,11 +2,13 @@ key: federal-register-78-6829
 kind: federal-register-notice
 citation:
   type: legislation
-  title: NTL-1 AND NTL-1A ONSHORE FEDERAL AND INDIAN OIL AND G AS LEASES Request for Comments
+  title: NTL-1 and NTL-1A Onshore Federal and Indian Oil and Gas Leases; Request for Comments
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: '10982'
+  author:
+  - literal: U.S. Department of the Interior, Geological Survey
   number: FR Doc. 78-6829
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-03-16/pdf/FR-1978-03-16.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- oil-and-gas
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NTL-1 AND NTL-1A ONSHORE FEDERAL AND INDIAN OIL AND G AS LEASES Request for Comments, 43 Fed. Reg. 10,982 (Mar. 16, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-16, pages 94-94 of the scan), kept because it is about Indians or tribes (heading: INDIAN OIL AND G AS LEASES). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: NTL-1 and NTL-1A Onshore Federal and Indian Oil and Gas Leases; Request for Comments, 43 Fed. Reg. 10,982 (Mar. 16, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-16, pages 94-94 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

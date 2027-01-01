@@ -2,11 +2,13 @@ key: federal-register-55-256
 kind: federal-register-notice
 citation:
   type: legislation
-  title: RULE MAKING Indian Irrigation Project, Arizona, by increasing the basic water charges from $3.50 per acre per annum. The revised sections will read as follows
+  title: Increase of Basic Water Charges, Salt River Indian Irrigation Project, Arizona
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '20'
   page: '301'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 55-256
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1955-01-13/pdf/FR-1955-01-13.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: RULE MAKING Indian Irrigation Project, Arizona, by increasing the basic water charges from $3.50 per acre per annum. The revised sections will read as follows, 20 Fed. Reg. 301 (Jan. 13, 1955). Cut from the day''s issue on GovInfo (FR-1955-01-13, pages 13-13 of the scan), kept because it is about Indians or tribes (heading: Indian Irrigation Project, Arizona, by). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Increase of Basic Water Charges, Salt River Indian Irrigation Project, Arizona, 20 Fed. Reg. 301 (Jan. 13, 1955). Cut from the day''s issue on GovInfo (FR-1955-01-13, pages 13-13 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

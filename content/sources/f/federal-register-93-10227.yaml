@@ -2,13 +2,13 @@ key: federal-register-93-10227
 kind: federal-register-notice
 citation:
   type: legislation
-  title: intergovernmental review is not (1) Received on or before the deadline applicable to this program. with hand carried applications received Indian Health Service by c.o.b. 5 p.m.; or (2) postmarked on or
+  title: Tribal Demonstration Projects for Mental Health Services for American Indians/Alaska Natives
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 26332-26334
   author:
-  - literal: Indian Health Service
+  - literal: U.S. Department of Health and Human Services, Public Health Service, Indian Health Service
   number: FR Doc. 93-10227
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-05-03/pdf/FR-1993-05-03.pdf
@@ -40,13 +40,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: intergovernmental review is not (1) Received on or before the deadline applicable to this program. with hand carried applications received Indian Health Service by c.o.b. 5 p.m.; or (2) postmarked on or, 58 Fed. Reg. 26,332 (May 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-03, pages 118-120 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (indianhealthservice). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Tribal Demonstration Projects for Mental Health Services for American Indians/Alaska Natives, 58 Fed. Reg. 26,332 (May 3, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-03, pages 118-120 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

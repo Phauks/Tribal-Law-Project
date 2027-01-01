@@ -2,11 +2,13 @@ key: federal-register-78-12309
 kind: federal-register-notice
 citation:
   type: legislation
-  title: EDUCATION , AND WELFARE Office of the Secretary
+  title: Comments on Collection of Information and Data Acquisition Activity
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 19453-19460
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of the Secretary
   number: FR Doc. 78-12309
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1978-05-05/pdf/FR-1978-05-05.pdf
@@ -34,13 +36,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- information-collection
+- education
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: EDUCATION , AND WELFARE Office of the Secretary, 43 Fed. Reg. 19,453 (May 5, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-05, pages 129-136 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Comments on Collection of Information and Data Acquisition Activity, 43 Fed. Reg. 19,453 (May 5, 1978). Cut from the day''s issue on GovInfo (FR-1978-05-05, pages 129-136 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-73-2289
 kind: federal-register-notice
 citation:
   type: legislation
-  title: pertain to Federal and State Services
+  title: Maine State Advisory Committee, Notice of Open Meeting, Federal and State Services to Maine Indians
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: '3349'
+  author:
+  - literal: U.S. Commission on Civil Rights
   number: FR Doc. 73-2289
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1973-02-05/pdf/FR-1973-02-05.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- voting-and-civil-rights
+- meetings
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: pertain to Federal and State Services, 38 Fed. Reg. 3349 (Feb. 5, 1973). Cut from the day''s issue on GovInfo (FR-1973-02-05, pages 63-63 of the scan), kept because it is about Indians or tribes (heading: Notice is hereby given, pursuant to the to Maine Indians; to appraise denials). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Maine State Advisory Committee, Notice of Open Meeting, Federal and State Services to Maine Indians, 38 Fed. Reg. 3349 (Feb. 5, 1973). Cut from the day''s issue on GovInfo (FR-1973-02-05, pages 63-63 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

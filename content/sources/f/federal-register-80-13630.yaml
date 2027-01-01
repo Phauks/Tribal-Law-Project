@@ -2,11 +2,13 @@ key: federal-register-80-13630
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmos phe ric Admin istratio nCom me rcial and Re cre atio nal Salmo nF ish e rie sO ff the Coasts ofW ash in gto n , Oregon , an dC alifo rnia
+  title: Commercial and Recreational Salmon Fisheries Off the Coasts of Washington, Oregon, and California, 50 CFR Part 661
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 29247-9
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
   number: FR Doc. 80-13630
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-05-01/pdf/FR-1980-05-01.pdf
@@ -34,13 +36,22 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- makah-indian-tribe-of-the-makah-indian-reservation
+- quileute-tribe-of-the-quileute-reservation
+- hoh-indian-tribe
+- quinault-indian-nation
+topics:
+- fisheries
+subjects:
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmos phe ric Admin istratio nCom me rcial and Re cre atio nal Salmo nF ish e rie sO ff the Coasts ofW ash in gto n , Oregon , an dC alifo rnia, 45 Fed. Reg. 29,247 (May 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-01, pages 227-242 of the scan), kept because it is about Indians or tribes (names Indians or tribes 36 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Commercial and Recreational Salmon Fisheries Off the Coasts of Washington, Oregon, and California, 50 CFR Part 661, 45 Fed. Reg. 29,247 (May 1, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-01, pages 227-242 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

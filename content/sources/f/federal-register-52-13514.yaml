@@ -2,7 +2,7 @@ key: federal-register-52-13514
 kind: federal-register-notice
 citation:
   type: legislation
-  title: '* Filed as part of the original document. Maintenance Part 110— Fort Pe ckI ndian I rbigatiob Project , Montana Sec'
+  title: Fort Peck Indian Irrigation Project, Montana, 25 C.F.R. Part 110
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '17'
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: * Filed as part of the original document. Maintenance Part 110— Fort Pe ckI ndian I rbigatiob Project , Montana Sec, 17 Fed. Reg. 11,716 (Dec. 24, 1952). Cut from the day''s issue on GovInfo (FR-1952-12-24, pages 8-10 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Fort Peck Indian Irrigation Project, Montana, 25 C.F.R. Part 110, 17 Fed. Reg. 11,716 (Dec. 24, 1952). Cut from the day''s issue on GovInfo (FR-1952-12-24, pages 8-10 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

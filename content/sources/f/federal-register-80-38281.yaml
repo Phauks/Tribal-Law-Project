@@ -2,7 +2,7 @@ key: federal-register-80-38281
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Child Custody Proceedings; Receipt of Petition for Reassumption of Jurisdiction; Lac Courte Oreilles Band of Lake Superior Chippewa Indians, Hayward, Wis
+  title: Child Custody Proceedings; Petition for Reassumption of Jurisdiction, Lac Courte Oreilles Band
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
@@ -40,13 +40,19 @@ jurisdictions:
 - level: federal
 tribes:
 - lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+topics:
+- child-welfare
+- courts
+subjects:
+- family
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Child Custody Proceedings; Receipt of Petition for Reassumption of Jurisdiction; Lac Courte Oreilles Band of Lake Superior Chippewa Indians, Hayward, Wis, 45 Fed. Reg. 81,264 (Dec. 10, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-10, pages 74-74 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Child Custody Proceedings; Petition for Reassumption of Jurisdiction, Lac Courte Oreilles Band, 45 Fed. Reg. 81,264 (Dec. 10, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-10, pages 74-74 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

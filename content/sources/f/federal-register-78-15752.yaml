@@ -2,13 +2,13 @@ key: federal-register-78-15752
 kind: federal-register-notice
 citation:
   type: legislation
-  title: donation of feed grain owned by the Commodity Credit Corporation to live­ Agenda and Open Meeting stock producers who are determined Notice is hereby given, pursuant to by the Bureau of Indian Affairs, De­ [6335-01]
+  title: Feed Grain Donations for the Hopi Indian Tribe in Arizona
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: '24721'
   author:
-  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  - literal: U.S. Department of Agriculture, Office of the Secretary
   number: FR Doc. 78-15752
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-06-07/pdf/FR-1978-06-07.pdf
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- hopi-tribe-of-arizona
+topics:
+- grazing
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: donation of feed grain owned by the Commodity Credit Corporation to live­ Agenda and Open Meeting stock producers who are determined Notice is hereby given, pursuant to by the Bureau of Indian Affairs, De­ [6335-01], 43 Fed. Reg. 24,721 (June 7, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-07, pages 75-75 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Hopi Indian Tribe in Arizona, 43 Fed. Reg. 24,721 (June 7, 1978). Cut from the day''s issue on GovInfo (FR-1978-06-07, pages 75-75 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

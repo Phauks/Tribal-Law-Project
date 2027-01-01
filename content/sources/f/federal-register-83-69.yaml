@@ -2,11 +2,13 @@ key: federal-register-83-69
 kind: federal-register-notice
 citation:
   type: legislation
-  title: ADMINISTRATION FOR Grantee All Indian Pueblo Council..................................... White Earth Reservation Business Committee................................ Ute Mountain Ute Tribe
+  title: Administration for Native Americans Grantee List
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: '336'
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Native Americans
   number: FR Doc. 83-69
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-01-04/pdf/FR-1983-01-04.pdf
@@ -42,17 +44,28 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- saginaw-chippewa-indian-tribe-of-michigan
 - ute-mountain-ute-tribe
-- miccosukee-tribe-of-indians
+- blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana
 - pueblo-of-laguna
+- leech-lake-band
+- oneida-indian-nation
+- oneida-nation
+- miccosukee-tribe-of-indians
+- hoopa-valley-tribe
+- fort-mcdermitt-paiute-and-shoshone-tribes-of-the-fort-mcdermitt-indian-reservation
+- eastern-band-of-cherokee-indians
+- saginaw-chippewa-indian-tribe-of-michigan
+- the-muscogee-nation
+- port-gamble-sklallam-tribe
+topics:
+- appropriations-and-grants
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ADMINISTRATION FOR Grantee All Indian Pueblo Council..................................... White Earth Reservation Business Committee................................ Ute Mountain Ute Tribe, 48 Fed. Reg. 336 (Jan. 4, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-04, pages 154-154 of the scan), kept because it is about Indians or tribes (heading: All Indian Pueblo Council.....................................). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Administration for Native Americans Grantee List, 48 Fed. Reg. 336 (Jan. 4, 1983). Cut from the day''s issue on GovInfo (FR-1983-01-04, pages 154-154 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

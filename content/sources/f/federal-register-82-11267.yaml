@@ -2,13 +2,13 @@ key: federal-register-82-11267
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Food and Nutrition Service Food Stamp Program; 1980 Amendments to the Food Stamp Act of 1977; Policy Interpretations; and Miscellaneous Technical Amendments
+  title: 'Government Contractors: Affirmative Action Requirements, 41 CFR Parts 60-1, 60-2, 60-4, and 60-30'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 17753-17783
   author:
-  - literal: U.S. Department of Agriculture
+  - literal: U.S. Department of Labor, Office of Federal Contract Compliance Programs
   number: FR Doc. 82-11267
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-04-23/pdf/FR-1982-04-23.pdf
@@ -36,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Food and Nutrition Service Food Stamp Program; 1980 Amendments to the Food Stamp Act of 1977; Policy Interpretations; and Miscellaneous Technical Amendments, 47 Fed. Reg. 17,753 (Apr. 23, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-23, pages 289-319 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Government Contractors: Affirmative Action Requirements, 41 CFR Parts 60-1, 60-2, 60-4, and 60-30, 47 Fed. Reg. 17,753 (Apr. 23, 1982). Cut from the day''s issue on GovInfo (FR-1982-04-23, pages 289-319 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

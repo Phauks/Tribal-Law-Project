@@ -2,13 +2,13 @@ key: federal-register-77-34649
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Employment and Training Administration INDIAN AND NATIVE AMERICAN ECONOMIC STIMULUS PROGRAM Plans for Allocating Funds
+  title: Indian and Native American Economic Stimulus Program, Plans for Allocating Funds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 61655-61656
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 77-34649
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-12-06/pdf/FR-1977-12-06.pdf
@@ -41,21 +41,39 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
-- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
-- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- oneida-indian-nation
+- oneida-nation
+- ute-mountain-ute-tribe
 - the-chickasaw-nation
-- cherokee-nation
-- seneca-nation-of-indians
+- navajo-nation
+- zuni-tribe-of-the-zuni-reservation
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- fond-du-lac-band
+- tohono-oodham-nation-of-arizona
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
 - rosebud-sioux-tribe-of-the-rosebud-indian-reservation
-- tonkawa-tribe-of-indians-of-oklahoma
+- seneca-nation-of-indians
+- fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+- gila-river-indian-community-of-the-gila-river-indian-reservation
 - kiowa-tribe
+- white-earth-band
+- tonkawa-tribe-of-indians-of-oklahoma
+- cherokee-nation
+- leech-lake-band
+- spirit-lake-tribe
+- mille-lacs-band
+- lac-courte-oreilles-band-of-lake-superior-chippewa-indians-of-wisconsin
+topics:
+- appropriations-and-grants
+- employment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Employment and Training Administration INDIAN AND NATIVE AMERICAN ECONOMIC STIMULUS PROGRAM Plans for Allocating Funds, 42 Fed. Reg. 61,655 (Dec. 6, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-06, pages 79-80 of the scan), kept because it is about Indians or tribes (names Indians or tribes 40 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian and Native American Economic Stimulus Program, Plans for Allocating Funds, 42 Fed. Reg. 61,655 (Dec. 6, 1977). Cut from the day''s issue on GovInfo (FR-1977-12-06, pages 79-80 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-72-8267
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LIST OF FEDERAL REGISTER PAGES AND DATES— JUNE Pages Date 10907—11045__ w-------- -------------------- June 1 WASHINGTON, D.C. Volume 37 ■ Number 106
+  title: Operating Regulations for Exploration, Development, and Production, 30 C.F.R. Part 231
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: 11012-11045
+  author:
+  - literal: U.S. Department of the Interior, Geological Survey
   number: FR Doc. 72-8267
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1972-06-01/pdf/FR-1972-06-01.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+subjects:
+- land
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LIST OF FEDERAL REGISTER PAGES AND DATES— JUNE Pages Date 10907—11045__ w-------- -------------------- June 1 WASHINGTON, D.C. Volume 37 ■ Number 106, 37 Fed. Reg. 11,012 (June 1, 1972). Cut from the day''s issue on GovInfo (FR-1972-06-01, pages 106-139 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Operating Regulations for Exploration, Development, and Production, 30 C.F.R. Part 231, 37 Fed. Reg. 11,012 (June 1, 1972). Cut from the day''s issue on GovInfo (FR-1972-06-01, pages 106-139 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

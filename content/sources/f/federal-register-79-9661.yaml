@@ -2,7 +2,7 @@ key: federal-register-79-9661
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 11— LAW AND ORDER ON INDIAN RESERVATIONS Listing of Courts of Indian Offenses; Correction
+  title: Listing of Courts of Indian Offenses; Correction, 25 C.F.R. Part 11
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- duckwater-shoshone-tribe
+topics:
+- courts
+- law-enforcement
+subjects:
+- tribal-courts
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 11— LAW AND ORDER ON INDIAN RESERVATIONS Listing of Courts of Indian Offenses; Correction, 44 Fed. Reg. 18,969 (Mar. 30, 1979). Cut from the day''s issue on GovInfo (FR-1979-03-30, pages 61-61 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Listing of Courts of Indian Offenses; Correction, 25 C.F.R. Part 11, 44 Fed. Reg. 18,969 (Mar. 30, 1979). Cut from the day''s issue on GovInfo (FR-1979-03-30, pages 61-61 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

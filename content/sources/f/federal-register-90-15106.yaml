@@ -2,11 +2,13 @@ key: federal-register-90-15106
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Indian Nations At RiskTask Force; Meeting
+  title: Indian Nations at Risk Task Force; Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '55'
   page: 26741-26742
+  author:
+  - literal: U.S. Department of Education
   number: FR Doc. 90-15106
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1990-06-29/pdf/FR-1990-06-29.pdf
@@ -37,13 +39,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Indian Nations At RiskTask Force; Meeting, 55 Fed. Reg. 26,741 (June 29, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-29, pages 123-124 of the scan), kept because it is about Indians or tribes (heading: Indian Nations At RiskTask Force;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Indian Nations at Risk Task Force; Meeting, 55 Fed. Reg. 26,741 (June 29, 1990). Cut from the day''s issue on GovInfo (FR-1990-06-29, pages 123-124 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

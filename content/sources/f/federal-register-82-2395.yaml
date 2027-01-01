@@ -2,13 +2,13 @@ key: federal-register-82-2395
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Exemption from the Licensing Requirements of Part I of the Federal Power Act of Certain Categories of Small Hydroelectric Power Projects With an Installed Capacity of 5
+  title: Exemption from Licensing of Certain Small Hydroelectric Power Projects, 18 CFR Parts 4 and 375
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 4232-4246
   author:
-  - literal: U.S. Department of Energy
+  - literal: U.S. Department of Energy, Federal Energy Regulatory Commission
   number: FR Doc. 82-2395
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-01-29/pdf/FR-1982-01-29.pdf
@@ -36,13 +36,24 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-of-the-colville-reservation
+- makah-indian-tribe-of-the-makah-indian-reservation
+- tulalip-tribes-of-washington
+topics:
+- environmental-review
+- fisheries
+- water-and-irrigation
+subjects:
+- environment
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Exemption from the Licensing Requirements of Part I of the Federal Power Act of Certain Categories of Small Hydroelectric Power Projects With an Installed Capacity of 5, 47 Fed. Reg. 4232 (Jan. 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-01-29, pages 18-32 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Exemption from Licensing of Certain Small Hydroelectric Power Projects, 18 CFR Parts 4 and 375, 47 Fed. Reg. 4232 (Jan. 29, 1982). Cut from the day''s issue on GovInfo (FR-1982-01-29, pages 18-32 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

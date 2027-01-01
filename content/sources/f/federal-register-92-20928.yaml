@@ -2,11 +2,13 @@ key: federal-register-92-20928
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Food and Nutrition Service
+  title: Supplemental Security Income Modernization Project; Final Report; Notice
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 40728-40790
+  author:
+  - literal: U.S. Department of Health and Human Services, Social Security Administration
   number: FR Doc. 92-20928
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-09-04/pdf/FR-1992-09-04.pdf
@@ -37,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-sales-and-leases
+- allotment
+subjects:
+- trust
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Food and Nutrition Service, 57 Fed. Reg. 40,728 (Sept. 4, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-04, pages 148-210 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Supplemental Security Income Modernization Project; Final Report; Notice, 57 Fed. Reg. 40,728 (Sept. 4, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-04, pages 148-210 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-82-19548-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Akima Indian Nation; Plan for the Use and Distribution of the Confederated Tribes and Bands of the Yakima Indian Nation Judgment Funds in Docket 310-74 Before the United States Court
+  title: Yakima Indian Nation; Plan for the Use and Distribution of Judgment Funds
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 31433-31434
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 82-19548
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1982-07-20/pdf/FR-1982-07-20.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
+topics:
+- judgment-funds
+subjects:
+- land
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Akima Indian Nation; Plan for the Use and Distribution of the Confederated Tribes and Bands of the Yakima Indian Nation Judgment Funds in Docket 310-74 Before the United States Court, 47 Fed. Reg. 31,433 (July 20, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-20, pages 69-70 of the scan), kept because it is about Indians or tribes (heading: Akima Indian Nation; Plan for the Use). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Yakima Indian Nation; Plan for the Use and Distribution of Judgment Funds, 47 Fed. Reg. 31,433 (July 20, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-20, pages 69-70 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

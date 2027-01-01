@@ -2,11 +2,13 @@ key: federal-register-91-22837
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Georgia Power Co., et al. Consideration of Issuance of Amendment to Facility Operating License, Proposed No Significant Hazards Consideration Determination
+  title: Schedule of Civil Service Positions Excepted from Competitive Service, by Agency
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 48218-48256
+  author:
+  - literal: U.S. Office of Personnel Management
   number: FR Doc. 91-22837
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-09-24/pdf/FR-1991-09-24.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- tohono-oodham-nation-of-arizona
+topics:
+- employment
+- agency-organization
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Georgia Power Co., et al. Consideration of Issuance of Amendment to Facility Operating License, Proposed No Significant Hazards Consideration Determination, 56 Fed. Reg. 48,218 (Sept. 24, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-24, pages 134-172 of the scan), kept because it is about Indians or tribes (names Indians or tribes 25 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Schedule of Civil Service Positions Excepted from Competitive Service, by Agency, 56 Fed. Reg. 48,218 (Sept. 24, 1991). Cut from the day''s issue on GovInfo (FR-1991-09-24, pages 134-172 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

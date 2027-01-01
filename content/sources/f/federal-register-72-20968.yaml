@@ -2,11 +2,13 @@ key: federal-register-72-20968
 kind: federal-register-notice
 citation:
   type: legislation
-  title: EXECUTIVE ORDER 11688 Amending Executive Order N o. 11399 With Respect to the Membership of the National Council on Indian Opportunity
+  title: Executive Order 11688, Amending Executive Order 11399 With Respect to the Membership of the National Council on Indian Opportunity
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '37'
   page: '25815'
+  author:
+  - literal: Executive Office of the President
   number: FR Doc. 72-20968
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1972-12-05/pdf/FR-1972-12-05.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: EXECUTIVE ORDER 11688 Amending Executive Order N o. 11399 With Respect to the Membership of the National Council on Indian Opportunity, 37 Fed. Reg. 25,815 (Dec. 5, 1972). Cut from the day''s issue on GovInfo (FR-1972-12-05, pages 7-7 of the scan), kept because it is about Indians or tribes (heading: of the National Council on Indian Opportunity). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Executive Order 11688, Amending Executive Order 11399 With Respect to the Membership of the National Council on Indian Opportunity, 37 Fed. Reg. 25,815 (Dec. 5, 1972). Cut from the day''s issue on GovInfo (FR-1972-12-05, pages 7-7 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

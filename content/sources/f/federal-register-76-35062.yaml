@@ -2,7 +2,7 @@ key: federal-register-76-35062
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 41— PREPARATION OF ROLLS OF INDIANS Roll of Cherokee Band of Shawnee Indians of Oklahoma
+  title: Preparation of Rolls of Indians, Qualifications for Enrollment and Deadline for Filing Applications, Lower Skagit, Kikiallus, Swinomish and Samish Tribes, 25 C.F.R. Part 41
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
@@ -37,16 +37,21 @@ rights:
 jurisdictions:
 - level: federal
 tribes:
+- swinomish-indian-tribal-community
+- samish-indian-nation
 - absentee-shawnee-tribe-of-indians-of-oklahoma
-- shawnee-tribe
 - shawnee-nation-ohio-blue-creek-band-of-adams-county
+topics:
+- enrollment
+subjects:
+- citizenship
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 41— PREPARATION OF ROLLS OF INDIANS Roll of Cherokee Band of Shawnee Indians of Oklahoma, 41 Fed. Reg. 52,452 (Nov. 30, 1976). Cut from the day''s issue on GovInfo (FR-1976-11-30, pages 40-42 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (title25indians). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Preparation of Rolls of Indians, Qualifications for Enrollment and Deadline for Filing Applications, Lower Skagit, Kikiallus, Swinomish and Samish Tribes, 25 C.F.R. Part 41, 41 Fed. Reg. 52,452 (Nov. 30, 1976). Cut from the day''s issue on GovInfo (FR-1976-11-30, pages 40-42 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
