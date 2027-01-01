@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import json
 import threading
 import time
@@ -25,14 +26,25 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from serial_set_gpu_reader import SITE, fetch
-from serial_set_sections import sections
+from serial_set_sections import letters, sections
 
 
 def marked(text: str, section: dict) -> str:
     """The section's own text, every character of it, with a mark at its start and at the top of each page."""
     pages = text[section["start"]:section["end"]].split("\f")
     body = pages[0] + "".join(f"\n[page {section['page'] + index}]\n{page}" for index, page in enumerate(pages[1:], 1))
-    return f"[section {section['section']}] [page {section['page']}]\n{body}"
+    return f"[section {section['section']}] [page {section['page']}]\n{body}\n[end of section {section['section']}]"
+
+
+def problem_with(answer: dict | None, text: str, group: list[dict]) -> str | None:
+    """What is wrong with an answer: a section missing, or an entry whose copied opening words are another section's."""
+    if not answer or [each.get("section") for each in answer.get("sections") or []] != [section["section"] for section in group]:
+        return "the answer does not have every section once, in order"
+    for each, section in zip(answer["sections"], group):
+        body, opens = letters(text[section["start"]:section["start"] + 600]), letters(each.get("opens") or "")[:40]
+        if len(opens) >= 12 and difflib.SequenceMatcher(None, opens, body[:len(opens) + 12]).ratio() < 0.6 and opens not in body:
+            return f"the opening words given for section {section['section']} are not that section's"
+    return None
 
 
 def requests(text: str, native_only: bool, characters: int, most: int) -> tuple[list[list[dict]], list[dict]]:
@@ -60,10 +72,10 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     parser.add_argument("--server", required=True)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--request-characters", type=int, default=60_000)
-    parser.add_argument("--request-sections", type=int, default=30)
+    parser.add_argument("--request-characters", type=int, default=40_000)
+    parser.add_argument("--request-sections", type=int, default=12)
     parser.add_argument("--native-only", action="store_true")
-    parser.add_argument("--workers", type=int, default=48)
+    parser.add_argument("--workers", type=int, default=40)
     parser.add_argument("--stop-at", type=float, default=0.0)
     args = parser.parse_args()
 
@@ -86,7 +98,7 @@ def main() -> None:
             groups, omitted = requests(text, args.native_only, args.request_characters, args.request_sections)
             work += [(job, text, group) for group in groups]
             left_out.writelines(json.dumps({"key": job["key"], **section}) + "\n" for section in omitted)
-    status = {"model": args.model, "volumes": len(jobs), "requests": len(work), "done": 0, "failed": 0, "skipped": 0, "sections": 0, "input_tokens": 0,
+    status = {"model": args.model, "volumes": len(jobs), "requests": len(work), "done": 0, "failed": 0, "skipped": 0, "divided": 0, "sections": 0, "input_tokens": 0,
               "output_tokens": 0, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": 0, "failures": []}
     began = time.time()
     lock = threading.Lock()
@@ -99,30 +111,38 @@ def main() -> None:
             return
         question = (f"Volume: {job['title']}\nSections {group[0]['section']} to {group[-1]['section']} follow.\n\n<text>\n"
                     + "\n".join(marked(text, section) for section in group) + "\n</text>")
-        body = {"model": args.model, "max_tokens": 16384, "temperature": 0.3, "top_p": 0.8,
+        body = {"model": args.model, "max_tokens": 6000, "temperature": 0.3, "top_p": 0.8,
                 "messages": [{"role": "system", "content": prompt["system"]}, {"role": "user", "content": question}],
                 "tools": [{"type": "function", "function": {"name": "answer", "description": prompt["tool"]["description"],
                                                             "parameters": prompt["tool"]["input_schema"]}}],
                 "tool_choice": "required", "chat_template_kwargs": {"enable_thinking": False}}
-        wanted = [section["section"] for section in group]
         answer, usage, error = None, {"prompt_tokens": 0, "completion_tokens": 0}, None
-        for _attempt in range(2):
+        for _attempt in range(2 if len(group) == 1 else 1):
             try:
                 result = json.loads(fetch(f"{args.server}/v1/chat/completions", json.dumps(body).encode(), timeout=1800))
                 for name in usage:
                     usage[name] += (result.get("usage") or {}).get(name, 0)
                 calls = result["choices"][0]["message"].get("tool_calls") or []
                 answer = json.loads(calls[0]["function"]["arguments"]) if calls else None
-                error = None if answer and [each["section"] for each in answer["sections"]] == wanted else "the answer does not have every section once, in order"
+                error = problem_with(answer, text, group)
             except Exception as problem:  # noqa: BLE001 - recorded with the answer, and counted as failed
                 error = str(problem)[:400]
             if not error:
                 break
+        if error and len(group) > 1:  # read both halves again, apart
+            with lock:
+                status["divided"] += 1
+                status["input_tokens"] += usage["prompt_tokens"]
+                status["output_tokens"] += usage["completion_tokens"]
+            middle = len(group) // 2
+            one((job, text, group[:middle]))
+            one((job, text, group[middle:]))
+            return
         with lock, open(out / "answers.jsonl", "a", encoding="utf-8") as handle:
             handle.write(json.dumps({"key": job["key"], "marks": group, "answer": answer, "usage": usage, "error": error}) + "\n")
             status["failed" if error else "done"] += 1
             if error:
-                status["failures"].append([job["key"], wanted[0], error[:120]])
+                status["failures"].append([job["key"], group[0]["section"], error[:120]])
             status["sections"] += len(group)
             status["input_tokens"] += usage["prompt_tokens"]
             status["output_tokens"] += usage["completion_tokens"]

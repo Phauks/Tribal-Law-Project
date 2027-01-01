@@ -37,6 +37,10 @@ OPENING = re.compile(r"^(?:REPO\w{1,2}S?|LETTERS?|MEMORIAL|MESSAGE|STATEMENT|PET
                      r"AGREEMENT|EXHIBIT|APPENDIX|PROCEEDINGS|JOURNAL|TESTIMONY|DEPOSITION|AFFIDAVIT|CONSTITUTION|AN ACT|DOCUMENTS?|"
                      r"PAPERS|CHAPTER|CHAP\.|PROCLAMATIONS?|EXECUTIVE ORDERS?|INDEX)\b.{0,110}$")
 NUMBER = re.compile(r"^\W{0,3}N[o0][.,*]?\s?(\d{1,3})\s?[.,]?\W*$")
+# The line above a date line belongs to the letter when it names an office ("Indian Agency, Santa Fe,"); when it names a
+# person ("To Levi Colbert, Chickasaw Chief.") it ends the letter before.
+OFFICE = re.compile(r"Department|Offi|Agency|Head-?\s?[Qq]uarters|Mission|School|House of Rep|Senate|Camp\b|Fort\b|Cantonment|REPORT|Report|Bureau", re.I)
+ADDRESSEE = re.compile(r"^(?:To|Hon|Col|Gen|Maj|Capt|Gov|Messrs|The)\b|Esq|Secretary|Commissioner|\bAgent\b|Superintendent|Governor|General\b", re.I)
 WITNESS = re.compile(r"^(?:TESTIMONY OF|STATEMENT OF|Testimony of|Statement of)\b.{3,100}$|^.{4,90}\b(?:sworn|affirmed)(?: and examined)?\s?[.:,;]"
                      r"|^(?:\[?C[Hh][Aa][Pp]\.?|S[Ee][Cc]\.? 1\b|PART |Article |ARTICLE )")
 LONGEST = 60_000  # characters in one section before it is divided again
@@ -117,12 +121,15 @@ def sections(text: str) -> list[dict]:
 
     for number, lines in enumerate(paged, 1):
         for index, (at, line) in enumerate(lines):
-            above = [(place, words, index_above) for index_above, (place, words) in enumerate(lines[max(0, index - 9):index], max(0, index - 9))
-                     if not is_head(index_above, words)]
-            if GREETING.match(line) and any(DATE.search(words) for _, words, _ in above[-7:]):
+            if GREETING.match(line):
+                above = [(place, words, index_above) for index_above, (place, words) in enumerate(lines[max(0, index - 9):index], max(0, index - 9))
+                         if not is_head(index_above, words)]
+                if not any(DATE.search(words) for _, words, _ in above[-7:]):
+                    continue
                 near = [entry for entry in above if OPENING.match(entry[1]) or NUMBER.match(entry[1]) or re.match(r"^Report o[fp]\b", entry[1])]
                 dated = next(entry for entry in reversed(above) if DATE.search(entry[1]))
-                first = near[-1] if near else above[max(0, above.index(dated) - 1)]
+                before = above[above.index(dated) - 1] if above.index(dated) else dated
+                first = near[-1] if near else before if OFFICE.search(before[1]) and not ADDRESSEE.search(before[1]) else dated
                 starts.append((first[0], number, "letter", " / ".join(words for place, words, _ in above if place >= first[0])[:200]))
             elif OPENING.match(line) and line.upper() == line and len(letters(line)) > 8 and not is_head(index, line):
                 starts.append((at, number, "heading", line[:200]))
