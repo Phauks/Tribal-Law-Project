@@ -1,0 +1,842 @@
+{
+ "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmam4eBlzIds+7kd0o7f+\nnS+lr57swRDhNpgM4k0wLF2jxyom6WONQ2+oSdQxddH2Tq2UgsqmYB//c4Eg16Sn\nCA0pJmLkk1yB/meeecWmGhCZQATnha8LjNqiy7DuvXmfo1cT9CNwYL0DX3Nw5E4q\nhAM1KSIE97FhP9TVbHcSIeG1eRpe7njqtiG47/GVmEuM80kTpvcXLajcTpNGNDiB\nLo3W/kysoonK+PZjZE43bsr0Bbs5/Tr9Yzv+m4clPmaTvWYKK4d8w9ZhgeIBvXP3\nT7UJVM2xEGyPbKX4cX/WyNf/WewnobvBqqfs/Vb86fFHeEx+W5159XdekEd2kA3P\n+Kf1MXBnCom2fGBpDEcpIs3InPzTlHjzNY4y8HyyY7XDm0kD020CLfdlOxBsrrnl\nY9daF3r9554xc8UuJyXL6Vf8LDnqj/lNAl4nW5yS36sNYrDxroje2vBY9VMrWQwn\nsEMvvXaCG8al3xfEbhCFj6MA0W0Rj+QS3py+n2ZqXrDHAgMBAAE=\n-----END PUBLIC KEY-----\n",
+ "workers": 2,
+ "items": [
+  {
+   "id": "bands-of-mission-indians-of-california-v-the-united-states-21-ind-cl-comm-112",
+   "url": "https://web.archive.org/web/20060904174344id_/http://digital.library.okstate.edu/icc/v21/iccv21p112.pdf"
+  },
+  {
+   "id": "baron-long-v-united-states-31-ind-cl-comm-375",
+   "url": "https://web.archive.org/web/20060903194131id_/http://digital.library.okstate.edu/icc/v31/iccv31p375.pdf"
+  },
+  {
+   "id": "baron-long-v-united-states-38-ind-cl-comm-347",
+   "url": "https://web.archive.org/web/20060904200048id_/http://digital.library.okstate.edu/icc/v38/iccv38p347.pdf"
+  },
+  {
+   "id": "c-w-mcghee-v-united-states-22-ind-cl-comm-10",
+   "url": "https://web.archive.org/web/20060904150955id_/http://digital.library.okstate.edu/icc/v22/iccv22p010.pdf"
+  },
+  {
+   "id": "c-w-mcghee-v-united-states-22-ind-cl-comm-17",
+   "url": "https://web.archive.org/web/20060904152533id_/http://digital.library.okstate.edu/icc/v22/iccv22p017.pdf"
+  },
+  {
+   "id": "cherokee-freedmen-v-united-states-10-ind-cl-comm-109",
+   "url": "https://web.archive.org/web/20060903090608id_/http://digital.library.okstate.edu/icc/v10/iccv10p109.pdf"
+  },
+  {
+   "id": "cherokee-freedmen-v-united-states-10-ind-cl-comm-127",
+   "url": "https://web.archive.org/web/20060903085012id_/http://digital.library.okstate.edu/icc/v10/iccv10p127.pdf"
+  },
+  {
+   "id": "cherokee-freedmen-v-united-states-10-ind-cl-comm-136a",
+   "url": "https://web.archive.org/web/20060903085554id_/http://digital.library.okstate.edu/icc/v10/iccv10p136a.pdf"
+  },
+  {
+   "id": "cherokee-freedmen-v-united-states-13-ind-cl-comm-33",
+   "url": "https://web.archive.org/web/20060904102108id_/http://digital.library.okstate.edu/icc/v13/iccv13p033.pdf"
+  },
+  {
+   "id": "cherokee-freedmen-v-united-states-13-ind-cl-comm-40a",
+   "url": "https://web.archive.org/web/20060904150550id_/http://digital.library.okstate.edu/icc/v13/iccv13p040a.pdf"
+  },
+  {
+   "id": "cheyenne-arapahoe-tribes-of-indians-v-united-states-4-ind-cl-comm-30a",
+   "url": "https://web.archive.org/web/20060904221521id_/http://digital.library.okstate.edu/icc/v04/iccv04p030a.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-1-ind-cl-comm-553",
+   "url": "https://web.archive.org/web/20060904002513id_/http://digital.library.okstate.edu/icc/v01/iccv01p553.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-1-ind-cl-comm-562",
+   "url": "https://web.archive.org/web/20060904004724id_/http://digital.library.okstate.edu/icc/v01/iccv01p562.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-2-ind-cl-comm-581",
+   "url": "https://web.archive.org/web/20060904095039id_/http://digital.library.okstate.edu/icc/v02/iccv02p581.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-2-ind-cl-comm-597",
+   "url": "https://web.archive.org/web/20060904095530id_/http://digital.library.okstate.edu/icc/v02/iccv02p597.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-32-ind-cl-comm-286",
+   "url": "https://web.archive.org/web/20060903210704id_/http://digital.library.okstate.edu/icc/v32/iccv32p286.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-32-ind-cl-comm-301",
+   "url": "https://web.archive.org/web/20060903204448id_/http://digital.library.okstate.edu/icc/v32/iccv32p301.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-38-ind-cl-comm-441",
+   "url": "https://web.archive.org/web/20060904200401id_/http://digital.library.okstate.edu/icc/v38/iccv38p441.pdf"
+  },
+  {
+   "id": "choctaw-nation-v-united-states-38-ind-cl-comm-455",
+   "url": "https://web.archive.org/web/20060904194118id_/http://digital.library.okstate.edu/icc/v38/iccv38p455.pdf"
+  },
+  {
+   "id": "clyde-f-thompson-v-united-states-13-ind-cl-comm-513",
+   "url": "https://web.archive.org/web/20060904101822id_/http://digital.library.okstate.edu/icc/v13/iccv13p513.pdf"
+  },
+  {
+   "id": "confederated-bands-of-the-ute-indians-v-united-states-14-ind-cl-comm-679",
+   "url": "https://web.archive.org/web/20060903225759id_/http://digital.library.okstate.edu/icc/v14/iccv14p679.pdf"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-15-ind-cl-comm-516",
+   "url": "https://web.archive.org/web/20060904173510id_/http://digital.library.okstate.edu/icc/v15/iccv15p516.pdf"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-15-ind-cl-comm-526",
+   "url": "https://web.archive.org/web/20060904172710id_/http://digital.library.okstate.edu/icc/v15/iccv15p526.pdf"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-15-ind-cl-comm-531a",
+   "url": "https://web.archive.org/web/20060904170253id_/http://digital.library.okstate.edu/icc/v15/iccv15p531a.pdf"
+  },
+  {
+   "id": "creek-nation-of-indians-of-the-state-of-oklahoma-v-united-23-ind-cl-comm-1",
+   "url": "https://web.archive.org/web/20060904183210id_/http://digital.library.okstate.edu/icc/v23/iccv23p001.pdf"
+  },
+  {
+   "id": "creek-nation-of-indians-of-the-state-of-oklahoma-v-united-23-ind-cl-comm-16",
+   "url": "https://web.archive.org/web/20060904182827id_/http://digital.library.okstate.edu/icc/v23/iccv23p016.pdf"
+  },
+  {
+   "id": "creek-nation-of-indians-of-the-state-of-oklahoma-v-united-23-ind-cl-comm-37",
+   "url": "https://web.archive.org/web/20060904182738id_/http://digital.library.okstate.edu/icc/v23/iccv23p037.pdf"
+  },
+  {
+   "id": "creek-nation-of-indians-of-the-state-of-oklahoma-v-united-24-ind-cl-comm-473",
+   "url": "https://web.archive.org/web/20060904194034id_/http://digital.library.okstate.edu/icc/v24/iccv24p473.pdf"
+  },
+  {
+   "id": "creek-nation-of-indians-of-the-state-of-oklahoma-v-united-24-ind-cl-comm-481",
+   "url": "https://web.archive.org/web/20060904191520id_/http://digital.library.okstate.edu/icc/v24/iccv24p481.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-17-ind-cl-comm-439",
+   "url": "https://web.archive.org/web/20060903234423id_/http://digital.library.okstate.edu/icc/v17/iccv17p439.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-17-ind-cl-comm-456",
+   "url": "https://web.archive.org/web/20060903233108id_/http://digital.library.okstate.edu/icc/v17/iccv17p456.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-17-ind-cl-comm-700",
+   "url": "https://web.archive.org/web/20060903235308id_/http://digital.library.okstate.edu/icc/v17/iccv17p700.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-17-ind-cl-comm-703",
+   "url": "https://web.archive.org/web/20060903234127id_/http://digital.library.okstate.edu/icc/v17/iccv17p703.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-19-ind-cl-comm-127a",
+   "url": "https://web.archive.org/web/20060904203845id_/http://digital.library.okstate.edu/icc/v19/iccv19p127a.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-19-ind-cl-comm-130a",
+   "url": "https://web.archive.org/web/20060904202719id_/http://digital.library.okstate.edu/icc/v19/iccv19p130a.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-2-ind-cl-comm-66",
+   "url": "https://web.archive.org/web/20060904101240id_/http://digital.library.okstate.edu/icc/v02/iccv02p066.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-2-ind-cl-comm-98",
+   "url": "https://web.archive.org/web/20060904095026id_/http://digital.library.okstate.edu/icc/v02/iccv02p098.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-3-ind-cl-comm-455",
+   "url": "https://web.archive.org/web/20060903062516id_/http://digital.library.okstate.edu/icc/v03/iccv03p455.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-3-ind-cl-comm-463",
+   "url": "https://web.archive.org/web/20060903062212id_/http://digital.library.okstate.edu/icc/v03/iccv03p463.pdf"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-the-creek-nation-east-of-6-ind-cl-comm-463a",
+   "url": "https://web.archive.org/web/20060904022337id_/http://digital.library.okstate.edu/icc/v06/iccv06p463a.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-16-ind-cl-comm-431",
+   "url": "https://web.archive.org/web/20060903215313id_/http://digital.library.okstate.edu/icc/v16/iccv16p431.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-16-ind-cl-comm-461",
+   "url": "https://web.archive.org/web/20060903214035id_/http://digital.library.okstate.edu/icc/v16/iccv16p461.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-16-ind-cl-comm-478b",
+   "url": "https://web.archive.org/web/20060903215657id_/http://digital.library.okstate.edu/icc/v16/iccv16p478b.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-16-ind-cl-comm-478c",
+   "url": "https://web.archive.org/web/20060903214016id_/http://digital.library.okstate.edu/icc/v16/iccv16p478c.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-16-ind-cl-comm-479",
+   "url": "https://web.archive.org/web/20060903220920id_/http://digital.library.okstate.edu/icc/v16/iccv16p479.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-18-ind-cl-comm-434",
+   "url": "https://web.archive.org/web/20060904030636id_/http://digital.library.okstate.edu/icc/v18/iccv18p434.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-18-ind-cl-comm-451",
+   "url": "https://web.archive.org/web/20060904025651id_/http://digital.library.okstate.edu/icc/v18/iccv18p451.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-18-ind-cl-comm-460",
+   "url": "https://web.archive.org/web/20060904022858id_/http://digital.library.okstate.edu/icc/v18/iccv18p460.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-20-ind-cl-comm-44",
+   "url": "https://web.archive.org/web/20060903104800id_/http://digital.library.okstate.edu/icc/v20/iccv20p044.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-20-ind-cl-comm-48",
+   "url": "https://web.archive.org/web/20060903103417id_/http://digital.library.okstate.edu/icc/v20/iccv20p048.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-20-ind-cl-comm-62",
+   "url": "https://web.archive.org/web/20060903103317id_/http://digital.library.okstate.edu/icc/v20/iccv20p062.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-21-ind-cl-comm-278",
+   "url": "https://web.archive.org/web/20060904174619id_/http://digital.library.okstate.edu/icc/v21/iccv21p278.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-21-ind-cl-comm-291",
+   "url": "https://web.archive.org/web/20060904174520id_/http://digital.library.okstate.edu/icc/v21/iccv21p291.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-21-ind-cl-comm-294",
+   "url": "https://web.archive.org/web/20060904174908id_/http://digital.library.okstate.edu/icc/v21/iccv21p294.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-23-ind-cl-comm-484",
+   "url": "https://web.archive.org/web/20060904183325id_/http://digital.library.okstate.edu/icc/v23/iccv23p484.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-23-ind-cl-comm-489",
+   "url": "https://web.archive.org/web/20081118174322id_/http://digital.library.okstate.edu/icc/v23/iccv23p489.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-24-ind-cl-comm-238",
+   "url": "https://web.archive.org/web/20060904193202id_/http://digital.library.okstate.edu/icc/v24/iccv24p238.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-24-ind-cl-comm-253",
+   "url": "https://web.archive.org/web/20060904193656id_/http://digital.library.okstate.edu/icc/v24/iccv24p253.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-24-ind-cl-comm-269",
+   "url": "https://web.archive.org/web/20060904191836id_/http://digital.library.okstate.edu/icc/v24/iccv24p269.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-25-ind-cl-comm-340",
+   "url": "https://web.archive.org/web/20060903211944id_/http://digital.library.okstate.edu/icc/v25/iccv25p340.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-25-ind-cl-comm-351",
+   "url": "https://web.archive.org/web/20060903213220id_/http://digital.library.okstate.edu/icc/v25/iccv25p351.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-26-ind-cl-comm-410",
+   "url": "https://web.archive.org/web/20060903043028id_/http://digital.library.okstate.edu/icc/v26/iccv26p410.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-26-ind-cl-comm-458",
+   "url": "https://web.archive.org/web/20081115005950id_/http://digital.library.okstate.edu/icc/v26/iccv26p458.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-26-ind-cl-comm-489",
+   "url": "https://web.archive.org/web/20081115010348id_/http://digital.library.okstate.edu/icc/v26/iccv26p489.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-28-ind-cl-comm-353",
+   "url": "https://web.archive.org/web/20060903100239id_/http://digital.library.okstate.edu/icc/v28/iccv28p353.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-28-ind-cl-comm-365",
+   "url": "https://web.archive.org/web/20060903100149id_/http://digital.library.okstate.edu/icc/v28/iccv28p365.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-29-ind-cl-comm-519",
+   "url": "https://web.archive.org/web/20060904033528id_/http://digital.library.okstate.edu/icc/v29/iccv29p519.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-29-ind-cl-comm-529",
+   "url": "https://web.archive.org/web/20060904033450id_/http://digital.library.okstate.edu/icc/v29/iccv29p529.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-39-ind-cl-comm-383",
+   "url": "https://web.archive.org/web/20060904211615id_/http://digital.library.okstate.edu/icc/v39/iccv39p383.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-39-ind-cl-comm-409",
+   "url": "https://web.archive.org/web/20060904205057id_/http://digital.library.okstate.edu/icc/v39/iccv39p409.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-39-ind-cl-comm-434",
+   "url": "https://web.archive.org/web/20060904213025id_/http://digital.library.okstate.edu/icc/v39/iccv39p434.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-4-ind-cl-comm-140",
+   "url": "https://web.archive.org/web/20060904221037id_/http://digital.library.okstate.edu/icc/v04/iccv04p140.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-4-ind-cl-comm-142",
+   "url": "https://web.archive.org/web/20060904220807id_/http://digital.library.okstate.edu/icc/v04/iccv04p142.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-40-ind-cl-comm-175",
+   "url": "https://web.archive.org/web/20060904154407id_/http://digital.library.okstate.edu/icc/v40/iccv40p175.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-40-ind-cl-comm-196",
+   "url": "https://web.archive.org/web/20060904154729id_/http://digital.library.okstate.edu/icc/v40/iccv40p196.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-40-ind-cl-comm-223",
+   "url": "https://web.archive.org/web/20060904160050id_/http://digital.library.okstate.edu/icc/v40/iccv40p223.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-41-ind-cl-comm-20",
+   "url": "https://web.archive.org/web/20060904224605id_/http://digital.library.okstate.edu/icc/v41/iccv41p020.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-41-ind-cl-comm-25",
+   "url": "https://web.archive.org/web/20060904223041id_/http://digital.library.okstate.edu/icc/v41/iccv41p025.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-43-ind-cl-comm-352",
+   "url": "https://web.archive.org/web/20060903061507id_/http://digital.library.okstate.edu/icc/v43/iccv43p352.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-43-ind-cl-comm-369",
+   "url": "https://web.archive.org/web/20060903061035id_/http://digital.library.okstate.edu/icc/v43/iccv43p369.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-43-ind-cl-comm-372",
+   "url": "https://web.archive.org/web/20060903061435id_/http://digital.library.okstate.edu/icc/v43/iccv43p372.pdf"
+  },
+  {
+   "id": "creek-nation-v-united-states-6-ind-cl-comm-229a",
+   "url": "https://web.archive.org/web/20060904020552id_/http://digital.library.okstate.edu/icc/v06/iccv06p229a.pdf"
+  },
+  {
+   "id": "felix-mccauley-v-united-states-1-ind-cl-comm-608",
+   "url": "https://web.archive.org/web/20060904002600id_/http://digital.library.okstate.edu/icc/v01/iccv01p608.pdf"
+  },
+  {
+   "id": "felix-mccauley-v-united-states-1-ind-cl-comm-617",
+   "url": "https://web.archive.org/web/20060904004832id_/http://digital.library.okstate.edu/icc/v01/iccv01p617.pdf"
+  },
+  {
+   "id": "felix-mccauley-v-united-states-2-ind-cl-comm-134",
+   "url": "https://web.archive.org/web/20060904094200id_/http://digital.library.okstate.edu/icc/v02/iccv02p134.pdf"
+  },
+  {
+   "id": "felix-mccauley-v-united-states-2-ind-cl-comm-144",
+   "url": "https://web.archive.org/web/20060904100201id_/http://digital.library.okstate.edu/icc/v02/iccv02p144.pdf"
+  },
+  {
+   "id": "felix-mccauley-v-united-states-3-ind-cl-comm-180",
+   "url": "https://web.archive.org/web/20060903065902id_/http://digital.library.okstate.edu/icc/v03/iccv03p180.pdf"
+  },
+  {
+   "id": "felix-mccauley-v-united-states-3-ind-cl-comm-196",
+   "url": "https://web.archive.org/web/20060903063627id_/http://digital.library.okstate.edu/icc/v03/iccv03p196.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-20-ind-cl-comm-131",
+   "url": "https://web.archive.org/web/20060903105911id_/http://digital.library.okstate.edu/icc/v20/iccv20p131.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-20-ind-cl-comm-137",
+   "url": "https://web.archive.org/web/20060903105101id_/http://digital.library.okstate.edu/icc/v20/iccv20p137.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-24-ind-cl-comm-301",
+   "url": "https://web.archive.org/web/20060904193524id_/http://digital.library.okstate.edu/icc/v24/iccv24p301.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-24-ind-cl-comm-311",
+   "url": "https://web.archive.org/web/20060904192229id_/http://digital.library.okstate.edu/icc/v24/iccv24p311.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-24-ind-cl-comm-337",
+   "url": "https://web.archive.org/web/20060904191418id_/http://digital.library.okstate.edu/icc/v24/iccv24p337.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-27-ind-cl-comm-11",
+   "url": "https://web.archive.org/web/20060904093033id_/http://digital.library.okstate.edu/icc/v27/iccv27p011.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-27-ind-cl-comm-17",
+   "url": "https://web.archive.org/web/20060904092314id_/http://digital.library.okstate.edu/icc/v27/iccv27p017.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-27-ind-cl-comm-21",
+   "url": "https://web.archive.org/web/20060904093119id_/http://digital.library.okstate.edu/icc/v27/iccv27p021.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-29-ind-cl-comm-144",
+   "url": "https://web.archive.org/web/20060904032328id_/http://digital.library.okstate.edu/icc/v29/iccv29p144.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-29-ind-cl-comm-168",
+   "url": "https://web.archive.org/web/20060904032820id_/http://digital.library.okstate.edu/icc/v29/iccv29p168.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-33-ind-cl-comm-18",
+   "url": "https://web.archive.org/web/20060903083639id_/http://digital.library.okstate.edu/icc/v33/iccv33p018.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-33-ind-cl-comm-29",
+   "url": "https://web.archive.org/web/20060903083548id_/http://digital.library.okstate.edu/icc/v33/iccv33p029.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-33-ind-cl-comm-48",
+   "url": "https://web.archive.org/web/20060903084130id_/http://digital.library.okstate.edu/icc/v33/iccv33p048.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-34-ind-cl-comm-290",
+   "url": "https://web.archive.org/web/20060904214928id_/http://digital.library.okstate.edu/icc/v34/iccv34p290.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-34-ind-cl-comm-296",
+   "url": "https://web.archive.org/web/20060904215236id_/http://digital.library.okstate.edu/icc/v34/iccv34p296.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-35-ind-cl-comm-209",
+   "url": "https://web.archive.org/web/20060904012254id_/http://digital.library.okstate.edu/icc/v35/iccv35p209.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-35-ind-cl-comm-222",
+   "url": "https://web.archive.org/web/20060904014541id_/http://digital.library.okstate.edu/icc/v35/iccv35p222.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-38-ind-cl-comm-1",
+   "url": "https://web.archive.org/web/20060904194921id_/http://digital.library.okstate.edu/icc/v38/iccv38p001.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-38-ind-cl-comm-40",
+   "url": "https://web.archive.org/web/20060904194330id_/http://digital.library.okstate.edu/icc/v38/iccv38p040.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-38-ind-cl-comm-60",
+   "url": "https://web.archive.org/web/20060904194157id_/http://digital.library.okstate.edu/icc/v38/iccv38p060.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-39-ind-cl-comm-85",
+   "url": "https://web.archive.org/web/20060904211602id_/http://digital.library.okstate.edu/icc/v39/iccv39p085.pdf"
+  },
+  {
+   "id": "gila-river-pima-maricopa-indian-community-v-united-states-39-ind-cl-comm-87",
+   "url": "https://web.archive.org/web/20060904211317id_/http://digital.library.okstate.edu/icc/v39/iccv39p087.pdf"
+  },
+  {
+   "id": "kaw-tribe-of-indians-v-united-states-1-ind-cl-comm-348",
+   "url": "https://web.archive.org/web/20060904004658id_/http://digital.library.okstate.edu/icc/v01/iccv01p348.pdf"
+  },
+  {
+   "id": "kaw-tribe-of-indians-v-united-states-1-ind-cl-comm-355a",
+   "url": "https://web.archive.org/web/20060904004800id_/http://digital.library.okstate.edu/icc/v01/iccv01p355a.pdf"
+  },
+  {
+   "id": "kiowa-v-united-states-18-ind-cl-comm-640",
+   "url": "https://web.archive.org/web/20060904024933id_/http://digital.library.okstate.edu/icc/v18/iccv18p640.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-and-yahooskin-band-of-snake-20-ind-cl-comm-522",
+   "url": "https://web.archive.org/web/20060903104013id_/http://digital.library.okstate.edu/icc/v20/iccv20p522.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-and-yahooskin-band-of-snake-20-ind-cl-comm-528",
+   "url": "https://web.archive.org/web/20060903105422id_/http://digital.library.okstate.edu/icc/v20/iccv20p528.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-and-yahooskin-band-of-snake-20-ind-cl-comm-543",
+   "url": "https://web.archive.org/web/20060903110139id_/http://digital.library.okstate.edu/icc/v20/iccv20p543.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-v-united-states-13-ind-cl-comm-41",
+   "url": "https://web.archive.org/web/20060904145950id_/http://digital.library.okstate.edu/icc/v13/iccv13p041.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-v-united-states-13-ind-cl-comm-73",
+   "url": "https://web.archive.org/web/20060904145305id_/http://digital.library.okstate.edu/icc/v13/iccv13p073.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-v-united-states-13-ind-cl-comm-76a",
+   "url": "https://web.archive.org/web/20060904101952id_/http://digital.library.okstate.edu/icc/v13/iccv13p076a.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-v-united-states-21-ind-cl-comm-439",
+   "url": "https://web.archive.org/web/20060904175316id_/http://digital.library.okstate.edu/icc/v21/iccv21p439.pdf"
+  },
+  {
+   "id": "klamath-and-modoc-tribes-v-united-states-21-ind-cl-comm-442",
+   "url": "https://web.archive.org/web/20060904174009id_/http://digital.library.okstate.edu/icc/v21/iccv21p442.pdf"
+  },
+  {
+   "id": "lawrence-zane-v-united-states-38-ind-cl-comm-561",
+   "url": "https://web.archive.org/web/20060904195207id_/http://digital.library.okstate.edu/icc/v38/iccv38p561.pdf"
+  },
+  {
+   "id": "lawrence-zane-v-united-states-38-ind-cl-comm-583",
+   "url": "https://web.archive.org/web/20060904195550id_/http://digital.library.okstate.edu/icc/v38/iccv38p583.pdf"
+  },
+  {
+   "id": "lawrence-zane-v-united-states-38-ind-cl-comm-615",
+   "url": "https://web.archive.org/web/20060904195803id_/http://digital.library.okstate.edu/icc/v38/iccv38p615.pdf"
+  },
+  {
+   "id": "lawrence-zane-v-united-states-39-ind-cl-comm-370",
+   "url": "https://web.archive.org/web/20060904204852id_/http://digital.library.okstate.edu/icc/v39/iccv39p370.pdf"
+  },
+  {
+   "id": "lawrence-zane-v-united-states-39-ind-cl-comm-374",
+   "url": "https://web.archive.org/web/20060904213001id_/http://digital.library.okstate.edu/icc/v39/iccv39p374.pdf"
+  },
+  {
+   "id": "loyal-creek-band-or-group-of-creek-indians-v-united-states-1-ind-cl-comm-195",
+   "url": "https://web.archive.org/web/20060904003735id_/http://digital.library.okstate.edu/icc/v01/iccv01p195.pdf"
+  },
+  {
+   "id": "loyal-creek-band-or-group-of-creek-indians-v-united-states-1-ind-cl-comm-207",
+   "url": "https://web.archive.org/web/20060904002109id_/http://digital.library.okstate.edu/icc/v01/iccv01p207.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-23-ind-cl-comm-346",
+   "url": "https://web.archive.org/web/20060904183139id_/http://digital.library.okstate.edu/icc/v23/iccv23p346.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-23-ind-cl-comm-351",
+   "url": "https://web.archive.org/web/20081118175351id_/http://digital.library.okstate.edu/icc/v23/iccv23p351.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-23-ind-cl-comm-356",
+   "url": "https://web.archive.org/web/20081118175244id_/http://digital.library.okstate.edu/icc/v23/iccv23p356.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-25-ind-cl-comm-409",
+   "url": "https://web.archive.org/web/20060903213530id_/http://digital.library.okstate.edu/icc/v25/iccv25p409.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-25-ind-cl-comm-413",
+   "url": "https://web.archive.org/web/20060903212333id_/http://digital.library.okstate.edu/icc/v25/iccv25p413.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-36-ind-cl-comm-452",
+   "url": "https://web.archive.org/web/20060904231916id_/http://digital.library.okstate.edu/icc/v36/iccv36p452.pdf"
+  },
+  {
+   "id": "mohave-tribe-of-indians-of-arizona-v-united-states-36-ind-cl-comm-471",
+   "url": "https://web.archive.org/web/20060904231445id_/http://digital.library.okstate.edu/icc/v36/iccv36p471.pdf"
+  },
+  {
+   "id": "northern-paiute-nation-v-united-states-30-ind-cl-comm-210",
+   "url": "https://web.archive.org/web/20060904011626id_/http://digital.library.okstate.edu/icc/v30/iccv30p210.pdf"
+  },
+  {
+   "id": "northern-paiute-nation-v-united-states-34-ind-cl-comm-426",
+   "url": "https://web.archive.org/web/20060904214258id_/http://digital.library.okstate.edu/icc/v34/iccv34p426.pdf"
+  },
+  {
+   "id": "san-pasqual-band-of-mission-indians-of-california-v-united-30-ind-cl-comm-451",
+   "url": "https://web.archive.org/web/20060904010935id_/http://digital.library.okstate.edu/icc/v30/iccv30p451.pdf"
+  },
+  {
+   "id": "san-pasqual-band-of-mission-indians-of-california-v-united-30-ind-cl-comm-461",
+   "url": "https://web.archive.org/web/20060904010654id_/http://digital.library.okstate.edu/icc/v30/iccv30p461.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-14-ind-cl-comm-484",
+   "url": "https://web.archive.org/web/20060903224823id_/http://digital.library.okstate.edu/icc/v14/iccv14p484.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-14-ind-cl-comm-505",
+   "url": "https://web.archive.org/web/20060903230639id_/http://digital.library.okstate.edu/icc/v14/iccv14p505.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-14-ind-cl-comm-517a",
+   "url": "https://web.archive.org/web/20060903232009id_/http://digital.library.okstate.edu/icc/v14/iccv14p517a.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-17-ind-cl-comm-100",
+   "url": "https://web.archive.org/web/20060903235316id_/http://digital.library.okstate.edu/icc/v17/iccv17p100.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-17-ind-cl-comm-97-docket-248",
+   "url": "https://web.archive.org/web/20060903234043id_/http://digital.library.okstate.edu/icc/v17/iccv17p097.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-18-ind-cl-comm-428",
+   "url": "https://web.archive.org/web/20060904025340id_/http://digital.library.okstate.edu/icc/v18/iccv18p428.pdf"
+  },
+  {
+   "id": "seminole-nation-v-the-united-states-18-ind-cl-comm-433",
+   "url": "https://web.archive.org/web/20060904023101id_/http://digital.library.okstate.edu/icc/v18/iccv18p433.pdf"
+  },
+  {
+   "id": "seminole-nation-v-united-states-27-ind-cl-comm-141",
+   "url": "https://web.archive.org/web/20060904093228id_/http://digital.library.okstate.edu/icc/v27/iccv27p141.pdf"
+  },
+  {
+   "id": "seminole-nation-v-united-states-27-ind-cl-comm-157",
+   "url": "https://web.archive.org/web/20060904093351id_/http://digital.library.okstate.edu/icc/v27/iccv27p157.pdf"
+  },
+  {
+   "id": "seminole-nation-v-united-states-27-ind-cl-comm-175",
+   "url": "https://web.archive.org/web/20060904092501id_/http://digital.library.okstate.edu/icc/v27/iccv27p175.pdf"
+  },
+  {
+   "id": "seminole-nation-v-united-states-40-ind-cl-comm-231",
+   "url": "https://web.archive.org/web/20060904160136id_/http://digital.library.okstate.edu/icc/v40/iccv40p231.pdf"
+  },
+  {
+   "id": "seminole-nation-v-united-states-40-ind-cl-comm-234",
+   "url": "https://web.archive.org/web/20060904155925id_/http://digital.library.okstate.edu/icc/v40/iccv40p234.pdf"
+  },
+  {
+   "id": "sioux-nation-of-indians-v-united-states-33-ind-cl-comm-151",
+   "url": "https://web.archive.org/web/20060903083129id_/http://digital.library.okstate.edu/icc/v33/iccv33p151.pdf"
+  },
+  {
+   "id": "sioux-nation-of-indians-v-united-states-33-ind-cl-comm-243",
+   "url": "https://web.archive.org/web/20060903084536id_/http://digital.library.okstate.edu/icc/v33/iccv33p243.pdf"
+  },
+  {
+   "id": "sioux-nation-of-indians-v-united-states-33-ind-cl-comm-362",
+   "url": "https://web.archive.org/web/20060903084956id_/http://digital.library.okstate.edu/icc/v33/iccv33p362.pdf"
+  },
+  {
+   "id": "sklallam-tribe-of-indians-v-united-states-28-ind-cl-comm-146",
+   "url": "https://web.archive.org/web/20060903102717id_/http://digital.library.okstate.edu/icc/v28/iccv28p146.pdf"
+  },
+  {
+   "id": "southern-paiute-nation-v-united-states-14-ind-cl-comm-618",
+   "url": "https://web.archive.org/web/20060903230754id_/http://digital.library.okstate.edu/icc/v14/iccv14p618.pdf"
+  },
+  {
+   "id": "texas-cherokees-v-united-states-2-ind-cl-comm-516",
+   "url": "https://web.archive.org/web/20060904100655id_/http://digital.library.okstate.edu/icc/v02/iccv02p516.pdf"
+  },
+  {
+   "id": "texas-cherokees-v-united-states-2-ind-cl-comm-522",
+   "url": "https://web.archive.org/web/20060904101320id_/http://digital.library.okstate.edu/icc/v02/iccv02p522.pdf"
+  },
+  {
+   "id": "tlingit-and-haida-indians-of-alaska-v-united-states-20-ind-cl-comm-508",
+   "url": "https://web.archive.org/web/20060903103216id_/http://digital.library.okstate.edu/icc/v20/iccv20p508.pdf"
+  },
+  {
+   "id": "tlingit-and-haida-indians-of-alaska-v-united-states-20-ind-cl-comm-520",
+   "url": "https://web.archive.org/web/20060903105542id_/http://digital.library.okstate.edu/icc/v20/iccv20p520.pdf"
+  },
+  {
+   "id": "tlingit-and-haida-indians-of-alaska-v-united-states-20-ind-cl-comm-521",
+   "url": "https://web.archive.org/web/20060903103530id_/http://digital.library.okstate.edu/icc/v20/iccv20p521.pdf"
+  },
+  {
+   "id": "tlingit-and-haida-indians-of-alaska-v-united-states-32-ind-cl-comm-273",
+   "url": "https://web.archive.org/web/20060903210244id_/http://digital.library.okstate.edu/icc/v32/iccv32p273.pdf"
+  },
+  {
+   "id": "tlingit-and-haida-indians-of-alaska-v-united-states-32-ind-cl-comm-282",
+   "url": "https://web.archive.org/web/20060903210921id_/http://digital.library.okstate.edu/icc/v32/iccv32p282.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-15-ind-cl-comm-116",
+   "url": "https://web.archive.org/web/20060904170837id_/http://digital.library.okstate.edu/icc/v15/iccv15p116.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-15-ind-cl-comm-119a",
+   "url": "https://web.archive.org/web/20060904171021id_/http://digital.library.okstate.edu/icc/v15/iccv15p119a.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-23-ind-cl-comm-140",
+   "url": "https://web.archive.org/web/20060904181050id_/http://digital.library.okstate.edu/icc/v23/iccv23p140.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-23-ind-cl-comm-152",
+   "url": "https://web.archive.org/web/20060904180758id_/http://digital.library.okstate.edu/icc/v23/iccv23p152.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-23-ind-cl-comm-164",
+   "url": "https://web.archive.org/web/20060904181016id_/http://digital.library.okstate.edu/icc/v23/iccv23p164.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-29-ind-cl-comm-194",
+   "url": "https://web.archive.org/web/20060904033027id_/http://digital.library.okstate.edu/icc/v29/iccv29p194.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-29-ind-cl-comm-204",
+   "url": "https://web.archive.org/web/20060904033424id_/http://digital.library.okstate.edu/icc/v29/iccv29p204.pdf"
+  },
+  {
+   "id": "tuscarora-indian-nation-v-united-states-29-ind-cl-comm-210",
+   "url": "https://web.archive.org/web/20060904031835id_/http://digital.library.okstate.edu/icc/v29/iccv29p210.pdf"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-5-ind-cl-comm-1",
+   "url": "https://web.archive.org/web/20060904161926id_/http://digital.library.okstate.edu/icc/v05/iccv05p001.pdf"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-5-ind-cl-comm-20",
+   "url": "https://web.archive.org/web/20060904164708id_/http://digital.library.okstate.edu/icc/v05/iccv05p020.pdf"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-5-ind-cl-comm-46a",
+   "url": "https://web.archive.org/web/20060904161505id_/http://digital.library.okstate.edu/icc/v05/iccv05p046a.pdf"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-5-ind-cl-comm-47",
+   "url": "https://web.archive.org/web/20060904161204id_/http://digital.library.okstate.edu/icc/v05/iccv05p047.pdf"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-5-ind-cl-comm-59",
+   "url": "https://web.archive.org/web/20060904162300id_/http://digital.library.okstate.edu/icc/v05/iccv05p059.pdf"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-5-ind-cl-comm-71a",
+   "url": "https://web.archive.org/web/20060904164318id_/http://digital.library.okstate.edu/icc/v05/iccv05p071a.pdf"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-the-united-states-4-ind-cl-comm-301",
+   "url": "https://web.archive.org/web/20060904222302id_/http://digital.library.okstate.edu/icc/v04/iccv04p301.pdf"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-the-united-states-4-ind-cl-comm-330",
+   "url": "https://web.archive.org/web/20060904220334id_/http://digital.library.okstate.edu/icc/v04/iccv04p330.pdf"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-united-states-16-ind-cl-comm-199",
+   "url": "https://web.archive.org/web/20060903215648id_/http://digital.library.okstate.edu/icc/v16/iccv16p199.pdf"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-united-states-16-ind-cl-comm-205a",
+   "url": "https://web.archive.org/web/20060903221453id_/http://digital.library.okstate.edu/icc/v16/iccv16p205a.pdf"
+  },
+  {
+   "id": "yuchi-euchee-tribe-of-indians-v-united-states-3-ind-cl-comm-506",
+   "url": "https://web.archive.org/web/20060903065840id_/http://digital.library.okstate.edu/icc/v03/iccv03p506.pdf"
+  },
+  {
+   "id": "yuchi-euchee-tribe-of-indians-v-united-states-3-ind-cl-comm-515",
+   "url": "https://web.archive.org/web/20060903063257id_/http://digital.library.okstate.edu/icc/v03/iccv03p515.pdf"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-11-ind-cl-comm-180",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/841/download"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-11-ind-cl-comm-222",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/613/download"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-11-ind-cl-comm-263",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/645/download"
+  },
+  {
+   "id": "confederated-bands-of-ute-indians-v-united-states-11-ind-cl-comm-303a",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/752/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-11-ind-cl-comm-130a",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/878/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-11-ind-cl-comm-130c",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/626/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-11-ind-cl-comm-53",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/715/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-11-ind-cl-comm-91",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/717/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-12-ind-cl-comm-123",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/819/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-12-ind-cl-comm-140a",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/807/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-12-ind-cl-comm-54",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/708/download"
+  },
+  {
+   "id": "creek-nation-v-the-united-states-the-creek-nation-east-of-8-ind-cl-comm-111c",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/589/download"
+  },
+  {
+   "id": "creek-nation-v-united-states-31-ind-cl-comm-38",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/1244/download"
+  },
+  {
+   "id": "creek-nation-v-united-states-7-ind-cl-comm-117",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/64/download"
+  },
+  {
+   "id": "creek-nation-v-united-states-7-ind-cl-comm-127",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/113/download"
+  },
+  {
+   "id": "creek-nation-v-united-states-7-ind-cl-comm-139a",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/409/download"
+  },
+  {
+   "id": "sioux-nation-of-indians-v-united-states-33-ind-cl-comm-196",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/1857/download"
+  },
+  {
+   "id": "sioux-nation-of-indians-v-united-states-33-ind-cl-comm-303",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/2134/download"
+  },
+  {
+   "id": "six-nations-v-the-united-states-12-ind-cl-comm-86",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/858/download"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-8-ind-cl-comm-620",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/428/download"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-8-ind-cl-comm-638",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/261/download"
+  },
+  {
+   "id": "uintah-ute-indians-of-utah-v-united-states-8-ind-cl-comm-647a",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/450/download"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-the-united-states-12-ind-cl-comm-644",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/823/download"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-the-united-states-8-ind-cl-comm-436",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/403/download"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-the-united-states-8-ind-cl-comm-463",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/260/download"
+  },
+  {
+   "id": "upper-chehalis-tribe-v-the-united-states-8-ind-cl-comm-474a",
+   "save": "https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/330/download"
+  }
+ ]
+}
