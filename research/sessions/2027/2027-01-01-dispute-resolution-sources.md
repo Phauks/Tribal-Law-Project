@@ -28,7 +28,6 @@ sources_added:
 - bureau-of-justice-statistics-tribal-courts-in-the-united-states-2014
 - usc-42-7474
 - civil-rights-mediation-oral-history-project
-- nagpra-review-committee-meetings-1992-2026
 limits: 'Every record is Unverified: titles, dates and signature pages were read, and the rest by word search, not in full. "Not held" was checked against record titles, links and the capture index, and partly against the full-text library.'
 ---
 
@@ -52,6 +51,6 @@ The stored copies marked `no` are not served: works with a private author or own
 ## Not collected
 
 - The Navajo and Hopi land dispute hearings of 1972 and 1974 were on the ranked list by mistake: the project already held both (`congressional-hearing-92shrg83918o` and `congressional-hearing-93shrg37427o`), with copies.
-- NAGPRA Review Committee minutes and transcripts. The National Park Service's robots.txt closes `/DataStore/DownloadFile/` to scripts. The links to all 92 meetings are in `repatriation-review-committee-meetings.csv`.
+- NAGPRA Review Committee minutes and transcripts. Another session collected them the same day, from the National Park Service's developer service with Trevor's approval (`nagpra-review-committee-meeting-` records).
 - An older briefing of the same environmental mediators in the University of North Texas web archive, whose robots.txt bars the assistant's crawler. Its National Bison Range case is in one of the briefings taken.
 - Community Relations Service reports for other years: 2019 and 2020 answered 403.
