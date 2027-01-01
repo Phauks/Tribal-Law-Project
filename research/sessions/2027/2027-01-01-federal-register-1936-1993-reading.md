@@ -7,14 +7,14 @@ researchers:
 tools:
 - kind: ai-assistant
   name: Claude (AI assistant)
-  detail: Claude Haiku 5.5 read each document whole; Claude Sonnet read 88 of the longest again; a script checked each answer against the document's own text. No person has checked an answer.
+  detail: Claude Haiku 5.5 read each document whole; Claude Sonnet read 88 of the longest again and joined the part readings of 208 very long ones; Claude Opus sorted the unclear answers and titled the notices cut out by hand; a script checked each answer against the document's own text. No person has checked an answer.
 - kind: page-fetch
   name: govinfo.gov
   detail: The 6,828 issue PDFs, read again by the corrected script.
 purpose: 'Give the 1936-1993 Federal Register records titles, authors, topics and nations read from the whole document, take down the records that describe a neighbor''s paper, and write records for the Native notices the first cut joined to a neighbor or left without one.'
 queries: []
 sources_added: []
-limits: 'Every record is Unverified. Titles, authors and kinds come from a model''s reading of the scan''s text, which has reading errors; no person has compared them with the printed pages. 261 records, nearly all over 400,000 bytes of text, have not been read, and neither have 31 long documents that only the second cut found. Nations are linked only where a name fits one profile.'
+limits: 'Every record is Unverified. Titles, authors and kinds come from a model''s reading of the scan''s text, which has reading errors; no person has compared them with the printed pages. 128 records, nearly all over 400,000 bytes of text, have not been read. Nations are linked only where a name fits one profile.'
 ---
 
 # Reading the Federal Register documents of 1936-1993: session notes
@@ -46,3 +46,16 @@ Later on Jan. 1, 2027, a script and a second reading settled some of the records
 - 8 records have new titles, topics and nations. In 5 of them the second reading found that the paper is about or affects Native people after all. The other 3 are long documents read whole for the first time.
 
 There are now 12,307 records: 7,292 about Native people or nations, 4,235 that affect them, 519 still unclear, and 261 not read. 3,600 link at least one nation, and 11,081 have a topic.
+
+## The very long documents and the last unclear records
+
+On the same day, models read two more groups: 816 short documents (the unclear records, and stored files without a record that no one had read) and 208 of the 338 very long documents. Claude Haiku read each short document whole. It read the long ones in consecutive stretches with nothing left out, and Claude Sonnet joined the stretches into one answer. Sonnet also read a sample of the short ones again.
+
+An answer that a paper names Native people "only in passing" did not settle whether its record should stay, so those papers were sorted by one rule. A record comes down when every Native word is the name of a place, company, species or office title, a standard paragraph, an address list, or the country India. It stays, labeled as affecting Native people, when the paper acts on an Indian office, land or claim, carries out the Alaska Native Claims Settlement Act, deals with a particular nation or reservation, or sets rules for Indian housing authorities.
+
+- 379 records were taken down: 354 whose own paper does not name Native people or names them only in passing, 21 that hold several papers cut as one where the Native notice now has its own file, and 4 that a cleaner cut replaces.
+- 46 records were added. 9 are documents that only the second cut found, 15 were stored without a record, and 22 are notices cut out of a file where the cutter ran two papers together, such as Public Land Order 2007 of 1959, which added land in Utah to the Navajo Reservation.
+- 358 stored files without a record stay without one: 321 do not concern Native people or name them only in passing, and in 37 the Native notice beside the paper already has its own file.
+- About 270 records have new titles, topics or nations. In the record for FR Doc. 85-9000, the title now names the notice of Indian estates in the file instead of a Medicare notice.
+
+There are now 11,974 records: 7,355 about Native people or nations, 4,490 that affect them, 128 not read, and 1 unsure. 3,673 link at least one nation, and 11,376 have a topic.

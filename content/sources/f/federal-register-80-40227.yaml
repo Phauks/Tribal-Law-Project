@@ -2,13 +2,13 @@ key: federal-register-80-40227
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Government Contractors; Affirmative Action Requirements, 41 C.F.R. Parts 60-1, 60-2, 60-4, 60-20, 60-30, 60-50, 60-60, 60-250, 60-741
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '45'
   page: 86214-86270
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Office of Federal Contract Compliance Programs
   number: FR Doc. 80-40227
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1980-12-30/pdf/FR-1980-12-30.pdf
@@ -40,13 +40,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- reservations
+- voting-and-civil-rights
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 45 Fed. Reg. 86,214 (Dec. 30, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-30, pages 554-610 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Government Contractors; Affirmative Action Requirements, 41 C.F.R. Parts 60-1, 60-2, 60-4, 60-20, 60-30, 60-50, 60-60, 60-250, 60-741, 45 Fed. Reg. 86,214 (Dec. 30, 1980). Cut from the day''s issue on GovInfo (FR-1980-12-30, pages 554-610 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,7 +2,7 @@ key: federal-register-73-25272
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Environmental Impact Statements: Proposed Guidelines, 28 C.F.R. Part 19'
+  title: Environmental Impact Statements, Proposed Guidelines, 28 C.F.R. Part 19
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
@@ -38,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- agency-organization
+subjects:
+- environment
+- land
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Impact Statements: Proposed Guidelines, 28 C.F.R. Part 19, 38 Fed. Reg. 32,931 (Nov. 29, 1973). Cut from the day''s issue on GovInfo (FR-1973-11-29, pages 29-40 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Environmental Impact Statements, Proposed Guidelines, 28 C.F.R. Part 19, 38 Fed. Reg. 32,931 (Nov. 29, 1973). Cut from the day''s issue on GovInfo (FR-1973-11-29, pages 29-40 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-91-18825
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Federal Energy Regulatory Commission
+  title: National Pollutant Discharge Elimination System General Permits and Reporting Requirements for Storm Water Discharges Associated With Industrial Activity, 40 C.F.R. Part 122
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: '40945'
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 91-18825
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-08-16/pdf/FR-1991-08-16.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+subjects:
+- environment
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Federal Energy Regulatory Commission, 56 Fed. Reg. 40,945 (Aug. 16, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-16, pages 213-274 of the scan), kept because it is about Indians or tribes (names Indians or tribes 32 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Pollutant Discharge Elimination System General Permits and Reporting Requirements for Storm Water Discharges Associated With Industrial Activity, 40 C.F.R. Part 122, 56 Fed. Reg. 40,945 (Aug. 16, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-16, pages 213-274 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

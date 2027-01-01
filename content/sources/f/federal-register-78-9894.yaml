@@ -1,0 +1,72 @@
+key: federal-register-78-9894
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Commercial and Recreational Salmon Fisheries off the Coasts of Washington, Oregon, and California, 50 C.F.R. Part 661
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: 15629-15720
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
+  number: FR Doc. 78-9894
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-04-14/pdf/FR-1978-04-14.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 4
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-04-14/pdf/FR-1978-04-14.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-9638
+- federal-register-78-9815
+- federal-register-78-9966
+file:
+  storage_key: federal-register/1978/78-9894.pdf
+  checksum: 5e0642b9cf9cf33b87694821c6e18aaf6d26ec0d9a3ceb10829bfec2f1e0442d
+  media_type: application/pdf
+  bytes: 37572413
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- makah-indian-tribe-of-the-makah-indian-reservation
+- quileute-tribe-of-the-quileute-reservation
+- hoh-indian-tribe
+- quinault-indian-nation
+- nez-perce-tribe
+- confederated-tribes-of-the-umatilla-indian-reservation
+- hoopa-valley-tribe
+- yurok-tribe-of-the-yurok-reservation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+topics:
+- fisheries
+subjects:
+- treaties
+- jurisdiction
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Commercial and Recreational Salmon Fisheries off the Coasts of Washington, Oregon, and California, 50 C.F.R. Part 661, 43 Fed. Reg. 15,629 (Apr. 14, 1978). Cut from the day''s issue on GovInfo (FR-1978-04-14, pages 39-130 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-04-14 by script; not compared with the printed page

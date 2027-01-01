@@ -2,11 +2,13 @@ key: federal-register-89-29068
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections National Oceanic and Atmospheric Administration
+  title: Regulations Governing the Taking of Marine Mammals Incidental to Commercial Fishing Operations; Interim Exemption for Commercial Fisheries, 50 C.F.R. Part 229
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '54'
   page: 51549-51728
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
   number: FR Doc. 89-29068
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1989-12-15/pdf/FR-1989-12-15.pdf
@@ -24,7 +26,6 @@ original_link: https://www.govinfo.gov/content/pkg/FR-1989-12-15/pdf/FR-1989-12-
 retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-89-29260
-- federal-register-89-29267
 file:
   storage_key: federal-register/1989/89-29068.pdf
   checksum: 43f8d565e05e54ab3393ade3ef9b98078de3fed1b9066b399baa042eb442d79f
@@ -37,13 +38,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- fisheries
+- hunting-and-wildlife
+- tribal-government
+subjects:
+- treaties
+- jurisdiction
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections National Oceanic and Atmospheric Administration, 54 Fed. Reg. 51,549 (Dec. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-15, pages 211-290 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Regulations Governing the Taking of Marine Mammals Incidental to Commercial Fishing Operations; Interim Exemption for Commercial Fisheries, 50 C.F.R. Part 229, 54 Fed. Reg. 51,549 (Dec. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-12-15, pages 211-290 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

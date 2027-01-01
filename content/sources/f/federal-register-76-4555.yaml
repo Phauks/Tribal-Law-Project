@@ -2,13 +2,13 @@ key: federal-register-76-4555
 kind: federal-register-notice
 citation:
   type: legislation
-  title: California State Advisory Board Meeting
+  title: Data Definitions for Revenue Sharing, Including the Population of Indian Tribes and Alaskan Native Villages
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 7432-7434
   author:
-  - literal: U.S. Department of the Interior, Bureau of Land Management
+  - literal: U.S. Department of the Treasury, Office of Revenue Sharing
   number: FR Doc. 76-4555
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1976-02-18/pdf/FR-1976-02-18.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- statistics
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: California State Advisory Board Meeting, 41 Fed. Reg. 7432 (Feb. 18, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-18, pages 62-64 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Data Definitions for Revenue Sharing, Including the Population of Indian Tribes and Alaskan Native Villages, 41 Fed. Reg. 7432 (Feb. 18, 1976). Cut from the day''s issue on GovInfo (FR-1976-02-18, pages 62-64 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Opus 5.6 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

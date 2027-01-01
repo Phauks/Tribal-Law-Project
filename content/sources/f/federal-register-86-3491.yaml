@@ -2,13 +2,13 @@ key: federal-register-86-3491
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Tolerance for Ethylene Dibromide, 40 CFR Part 180
+  title: Lead-Based Paint Hazard Elimination in Public and Indian Housing; Proposed Rule, 24 C.F.R. Parts 35, 905, 965 and 968
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '51'
   page: 5664-5684
   author:
-  - literal: U.S. Environmental Protection Agency
+  - literal: U.S. Department of Housing and Urban Development, Office of the Secretary
   number: FR Doc. 86-3491
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1986-02-14/pdf/FR-1986-02-14.pdf
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+- health
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Tolerance for Ethylene Dibromide, 40 CFR Part 180, 51 Fed. Reg. 5664 (Feb. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-02-14, pages 160-180 of the scan), kept because its pages name Indians or tribes, though the document itself does not. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Lead-Based Paint Hazard Elimination in Public and Indian Housing; Proposed Rule, 24 C.F.R. Parts 35, 905, 965 and 968, 51 Fed. Reg. 5664 (Feb. 14, 1986). Cut from the day''s issue on GovInfo (FR-1986-02-14, pages 160-180 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

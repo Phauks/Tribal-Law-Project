@@ -2,7 +2,7 @@ key: federal-register-91-8858
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Public Housing Management Assessment Program, 24 CFR Part 901
+  title: Public Housing Management Assessment Program, Proposed Rule, 24 C.F.R. Part 901
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
@@ -38,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Public Housing Management Assessment Program, 24 CFR Part 901, 56 Fed. Reg. 15,710 (Apr. 17, 1991). Cut from the day''s issue on GovInfo (FR-1991-04-17, pages 240-270 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Housing Management Assessment Program, Proposed Rule, 24 C.F.R. Part 901, 56 Fed. Reg. 15,710 (Apr. 17, 1991). Cut from the day''s issue on GovInfo (FR-1991-04-17, pages 240-270 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
