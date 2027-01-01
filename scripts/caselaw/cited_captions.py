@@ -7,8 +7,8 @@ The volume, reporter, page and docket number stay, so the citation still leads t
 
 A caption counts as the redacted case's when both parties' names stand on either side of "v.", or when the case's
 own citation or docket number follows within a short distance. Two cases can share a caption ("Smith v. Smith"), so a
-caption followed by the citation of some other case is left alone, and one with the same name on both sides counts only in an
-opinion that also gives the case's own citation. After that, the case's short name is replaced where
+caption followed by the citation of some other case is left alone, and one with the same name on both sides, or a nation, court
+or agency on one side, counts only in an opinion that also gives the case's own citation. After that, the case's short name is replaced where
 it stands alone as a case name (in italics, or before a citation or "supra"). Any other use of the short name is
 returned for a person to read, since it can belong to someone else.
 """
@@ -27,7 +27,15 @@ OWN_REPORTERS = re.compile(r"^(?:N(?:av|T)|Am\.?\s*Tr|Indian)")
 INSTITUTION = re.compile(r"\b(?:Nation|Tribes?|Court|State|Department|Division|Office|Council|Commission|Authority|Community|Services|Board|Agency|Co|Company|Inc)\b", re.IGNORECASE)
 OTHER_CITATION = re.compile(r"\b\d+\s+(?:U\.\s?S\.|S\.\s?Ct\.|F\.\s?(?:Supp\.\s?)?(?:[23]d)?|[A-Z][A-Za-z]*\.(?:\s?[A-Z]\.)?\s?[23]d|Nav\.\s?R\.|Am\.\s?Tribal\s?Law)\s+\d+")
 CAPTION_WINDOW = 260  # characters of text before a citation that can hold the case's caption
-SENTENCE_START = re.compile(r";|</p>|<p\b|\)\s*[.,]?\s*(?=[A-Z<(])|[.?!][”\"’']?\s+(?=(?:<em>)?(?:See|Cf|Accord|But|The|In|This|We)\b)")
+SENTENCE_START = re.compile(r";|</p>|<p\b[^>]*>|\)\s*[.,]?\s*(?=[A-Z<(])|[.?!][”\"’']?\s+(?=(?:<em>)?(?:See|Cf|Accord|But|The|In|This|We)\b)")
+
+
+def outside_tag(fragment: str, position: int, direction: int) -> int:
+    """The position itself, or when it falls inside a tag, the end of that tag (1) or its start (-1)."""
+    opened = fragment.rfind("<", 0, position)
+    if opened <= fragment.rfind(">", 0, position):
+        return position
+    return opened if direction < 0 else fragment.index(">", position) + 1
 
 
 @dataclass
@@ -38,6 +46,7 @@ class CitedCase:
     citation: re.Pattern
     versus: re.Pattern | None
     same_names: bool = False  # the same surname on both sides, as in "Smith v. Smith"
+    institution: bool = False  # a nation, court or agency on one side, as in "Smith v. Example Nation"
     mentioned: re.Pattern = field(init=False)
 
     def __post_init__(self) -> None:
@@ -75,7 +84,8 @@ def cited_case(key: str, entry: dict, case: dict) -> CitedCase | None:
             same_names = ends[0].lower() == ends[1].lower()
             versus = re.compile(rf"(?<!\w){re.escape(ends[0])}{TAG},?\s*{TAG}\s*v(?:s)?\.?{TAG}\s*{TAG}(?:[A-Z][\w.]*\s+){{0,2}}{re.escape(ends[1])}(?!\w)", re.IGNORECASE)
     docket = case.get("docket_number") or ""
-    return CitedCase(key, redactor, names, citation_pattern([c["cite"] for c in case.get("citations", [])], docket), versus, same_names)
+    institution = bool(INSTITUTION.search(case.get("name_abbreviation") or ""))
+    return CitedCase(key, redactor, names, citation_pattern([c["cite"] for c in case.get("citations", [])], docket), versus, same_names, institution)
 
 
 class CitedCaptions:
@@ -94,8 +104,8 @@ class CitedCaptions:
             cited = list(case.citation.finditer(fragment))
             spans = self._captions(fragment, case, bool(cited))
             for match in cited:
-                start = self._caption_start(fragment, match.start())
-                spans.append((start, match.start()))
+                end = outside_tag(fragment, match.start(), -1)  # a citation is also in its link's address
+                spans.append((min(self._caption_start(fragment, end), end), end))
             if not spans:
                 continue
             fragment, count = self._replace(fragment, spans, case)
@@ -116,11 +126,14 @@ class CitedCaptions:
     @staticmethod
     def _captions(fragment: str, case: CitedCase, cited: bool) -> list[tuple[int, int]]:
         """Where the case's caption stands with both names, leaving out other cases that share it."""
-        if case.versus is None or (case.same_names and not cited):
+        if case.versus is None:
             return []
-        # Cases against an institution or with one surname on both sides are common, so another citation means another case.
+        # Cases against an institution or with one surname on both sides are common, so they count only in an opinion that
+        # gives the case's own citation, and another citation means another case.
         # For the rest, another citation to the same reporters is a misprint of this case's own.
-        shared = case.same_names or INSTITUTION.search(case.versus.pattern)
+        shared = case.same_names or INSTITUTION.search(case.versus.pattern) or case.institution
+        if shared and not cited:
+            return []
         spans = []
         for match in case.versus.finditer(fragment):
             after = fragment[match.end():match.end() + 400]
@@ -143,7 +156,7 @@ class CitedCaptions:
                 continue
             seen += 1
         breaks = [match.end() for pattern in (SENTENCE_START, OTHER_CITATION) for match in pattern.finditer(fragment, start, end)]
-        return max(breaks, default=max(start, 0))
+        return outside_tag(fragment, max(breaks, default=max(start, 0)), 1)
 
     @staticmethod
     def _replace(fragment: str, spans: list[tuple[int, int]], case: CitedCase) -> tuple[str, int]:
