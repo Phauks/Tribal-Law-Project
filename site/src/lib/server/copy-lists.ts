@@ -195,7 +195,8 @@ const folderLists: Record<string, string> = {
 	gaming: 'gaming-compacts',
 	'approved-nation-laws': 'approved-nation-laws',
 	'historic-nation-laws': 'historic-nation-laws',
-	'historic-maps': 'historic-maps'
+	'historic-maps': 'historic-maps',
+	'reform-and-policy-records': 'reform-and-policy-records'
 };
 
 /** The lists that are not one nation's, in page order: federal documents, then state material. */
@@ -246,6 +247,7 @@ const fixedGroups: Record<string, string> = {
 	'approved-nation-laws': 'Nations’ laws approved by federal agencies',
 	'historic-nation-laws': 'Nations’ historic laws',
 	'historic-maps': 'Historic maps',
+	'reform-and-policy-records': 'Reform and policy records, 1869 to 1945',
 	'other-federal': 'Other federal documents',
 	// Published state and territorial court opinions (decision record 0060).
 	'state-court-opinions': 'State court opinions',

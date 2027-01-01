@@ -28,6 +28,7 @@ queries:
 - Which federal rules nations commented on, as Regulations.gov lists them
 - Which congressional hearings, reports and prints on Indian affairs from before 1995 the Internet Archive holds and GovInfo and the Serial Set do not
 - Which of the National Archives' photographs of the signed Indian treaties can be had without its catalog, which bars scripts
+- What the Board of Indian Commissioners, the reform associations, the Society of American Indians and the Indian Service published on federal Indian policy from 1869 to 1945
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -72,3 +73,11 @@ Thread "Find more materials to collect". The download lists are under `research/
 - **Where they went.** 39 join treaties the project already had, as a picture of the signed original beside the printed text. The other 8 are new records: Ratified Indian Treaties 1 to 7, which Great Britain and the colonies made between 1722 and 1768, and 19A, of 1793.
 - **Dates left blank.** The catalog gives Ratified Indian Treaty 5 only a year and Ratified Indian Treaty 3 only a month.
 - **Still missing.** The other 327 of the 374 open only in a browser, at the National Archives Catalog. The scans are handwriting, so they have no text that can be searched.
+
+## Reform organizations and policy records
+
+- **What was looked for.** The published record of the people who shaped federal Indian policy between the Civil War and 1945, and of the Native people who answered them.
+- **What was taken.** 231 documents, 26,350 pages: 108 issues of the Indian Service's magazine *Indians at Work* (1933 to 1945); 47 annual reports and other papers of the Board of Indian Commissioners (1869 to 1928); 29 issues and papers of the Society of American Indians (1912 to 1920); 21 reports and pamphlets of the Indian Rights Association (1884 to 1924); 8 volumes of the Lake Mohonk conferences (1885 to 1916); and 18 others, among them the Yakima Nation's memorial of 1913 against Senate Bill 6693. `selection.csv` gives the reason for each of the 84 items left out.
+- **Rights.** The Board's and the Indian Service's works are works of the United States government. The others were published before 1932, so their copyright has ended.
+- **Kept but not served.** Six boxes of the Board's files for 1912 to 1922, from the Edward E. Ayer Papers, are unpublished letters by many people, and their rights were not worked out.
+- **Dates.** The year of a Board report is the one the report covers, not the one it was printed in.
