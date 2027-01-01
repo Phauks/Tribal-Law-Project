@@ -16,7 +16,8 @@ website itself does no rewriting):
 2. When the Project matched the citation to a case the project does not hold, and
    `external` is on, it links to that case on case.law, marked as leaving the site
    (class="external", opens in a new tab).
-3. Otherwise the citation stays as plain text. Nothing is dropped.
+3. Otherwise the citation stays as plain text. Nothing is dropped. So does the citation of a Tribal opinion held for a
+   privacy review, since case.law shows it with every name.
 
 Page numbers (#p282) and footnote links inside the page are kept as they are.
 """
@@ -42,6 +43,7 @@ CAPTURE_INDEX = capture_index.INDEX
 REPORTERS = ROOT / "research" / "tribal-court-opinions" / "cap-reporters.json"
 CASE_LAW_VIEWER = "https://case.law/caselaw/"
 COPY_TOPICS = {"caselaw-access-project", "state-court-opinions", "federal-court-opinions"}
+TRIBAL_REPORTERS = {"am-tribal-law", "navajo-rptr"}
 LAW_KINDS = {"federal-statute", "federal-regulation", "federal-register-notice", "federal-agency-document", "executive-order"}
 
 CAP_LINK = re.compile(r"static\.case\.law/([^/]+)/([^/]+)/(?:html|cases)/([^/.]+)\.(?:html|json)")
@@ -77,11 +79,13 @@ def path_cite(path: str, names: dict[str, str]) -> str | None:
 
 
 class CitationLinks:
-    def __init__(self, external: bool = True) -> None:
+    def __init__(self, external: bool = True, lifted: set[str] | None = None) -> None:
         self.external = external
+        self.lifted = lifted or set()  # copy keys whose hold is lifted in the same run, so the index still has it
         self.names = reporter_names()
         self.by_cite: dict[str, str] = {}
         self.by_path: dict[str, str] = {}
+        self.held_paths: set[str] = set()  # Tribal opinions held for a privacy review: their citations stay as text
         self.counts: Counter = Counter()
         self._read_records()
         self._read_copies()
@@ -126,7 +130,12 @@ class CitationLinks:
 
     def _read_copies(self) -> None:
         for row in capture_index.read_rows():
-            if row["topic"] not in COPY_TOPICS or row["media_type"] != "text/html" or row["redistribution"] != "yes":
+            if row["topic"] not in COPY_TOPICS or row["media_type"] != "text/html":
+                continue
+            if row["redistribution"] != "yes" and row["key"] not in self.lifted:
+                path = row["key"].removesuffix(".html").split("/")[1:]
+                if path[0] in TRIBAL_REPORTERS:
+                    self.held_paths.add("/".join(path))
                 continue
             parts = row["key"].removesuffix(".html").split("/")
             if len(parts) != 4:
@@ -136,6 +145,8 @@ class CitationLinks:
 
     def target(self, cite: str, paths: list[str]) -> tuple[str, str | None]:
         """("ours" | "external" | "text", link) for one citation."""
+        if any(path.strip("/") in self.held_paths for path in paths):
+            return "text", None
         for path in paths:
             if path.strip("/") in self.by_path:
                 return "ours", self.by_path[path.strip("/")]
