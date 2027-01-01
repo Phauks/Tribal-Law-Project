@@ -10,7 +10,7 @@ export const usageLabels: Record<string, string> = {
 export const basisLabels: Record<string, string> = {
 	source: 'Restates its sources',
 	'project-analysis': 'Our own choice',
-	'source-and-project-analysis': 'Its sources and our own choice'
+	'source-and-project-analysis': 'Restates its sources, with our own choice of usage'
 };
 
 export const statusLabels: Record<string, string> = {

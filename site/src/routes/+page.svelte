@@ -11,7 +11,7 @@
 	let { data }: PageProps = $props();
 
 	// Find the law, from the home page: the two pickers send the reader to /nations/law with both in the address.
-	const nationChoices = nationNames.map(([label, id]) => ({ value: id, label }));
+	const nationChoices = nationNames.map(([label, id, keywords]) => ({ value: id, label, keywords }));
 	const subjectChoices: { value: LawSubjectChoice; label: string }[] = [
 		{ value: 'all', label: 'All subjects' },
 		...lawSubjects.map((subject) => ({ value: subject.key, label: subject.label }))

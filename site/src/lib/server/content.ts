@@ -18,6 +18,7 @@ import { imageMayBeShown, type OfficialImageRecord, type ServableImage } from '.
 import { parseCsv } from '../csv.ts';
 import { readCaptureIndex } from './capture-index.ts';
 import { copiesByLink, copyPreference, isOfficeFile, linkForMatching, servedMediaTypes, type OfficeOriginal, type PublicCopy } from '../public-copies.ts';
+import { copyTitle } from '../readable-file-names.ts';
 import type { RecordBox } from '../essays/record-boxes.ts';
 import { applyRecordText, type RecordTextWords } from '../record-text.ts';
 
@@ -683,7 +684,7 @@ function indexedCopies(): PublicCopy[] {
 				bytes: Number(row.bytes),
 				links: row.link.split(/\s+/).filter((link) => linkForMatching(link)),
 				captured: row.captured.slice(0, 10),
-				title: row.title || row.key,
+				title: copyTitle(row.title, row.key, row.link.split(/\s+/)),
 				topic: row.topic || row.key.split('/')[0],
 				nations: row.nations.split(';').filter(Boolean),
 				rights: row.rights,

@@ -211,6 +211,7 @@
 
 <svelte:head>
 	<title>{page.officialName} · Nations · Tribal Law Project</title>
+	{#if !page.withdrawn}<meta name="description" content="{page.officialName}: its government, constitution and laws, courts and court opinions, languages and history, as far as published sources show, each with its source." />{/if}
 </svelte:head>
 
 <!-- For someone on the nation's team: Edit, History and Your nation's team in the masthead (decision record 0041). -->

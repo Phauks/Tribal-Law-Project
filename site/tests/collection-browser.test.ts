@@ -124,6 +124,55 @@ describe('collection browser', () => {
 		expect(view('q=3').groups[0].rows[0].key).toBe('c');
 	});
 
+	it('finds by year and by the names the filters give, but not by decade or kind', () => {
+		expect(view('q=1894').shown).toBe(1);
+		expect(view('q=cleveland').shown).toBe(3);
+		expect(view('q=cleveland+1886').groups[0].rows[0].key).toBe('c');
+		expect(view('q=1890s').shown).toBe(0);
+		expect(view('q=memoranda').shown).toBe(0);
+	});
+
+	it('reads "Pub. L." and "P.L." before a number as the number the list prints', () => {
+		const statutes: BrowseCollection = { ...collection, items: [{ key: 'x', title: 'Public Law 280: An Act To confer jurisdiction', number: '83-280', date: '1953-08-15', values: {} }, { key: 'y', title: 'Another act', number: '93-638', date: '1975-01-04', values: {} }] };
+		for (const words of ['Pub. L. 83-280', 'P.L. 280', 'PL 280', 'Pub. L. No. 83-280', 'public law 280']) expect(browseView(statutes, new URLSearchParams({ q: words })).shown, words).toBe(1);
+	});
+
+	it('counts the items with no nation, last in the Nation filter, and lists them when chosen', () => {
+		const some: BrowseCollection = {
+			...collection,
+			facets: [{ key: 'nation', label: 'Nation', order: 'count', shown: 1, values: { hopi: 'Hopi Tribe', zuni: 'Zuni Tribe' } }],
+			groupings: [],
+			defaultGroup: 'none',
+			items: [{ ...items[0], values: { nation: ['hopi'] } }, { ...items[1], values: { nation: ['zuni'] } }, { ...items[2], values: {} }]
+		};
+		const facet = browseView(some, new URLSearchParams()).facets[0];
+		expect(facet.options.map((option) => [option.label, option.count])).toEqual([['Hopi Tribe', 1], ['Nation not recorded', 1]]);
+		const chosen = browseView(some, new URLSearchParams('nation=not-recorded'));
+		expect(chosen.shown).toBe(1);
+		expect(chosen.chips[0].label).toBe('Nation not recorded');
+	});
+
+	it('puts a list with no date column in section order, with no years and no choice of order', () => {
+		const code: BrowseCollection = {
+			...collection,
+			facets: [{ key: 'state', label: 'State', order: 'count', shown: 6, values: { al: 'Alabama' } }],
+			groupings: [{ key: 'state', label: 'State', facet: 'state', byName: true }, { key: 'year', label: 'Year' }],
+			defaultGroup: 'state',
+			columns: [{ key: 'state', label: 'State' }],
+			items: [
+				{ key: 'one', title: 'Ala. Code § 36-21-125: One', date: '2020', values: { state: ['al'] } },
+				{ key: 'two', title: 'Ala. Code § 7-9A-902: Two', date: '1990', values: { state: ['al'] } },
+				{ key: 'three', title: 'Ala. Code § 7-10-1: Three', date: '2027', values: { state: ['al'] } }
+			]
+		};
+		const listed = browseView(code, new URLSearchParams());
+		expect(listed.groups[0].rows.map((row) => row.key)).toEqual(['two', 'three', 'one']);
+		expect(listed.years).toBeUndefined();
+		expect(listed.sorts).toEqual([]);
+		// By year, the years stay in order.
+		expect(browseView(code, new URLSearchParams('group=year')).groups.map((group) => group.label)).toEqual(['2027', '2020', '1990']);
+	});
+
 	it('places an item in the list the reader came from, or else among its President’s items, oldest first', () => {
 		const fromList = itemPlace(collection, 'd', new URLSearchParams('kind=executive-order'))!;
 		expect([fromList.position, fromList.total, fromList.label]).toEqual([2, 4, 'Executive orders']);

@@ -603,6 +603,14 @@
 		print-color-adjust: exact;
 	}
 
+	/* Windows high contrast removes background colors, and a bar is one. */
+	@media (forced-colors: active) {
+		.bar-fill {
+			forced-color-adjust: none;
+			background: CanvasText;
+		}
+	}
+
 	.bars li:has(a:hover) .bar-fill,
 	.bars li:has(a:focus-visible) .bar-fill {
 		background: var(--color-action);

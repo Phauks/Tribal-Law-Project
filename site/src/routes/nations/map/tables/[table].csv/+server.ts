@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { byStateColumns, byStateRows, hasStateTable, landAreaColumns, landAreaRows, mapTableFile, regionColumns, regionRows, shadedTable, stateColumns, stateRows } from '#lib/map-tables.ts';
 import { landAreasView, nationsMapPage, shadedView } from '#lib/server/nations-map.ts';
+import { builtSiteAddress } from '#lib/server/site-address.ts';
 import { shadedMapViews } from '#lib/shaded-map-views.ts';
 import { rowsToCsv, type TableColumn, type TableRow } from '#lib/tables/table-definition.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
@@ -28,6 +29,5 @@ export const GET: RequestHandler = ({ params }) => {
 	const build = tables().get(params.table);
 	if (!build) error(404, 'There is no map table by that name');
 	const { columns, rows } = build();
-	// Addresses are written from the site's root, since the file is built before the site has a domain.
-	return csvResponse(rowsToCsv(columns, rows), { fileName: `${params.table}.csv` });
+	return csvResponse(rowsToCsv(columns, rows, builtSiteAddress()), { fileName: `${params.table}.csv` });
 };

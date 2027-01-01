@@ -95,8 +95,11 @@
 	const outlineOfHeadings = $derived(outlineItems.every((item) => item.link.startsWith('#')));
 	const outlineLabel = $derived(outlineOfHeadings ? 'On This Page' : 'Contents');
 
+	// ---- A page's own tools, such as the search page's filters (src/lib/sidebar-tools.svelte.ts) ----
+	const tools = $derived(sidebarTools.current);
+
 	// Whether the wide column has anything to show. The home page never has a column.
-	const columnEmpty = $derived(path === '/' || !(family || outlineItems.length > 0 || followedPage || editing?.work));
+	const columnEmpty = $derived(path === '/' || !(family || outlineItems.length > 0 || followedPage || editing?.work || tools));
 
 	// What the phone strip names beside "Menu".
 	const localTitle = $derived(
@@ -223,9 +226,6 @@
 			nav.scrollBy({ top: shift, behavior: reduce ? 'auto' : 'smooth' });
 		});
 	});
-
-	// ---- A page's own tools, such as the search page's filters (src/lib/sidebar-tools.svelte.ts) ----
-	const tools = $derived(sidebarTools.current);
 
 	// ---- The phone sheets ----
 	let menuSheet: HTMLDetailsElement | undefined = $state();

@@ -79,6 +79,18 @@ export const browsePaths: Record<BrowseIdentifier, string> = Object.fromEntries(
 	Object.entries(browsePages).flatMap(([section, pages]) => Object.entries(pages).map(([segment, identifier]) => [identifier, `/${section}/${segment}`]))
 ) as Record<BrowseIdentifier, string>;
 
+/**
+ * Where a browsed collection's old list on the Statistics page moved to
+ * (/stats/treaties to /laws/treaties), or undefined for any other address.
+ * The Worker sends the reader on itself (src/hooks.server.ts): a redirect
+ * built as a file reaches only another built file, and these pages are drawn
+ * by the Worker, so readers of the old address got "Page not found".
+ */
+export function movedStatisticsList(pathname: string): string | undefined {
+	const identifier = /^\/stats\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1];
+	return identifier !== undefined && Object.hasOwn(browsePaths, identifier) ? browsePaths[identifier as BrowseIdentifier] : undefined;
+}
+
 export const browseIdentifiers = Object.keys(browsePaths) as BrowseIdentifier[];
 
 /** The collection browsed at /<section>/<segment>, if any. */

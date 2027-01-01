@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { nations } from '#lib/server/content.ts';
+import { builtSiteAddress } from '#lib/server/site-address.ts';
 import { nationTimelineFile } from '#lib/server/timeline.ts';
 import { timelineCsv } from '#lib/timeline.ts';
 import type { EntryGenerator, RequestHandler } from './$types';
@@ -13,5 +14,5 @@ export const entries: EntryGenerator = () => nations().map((record) => ({ id: re
 export const GET: RequestHandler = ({ params }) => {
 	const rows = nationTimelineFile(params.id);
 	if (!rows) error(404, 'No published record has that identifier.');
-	return csvResponse(timelineCsv(rows), { fileName: `${params.id}-timeline.csv` });
+	return csvResponse(timelineCsv(rows, builtSiteAddress()), { fileName: `${params.id}-timeline.csv` });
 };
