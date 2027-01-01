@@ -1,0 +1,44 @@
+key: utah-legislative-drafting-manual
+kind: state-agency-document
+citation:
+  type: webpage
+  title: Legislative Drafting Style Manual
+  publisher: Utah Office of Legislative Research and General Counsel
+  URL: https://le.utah.gov/documents/ldm/draftingmanual.html
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://le.utah.gov/documents/ldm/draftingmanual.html
+retrieved: '2027-01-01'
+file:
+  storage_key: legislative-drafting/utah-legislative-drafting-manual.html
+  checksum: 41e761df566a56980deefb27069b0791284b4f17f3707fe179533774ca19a3e3
+  media_type: text/html
+  bytes: 657625
+rights:
+  status: not-assessed
+  basis: link-only
+  basis_note: 'Published by a state legislature''s staff, which may hold a copyright in it: linked, and a copy is kept privately.'
+  redistribution: false
+jurisdictions:
+- level: state
+  state: UT
+topics:
+- legislative-drafting
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2027-01-01-legislative-drafting
+notes: Read by an AI assistant for its drafting rules, not yet checked by a person (Unverified).
+review:
+  status: unverified
+  by: Claude (AI assistant)
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: 'Publisher''s page only: https://le.utah.gov/documents/ldm/draftingmanual.html'
