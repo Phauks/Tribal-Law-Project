@@ -9,7 +9,7 @@ The website keeps its own copy of many documents it cites and serves them at `/c
 
 Never copied or served:
 
-- Westlaw prints and journal articles (always `no`, decision record 0030), books, and anything else under copyright.
+- Westlaw prints and journal articles (always `no`, decision record 0030), and books and anything else still under copyright. A book whose copyright has ended, or never existed, is served like any other document (decision record [0071](decisions/0071-serve-books-whose-copyright-has-ended.md)).
 - Tribal codes copied from commercial code publishers (eCode360, Municode, Code Publishing Company, American Legal Publishing), whose compilations can carry their own copyright and terms.
 - Constitutions and laws whose only published address is the National Indian Law Library's. NILL says a nation's permission to NILL is not consent to use its laws elsewhere, so the copies stay in the bucket and pages link to NILL until the nation agrees (decision record [0043](decisions/0043-link-to-the-national-indian-law-library-for-its-copies.md)).
 - State court documents marked `government-edict`, for now. Some, such as the Alaska restorative justice plans, were written with tribes, so each needs a look first.
