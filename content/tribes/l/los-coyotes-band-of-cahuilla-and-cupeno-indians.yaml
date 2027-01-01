@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Los Coyotes Band of Cahuilla and Cupeno Indians, California
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Los Coyotes Band of Cahuilla Mission Indians of the Los Coyotes Reservation
+    source: bia-recognized-entities-2005
+    confidence: high
+    verification: bulk-import
+    as_of: '2005-11-25'
+    locator: 70 Fed. Reg. 71195
+    note: An earlier name, printed in the federal lists from 1981 to 2005.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)

@@ -18,8 +18,11 @@ export interface SearchEntry {
 	title: string;
 	/** Other names that should find it: self-designations, former names, aliases, acronyms. */
 	also?: string[];
+	/** Those of them it no longer goes by, which a result calls former. */
+	former?: string[];
 	/**
-	 * The sets it belongs to, such as the Marshall Trilogy (content/search/names.yaml),
+	 * The sets it belongs to, such as the Marshall Trilogy (content/search/names.yaml)
+	 * or what a nation's people are called (content/search/nation-names.yaml),
 	 * each as its names: the name shown first, then other names for the set. Any of them finds every member.
 	 */
 	groups?: string[][];
@@ -233,6 +236,13 @@ export function searchEntries(entries: SearchEntry[], query: string): SearchResu
 /** The other name to show beside a result found by one, unless the result's title or own line already gives it, as the line gives a citation. */
 export function otherNameToShow(result: Pick<SearchResult, 'title' | 'matchedName' | 'detail'>): string | undefined {
 	return result.matchedName && !result.detail?.includes(result.matchedName) && !result.title.includes(result.matchedName) ? result.matchedName : undefined;
+}
+
+/** Why a result matches when its title doesn't show it: the other name that found it, or what its set is called. */
+export function matchNote(result: Pick<SearchResult, 'title' | 'matchedName' | 'matchedGroup' | 'former' | 'detail'>): string | undefined {
+	const name = otherNameToShow(result);
+	if (!name) return result.matchedGroup;
+	return `${result.former?.includes(name) ? 'formerly' : 'also'} called ${name}`;
 }
 
 let indexRequest: Promise<SearchEntry[]> | undefined;

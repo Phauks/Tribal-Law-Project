@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Stockbridge Munsee Community, Wisconsin
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Stockbridge-Munsee Community of Mohican Indians of Wisconsin
+    source: bia-recognized-entities-2002
+    confidence: high
+    verification: bulk-import
+    as_of: '2002-07-12'
+    locator: 67 Fed. Reg. 46331
+    note: An earlier name, printed in the federal lists from 1980 to 2002.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)

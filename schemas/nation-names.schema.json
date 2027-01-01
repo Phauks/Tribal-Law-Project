@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Phauks/Tribal-Law-Project/schemas/nation-names.schema.json",
+  "title": "Names of nations' peoples",
+  "description": "content/search/nation-names.yaml: what each Native nation's people are called, with older names and spellings, and the federally recognized nations each name covers. One name can cover many nations (Sioux, Chippewa). The site search finds a nation by these names and shows the first (site/src/lib/server/search-index.ts).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checked", "census", "peoples"],
+  "properties": {
+    "checked": { "$ref": "common.schema.json#/$defs/calendarDate", "description": "When every basis was last checked." },
+    "census": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation", "link"],
+      "properties": {
+        "citation": { "type": "string", "minLength": 1 },
+        "link": { "type": "string", "format": "uri", "pattern": "^https://" }
+      },
+      "description": "Where the Census Bureau's groupings below are printed."
+    },
+    "peoples": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/people" } }
+  },
+  "$defs": {
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation", "link", "words"],
+      "properties": {
+        "source": { "$ref": "common.schema.json#/$defs/slug", "description": "The source record, when there is one." },
+        "citation": { "type": "string", "minLength": 1 },
+        "link": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "words": { "type": "string", "minLength": 1, "description": "The source's own words, copied exactly; for a treaty, the party as its reading names it (research/treaty-readings)." }
+      }
+    },
+    "nation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nation"],
+      "properties": {
+        "nation": { "$ref": "common.schema.json#/$defs/slug", "description": "The nation's record." },
+        "basis": { "$ref": "#/$defs/basis", "description": "What ties the nation to the name, when its own record doesn't give the name." },
+        "census": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["grouping", "code", "entry"],
+          "properties": {
+            "grouping": { "type": "string", "minLength": 1, "description": "The Census Bureau's tribal grouping." },
+            "code": { "type": "string", "pattern": "^[A-Z][0-9]{2}$", "description": "The nation's code in it." },
+            "entry": { "type": "string", "minLength": 1, "description": "The nation as the Census Bureau names it." }
+          },
+          "description": "The Census Bureau grouping that puts the nation under the name."
+        }
+      },
+      "not": { "required": ["basis", "census"] }
+    },
+    "people": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["names", "nations"],
+      "properties": {
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The names, the one shown first."
+        },
+        "basis": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/basis" }, "description": "Where the names and spellings come from, when not from the nations' own records." },
+        "partial": { "const": true, "description": "Other nations include this people too, with no basis found yet, so scripts don't link documents by its names (scripts/law/nation_names.py)." },
+        "nations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nation" } }
+      }
+    }
+  }
+}

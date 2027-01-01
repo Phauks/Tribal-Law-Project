@@ -3,6 +3,21 @@ entity_type: native-nation
 names:
   official: Confederated Tribes and Bands of the Yakama Nation
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Confederated Tribes and Bands of the Yakima Indian Nation of the Yakima Reservation, Washington
+    source: bia-recognized-entities-1993
+    confidence: high
+    verification: bulk-import
+    as_of: '1993-10-21'
+    locator: 58 Fed. Reg. 54366
+    note: An earlier name, printed in the federal lists from 1981 to 1993.
+  - name: Confederated Tribes and Bands of the Yakama Indian Nation of the Yakama Reservation
+    source: bia-recognized-entities-2003
+    confidence: high
+    verification: bulk-import
+    as_of: '2003-12-05'
+    locator: 68 Fed. Reg. 68181
+    note: An earlier name, printed in the federal lists from 1995 to 2003.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)

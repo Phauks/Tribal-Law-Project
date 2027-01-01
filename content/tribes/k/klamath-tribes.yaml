@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Klamath Tribes
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Klamath Indian Tribe of Oregon
+    source: bia-recognized-entities-2008
+    confidence: high
+    verification: bulk-import
+    as_of: '2008-04-04'
+    locator: 73 Fed. Reg. 18554
+    note: An earlier name, printed in the federal lists from 1988 to 2008.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)

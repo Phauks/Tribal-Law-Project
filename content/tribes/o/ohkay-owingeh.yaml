@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Ohkay Owingeh, New Mexico
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Pueblo of San Juan
+    source: bia-recognized-entities-2022
+    confidence: high
+    verification: bulk-import
+    as_of: '2022-01-28'
+    locator: 87 Fed. Reg. 4638
+    note: An earlier name, printed in the federal lists from 1980 to 2022.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)

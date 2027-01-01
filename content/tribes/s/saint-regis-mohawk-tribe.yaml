@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Saint Regis Mohawk Tribe
   official_source: bia-recognized-entities-2026
+  former:
+  - name: St. Regis Band of Mohawk Indians of New York
+    source: bia-recognized-entities-2021-01-29
+    confidence: high
+    verification: bulk-import
+    as_of: '2021-01-29'
+    locator: 86 Fed. Reg. 7556
+    note: An earlier name, printed in the federal lists from 1979 to 2021.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4105 (Jan. 30, 2026)

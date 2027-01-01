@@ -16,7 +16,8 @@
  *   collection's list. tests/search-coverage.test.ts fails when a page has
  *   no entry and no stated reason to be left out.
  * - Other names and sets (content/search/names.yaml), each with a published
- *   basis, added to the entries they name.
+ *   basis, added to the entries they name; and what each nation's people are
+ *   called, with older names and spellings (content/search/nation-names.yaml).
  *
  * Nations' choices about their own laws and court opinions are applied when
  * the file is served (src/lib/restricted-files.ts, filterSearchIndex).
@@ -39,7 +40,7 @@ import { savedCopyFor } from './markdown.ts';
 import { copyPagePath, type PublicCopy } from '../public-copies.ts';
 import { glossaryTermSummaries, publishedGlossary } from './glossary-entries.ts';
 import { isCaseRecord, isLawRecord, recordName, recordPageLink } from './law-records.ts';
-import { nationIndexRows, otherNamesOf } from './nation-index.ts';
+import { formerNamesOf, nationIndexRows, otherNamesOf } from './nation-index.ts';
 import { publishedStories, storySummaries, storyTags } from './stories.ts';
 import { removalJourneys } from './removals.ts';
 import { stateCodeList } from './state-codes.ts';
@@ -126,10 +127,12 @@ function nationEntries(): SearchEntry[] {
 		const showsImage = (record?.official_images ?? []).some((image) => image.private_copy && imageMayBeShown(image));
 		const badges = recognitionBadges(record?.recognition ?? []);
 		const unique = otherNamesOf(row, record);
+		const former = formerNamesOf(row, record);
 		return {
 			kind: 'nation',
 			title: row.name,
 			...(unique.length > 0 ? { also: unique } : {}),
+			...(former.length > 0 ? { former } : {}),
 			detail: [group, row.statesText].filter(Boolean).join(' · '),
 			...(badges.length > 0 ? { badges } : {}),
 			...(showsImage ? { image: imagePath(row.id) } : {}),
@@ -308,8 +311,30 @@ export function namedItemLink(item: string): string | undefined {
 	return item.startsWith('/') ? item : recordPageLink(item);
 }
 
+export interface NationNamesFile {
+	checked: string;
+	census: { citation: string; link: string };
+	peoples: {
+		/** The first is the one a result shows. */
+		names: string[];
+		basis?: NameBasis[];
+		partial?: true;
+		nations: { nation: string; basis?: NameBasis; census?: { grouping: string; code: string; entry: string } }[];
+	}[];
+}
+
+/** What nations' peoples are called, as laws, treaties and reports name them (content/search/nation-names.yaml). */
+export function nationNamesFile(): NationNamesFile {
+	return parse(readFileSync(path.join(repositoryRoot, 'content/search/nation-names.yaml'), 'utf8')) as NationNamesFile;
+}
+
+/** A people's names as readers and old documents write them: "Papago", "Papagos", "Papago Indians" and "Papago Tribe". */
+function namesAsWritten(names: string[]): string[] {
+	return names.flatMap((name) => [name, ...(/[a-z]$/.test(name) && !/[sxz]$/.test(name) ? [`${name}s`] : []), `${name} Indians`, `${name} Tribe`]);
+}
+
 /** The entries with the other names and sets they belong to added; a name for something the index has no entry for is left out. */
-function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchNamesFile()): SearchEntry[] {
+function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchNamesFile(), peoples = nationNamesFile().peoples): SearchEntry[] {
 	const also = new Map<string, string[]>();
 	const groups = new Map<string, string[][]>();
 	for (const name of file.names) {
@@ -320,6 +345,17 @@ function withSearchNames(entries: SearchEntry[], file: SearchNamesFile = searchN
 		for (const item of group.items) {
 			const link = namedItemLink(item);
 			if (link) groups.set(link, [...(groups.get(link) ?? []), group.names]);
+		}
+	}
+	for (const people of peoples) {
+		// A result shows the first, such as "Hopi people".
+		const shown = `${people.names[0]} people`;
+		const names = namesAsWritten(people.names);
+		for (const { nation, basis, census } of people.nations) {
+			const link = `/nations/${nation}`;
+			// A nation whose own record gives the name comes before one that also includes the people: the Nez Perce Tribe before the Colville Reservation's tribes.
+			const written = basis || census ? names.map((name) => `${name} people`) : names;
+			groups.set(link, [...(groups.get(link) ?? []), [...new Set([shown, ...written])]]);
 		}
 	}
 	return entries.map((entry) => {

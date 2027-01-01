@@ -95,6 +95,13 @@ export function otherNamesOf(row: NationIndexRow, record: NationRecord | undefin
 	return [...new Set(all)].filter((name) => name !== row.name);
 }
 
+/** Those of a nation's other names that it goes by no longer. */
+export function formerNamesOf(row: NationIndexRow, record: NationRecord | undefined): string[] {
+	const names = record?.names;
+	const current = new Set([row.name, row.listedName, names?.official, ...[...(names?.self_designation ?? []), ...(names?.alternate ?? [])].map((name) => name.name)]);
+	return [...new Set((names?.former ?? []).map((name) => name.name))].filter((name) => !current.has(name));
+}
+
 export function nationIndexRows(): NationIndexRow[] {
 	rowCache ??= nations()
 		.map(rowOf)

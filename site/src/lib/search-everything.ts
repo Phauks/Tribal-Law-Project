@@ -111,6 +111,7 @@ export interface PanelResult {
 	link: string;
 	matchedName?: string;
 	matchedGroup?: string;
+	former?: string[];
 	badges?: SearchEntry['badges'];
 	image?: string;
 	detail?: string;
@@ -135,8 +136,8 @@ export function documentResult(row: DocumentSearchRow): PanelResult {
 
 /** A match as the panel lists it, without its score. */
 export function panelResult(result: SearchResult): PanelResult {
-	const { title, link, matchedName, matchedGroup, badges, image, detail } = result;
-	return { title, link, matchedName, matchedGroup, badges, image, detail };
+	const { title, link, matchedName, matchedGroup, former, badges, image, detail } = result;
+	return { title, link, matchedName, matchedGroup, ...(former ? { former } : {}), badges, image, detail };
 }
 
 /** The panel's answer from the matches: the first `perGroup` of each group with matches, in the panel's order. */

@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Robinson Rancheria
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Robinson Rancheria of Pomo Indians of California
+    source: bia-recognized-entities-2020
+    confidence: high
+    verification: bulk-import
+    as_of: '2020-01-30'
+    locator: 85 Fed. Reg. 5465
+    note: An earlier name, printed in the federal lists from 1982 to 2020.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4104 (Jan. 30, 2026)

@@ -3,6 +3,14 @@ entity_type: native-nation
 names:
   official: Cahto Tribe of the Laytonville Rancheria
   official_source: bia-recognized-entities-2026
+  former:
+  - name: Cahto Indian Tribe of the Laytonville Rancheria, California
+    source: bia-recognized-entities-2012
+    confidence: high
+    verification: bulk-import
+    as_of: '2012-08-10'
+    locator: 77 Fed. Reg. 47869
+    note: An earlier name, printed in the federal lists from 1979 to 2012.
 recognition:
 - type: federal
   legal_basis: Indian Entities Recognized by and Eligible To Receive Services From the United States Bureau of Indian Affairs, 91 Fed. Reg. 4102, 4103 (Jan. 30, 2026)
