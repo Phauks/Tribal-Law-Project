@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('virtual:source-citations', () => ({ sourceCitations: {} }));
 import { collections } from '#lib/server/collections.ts';
 import { nations } from '#lib/server/content.ts';
-import { nationIndexRows } from '#lib/server/nation-index.ts';
+import { formerlyListedNames, nationIndexRows } from '#lib/server/nation-index.ts';
 import { collectionSearch, itemLink, namedItemLink, nationNamesFile, searchIndex, searchNamesFile, sitePages } from '#lib/server/search-index.ts';
 import { searchRecords } from '#lib/server/search-records.ts';
 import { tribalCourtOpinions } from '#lib/server/tribal-court-opinions.ts';
@@ -314,5 +314,20 @@ describe('opinions published with initials', () => {
 			expect(entry.also ?? []).toEqual([]);
 			expect(entry.groups ?? []).toEqual([]);
 		}
+	});
+});
+
+describe('the names a nation page says it was formerly listed as', () => {
+	const shown = (identifier: string) => formerlyListedNames(nations().find((nation) => nation.id === identifier)!.names).map((fact) => fact.name);
+
+	it('gives the names of earlier federal lists, the latest first', () => {
+		expect(shown('tohono-oodham-nation-of-arizona')).toEqual(['Papago Tribe of the Sells, Gila Bend and San Xavier Reservations, Arizona']);
+		expect(shown('fort-mcdowell-yavapai-nation')[0]).toBe('Fort McDowell Mohave-Apache');
+	});
+
+	it('leaves out former names no federal list printed', () => {
+		const others = nations().filter((nation) => nation.names.former?.length && nation.names.former.every((fact) => !fact.source?.startsWith('bia-recognized-entities-')));
+		expect(others.length).toBeGreaterThan(0);
+		for (const nation of others) expect(shown(nation.id)).toEqual([]);
 	});
 });
