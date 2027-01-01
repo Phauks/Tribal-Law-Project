@@ -78,7 +78,7 @@ CAPTURE_INDEX = capture_index.INDEX
 CAPTURE_TOPIC = "caselaw-access-project"
 OPINION_FIELDS = ["case_id", "citation", "other_citations", "name", "decision_date", "court", "nations",
                   "docket_number", "words", "topics", "reporter", "volume", "copy_key", "volume_key", "link"]
-CORRECTED_FIELDS = ("court", "decision_date", "docket_number")
+CORRECTED_FIELDS = ("name", "court", "decision_date", "docket_number")
 OPINION_RIGHTS = ("Tribal court opinion as the Caselaw Access Project (Harvard Law School Library) published it, released "
                   "without restriction in March 2024, with the publisher's headnotes removed. Served on the website under "
                   "decision record 0047; the nation can ask for removal or redaction.")
