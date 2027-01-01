@@ -1,0 +1,26 @@
+{
+ "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmam4eBlzIds+7kd0o7f+\nnS+lr57swRDhNpgM4k0wLF2jxyom6WONQ2+oSdQxddH2Tq2UgsqmYB//c4Eg16Sn\nCA0pJmLkk1yB/meeecWmGhCZQATnha8LjNqiy7DuvXmfo1cT9CNwYL0DX3Nw5E4q\nhAM1KSIE97FhP9TVbHcSIeG1eRpe7njqtiG47/GVmEuM80kTpvcXLajcTpNGNDiB\nLo3W/kysoonK+PZjZE43bsr0Bbs5/Tr9Yzv+m4clPmaTvWYKK4d8w9ZhgeIBvXP3\nT7UJVM2xEGyPbKX4cX/WyNf/WewnobvBqqfs/Vb86fFHeEx+W5159XdekEd2kA3P\n+Kf1MXBnCom2fGBpDEcpIs3InPzTlHjzNY4y8HyyY7XDm0kD020CLfdlOxBsrrnl\nY9daF3r9554xc8UuJyXL6Vf8LDnqj/lNAl4nW5yS36sNYrDxroje2vBY9VMrWQwn\nsEMvvXaCG8al3xfEbhCFj6MA0W0Rj+QS3py+n2ZqXrDHAgMBAAE=\n-----END PUBLIC KEY-----\n",
+ "workers": 1,
+ "items": [
+  {
+   "id": "cdx-contentdm",
+   "url": "https://web.archive.org/cdx/search/cdx?url=cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/&matchType=prefix&fl=original,timestamp,statuscode,mimetype,length&filter=statuscode:200&limit=20000"
+  },
+  {
+   "id": "cdx-contentdm-all",
+   "url": "https://web.archive.org/cdx/search/cdx?url=cdm17279.contentdm.oclc.org/&matchType=prefix&fl=original,timestamp,statuscode,mimetype,length&limit=3000&from=2020"
+  },
+  {
+   "id": "cdx-okstate-icc",
+   "url": "https://web.archive.org/cdx/search/cdx?url=digital.library.okstate.edu/icc/&matchType=prefix&fl=original,timestamp,statuscode,mimetype,length,digest&filter=statuscode:200&collapse=urlkey&limit=20000"
+  },
+  {
+   "id": "ia-0",
+   "url": "https://web.archive.org/cdx/search/cdx?url=archive.org/details/bp_996062&fl=original,timestamp,statuscode,mimetype&limit=-5"
+  },
+  {
+   "id": "ia-1",
+   "url": "https://web.archive.org/cdx/search/cdx?url=archive.org/details/bwb_S0-DZH-184_4&fl=original,timestamp,statuscode,mimetype&limit=-5"
+  }
+ ]
+}
