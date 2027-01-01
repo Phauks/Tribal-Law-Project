@@ -1,0 +1,60 @@
+key: federal-register-90-7773
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Financial Assistance Program for Toxic Release Inventory Data Quality Assurance
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 12551-12553
+  author:
+  - literal: U.S. Environmental Protection Agency
+  number: FR Doc. 90-7773
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-04-04/pdf/FR-1990-04-04.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 4
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-04-04/pdf/FR-1990-04-04.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-90-7648
+- federal-register-90-7722
+file:
+  storage_key: federal-register/1990/90-7773.pdf
+  checksum: 41942b4bde6142a85e630d7d97dccbd791d10d35b27866efb2bac81f11b764c9
+  media_type: application/pdf
+  bytes: 3898877
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Financial Assistance Program for Toxic Release Inventory Data Quality Assurance, 55 Fed. Reg. 12,551 (Apr. 4, 1990). Cut from the day''s issue on GovInfo (FR-1990-04-04, pages 91-93 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-04-04 by script; not compared with the printed page

@@ -1,0 +1,60 @@
+key: federal-register-70-6377
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Revocation of Air Navigation Site Withdrawal, Alaska
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '35'
+  page: 7973-7974
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 70-6377
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1970-05-23/pdf/FR-1970-05-23.pdf
+  issued:
+    date-parts:
+    - - 1970
+      - 5
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1970-05-23/pdf/FR-1970-05-23.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-70-6408
+file:
+  storage_key: federal-register/1970/70-6377.pdf
+  checksum: a118ef4f8ae7ce63af2732a458b477b91e8d309c7ff566214b19731486a91738
+  media_type: application/pdf
+  bytes: 508333
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- land-withdrawals
+- mining
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Revocation of Air Navigation Site Withdrawal, Alaska, 35 Fed. Reg. 7973 (May 23, 1970). Cut from the day''s issue on GovInfo (FR-1970-05-23, pages 18-20 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1970-05-23 by script; not compared with the printed page

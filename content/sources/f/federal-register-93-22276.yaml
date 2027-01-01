@@ -1,0 +1,65 @@
+key: federal-register-93-22276
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Meetings: Klamath River Basin Fisheries Task Force'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 47912-47913
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
+  number: FR Doc. 93-22276
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-09-13/pdf/FR-1993-09-13.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 9
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-09-13/pdf/FR-1993-09-13.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-93-21830
+- federal-register-93-22263
+- federal-register-93-22271
+- federal-register-93-22303
+file:
+  storage_key: federal-register/1993/93-22276.pdf
+  checksum: fb8f439407c30177046b186527a7287d9b25fd00e5430b97d0923c711f27a8e4
+  media_type: application/pdf
+  bytes: 2414996
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hoopa-valley-tribe
+topics:
+- fisheries
+- meetings
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Meetings: Klamath River Basin Fisheries Task Force, 58 Fed. Reg. 47,912 (Sept. 13, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-13, pages 100-101 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-09-13 by script; not compared with the printed page

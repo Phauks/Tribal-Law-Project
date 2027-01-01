@@ -1,0 +1,60 @@
+key: federal-register-77-12319
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Redesignation of Northern Cheyenne Indian Reservation for Prevention of Significant Deterioration, 40 C.F.R. Part 52
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: 21819-21820
+  author:
+  - literal: U.S. Environmental Protection Agency
+  number: FR Doc. 77-12319
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-04-29/pdf/FR-1977-04-29.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 4
+      - 29
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-04-29/pdf/FR-1977-04-29.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1977/77-12319.pdf
+  checksum: 328ed7b9c2caf2d2f56b358876d4c53f340998ac22b6291a0511fe26b4c4b04a
+  media_type: application/pdf
+  bytes: 386739
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+topics:
+- environmental-review
+subjects:
+- environment
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Redesignation of Northern Cheyenne Indian Reservation for Prevention of Significant Deterioration, 40 C.F.R. Part 52, 42 Fed. Reg. 21,819 (Apr. 29, 1977). Cut from the day''s issue on GovInfo (FR-1977-04-29, pages 73-74 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-04-29 by script; not compared with the printed page

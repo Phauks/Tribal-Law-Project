@@ -1,0 +1,60 @@
+key: federal-register-49-479
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Delegations of Authority; General
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '14'
+  page: 306-308
+  author:
+  - literal: U.S. Department of the Interior, Office of the Secretary
+  number: FR Doc. 49-479
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1949-01-20/pdf/FR-1949-01-20.pdf
+  issued:
+    date-parts:
+    - - 1949
+      - 1
+      - 20
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1949-01-20/pdf/FR-1949-01-20.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-49-478
+file:
+  storage_key: federal-register/1949/49-479.pdf
+  checksum: adaa31b6372180e97fc809be4239484fccba7a79a512aea3cdae087760b78bf4
+  media_type: application/pdf
+  bytes: 1101107
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+- claims
+subjects:
+- trust
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Delegations of Authority; General, 14 Fed. Reg. 306 (Jan. 20, 1949). Cut from the day''s issue on GovInfo (FR-1949-01-20, pages 18-20 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1949-01-20 by script; not compared with the printed page

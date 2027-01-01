@@ -1,0 +1,60 @@
+key: federal-register-91-14787
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Proposed Information Collection Requests
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 28541-28542
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 91-14787
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-06-21/pdf/FR-1991-06-21.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 6
+      - 21
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-06-21/pdf/FR-1991-06-21.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-14670
+- federal-register-91-14801
+- federal-register-91-14837
+file:
+  storage_key: federal-register/1991/91-14787.pdf
+  checksum: 06f39e6938bb3d32e4620100ecfbcfc49ff162375759655dfe4ad111a3975a7d
+  media_type: application/pdf
+  bytes: 232609
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- information-collection
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Proposed Information Collection Requests, 56 Fed. Reg. 28,541 (June 21, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-21, pages 85-86 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-06-21 by script; not compared with the printed page

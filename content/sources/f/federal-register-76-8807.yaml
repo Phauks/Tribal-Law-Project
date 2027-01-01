@@ -1,0 +1,63 @@
+key: federal-register-76-8807
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Clearance of Reports, List of Requests
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '12777'
+  author:
+  - literal: Office of Management and Budget
+  number: FR Doc. 76-8807
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 3
+      - 26
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-6556
+- federal-register-76-8416
+- federal-register-76-8581
+- federal-register-76-8595
+- federal-register-76-8627
+- federal-register-76-8818
+file:
+  storage_key: federal-register/1976/76-8807.pdf
+  checksum: 636952bb0d813ae0b061eaa565de1724c55db83cdc71a21a9a95d2f7565efd02
+  media_type: application/pdf
+  bytes: 287873
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- information-collection
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Clearance of Reports, List of Requests, 41 Fed. Reg. 12,777 (Mar. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-26, pages 153-153 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-03-26 by script; not compared with the printed page

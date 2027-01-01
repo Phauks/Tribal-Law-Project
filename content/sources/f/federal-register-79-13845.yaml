@@ -1,0 +1,60 @@
+key: federal-register-79-13845
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Amendment of Statement of Organization to Add Office on Domestic Violence
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: 25699-25702
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Human Development Services, Administration for Children, Youth, and Families
+  number: FR Doc. 79-13845
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-05-02/pdf/FR-1979-05-02.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 5
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-05-02/pdf/FR-1979-05-02.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-79-13566
+file:
+  storage_key: federal-register/1979/79-13845.pdf
+  checksum: 2c5f6a3251a0654151caf8c51e7f1c366ebfc3a1f150ad5808c84138c2211917
+  media_type: application/pdf
+  bytes: 1129334
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- child-welfare
+- education
+subjects:
+- family
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Amendment of Statement of Organization to Add Office on Domestic Violence, 44 Fed. Reg. 25,699 (May 2, 1979). Cut from the day''s issue on GovInfo (FR-1979-05-02, pages 89-92 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-05-02 by script; not compared with the printed page

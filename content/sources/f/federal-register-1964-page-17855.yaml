@@ -1,0 +1,58 @@
+key: federal-register-1964-page-17855
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Notice of Application, Natural Gas Pipeline Sale to Navajo Tribe, Navajo Indian Reservation
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '29'
+  page: 17855-17856
+  author:
+  - literal: Federal Power Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1964-12-16/pdf/FR-1964-12-16.pdf
+  issued:
+    date-parts:
+    - - 1964
+      - 12
+      - 16
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1964-12-16/pdf/FR-1964-12-16.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1964/page-17855.pdf
+  checksum: 736f41c870f14de4c4a3d622950fbb3addfa145181d01e37d02d0d86f5939c0c
+  media_type: application/pdf
+  bytes: 2640730
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- navajo-nation
+topics:
+- oil-and-gas
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Notice of Application, Natural Gas Pipeline Sale to Navajo Tribe, Navajo Indian Reservation, 29 Fed. Reg. 17,855 (Dec. 16, 1964). Cut from the day''s issue on GovInfo (FR-1964-12-16, pages 61-62 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1964-12-16 by script; not compared with the printed page

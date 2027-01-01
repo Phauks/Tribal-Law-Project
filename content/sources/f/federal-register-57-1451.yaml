@@ -2,13 +2,13 @@ key: federal-register-57-1451
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Water Application, Columbia Basin Project, Washington, 43 C.F.R. Part 404
+  title: Procedure for Determination of Assessments for Additional Construction Costs and for Collection Thereof, 25 C.F.R. Part 141
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '22'
   page: 1101-1102
   author:
-  - literal: U.S. Department of the Interior, Bureau of Reclamation
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 57-1451
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1957-02-26/pdf/FR-1957-02-26.pdf
@@ -36,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- water-and-irrigation
+- irrigation-charges
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Water Application, Columbia Basin Project, Washington, 43 C.F.R. Part 404, 22 Fed. Reg. 1101 (Feb. 26, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-26, pages 3-4 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Procedure for Determination of Assessments for Additional Construction Costs and for Collection Thereof, 25 C.F.R. Part 141, 22 Fed. Reg. 1101 (Feb. 26, 1957). Cut from the day''s issue on GovInfo (FR-1957-02-26, pages 3-4 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

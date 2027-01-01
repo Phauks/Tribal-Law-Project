@@ -1,0 +1,53 @@
+key: federal-register-56-9074
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Federal Aid to Public Agencies for Development of Public Airports, Project Costs, 14 C.F.R. Part 550
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '21'
+  page: 8568-8569
+  author:
+  - literal: U.S. Department of Commerce, Civil Aeronautics Administration
+  number: FR Doc. 56-9074
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1956-11-08/pdf/FR-1956-11-08.pdf
+  issued:
+    date-parts:
+    - - 1956
+      - 11
+      - 8
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1956-11-08/pdf/FR-1956-11-08.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1956/56-9074.pdf
+  checksum: d9e1d8589d26f41c72836922c0e94e7a69c44215a14ecbfd96ea8d618c13b0d8
+  media_type: application/pdf
+  bytes: 344893
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Federal Aid to Public Agencies for Development of Public Airports, Project Costs, 14 C.F.R. Part 550, 21 Fed. Reg. 8568 (Nov. 8, 1956). Cut from the day''s issue on GovInfo (FR-1956-11-08, pages 14-15 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1956-11-08 by script; not compared with the printed page

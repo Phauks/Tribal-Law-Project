@@ -1,0 +1,61 @@
+key: federal-register-84-18885
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Sunshine Act Meetings
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 28801-28806
+  author:
+  - literal: Federal Energy Regulatory Commission
+  number: FR Doc. 84-18885
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-07-16/pdf/FR-1984-07-16.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 7
+      - 16
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-07-16/pdf/FR-1984-07-16.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-84-18748
+- federal-register-84-18761
+file:
+  storage_key: federal-register/1984/84-18885.pdf
+  checksum: 979ce5228317c3e870d69b4e7a61a8874b16d56ea871f22b8dae77709d86533a
+  media_type: application/pdf
+  bytes: 1534105
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- confederated-salish-and-kootenai-tribes-of-the-flathead-reservation
+- tule-river-indian-tribe-of-the-tule-river-reservation
+topics:
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Sunshine Act Meetings, 49 Fed. Reg. 28,801 (July 16, 1984). Cut from the day''s issue on GovInfo (FR-1984-07-16, pages 117-122 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-07-16 by script; not compared with the printed page

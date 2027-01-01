@@ -1,0 +1,62 @@
+key: federal-register-79-9992-1979-04-23
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Alaska Native Claims Settlement, Correction
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '44'
+  page: '23948'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 79-9992
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1979-04-23/pdf/FR-1979-04-23.pdf
+  issued:
+    date-parts:
+    - - 1979
+      - 4
+      - 23
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1979-04-23/pdf/FR-1979-04-23.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-79-12390-again
+- federal-register-79-12397
+- federal-register-79-12398
+- federal-register-79-12454
+file:
+  storage_key: federal-register/1979/79-9992-1979-04-23.pdf
+  checksum: 860f06a96f801a908f664b55d00b3c203ebc788a7d7a4d5a1615162b7e1f7721
+  media_type: application/pdf
+  bytes: 267701
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Alaska Native Claims Settlement, Correction, 44 Fed. Reg. 23,948 (Apr. 23, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-23, pages 146-146 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1979-04-23 by script; not compared with the printed page

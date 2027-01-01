@@ -2,13 +2,13 @@ key: federal-register-48-11335
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Notice of Hearing Before the Market Administrator, Rock Island, Illinois
+  title: Delegation of Authority
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '13'
   page: '8718'
   author:
-  - literal: U.S. Department of Agriculture
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 48-11335
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1948-12-29/pdf/FR-1948-12-29.pdf
@@ -38,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+topics:
+- agency-organization
+- business-and-loans
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Notice of Hearing Before the Market Administrator, Rock Island, Illinois, 13 Fed. Reg. 8718 (Dec. 29, 1948). Cut from the day''s issue on GovInfo (FR-1948-12-29, pages 142-142 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Delegation of Authority, 13 Fed. Reg. 8718 (Dec. 29, 1948). Cut from the day''s issue on GovInfo (FR-1948-12-29, pages 142-142 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

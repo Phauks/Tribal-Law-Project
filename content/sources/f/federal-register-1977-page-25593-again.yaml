@@ -1,0 +1,62 @@
+key: federal-register-1977-page-25593-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Claims Commission Open Meeting Notice
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '25593'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-05-18/pdf/FR-1977-05-18.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 5
+      - 18
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-05-18/pdf/FR-1977-05-18.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-77-14144
+file:
+  storage_key: federal-register/1977/page-25593-again.pdf
+  checksum: 2a779aedd4b00b9d54dec1deec31aaf4eff6b530cd102dc569aadd7fa0ee49e6
+  media_type: application/pdf
+  bytes: 140650
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- hannahville-indian-community
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+topics:
+- claims
+subjects:
+- dispute-resolution
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Claims Commission Open Meeting Notice, 42 Fed. Reg. 25,593 (May 18, 1977). Cut from the day''s issue on GovInfo (FR-1977-05-18, pages 119-119 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-05-18 by script; not compared with the printed page

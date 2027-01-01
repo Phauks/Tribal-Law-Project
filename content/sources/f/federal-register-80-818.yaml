@@ -1,0 +1,61 @@
+key: federal-register-80-818
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Bilingual Education Support Services Projects Program: Bilingual Education Service Centers'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 23235-23238
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
+  number: FR Doc. 80-818
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-04-04/pdf/FR-1980-04-04.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 4
+      - 4
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-04-04/pdf/FR-1980-04-04.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-10089
+- federal-register-80-10187
+- federal-register-80-10220
+- federal-register-80-9818
+file:
+  storage_key: federal-register/1980/80-818.pdf
+  checksum: e792314005197608d1d527043de81be175095ef6927ca3f385060453b677249c
+  media_type: application/pdf
+  bytes: 1082697
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Bilingual Education Support Services Projects Program: Bilingual Education Service Centers, 45 Fed. Reg. 23,235 (Apr. 4, 1980). Cut from the day''s issue on GovInfo (FR-1980-04-04, pages 289-292 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-04-04 by script; not compared with the printed page

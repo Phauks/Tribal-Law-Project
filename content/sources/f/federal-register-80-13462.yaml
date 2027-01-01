@@ -1,0 +1,61 @@
+key: federal-register-80-13462
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: New Mexico; Withdrawal of Lands, Public Land Order 5721
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 29294-29297
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 80-13462
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-05-02/pdf/FR-1980-05-02.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 5
+      - 2
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-05-02/pdf/FR-1980-05-02.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-80-13449
+file:
+  storage_key: federal-register/1980/80-13462.pdf
+  checksum: d9ed32054b3e274897763fc0e5d1c32ef55e088512568db3a612ad2e2520f52f
+  media_type: application/pdf
+  bytes: 1003431
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- navajo-nation
+topics:
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: New Mexico; Withdrawal of Lands, Public Land Order 5721, 45 Fed. Reg. 29,294 (May 2, 1980). Cut from the day''s issue on GovInfo (FR-1980-05-02, pages 42-45 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-05-02 by script; not compared with the printed page

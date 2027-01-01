@@ -1,0 +1,59 @@
+key: federal-register-83-18186
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Availability and Public Hearings on Draft Environmental Impact Statement, Liberty-Coolidge 230-kV Transmission Line, Arizona
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: '31297'
+  author:
+  - literal: U.S. Department of Energy, Western Area Power Administration
+  number: FR Doc. 83-18186
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-07-07/pdf/FR-1983-07-07.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 7
+      - 7
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-07-07/pdf/FR-1983-07-07.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1983/83-18186.pdf
+  checksum: 3ece01531318d54aba24c939498c6c856722543ea677dfade49a445beb6e6000
+  media_type: application/pdf
+  bytes: 192111
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+topics:
+- environmental-review
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Availability and Public Hearings on Draft Environmental Impact Statement, Liberty-Coolidge 230-kV Transmission Line, Arizona, 48 Fed. Reg. 31,297 (July 7, 1983). Cut from the day''s issue on GovInfo (FR-1983-07-07, pages 129-129 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-07-07 by script; not compared with the printed page

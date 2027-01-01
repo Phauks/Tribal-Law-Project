@@ -1,0 +1,62 @@
+key: federal-register-93-16396
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Surveillance of Elevated Blood Lead Levels in Children; Availability of Funds for Fiscal Year 1993
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 8-37491
+  author:
+  - literal: U.S. Department of Health and Human Services, Centers for Disease Control and Prevention
+  number: FR Doc. 93-16396
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-07-12/pdf/FR-1993-07-12.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 7
+      - 12
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-07-12/pdf/FR-1993-07-12.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-93-16380
+- federal-register-93-16384
+- federal-register-93-16388
+- federal-register-93-16393
+- federal-register-93-16394
+- federal-register-93-16461
+file:
+  storage_key: federal-register/1993/93-16396.pdf
+  checksum: 880a79f4b3860428a8bfb022a76160d2c4ca50acdce01eb15fbad809f2749de4
+  media_type: application/pdf
+  bytes: 3442126
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Surveillance of Elevated Blood Lead Levels in Children; Availability of Funds for Fiscal Year 1993, 58 Fed. Reg. 8 (July 12, 1993). Cut from the day''s issue on GovInfo (FR-1993-07-12, pages 87-89 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-07-12 by script; not compared with the printed page

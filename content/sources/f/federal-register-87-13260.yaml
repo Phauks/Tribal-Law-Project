@@ -1,0 +1,59 @@
+key: federal-register-87-13260
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Information Collection Submitted for Review: Production Accounting and Auditing System Reports on Solid Minerals'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: '22008'
+  author:
+  - literal: U.S. Department of the Interior, Minerals Management Service
+  number: FR Doc. 87-13260
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-06-10/pdf/FR-1987-06-10.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 6
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-06-10/pdf/FR-1987-06-10.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-12734
+- federal-register-87-13218
+file:
+  storage_key: federal-register/1987/87-13260.pdf
+  checksum: cdde88bd02e4b3420b1ed033b48c89fdb216e22f19cd403d10794b879f2c537b
+  media_type: application/pdf
+  bytes: 280965
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- mining
+- information-collection
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Collection Submitted for Review: Production Accounting and Auditing System Reports on Solid Minerals, 52 Fed. Reg. 22,008 (June 10, 1987). Cut from the day''s issue on GovInfo (FR-1987-06-10, pages 86-86 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-06-10 by script; not compared with the printed page

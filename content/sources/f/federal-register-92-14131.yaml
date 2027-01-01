@@ -1,0 +1,55 @@
+key: federal-register-92-14131
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Request for Information for Improvements to Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: '27008'
+  author:
+  - literal: U.S. Department of the Interior, Minerals Management Service
+  number: FR Doc. 92-14131
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-06-17/pdf/FR-1992-06-17.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 6
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-06-17/pdf/FR-1992-06-17.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1992/92-14131.pdf
+  checksum: 6ca379f1b72aa36906c299a38d64b122a16cc27bf1c53a0027eb223a2dbd9b38
+  media_type: application/pdf
+  bytes: 1263308
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- oil-and-gas
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Request for Information for Improvements to Regulations, 57 Fed. Reg. 27,008 (June 17, 1992). Cut from the day''s issue on GovInfo (FR-1992-06-17, pages 98-98 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-06-17 by script; not compared with the printed page

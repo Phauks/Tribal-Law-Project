@@ -70,6 +70,7 @@ KINDS = {"Rule", "Proposed Rule", "Notice", "Presidential Document"}
 NATIVE = {"about", "affects"}
 READER = "Claude Haiku 5.5"
 CHECKED = "Claude Haiku 5.5, corrected by Claude Sonnet"
+TWICE = "Claude Haiku 5.5, read twice"
 CUTTER = "scripts/law/federal_register_issues.py"
 UNREAD = "Federal Register document (heading not read from the scan)"
 # The record's place in the Federal Register and in the scan, as federal_register_issues.py wrote them in its notes.
@@ -78,6 +79,8 @@ NATIVE_WORDS = re.compile(
     r"\b(?:American Indians?|Indian (?:trib\w+|lands?|reservations?|country|nations?|affairs|self-determination|child\w*|health|education|housing|"
     r"organizations?|communit\w+|pueblos?|allot\w*)|Indians|trib(?:e|es|al)|Alaska Natives?|Native (?:Americans?|Hawaiians?|villages?)|Eskimos?|Aleuts?|"
     r"Pueblos?)\b", re.I)
+# A paper these offices issued is about Native people even when its own words do not name them (an order delegating authority).
+NATIVE_OFFICES = re.compile(r"Indian (?:Affairs|Health Service|Arts and Crafts|Gaming|Claims Commission|Education)|Navajo and Hopi|Native Hawaiian")
 PASSING = 5  # a document said only to mention Native people, whose text names them more often than this, is unsure
 KEPT = {
     "about": "kept because it is about Native people or nations",
@@ -147,16 +150,17 @@ def table(args: argparse.Namespace) -> None:
               if re.match(r"federal-register/\d{4}/.+\.pdf$", row["key"])}
     recut = set(Path(args.recut).read_text(encoding="utf-8").split()) if args.recut else set()
     rows = readings()
-    by_hand = {identifier for identifier, row in rows.items() if row["read_by"] not in {READER, CHECKED}}
+    by_hand = {identifier for identifier, row in rows.items() if row["read_by"] not in {READER, CHECKED, TWICE}}
     for path in sorted(Path(args.answers).glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             answer = json.loads(line)
             identifier = answer["id"]
             if identifier not in stored:
                 continue  # a notice found beside another, not stored on its own yet
-            checked = answer.get("checked") == "sonnet"
+            checked = {"sonnet": CHECKED, "twice": TWICE}.get(answer.get("checked"), "")
             text = own_text(texts, identifier)
-            native = answer["native"] if checked else agreed(answer["native"], text)
+            author = author_of(answer.get("agency", ""))
+            native = "about" if NATIVE_OFFICES.search(author) else answer["native"] if checked else agreed(answer["native"], text)
             reaches = native in NATIVE
             printed = [re.sub(r"\s+", " ", name).strip().replace(";", ",") for name in answer.get("nations") or []] if reaches else []
             tags = {
@@ -178,9 +182,9 @@ def table(args: argparse.Namespace) -> None:
                 continue
             kind = "Notice" if answer["kind"] == "Sunshine Act Meeting" else answer["kind"]
             rows[identifier] = {
-                "id": identifier, "title": re.sub(r"\s+", " ", answer["title"]).strip(), "author": author_of(answer.get("agency", "")),
+                "id": identifier, "title": re.sub(r"\s+", " ", answer["title"]).strip(), "author": author,
                 "kind": kind if kind in KINDS else "", "native": native, **tags,
-                "read_from": "recut" if identifier in recut else "stored", "read_by": CHECKED if checked else READER, "read_on": args.read_on}
+                "read_from": "recut" if identifier in recut else "stored", "read_by": checked or READER, "read_on": args.read_on}
     one_spelling(rows)
     with READINGS.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, FIELDS, lineterminator="\n", restval="")

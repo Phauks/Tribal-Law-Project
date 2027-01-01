@@ -1,0 +1,60 @@
+key: federal-register-1936-page-2295-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Oil and Gas Operating Regulations Applicable to Lands of the United States and Restricted Tribal and Allotted Indian Lands (Except Osage Indian Reservation)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '1'
+  page: 2295-2303
+  author:
+  - literal: U.S. Department of the Interior, Geological Survey
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1936-11-20/pdf/FR-1936-11-20.pdf
+  issued:
+    date-parts:
+    - - 1936
+      - 11
+      - 20
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1936-11-20/pdf/FR-1936-11-20.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-1936-page-2295
+file:
+  storage_key: federal-register/1936/page-2295-again.pdf
+  checksum: e493167f392af7ff3073e32e9e0a8e27fa5fb18401a1effe34c3ee482df84529
+  media_type: application/pdf
+  bytes: 3562167
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- oil-and-gas
+subjects:
+- land
+- trust
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Oil and Gas Operating Regulations Applicable to Lands of the United States and Restricted Tribal and Allotted Indian Lands (Except Osage Indian Reservation), 1 Fed. Reg. 2295 (Nov. 20, 1936). Cut from the day''s issue on GovInfo (FR-1936-11-20, pages 1-9 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1936-11-20 by script; not compared with the printed page

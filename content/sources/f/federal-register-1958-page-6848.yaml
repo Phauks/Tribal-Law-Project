@@ -1,0 +1,60 @@
+key: federal-register-1958-page-6848
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Acts Approved by the President
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '23'
+  page: 6848-6854
+  URL: https://www.govinfo.gov/content/pkg/FR-1958-09-05/pdf/FR-1958-09-05.pdf
+  issued:
+    date-parts:
+    - - 1958
+      - 9
+      - 5
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1958-09-05/pdf/FR-1958-09-05.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-58-7158
+file:
+  storage_key: federal-register/1958/page-6848.pdf
+  checksum: 30d72d029bb0c2073f534a482088da3ab19ba66f3af90a1463cbd7e254c9bb59
+  media_type: application/pdf
+  bytes: 555567
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- navajo-nation
+topics:
+- land-sales-and-leases
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Acts Approved by the President, 23 Fed. Reg. 6848 (Sept. 5, 1958). Cut from the day''s issue on GovInfo (FR-1958-09-05, pages 26-32 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1958-09-05 by script; not compared with the printed page

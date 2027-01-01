@@ -1,0 +1,61 @@
+key: federal-register-76-8595
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Pictures, Television Productions or Sound Tracks, Areas Administered by the Bureau of Indian Affairs, 43 C.F.R. Part 5
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '12689'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 76-8595
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 3
+      - 26
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-6556
+- federal-register-76-8416
+- federal-register-76-8581
+- federal-register-76-8627
+- federal-register-76-8818
+file:
+  storage_key: federal-register/1976/76-8595.pdf
+  checksum: 3e357865741e9ca2ab73a76f8657cd6408f57d2ee1bf44487ce0ab3d32952235
+  media_type: application/pdf
+  bytes: 319092
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+subjects:
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Pictures, Television Productions or Sound Tracks, Areas Administered by the Bureau of Indian Affairs, 43 C.F.R. Part 5, 41 Fed. Reg. 12,689 (Mar. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-26, pages 65-65 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-03-26 by script; not compared with the printed page

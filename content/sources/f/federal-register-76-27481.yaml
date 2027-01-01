@@ -1,0 +1,63 @@
+key: federal-register-76-27481
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National Petroleum Reserves in Alaska, Surface Management and Protection, 43 CFR Part 2360
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: 40484-40487
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 76-27481
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-09-20/pdf/FR-1976-09-20.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 9
+      - 20
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-09-20/pdf/FR-1976-09-20.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-1976-page-40703
+- federal-register-76-27531
+file:
+  storage_key: federal-register/1976/76-27481.pdf
+  checksum: 95d18292666453ae256d3ac6f41f0665c496201ee93fc8593f421d6fb004c25f
+  media_type: application/pdf
+  bytes: 1292193
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- oil-and-gas
+- environmental-review
+- land-withdrawals
+subjects:
+- land
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National Petroleum Reserves in Alaska, Surface Management and Protection, 43 CFR Part 2360, 41 Fed. Reg. 40,484 (Sept. 20, 1976). Cut from the day''s issue on GovInfo (FR-1976-09-20, pages 44-47 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-09-20 by script; not compared with the printed page

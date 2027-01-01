@@ -1,0 +1,59 @@
+key: federal-register-72-7240
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Leases or Sales of Restricted Indian Land, Licensed Indian Traders, 25 C.F.R. Part 251
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '37'
+  page: 9627-9628
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 72-7240
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1972-05-13/pdf/FR-1972-05-13.pdf
+  issued:
+    date-parts:
+    - - 1972
+      - 5
+      - 13
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1972-05-13/pdf/FR-1972-05-13.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-72-7325
+file:
+  storage_key: federal-register/1972/72-7240.pdf
+  checksum: 870f820d1ff8ef9c23fc268bbd45e14550d3619ced279963763f20de50f7734f
+  media_type: application/pdf
+  bytes: 436726
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- land-sales-and-leases
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Leases or Sales of Restricted Indian Land, Licensed Indian Traders, 25 C.F.R. Part 251, 37 Fed. Reg. 9627 (May 13, 1972). Cut from the day''s issue on GovInfo (FR-1972-05-13, pages 27-28 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1972-05-13 by script; not compared with the printed page

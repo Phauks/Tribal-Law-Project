@@ -1,0 +1,58 @@
+key: federal-register-85-20789
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Handicapped Special Studies Program, 34 CFR Part 327
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '50'
+  page: 35480-35485
+  author:
+  - literal: U.S. Department of Education, Office of Special Education and Rehabilitative Services
+  number: FR Doc. 85-20789
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1985-08-30/pdf/FR-1985-08-30.pdf
+  issued:
+    date-parts:
+    - - 1985
+      - 8
+      - 30
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1985-08-30/pdf/FR-1985-08-30.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-85-20813
+file:
+  storage_key: federal-register/1985/85-20789.pdf
+  checksum: 6c79ae53d563fd2a6b6e0ce7162abe3ec314308f7bfa139b9bfad756aea13b2b
+  media_type: application/pdf
+  bytes: 856120
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Handicapped Special Studies Program, 34 CFR Part 327, 50 Fed. Reg. 35,480 (Aug. 30, 1985). Cut from the day''s issue on GovInfo (FR-1985-08-30, pages 284-289 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1985-08-30 by script; not compared with the printed page

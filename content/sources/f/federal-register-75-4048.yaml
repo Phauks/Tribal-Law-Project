@@ -1,0 +1,57 @@
+key: federal-register-75-4048
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Marine Mammals, Regulations to Waive Moratorium, 50 CFR Part 18
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: 6663-6667
+  author:
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
+  number: FR Doc. 75-4048
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-02-13/pdf/FR-1975-02-13.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 2
+      - 13
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-02-13/pdf/FR-1975-02-13.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-75-4159
+file:
+  storage_key: federal-register/1975/75-4048.pdf
+  checksum: 6670a520a883fb608697dd1efa489cb97bed08741fc905232f12da56de2ec708
+  media_type: application/pdf
+  bytes: 953697
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- hunting-and-wildlife
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Marine Mammals, Regulations to Waive Moratorium, 50 CFR Part 18, 40 Fed. Reg. 6663 (Feb. 13, 1975). Cut from the day''s issue on GovInfo (FR-1975-02-13, pages 33-37 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-02-13 by script; not compared with the printed page

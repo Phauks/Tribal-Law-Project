@@ -2,13 +2,13 @@ key: federal-register-50-4814
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Marking of Country of Origin, Products of the Republic of the United States of Indonesia and Netherlands New Guinea
+  title: Klamath Tribal Loan Fund, 25 CFR Part 28; Notice of Proposed Rule Making
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '15'
   page: 3507-3508
   author:
-  - literal: U.S. Department of the Treasury, Bureau of Customs
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 50-4814
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1950-06-06/pdf/FR-1950-06-06.pdf
@@ -38,13 +38,18 @@ jurisdictions:
 - level: federal
 tribes:
 - klamath-tribes
+topics:
+- business-and-loans
+- tribal-government
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Marking of Country of Origin, Products of the Republic of the United States of Indonesia and Netherlands New Guinea, 15 Fed. Reg. 3507 (June 6, 1950). Cut from the day''s issue on GovInfo (FR-1950-06-06, pages 9-10 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Klamath Tribal Loan Fund, 25 CFR Part 28; Notice of Proposed Rule Making, 15 Fed. Reg. 3507 (June 6, 1950). Cut from the day''s issue on GovInfo (FR-1950-06-06, pages 9-10 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -1,0 +1,59 @@
+key: federal-register-93-6336
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Services for Children With Deaf-Blindness; Notice Inviting Applications for New Awards for Fiscal Year 1993
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: '1'
+  author:
+  - literal: U.S. Department of Education
+  number: FR Doc. 93-6336
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-03-19/pdf/FR-1993-03-19.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 3
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-03-19/pdf/FR-1993-03-19.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-93-6372
+- federal-register-93-6431
+file:
+  storage_key: federal-register/1993/93-6336.pdf
+  checksum: 873ac4ae8d106fc7d9dcff3bbecb8b03a84a37a9dc619fde52620d6603bfc483
+  media_type: application/pdf
+  bytes: 1110283
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- education
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Services for Children With Deaf-Blindness; Notice Inviting Applications for New Awards for Fiscal Year 1993, 58 Fed. Reg. 1 (Mar. 19, 1993). Cut from the day''s issue on GovInfo (FR-1993-03-19, pages 76-76 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-03-19 by script; not compared with the printed page

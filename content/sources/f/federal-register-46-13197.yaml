@@ -1,0 +1,56 @@
+key: federal-register-46-13197
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Operation of the United States Ship 'North Star' Between Seattle and Alaska Native Service Stations, 25 C.F.R. Part 3
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '11'
+  page: 8215-8216
+  author:
+  - literal: U.S. Department of the Interior, Office of Indian Affairs
+  number: FR Doc. 46-13197
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1946-07-31/pdf/FR-1946-07-31.pdf
+  issued:
+    date-parts:
+    - - 1946
+      - 7
+      - 31
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1946-07-31/pdf/FR-1946-07-31.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1946/46-13197.pdf
+  checksum: 98480902098151091493b7aeacd5b192444e9dae0c7b7997afd0550d32737a25
+  media_type: application/pdf
+  bytes: 702067
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- employment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Operation of the United States Ship ''North Star'' Between Seattle and Alaska Native Service Stations, 25 C.F.R. Part 3, 11 Fed. Reg. 8215 (July 31, 1946). Cut from the day''s issue on GovInfo (FR-1946-07-31, pages 11-12 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1946-07-31 by script; not compared with the printed page

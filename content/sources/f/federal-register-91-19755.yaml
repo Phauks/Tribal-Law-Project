@@ -1,0 +1,61 @@
+key: federal-register-91-19755
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indiana Underground Injection Control Program Primacy Approval, 40 CFR Part 147
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '56'
+  page: 41071-41072
+  author:
+  - literal: U.S. Environmental Protection Agency
+  number: FR Doc. 91-19755
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1991-08-19/pdf/FR-1991-08-19.pdf
+  issued:
+    date-parts:
+    - - 1991
+      - 8
+      - 19
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1991-08-19/pdf/FR-1991-08-19.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-91-19677
+- federal-register-91-19690
+- federal-register-91-19740
+file:
+  storage_key: federal-register/1991/91-19755.pdf
+  checksum: 12fee149915d5809d66dff83ce70dfe9673b0ed18018b91008952f502cf6bb9d
+  media_type: application/pdf
+  bytes: 280772
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- water-and-irrigation
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indiana Underground Injection Control Program Primacy Approval, 40 CFR Part 147, 56 Fed. Reg. 41,071 (Aug. 19, 1991). Cut from the day''s issue on GovInfo (FR-1991-08-19, pages 25-26 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1991-08-19 by script; not compared with the printed page
