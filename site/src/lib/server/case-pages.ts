@@ -14,6 +14,7 @@
  * - the caption and the nations the case names, each linked to its page;
  * - where to read it, the same list a citation's book icon opens
  *   (reading-links.ts), shown open;
+ * - the Tribal court opinions that cite it, by nation (cited-by-tribal-courts.ts);
  * - the essays, nation pages and Court page on this site that cite it.
  *
  * A case with no box shows only what its record holds; a section with
@@ -41,6 +42,8 @@ import { opinionTextsOf } from './case-opinion-texts.ts';
 import type { SourceEntry } from './source-uses.ts';
 import { peopleInCase } from './biographies.ts';
 import { accountsOf, type AccountEntry } from './impact-accounts.ts';
+import type { CitedByTribalCourts } from '../cited-by-tribal-courts.ts';
+import { citedByTribalCourts } from './cited-by-tribal-courts.ts';
 import { courtName, courtPagePath, isSupremeCourt } from '../court-pages.ts';
 import type { Stub } from '../stubs.ts';
 import type { CitedRecord } from '../citation-styles.ts';
@@ -126,6 +129,8 @@ export interface CasePage {
 	opinionAsText?: boolean;
 	/** The page the case starts on in its reporter, for a passage's pinpoint citation. */
 	firstPage?: string;
+	/** The Tribal court opinions that cite the case, by nation; left out when there are none. */
+	citedByTribalCourts?: CitedByTribalCourts;
 	essays: CaseMention[];
 	nationPages: { name: string; link: string }[];
 	court?: { name: string; link: string };
@@ -435,6 +440,7 @@ export function casePage(key: string): CasePage {
 	const decider = caseCourtName(record);
 	const deciderLink = decider && !isSupremeCourt(decider) ? courtPagePath(decider) : undefined;
 	const accounts = accountsOf({ record: key });
+	const citedBy = citedByTribalCourts(key);
 	return {
 		key,
 		name,
@@ -459,6 +465,7 @@ export function casePage(key: string): CasePage {
 		readingCount: where.count,
 		text,
 		...(saved && !text && !opinionCopy && wholeVolume.test(saved.key) ? { volumeCopy: { link: copyPagePath(saved), ...(saved.pages ? { pages: saved.pages } : {}) } } : {}),
+		...(citedBy ? { citedByTribalCourts: citedBy } : {}),
 		essays: essaysCiting(key, name),
 		nationPages: nations.filter((nation) => nationNamesAndKinds().has(nation.id)).map((nation) => ({ name: nation.name, link: `/nations/${nation.id}` })),
 		court: bench && courtLink ? { name: bench.court, link: courtLink } : undefined,
