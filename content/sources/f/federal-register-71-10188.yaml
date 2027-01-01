@@ -2,11 +2,13 @@ key: federal-register-71-10188
 kind: federal-register-notice
 citation:
   type: legislation
-  title: CUMULATIVE LIST OF PARTS AFFECTED— JULY
+  title: 'National Defense Student Loan Program: List of Schools Determined to Have High Concentration of Students From Low Income Families'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '36'
   page: 13421-13576
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 71-10188
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1971-07-21/pdf/FR-1971-07-21.pdf
@@ -34,13 +36,24 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pueblo-of-nambe
+- zuni-tribe-of-the-zuni-reservation
+- pueblo-of-cochiti
+- navajo-nation
+- tuscarora-nation
+- lower-brule-sioux-tribe-of-the-lower-brule-reservation
+topics:
+- education
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: CUMULATIVE LIST OF PARTS AFFECTED— JULY, 36 Fed. Reg. 13,421 (July 21, 1971). Cut from the day''s issue on GovInfo (FR-1971-07-21, pages 61-140 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Defense Student Loan Program: List of Schools Determined to Have High Concentration of Students From Low Income Families, 36 Fed. Reg. 13,421 (July 21, 1971). Cut from the day''s issue on GovInfo (FR-1971-07-21, pages 61-140 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

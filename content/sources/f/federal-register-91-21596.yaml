@@ -2,13 +2,13 @@ key: federal-register-91-21596
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'ADDRESSES: Unless otherwise indicated , an agenda be pub lis hed in April and all agency contacts are located at the October of each year identifying'
+  title: Semiannual Regulatory Agenda
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 53432-53516
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of the Secretary
   number: FR Doc. 91-21596
   URL: https://www.govinfo.gov/content/pkg/FR-1991-10-21/pdf/FR-1991-10-21.pdf
   issued:
@@ -26,8 +26,6 @@ retrieved: '2026-12-13'
 shares_link_with:
 - federal-register-91-22435
 - federal-register-91-22439
-- federal-register-91-25310
-- federal-register-91-25311
 file:
   storage_key: federal-register/1991/91-21596.pdf
   checksum: b9708db453c2dbc471e629a1743298ee74eab35067fce9cc620eeb9b56074db5
@@ -40,13 +38,40 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- white-earth-band
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+- the-osage-nation
+- standing-rock-sioux-tribe-of-north-and-south-dakota
+- spirit-lake-tribe
+- confederated-tribes-and-bands-of-the-yakama-nation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- nez-perce-tribe
+- miccosukee-tribe-of-indians
+- seminole-tribe-of-florida
+topics:
+- education
+- oil-and-gas
+- land-sales-and-leases
+- hunting-and-wildlife
+subjects:
+- land
+- trust
+- government
+- jurisdiction
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: ADDRESSES: Unless otherwise indicated , an agenda be pub lis hed in April and all agency contacts are located at the October of each year identifying, 56 Fed. Reg. 53,432 (Oct. 21, 1991). Cut from the day''s issue on GovInfo (FR-1991-10-21, pages 578-662 of the scan), kept because it is about Indians or tribes (names Indians or tribes 202 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Regulatory Agenda, 56 Fed. Reg. 53,432 (Oct. 21, 1991). Cut from the day''s issue on GovInfo (FR-1991-10-21, pages 578-662 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

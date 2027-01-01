@@ -2,11 +2,13 @@ key: federal-register-87-21792
 kind: federal-register-notice
 citation:
   type: legislation
-  title: HUMAN SERVICES regulations. For further inquiries or comments related to specific regulations listed in Office of the Secretary
+  title: 'Semiannual Regulatory Agenda: Unified Agenda of Regulations'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 40268-40355
+  author:
+  - literal: U.S. Department of Health and Human Services, Office of the Secretary
   number: FR Doc. 87-21792
   URL: https://www.govinfo.gov/content/pkg/FR-1987-10-26/pdf/FR-1987-10-26.pdf
   issued:
@@ -37,13 +39,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- tribal-government
+- judgment-funds
+- appropriations-and-grants
+subjects:
+- government
+- trust
+- land
+- dispute-resolution
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: HUMAN SERVICES regulations. For further inquiries or comments related to specific regulations listed in Office of the Secretary, 52 Fed. Reg. 40,268 (Oct. 26, 1987). Cut from the day''s issue on GovInfo (FR-1987-10-26, pages 298-385 of the scan), kept because it is about Indians or tribes (names Indians or tribes 15 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Semiannual Regulatory Agenda: Unified Agenda of Regulations, 52 Fed. Reg. 40,268 (Oct. 26, 1987). Cut from the day''s issue on GovInfo (FR-1987-10-26, pages 298-385 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

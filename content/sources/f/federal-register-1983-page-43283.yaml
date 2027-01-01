@@ -1,0 +1,64 @@
+key: federal-register-1983-page-43283
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Executive Order 12442, Presidential Commission on Indian Reservation Economies
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '48'
+  page: '43283'
+  author:
+  - literal: The President
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1983-09-23/pdf/FR-1983-09-23.pdf
+  issued:
+    date-parts:
+    - - 1983
+      - 9
+      - 23
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1983-09-23/pdf/FR-1983-09-23.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-83-25708
+- federal-register-83-25749
+- federal-register-83-25863
+- federal-register-83-25910
+- federal-register-83-26018-again
+- federal-register-83-26026
+file:
+  storage_key: federal-register/1983/page-43283.pdf
+  checksum: 6912fc4832c9bdaba25d99a4f04f86850971820b57be0a874d6bfdd4dc0b8d7a
+  media_type: application/pdf
+  bytes: 79122
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+- business-and-loans
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Executive Order 12442, Presidential Commission on Indian Reservation Economies, 48 Fed. Reg. 43,283 (Sept. 23, 1983). Cut from the day''s issue on GovInfo (FR-1983-09-23, pages 9-9 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Opus 5.6 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1983-09-23 by script; not compared with the printed page

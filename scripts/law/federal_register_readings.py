@@ -22,7 +22,8 @@ are kept in research/acquisition/federal-register-1936-1993/readings.csv, one ro
   read_on     the day it was read
 
 `table` joins the readers' answer files (one JSON object a line, a file a batch) into readings.csv, keeping the rows of
-documents the files do not cover. An answer marked "checked": "sonnet" was read again by Claude Sonnet and corrected.
+documents the files do not cover. An answer marked "checked": "sonnet" was read again by Claude Sonnet and corrected; "twice" was
+read by Haiku two times, and "opus" was read and titled by Claude Opus.
 Haiku missed Native provisions in long documents, so its word alone neither calls a document non-Native nor unlinks a
 nation: --texts is the folder of texts they read (year__number.txt), and the text has to agree. Subjects, topics and nations are kept only where the document reaches Native people.
 
@@ -71,6 +72,7 @@ NATIVE = {"about", "affects"}
 READER = "Claude Haiku 5.5"
 CHECKED = "Claude Haiku 5.5, corrected by Claude Sonnet"
 TWICE = "Claude Haiku 5.5, read twice"
+LARGEST = "Claude Opus 5.6"
 CUTTER = "scripts/law/federal_register_issues.py"
 UNREAD = "Federal Register document (heading not read from the scan)"
 # The record's place in the Federal Register and in the scan, as federal_register_issues.py wrote them in its notes.
@@ -157,7 +159,7 @@ def table(args: argparse.Namespace) -> None:
             identifier = answer["id"]
             if identifier not in stored:
                 continue  # a notice found beside another, not stored on its own yet
-            checked = {"sonnet": CHECKED, "twice": TWICE}.get(answer.get("checked"), "")
+            checked = {"sonnet": CHECKED, "twice": TWICE, "opus": LARGEST}.get(answer.get("checked"), "")
             text = own_text(texts, identifier)
             author = author_of(answer.get("agency", ""))
             native = "about" if NATIVE_OFFICES.search(author) else answer["native"] if checked else agreed(answer["native"], text)

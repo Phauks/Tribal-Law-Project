@@ -2,13 +2,13 @@ key: federal-register-75-32267
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Environmental Protection and Enhancement, Peacetime Responsibilities, 32 C.F.R. Part 650
+  title: Environmental Protection and Enhancement (AR 200-1), 32 C.F.R. Part 650
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 55917-56013
   author:
-  - literal: U.S. Department of the Army, Office of the Chief of Engineers
+  - literal: U.S. Department of Defense, Department of the Army
   number: FR Doc. 75-32267
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1975-12-02/pdf/FR-1975-12-02.pdf
@@ -36,13 +36,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- historic-preservation
+subjects:
+- environment
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Environmental Protection and Enhancement, Peacetime Responsibilities, 32 C.F.R. Part 650, 40 Fed. Reg. 55,917 (Dec. 2, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-02, pages 95-151 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Environmental Protection and Enhancement (AR 200-1), 32 C.F.R. Part 650, 40 Fed. Reg. 55,917 (Dec. 2, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-02, pages 95-151 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
