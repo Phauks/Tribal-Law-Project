@@ -36,6 +36,9 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- depredations
+- private-claims
+- appropriations
 access:
   open: true
   pull_from:
@@ -56,3 +59,9 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1252-Senate_25_3_Document_186_Serial_340.PDF
+  captured: '2026-12-14'

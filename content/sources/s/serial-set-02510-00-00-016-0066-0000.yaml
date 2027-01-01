@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- depredations
+- private-claims
 access:
   open: true
   pull_from:
@@ -62,3 +64,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705171420/https://www.govinfo.gov/app/details/SERIALSET-02510_00_00-016-0066-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- the-osage-nation

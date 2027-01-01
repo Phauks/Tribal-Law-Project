@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- annuities-and-trust-funds
+- treaty-making
+- removal
+- education
 access:
   open: true
   pull_from:
@@ -56,3 +61,25 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government
+- trust
+- citizenship
+tribes:
+- cherokee-nation
+- mississippi-band-of-choctaw-indians
+- the-choctaw-nation-of-oklahoma
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- seminole-tribe-of-florida
+- the-seminole-nation-of-oklahoma
+- ottawa-tribe-of-oklahoma
+- delaware-tribe-of-indians
+- shawnee-tribe
+- seneca-nation-of-indians
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/1173-Senate_25_2_Document_95_Serial_315.PDF
+  captured: '2026-12-14'

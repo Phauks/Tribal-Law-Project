@@ -43,6 +43,7 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
 access:
   open: true
   pull_from:
@@ -62,3 +63,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705152925/https://www.govinfo.gov/app/details/SERIALSET-00495_00_00-091-0190-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- miami-tribe-of-oklahoma

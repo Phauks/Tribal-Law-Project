@@ -47,6 +47,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- depredations
 access:
   open: true
   pull_from:
@@ -66,3 +68,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705131002/https://www.govinfo.gov/app/details/SERIALSET-02441_00_00-284-2173-0000
   captured: '2026-07-05'
+subjects:
+- dispute-resolution
+tribes:
+- northern-arapaho-tribe-of-the-wind-river-reservation
