@@ -59,3 +59,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/1258'
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20261223095821/https://cdm17279.contentdm.oclc.org/digital/api/collection/p17279coll10/id/1258/download
+  captured: '2026-12-23'
