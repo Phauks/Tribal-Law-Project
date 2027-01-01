@@ -18,6 +18,12 @@
   },
   "properties": {
     "key": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Equals the file name without .yaml." },
+    "former_keys": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "description": "Keys this page had before its name was corrected, or of pages merged into it. Their old addresses redirect here, so no other page may use one."
+    },
     "name": { "type": "string", "description": "The name the case or the main sources use." },
     "lead": { "type": "string", "description": "One sentence under the title, drawn from the cited facts below." },
     "living": { "type": "boolean", "description": "True for a living person or one who died within the last 25 years: the page gives the public role only." },

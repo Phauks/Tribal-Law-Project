@@ -86,6 +86,7 @@ import sys
 import unicodedata
 import urllib.parse
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -620,11 +621,23 @@ def load_capture_index() -> dict[str, dict]:
     return {row["key"]: row for row in capture_index.read_rows()}
 
 
-def withheld_keys(captures: dict[str, dict]) -> set[str]:
+def name_without_format(key: str) -> str:
+    """A bucket key without its format or the date of a scan's reading, so
+    FR-1961-04-11.pdf, .txt and .ocr-2026-12-24.txt share one name."""
+    return re.sub(r"(\.ocr-\d{4}-\d{2}-\d{2})?\.[A-Za-z0-9]+$", "", key)
+
+
+def withheld_keys(captures: dict[str, dict], keys: Iterable[str]) -> set[str]:
     """The files the library leaves out: those whose rights note says they
-    are held back, and the text extracts made from them."""
+    are held back, the text extracts made from them, and any of the given
+    bucket keys that the capture index does not list but that carry a held
+    file's name in another format. (On Dec. 31, 2026, four texts of two held
+    Federal Register issues stayed in the library because the index did not
+    list them.) A file the index lists follows its own row."""
     held = {key for key, row in captures.items() if (row.get("rights") or "").startswith(WITHHELD_RIGHTS)}
-    return held | {key for key, row in captures.items() if row.get("derived_from") in held}
+    held |= {key for key, row in captures.items() if row.get("derived_from") in held}
+    held_names = {name_without_format(key) for key in held}
+    return held | {key for key in keys if key not in captures and name_without_format(key) in held_names}
 
 
 def known_files(work: Path) -> dict[tuple[str, int], str]:
@@ -720,7 +733,7 @@ def inventory(work: Path, captures: dict[str, dict]) -> list[dict]:
     known = known_files(work)
     read_earlier = read_file_hashes(work)
     objects_folder = work / "objects"
-    withheld = withheld_keys(captures)
+    withheld = withheld_keys(captures, (item["key"] for item in listing))
     files = []
     for item in listing:
         key, size = item["key"], item["bytes"]
@@ -1612,7 +1625,7 @@ def command_update(arguments) -> None:
         known.pop(file, None)
     captures = load_capture_index()
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
-    withheld = withheld_keys(captures)
+    withheld = withheld_keys(captures, (item["key"] for item in listing))
     new = [item for item in listing if wanted(item["key"]) and item["key"] not in derived
            and item["key"] not in withheld and (item["key"], item["bytes"]) not in known]
     to_remove = withheld & held_keys(work)
@@ -1713,7 +1726,7 @@ def command_plan_links(arguments) -> None:
     fetch_published(work, client)
     known = known_files(work)
     captures = load_capture_index()
-    withheld = withheld_keys(captures)
+    withheld = withheld_keys(captures, (item["key"] for item in listing))
     derived = {item["key"] for item in inventory(work, captures) if item["derived"]}
     items, seen = [], set()
     for item in listing:

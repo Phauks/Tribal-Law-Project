@@ -708,6 +708,16 @@ textarea {
 	color: var(--color-ink);
 }
 
+/*
+ * Hint text in an empty field. The browser's own gray is the same in both
+ * themes and falls to 2.85:1 on a dark field, under the 4.5:1 that WCAG 1.4.3
+ * asks for. Opacity is set because Firefox fades hint text.
+ */
+::placeholder {
+	color: var(--color-ink-muted);
+	opacity: 1;
+}
+
 /* A one-line field is as wide as the answer it expects, never wider than the column; a text area and the label, hint and error around it take the text width. */
 .field :is(input[type='text'], input[type='email'], input[type='password'], input[type='search'], select) {
 	/* The 100% keeps a select with a long option, such as an event's time zone, inside a phone's screen. */

@@ -3,8 +3,8 @@
  * the records we have"). The watch Worker cannot read content/ while it
  * runs, so its build makes an index of known identifiers from the records
  * (./known-build.ts, written by site/watch/make-known-identifiers.ts) and
- * bundles it. Workers Builds rebuilds the Worker when the records change. The
- * index is never served.
+ * the Worker carries it (./known-pack.ts). Workers Builds rebuilds the Worker
+ * when the records change. The index is never served.
  *
  * A candidate whose identifier or file hash is already known is closed as
  * "already have it" without a person seeing it. One whose link is known but
@@ -21,17 +21,14 @@ export interface KnownSource {
 	key: string;
 	kind: string;
 	title: string;
-	/** The original link, normalized (linkForMatching). */
+	/** The original link as the record cites it. It is reduced only to compare (normalizeLink), since the reduced address may not answer. */
 	link?: string;
 	/** The stored file's SHA-256 (file.checksum), cut by shortHash. */
 	checksum?: string;
 	/** A Federal Register document number, such as "2022-01789", from citation.number. */
 	federalRegisterNumber?: string;
-	/** U.S. Reports or another reporter, as "volume reporter page". */
-	reporter?: string;
 	/** A Code of Federal Regulations part or section, as regulationKey writes it. */
 	regulation?: string;
-	nations?: string[];
 }
 
 export interface KnownHistory {
@@ -78,9 +75,9 @@ export function normalizeLink(link: string): string | undefined {
 	return address.href.replace(/\/$/, '');
 }
 
-/** "FR Doc. 2022-01789", "2022-01789" and "E8-12345" read alike. */
+/** "FR Doc. 2022-01789" and "2022-01789" read alike. A correction or republication ("C1-2022-24135", "R1-2026-05038") is its own document. */
 export function normalizeFederalRegisterNumber(text: string): string | undefined {
-	const match = /([A-Z]?\d{1,4}-\d{3,6})/i.exec(text);
+	const match = /((?:[A-Z]\d-)?[A-Z]?\d{1,4}-\d{3,6})/i.exec(text);
 	return match ? match[1].toUpperCase() : undefined;
 }
 
@@ -166,6 +163,8 @@ export interface MatchInput {
 	sha256?: string | null;
 	/** For a changed regulation section: its title, part and section, such as 25, "522", "522.2". */
 	regulation?: { title: string | number; part: string; section: string } | null;
+	/** For a record's own link, re-checked: the record. The link always matches it, so only a file already held closes the item. */
+	record?: string | null;
 }
 
 export interface Match {
@@ -193,6 +192,11 @@ export function matchKnown(lookup: KnownLookup, input: MatchInput): Match {
 	if (input.sha256) {
 		const found = lookup.byChecksum.get(shortHash(input.sha256));
 		if (found) return { kind: 'same', record: found, reason: `The same file (SHA-256 ${input.sha256.slice(0, 12)}…) is already held.` };
+	}
+	if (input.record) {
+		return input.sha256
+			? { kind: 'new-version', record: input.record, reason: `The link the record ${input.record} cites, but the file is new.` }
+			: { kind: 'none', record: input.record, reason: `The link the record ${input.record} cites.` };
 	}
 	const link = input.link ? normalizeLink(input.link) : undefined;
 	if (link) {

@@ -11,7 +11,7 @@ Readings:
               Access Project's opinion text (--other, repeatable)
 
 The vote: the texts are lined up word by word with the base (difflib on the
-words' plain letters). A base word that is not an English word (wordfreq) is
+words' plain letters). A name is settled only by the readings' agreement (agreed_name()). Any other base word that is not an English word (wordfreq) is
 replaced when another reading has, in the same place, a word that is; and
 any base word is replaced when every other reading agrees on the same other
 word and that word is an English word. Every change is written to a log with
@@ -51,10 +51,91 @@ def is_word(token: str) -> bool:
     return bool(core) and (len(core) <= 2 or zipf_frequency(core.replace("’", "'"), "en") > 0)
 
 
+def same_shapes(word: str) -> str:
+    """The word with the letter groups that print alike written one way, so "tlie" and "the" compare equal."""
+    for group, letter in (("li", "h"), ("rn", "m"), ("cl", "d"), ("ii", "n"), ("vv", "w")):
+        word = word.replace(group, letter)
+    return word
+
+
 def close(token: str, other: str) -> bool:
     """Whether another reading's word looks like a misreading of this one: nearly the same letters, nearly the same length."""
     one, two = plain(token), plain(other)
-    return len(CORE.findall(other)) == 1 and len(two) >= 3 and abs(len(one) - len(two)) <= 2 and difflib.SequenceMatcher(None, one, two).ratio() >= 0.6
+    if len(CORE.findall(other)) != 1 or len(two) < 3 or abs(len(one) - len(two)) > 2:
+        return False
+    return difflib.SequenceMatcher(None, one, two).ratio() >= 0.6 or same_shapes(one) == same_shapes(two)
+
+
+def letters(token: str) -> str:
+    """The token's letters and figures alone, for telling whether two readings of a name agree."""
+    return re.sub(r"[^a-z0-9]", "", token.lower())
+
+
+def name_like(token: str) -> bool:
+    """Whether the word may be a name, which no word list can check: it starts with a capital and is not an English
+    word, or it is joined with two or more hyphens or has a hyphened part that is not an English word, as Native names
+    are printed ("Hopoie", "Ta-tchan-koo-wash-tay", "wau-pon-eh-see")."""
+    found = CORE.search(token)
+    if not found:
+        return False
+    core = found.group(0)
+    parts = core.split("-")
+    if len(parts) > 1:
+        return len(parts) > 2 or any(part and not is_word(part) for part in parts)
+    return core[0].isupper() and not is_word(core)
+
+
+def agreed_name(token: str, candidates: list[tuple[str, str]], base_engine: str = "") -> str | None:
+    """The reading to put in place of a name, or None to keep it. A name is settled by the readings' agreement and
+    never by the word list: until Dec. 23, 2026 one reading's English word was enough, which turned a right "Hopoie"
+    into "Hopple" and "Chonkey" into "Monkey". Another spelling needs two readings that agree on it and more readings
+    than keep the base's. One reading alone counts only for an English word nearly the same as the base's ("Laranie",
+    "Laramie"; a common word may differ a little more), when no reading keeps the base's.
+
+    Each candidate is (engine, word). Two readings by one engine, such as tesseract's of the page as scanned and
+    cleared, make the same mistakes, so they count as one."""
+    kept = len({engine for engine, candidate in candidates if letters(candidate) == letters(token)} - {base_engine})
+    counts: dict[str, list[str]] = {}
+    engines: dict[str, set[str]] = {}
+    for engine, candidate in candidates:
+        if letters(candidate) and letters(candidate) != letters(token):
+            counts.setdefault(letters(candidate), []).append(candidate)
+            engines.setdefault(letters(candidate), set()).add(engine)
+    if not counts:
+        return None
+    most = max(counts, key=lambda found: (len(engines[found]), len(counts[found])))
+    best = counts[most]
+    if len(engines[most]) >= 2 and len(engines[most]) > kept and difflib.SequenceMatcher(None, letters(token), letters(best[0])).ratio() >= 0.6:
+        return max(set(best), key=best.count)
+    if not kept and "-" not in token:
+        def sure(word: str) -> bool:
+            likeness, known = difflib.SequenceMatcher(None, plain(token), plain(word)).ratio(), zipf_frequency(plain(word), "en")
+            return close(token, word) and ((known >= 4.5 and likeness >= 0.75) or (known >= 1 and likeness >= 0.85))
+        common = [found for found in counts.values() if sure(found[0])]
+        if len(common) == 1:
+            return common[0][0]
+    return None
+
+
+# A capital set wide of the rest of its word, which GovInfo's text layers read as two ("W au-pon-eh-see", "N aw-geh-say").
+# A and I are words on their own and O starts names printed apart ("O nee"), so they are left.
+SPLIT_CAPITAL = re.compile(r"(?<![\w.'’-])([B-HJ-NP-Z])[ ]([a-z][a-z]*(?:['’-][A-Za-z'’-]*)?)(?![\w])")
+
+
+def joined_capitals(text: str) -> str:
+    """The text with a word's first letter put back on it, where the rest is no word by itself: part of a hyphened name,
+    or letters that make a common word with the capital and none without it."""
+    def join(match: re.Match) -> str:
+        capital, rest = match.group(1), match.group(2)
+        parts = [part for part in rest.split("-") if part]
+        if len(parts) > 1:
+            whole = len(parts) > 2 or min(zipf_frequency(part, "en") for part in parts) < 3.5
+        elif zipf_frequency(rest, "en") < 1.5:
+            whole = zipf_frequency(capital + rest, "en") >= 2.0 or (len(rest) >= 4 and not is_word(rest))
+        else:
+            whole = zipf_frequency(capital + rest, "en") >= 3.0 and (zipf_frequency(rest, "en") < 3.0 or capital + rest == "The")
+        return capital + rest if whole else match.group(0)
+    return SPLIT_CAPITAL.sub(join, text)
 
 
 def page_count(pdf: Path) -> int:
@@ -317,13 +398,19 @@ def read_page(pdf: Path, page: int, folder: Path, layer: str = "") -> dict:
     from word_check import misread_any_case
     base_words, base_bad = misread_any_case(base, language)
     second_words, second_bad = misread_any_case(second, language) if second.strip() else (0, 0)
-    if second.strip() and second_words - 2 * second_bad > base_words - 2 * base_bad:
+    # On a page of names (a treaty's signers), which the word count cannot tell apart, PaddleOCR's is the base when the
+    # two are about even: of 210 signers' names on seven Statutes at Large pages it read 206 right, tesseract 158.
+    many_names = sum(name_like(word) for word in TOKEN.findall(second)) >= 8
+    if second.strip() and second_words - 2 * second_bad > (0.95 if many_names else 1) * (base_words - 2 * base_bad):
         base, second, name = second, base, "paddleocr"
-    readings = [TOKEN.findall(text) for text in (layer, second, other) if text.strip()]
+    base_engine = "paddleocr" if name == "paddleocr" else "tesseract"
+    others = [(engine, TOKEN.findall(joined_capitals(text))) for engine, text in
+              (("layer", layer), ("tesseract" if name == "paddleocr" else "paddleocr", second), ("tesseract", other)) if text.strip()]
     base_words, base_bad, _ = measure(base, language)
     layer_words, layer_bad, _ = measure(layer, language) if layer.strip() else (0, 0, language)
     foreign = base_bad / max(base_words, 1) > 0.25 and (not layer_words or layer_bad / layer_words > 0.25)
-    text, changes, unsettled = (base, [], []) if foreign else vote(base, readings)
+    base = joined_capitals(base)
+    text, changes, unsettled = (base, [], []) if foreign else vote(base, [words for _, words in others], [engine for engine, _ in others], base_engine)
     words, bad, _ = measure(text, language)
     return {"text": text, "language": language, "words": words, "misread": bad, "changes": changes, "unsettled": unsettled,
             "layer_words": layer_words, "layer_misread": layer_bad, "voted": not foreign, "base": name,
@@ -353,7 +440,9 @@ def aligned(base: list[str], other: list[str]) -> dict[int, str]:
     return found
 
 
-def vote(base_text: str, others: list[list[str]]) -> tuple[str, list[dict], list[str]]:
+def vote(base_text: str, others: list[list[str]], engines: list[str] | None = None, base_engine: str = "") -> tuple[str, list[dict], list[str]]:
+    """The base text with its misread words mended from the other readings; engines names what read each of them."""
+    engines = engines or [str(number) for number in range(len(others))]
     lines = base_text.split("\n")
     flat: list[tuple[int, int, str]] = []
     for line_number, line in enumerate(lines):
@@ -376,7 +465,20 @@ def vote(base_text: str, others: list[list[str]]) -> tuple[str, list[dict], list
             continue  # every reading agrees: a name, a Latin or old word, not a misreading
         alternatives = [candidate for candidate in candidates if plain(candidate) and plain(candidate) != plain(token)]
         choice = None
-        if plain(token) and not is_word(token):
+        if name_like(token):
+            name = agreed_name(token, [(engine, found[index]) for engine, found in zip(engines, maps) if index in found], base_engine)
+            if name is None:
+                if not any(letters(candidate) == letters(token) for candidate in candidates):
+                    unsettled.append(token)
+                continue
+            if not is_word(name) or name_like(name):
+                # A name is taken as the agreeing readings print it.
+                new = name
+                replaced[index] = new
+                changes.append({"was": token, "now": new, "readings": candidates})
+                continue
+            choice = name
+        elif plain(token) and not is_word(token):
             words = [candidate for candidate in alternatives if is_word(candidate) and close(token, candidate)]
             if words:
                 choice = max(set(words), key=words.count)
