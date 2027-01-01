@@ -5,7 +5,7 @@ An index of the tribal court opinions in the Caselaw Access Project's free files
 ## What is here
 
 - `sources.yaml`: the settings. The reporters to read, which Native nation each court belongs to, and the topic patterns. Edit this file, not the script, to add a reporter, a court or a topic.
-- `opinions.csv`: one row per tribal court opinion with its citation, court, date, nations, docket number, length and topic tags. It also has the key of the opinion's page in the bucket (`copy_key`), the key of its volume's private copy (`volume_key`) and, unless its page has names replaced, a link to the case on static.case.law. Federal and state decisions that the reporters reprint are left out.
+- `opinions.csv`: one row per tribal court opinion with its citation, court, date, nations, docket number, length and topic tags. It also has the key of the opinion's page in the bucket (`copy_key`), the key of its volume's private copy (`volume_key`) and, unless its page has names replaced, a link to the case on static.case.law. Federal and state decisions that the reporters reprint are left out. 209 courts, dates and docket numbers differ from the Caselaw Access Project's, because a full reading found them wrong there (`readings/corrections.csv`).
 - `cites-to-records.csv`: each time one of these opinions cites a case that has a source record in `content/sources/`. It is the data for "cited by tribal courts" lists. Look up a case name by `case_id` in `opinions.csv`, the one place names are kept.
 - `readings/`: what a full reading of the opinions found: holdings, topics, how each court used custom, the authorities relied on, and corrections to `opinions.csv` ([details](readings/README.md)).
 - `counts.json`: totals by nation, court and topic, the cases cited most, and any court with no nation yet.
@@ -17,6 +17,8 @@ The opinions' text is not in the repository. Each volume's zip file is filed as 
 The first run (Nov. 23, 2026) found 2,368 opinions from courts serving 24 Native nations, decided from June 27, 1969, to Jan. 20, 2017. The Navajo Nation has 949 and the Fort Peck Tribes 353. The data comes from two reporters, West's American Tribal Law Reporter (13 volumes, 1997 to 2017) and the Navajo Reporter (8 volumes, 1969 to 2006). Nothing after early 2017 is here. For later opinions, see the National Indian Law Library's Tribal Court Bulletin and the courts' own sites.
 
 The Caselaw Access Project files 17 opinions of the Grand Ronde Court of Appeals under the Navajo Nation. The settings match courts by name, so they are counted for Grand Ronde.
+
+An opinion's saved page still prints the court and date the Caselaw Access Project gives. The website shows the corrected ones above the text.
 
 Topic tags mean the words appear in an opinion, not that the opinion is about the topic. Read the opinion before relying on a tag.
 
@@ -31,6 +33,8 @@ python3 scripts/caselaw/tribal_court_opinions.py --cache ~/caselaw-cache \
 ```
 
 A volume or opinion page already filed with the same SHA-256 is not filed again. A changed volume is filed beside the old one with the date in its name; a changed opinion page replaces the old one under the same key, except a page the privacy review filed (`redacted.csv`), which only `scripts/caselaw/redact_opinions.py` replaces. A new opinion is held, without its name, until that review has read it (decision record 0057). Without `--file-captures`, the script keeps the page keys already in the capture index.
+
+Each run makes the corrections marked `yes` in `readings/corrections.csv` again, and reports any whose value has changed at the source. To make a new correction without a download, add its row there and run `python3 scripts/caselaw/correct_opinion_index.py`.
 
 ## Sources
 

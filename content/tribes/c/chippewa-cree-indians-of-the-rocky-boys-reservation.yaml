@@ -531,15 +531,6 @@ governing_documents:
   as_of: '2026-12-14'
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
-- kind: law-code
-  title: Minor versus Substantive Amendments
-  link: http://www.rmtlc.org/wp-content/uploads/2017/01/25-Minor-versus-Substantive-Amendments.pdf
-  source: chippewa-cree-indians-of-the-rocky-boys-reservation-minor-versus-substantive-amendments-e738a0d3
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -599,7 +590,7 @@ gaming:
   compacts:
   - state: MT
     status: approved
-    approved: '2013-02-13'
+    approved: '2013-02-04'
     federal_register_citation: 78 FR 10203
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -607,14 +598,15 @@ gaming:
     as_of: '2013-02-13'
     locator: result page 19 (?page=19), row 17
     note: 'Listed as: "Chippewa-Cree Indians of Rocky Boy''s Indian Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.02.13_chippewa_cree_tribe_tribal_state_gaming_compact.pdf.
+      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana". Document:
+      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2013.02.13_chippewa_cree_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2013/02/13/2013-03326/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on Feb. 4, 2013. (source compact-mt-chippewa-cree-indians-of-the-rocky-boys-reservation-2013-02-13)'
   - state: MT
     status: approved
-    approved: '2006-06-07'
+    approved: '2006-04-13'
     federal_register_citation: 71 FR 33000
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -622,14 +614,15 @@ gaming:
     as_of: '2006-06-07'
     locator: result page 19 (?page=19), row 18
     note: 'Listed as: "Chippewa-Cree Indians of the Rocky Boy''s Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2006.06.07_chippewa_cree_tribe_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2006/06/07/E6-8811/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana". Document:
+      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2006.06.07_chippewa_cree_tribe_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2006/06/07/E6-8811/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Apr. 13, 2006. (source compact-mt-chippewa-cree-indians-of-the-rocky-boys-reservation-2006-06-07)'
   - state: MT
     status: approved
-    approved: '2008-04-03'
+    approved: '2008-03-11'
     federal_register_citation: 73 FR 18297
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -637,24 +630,27 @@ gaming:
     as_of: '2008-04-03'
     locator: result page 19 (?page=19), row 19
     note: 'Listed as: "Chippewa-Cree Indians of the Rocky Boy''s Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.04.03_chippewa_cree_tribal_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2008/04/03/E8-6884/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana". Document:
+      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2008.04.03_chippewa_cree_tribal_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2008/04/03/E8-6884/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 11, 2008. (source compact-mt-chippewa-cree-indians-of-the-rocky-boys-reservation-2008-04-03)'
   - state: MT
     status: approved
-    approved: '1993-10-20'
+    approved: '1993-10-01'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1993-10-20'
     locator: result page 19 (?page=19), row 20
     note: 'Listed as: "Chippewa-Cree Indians of the Rocky Boy''s Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.10.20_chippewa_cree_indians_tribal_state_gaming_compact.pdf.'
+      (Approve); list''s Tribe column: "Chippewa Cree Indians of the Rocky Boy''s Reservation, Montana". Document:
+      https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1993.10.20_chippewa_cree_indians_tribal_state_gaming_compact.pdf.
+      What the document shows: The Interior Department approved it on Oct. 1, 1993. (source compact-mt-chippewa-cree-indians-of-the-rocky-boys-reservation-1993-10-20)'
   - state: MT
     status: approved
+    approved: '2013-02-04'
     dispute_resolution_summary: The compact has no arbitration or mediation clause and no dispute resolution
       procedure; for substantial and continuing default either party may terminate after giving 90 days'
       written notice and an opportunity to cure.

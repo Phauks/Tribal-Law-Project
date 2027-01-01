@@ -532,8 +532,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: Rules of Appellate Procedures
   link: https://www.comanchenation.com/sites/default/files/fileattachments/government/page/2269/comanche_nation_rules_of_appellate_procedure_1.pdf
@@ -598,19 +598,19 @@ gaming:
   compacts:
   - state: OK
     status: disapproved
-    approved: '1999-04-02'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1999-04-02'
     locator: result page 27 (?page=27), row 5
-    note: 'Listed as: "Comanche Nation Tribal State Gaming Compact" (Disapproved); list''s Tribe column:
-      "Comanche Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.04.02%20Comanche%20Disapproval%20Letter.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+    note: 'Listed as: "Comanche Nation Tribal State Gaming Compact" (Disapproved); list''s Tribe column: "Comanche
+      Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.04.02%20Comanche%20Disapproval%20Letter.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated Apr. 2, 1999. (source compact-ok-comanche-nation-1999-04-02)'
   - state: OK
     status: approved
-    approved: '2018-09-18'
+    approved: '2018-08-24'
     federal_register_citation: 83 FR 47187
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -620,11 +620,11 @@ gaming:
     note: 'Listed as: "Comanche Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Comanche
       Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.09.18%20Comanche%20Compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/09/18/2018-20187/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 24, 2018. (source compact-ok-comanche-nation-2018-09-18)'
   - state: OK
     status: deemed-approved
-    approved: '2020-06-29'
     federal_register_citation: 85 FR 38919
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -634,11 +634,12 @@ gaming:
     note: 'Listed as: "Comanche Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Comanche Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202020.06.29%20Comanche%20Nation%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2020/06/29/2020-13886/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ok-comanche-nation-2020-06-29)'
   - state: OK
     status: approved
-    approved: '2005-01-27'
+    approved: '2004-12-23'
     federal_register_citation: 70 FR 3942
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -647,12 +648,13 @@ gaming:
     locator: result page 27 (?page=27), row 8
     note: 'Listed as: "Comanche Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Comanche
       Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.01.27_comanche_nation_tribal_state_gaming_comapct.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/01/27/05-1468/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/01/27/05-1468/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Dec. 23, 2004. (source compact-ok-comanche-nation-2005-01-27)'
   - state: OK
     status: approved
-    approved: '1999-07-07'
+    approved: '1999-06-25'
     federal_register_citation: 64 FR 36713
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -662,8 +664,9 @@ gaming:
     note: 'Listed as: "Comanche Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Comanche
       Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.07.07%20Comanche%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1999/07/07/99-17116/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on June 25, 1999. (source compact-ok-comanche-nation-1999-07-07)'
   - state: OK
     status: deemed-approved
     dispute_resolution_summary: Disputes between the Tribe and the State must first go to mediation with

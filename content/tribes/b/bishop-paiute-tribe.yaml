@@ -296,15 +296,15 @@ governing_documents:
   as_of: '2022'
   locator: California section, entry 'Bishop Paiute Tribe'
   note: Title is the link text in the directory; link not re-checked and may be out of date.
-- kind: constitution
-  title: Bishop Indian Head Start Policy Council Bylaws
+- kind: law-code
+  title: Head Start Policy Council Bylaws
   link: https://bishoppaiute.net/wp-content/uploads/2025/05/Policy-Council-Bylaws-update-11.15.24.pdf
   source: bishop-paiute-tribe-bishop-indian-head-start-policy-council-bylaws-01f94924
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (49 titles and ordinances on the nation's website)
   link: https://bishoppaiute.net/tribal-ordinances/
@@ -403,8 +403,7 @@ gaming:
       Status value is outside the contract enum because the list records a disapproval or secretarial
       procedures rather than an approved compact.'
   - state: CA
-    status: approved
-    approved: '2022-06-30'
+    status: expired
     federal_register_citation: 87 FR 39115
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -416,10 +415,10 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2022/06/30/2022-14054/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-bishop-paiute-tribe-2022-06-30)'
   - state: CA
-    status: approved
-    approved: '2024-01-08'
+    status: expired
     federal_register_citation: 89 FR 944
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -431,21 +430,23 @@ gaming:
       Federal Register link: https://www.federalregister.gov/documents/2024/01/08/2024-00107/indian-gaming-extension-of-tribal-state-class-iii-gaming-compacts-in-california.
       The Office of Indian Gaming lists this action under Extensions (extension of compact term). Federal
       Register citation converted from the linked document number through the Federal Register API (source
-      federal-register-api-gaming-notices).'
+      federal-register-api-gaming-notices). What the document shows: It only extends the term of a compact,
+      which needs no approval by the Interior Department (25 C.F.R. § 293.5). (source compact-ca-bishop-paiute-tribe-2024-01-08)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2000-05-16'
     locator: result page 5 (?page=5), row 3
-    note: 'Listed as: "Bishop Paiute Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Bishop Paiute Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_bishop_paiute_tribetribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Bishop Paiute Tribe Tribal State Gaming Compact" (Approve); list''s Tribe column: "Bishop
+      Paiute Tribe". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_bishop_paiute_tribetribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-bishop-paiute-tribe-2000-05-16)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior

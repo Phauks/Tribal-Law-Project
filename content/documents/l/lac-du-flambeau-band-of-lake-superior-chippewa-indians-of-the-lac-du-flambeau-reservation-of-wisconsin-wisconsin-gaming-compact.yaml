@@ -20,6 +20,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-06-23'
     listed: '1992-07-01'
   approval:
     authority: secretary-of-the-interior
@@ -57,6 +58,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1999-02-11'
     listed: '1999-03-26'
     published: '1999-03-26'
   approval:
@@ -66,7 +68,7 @@ versions:
     locator: 64 Fed. Reg. 14746 (Mar. 26, 1999)
   source: compact-wi-lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin-1999-03-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1999.03.26  Lac du Flambeau Gaming Compact.pdf
     sha256: 1527b557b775d1e6660b03f4fcde38c1b975564543d3e436c700573f02c51def
@@ -95,6 +97,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2009-05-29'
     listed: '2009-06-17'
     published: '2009-06-17'
   approval:
@@ -104,7 +107,7 @@ versions:
     locator: 74 Fed. Reg. 28723 (June 17, 2009)
   source: compact-wi-lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin-2009-06-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2009.06.17  Lac du Flambeau Gaming Compact Amendments.pdf
     sha256: dee70747fc0eb5f98730566742f542d1de9c07a252bd9645796a6909ccbe07b5
@@ -149,12 +152,12 @@ versions:
     published: '2017-07-18'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: deemed-approved
     source: federal-register-2017-15010
     locator: 82 Fed. Reg. 32866 (July 18, 2017)
   source: compact-wi-lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin-2017-07-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2017.07.18 Lac du Flambeau Compact Amendment.pdf
     sha256: 6fca4f68002b988714156919dd8b99b9d038610f83a8a8c1adcfcfbef1389a1d
@@ -181,6 +184,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2020-07-01'
     listed: '2020-07-23'
     published: '2020-07-23'
   approval:
@@ -190,7 +194,7 @@ versions:
     locator: 85 Fed. Reg. 44545 (July 23, 2020)
   source: compact-wi-lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin-2020-07-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2020.07.23 Lac Du Flambeau Tribal State Compact
       Amendment_0.pdf
@@ -228,6 +232,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2024-03-29'
     listed: '2024-04-09'
     published: '2024-04-09'
   approval:
@@ -237,7 +242,7 @@ versions:
     locator: 89 Fed. Reg. 24853 (Apr. 9, 2024)
   source: compact-wi-lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin-2024-04-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508_compliant_2024.04.09_lac_du_flambeau_band_fo_lake_superior_chippewa_indians_tribal_state_gaming_compact.pdf
     sha256: 94565c0ef05d8e327ed178dd916155b2c2f3ff279dc6cfb202d9f61190e69075
@@ -275,7 +280,7 @@ versions:
     locator: 91 Fed. Reg. 11560 (Mar. 10, 2026)
   source: compact-wi-lac-du-flambeau-band-of-lake-superior-chippewa-indians-of-the-lac-du-flambeau-reservation-of-wisconsin-2026-03-10
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/lac_du_flambeau_and_wisconsin_compact_amendment.pdf
     sha256: 9587c0e20e69294c1781794f6758d12207b9a6850da0529b8f91ccfa1fe7abfe

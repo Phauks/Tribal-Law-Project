@@ -605,14 +605,14 @@ governing_documents:
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation and title; the second gap review also confirmed this link.
 - kind: law-code
-  title: Election Ordinance
+  title: Title 4, Election Code
   link: https://www.potawatomi.org/wp-content/uploads/Title-4.pdf
   source: citizen-potawatomi-nation-election-ordinance-0cf8822f
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -670,58 +670,62 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '1997-02-03'
+    approved: '1997-01-24'
     federal_register_citation: 62 FR 5033
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1997-02-03'
     locator: result page 27 (?page=27), row 1
-    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201997.02.03%20Citizen%20Potawatomi%20Off%20Track%20Wagering%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/1997/02/03/97-2551/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201997.02.03%20Citizen%20Potawatomi%20Off%20Track%20Wagering%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/1997/02/03/97-2551/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Jan. 24, 1997. (source compact-ok-citizen-potawatomi-nation-1997-02-03)'
   - state: OK
     status: deemed-approved
-    approved: '2005-02-09'
     federal_register_citation: 70 FR 6903
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-02-09'
     locator: result page 27 (?page=27), row 2
-    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.02.09%20Citizen%20Potowatomi%20Deemed%20Approved%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/02/09/05-2462/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.02.09%20Citizen%20Potowatomi%20Deemed%20Approved%20Compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2005/02/09/05-2462/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Jan.
+      6, 2006. (source compact-ok-citizen-potawatomi-nation-oklahoma-2005)'
   - state: OK
     status: approved
-    approved: '1992-10-23'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1992-10-23'
     locator: result page 27 (?page=27), row 3
-    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.10.23_citizen_potawatomi_nation_tribal_state_gaming_compact.pdf.'
+    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1992.10.23_citizen_potawatomi_nation_tribal_state_gaming_compact.pdf.
+      What the document shows: The document does not show the day the Interior Department approved it. (source
+      compact-ok-citizen-potawatomi-nation-1992-10-23)'
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-08-17'
     locator: result page 27 (?page=27), row 4
-    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Citizen%20Potawatomi%20%20compact%20amendment.pdf.
+    note: 'Listed as: "Citizen Potawatomi Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Citizen Potawatomi Nation, Oklahoma". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Citizen%20Potawatomi%20%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 9, 2018. (source compact-ok-citizen-potawatomi-nation-2018-08-17)'
   - state: OK
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

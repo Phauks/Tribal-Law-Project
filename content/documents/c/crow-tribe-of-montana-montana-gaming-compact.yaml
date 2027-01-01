@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1998-06-04'
     listed: '1998-06-12'
     published: '1998-06-12'
   approval:
@@ -48,12 +49,13 @@ versions:
     verification: read-in-full
     reviewer: larger model, second pass, whole document
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Third amendment (2003)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2003-02-12'
     listed: '2003-02-27'
     published: '2003-02-27'
   approval:
@@ -63,7 +65,7 @@ versions:
     locator: 68 Fed. Reg. 9095 (Feb. 27, 2003)
   source: compact-mt-crow-tribe-of-montana-2003-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2003.02.27_crow_tribetribal_state_gaming_compact.pdf
     sha256: ff222ffc66380fce090e77c3fedb39ba19eb1c43cccc608e80590b5615f1d80e
@@ -101,12 +103,13 @@ versions:
       dispute clause is not in the excerpts, so the unchanged dispute answer relies on the amendment''s own statement
       that the original Agreement otherwise remains in force.'
 - id: 2004-extension
-  label: 2004 extension
+  label: Fourth extension (2004)
   event: extension
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2004-03-18'
     listed: '2004-04-30'
     published: '2004-04-30'
   approval:
@@ -116,7 +119,7 @@ versions:
     locator: 69 Fed. Reg. 23809 (Apr. 30, 2004)
   source: compact-mt-crow-tribe-of-montana-2004-04-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2004.04.30_crow_tribe_tribal_state_gaming_compact.pdf
     sha256: 15f56890bbc7f70d9d1c76d5e563e46c5d3bde4a0a14c5174857a44f49e62ca4
@@ -131,12 +134,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Sixth amendment (2008)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2008-08-26'
     listed: '2008-09-09'
     published: '2008-09-09'
   approval:
@@ -146,7 +150,7 @@ versions:
     locator: 73 Fed. Reg. 52409 (Sept. 9, 2008)
   source: compact-mt-crow-tribe-of-montana-2008-09-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2008.09.09_crow_tribe_tribal_state_gaming_compact.pdf
     sha256: 04a9893358941bc4685ba361d510ee2c74f835adc8f072a13ffdcb56737f98fa
@@ -177,12 +181,13 @@ versions:
     note: 'Marked hard by the reviewer: The earlier dispute text is absent from the excerpts. The later excerpt
       is the Sixth Amendment and extension, together with the Interior approval letter.'
 - id: 2009-amendment
-  label: 2009 amendment
+  label: Seventh amendment (2009)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2009-04-14'
     listed: '2009-04-22'
     published: '2009-04-22'
   approval:
@@ -192,7 +197,7 @@ versions:
     locator: 74 Fed. Reg. 18398 (Apr. 22, 2009)
   source: compact-mt-crow-tribe-of-montana-2009-04-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2009.04.22_crow_tribe_tribal_state_gaming_compact.pdf
     sha256: 86dc7e4fa39867355d0a7ae42000d3f395e12eb97bd7d1c4cb142d7ec1613077
@@ -221,12 +226,13 @@ versions:
     note: 'Marked hard by the reviewer: The earlier dispute text is absent from the excerpts. The Interior approval
       letter for the Seventh Amendment is in the excerpt.'
 - id: 2014-amendment
-  label: 2014 amendment
+  label: Eighth amendment (2014)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2014-01-30'
     listed: '2014-02-07'
     published: '2014-02-07'
   approval:
@@ -236,7 +242,7 @@ versions:
     locator: 79 Fed. Reg. 7474 (Feb. 7, 2014)
   source: compact-mt-crow-tribe-of-montana-2014-02-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/montana/508_compliant_2014.02.07_crow_tribe_tribal_state_gaming_compact.pdf
     sha256: d79b0f0f98244da0c0a9dea84e91086d3d0163e2b95a6bcec80028f10b4e76cc

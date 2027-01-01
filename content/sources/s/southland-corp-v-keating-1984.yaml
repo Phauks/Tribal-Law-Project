@@ -13,6 +13,23 @@ citation:
   page: '1'
   accessed:
     date-parts: [[2026, 11, 21]]
+caption:
+  printed: "SOUTHLAND CORP. ET AL. v. KEATING ET AL."
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep465/usrep465001/usrep465001.pdf
+  checked: '2026-12-23'
+opinions:
+  source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep465/usrep465001/usrep465001.pdf
+  checked: '2026-12-23'
+  list:
+  - kind: majority
+    justice: "Warren E. Burger"
+    page: 3
+  - kind: concurrence in part and dissent in part
+    justice: "John Paul Stevens"
+    page: 17
+  - kind: dissent
+    justice: "Sandra Day O'Connor"
+    page: 21
 original_link: https://www.law.cornell.edu/supremecourt/text/465/1
 retrieved: 2026-11-21
 archives:
@@ -28,6 +45,24 @@ court_dates:
   printed: "Argued October 4, 1983—Decided January 23, 1984"
   source: https://tile.loc.gov/storage-services/service/ll/usrep/usrep465/usrep465001/usrep465001.pdf
   checked: '2026-11-23'
+supreme_court:
+  court: Burger Court
+  natural_court: Burger Court (1981-1986)
+  decision_type: majority opinion
+  vote: {majority: 6, minority: 3}
+  justices:
+  - {name: "Thurgood Marshall", vote: majority}
+  - {name: "William J. Brennan, Jr.", vote: majority}
+  - {name: "Byron R. White", vote: majority}
+  - {name: "Warren E. Burger", vote: majority, opinion: majority}
+  - {name: "Harry A. Blackmun", vote: majority}
+  - {name: "Lewis F. Powell, Jr.", vote: majority}
+  - {name: "William H. Rehnquist", vote: minority}
+  - {name: "John Paul Stevens", vote: minority, opinion: dissent}
+  - {name: "Sandra Day O'Connor", vote: minority, opinion: dissent}
+  source: https://api.oyez.org/cases/1983/82-500
+  note: "Oyez lists Justice Stevens as a dissent. The official report prints his opinion as concurring in part and dissenting in part (465 U.S. at 17)."
+  checked: '2026-12-23'
 courtlistener:
   cluster: 111091
   citation: "465 U.S. 1"
@@ -106,12 +141,14 @@ argument_timing:
   span: [7920.8, 11750.5]
   counsel:
   - name: "Mark J. Spooner"
+    title: "Washington, D.C."
     for: "Appellants"
-  - name: "Marx J. Spccner"
-    for: "Appellants"
+  - name: "John F. Wells"
+    title: "Oakland, California"
+    for: "Appellees"
   sections:
   - {label: "Spooner", counsel: "Mark J. Spooner", t: 7942.4}
-  - {label: "Spccner", counsel: "Marx J. Spccner", t: 11565.7}
+  - {label: "Rebuttal", counsel: "Mark J. Spooner", t: 11565.7}
   file:
     storage_key: supreme-court-transcripts/timed/southland-corp-v-keating-1984/1983-10-04.json
     checksum: e83311697a35818e5a9fc05d8d39366def24a908b91677ddda1956570f66fcd3
@@ -126,25 +163,16 @@ jurisdictions:
 methods: [arbitration]
 topics: [federal-arbitration-act, preemption, landmark-case]
 annotation: >-
-  Southland, 465 U.S. 1 (decided Jan. 23, 1984), held that a California franchise-law
-  provision requiring judicial resolution of claims conflicted with FAA § 2 and violated
-  the Supremacy Clause, and that the FAA applies in state as well as federal courts.
-  The Court stated that "[i]n enacting § 2 of the federal Act, Congress declared a
-  national policy favoring arbitration and withdrew the power of the states to require
-  a judicial forum for the resolution of claims which the contracting parties agreed
-  to resolve by arbitration" (465 U.S. at 10, 104 S. Ct. at 858). (project analysis)
-  Southland is the root of FAA preemption doctrine; Tribal code drafters need it
-  to assess whether and how the FAA reaches Tribal courts, a question Southland itself
-  (a state-court case) does not answer.
+  Franchise owners sued in California courts, partly under a state franchise law that the state's high court read to require a judge, not an arbitrator (at 4-5). The Supreme Court held that section 2 of the Federal Arbitration Act (FAA) is substantive law resting on the commerce power, that it applies in state as well as federal courts, and that the state rule was preempted (at 10-16). The contract must involve commerce, and general contract defenses still apply (at 10-11). The Court did not hold that sections 3 and 4 apply in state courts (at 16 n.10). It dismissed the appeal on the class-action question (at 8-9, 17). Justice Stevens would have left room for some state protections (at 17-21). Justice O'Connor, with Justice Rehnquist, would have confined the Act to federal courts, noting that section 2 "does not, on its face, identify which judicial forums are bound" (at 22). No opinion mentions Tribal courts. Whether the Act binds them is an open question, and both sides can draw arguments from this case. (project analysis)
 access:
   open: true
   pull_from: [free-web]
   note: >-
-    Pinpoints checked against a Supreme Court Reporter copy (104 S. Ct. 852, 79 L.
-    Ed. 2d 1) that the lead author pulled on 2026-11-20. The copy is kept privately for the project and is not redistributed.
+    Read in full, Dec. 23, 2026, in a Supreme Court Reporter copy (104 S. Ct. 852, 79 L. Ed. 2d 1); page cites and opinion pages checked against the official report. The copy is kept privately for the project and is not redistributed.
 found_in:
 - 2026-11-21-united-states-dispute-resolution
-notes: Read on the original page. Citator check not yet run.
+notes: >-
+  Read in full, Dec. 23, 2026. Page cites are to U.S. Reports. No citator result is recorded.
 nations_in_case:
   checked: '2026-11-23'
   named: []

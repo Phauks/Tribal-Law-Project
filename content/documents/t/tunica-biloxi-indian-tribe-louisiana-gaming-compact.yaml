@@ -9,7 +9,7 @@ jurisdictions:
 - level: multiple
   note: Class III gaming compact for Tunica-Biloxi Indian Tribe and the State of Louisiana under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Tunica-Biloxi Indian Tribe
-  and the State of Louisiana as of Nov. 21, 2026: 1 original, 3 amendments, 3 extensions and 2 replacements. The
+  and the State of Louisiana as of Nov. 21, 2026: 1 original, 4 extensions, 2 replacements and 2 amendments. The
   order, the kind of each event and which version is in effect are inferred from the list (project analysis); clause
   summaries and comparisons are a small model''s reading of excerpts.'
 versions:
@@ -18,6 +18,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1992-11-10'
     listed: '1992-11-18'
   approval:
     authority: secretary-of-the-interior
@@ -49,12 +50,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1999-amendment
-  label: 1999 amendment
-  event: amendment
+  label: 1999 extension
+  event: extension
   status: superseded
   amends:
   - 1992-original
   dates:
+    approved: '1999-11-18'
     listed: '1999-11-26'
     published: '1999-11-26'
   approval:
@@ -64,7 +66,7 @@ versions:
     locator: 64 Fed. Reg. 66488 (Nov. 26, 1999)
   source: compact-la-tunica-biloxi-indian-tribe-1999-11-26
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_1999.11.26_tunica_biloxi_tribe_tribal_state_gaming_compact.pdf
     sha256: aa824278be1f274539320bd06b9b8225481db1263da63594a210b179436ef246
@@ -99,6 +101,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2000-05-03'
     listed: '2000-05-12'
     published: '2000-05-12'
   approval:
@@ -108,7 +111,7 @@ versions:
     locator: 65 Fed. Reg. 30606 (May 12, 2000)
   source: compact-la-tunica-biloxi-indian-tribe-2000-05-12
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2000.05.12_tunica_biloxi_tribe_tribal_state_gaming_compact.pdf
     sha256: 8f186376e08315141c2d5e2e340a1811ab7e65634f90a459225c6ef8c968e2e3
@@ -129,6 +132,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2000-12-27'
     listed: '2001-01-17'
     published: '2001-01-17'
   approval:
@@ -138,7 +142,7 @@ versions:
     locator: 66 Fed. Reg. 4038 (Jan. 17, 2001)
   source: compact-la-tunica-biloxi-indian-tribe-2001-01-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2001.01.17_tunica_biloxi_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: f46edd4ca027a6a8351610755d144981652a407dc176857f30cd918dc8eca631
@@ -159,6 +163,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '2001-03-30'
     listed: '2001-04-20'
     published: '2001-04-20'
   approval:
@@ -168,7 +173,7 @@ versions:
     locator: 66 Fed. Reg. 20325 (Apr. 20, 2001)
   source: compact-la-tunica-biloxi-indian-tribe-2001-04-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2001.04.20_tunica_biloxi_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: eadecc2ddf2dc3b8e17d43033d03a1ea4542aec83879ba67fd3426b5fda6c698
@@ -193,6 +198,7 @@ versions:
   - 2001-extension
   - 2001-extension-2
   dates:
+    approved: '2001-09-24'
     listed: '2001-10-09'
     published: '2001-10-09'
   approval:
@@ -259,6 +265,7 @@ versions:
   amends:
   - 2001-replacement
   dates:
+    approved: '2006-01-17'
     listed: '2006-01-31'
     published: '2006-01-31'
   approval:
@@ -268,7 +275,7 @@ versions:
     locator: 71 Fed. Reg. 5068 (Jan. 31, 2006)
   source: compact-la-tunica-biloxi-indian-tribe-2006-01-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2006.01.31_tunica_biloxi_tribe_tribal_state_gaming_compact.pdf
     sha256: a4940b42022a1e51fef7260080de9d8511e519ab1e21f5ffc78e4956dd5604ff
@@ -312,6 +319,7 @@ versions:
   amends:
   - 2001-replacement
   dates:
+    approved: '2013-09-30'
     listed: '2013-10-22'
     published: '2013-10-22'
   approval:
@@ -321,7 +329,7 @@ versions:
     locator: 78 Fed. Reg. 62649 (Oct. 22, 2013)
   source: compact-la-tunica-biloxi-indian-tribe-2013-10-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/louisiana/508_compliant_2013.10.22_tunica_biloxi_tribe_tribal_state_gaming_compact.pdf
     sha256: fdeca304bc2527c71ebb7a622f789f66f826ff0b5bce72b56a7da33a584c9083
@@ -366,6 +374,7 @@ versions:
   - 2006-amendment
   - 2013-amendment
   dates:
+    approved: '2019-12-12'
     listed: '2019-12-27'
     published: '2019-12-27'
   approval:

@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1994-04-08'
     listed: '1994-04-26'
     published: '1994-04-26'
   approval:
@@ -62,6 +63,7 @@ versions:
   supersedes:
   - 1994-original
   dates:
+    approved: '2003-01-24'
     listed: '2003-02-05'
     published: '2003-02-05'
   approval:
@@ -111,6 +113,7 @@ versions:
   amends:
   - 2003-replacement
   dates:
+    approved: '2009-02-23'
     listed: '2009-03-25'
     published: '2009-03-25'
   approval:
@@ -120,7 +123,7 @@ versions:
     locator: 74 Fed. Reg. 12889 (Mar. 25, 2009)
   source: compact-az-kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation-2009-03-25
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no text layer (scanned).'
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2009.03.25_kaibab_band_of_paiute_indians_tribal_gaming_compact_0.pdf
@@ -139,6 +142,7 @@ versions:
   - 2003-replacement
   - 2009-amendment
   dates:
+    approved: '2021-05-21'
     listed: '2021-05-24'
     published: '2021-05-24'
   approval:
@@ -203,6 +207,7 @@ versions:
   amends:
   - 2021-restatement
   dates:
+    approved: '2022-06-09'
     listed: '2022-06-14'
     published: '2022-06-14'
   approval:
@@ -212,7 +217,7 @@ versions:
     locator: 87 Fed. Reg. 35992 (June 14, 2022)
   source: compact-az-kaibab-band-of-paiute-indians-of-the-kaibab-indian-reservation-2022-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/arizona/508_compliant_2022.06.14_kaibab_band_of_paiute_indians_tribal_state_gaming_compact.pdf
     sha256: 443b5a7aa00202a7181dd0bb6dfe7b852eebc3297b7dc94262d4227ea8822ce4

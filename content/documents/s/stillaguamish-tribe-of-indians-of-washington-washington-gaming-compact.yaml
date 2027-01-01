@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Stillaguamish Tribe of Indians of Washington and the State of Washington under
     25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Stillaguamish Tribe of Indians
-  of Washington and the State of Washington as of Nov. 21, 2026: 1 original, 5 amendments and 1 disapproved compact.
-  The order, the kind of each event and which version is in effect are inferred from the list (project analysis);
-  clause summaries and comparisons are a small model''s reading of excerpts.'
+  of Washington and the State of Washington as of Nov. 21, 2026: 1 original, 4 amendments, 1 restatement and 1 disapproved
+  compact. The order, the kind of each event and which version is in effect are inferred from the list (project
+  analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 2001-original
   label: 2001 compact
   event: original
-  status: in-effect
+  status: superseded
   dates:
+    approved: '2001-03-07'
     listed: '2001-03-21'
     published: '2001-03-21'
   approval:
@@ -54,12 +55,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2007-amendment
-  label: 2007 amendment
+  label: First amendment (2007)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 2001-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -69,7 +71,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-stillaguamish-tribe-of-indians-of-washington-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2007.05.31 Stillaguamish Tribe of Indians Tribal
       State Gaming Compact.pdf
@@ -93,12 +95,13 @@ versions:
     note: 'Marked hard by the reviewer: The dispute question depends on text inside the new Appendix X2, which is
       not in the excerpts. The earlier XV renegotiation clause is visible, but the amendment does not touch it.'
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Second amendment (2015)
   event: amendment
-  status: in-effect
+  status: superseded
   amends:
   - 2001-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -108,7 +111,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-stillaguamish-tribe-of-indians-of-washington-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Stillaquamish Tribe of Indians Tribal
       State Gaming Compact.pdf
@@ -149,12 +152,15 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2021-amendment
-  label: 2021 amendment
-  event: amendment
+  label: 2021 amended and restated compact
+  event: restatement
   status: in-effect
-  amends:
+  supersedes:
   - 2001-original
+  - 2007-amendment
+  - 2015-amendment
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -164,7 +170,7 @@ versions:
     locator: 86 Fed. Reg. 49051 (Sept. 1, 2021)
   source: compact-wa-stillaguamish-tribe-of-indians-of-washin-2021
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_stillaguamish_tribe_tribal_state_gaming_compact.pdf
     sha256: dedafa59c861ef68a3aa8fc5dfcaff4e931906d0a241c05b81273f62ae4a62e2
@@ -207,20 +213,23 @@ versions:
   approval:
     authority: secretary-of-the-interior
     action: disapproved
+    source: compact-wa-stillaguamish-tribe-of-indians-of-washington-2024-07-24
+    locator: Interior's letter of July 24, 2024
   source: compact-wa-stillaguamish-tribe-of-indians-of-washington-2024-07-24
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.07.24_stillaguamish_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 7ede2f82a98206595c732ffa09e49b8e08ac9ee2b9c4f975d054a2e5e2c901c7
     pages: 14
 - id: 2025-amendment
-  label: 2025 amendment
+  label: Fifth amendment (2025)
   event: amendment
   status: in-effect
   amends:
-  - 2001-original
+  - 2021-amendment
   dates:
+    approved: '2025-01-10'
     listed: '2025-01-15'
     published: '2025-01-15'
   approval:
@@ -230,7 +239,7 @@ versions:
     locator: 90 Fed. Reg. 3908 (Jan. 15, 2025)
   source: compact-wa-stillaguamish-tribe-of-indians-of-washington-2025-01-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2025.01.15_stillaguamish_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: b3e1af63772be1270cdc3c78bfe0be34ad0c03eb8bc8199eb077b4ccf7191c94
@@ -255,12 +264,20 @@ versions:
     locator_after: Amendment items 1-5
     verification: inferred
     reviewer: small model, version comparison
+  - topic: dispute-resolution
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
 - id: 2026-amendment
   label: 2026 amendment
   event: amendment
   status: in-effect
   amends:
-  - 2001-original
+  - 2021-amendment
   dates:
     listed: '2026-10-14'
     published: '2026-10-14'
@@ -271,7 +288,7 @@ versions:
     locator: 91 Fed. Reg. 65252 (Oct. 14, 2026)
   source: compact-wa-stillaguamish-tribe-of-indians-of-washington-2026-10-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/2026_stillaguamish_tribe_gaming_compact_508.pdf
     sha256: dd7aecf88acc07bf870a0248e800ff658f34c77ec74bb8d40b89af11772a2f9d
@@ -310,5 +327,13 @@ versions:
     note: 'Marked hard by the reviewer: This is a memorandum of incorporation, not a compact amendment, and it relies
       on restated-compact Section XVII.G.(2)(d), which is not in the file. The earlier pair is the 2001 compact,
       so the change may reflect the 2021 restatement as well as this memorandum.'
+  - topic: dispute-resolution
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
+  - topic: renegotiation
+    compared_with: 2021-amendment
+    change: not-compared
+    verification: inferred
 found_in:
 - 2026-11-21-gaming-compact-histories

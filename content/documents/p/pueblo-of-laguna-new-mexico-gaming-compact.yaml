@@ -57,6 +57,7 @@ versions:
   supersedes:
   - 1997-original
   dates:
+    approved: '2001-11-21'
     listed: '2001-12-14'
     published: '2001-12-14'
   approval:
@@ -90,6 +91,8 @@ versions:
     compared_with: 1997-original
     change: not-compared
     verification: inferred
+  note: Interior's letter approving the compact is dated Nov. 21, 2001; the Department's signature page is stamped
+    Nov. 30, 2001.
 - id: 2007-amendment
   label: 2007 amendment
   event: amendment
@@ -97,6 +100,7 @@ versions:
   amends:
   - 2001-replacement
   dates:
+    approved: '2007-09-14'
     listed: '2007-10-15'
     published: '2007-10-15'
   approval:
@@ -106,7 +110,7 @@ versions:
     locator: 72 Fed. Reg. 58333 (Oct. 15, 2007)
   source: compact-nm-pueblo-of-laguna-2007-10-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/new-mexico/508_compliant_2007.10.15_pueblo_of_laguna_tribal_state_gaming_compact.pdf
     sha256: b10fd1081595c164e284055ff10cd02ebfab4622cab81e99a73baed477d8283b

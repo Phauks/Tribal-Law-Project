@@ -445,8 +445,8 @@ governing_documents:
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
   title: §3.320 Rules of Court
   link: https://rincon-nsn.gov/wp-content/uploads/2026/04/RTC§3.200RCTCRulesofCourt-amnded4-2-26.pdf
@@ -457,14 +457,14 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: §3.800 Appellate Court Rules and Procedures
+  title: Rincon Appellate Court Rules and Procedures
   link: https://rincon-nsn.gov/wp-content/uploads/2021/02/RTC-§-3.800-Rincon-Appellate-Court-Rules-Procedures6808.pdf
   source: rincon-band-of-luiseno-indians-3-800-appellate-court-rules-and-procedures-ce94dde9
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: court-of-appeals
   name: Rincon Band of Luiseño Indians Court of Appeals
@@ -611,19 +611,20 @@ gaming:
       procedures rather than an approved compact. Name matched to roster by spelling variant.'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '2000-05-16'
     locator: result page 10 (?page=10), row 18
-    note: 'Listed as: "Rincon Band Luiseno Mission Indians of the Rincon Reservation Tribal State Gaming
-      Compact" (Approve); list''s Tribe column: "Rincon Band of Luiseno Indians (previously listed as
-      Rincon Band of Luiseno Mission Indians of Rincon Reservation, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Rincon%20Band%20fo%20Luiseno%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact_0.pdf.
+    note: 'Listed as: "Rincon Band Luiseno Mission Indians of the Rincon Reservation Tribal State Gaming Compact"
+      (Approve); list''s Tribe column: "Rincon Band of Luiseno Indians (previously listed as Rincon Band of
+      Luiseno Mission Indians of Rincon Reservation, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202000.05.16%20Rincon%20Band%20fo%20Luiseno%20Mission%20Indians%20Tribal%20State%20Gaming%20Compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department approved it on May 5, 2000. (source compact-ca-rincon-band-of-luiseno-indians-2000-05-16)'
   - state: CA
     status: secretarial-procedures
     approved: '2025-01-08'
@@ -642,17 +643,17 @@ gaming:
       to the only Indian Gaming notice published that day (not linked in the list).'
   - state: CA
     status: disapproved
-    approved: '1999-01-22'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
     verification: inferred
     as_of: '1999-01-22'
     locator: result page 10 (?page=10), row 20
     note: 'Listed as: "Rincon Band of Luiseno Mission Indians of the Rincon Reservation Tribal State Gaming
-      Compact" (Disapproved); list''s Tribe column: "Rincon Band of Luiseno Indians (previously listed
-      as Rincon Band of Luiseno Mission Indians of Rincon Reservation, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.01.22%20Rincon%20Band%20of%20Luiseno%20Mission%20Indians%20DISAPPROVAL%20LETTER_0.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact. Name matched to roster by spelling variant.'
+      Compact" (Disapproved); list''s Tribe column: "Rincon Band of Luiseno Indians (previously listed as
+      Rincon Band of Luiseno Mission Indians of Rincon Reservation, California)". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%201999.01.22%20Rincon%20Band%20of%20Luiseno%20Mission%20Indians%20DISAPPROVAL%20LETTER_0.pdf.
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. Name matched to roster by spelling variant. What the document shows:
+      The Interior Department disapproved it by a letter dated Jan. 22, 1999. (source compact-ca-rincon-band-of-luiseno-indians-1999-01-22)'
   - state: CA
     status: approved
     dispute_resolution_summary: These Secretarial Procedures, issued by the Secretary of the Interior

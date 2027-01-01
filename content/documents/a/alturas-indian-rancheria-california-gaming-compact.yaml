@@ -19,6 +19,7 @@ versions:
   event: original
   status: expired
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2024-12-31'
@@ -67,12 +68,12 @@ versions:
     ended: '2024-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-alturas-indian-rancheria-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_alturas_rancheria_tribal_state_gaming_compact.pdf
     sha256: dd89583287baae78e8557a901d82e14c37ce5f8e5d64fd0b17fa62614c07e099
@@ -87,7 +88,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2024-extension
-  label: 2024 extension
+  label: Second extension (2024)
   event: extension
   status: expired
   amends:
@@ -98,12 +99,12 @@ versions:
     ended: '2024-12-31'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2024-21562
     locator: 89 Fed. Reg. 77169 (Sept. 20, 2024)
   source: compact-ca-alturas-indian-rancheria-2024-09-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2024.09.20_alturas_indian_rancheria_tribal_state_gaming_compact.pdf
     sha256: 34f061746ebbdbdb08672e3c0a575d5112a8eb08c303116d999ee8a2301a9269

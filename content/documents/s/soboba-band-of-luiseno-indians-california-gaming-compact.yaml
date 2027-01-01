@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '2000-05-05'
     listed: '2000-05-16'
     published: '2000-05-16'
     ended: '2024-05-10'
@@ -66,12 +67,12 @@ versions:
     ended: '2024-05-10'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2022-14054
     locator: 87 Fed. Reg. 39115 (June 30, 2022)
   source: compact-ca-soboba-band-of-luiseno-indians-2022-06-30
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508_compliant_2022.06.30_soboba_badfn_of_luiseno_indians_tribal_state_gaming_compact.pdf
     sha256: 32b3d1801d2a8b76bab7f90fd62adc6e8ab8b1d76dfac1c95634fa7bb066430a

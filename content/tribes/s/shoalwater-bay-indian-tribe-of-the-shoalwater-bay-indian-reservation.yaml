@@ -509,14 +509,14 @@ governing_documents:
     2026-11-21: the link the source gives (http://www.shoalwaterbay-nsn.gov/home/tribal-government/tribal-court/)
     returned HTTP 404, so it is not recorded.'
 - kind: court-rules
-  title: Rules of Criminal Procedure
+  title: Title 21, Rules of Criminal Procedure
   link: https://www.shoalwaterbay-nsn.gov/assets/Tribal-Codes/Title-21/title-21-for-web-2018.pdf
   source: shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-res-rules-of-criminal-procedure-211820e6
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -568,66 +568,70 @@ gaming:
   compacts:
   - state: WA
     status: approved
-    approved: '2021-09-15'
     federal_register_citation: 86 FR 51373
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2021-09-15'
     locator: result page 42 (?page=42), row 7
-    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater
-      Bay Indian Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.09.15_shoalwater_bay_indian_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian
+      Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.09.15_shoalwater_bay_indian_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/09/15/2021-19842/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-in-the-state-of-washington.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The document does not show the
+      day the Interior Department approved it. (source compact-wa-shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation-2021-09-15)'
   - state: WA
     status: approved
-    approved: '2007-05-31'
+    approved: '2007-05-17'
     federal_register_citation: 72 FR 30392
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-05-31'
     locator: result page 42 (?page=42), row 8
-    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater
-      Bay Indian Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.05.31_shoalwater_bay_indian_tribe_tribal_state_gaming_compact_0.pdf.
+    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian
+      Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.05.31_shoalwater_bay_indian_tribe_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/05/31/E7-10397/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 17, 2007. (source compact-wa-shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation-2007-05-31)'
   - state: WA
     status: approved
-    approved: '2002-11-08'
+    approved: '2002-10-24'
     federal_register_citation: 67 FR 68152
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2002-11-08'
     locator: result page 42 (?page=42), row 9
-    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater
-      Bay Indian Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%20%202002.11.08%20Shoalwater%20Bay%20Indian%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian
+      Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%20%202002.11.08%20Shoalwater%20Bay%20Indian%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2002/11/08/02-28426/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 24, 2002. (source compact-wa-shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation-2002-11-08)'
   - state: WA
     status: approved
-    approved: '2015-06-04'
+    approved: '2015-05-29'
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2015-06-04'
     locator: result page 42 (?page=42), row 10
-    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State
-      Gaming Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater
-      Bay Indian Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Shoalwater%20Bay%20Indian%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian Reservation Tribal State Gaming
+      Compact" (Approve); list''s Tribe column: "Shoalwater Bay Indian Tribe of the Shoalwater Bay Indian
+      Reservation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Shoalwater%20Bay%20Indian%20Tribe%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13712/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 29, 2015. (source compact-wa-shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation-2015-06-04)'
   - state: WA
     status: approved
+    approved: '2002-10-24'
     dispute_resolution_summary: After written notice the parties meet and confer within 10 days, and if
       the dispute is not resolved within 20 days of the first meeting either party may take it to arbitration
       under the American Arbitration Association Commercial Rules, with the arbitrator's decision final

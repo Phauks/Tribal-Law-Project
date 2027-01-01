@@ -695,49 +695,50 @@ gaming:
   compacts:
   - state: KS
     status: deemed-approved
-    approved: '2026-07-14'
     federal_register_citation: 91 FR 43109
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2026-07-14'
     locator: result page 15 (?page=15), row 7
-    note: 'Listed as: "Wyandotte Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
-      column: "Wyandotte Nation". Document: https://www.bia.gov/sites/default/files/media_document/508_wyandotte_nation_compact_and_appendices_signed_3.31.2026.pdf.
+    note: 'Listed as: "Wyandotte Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
+      "Wyandotte Nation". Document: https://www.bia.gov/sites/default/files/media_document/508_wyandotte_nation_compact_and_appendices_signed_3.31.2026.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2026/07/14/2026-14130/indian-gaming-approval-by-operation-of-law-of-the-wyandotte-nation-and-state-of-kansas-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). (source compact-ks-wyandotte-nation-2026)'
   - state: OK
     status: deemed-approved
-    approved: '2005-12-22'
     federal_register_citation: 70 FR 76067
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-12-22'
     locator: result page 29 (?page=29), row 20
-    note: 'Listed as: "Wyandotte Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
-      column: "Wyandotte Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.12.22_wyandotte_nation_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/12/22/E5-7698/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Wyandotte Nation Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
+      "Wyandotte Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.12.22_wyandotte_nation_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2005/12/22/E5-7698/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department did not act within
+      45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is dated Jan.
+      6, 2006. (source compact-ok-wyandotte-nation-2005-12-22)'
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2018-08-17'
     locator: result page 29 (?page=29), row 21
-    note: 'Listed as: "Wyandotte Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
-      "Wyandotte Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Wyandotte%20compact%20amendment.pdf.
+    note: 'Listed as: "Wyandotte Nation Tribal State Gaming Compact" (Approve); list''s Tribe column: "Wyandotte
+      Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Wyandotte%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 9, 2018. (source compact-ok-wyandotte-nation-2018-08-17)'
   - state: KS
     status: deemed-approved
-    approved: '2026-07-14'
     dispute_resolution_summary: The parties must use best efforts to negotiate for at least 14 days, after
       which either party may refer the dispute to binding arbitration before a sole agreed arbitrator
       or a three-member panel, with judicial enforcement in the United States District Court for Kansas.
@@ -750,7 +751,7 @@ gaming:
     note: Dispute-resolution clause read from this nation's own compact document. Read from the 2026 Wyandotte
       Nation compact; other Kansas compacts were not checked.
   - state: OK
-    status: approved
+    status: deemed-approved
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

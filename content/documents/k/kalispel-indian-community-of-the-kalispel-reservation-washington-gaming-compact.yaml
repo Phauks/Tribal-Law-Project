@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1998-12-04'
     listed: '1998-12-14'
     published: '1998-12-14'
   approval:
@@ -43,12 +44,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1999-amendment
-  label: 1999 amendment
+  label: First amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '1999-05-20'
     listed: '1999-06-03'
     published: '1999-06-03'
   approval:
@@ -58,7 +60,7 @@ versions:
     locator: 64 Fed. Reg. 29874 (June 3, 1999)
   source: compact-wa-kalispel-indian-community-of-the-kalispel-reservation-1999-06-03
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.06.03 Kalispel Indian Community Tribal
       State Gaming Compact.pdf
@@ -91,12 +93,13 @@ versions:
       Appendix X dispute routing cannot be compared with it. The Appendix X dispute terms are the only dispute text
       in the amendment.'
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Second amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -106,7 +109,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-kalispel-indian-community-of-the-kalispel-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_kalispel_indian_community_tribal_state_gaming_compact.pdf
     sha256: d082665f2b8cfaaa4a26d4fabcc2b77e669a3d7410e39ed17d6b316012bb4f59
@@ -144,12 +147,13 @@ versions:
       is incorporated as an enforceable part of the Compact and its full text may contain other dispute or amendment
       terms.'
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Third amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -159,7 +163,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-kalispel-indian-community-of-the-kalispel-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Kalispel Indian Community Tribal
       State Gaming Compact.pdf
@@ -194,7 +198,7 @@ versions:
       article and the full Appendix X2 are not in the excerpts. The 2015 amendment refers to the Compact''s dispute
       provisions without restating them.'
 - id: 2021-amendment
-  label: 2021 amendment
+  label: Fourth amendment (2021)
   event: amendment
   status: in-effect
   amends:
@@ -209,7 +213,7 @@ versions:
     locator: 86 Fed. Reg. 51374 (Sept. 15, 2021)
   source: compact-wa-kalispel-indian-community-of-the-kalispel-reservation-2021-09-15
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.15_kalispel_indian_community_tribal_state_gaming_compact.pdf
     sha256: 993045062ed933b6d45c3677af31f8aca150cee113c017e83eaeb1387749323e
@@ -242,6 +246,7 @@ versions:
   amends:
   - 1998-original
   dates:
+    approved: '2023-06-08'
     listed: '2023-06-14'
     published: '2023-06-14'
   approval:
@@ -251,7 +256,7 @@ versions:
     locator: 88 Fed. Reg. 38889 (June 14, 2023)
   source: compact-wa-kalispel-indian-community-of-the-kalispel-reservation-2023-06-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.06.14_kalispel_indian_community_tribal_state_gaming_compact.pdf
     sha256: 2ec71458b949610f4aa83fcf363b2a652c71fbaf31944e1ca49084b28b63c830
@@ -280,12 +285,13 @@ versions:
       the 2023 changes are not themselves renegotiation or dispute changes. The memorandum also says the Tribe''s
       compact has been amended five times by mutual agreement.'
 - id: 2024-amendment
-  label: 2024 amendment
+  label: Fifth amendment (2024)
   event: amendment
   status: in-effect
   amends:
   - 1998-original
   dates:
+    approved: '2024-02-08'
     listed: '2024-02-14'
     published: '2024-02-14'
   approval:
@@ -295,7 +301,7 @@ versions:
     locator: 89 Fed. Reg. 11311 (Feb. 14, 2024)
   source: compact-wa-kalispel-indian-community-of-the-kalispel-reservation-2024-02-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.02.14_kalispel_indian_coimmunity_tribal_state_gaming_compact.pdf
     sha256: cc82ee2fe16dfe021712ec4bd84e441798ee58cfe2d487c5ae593cff5246a818

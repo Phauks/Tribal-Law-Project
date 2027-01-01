@@ -6,12 +6,15 @@ citation:
   author:
   - family: Iwamoto
     given: Kim Coco
-  - family: Cerno Jr.
+  editor:
+  - family: Cerno
     given: Frank
+    suffix: Jr.
   container-title: Tribal Law Journal
   container-title-short: Tribal L.J.
   volume: '2'
   issue: '1'
+  page: 1-10
   issued:
     date-parts:
     - - 2001
@@ -39,16 +42,20 @@ tribes:
 - pueblo-of-laguna
 jurisdictions:
 - level: tribal
+methods:
+- customary-dispute-resolution
 topics:
 - scholarship
 - nation-specific
 - customary-law
 - tribal-courts
+- domestic-violence
+annotation: A short profile of the Pueblo of Laguna's government and courts as of late 1999, edited by the Pueblo's then Chief Judge and resting mainly on an interview with him and on Pueblo laws that are hard to find elsewhere. Its most useful part describes how village officers, the Mayordomos, resolve disputes. The constitution lets parties take a dispute to them before going to court and calls the step discretionary (at 5), while in practice the court asks whether parties have been to their village and sends them back if not (at 6). The profile also reports how the 1968 Law and Order Code ranks sources of law, with Pueblo ordinances or customs first (at 7), who may serve as a judge (at 6-7), and that the Governor and six Village Representatives sat as the Court of Appeals (at 8). It gives two examples of custom in family cases (at 7) and no caseload data. Useful for how a constitution, a court and village-level resolution fit together; every fact about officials and codes is more than twenty-five years old. (project analysis)
 access:
   open: true
   pull_from:
   - free-web
-  note: Free PDF from the law school repository (https://digitalrepository.unm.edu/cgi/viewcontent.cgi?article=1037&context=tlj). The repository refused automated downloads on 2026-11-23 (bot check), so the full text has not been read; it is on the pull list, part 1g.
+  note: Free PDF from the law school repository (https://digitalrepository.unm.edu/cgi/viewcontent.cgi?article=1037&context=tlj). The repository refused automated downloads on 2026-11-23 (bot check). Read in full, Dec. 23, 2026, from the stored copy.
 file:
   storage_key: articles/iwamoto-2001-pueblo-laguna-tribal-government-profile.pdf
   checksum: 5d648ccf55aeb8dc3825bd73f0323e184dda674c4aa3adc781086f24e9f8eaa6
@@ -56,4 +63,4 @@ file:
   bytes: 226989
 found_in:
 - 2026-11-23-indian-law-journals
-notes: 'Catalog record only, from the repository''s metadata (journal sweep, 2026-11-23). Sweep priority: high. Why kept (project analysis): Laguna traditional law, governance, and dispute resolution profile. The repository''s first-page field gives the article''s place in the issue, not a page number, so the first page is left out until the PDF is read.'
+notes: 'Read in full, Dec. 23, 2026. The title page says "Written by" Iwamoto and "Edited by" Cerno, then the Pueblo''s Chief Judge; the repository lists both as authors. The profile prints no year: the repository''s cover sheet is dated Jan. 1, 2001, but its recommended citation says 2002. The article is paged from 1, after the cover sheet. Why kept (project analysis): Laguna traditional law, governance, and dispute resolution profile.'

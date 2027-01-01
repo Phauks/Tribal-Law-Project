@@ -32,9 +32,15 @@ rights:
   basis: government-edict
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
+tribes:
+- pueblo-of-santa-ana
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: pueblo-of-santa-ana
+    named_as: Santa Ana Pueblo
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 6 times; not yet checked.
   not_linked:
   - named_as: Santa Ana Pueblo
     reason: More than one of today's nations shares this name (costanoan-tribe-of-santa-cruz-and-san-juan-bautista-missions, iipay-nation-of-santa-ysabel, pueblo-of-santa-ana, pueblo-of-santa-clara, santa-rosa-band-of-cahuilla-indians, santa-rosa-indian-community-of-the-santa-rosa-rancheria and 1 more); which the case concerns has not been checked.

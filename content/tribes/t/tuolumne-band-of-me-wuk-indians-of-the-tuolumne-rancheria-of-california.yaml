@@ -498,7 +498,6 @@ gaming:
   compacts:
   - state: CA
     status: deemed-approved
-    approved: '2018-01-22'
     federal_register_citation: 83 FR 3015
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -509,11 +508,13 @@ gaming:
       (Deemed Approved); list''s Tribe column: "Tuolumne Band of Me-Wuk Indians of the Tuolumne Rancheria
       of California". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2018.01.22_tuolumne_band_of_me-wuk_indians_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/01/22/2018-01058/indian-gaming-tribal-state-class-iii-gaming-compacts-taking-effect-in-the-state-of-california.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)). Its letter saying so is
+      dated Dec. 15, 2017. (source compact-ca-tuolumne-band-of-me-wuk-indians-of-the-tuolumne-rancheria-of-california-2018-01-22)'
   - state: CA
     status: approved
-    approved: '2000-05-16'
+    approved: '2000-05-05'
     federal_register_citation: 65 FR 31189
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
@@ -524,8 +525,9 @@ gaming:
       (Approve); list''s Tribe column: "Tuolumne Band of Me-Wuk Indians of the Tuolumne Rancheria of California".
       Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2000.05.16_tuolumne_band_of_me-wuk_indians_tribal_state_gaming_compact_0.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2000/05/16/00-12322/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 5, 2000. (source compact-ca-tuolumne-band-of-me-wuk-indians-of-the-tuolumne-rancheria-of-california-2000-05-16)'
   - state: CA
     status: deemed-approved
     dispute_resolution_summary: The parties exchange written notice and a written response within 15 days

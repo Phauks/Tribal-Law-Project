@@ -504,7 +504,6 @@ gaming:
   compacts:
   - state: WA
     status: deemed-approved
-    approved: '2026-10-14'
     federal_register_citation: 91 FR 65252
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -514,25 +513,27 @@ gaming:
     note: 'Listed as: "Stillaguamish Tribal State Gaming Compact" (Deemed Approved); list''s Tribe column:
       "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/media_document/2026_stillaguamish_tribe_gaming_compact_508.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2026/10/14/2026-20896/indian-gaming-approval-by-operation-of-law-of-the-stillaguamish-tribe-and-state-of-washington-gaming.
-      Name matched to roster by spelling variant. Federal Register citation converted from the linked
-      document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Name matched to roster by spelling variant. Federal Register citation converted from the linked document
+      number through the Federal Register API (source federal-register-api-gaming-notices). What the document
+      shows: The Interior Department did not act within 45 days, so it is considered approved (25 U.S.C. §
+      2710(d)(8)(C)). (source compact-wa-stillaguamish-tribe-of-indians-of-washington-2026-10-14)'
   - state: WA
     status: approved
-    approved: '2021-09-01'
+    approved: '2021-08-26'
     federal_register_citation: 86 FR 49051
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2021-09-01'
     locator: result page 43 (?page=43), row 14
-    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.09.01_stillaguamish_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2021.09.01_stillaguamish_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2021/09/01/2021-18822/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Aug. 26, 2021. (source compact-wa-stillaguamish-tribe-of-indians-of-washin-2021)'
   - state: WA
     status: disapproved
-    approved: '2024-07-24'
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
@@ -540,67 +541,72 @@ gaming:
     locator: result page 43 (?page=43), row 15
     note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Disapproved); list''s
       Tribe column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2024.07.24_stillaguamish_indian_tribe_tribal_state_gaming_compact.pdf.
-      Status value is outside the contract enum because the list records a disapproval or secretarial
-      procedures rather than an approved compact.'
+      Status value is outside the contract enum because the list records a disapproval or secretarial procedures
+      rather than an approved compact. What the document shows: The Interior Department disapproved it by
+      a letter dated July 24, 2024. (source compact-wa-stillaguamish-tribe-of-indians-of-washington-2024-07-24)'
   - state: WA
     status: approved
-    approved: '2025-01-15'
+    approved: '2025-01-10'
     federal_register_citation: 90 FR 3908
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2025-01-15'
     locator: result page 43 (?page=43), row 16
-    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2025.01.15_stillaguamish_indian_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2025.01.15_stillaguamish_indian_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2025/01/15/2025-00772/indian-gaming-approval-of-the-fifth-amendment-to-the-tribal-state-class-iii-gaming-compact-amendment.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Jan. 10, 2025. (source compact-wa-stillaguamish-tribe-of-indians-of-washington-2025-01-15)'
   - state: WA
     status: approved
-    approved: '2007-05-31'
+    approved: '2007-05-17'
     federal_register_citation: 72 FR 30392
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-05-31'
     locator: result page 43 (?page=43), row 17
-    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202007.05.31%20Stillaguamish%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202007.05.31%20Stillaguamish%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/05/31/E7-10397/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 17, 2007. (source compact-wa-stillaguamish-tribe-of-indians-of-washington-2007-05-31)'
   - state: WA
     status: approved
-    approved: '2001-03-21'
+    approved: '2001-03-07'
     federal_register_citation: 66 FR 15882
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2001-03-21'
     locator: result page 43 (?page=43), row 18
-    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.03.21%20Stillaguamish%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact%202001_0.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2001/03/21/01-6934/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202001.03.21%20Stillaguamish%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact%202001_0.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2001/03/21/01-6934/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Mar. 7, 2001. (source compact-wa-stillaguamish-tribe-of-indians-of-washington-2001-03-21)'
   - state: WA
     status: approved
-    approved: '2015-06-04'
+    approved: '2015-05-29'
     federal_register_citation: 80 FR 31918
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2015-06-04'
     locator: result page 43 (?page=43), row 19
-    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s
-      Tribe column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Stillaquamish%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
+    note: 'Listed as: "Stillaguamish Tribe of Indians Tribal State Gaming Compact" (Approve); list''s Tribe
+      column: "Stillaguamish Tribe of Indians of Washington". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202015.06.04%20Stillaquamish%20Tribe%20of%20Indians%20Tribal%20State%20Gaming%20Compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2015/06/04/2015-13712/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on May 29, 2015. (source compact-wa-stillaguamish-tribe-of-indians-of-washington-2015-06-04)'
   - state: WA
     status: approved
-    approved: '2021-09-01'
+    approved: '2021-08-26'
     dispute_resolution_summary: Disputes about implementing or complying with the compact start with written notice and a meet-and-confer within 20 business days; if unresolved, the parties may by agreement use formal mediation, and a party dissatisfied with mediation may seek judicial resolution. After failed mediation the parties may by mutual agreement choose arbitration before an arbitrator they select, who can impose fines and equitable relief; the decision is final for the non-judicial phase but open to judicial review, and the Tribe and State give a limited waiver of sovereign immunity for these suits.
     dispute_resolution_locator: Section XIV (Dispute Resolution), subsections A-D (B(1) meet and confer, B(2) mediation, B(3) arbitration, C waiver of immunity)
     source: compact-wa-stillaguamish-tribe-of-indians-of-washin-2021
@@ -808,14 +814,14 @@ sensitivity:
   restricted: false
 governing_documents:
 - kind: court-rules
-  title: Code of Laws Tribal Court Rules of Evidence
+  title: Rules of Evidence
   link: https://www.stillaguamish.com/wp-content/uploads/2022/04/16-Rules-of-Evidence-Code-also-Amending-Law-Order-Code.pdf
   source: stillaguamish-tribe-of-indians-of-washington-code-of-laws-tribal-court-rules-of-evidence-0b7e5469
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (4 titles and ordinances on the nation's website)
   link: https://www.stillaguamish.com/departmentprogramservice/courts-and-justice/

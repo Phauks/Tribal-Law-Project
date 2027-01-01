@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2018-05-07'
     listed: '2018-06-08'
     published: '2018-06-08'
   approval:
@@ -51,6 +52,7 @@ versions:
       may also change standards by written notice after amendments to the State-Tribal Gaming Act.
     verification: read-in-full
     reviewer: larger model, second pass, whole document
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2019-amendment
   label: 2019 amendment
   event: amendment
@@ -58,6 +60,7 @@ versions:
   amends:
   - 2018-original
   dates:
+    approved: '2019-04-16'
     listed: '2019-05-08'
     published: '2019-05-08'
   approval:
@@ -67,7 +70,7 @@ versions:
     locator: 84 Fed. Reg. 20162 (May 8, 2019)
   source: compact-ok-shawnee-tribe-2019-05-08
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant.03.11.2019 Shawnee tribe Compact Amendment.pdf
     sha256: e6038aaf7e216355ebae8e11006446d0e1350a9dffb4c5100ad8d44637618d3e

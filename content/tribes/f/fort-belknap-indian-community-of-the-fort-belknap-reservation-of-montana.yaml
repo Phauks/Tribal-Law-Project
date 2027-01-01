@@ -645,22 +645,24 @@ dispute_resolution: {}
 gaming:
   compacts:
   - state: MT
-    status: deemed-approved
-    approved: '2007-12-10'
+    status: approved
+    approved: '2007-11-09'
     federal_register_citation: 72 FR 69706
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2007-12-10'
     locator: result page 20 (?page=20), row 2
-    note: 'Listed as: "Fort Belknap Indian Community of the Fort Belknap Reservation Tribal State Gaming
-      Compact" (Deemed Approved); list''s Tribe column: "Fort Belknap Indian Community of the Fort Belknap
-      Reservation of Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.12.10_fort_belknap_indian_community_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Fort Belknap Indian Community of the Fort Belknap Reservation Tribal State Gaming Compact"
+      (Deemed Approved); list''s Tribe column: "Fort Belknap Indian Community of the Fort Belknap Reservation
+      of Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2007.12.10_fort_belknap_indian_community_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2007/12/10/E7-23885/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Nov. 9, 2007. (source compact-mt-fort-belknap-indian-community-of-the-fort-belknap-reservation-of-montana-2007-12-10)'
   - state: MT
-    status: deemed-approved
+    status: approved
+    approved: '2007-11-09'
     dispute_resolution_summary: The agreement has no arbitration, mediation or court dispute procedure;
       a party may terminate for the other's failure to perform if it gave 90 days' written notice and
       the default was not agreed to be remedied or actually remedied within those 90 days, and either

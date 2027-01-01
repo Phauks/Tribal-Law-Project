@@ -567,14 +567,14 @@ governing_documents:
     opened on 2026-11-22 (the copy the constitution catalog work saved); its opening text names the kind,
     nation, title and year 1936; the second gap review also confirmed this link.
 - kind: constitution
-  title: National IndianLaw Library
+  title: Constitution and By-Laws for the Blackfeet Tribe of the Blackfeet Indian Reservation of Montana
   link: https://blackfeetnation.com/wp-content/uploads/2026/12/Blackfeet-Constitution-single-pages.pdf
   source: blackfeet-tribe-of-the-blackfeet-indian-reservation-of-monta-national-indianlaw-library-2e971394
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (8 titles and ordinances on the nation's website)
   link: https://blackfeetnation.com/2021/12/21/notice-of-opportunity-to-comment-civil-commitment-code-domestic-violence-code/
@@ -676,21 +676,22 @@ gaming:
   compacts:
   - state: MT
     status: approved
-    approved: '1996-10-25'
+    approved: '1996-10-10'
     federal_register_citation: 61 FR 55312
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1996-10-25'
     locator: result page 19 (?page=19), row 16
-    note: 'Listed as: "Blackfeet Tribe of the Blackfeet Indian Reservation Tribal State Gaming Compact"
-      (Approve); list''s Tribe column: "Blackfeet Tribe of the Blackfeet Indian Reservation of Montana".
-      Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.10.25_blackfeet_tribe_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Blackfeet Tribe of the Blackfeet Indian Reservation Tribal State Gaming Compact" (Approve);
+      list''s Tribe column: "Blackfeet Tribe of the Blackfeet Indian Reservation of Montana". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.10.25_blackfeet_tribe_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/10/25/96-27424/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department approved
+      it on Oct. 10, 1996. (source compact-mt-blackfeet-tribe-of-the-blackfeet-indian-reservation-of-montana-1996-10-25)'
   - state: MT
     status: approved
+    approved: '1996-10-10'
     dispute_resolution_summary: The interim agreement has no arbitration, mediation or other dispute resolution
       procedure; for substantial failure either party may terminate after giving 30 days' written notice
       and an opportunity to cure.

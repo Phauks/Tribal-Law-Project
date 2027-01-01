@@ -509,23 +509,23 @@ governing_documents:
   locator: link text on the nation's website
   note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: TRIBAL COURT RULES AMENDMENT RULE 35 1-12-2022
+  title: Reno-Sparks Indian Colony Tribal Court Rules
   link: https://www.rsic.org/DocumentCenter/View/804/TRIBAL-COURT-RULES-AMENDMENT-RULE-35-1-12-2022
   source: reno-sparks-indian-colony-tribal-court-rules-amendment-rule-35-1-12-2022-84243724
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 - kind: court-rules
-  title: Title II_RSIC Rules of Civil Procedure
+  title: Title II, Rules of Civil Procedure
   link: https://www.rsic.org/DocumentCenter/View/1175/Title-II_RSIC-Rules-of-Civil-Procedure
   source: reno-sparks-indian-colony-title-ii-rsic-rules-of-civil-procedure-3afc2058
   confidence: medium
   verification: title-only
   as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
+  locator: the document itself
+  note: Found on the nation's own website by script; the title was read from the text by an AI reader (Unverified). The site serves our copy (decision record 0031).
 justice_institutions:
 - kind: tribal-court
   name: Tribal Court
@@ -604,34 +604,38 @@ gaming:
   compacts:
   - state: NV
     status: deemed-approved
-    approved: '1996-02-06'
+    approved: '1996-01-10'
     federal_register_citation: 61 FR 4478
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '1996-02-06'
     locator: result page 25 (?page=25), row 10
-    note: 'Listed as: "Reno-Sparks Indian Colony Tribal State Gaming Compact" (Deemed Approved); list''s
-      Tribe column: "Reno-Sparks Indian Colony, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.02.06_reno_sparks_indian_colony_tribal_state_gaming_compact.pdf.
+    note: 'Listed as: "Reno-Sparks Indian Colony Tribal State Gaming Compact" (Deemed Approved); list''s Tribe
+      column: "Reno-Sparks Indian Colony, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_1996.02.06_reno_sparks_indian_colony_tribal_state_gaming_compact.pdf.
       Federal Register link: https://www.federalregister.gov/documents/1996/02/06/96-2448/indian-gaming-nevada.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+      Federal Register citation converted from the linked document number through the Federal Register API
+      (source federal-register-api-gaming-notices). What the document shows: The Interior Department did not
+      act within 45 days, so it is considered approved (25 U.S.C. § 2710(d)(8)(C)), as of Jan. 10, 1996. Its
+      letter saying so is dated Jan. 29, 1996. (source compact-nv-reno-sparks-indian-colony-1996-02-06)'
   - state: NV
     status: approved
-    approved: '2005-03-21'
+    approved: '2005-02-09'
     federal_register_citation: 70 FR 13536
     source: office-of-indian-gaming-compacts-list-2026
     confidence: high
     verification: bulk-import
     as_of: '2005-03-21'
     locator: result page 25 (?page=25), row 11
-    note: 'Listed as: "Reno-Sparks Indian Colony Tribal State Gaming Compact" (Approve); list''s Tribe
-      column: "Reno-Sparks Indian Colony, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.03.21_reno-sparks_indian_colony_tribal_state_gaming_compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/03/21/05-5481/indian-gaming.
-      Federal Register citation converted from the linked document number through the Federal Register
-      API (source federal-register-api-gaming-notices).'
+    note: 'Listed as: "Reno-Sparks Indian Colony Tribal State Gaming Compact" (Approve); list''s Tribe column:
+      "Reno-Sparks Indian Colony, Nevada". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508_compliant_2005.03.21_reno-sparks_indian_colony_tribal_state_gaming_compact.pdf.
+      Federal Register link: https://www.federalregister.gov/documents/2005/03/21/05-5481/indian-gaming. Federal
+      Register citation converted from the linked document number through the Federal Register API (source
+      federal-register-api-gaming-notices). What the document shows: The Interior Department approved it on
+      Feb. 9, 2005. (source compact-nv-reno-sparks-indian-colony-2005-03-21)'
   - state: NV
-    status: approved
+    status: deemed-approved
+    approved: '1996-01-10'
     dispute_resolution_summary: A party alleging a substantial and continuing default gives written notice
       with 60 days to cure, the parties then meet within 30 days, and if the dispute is not resolved within
       30 days after meeting either party may pursue any lawful remedy, with the parties consenting to

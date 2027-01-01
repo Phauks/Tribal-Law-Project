@@ -572,15 +572,6 @@ governing_documents:
   note: 'Title is the link text in the directory; link not re-checked and may be out of date. Link check
     2026-11-21: the link the source gives (http://www.creeksupremecourt.com/mcn-code/) returned HTTP 404,
     so it is not recorded.'
-- kind: constitution
-  title: 1979 Constitution Vote
-  link: https://www.muscogeenation.com/wp-content/uploads/2022/08/1979-Constitution-Vote.pdf
-  source: the-muscogee-nation-1979-constitution-vote-1160a5c1
-  confidence: medium
-  verification: title-only
-  as_of: '2026-12-14'
-  locator: link text on the nation's website
-  note: Found on the nation's own website by script (Unverified). The site serves our copy (decision record 0031).
 - kind: law-code
   title: Tribal code (10 titles and ordinances on the nation's website)
   link: https://www.muscogeenation.com/secretary-of-the-nation/uniform-commercial-code/
@@ -713,7 +704,7 @@ gaming:
   compacts:
   - state: OK
     status: approved
-    approved: '2018-08-17'
+    approved: '2018-08-09'
     federal_register_citation: 83 FR 41101
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -723,11 +714,12 @@ gaming:
     note: 'Listed as: "Muscogee (Creek) Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "The Muscogee (Creek) Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202018.08.17%20Muscogee%20compact%20amendment.pdf.
       Federal Register link: https://www.federalregister.gov/documents/2018/08/17/2018-17729/indian-gaming-approval-of-tribal-state-class-iii-gaming-compact-amendments-in-the-state-of-oklahoma.
-      Matched on the Tribe column because the title spelling did not match the roster. Federal Register
-      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Matched on the Tribe column because the title spelling did not match the roster. Federal Register citation
+      converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Aug. 9, 2018. (source compact-ok-the-muscogee-nation-2018-08-17)'
   - state: OK
     status: approved
-    approved: '2005-04-08'
+    approved: '2005-03-16'
     federal_register_citation: 70 FR 18041
     source: office-of-indian-gaming-compacts-list-2026
     confidence: medium
@@ -736,11 +728,13 @@ gaming:
     locator: result page 28 (?page=28), row 10
     note: 'Listed as: "Muscogee (Creek) Nation Tribal State Gaming Compact" (Approve); list''s Tribe column:
       "The Muscogee (Creek) Nation". Document: https://www.bia.gov/sites/default/files/dup/assets/as-ia/oig/pdf/508%20Compliant%202005.04.08%20Muscogee%20Creek%20Nation%20Tribal%20State%20Gaming%20Compact.pdf.
-      Federal Register link: https://www.federalregister.gov/documents/2005/04/08/05-6986/indian-gaming.
-      Matched on the Tribe column because the title spelling did not match the roster. Federal Register
-      citation converted from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).'
+      Federal Register link: https://www.federalregister.gov/documents/2005/04/08/05-6986/indian-gaming. Matched
+      on the Tribe column because the title spelling did not match the roster. Federal Register citation converted
+      from the linked document number through the Federal Register API (source federal-register-api-gaming-notices).
+      What the document shows: The Interior Department approved it on Mar. 16, 2005. (source compact-ok-the-muscogee-nation-2005)'
   - state: OK
     status: approved
+    approved: '2005-03-16'
     dispute_resolution_summary: After written notice, tribal and state representatives meet within 30
       days, and either party may then refer the dispute to arbitration under American Arbitration Association
       rules before a single arbitrator, with de novo review of the award available in federal district

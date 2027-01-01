@@ -55,12 +55,13 @@ versions:
     reviewer: small model, first pass
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2016-amendment
-  label: 2016 amendment
+  label: First amendment (2016)
   event: amendment
   status: in-effect
   amends:
   - 2007-original
   dates:
+    approved: '2016-10-21'
     listed: '2016-10-31'
     published: '2016-10-31'
   approval:
@@ -70,7 +71,7 @@ versions:
     locator: 81 Fed. Reg. 75427 (Oct. 31, 2016)
   source: compact-ca-yurok-tribe-of-the-yurok-reservation-2016-10-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/508 Compliant 2016.10.31 Yurok Tribe 2016 Compact Packet.pdf
     sha256: 002651291970fd260fc10eb0f049999106a43af5354e0ebfdd0d0177a6a44ce1
@@ -106,7 +107,7 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2026-extension
-  label: 2026 extension
+  label: Second extension (2026)
   event: extension
   status: in-effect
   amends:
@@ -116,12 +117,12 @@ versions:
     published: '2026-07-07'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2026-13701
     locator: 91 Fed. Reg. 41655 (July 7, 2026)
   source: compact-ca-yurok-tribe-of-the-yurok-reservation-2026-07-07
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/california/2026.06.04_yurok_compact_extension_508_compliant.pdf
     sha256: ba6d5f067ca472be490576f512682b7970943b0b448ba6c0c17503608ebdfaa4

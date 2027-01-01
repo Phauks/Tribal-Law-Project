@@ -19,6 +19,7 @@ versions:
   event: original
   status: superseded
   dates:
+    approved: '1994-02-02'
     listed: '1994-02-15'
     published: '1994-02-15'
   approval:
@@ -55,12 +56,13 @@ versions:
     verification: read-in-full
     reviewer: small model, older version
 - id: 1994-amendment
-  label: 1994 amendment
+  label: Amendment I (1994)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1994-10-06'
     listed: '1994-10-18'
     published: '1994-10-18'
   approval:
@@ -70,7 +72,7 @@ versions:
     locator: 59 Fed. Reg. 0 (Oct. 18, 1994)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-1994-10-18
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1994.10.18 Confederated Tribes of the Umatilla
       Reservation Tribal State Gaming Compact.pdf
@@ -94,12 +96,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1995-amendment
-  label: 1995 amendment
+  label: Amendment II (1995)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1995-12-05'
     listed: '1995-12-14'
     published: '1995-12-14'
   approval:
@@ -109,7 +112,7 @@ versions:
     locator: 60 Fed. Reg. 64176 (Dec. 14, 1995)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-1995-12-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1995.12.14 Confederated Tribes of the Umatilla
       Reservation Tribal State Gaming Compact.pdf
@@ -136,12 +139,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 1996-amendment
-  label: 1996 amendment
+  label: Amendment III (1996)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1996-08-23'
     listed: '1996-09-09'
     published: '1996-09-09'
   approval:
@@ -151,7 +155,7 @@ versions:
     locator: 61 Fed. Reg. 47525 (Sept. 9, 1996)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-1996-09-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1996.09.09 Confederated Tribes of the Umatilla
       Reservation Tribal State Gaming  Compact.pdf
@@ -185,12 +189,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 1997-amendment
-  label: 1997 amendment
+  label: Amendment IV (1997)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1997-11-24'
     listed: '1997-12-05'
     published: '1997-12-05'
   approval:
@@ -200,7 +205,7 @@ versions:
     locator: 62 Fed. Reg. 64397 (Dec. 5, 1997)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-1997-12-05
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1997.12.05 Confederated Tribes of the Umatilla  Indian
       Reservation Tribal State  Gaming Compact.pdf
@@ -224,12 +229,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1998-amendment
-  label: 1998 amendment
+  label: Amendment V (1998)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1998-02-19'
     listed: '1998-02-27'
     published: '1998-02-27'
   approval:
@@ -239,7 +245,7 @@ versions:
     locator: 63 Fed. Reg. 10035 (Feb. 27, 1998)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-1998-02-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1998.02.27 Confederated Tribes of the Umatilla
       Indian Reservation Tribal State Gaming Compact.pdf
@@ -262,12 +268,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 1999-amendment
-  label: 1999 amendment
+  label: Amendment VII (1999)
   event: amendment
   status: superseded
   amends:
   - 1994-original
   dates:
+    approved: '1999-05-14'
     listed: '1999-06-01'
     published: '1999-06-01'
   approval:
@@ -277,7 +284,7 @@ versions:
     locator: 64 Fed. Reg. 29333 (June 1, 1999)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-1999-06-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 1999.06.01Confederated Tribes of the  Umatilla
       Indian Reservation and State of Oregon Tribal State Gaming Compact.pdf
@@ -313,6 +320,7 @@ versions:
   - 1998-amendment
   - 1999-amendment
   dates:
+    approved: '2000-03-17'
     listed: '2000-04-03'
     published: '2000-04-03'
   approval:
@@ -322,7 +330,7 @@ versions:
     locator: 65 Fed. Reg. 17527 (Apr. 3, 2000)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-2000-04-03
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2000.04.03 Confederated Tribes of the Umatilla
       Indian Reservation Tribal State Gaming Compact.pdf
@@ -374,12 +382,13 @@ versions:
     verification: read-in-full
     reviewer: small model, version comparison
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Amendment I (2007)
   event: amendment
   status: superseded
   amends:
   - 2000-restatement
   dates:
+    approved: '2007-01-26'
     listed: '2007-03-19'
     published: '2007-03-19'
   approval:
@@ -389,7 +398,7 @@ versions:
     locator: 72 Fed. Reg. 12813 (Mar. 19, 2007)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-2007-03-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2007.03.19 Confederated Tribes of the Umatilla
       Indian Reservation Tribal State Gaming Compact.pdf
@@ -413,12 +422,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2008-amendment
-  label: 2008 amendment
+  label: Amendment II (2008)
   event: amendment
   status: superseded
   amends:
   - 2000-restatement
   dates:
+    approved: '2008-02-12'
     listed: '2008-03-04'
     published: '2008-03-04'
   approval:
@@ -428,7 +438,7 @@ versions:
     locator: 73 Fed. Reg. 11661 (Mar. 4, 2008)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-2008-03-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2008.03.04Confederated Tribes of the Umatilla Reservation
       Tribal State Gaming Compact.pdf
@@ -452,6 +462,7 @@ versions:
   - 2007-amendment
   - 2008-amendment
   dates:
+    approved: '2009-01-26'
     listed: '2009-02-19'
     published: '2009-02-19'
   approval:
@@ -461,7 +472,7 @@ versions:
     locator: 74 Fed. Reg. 7699 (Feb. 19, 2009)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-2009-02-19
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2009.02.19 Confederated Tribes of the Umatilla
       Indian Reservation Tribal State Gaming Compact.pdf
@@ -507,12 +518,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2014-amendment
-  label: 2014 amendment
+  label: Amendment I (2014)
   event: amendment
   status: in-effect
   amends:
   - 2009-restatement
   dates:
+    approved: '2014-06-04'
     listed: '2014-06-11'
     published: '2014-06-11'
   approval:
@@ -522,7 +534,7 @@ versions:
     locator: 79 Fed. Reg. 33592 (June 11, 2014)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-2014-06-11
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2014.06.11 Confederated Tribes of  the Umatilla
       Indian Reservation Tribal State Gaming Compact.pdf
@@ -545,12 +557,13 @@ versions:
     verification: inferred
     reviewer: small model, version comparison
 - id: 2020-amendment
-  label: 2020 amendment
+  label: Amendment II (2020)
   event: amendment
   status: in-effect
   amends:
   - 2009-restatement
   dates:
+    approved: '2020-09-04'
     listed: '2020-09-09'
     published: '2020-09-09'
   approval:
@@ -560,7 +573,7 @@ versions:
     locator: 85 Fed. Reg. 55686 (Sept. 9, 2020)
   source: compact-or-confederated-tribes-of-the-umatilla-indian-reservation-2020-09-09
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oregon/508 Compliant 2020.09.09 Umatilla Compact Amendment.pdf
     sha256: 6d217a29dbf0e547b22db652436f4a265ee3ff53ba4d58c8ef600881ed045648

@@ -19,6 +19,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1995-03-17'
     listed: '1995-03-31'
     published: '1995-03-31'
   approval:
@@ -44,12 +45,13 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 1999-amendment
-  label: 1999 amendment
+  label: First amendment (1999)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '1999-01-14'
     listed: '1999-01-28'
     published: '1999-01-28'
   approval:
@@ -59,7 +61,7 @@ versions:
     locator: 64 Fed. Reg. 4460 (Jan. 28, 1999)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-1999-01-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 1999.01.28 Suquamish Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -71,12 +73,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2007-amendment
-  label: 2007 amendment
+  label: Second amendment (2007)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2007-05-17'
     listed: '2007-05-31'
     published: '2007-05-31'
   approval:
@@ -86,7 +89,7 @@ versions:
     locator: 72 Fed. Reg. 30392 (May 31, 2007)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-2007-05-31
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2007.05.31_suquamish_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: a1d6f228ce15a54b82eddae9eb1d187be66b91648a292dfc7529b81f72e45331
@@ -97,12 +100,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2015-amendment
-  label: 2015 amendment
+  label: Third amendment (2015)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2015-05-29'
     listed: '2015-06-04'
     published: '2015-06-04'
   approval:
@@ -112,7 +116,7 @@ versions:
     locator: 80 Fed. Reg. 31918 (June 4, 2015)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-2015-06-04
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508 Compliant 2015.06.04 Suquamish Indian Tribe Tribal State
       Gaming Compact.pdf
@@ -152,6 +156,7 @@ versions:
   amends:
   - 1995-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -161,7 +166,7 @@ versions:
     locator: 86 Fed. Reg. 49049 (Sept. 1, 2021)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-2021-09-01
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/2021.09.01_suquamish_indian_tribe_state_gaming_compact_scrivener_s_error_corrected_2023.10.27.pdf
     sha256: 1e3572c3fa61ab1636d02ceef9de85e8dbefae30a8981997fb93a2747133b506
@@ -192,6 +197,7 @@ versions:
   amends:
   - 1995-original
   dates:
+    approved: '2021-08-26'
     listed: '2021-09-01'
     published: '2021-09-01'
   approval:
@@ -201,7 +207,7 @@ versions:
     locator: 86 Fed. Reg. 49049 (Sept. 1, 2021)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-2021-09-01-2
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   note: 'List row flags: no profile cites this list row.'
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2021.09.01_suquamish_indian_tribe_state_gaming_compact.pdf
@@ -227,12 +233,13 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-amendment
-  label: 2023 amendment
+  label: Sixth amendment (2023)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2023-09-18'
     listed: '2023-09-27'
     published: '2023-09-27'
   approval:
@@ -242,7 +249,7 @@ versions:
     locator: 88 Fed. Reg. 66499 (Sept. 27, 2023)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-2023-09-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2023.09.27_suquamish_indian_tribe_tribal_state_gaming_compact.pdf
     sha256: 7467726dffd34e17010ff05c209747dccd25d8fccb73e8de310fa1cde24a11b8
@@ -261,12 +268,13 @@ versions:
     note: 'Marked hard by the reviewer: The Sixth Amendment excerpt is cut before its full numbered list. The earlier
       renegotiation clause is quoted from the 1995 text, which sits in the earlier renegotiation field.'
 - id: 2024-amendment
-  label: 2024 amendment
+  label: Seventh amendment (2024)
   event: amendment
   status: in-effect
   amends:
   - 1995-original
   dates:
+    approved: '2024-04-15'
     listed: '2024-04-23'
     published: '2024-04-23'
   approval:
@@ -276,7 +284,7 @@ versions:
     locator: 89 Fed. Reg. 30389 (Apr. 23, 2024)
   source: compact-wa-suquamish-indian-tribe-of-the-port-madison-reservation-2024-04-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/washington/508_compliant_2024.04_suquamish_indian_tribe_of_the_port_madison_reservation_tribal_state_gaming_compact.pdf
     sha256: c641fb65fd1e0c4dcd4ea1cdefcb1a0fd9e8ee22e033e7d5dfe88cfc6b54a396

@@ -10,15 +10,16 @@ jurisdictions:
   note: Class III gaming compact for Pyramid Lake Paiute Tribe of the Pyramid Lake Reservation, Nevada and the State
     of Nevada under 25 U.S.C. § 2710(d).
 summary: 'The Class III gaming compact documents the Office of Indian Gaming lists for Pyramid Lake Paiute Tribe
-  of the Pyramid Lake Reservation, Nevada and the State of Nevada as of Nov. 21, 2026: 1 original, 5 amendments,
-  1 replacement and 4 extensions. The order, the kind of each event and which version is in effect are inferred
-  from the list (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
+  of the Pyramid Lake Reservation, Nevada and the State of Nevada as of Nov. 21, 2026: 1 original, 9 extensions
+  and 1 replacement. The order, the kind of each event and which version is in effect are inferred from the list
+  (project analysis); clause summaries and comparisons are a small model''s reading of excerpts.'
 versions:
 - id: 1998-original
   label: 1998 compact
   event: original
   status: superseded
   dates:
+    approved: '1997-12-12'
     listed: '1998-01-06'
     published: '1998-01-06'
   approval:
@@ -42,8 +43,8 @@ versions:
     reviewer: small model, older version
     note: A small model read excerpts of this document and marked it hard; check against the text.
 - id: 2002-amendment
-  label: 2002 amendment
-  event: amendment
+  label: 2002 extension
+  event: extension
   status: superseded
   amends:
   - 1998-original
@@ -52,12 +53,12 @@ versions:
     published: '2002-04-10'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-02-8584
     locator: 67 Fed. Reg. 17436 (Apr. 10, 2002)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2002-04-10
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2002.04.10_pyramid_lake_paiute_indians_tribal_state_gaming_compact.pdf
     sha256: 0a288b529c93c1366d3b649d95625a24953420f24b1584c01b131ece6ecb586e
@@ -77,8 +78,8 @@ versions:
       do not contain the dispute clause (the dispute heading matched Articles III and IV on state services and licensing),
       so the comparison for dispute rests on the extension''s statement that all terms remain in effect.'
 - id: 2005-amendment
-  label: 2005 amendment
-  event: amendment
+  label: Third extension (2005)
+  event: extension
   status: superseded
   amends:
   - 1998-original
@@ -92,7 +93,7 @@ versions:
     locator: 70 Fed. Reg. 2652 (Jan. 14, 2005)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2005-01-14
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2005.01.14_pyramid_lake_paiute_tribe_of_indians_tribal_state_gaming_compact_0.pdf
     sha256: ad320875c498a40f035cb51db7430afb4603bd7f3f616b2ba27324b622f24f41
@@ -120,6 +121,7 @@ versions:
   - 2002-amendment
   - 2005-amendment
   dates:
+    approved: '2009-12-17'
     listed: '2010-02-23'
     published: '2010-02-23'
   approval:
@@ -170,22 +172,23 @@ versions:
       Article XII to XIV and the first part of the work permit provisions, so the later dispute clause (if any)
       is not visible. The earlier Article XII is the same as the later Article XII as printed in these excerpts.'
 - id: 2012-amendment
-  label: 2012 amendment
-  event: amendment
-  status: in-effect
+  label: First extension (2012)
+  event: extension
+  status: expired
   amends:
   - 2010-replacement
   dates:
     listed: '2012-05-23'
     published: '2012-05-23'
+    ended: '2013-02-23'
   approval:
     authority: secretary-of-the-interior
-    action: deemed-approved
+    action: approved
     source: federal-register-2012-12510
     locator: 77 Fed. Reg. 30550 (May 23, 2012)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2012-05-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2012.05.23_pyramid_lake_paiute_indian_tribe_tribal_state_gaming_compact_0.pdf
     sha256: 3e2e92c140943f3a7b8f4f7686e86d377a1e1103504d5e6e01b6eb7267355fa1
@@ -217,15 +220,18 @@ versions:
       amendment. Its recital says the compact was entered in 2009, while the earlier document is listed as 2010-02-23.
       The earlier excerpts do not contain the dispute clause, so the dispute comparison rests on the extension''s
       statement that all terms remain in effect.'
+  note: The Federal Register notice says the Department approved this extension.
 - id: 2013-amendment
-  label: 2013 amendment
-  event: amendment
-  status: in-effect
+  label: Second extension (2013)
+  event: extension
+  status: expired
   amends:
   - 2010-replacement
   dates:
+    approved: '2013-03-12'
     listed: '2013-03-21'
     published: '2013-03-21'
+    ended: '2015-02-23'
   approval:
     authority: secretary-of-the-interior
     action: approved
@@ -233,7 +239,7 @@ versions:
     locator: 78 Fed. Reg. 17428 (Mar. 21, 2013)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2013-03-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2013.03.21_pyramid_lake_paiute_tribe_of_indians_tribal_state_gaming_compact.pdf
     sha256: aa15625b3e25749c9c064798a4b2f9909aa7f2bf55dad1ced260e289882d64bd
@@ -268,22 +274,23 @@ versions:
       the dispute clause, so the dispute comparison rests on the extension''s statement that all terms remain in
       effect.'
 - id: 2015-amendment
-  label: 2015 amendment
-  event: amendment
-  status: in-effect
+  label: Third extension (2015)
+  event: extension
+  status: expired
   amends:
   - 2010-replacement
   dates:
     listed: '2015-10-23'
     published: '2015-10-23'
+    ended: '2017-02-23'
   approval:
     authority: secretary-of-the-interior
-    action: deemed-approved
+    action: not-required
     source: federal-register-2015-27080
     locator: 80 Fed. Reg. 64442 (Oct. 23, 2015)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2015-10-23
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2015.10.23_pyramid_lake_paiute_tribe_tribal_state_gaming_compct.pdf
     sha256: d792f52fafad79707ef0cd5ba2192afdabbc0ddc42d1bfb4eff9998df7bda388
@@ -318,22 +325,23 @@ versions:
       do not contain the dispute clause, so the dispute comparison rests on the extension''s statement that all
       terms remain in effect.'
 - id: 2019-extension
-  label: 2019 extension
+  label: Fifth extension (2019)
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2010-replacement
   dates:
     listed: '2019-08-20'
     published: '2019-08-20'
+    ended: '2021-02-23'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2019-17943
     locator: 84 Fed. Reg. 43156 (Aug. 20, 2019)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2019-08-20
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508 Compliant.08.20.2019 Pyramid Lake Paiute Indian Tribe and
       the State of Nevada Tribal State Compact.pdf
@@ -349,22 +357,23 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2021-extension
-  label: 2021 extension
+  label: Sixth extension (2021)
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2010-replacement
   dates:
     listed: '2021-07-28'
     published: '2021-07-28'
+    ended: '2023-02-23'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2021-16041
     locator: 86 Fed. Reg. 40618 (July 28, 2021)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2021-07-28
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2021.07.28_pyramid_lake_paiute_tribe_of_indians_tribal_state_gaming_compact.pdf
     sha256: 45b3a2a038f59f1ce74fc8aada10e1be4631c2d947f637dc3635e984d39a747b
@@ -379,22 +388,23 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2023-extension
-  label: 2023 extension
+  label: Seventh extension (2023)
   event: extension
-  status: in-effect
+  status: expired
   amends:
   - 2010-replacement
   dates:
     listed: '2023-04-10'
     published: '2023-04-10'
+    ended: '2025-02-23'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2023-07416
     locator: 88 Fed. Reg. 21207 (Apr. 10, 2023)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2023-04-10
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2023.04.10_pyramid_lake_paiute_indian_tribe_tribal_state_compact.pdf
     sha256: 722dfbf1bc9e7ed3c64cd2940a4457926ce8e470ea5b0f0603c3ed0416c1a89e
@@ -409,7 +419,7 @@ versions:
     change: not-compared
     verification: inferred
 - id: 2025-extension
-  label: 2025 extension
+  label: Eighth extension (2025)
   event: extension
   status: in-effect
   amends:
@@ -419,12 +429,12 @@ versions:
     published: '2025-04-17'
   approval:
     authority: secretary-of-the-interior
-    action: approved
+    action: not-required
     source: federal-register-2025-06606
     locator: 90 Fed. Reg. 16171 (Apr. 17, 2025)
   source: compact-nv-pyramid-lake-paiute-tribe-of-the-pyramid-lake-reservation-2025-04-17
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/nevada/508_compliant_2025.04.17_pyramid_lake_paiute_tribe_tribal_state_gaming_compact.pdf
     sha256: 7c471eec3e3eced55307c67e057336136eba10a18b16f9134964cedc3224f0e7

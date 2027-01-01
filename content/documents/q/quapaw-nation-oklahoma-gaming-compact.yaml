@@ -18,6 +18,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '2005-01-12'
     listed: '2005-02-08'
     published: '2005-02-08'
   approval:
@@ -51,6 +52,7 @@ versions:
       or mutual termination.
     verification: read-in-full
     reviewer: small model, older version
+  note: Interior's letter approves the compact except part 15(D).
 - id: 2018-amendment
   label: 2018 amendment
   event: amendment
@@ -58,6 +60,7 @@ versions:
   amends:
   - 2005-original
   dates:
+    approved: '2018-08-10'
     listed: '2018-08-27'
     published: '2018-08-27'
   approval:
@@ -67,7 +70,7 @@ versions:
     locator: 83 Fed. Reg. 43703 (Aug. 27, 2018)
   source: compact-ok-quapaw-nation-2018-08-27
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/oklahoma/508 Compliant 2018.08.27 Quapaw 2018 Compact Amendment.pdf
     sha256: db4dc764977778b150a90edb8188cba6276ebbae7cdabe6e0b6b1cc198b887ab

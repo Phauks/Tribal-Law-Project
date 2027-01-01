@@ -20,6 +20,7 @@ versions:
   event: original
   status: in-effect
   dates:
+    approved: '1992-03-30'
     listed: '1992-04-03'
   approval:
     authority: secretary-of-the-interior
@@ -55,6 +56,7 @@ versions:
   amends:
   - 1992-original
   dates:
+    approved: '1998-08-07'
     listed: '1998-08-21'
     published: '1998-08-21'
   approval:
@@ -64,7 +66,7 @@ versions:
     locator: 63 Fed. Reg. 44920 (Aug. 21, 1998)
   source: compact-wi-bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation-1998-08-21
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 1998.08.21 Bad River Gaming Compact.pdf
     sha256: 9bb0fb1fd3dd56681d71fc96115864b449145bd267c921a4c927ee0fba5469c9
@@ -100,7 +102,7 @@ versions:
       26, 1998 and dated June 11, 1998, and the listed date is 1998-08-21. The OCR text says ''Section XXX'' with
       the recital, and the earlier compact is titled ''Gaming Compact of 1991'' while listed as 1992-04-03.'
 - id: 2003-amendment
-  label: 2003 amendment
+  label: Second amendment (2003)
   event: amendment
   status: in-effect
   amends:
@@ -115,7 +117,7 @@ versions:
     locator: 68 Fed. Reg. 43366 (July 22, 2003)
   source: compact-wi-bad-river-band-of-the-lake-superior-tribe-of-chippewa-indians-of-the-bad-river-reservation-2003-07-22
   confidence: high
-  verification: bulk-import
+  verification: read-in-full
   capture:
     path: research/captures/gaming/compacts/wisconsin/508 Compliant 2003.07.22 Bad River DEEMED APPROVED Gaming
       Compact.pdf
