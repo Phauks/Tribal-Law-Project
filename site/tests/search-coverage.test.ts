@@ -110,6 +110,10 @@ const notSearched: Record<string, string> = {
 	'/changes/[id]': 'one change, opened from Recent changes',
 	'/[...address]/changes': 'a page’s own list of changes, opened from the page',
 	'/licenses/changes': 'as other pages’ lists of changes',
+	'/essays': 'nothing is published in it yet; the menu names it as coming soon',
+	'/foundations': 'as essays',
+	'/back-matter': 'as essays',
+	'/about/project': 'still being written; the menu names it as coming soon',
 	'/essays/[slug]': 'whether an essay is published lives in the database, which the build cannot read; Essays lists them',
 	'/foundations/[slug]': 'as essays',
 	'/back-matter/[slug]': 'as essays',
@@ -189,6 +193,28 @@ describe('other names and sets', () => {
 		const expected = (landmark?.items ?? []).map(namedItemLink);
 		expect(expected.length).toBeGreaterThan(40);
 		expect(found('landmark native american cases').sort()).toEqual([...expected].sort());
+	});
+
+	it('lists the site’s own page first for its own name', () => {
+		const first = (query: string) => {
+			const matches = matchEverything(entries, records, query);
+			return [matches.order[0], matches.page[0]?.link];
+		};
+		expect(first('forms')).toEqual(['page', '/forms']);
+		expect(first('court forms')).toEqual(['page', '/forms']);
+		expect(first('store')).toEqual(['page', '/store']);
+		expect(first('guardianship form')).toEqual(['page', '/forms/petition-for-guardianship-of-a-child']);
+	});
+
+	it('lists state law apart from federal law', () => {
+		const matches = matchEverything(entries, records, 'washington');
+		expect(matches['state-law'].length).toBeGreaterThan(0);
+		expect(matches.law.filter((result) => result.detail?.startsWith('State ')).length).toBe(0);
+	});
+
+	it('does not list a copy again beside the law or case that shows it', () => {
+		expect(found('25 usc 1903').filter((link) => link.startsWith('/copies/'))).toEqual([]);
+		expect(entries.filter((entry) => entry.link.endsWith('-small.jpg'))).toEqual([]);
 	});
 
 	it('finds laws by their acronyms', () => {

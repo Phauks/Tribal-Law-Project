@@ -637,6 +637,11 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* A link reached backward from the keyboard stops below the held bar, not under it. */
+	.case-row :is(a, button) {
+		scroll-margin-top: calc(var(--space-2) + 8rem);
+	}
+
 	/* Held at the top of the window while the list scrolls under it. */
 	.case-bar {
 		position: sticky;

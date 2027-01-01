@@ -286,7 +286,7 @@ export function statutePlace(key: string): StatutePlace | undefined {
 		placed: levels.map((level, index) => ({ label: levelName(level), link: `${codeLink}#${anchorOf(levels.slice(0, index + 1))}` })),
 		trail: [
 			{ label: 'State law', href: '/state-law' },
-			{ label: 'Statutes', href: '/stats/state-statutes' },
+			{ label: 'Statutes', href: '/state-law/statutes' },
 			{ label: code.code, href: codeLink },
 			// The title, then the chapter and what is under it: a part between them is in the "In …" line (as the mockup has it), and so is
 			// a group of chapters that is no level of the code's own (Minnesota's "Chapters 3–3E").

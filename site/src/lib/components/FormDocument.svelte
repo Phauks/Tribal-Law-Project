@@ -2,10 +2,19 @@
 	// A form's text with its fields (src/lib/forms.ts): fields to fill in
 	// online, boxes and lines to fill in by hand, or the answers given. The
 	// HTML is built from the form's Markdown file, with every answer escaped.
-	let { html, mode }: { html: string; mode: 'online' | 'blank' | 'filled' } = $props();
+	import { printedAnswers } from '#lib/printed-answers.ts';
+
+	interface Props {
+		html: string;
+		mode: 'online' | 'blank' | 'filled';
+		/** True for a form filed with a court: it prints as the form alone, without the site's name, address or Key facts. */
+		courtPaper?: boolean;
+	}
+
+	let { html, mode, courtPaper = false }: Props = $props();
 </script>
 
-<div class="form-document form-{mode}">
+<div class="form-document form-{mode}" class:court-paper={courtPaper} {@attach printedAnswers}>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from the repository's form files; answers are escaped -->
 	{@html html}
 </div>
@@ -107,6 +116,11 @@
 		font-weight: var(--font-weight-semibold);
 	}
 
+	/* The copies of typed answers exist only on paper (src/lib/printed-answers.ts). */
+	.form-document :global(.form-printed) {
+		display: none;
+	}
+
 	.form-document :global(.form-answer-long) {
 		display: block;
 		white-space: pre-wrap;
@@ -124,12 +138,40 @@
 		border-bottom-style: dotted;
 	}
 
+	/* A blank's hint is for the screen; on paper the blank is a line. */
+	.form-document :global(.form-blank::placeholder) {
+		color: var(--color-ink-muted);
+	}
+
 	@media print {
-		.form-document :global(.form-blank),
-		.form-document :global(.form-area) {
+		.form-document :global(.form-blank::placeholder) {
+			color: transparent;
+		}
+
+		.form-document :global(.form-blank:has(+ .form-printed)),
+		.form-document :global(.form-area:has(+ .form-printed)) {
+			display: none;
+		}
+
+		.form-document :global(.form-line.form-printed) {
+			display: inline-block;
+		}
+
+		.form-document :global(.form-answer.form-printed) {
+			display: inline;
+			overflow-wrap: anywhere;
+		}
+
+		.form-document :global(.form-answer-long.form-printed),
+		.form-document :global(.form-area-line.form-printed) {
+			display: block;
+		}
+
+		.form-document :global(td .form-answer-long),
+		.form-document :global(td .form-area-line),
+		.form-document :global(td .form-answer) {
 			border: 0;
-			border-bottom: 1px solid currentColor;
-			background: none;
+			padding: 0;
 		}
 
 		.form-document :global(.form-check) {

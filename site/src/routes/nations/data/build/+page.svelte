@@ -305,7 +305,7 @@
 			{#if chart}
 				<BarChart {chart} />
 			{:else if cross}
-				<DataTable identifier="built" label="Table: {title}" columns={cross.columns} rows={cross.rows} download="table">
+				<DataTable identifier="built" label="Table: {title}" columns={cross.columns} rows={cross.rows} download="{dataset.identifier}-table">
 					{#snippet heading(count: Snippet)}<h2 class="result-title">{title} {@render count()}</h2>{/snippet}
 				</DataTable>
 				<p class="small"><a href={dataset.sourceHref}>Source</a></p>
@@ -317,7 +317,7 @@
 					rows={records.rows}
 					rowName={dataset.rowName}
 					defaultSort={{ key: dataset.nameColumn, direction: 'ascending' }}
-					download="table"
+					download="{dataset.identifier}-table"
 					filters
 					bind:shownColumns={() => shownKeys, (keys) => update({ columns: chosenColumns(dataset as BuilderDataset, keys) })}
 					bind:columnFilters={() => settings?.filters ?? {}, (filters: ColumnFilters) => update({ filters })}

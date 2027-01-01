@@ -16,6 +16,8 @@ export interface CitationItem {
 	'container-title'?: string;
 	'container-title-short'?: string;
 	'collection-title'?: string;
+	/** The court that decided a case. */
+	authority?: string;
 	publisher?: string;
 	'publisher-place'?: string;
 	volume?: string | number;
@@ -81,7 +83,8 @@ export function risEntry(item: CitationItem): string {
 		['T2', item['container-title']],
 		['T3', item['collection-title']],
 		['J2', item['container-title-short']],
-		['PB', item.publisher],
+		// RIS has a case's court in its publisher field.
+		['PB', item.publisher ?? item.authority],
 		['CY', item['publisher-place']],
 		['VL', item.volume?.toString()],
 		['IS', item.number?.toString()],
@@ -145,6 +148,7 @@ export function bibtexEntry(item: CitationItem): string {
 		[type === 'article' ? 'journal' : type === 'incollection' ? 'booktitle' : 'howpublished', container ? bibtexValue(container) : undefined],
 		['series', item['collection-title'] ? bibtexValue(item['collection-title']) : undefined],
 		[type === 'techreport' ? 'institution' : 'publisher', item.publisher ? bibtexValue(item.publisher) : undefined],
+		['institution', type !== 'techreport' && item.authority ? bibtexValue(item.authority) : undefined],
 		['address', item['publisher-place'] ? bibtexValue(item['publisher-place']) : undefined],
 		['volume', item.volume?.toString()],
 		['number', item.number ? bibtexValue(item.number.toString()) : undefined],

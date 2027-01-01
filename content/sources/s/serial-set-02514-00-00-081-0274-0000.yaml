@@ -43,6 +43,10 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- allotment
+- reservations
+- education
+- census-and-population
 access:
   open: true
   pull_from:
@@ -62,3 +66,7 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705170518/https://www.govinfo.gov/app/details/SERIALSET-02514_00_00-081-0274-0000
   captured: '2026-07-05'
+subjects:
+- land
+tribes:
+- puyallup-tribe-of-the-puyallup-reservation

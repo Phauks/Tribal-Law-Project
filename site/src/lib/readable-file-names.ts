@@ -80,6 +80,27 @@ function publishedName(links: string[] = []): string {
 	return '';
 }
 
+/** The words of a link to a file, such as "Download" or "here", which say nothing about the file. */
+const linkWords = /^(?:click here|download|here|link|pdf|read more|view)$/i;
+
+const scanTextNote = ' (text from the scan)';
+
+/**
+ * The title a page shows for a copy. A copy often takes its title from the link it was found at, which
+ * can be an icon's invisible character or a word such as "Download", and some have none; those are called
+ * by the name the publisher gave the file, with spaces for the dashes between its words.
+ */
+export function copyTitle(title: string, key: string, links: string[]): string {
+	const isScanText = title.endsWith(scanTextNote);
+	const plain = (isScanText ? title.slice(0, -scanTextNote.length) : title).replace(/[\p{Co}\p{Cc}\p{Cf}]/gu, '').trim();
+	const folder = key.split('/')[0];
+	if (plain && !linkWords.test(plain) && !(plain.startsWith(`${folder}/`) && isCode(stemOf(plain)))) return title;
+	const published = publishedName(links);
+	const words = published.includes(' ') ? published : published.replace(/(?<=\p{L})-(?=[\p{L}\d])|(?<=\d)-(?=\p{L})/gu, ' ');
+	const name = words || plain || key;
+	return isScanText ? `${name}${scanTextNote}` : name;
+}
+
 /** "CONSTITUTION AND BY-LAWS" -> "Constitution and By-Laws". A title with any lowercase letter is left as it is. */
 function unshouted(title: string): string {
 	if (/[a-z]/.test(title) || !/[A-Z]{4}/.test(title)) return title;

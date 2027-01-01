@@ -79,6 +79,7 @@
 -->
 <script lang="ts">
 	import { flushSync, onMount, tick, type Snippet } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import ArrowUp from '@lucide/svelte/icons/arrow-up';
 	import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
@@ -386,15 +387,23 @@
 		copyStatus = '';
 	});
 
+	/** Sets the table as the address says. */
+	function readAddress() {
+		const state = readTableState(identifier, columns, new URLSearchParams(location.search));
+		query = state.query;
+		chosenSort = state.sort;
+		columnFilters = state.filters;
+		if (state.columns) shownColumns = state.columns;
+		if (query) searchOpen = true;
+	}
+
+	// A link on the same page, such as a bar of a chart above the table, can change the address too.
+	afterNavigate(() => {
+		if (shareable && addressRead) readAddress();
+	});
+
 	onMount(() => {
-		if (shareable) {
-			const state = readTableState(identifier, columns, new URLSearchParams(location.search));
-			query = state.query;
-			chosenSort = state.sort;
-			columnFilters = state.filters;
-			if (state.columns) shownColumns = state.columns;
-			if (query) searchOpen = true;
-		}
+		if (shareable) readAddress();
 		addressRead = true;
 		interactive = true;
 		const stopFollowingFullScreen = fullScreen.follow();

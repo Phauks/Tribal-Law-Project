@@ -36,6 +36,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- appropriations
+- annuities-and-trust-funds
+- removal
+- treaty-making
+- war-and-military
 access:
   open: true
   pull_from:
@@ -56,3 +61,13 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- land
+- treaties
+- government
+tribes:
+- quapaw-nation
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/2632-House_38_1_Executive_57_Serial_1189.pdf
+  captured: '2026-12-14'

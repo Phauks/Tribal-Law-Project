@@ -159,7 +159,7 @@
 						{/if}
 					</dl>
 					{#if telling.link}
-						<p><a href={telling.link.href}>Read the full telling at {telling.link.host}<ExternalLink aria-hidden="true" size="0.85em" class="inline-icon" /></a></p>
+						<p><a href={telling.link.href}>{telling.shownInFull ? 'Read it where it was published,' : 'Read the full telling at'} {telling.link.host}<ExternalLink aria-hidden="true" size="0.85em" class="inline-icon" /></a></p>
 					{/if}
 				</li>
 			{/each}

@@ -25,6 +25,7 @@
 
 <svelte:head>
 	<title>{entry.term} · Glossary · Tribal Law Project</title>
+	<meta name="description" content="{data.summary}" />
 </svelte:head>
 
 <InfoPage title={entry.term} {glance} sources={data.sources} trail={[{ label: 'Glossary', href: '/glossary' }]}>

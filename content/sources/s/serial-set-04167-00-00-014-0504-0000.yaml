@@ -43,6 +43,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- private-claims
+- depredations
 access:
   open: true
   pull_from:
@@ -62,3 +64,6 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705143349/https://www.govinfo.gov/app/details/SERIALSET-04167_00_00-014-0504-0000
   captured: '2026-07-05'
+subjects:
+- dispute-resolution
+- trust

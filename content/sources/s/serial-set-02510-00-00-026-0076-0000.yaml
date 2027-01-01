@@ -43,6 +43,11 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- reservations
+- land-cessions
+- mining-and-oil
+- removal
+- census-and-population
 access:
   open: true
   pull_from:
@@ -62,3 +67,10 @@ archives:
 - service: wayback
   link: https://web.archive.org/web/20260705171450/https://www.govinfo.gov/app/details/SERIALSET-02510_00_00-026-0076-0000
   captured: '2026-07-05'
+subjects:
+- land
+- treaties
+tribes:
+- coeur-dalene-tribe
+- spokane-tribe-of-the-spokane-reservation
+- nez-perce-tribe

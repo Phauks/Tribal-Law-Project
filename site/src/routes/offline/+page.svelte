@@ -81,6 +81,7 @@
 
 <svelte:head>
 	<title>Read offline · Tribal Law Project</title>
+	<meta name="description" content="Save parts of this site on this device to read without a connection." />
 </svelte:head>
 
 <div class="reading">

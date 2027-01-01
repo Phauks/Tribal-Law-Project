@@ -23,6 +23,7 @@ const emptyWords = new Set(['and', 'the', 'of', 'for', 'in', 'on', 'to', 'a', 'a
 const kindNames: Record<Exclude<ResultGroup, 'document'>, string> = {
 	nation: 'Nation',
 	law: 'Federal law',
+	'state-law': 'State law',
 	case: 'Case',
 	person: 'Person',
 	story: 'Story',

@@ -54,9 +54,9 @@
 	const opinionByKey = $derived(new Map(data.opinions.map((opinion) => [opinion.key, opinion])));
 
 	const caseColumns: TableColumn[] = [
-		{ key: 'name', header: 'Case', isRowHeader: true, custom: true },
-		{ key: 'citation', header: 'Citation' },
-		{ key: 'decided', header: 'Decided' }
+		{ key: 'name', header: 'Case', isRowHeader: true, custom: true, sortable: true, searchable: true },
+		{ key: 'citation', header: 'Citation', searchable: true },
+		{ key: 'decided', header: 'Decided', type: 'date', sortable: true }
 	];
 	const caseRows: TableRow[] = $derived(
 		data.cases.map((entry) => ({
@@ -103,13 +103,14 @@
 
 	{#if data.cases.length > 0}
 		<Collapsible heading="Cases" identifier="cases" count={data.caseCount}>
-			<DataTable identifier="cases-{data.key}" label={data.cases.length < data.caseCount ? `Table: the newest cases the ${data.name} decided` : `Table: cases the ${data.name} decided`} columns={caseColumns} rows={caseRows} rowName={['case', 'cases']} count={false}>
+			<DataTable identifier="cases-{data.key}" label={data.cases.length < data.caseCount ? `Table: the newest cases the ${data.name} decided` : `Table: cases the ${data.name} decided`} columns={caseColumns} rows={caseRows} defaultSort={{ key: 'decided', direction: 'descending' }} searchLabel={!data.caseList && data.cases.length > 25 ? 'Search these cases' : undefined} rowName={['case', 'cases']} count={false}>
 				{#snippet cell(row: TableRow, column: TableColumn)}
 					{@const entry = caseByKey.get(row.key)}
 					{#if entry && column.key === 'name'}<a href={entry.link}><i>{entry.name}</i></a>{/if}
 				{/snippet}
 			</DataTable>
-			{#if data.caseList}<p><a href={data.caseList}>All {data.caseCount.toLocaleString('en-US')} cases</a></p>{/if}
+			<!-- A list shared with other courts leaves out a case or two whose record names its court another way, so the link to it gives no count. -->
+			{#if data.caseList}<p><a href={data.caseList}>{data.caseList.includes('?') ? 'More cases of this court' : `All ${data.caseCount.toLocaleString('en-US')} cases`}</a></p>{/if}
 		</Collapsible>
 	{/if}
 

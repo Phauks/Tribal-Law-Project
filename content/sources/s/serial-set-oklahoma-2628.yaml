@@ -36,6 +36,8 @@ jurisdictions:
 - level: federal
 topics:
 - serial-set
+- pensions
+- war-and-military
 access:
   open: true
   pull_from:
@@ -56,3 +58,9 @@ review:
   - check: listing
     result: missing
     detail: Only the University of Oklahoma's index and GovInfo's package list were read, not the document
+subjects:
+- government
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/serial-set/oklahoma/2628-Senate_38_1_Miscellaneous_53_Serial_1177.PDF
+  captured: '2026-12-14'

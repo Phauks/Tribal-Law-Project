@@ -1099,8 +1099,14 @@
 			min-width: 0;
 		}
 
+		/* Out of sight, but still the button's name for a screen reader. */
 		.explorer-layers-word {
-			display: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 
 		/* The key, folded, sits beside search and Layers on the top row; open, it hangs down from there, clear of the map's buttons on the right. */
@@ -1125,7 +1131,12 @@
 		}
 
 		.explorer-key-word {
-			display: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 
 		/* The timeline takes two rows: the bar and Today, then play, the steps and the speed. */
