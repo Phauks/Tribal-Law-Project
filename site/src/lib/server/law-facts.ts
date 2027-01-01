@@ -105,12 +105,30 @@ export function nationsCiting(key: string): LawNation[] {
 }
 
 
+/**
+ * The Statutes at Large page a treaty's record cites: "15 Stat. 667" in its
+ * citation, its title, or the citation its notes give. A record that names
+ * two pages names none for sure.
+ */
+export function treatyPageKey(record: SourceRecord): string | undefined {
+	const { citation } = record;
+	const notes = (record as SourceRecord & { notes?: string }).notes ?? '';
+	const written = `${citation['container-title'] ?? ''} ${citation.number ?? ''} ${citation.title ?? ''} ${notes}`;
+	const pages = new Set([...written.matchAll(/\b(\d{1,3}) Stat\. (\d{1,4})\b/g)].map(([, volume, page]) => `stat:${Number(volume)}:${Number(page)}`));
+	return pages.size === 1 ? [...pages][0] : undefined;
+}
+
 let treatyNations: Map<string, string[]> | undefined;
 
+/** A treaty's name in its address in the Tribal Treaties Database, without the page number that ends it: "treaty-with-the-navaho-1849-0583". */
+const nameInAddress = (link: string) => `key:${link.replace(/\/+$/, '').split('/').at(-1)!.replace(/-\d+$/, '')}`;
+
 /**
- * The nations whose own pages list a treaty, by id: a nation's list gives each
+ * The nations whose own pages list a treaty, by id. A nation's list gives each
  * treaty's address in the Oklahoma State University Tribal Treaties Database,
- * which is the address the treaty's own record cites.
+ * which many of the treaties' records cite; the records that cite the
+ * Statutes at Large instead are matched by the name in that address, which is
+ * the record's own key.
  */
 export function nationsListingTreaty(record: SourceRecord): string[] {
 	if (!treatyNations) {
@@ -120,12 +138,14 @@ export function nationsListingTreaty(record: SourceRecord): string[] {
 			for (const treaty of nation.treaties ?? []) {
 				const link = treaty.kappler?.link;
 				if (!link) continue;
-				const listed = treatyNations.get(link) ?? [];
-				if (!listed.includes(nation.id)) treatyNations.set(link, [...listed, nation.id]);
+				for (const known of [link, nameInAddress(link)]) {
+					const listed = treatyNations.get(known) ?? [];
+					if (!listed.includes(nation.id)) treatyNations.set(known, [...listed, nation.id]);
+				}
 			}
 		}
 	}
-	return (record.original_link && treatyNations.get(record.original_link)) || (record.citation.URL && treatyNations.get(record.citation.URL)) || [];
+	return (record.original_link && treatyNations.get(record.original_link)) || (record.citation.URL && treatyNations.get(record.citation.URL)) || treatyNations.get(`key:${record.key}`) || [];
 }
 
 /** A dated or worded fact, as Key facts lists it. */
