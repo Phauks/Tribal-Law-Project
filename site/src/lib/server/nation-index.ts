@@ -95,6 +95,13 @@ export function otherNamesOf(row: NationIndexRow, record: NationRecord | undefin
 	return [...new Set(all)].filter((name) => name !== row.name);
 }
 
+/** The names the Federal Register's lists of recognized tribes gave the nation before, the latest first, for its page. Former names from other records (petitions, state law) help the search only, since no list gave them. */
+export function formerlyListedNames(names: NationRecord['names']) {
+	return (names.former ?? [])
+		.filter((fact) => String(fact.source).startsWith('bia-recognized-entities-') && fact.name !== names.official && fact.name !== displayName(names.official))
+		.sort((one, other) => String(other.as_of ?? '').localeCompare(String(one.as_of ?? '')));
+}
+
 /** Those of a nation's other names that it goes by no longer. */
 export function formerNamesOf(row: NationIndexRow, record: NationRecord | undefined): string[] {
 	const names = record?.names;
