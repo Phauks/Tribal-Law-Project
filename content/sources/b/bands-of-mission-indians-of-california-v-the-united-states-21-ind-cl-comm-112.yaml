@@ -34,9 +34,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- rincon-band-of-luiseno-indians
+- pala-band-of-mission-indians
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: rincon-band-of-luiseno-indians
+    named_as: Rincon Band
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 3 times; not yet checked.
+  - nation: pala-band-of-mission-indians
+    named_as: Pala Band
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 3 times; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +65,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/1191'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d080c_v21_p112.pdf
+  captured: '2026-11-27'

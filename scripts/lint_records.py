@@ -15,7 +15,8 @@ Checks:
                     none, the official directory entry that lists it (the lead
                     author's rule of Nov. 22, 2026; docs/data-model.md)
   archive           every source with a web address has an archived copy once
-                    the grace period after `retrieved` has passed
+                    the grace period after `retrieved` has passed (an item in
+                    the Internet Archive is one already)
   version-dates     each version of a document history has its dates in
                     order: signed or adopted before approved, approved before
                     published, and nothing after it ended (decision record 0018)
@@ -164,6 +165,10 @@ def check_sources(tree, report, changed_sources, today, grace_days):
 
     for key, source in tree.sources.items():
         if source.get("archives") or not source_links(source):
+            continue
+        # An item in the Internet Archive is an archived copy itself, and the Wayback Machine takes no capture of it
+        # (scripts/find_archived_copies.py skips it for the same reason).
+        if all(link.startswith("archive.org/") for link in source_links(source)):
             continue
         retrieved = parse_date(source.get("retrieved"))
         if retrieved is None or (today - retrieved).days <= grace_days:
