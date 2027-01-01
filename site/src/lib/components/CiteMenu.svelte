@@ -189,7 +189,7 @@
 	<div class="cite needs-scripts" {@attach closeWhenLeft(() => open, () => (open = false))} {onkeydown}>
 		<button
 			bind:this={button}
-			class="icon-button cite-button"
+			class="icon-button masthead-button cite-button"
 			type="button"
 			aria-expanded={open}
 			aria-controls="cite-panel"
@@ -197,7 +197,8 @@
 			title="Cite"
 			onclick={toggle}
 		>
-			<Quote size={24} />
+			<Quote size={20} strokeWidth={1.75} />
+			<span class="masthead-button-name" aria-hidden="true">Cite</span>
 		</button>
 		<div class="cite-panel" id="cite-panel" hidden={!open} role="group" aria-label="Cite">
 			<div class="controls">
