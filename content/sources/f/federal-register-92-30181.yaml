@@ -1,0 +1,62 @@
+key: federal-register-92-30181
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: National and Community Service Act, Subtitles B1, B2, and D Programs; Availability of Funds
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 58794-58795
+  author:
+  - literal: Commission on National and Community Service
+  number: FR Doc. 92-30181
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-12-11/pdf/FR-1992-12-11.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 12
+      - 11
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-12-11/pdf/FR-1992-12-11.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-29710
+- federal-register-92-29941
+- federal-register-92-30079
+- federal-register-92-30080
+- federal-register-92-30109
+file:
+  storage_key: federal-register/1992/92-30181.pdf
+  checksum: fa98c01722cbb188b3cdb48292255de742b48f78445beab951664c795bad91c4
+  media_type: application/pdf
+  bytes: 2053347
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- education
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: National and Community Service Act, Subtitles B1, B2, and D Programs; Availability of Funds, 57 Fed. Reg. 58,794 (Dec. 11, 1992). Cut from the day''s issue on GovInfo (FR-1992-12-11, pages 106-107 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-12-11 by script; not compared with the printed page

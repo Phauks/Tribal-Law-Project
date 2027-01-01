@@ -1,0 +1,60 @@
+key: federal-register-92-28601
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Demonstration Program for State Health Departments to Conduct Health Consultations and Public Health Assessment Activities
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 55540-55543
+  author:
+  - literal: U.S. Department of Health and Human Services, Public Health Service, Agency for Toxic Substances and Disease Registry
+  number: FR Doc. 92-28601
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-11-25/pdf/FR-1992-11-25.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 11
+      - 25
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-11-25/pdf/FR-1992-11-25.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-28587
+file:
+  storage_key: federal-register/1992/92-28601.pdf
+  checksum: ef589bd85f02964a2d91317929161749673412a4c254d6ffaff55456659e3e8c
+  media_type: application/pdf
+  bytes: 4409878
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- health
+- appropriations-and-grants
+subjects:
+- environment
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Demonstration Program for State Health Departments to Conduct Health Consultations and Public Health Assessment Activities, 57 Fed. Reg. 55,540 (Nov. 25, 1992). Cut from the day''s issue on GovInfo (FR-1992-11-25, pages 114-117 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-11-25 by script; not compared with the printed page

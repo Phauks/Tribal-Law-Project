@@ -1,0 +1,58 @@
+key: federal-register-55-215
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Billings Area Office Redelegation Order 1, Redelegations of Authority with Respect to Certain Functions
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '20'
+  page: '277'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 55-215
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1955-01-12/pdf/FR-1955-01-12.pdf
+  issued:
+    date-parts:
+    - - 1955
+      - 1
+      - 12
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1955-01-12/pdf/FR-1955-01-12.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1955/55-215.pdf
+  checksum: 2ad73f8aff2eb331e6a30266d539c77dcb3fcbb3883162ab28e21499061922a5
+  media_type: application/pdf
+  bytes: 320914
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- agency-organization
+- courts
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Billings Area Office Redelegation Order 1, Redelegations of Authority with Respect to Certain Functions, 20 Fed. Reg. 277 (Jan. 12, 1955). Cut from the day''s issue on GovInfo (FR-1955-01-12, pages 17-17 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1955-01-12 by script; not compared with the printed page

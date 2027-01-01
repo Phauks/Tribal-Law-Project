@@ -1,0 +1,62 @@
+key: federal-register-76-6556
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Commission Proceedings and Task Force Reports, Congressional Seminar on Urban, Rural and Nonreservation Indians
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '41'
+  page: '12734'
+  author:
+  - literal: American Indian Policy Review Commission
+  number: FR Doc. 76-6556
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
+  issued:
+    date-parts:
+    - - 1976
+      - 3
+      - 26
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1976-03-26/pdf/FR-1976-03-26.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-76-8416
+- federal-register-76-8581
+- federal-register-76-8627
+- federal-register-76-8818
+file:
+  storage_key: federal-register/1976/76-6556.pdf
+  checksum: 6150b45b33b210a331f9716f6cbd4493e39e9a496114037611034fab53be1786
+  media_type: application/pdf
+  bytes: 284438
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- meetings
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Commission Proceedings and Task Force Reports, Congressional Seminar on Urban, Rural and Nonreservation Indians, 41 Fed. Reg. 12,734 (Mar. 26, 1976). Cut from the day''s issue on GovInfo (FR-1976-03-26, pages 110-110 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1976-03-26 by script; not compared with the printed page

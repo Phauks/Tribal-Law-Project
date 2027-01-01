@@ -1,0 +1,65 @@
+key: federal-register-1959-page-7685
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Public Laws Approved by the President, September 1959
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '24'
+  page: '7685'
+  genre: Presidential Document
+  URL: https://www.govinfo.gov/content/pkg/FR-1959-09-23/pdf/FR-1959-09-23.pdf
+  issued:
+    date-parts:
+    - - 1959
+      - 9
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1959-09-23/pdf/FR-1959-09-23.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1959/page-7685.pdf
+  checksum: 5b3b0c5fb4e966181232d7bda46f1944539dc5dd533eb4cc7422464f5a92082c
+  media_type: application/pdf
+  bytes: 1288291
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- catawba-indian-nation
+- agua-caliente-band-of-cahuilla-indians-of-the-agua-caliente-indian-reservation
+- poarch-band-of-creek-indians
+- the-muscogee-nation
+- kiowa-tribe
+- comanche-nation
+topics:
+- judgment-funds
+- land-sales-and-leases
+- allotment
+- tribal-government
+subjects:
+- land
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Public Laws Approved by the President, September 1959, 24 Fed. Reg. 7685 (Sept. 23, 1959). Cut from the day''s issue on GovInfo (FR-1959-09-23, pages 55-59 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1959-09-23 by script; not compared with the printed page

@@ -1,0 +1,62 @@
+key: federal-register-87-16313
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Special Supplemental Food Program for Women, Infants and Children; Funding Formula, 7 CFR Part 246
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '52'
+  page: 27004-27012
+  author:
+  - literal: U.S. Department of Agriculture, Food and Nutrition Service
+  number: FR Doc. 87-16313
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1987-07-17/pdf/FR-1987-07-17.pdf
+  issued:
+    date-parts:
+    - - 1987
+      - 7
+      - 17
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1987-07-17/pdf/FR-1987-07-17.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-87-16104
+- federal-register-87-16235
+- federal-register-87-16248
+file:
+  storage_key: federal-register/1987/87-16313.pdf
+  checksum: e37a5bd4dbb4b20ae68b2f257f3b533baecf9b2ba150d84be67c9edae7f72765
+  media_type: application/pdf
+  bytes: 2602855
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- health
+subjects:
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Special Supplemental Food Program for Women, Infants and Children; Funding Formula, 7 CFR Part 246, 52 Fed. Reg. 27,004 (July 17, 1987). Cut from the day''s issue on GovInfo (FR-1987-07-17, pages 78-86 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1987-07-17 by script; not compared with the printed page

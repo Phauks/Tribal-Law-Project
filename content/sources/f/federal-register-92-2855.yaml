@@ -1,0 +1,60 @@
+key: federal-register-92-2855
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Business Development Center Applications, North Dakota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 4600-4601
+  author:
+  - literal: U.S. Department of Commerce, Minority Business Development Agency
+  number: FR Doc. 92-2855
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-02-06/pdf/FR-1992-02-06.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 2
+      - 6
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-02-06/pdf/FR-1992-02-06.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-2781
+- federal-register-92-2782
+- federal-register-92-2892
+file:
+  storage_key: federal-register/1992/92-2855.pdf
+  checksum: b2c4789df9a7c26a25aa566d8aba7c4206c83b3bda4f3d580deca6317b194a80
+  media_type: application/pdf
+  bytes: 2274841
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- business-and-loans
+- appropriations-and-grants
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Business Development Center Applications, North Dakota, 57 Fed. Reg. 4600 (Feb. 6, 1992). Cut from the day''s issue on GovInfo (FR-1992-02-06, pages 68-69 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-02-06 by script; not compared with the printed page

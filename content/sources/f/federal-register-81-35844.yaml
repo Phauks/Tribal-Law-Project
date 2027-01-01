@@ -2,13 +2,13 @@ key: federal-register-81-35844
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Boeing Engineering and Construction Company Proposed Contract Award
+  title: National Advisory Council on Indian Education; Meeting
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 61308-61310
   author:
-  - literal: U.S. Department of Energy, Office of the Secretary
+  - literal: U.S. Department of Education, National Advisory Council on Indian Education
   number: FR Doc. 81-35844
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-12-16/pdf/FR-1981-12-16.pdf
@@ -39,13 +39,16 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- meetings
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Boeing Engineering and Construction Company Proposed Contract Award, 46 Fed. Reg. 61,308 (Dec. 16, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-16, pages 72-74 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Advisory Council on Indian Education; Meeting, 46 Fed. Reg. 61,308 (Dec. 16, 1981). Cut from the day''s issue on GovInfo (FR-1981-12-16, pages 72-74 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, read twice on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

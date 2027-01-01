@@ -1,0 +1,59 @@
+key: federal-register-73-8833-1973-05-04
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Education for Health Committee, Notice of Public Meeting
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: '11116'
+  author:
+  - literal: U.S. Department of the Interior
+  number: FR Doc. 73-8833
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-05-04/pdf/FR-1973-05-04.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 5
+      - 4
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-05-04/pdf/FR-1973-05-04.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-73-8701
+file:
+  storage_key: federal-register/1973/73-8833-1973-05-04.pdf
+  checksum: 3998c099a516d268371de16619bce9c6b00155fa676bbdddd32e66374b0f671f
+  media_type: application/pdf
+  bytes: 199832
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- meetings
+- education
+- health
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Education for Health Committee, Notice of Public Meeting, 38 Fed. Reg. 11,116 (May 4, 1973). Cut from the day''s issue on GovInfo (FR-1973-05-04, pages 64-64 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-05-04 by script; not compared with the printed page

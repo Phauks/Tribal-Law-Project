@@ -1,0 +1,55 @@
+key: federal-register-77-4598
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Open Hearing Follow-up on Twin Cities Native American Community Study, Minnesota
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '42'
+  page: '9051'
+  author:
+  - literal: U.S. Commission on Civil Rights, Minnesota Advisory Committee
+  number: FR Doc. 77-4598
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1977-02-14/pdf/FR-1977-02-14.pdf
+  issued:
+    date-parts:
+    - - 1977
+      - 2
+      - 14
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1977-02-14/pdf/FR-1977-02-14.pdf
+retrieved: '2027-01-01'
+file:
+  storage_key: federal-register/1977/77-4598.pdf
+  checksum: e2e27b180bbfaee5f739127f0ff6e8410312e51a1043045d658446527a97ac23
+  media_type: application/pdf
+  bytes: 199953
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Open Hearing Follow-up on Twin Cities Native American Community Study, Minnesota, 42 Fed. Reg. 9051 (Feb. 14, 1977). Cut from the day''s issue on GovInfo (FR-1977-02-14, pages 49-49 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1977-02-14 by script; not compared with the printed page

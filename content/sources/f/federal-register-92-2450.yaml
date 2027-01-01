@@ -1,0 +1,60 @@
+key: federal-register-92-2450
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Pine River Indian Irrigation Project, Colorado; Final Notice of 1992 Operation and Maintenance Rates
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: 4139-4142
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 92-2450
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-02-03/pdf/FR-1992-02-03.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 2
+      - 3
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-02-03/pdf/FR-1992-02-03.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-92-2483
+file:
+  storage_key: federal-register/1992/92-2450.pdf
+  checksum: f734634f9177b8de02c503de92bf2c5faa639b465e0202987cdafdd37d9fc35a
+  media_type: application/pdf
+  bytes: 2897633
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+topics:
+- irrigation-charges
+- water-and-irrigation
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Pine River Indian Irrigation Project, Colorado; Final Notice of 1992 Operation and Maintenance Rates, 57 Fed. Reg. 4139 (Feb. 3, 1992). Cut from the day''s issue on GovInfo (FR-1992-02-03, pages 239-242 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-02-03 by script; not compared with the printed page

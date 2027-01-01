@@ -1,0 +1,61 @@
+key: federal-register-93-23294
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Information Collection, State Reclamation Grants, Budget Information and Financial Reporting Form (OSM 49)
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '58'
+  page: 49526-49527
+  author:
+  - literal: U.S. Department of the Interior, Office of Surface Mining Reclamation and Enforcement
+  number: FR Doc. 93-23294
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1993-09-23/pdf/FR-1993-09-23.pdf
+  issued:
+    date-parts:
+    - - 1993
+      - 9
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1993-09-23/pdf/FR-1993-09-23.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-93-23121
+- federal-register-93-23122
+- federal-register-93-23308
+- federal-register-93-23365
+file:
+  storage_key: federal-register/1993/93-23294.pdf
+  checksum: 0ed9fd933bf27bdc71fc58df2da59be818bacd9a76ad32a39fc00296c29ac1f5
+  media_type: application/pdf
+  bytes: 2267252
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- information-collection
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Information Collection, State Reclamation Grants, Budget Information and Financial Reporting Form (OSM 49), 58 Fed. Reg. 49,526 (Sept. 23, 1993). Cut from the day''s issue on GovInfo (FR-1993-09-23, pages 116-117 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1993-09-23 by script; not compared with the printed page

@@ -1,0 +1,65 @@
+key: federal-register-75-10704
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Feed Grain Donations, Northern Cheyenne Reservation in Montana
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: '18014'
+  author:
+  - literal: U.S. Department of Agriculture, Office of the Secretary
+  number: FR Doc. 75-10704
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-04-24/pdf/FR-1975-04-24.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 4
+      - 24
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-04-24/pdf/FR-1975-04-24.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-75-10094
+- federal-register-75-10628-again
+- federal-register-75-10695
+- federal-register-75-10696-1975-04-24
+- federal-register-75-10697
+- federal-register-75-10698
+file:
+  storage_key: federal-register/1975/75-10704.pdf
+  checksum: 8182666a4af328e58765bdfc1d0d7fd3493ed61770844d245a3ddca0bd101286
+  media_type: application/pdf
+  bytes: 381403
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- northern-cheyenne-tribe-of-the-northern-cheyenne-indian-reservation
+topics:
+- appropriations-and-grants
+- grazing
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Feed Grain Donations, Northern Cheyenne Reservation in Montana, 40 Fed. Reg. 18,014 (Apr. 24, 1975). Cut from the day''s issue on GovInfo (FR-1975-04-24, pages 47-48 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-04-24 by script; not compared with the printed page

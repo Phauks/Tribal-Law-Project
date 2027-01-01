@@ -1,0 +1,64 @@
+key: federal-register-75-7214
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Feed Grain Donations, Jicarilla Indian Lands in New Mexico
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '40'
+  page: '12528'
+  author:
+  - literal: U.S. Department of Agriculture, Office of the Secretary
+  number: FR Doc. 75-7214
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1975-03-19/pdf/FR-1975-03-19.pdf
+  issued:
+    date-parts:
+    - - 1975
+      - 3
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1975-03-19/pdf/FR-1975-03-19.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-75-7045
+- federal-register-75-7144
+- federal-register-75-7158
+file:
+  storage_key: federal-register/1975/75-7214.pdf
+  checksum: 20007b787458df1d05190b61b4a0ebc3b50472086acba9a741e75fce7def3d76
+  media_type: application/pdf
+  bytes: 185063
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- jicarilla-apache-nation
+topics:
+- grazing
+- appropriations-and-grants
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Feed Grain Donations, Jicarilla Indian Lands in New Mexico, 40 Fed. Reg. 12,528 (Mar. 19, 1975). Cut from the day''s issue on GovInfo (FR-1975-03-19, pages 70-70 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1975-03-19 by script; not compared with the printed page

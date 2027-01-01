@@ -1,0 +1,61 @@
+key: federal-register-90-17100
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Waiver of Regulations for Sealaska Corporation Land Selections Under the Alaska Native Claims Settlement Act
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '55'
+  page: 29909-29910
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  number: FR Doc. 90-17100
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1990-07-23/pdf/FR-1990-07-23.pdf
+  issued:
+    date-parts:
+    - - 1990
+      - 7
+      - 23
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1990-07-23/pdf/FR-1990-07-23.pdf
+retrieved: '2026-12-14'
+shares_link_with:
+- federal-register-90-17063
+- federal-register-90-17078
+file:
+  storage_key: federal-register/1990/90-17100.pdf
+  checksum: a65d7a79b678ec5cdeaf55e9bfa970d11f5ae20fdf41f0cbfd3d1e8f3d65ecca
+  media_type: application/pdf
+  bytes: 2327638
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- alaska-native-corporations
+- land-withdrawals
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Waiver of Regulations for Sealaska Corporation Land Selections Under the Alaska Native Claims Settlement Act, 55 Fed. Reg. 29,909 (July 23, 1990). Cut from the day''s issue on GovInfo (FR-1990-07-23, pages 85-86 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1990-07-23 by script; not compared with the printed page

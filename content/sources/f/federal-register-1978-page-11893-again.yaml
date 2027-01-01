@@ -1,0 +1,64 @@
+key: federal-register-1978-page-11893-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: 'Meeting Agenda: Claims of Minnesota Chippewa, Delaware and Saginaw Chippewa'
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '43'
+  page: '11893'
+  author:
+  - literal: Indian Claims Commission
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1978-03-22/pdf/FR-1978-03-22.pdf
+  issued:
+    date-parts:
+    - - 1978
+      - 3
+      - 22
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1978-03-22/pdf/FR-1978-03-22.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-78-752
+- federal-register-78-7529
+- federal-register-78-7537
+- federal-register-78-7544
+file:
+  storage_key: federal-register/1978/page-11893-again.pdf
+  checksum: 9316f8042aa83978231edb704a88c0dc5816ccd9906b2272c1b0eb6e58b67f37
+  media_type: application/pdf
+  bytes: 255722
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- minnesota-chippewa-tribe
+- delaware-tribe-of-indians
+- saginaw-chippewa-indian-tribe-of-michigan
+topics:
+- claims
+- meetings
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Meeting Agenda: Claims of Minnesota Chippewa, Delaware and Saginaw Chippewa, 43 Fed. Reg. 11,893 (Mar. 22, 1978). Cut from the day''s issue on GovInfo (FR-1978-03-22, pages 93-93 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1978-03-22 by script; not compared with the printed page

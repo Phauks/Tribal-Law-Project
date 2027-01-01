@@ -1,0 +1,63 @@
+key: federal-register-1980-page-8-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Areas of Critical Environmental Concern; Policy and Procedures Guidelines
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '45'
+  page: 8-57330
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Land Management
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1980-08-27/pdf/FR-1980-08-27.pdf
+  issued:
+    date-parts:
+    - - 1980
+      - 8
+      - 27
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1980-08-27/pdf/FR-1980-08-27.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-1980-page-8
+- federal-register-80-26151
+file:
+  storage_key: federal-register/1980/page-8-again.pdf
+  checksum: c84958dac7f32957c86be68fc9206d31df04c7570ebbdddfa04f71cda9a39b75
+  media_type: application/pdf
+  bytes: 4047733
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- environmental-review
+- historic-preservation
+- hunting-and-wildlife
+- land-withdrawals
+subjects:
+- environment
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Areas of Critical Environmental Concern; Policy and Procedures Guidelines, 45 Fed. Reg. 8 (Aug. 27, 1980). Cut from the day''s issue on GovInfo (FR-1980-08-27, pages 202-216 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1980-08-27 by script; not compared with the printed page

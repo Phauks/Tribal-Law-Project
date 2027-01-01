@@ -1,0 +1,58 @@
+key: federal-register-73-9225
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Acquisition of U.S. Land for Public Airports Under the Airport and Airway Development Act of 1970, 14 C.F.R. Part 154
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '38'
+  page: 12204-12207
+  author:
+  - literal: U.S. Department of Transportation, Federal Aviation Administration
+  number: FR Doc. 73-9225
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1973-05-10/pdf/FR-1973-05-10.pdf
+  issued:
+    date-parts:
+    - - 1973
+      - 5
+      - 10
+  accessed:
+    date-parts:
+    - - 2026
+      - 12
+      - 14
+original_link: https://www.govinfo.gov/content/pkg/FR-1973-05-10/pdf/FR-1973-05-10.pdf
+retrieved: '2026-12-14'
+file:
+  storage_key: federal-register/1973/73-9225.pdf
+  checksum: faddca88afc377dde3fa385bd65415eec9f768efa3d7d9b8cbe7dae139edce60
+  media_type: application/pdf
+  bytes: 804960
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- land-sales-and-leases
+- environmental-review
+subjects:
+- land
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Acquisition of U.S. Land for Public Airports Under the Airport and Airway Development Act of 1970, 14 C.F.R. Part 154, 38 Fed. Reg. 12,204 (May 10, 1973). Cut from the day''s issue on GovInfo (FR-1973-05-10, pages 10-13 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2026-12-14'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1973-05-10 by script; not compared with the printed page

@@ -1,0 +1,63 @@
+key: federal-register-69-7627
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Juvenile Delinquency and Youth Development Programs and Activities, 45 C.F.R. Part 270
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '34'
+  page: 9962-9983
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Social and Rehabilitation Service
+  number: FR Doc. 69-7627
+  genre: Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1969-06-28/pdf/FR-1969-06-28.pdf
+  issued:
+    date-parts:
+    - - 1969
+      - 6
+      - 28
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1969-06-28/pdf/FR-1969-06-28.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-69-6862
+- federal-register-69-7636
+file:
+  storage_key: federal-register/1969/69-7627.pdf
+  checksum: 4452c154208543d1f6817adda371bf6c8c57e34e48060535cc5ac9d818fdd5e4
+  media_type: application/pdf
+  bytes: 4225784
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- appropriations-and-grants
+- child-welfare
+- law-enforcement
+subjects:
+- criminal
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Juvenile Delinquency and Youth Development Programs and Activities, 45 C.F.R. Part 270, 34 Fed. Reg. 9962 (June 28, 1969). Cut from the day''s issue on GovInfo (FR-1969-06-28, pages 6-27 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1969-06-28 by script; not compared with the printed page
