@@ -147,6 +147,7 @@ INNER_CAPITAL = re.compile(r"^(?:Mc|Mac|De|Des|Di|Du|La|Le|Van|Von|Fitz|St|[DOLd
 MARK = re.compile(r"\b(?:his|her)\W{0,3}[xX×+]?\W{0,3}\s*mark\b", re.I)
 # A mark set over two lines: "Pollard, his x" and "mark. [L. S.]".
 MARK_WRAPPED = re.compile(r"[,;)]\s*(?:his|her)(?:\s*[xX×+])?$|^(?:[xX×+]\W{0,2}\s*)?mark\b", re.I)
+LONE_MARK = re.compile(r"\W*" + MARK.pattern + r"\W*(?:(?:l\W{0,3}s|seal)\W*)?", re.I)
 SEAL = re.compile(r"^\W*(?:l\W{0,3}s|seal)\W*$", re.I)
 WITNESSES = re.compile(r"\W*(?:witness|attest|in (?:the )?presence|(?:signed|sealed|executed|done)\b.*\bpresence)", re.I)
 SIGNER_LINE = re.compile(MARK.pattern + r"|\[?\bse?al\b\.?\]?", re.I)
@@ -373,7 +374,23 @@ def in_reading_order(boxes: list, texts: list[str], width: int) -> str:
             part = min(xs) + (max(xs) - min(xs)) * (len(both[1]) + 0.5) / len(text)
             items += [(min(xs), part, min(ys), max(ys), both[1]), (part, max(xs), min(ys), max(ys), both[2])]
             continue
+        both = re.match(rf"((?i:\W*{MARK.pattern}\W*(?:\[\W*(?:l\W{{0,3}}s|seal)\W*\])?))\W*([A-Z][\w.' -]{{4,}},?\W*(?:(?i:{MARK.pattern})\W*)?)$", text)
+        if both:  # the first column's mark and the second column's name, the same way
+            part = min(xs) + (max(xs) - min(xs)) * (len(both[1].rstrip()) + 0.5) / len(text)
+            items += [(min(xs), part, min(ys), max(ys), both[1].strip()), (part, max(xs), min(ys), max(ys), both[2])]
+            continue
         items.append((min(xs), max(xs), min(ys), max(ys), text))
+    items.sort(key=lambda item: (item[2] + item[3]) / 2)
+    # A mark set apart from its name ("John Spybuck,      his x mark.") goes with the name to its left, and so does the number
+    # of the line before it, or the marks would make columns of their own and the page be read across.
+    for mark in [item for item in items if LONE_MARK.fullmatch(item[4])]:
+        line = sorted((item for item in items if item[2] < (mark[2] + mark[3]) / 2 < item[3] and item[0] < mark[0]), reverse=True)
+        parts = line[:1] + [item for item in line[1:2] if re.fullmatch(r"\d{1,4}\W?", item[4])]
+        if parts and not MARK.search(parts[0][4]) and not SEAL.match(parts[0][4]) and mark[0] - parts[0][1] < width / 4:
+            parts = [*reversed(parts), mark]
+            items[items.index(mark)] = (parts[0][0], mark[1], min(part[2] for part in parts), max(part[3] for part in parts),
+                                        " ".join(part[4] for part in parts))
+            items = [item for item in items if item not in parts]
     items.sort(key=lambda item: (item[2] + item[3]) / 2)
 
     def gutters(group: list, least: int = max(2, width // 400)) -> list[float]:
