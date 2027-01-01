@@ -2,7 +2,7 @@ key: federal-register-79-10424
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Receip to fP etition for Fed eral A cknow ledg ment of Ex iste nce as an Indian Tribe
+  title: Receipt of Petition for Federal Acknowledgment of Existence as an Indian Tribe
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
@@ -40,13 +40,15 @@ jurisdictions:
 - level: federal
 tribes:
 - kern-valley-indian-community
+topics:
+- recognition
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Receip to fP etition for Fed eral A cknow ledg ment of Ex iste nce as an Indian Tribe, 44 Fed. Reg. 20,508 (Apr. 5, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-05, pages 122-122 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (bureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Receipt of Petition for Federal Acknowledgment of Existence as an Indian Tribe, 44 Fed. Reg. 20,508 (Apr. 5, 1979). Cut from the day''s issue on GovInfo (FR-1979-04-05, pages 122-122 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

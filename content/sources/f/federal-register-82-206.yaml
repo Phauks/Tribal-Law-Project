@@ -2,13 +2,13 @@ key: federal-register-82-206
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Coal Exploration and Mining Operations; Delineation of Functions and Responsibilities Minerals Management Service Coal Exploration and Mining
+  title: Coal Exploration and Mining Operations; Delineation of Functions and Responsibilities, 30 CFR Part 211
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '47'
   page: 33151-33195
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Minerals Management Service
   number: FR Doc. 82-206
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1982-07-30/pdf/FR-1982-07-30.pdf
@@ -39,13 +39,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- mining
+- land-sales-and-leases
+- agency-organization
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Coal Exploration and Mining Operations; Delineation of Functions and Responsibilities Minerals Management Service Coal Exploration and Mining, 47 Fed. Reg. 33,151 (July 30, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-30, pages 251-295 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Coal Exploration and Mining Operations; Delineation of Functions and Responsibilities, 30 CFR Part 211, 47 Fed. Reg. 33,151 (July 30, 1982). Cut from the day''s issue on GovInfo (FR-1982-07-30, pages 251-295 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-91-26556
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'NOW , TH ER EFO R E, I. GEORGE BUSH , Presid ent o f the United States of Am erica, do hereby proclaim Novem ber 1991 asN ational A m erican Indian Heritage Month. I urge all A m ericans, as w ell as their elected rep resen tativ es at the Fed eral, State, and local levels, to ob serv e this m onth '
+  title: Proclamation Designating November 1991 as National American Indian Heritage Month
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 56146-56147
+  author:
+  - literal: The President
   number: FR Doc. 91-26556
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1991-11-01/pdf/FR-1991-11-01.pdf
@@ -38,13 +40,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: NOW , TH ER EFO R E, I. GEORGE BUSH , Presid ent o f the United States of Am erica, do hereby proclaim Novem ber 1991 asN ational A m erican Indian Heritage Month. I urge all A m ericans, as w ell as their elected rep resen tativ es at the Fed eral, State, and local levels, to ob serv e this m onth , 56 Fed. Reg. 56,146 (Nov. 1, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-01, pages 8-9 of the scan), kept because it is about Indians or tribes (heading: A m erica, do hereby proclaim N ovem ber 1991 a s N ational A m erican Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proclamation Designating November 1991 as National American Indian Heritage Month, 56 Fed. Reg. 56,146 (Nov. 1, 1991). Cut from the day''s issue on GovInfo (FR-1991-11-01, pages 8-9 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

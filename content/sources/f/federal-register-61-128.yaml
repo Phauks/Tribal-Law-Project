@@ -2,7 +2,7 @@ key: federal-register-61-128
 kind: federal-register-notice
 citation:
   type: legislation
-  title: TABLES AND OTHER PRODUCTS Service (Standards, Inspections, SUBCHAPTER P— MINING (INSPECTION, CERTIFICATION AND Marketing Practices), Department PART 171— leasing of tribal STANDARDS)
+  title: Miscellaneous Amendments, 25 C.F.R. Parts 171, 174, 175, 176
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '26'
@@ -39,13 +39,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- cherokee-nation
+- the-chickasaw-nation
+- the-choctaw-nation-of-oklahoma
+- the-muscogee-nation
+- the-seminole-nation-of-oklahoma
+topics:
+- mining
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: TABLES AND OTHER PRODUCTS Service (Standards, Inspections, SUBCHAPTER P— MINING (INSPECTION, CERTIFICATION AND Marketing Practices), Department PART 171— leasing of tribal STANDARDS), 26 Fed. Reg. 163 (Jan. 10, 1961). Cut from the day''s issue on GovInfo (FR-1961-01-10, pages 23-24 of the scan), kept because it is issued by an Indian affairs office or amending 25 C.F.R. (chapteribureauofindianaffairs). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Miscellaneous Amendments, 25 C.F.R. Parts 171, 174, 175, 176, 26 Fed. Reg. 163 (Jan. 10, 1961). Cut from the day''s issue on GovInfo (FR-1961-01-10, pages 23-24 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

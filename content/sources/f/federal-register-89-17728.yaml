@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '54'
   page: 31584-31589
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Reclamation
   number: FR Doc. 89-17728
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1989-07-31/pdf/FR-1989-07-31.pdf
@@ -36,13 +38,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
+- navajo-nation
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- salt-river-pima-maricopa-indian-community-of-the-salt-river-reservation
+- tohono-oodham-nation-of-arizona
+topics:
+- water-and-irrigation
+- irrigation-charges
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Quarterly Status Tabulation of Water Service and Repayment Contract Negotiations, 54 Fed. Reg. 31,584 (July 31, 1989). Cut from the day''s issue on GovInfo (FR-1989-07-31, pages 100-105 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Quarterly Status Tabulation of Water Service and Repayment Contract Negotiations, 54 Fed. Reg. 31,584 (July 31, 1989). Cut from the day''s issue on GovInfo (FR-1989-07-31, pages 100-105 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '49'
   page: 39252-39253
+  author:
+  - literal: U.S. Nuclear Regulatory Commission
   number: FR Doc. 84-26368
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1984-10-04/pdf/FR-1984-10-04.pdf
@@ -40,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Consolidated Edison Co. of New York, Inc. and Power Authority of the State of New York; Environmental Assessment and Finding of No Significant Impact, 49 Fed. Reg. 39,252 (Oct. 4, 1984). Cut from the day''s issue on GovInfo (FR-1984-10-04, pages 106-107 of the scan), kept because it is about Indians or tribes (heading: York, (the licensees), for the Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Consolidated Edison Co. of New York, Inc. and Power Authority of the State of New York; Environmental Assessment and Finding of No Significant Impact, 49 Fed. Reg. 39,252 (Oct. 4, 1984). Cut from the day''s issue on GovInfo (FR-1984-10-04, pages 106-107 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

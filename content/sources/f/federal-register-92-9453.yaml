@@ -2,11 +2,13 @@ key: federal-register-92-9453
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Announcement of Availability of Funds and Requests for Applications Under FY 1992 Demonstration Partnership Program; Notice HUMAN SERVICES
+  title: Announcement of Availability of Funds and Requests for Applications Under FY 1992 Demonstration Partnership Program
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 18234-18264
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Children and Families, Office of Community Services
   number: FR Doc. 92-9453
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1992-04-29/pdf/FR-1992-04-29.pdf
@@ -42,7 +44,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Announcement of Availability of Funds and Requests for Applications Under FY 1992 Demonstration Partnership Program; Notice HUMAN SERVICES, 57 Fed. Reg. 18,234 (Apr. 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-29, pages 164-194 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Announcement of Availability of Funds and Requests for Applications Under FY 1992 Demonstration Partnership Program, 57 Fed. Reg. 18,234 (Apr. 29, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-29, pages 164-194 of the scan), kept because its pages name Indians or tribes, though the document itself names them only in passing. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

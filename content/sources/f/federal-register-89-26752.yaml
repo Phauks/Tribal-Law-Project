@@ -2,11 +2,13 @@ key: federal-register-89-26752
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sec. 4. Gen eral Provision s, (a) Notwithstanding the provisions of any other Executive order, the functions of the President under the Federal Advisory Committee Act, as amended, except that of reporting to the Congress, which are applicable to the Council, shall be performed by the Director of Nat
+  title: Debt Settlement; Community and Business Programs, 7 C.F.R. Part 1956
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '54'
   page: 47508-47510
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 89-26752
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1989-11-15/pdf/FR-1989-11-15.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- business-and-loans
+- land-sales-and-leases
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sec. 4. Gen eral Provision s, (a) Notwithstanding the provisions of any other Executive order, the functions of the President under the Federal Advisory Committee Act, as amended, except that of reporting to the Congress, which are applicable to the Council, shall be performed by the Director of Nat, 54 Fed. Reg. 47,508 (Nov. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-11-15, pages 12-14 of the scan), kept because it is about Indians or tribes (names Indians or tribes 27 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Debt Settlement; Community and Business Programs, 7 C.F.R. Part 1956, 54 Fed. Reg. 47,508 (Nov. 15, 1989). Cut from the day''s issue on GovInfo (FR-1989-11-15, pages 12-14 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

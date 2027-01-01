@@ -2,11 +2,13 @@ key: federal-register-87-17888
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Technical Changes to Performance Funding System
+  title: Technical Changes to Performance Funding System, 24 C.F.R. Parts 905 and 990
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 29357-29361
+  author:
+  - literal: U.S. Department of Housing and Urban Development, Office of the Assistant Secretary for Public and Indian Housing
   number: FR Doc. 87-17888
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1987-08-06/pdf/FR-1987-08-06.pdf
@@ -34,13 +36,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Technical Changes to Performance Funding System, 52 Fed. Reg. 29,357 (Aug. 6, 1987). Cut from the day''s issue on GovInfo (FR-1987-08-06, pages 193-197 of the scan), kept because it is about Indians or tribes (heading: Public and Indian Housing). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Technical Changes to Performance Funding System, 24 C.F.R. Parts 905 and 990, 52 Fed. Reg. 29,357 (Aug. 6, 1987). Cut from the day''s issue on GovInfo (FR-1987-08-06, pages 193-197 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

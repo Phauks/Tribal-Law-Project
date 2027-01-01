@@ -2,11 +2,13 @@ key: federal-register-75-33720
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Settlement Act of December 18, 1971, 85 Stat. 688 (hereinafter referred to as the Section 4 of the Act of May 24, 1928, 45 Act ), it is ordered as follows: [Public Land Order 5552; A-024227] Stat. 729; 49 U.S.C. 214, and by virtue 1. Public Land Order No. 2789 of Ocof the authority vested in the Sec'
+  title: Withdrawal of Lands for Selection by the Natives of Kodiak, Inc., Alaska
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 58144-58145
+  author:
+  - literal: U.S. Department of the Interior
   number: FR Doc. 75-33720
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1975-12-15/pdf/FR-1975-12-15.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-withdrawals
+- alaska-native-corporations
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Settlement Act of December 18, 1971, 85 Stat. 688 (hereinafter referred to as the Section 4 of the Act of May 24, 1928, 45 Act ), it is ordered as follows: [Public Land Order 5552; A-024227] Stat. 729; 49 U.S.C. 214, and by virtue 1. Public Land Order No. 2789 of Ocof the authority vested in the Sec, 40 Fed. Reg. 58,144 (Dec. 15, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-15, pages 28-29 of the scan), kept because it is about Indians or tribes (heading: use of the Federal Aviation Agency (now Partial Revocation of Public Land Orders). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Withdrawal of Lands for Selection by the Natives of Kodiak, Inc., Alaska, 40 Fed. Reg. 58,144 (Dec. 15, 1975). Cut from the day''s issue on GovInfo (FR-1975-12-15, pages 28-29 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

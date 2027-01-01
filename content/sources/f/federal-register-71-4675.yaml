@@ -2,13 +2,13 @@ key: federal-register-71-4675
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'United States. retired member of a uniformed service: used in conjunction with the joint reg­ (a) Wife, regardless of whether or not'
+  title: Medical and Dental Attendance, Uniformed Services Health Benefits Program, 32 CFR Part 577
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '36'
   page: 6709-6732
   author:
-  - literal: U.S. Department of the Army (2) Sections 577.60-577.72 May Be (I) Spouse
+  - literal: U.S. Department of Defense, Department of the Army
   number: FR Doc. 71-4675
   genre: Presidential Document
   URL: https://www.govinfo.gov/content/pkg/FR-1971-04-08/pdf/FR-1971-04-08.pdf
@@ -38,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+subjects:
+- family
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: United States. retired member of a uniformed service: used in conjunction with the joint reg­ (a) Wife, regardless of whether or not, 36 Fed. Reg. 6709 (Apr. 8, 1971). Cut from the day''s issue on GovInfo (FR-1971-04-08, pages 7-30 of the scan), kept because it is about Indians or tribes (names Indians or tribes 22 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Medical and Dental Attendance, Uniformed Services Health Benefits Program, 32 CFR Part 577, 36 Fed. Reg. 6709 (Apr. 8, 1971). Cut from the day''s issue on GovInfo (FR-1971-04-08, pages 7-30 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

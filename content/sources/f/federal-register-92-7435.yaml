@@ -2,11 +2,13 @@ key: federal-register-92-7435
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Centers for Disease Control
+  title: Meeting for Native American Tribal Representatives, Hanford Environmental Dose Reconstruction Project
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 11090-11091
+  author:
+  - literal: U.S. Department of Health and Human Services, Centers for Disease Control
   number: FR Doc. 92-7435
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-04-01/pdf/FR-1992-04-01.pdf
@@ -36,14 +38,25 @@ jurisdictions:
 - level: federal
 tribes:
 - coeur-dalene-tribe
+- confederated-tribes-of-the-colville-reservation
+- kalispel-indian-community-of-the-kalispel-reservation
+- nez-perce-tribe
 - spokane-tribe-of-the-spokane-reservation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- confederated-tribes-and-bands-of-the-yakama-nation
+topics:
+- health
+- meetings
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Centers for Disease Control, 57 Fed. Reg. 11,090 (Apr. 1, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-01, pages 128-129 of the scan), kept because it is about Indians or tribes (heading: NAME: Meeting for Native American). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Meeting for Native American Tribal Representatives, Hanford Environmental Dose Reconstruction Project, 57 Fed. Reg. 11,090 (Apr. 1, 1992). Cut from the day''s issue on GovInfo (FR-1992-04-01, pages 128-129 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

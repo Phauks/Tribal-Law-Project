@@ -2,11 +2,13 @@ key: federal-register-77-2310
 kind: federal-register-notice
 citation:
   type: legislation
-  title: FED ERAL AND FEDERA LLY A SSISTE DPRO GRAMS AND PRO JECTS Evaluation, Review and Coordination PART 30— FINAL REGULATION RELATING
+  title: Final Regulation Relating to the LEAA Implementation of OMB Circular No. A-95 Revised, 28 C.F.R. Part 30
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 5315-5322
+  author:
+  - literal: U.S. Department of Justice, Law Enforcement Assistance Administration
   number: FR Doc. 77-2310
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-01-27/pdf/FR-1977-01-27.pdf
@@ -36,13 +38,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- law-enforcement
+- appropriations-and-grants
+- environmental-review
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: FED ERAL AND FEDERA LLY A SSISTE DPRO GRAMS AND PRO JECTS Evaluation, Review and Coordination PART 30— FINAL REGULATION RELATING, 42 Fed. Reg. 5315 (Jan. 27, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-27, pages 257-264 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Final Regulation Relating to the LEAA Implementation of OMB Circular No. A-95 Revised, 28 C.F.R. Part 30, 42 Fed. Reg. 5315 (Jan. 27, 1977). Cut from the day''s issue on GovInfo (FR-1977-01-27, pages 257-264 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

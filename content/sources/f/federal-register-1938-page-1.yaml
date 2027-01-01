@@ -2,10 +2,12 @@ key: federal-register-1938-page-1
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Supplementary Regulations Relative to Bids of Carriers Subject to the Clayton Antitrust Act for Securities, Supplies, or Other Articles of Commerce
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '3'
+  author:
+  - literal: Interstate Commerce Commission
   URL: https://www.govinfo.gov/content/pkg/FR-1938-02-12/pdf/FR-1938-02-12.pdf
   issued:
     date-parts:
@@ -39,7 +41,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 3 Fed. Reg. (Feb. 12, 1938). Cut from the day''s issue on GovInfo (FR-1938-02-12, pages 1-3 of the scan), kept because it is about Indians or tribes (names Indians or tribes 11 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Supplementary Regulations Relative to Bids of Carriers Subject to the Clayton Antitrust Act for Securities, Supplies, or Other Articles of Commerce, 3 Fed. Reg. (Feb. 12, 1938). Cut from the day''s issue on GovInfo (FR-1938-02-12, pages 1-3 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

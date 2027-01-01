@@ -2,11 +2,13 @@ key: federal-register-93-11469
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections Animal and Plant Health Inspection Service
+  title: 'Runaway and Homeless Youth Program: Fiscal Year (FY) 1993 Final Program Priorities, Availability of Financial Assistance for Fiscal Year 1993 and Request for Applications'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '58'
   page: 29027-29070
+  author:
+  - literal: U.S. Department of Health and Human Services, Administration for Children and Families, Family and Youth Services Bureau
   number: FR Doc. 93-11469
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1993-05-18/pdf/FR-1993-05-18.pdf
@@ -37,13 +39,25 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- tuscarora-nation
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
+- navajo-nation
+- cherokee-nation
+- ute-mountain-ute-tribe
+topics:
+- appropriations-and-grants
+- child-welfare
+- health
+subjects:
+- family
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections Animal and Plant Health Inspection Service, 58 Fed. Reg. 29,027 (May 18, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-18, pages 123-166 of the scan), kept because it is about Indians or tribes (names Indians or tribes 35 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Runaway and Homeless Youth Program: Fiscal Year (FY) 1993 Final Program Priorities, Availability of Financial Assistance for Fiscal Year 1993 and Request for Applications, 58 Fed. Reg. 29,027 (May 18, 1993). Cut from the day''s issue on GovInfo (FR-1993-05-18, pages 123-166 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

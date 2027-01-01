@@ -2,11 +2,13 @@ key: federal-register-88-27574
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Post Employment Conflict of Interest, Final Regulation OFFICE OF PERSONNEL MANAGEMENT Post Employment Conflict of Interest
+  title: Post Employment Conflict of Interest, 5 CFR Part 737
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 48753-48795
+  author:
+  - literal: U.S. Office of Personnel Management
   number: FR Doc. 88-27574
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-12-02/pdf/FR-1988-12-02.pdf
@@ -36,13 +38,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- agency-organization
+- employment
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Post Employment Conflict of Interest, Final Regulation OFFICE OF PERSONNEL MANAGEMENT Post Employment Conflict of Interest, 53 Fed. Reg. 48,753 (Dec. 2, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-02, pages 135-177 of the scan), kept because it is about Indians or tribes (names Indians or tribes 18 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Post Employment Conflict of Interest, 5 CFR Part 737, 53 Fed. Reg. 48,753 (Dec. 2, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-02, pages 135-177 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

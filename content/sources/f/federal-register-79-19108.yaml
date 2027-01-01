@@ -2,11 +2,13 @@ key: federal-register-79-19108
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'Rural Development: Section 601 Energy Impacted Area Development Assistance Program Farmers Home Administration'
+  title: Section 601 Energy Impacted Area Development Assistance Program, 7 CFR Part 1948
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: 35978-35999
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 79-19108
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-06-19/pdf/FR-1979-06-19.pdf
@@ -34,13 +36,21 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- housing
+- mining
+- environmental-review
+subjects:
+- land
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Rural Development: Section 601 Energy Impacted Area Development Assistance Program Farmers Home Administration, 44 Fed. Reg. 35,978 (June 19, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-19, pages 538-559 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Section 601 Energy Impacted Area Development Assistance Program, 7 CFR Part 1948, 44 Fed. Reg. 35,978 (June 19, 1979). Cut from the day''s issue on GovInfo (FR-1979-06-19, pages 538-559 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

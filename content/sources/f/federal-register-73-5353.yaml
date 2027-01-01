@@ -2,11 +2,13 @@ key: federal-register-73-5353
 kind: federal-register-notice
 citation:
   type: legislation
-  title: LOANS TO INDIAN TRIBES AND TRIBAL CORPORATIONS Notice of Proposed Rule Making
+  title: Loans to Indian Tribes and Tribal Corporations, 7 C.F.R. Part 1823
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: 7399-7401
+  author:
+  - literal: U.S. Department of Agriculture, Farmers Home Administration
   number: FR Doc. 73-5353
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1973-03-21/pdf/FR-1973-03-21.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-sales-and-leases
+- business-and-loans
+subjects:
+- land
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: LOANS TO INDIAN TRIBES AND TRIBAL CORPORATIONS Notice of Proposed Rule Making, 38 Fed. Reg. 7399 (Mar. 21, 1973). Cut from the day''s issue on GovInfo (FR-1973-03-21, pages 13-15 of the scan), kept because it is about Indians or tribes (heading: LOANS TO INDIAN TRIBES AND TRIBAL). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Loans to Indian Tribes and Tribal Corporations, 7 C.F.R. Part 1823, 38 Fed. Reg. 7399 (Mar. 21, 1973). Cut from the day''s issue on GovInfo (FR-1973-03-21, pages 13-15 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

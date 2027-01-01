@@ -2,11 +2,13 @@ key: federal-register-77-13797
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 93— FRIDAY, MAY 13, 1977 LABO R Office of the Secretary PUBLIC JOB PROGRAMS UNDER THE
+  title: Public Job Programs under the Comprehensive Employment and Training Act (CETA), 29 C.F.R. Parts 94, 95, 98, and 99
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 24519-24533
+  author:
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 77-13797
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1977-05-13/pdf/FR-1977-05-13.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: 93— FRIDAY, MAY 13, 1977 LABO R Office of the Secretary PUBLIC JOB PROGRAMS UNDER THE, 42 Fed. Reg. 24,519 (May 13, 1977). Cut from the day''s issue on GovInfo (FR-1977-05-13, pages 203-217 of the scan), kept because it is about Indians or tribes (names Indians or tribes 26 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Public Job Programs under the Comprehensive Employment and Training Act (CETA), 29 C.F.R. Parts 94, 95, 98, and 99, 42 Fed. Reg. 24,519 (May 13, 1977). Cut from the day''s issue on GovInfo (FR-1977-05-13, pages 203-217 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

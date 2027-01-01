@@ -2,13 +2,13 @@ key: federal-register-91-13375
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Em ployment and Training Administration Research, Evaluation, and Pilot Demonstration Projects Program; Indian Tribes for Fiscal Year 1991; Notice Employment and Training
+  title: Research, Evaluation, and Pilot Demonstration Projects Program; Indian Tribes for Fiscal Year 1991; Notice
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '56'
   page: 26312-26318
   author:
-  - literal: U.S. Department of Labor
+  - literal: U.S. Department of Labor, Employment and Training Administration
   number: FR Doc. 91-13375
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1991-06-06/pdf/FR-1991-06-06.pdf
@@ -36,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- employment
+- appropriations-and-grants
+- housing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Em ployment and Training Administration Research, Evaluation, and Pilot Demonstration Projects Program; Indian Tribes for Fiscal Year 1991; Notice Employment and Training, 56 Fed. Reg. 26,312 (June 6, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-06, pages 330-336 of the scan), kept because it is about Indians or tribes (heading: Demonstration Projects Program; Indian). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Research, Evaluation, and Pilot Demonstration Projects Program; Indian Tribes for Fiscal Year 1991; Notice, 56 Fed. Reg. 26,312 (June 6, 1991). Cut from the day''s issue on GovInfo (FR-1991-06-06, pages 330-336 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

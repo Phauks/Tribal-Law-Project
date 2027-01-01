@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 import sys
 from collections import defaultdict
@@ -104,6 +105,17 @@ def write_file(rows: Sequence[dict], fieldnames: Sequence[str], path: Path) -> N
         writer = csv.DictWriter(handle, fieldnames=list(fieldnames), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def carry_holds(moved: dict[str, str]) -> int:
+    """Give each text that has moved to a new key what research/capture-index-overrides.json says of its old one, such as a
+    hold for privacy, which is found by key. The old key keeps its own, since its file stays in the bucket."""
+    path = REPO / "research" / "capture-index-overrides.json"
+    overrides = json.loads(path.read_text(encoding="utf-8"))
+    carried = {new: overrides[old] for old, new in moved.items() if old in overrides and new not in overrides}
+    if carried:
+        path.write_text(json.dumps({**overrides, **carried}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return len(carried)
 
 
 def write_rows(rows: Iterable[dict], fieldnames: Sequence[str] = FIELDS, path: Path = INDEX) -> list[dict]:

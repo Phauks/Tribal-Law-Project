@@ -2,11 +2,13 @@ key: federal-register-87-23218
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Corrections
+  title: List of Designated Primary Care Health Manpower Shortage Areas (HMSAs); List of Withdrawals From Primary Care HMSA Designation
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '52'
   page: 43965-44052
+  author:
+  - literal: U.S. Department of Health and Human Services, Health Resources and Services Administration
   number: FR Doc. 87-23218
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1987-11-17/pdf/FR-1987-11-17.pdf
@@ -34,13 +36,29 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- gila-river-indian-community-of-the-gila-river-indian-reservation
+- hopi-tribe-of-arizona
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- soboba-band-of-luiseno-indians
+- navajo-nation
+- ho-chunk-nation-of-wisconsin
+- winnebago-tribe-of-nebraska
+- assiniboine-and-sioux-tribes-of-the-fort-peck-indian-reservation
+- cow-creek-band-of-umpqua-tribe-of-indians
+- burns-paiute-tribe
+- confederated-tribes-of-siletz-indians-of-oregon
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- tuscarora-nation
+topics:
+- health
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Corrections, 52 Fed. Reg. 43,965 (Nov. 17, 1987). Cut from the day''s issue on GovInfo (FR-1987-11-17, pages 129-192 of the scan), kept because it is about Indians or tribes (names Indians or tribes 55 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: List of Designated Primary Care Health Manpower Shortage Areas (HMSAs); List of Withdrawals From Primary Care HMSA Designation, 52 Fed. Reg. 43,965 (Nov. 17, 1987). Cut from the day''s issue on GovInfo (FR-1987-11-17, pages 129-192 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 31, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

@@ -2,11 +2,13 @@ key: federal-register-88-28580
 kind: federal-register-notice
 citation:
   type: legislation
-  title: the needy members of the Lake Traverse Sioux Reservation in South Dakota has been materially increased and become acute because of .severe and prolonged drought, thereby creating a serious
+  title: Feed Grain Donations for the Lake Traverse Indian Reservation in South Dakota
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 50053-50054
+  author:
+  - literal: U.S. Department of Agriculture, Agricultural Stabilization and Conservation Service
   number: FR Doc. 88-28580
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1988-12-13/pdf/FR-1988-12-13.pdf
@@ -34,13 +36,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+topics:
+- grazing
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: the needy members of the Lake Traverse Sioux Reservation in South Dakota has been materially increased and become acute because of .severe and prolonged drought, thereby creating a serious, 53 Fed. Reg. 50,053 (Dec. 13, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-13, pages 93-94 of the scan), kept because it is about Indians or tribes (heading: designated for Indian use and is utilized). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Feed Grain Donations for the Lake Traverse Indian Reservation in South Dakota, 53 Fed. Reg. 50,053 (Dec. 13, 1988). Cut from the day''s issue on GovInfo (FR-1988-12-13, pages 93-94 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

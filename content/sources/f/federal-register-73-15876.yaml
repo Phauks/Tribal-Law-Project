@@ -2,11 +2,13 @@ key: federal-register-73-15876
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Report of Secretary of Commerce N o. 147— Pt. i n ----- 1 National Oceanic and Atmospheric Administration MARINE MAMMAL PROTECTION ACT
+  title: Administration of the Marine Mammal Protection Act of 1972, Report of the Secretary of Commerce
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '38'
   page: 20562-20601
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
   number: FR Doc. 73-15876
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1973-08-01/pdf/FR-1973-08-01.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
+- fisheries
+subjects:
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Report of Secretary of Commerce N o. 147— Pt. i n ----- 1 National Oceanic and Atmospheric Administration MARINE MAMMAL PROTECTION ACT, 38 Fed. Reg. 20,562 (Aug. 1, 1973). Cut from the day''s issue on GovInfo (FR-1973-08-01, pages 110-149 of the scan), kept because it is about Indians or tribes (names Indians or tribes 17 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Administration of the Marine Mammal Protection Act of 1972, Report of the Secretary of Commerce, 38 Fed. Reg. 20,562 (Aug. 1, 1973). Cut from the day''s issue on GovInfo (FR-1973-08-01, pages 110-149 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

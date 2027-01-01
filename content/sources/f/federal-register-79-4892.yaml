@@ -2,13 +2,13 @@ key: federal-register-79-4892
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmospheric Administration WHALING Taking o f Bowhead Whales by Indians, Aleuts, or Eskimos for Subsistence Purposes; Correction
+  title: Taking of Bowhead Whales by Indians, Aleuts, or Eskimos for Subsistence Purposes; Correction, 50 C.F.R. Part 230
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '44'
   page: '9608'
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
   number: FR Doc. 79-4892
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1979-02-14/pdf/FR-1979-02-14.pdf
@@ -38,13 +38,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- hunting-and-wildlife
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration WHALING Taking o f Bowhead Whales by Indians, Aleuts, or Eskimos for Subsistence Purposes; Correction, 44 Fed. Reg. 9608 (Feb. 14, 1979). Cut from the day''s issue on GovInfo (FR-1979-02-14, pages 34-34 of the scan), kept because it is about Indians or tribes (heading: Taking o f Bowhead Whales by Indians, Aleuts,). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Taking of Bowhead Whales by Indians, Aleuts, or Eskimos for Subsistence Purposes; Correction, 50 C.F.R. Part 230, 44 Fed. Reg. 9608 (Feb. 14, 1979). Cut from the day''s issue on GovInfo (FR-1979-02-14, pages 34-34 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

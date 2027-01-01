@@ -2,13 +2,13 @@ key: federal-register-75-7986-again
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Hunting and Fishing Ordinance, Colville Reservation, Washington
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 13531-13534
   author:
-  - literal: U.S. Department of the Treasury
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
   number: FR Doc. 75-7986
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1975-03-27/pdf/FR-1975-03-27.pdf
@@ -38,13 +38,20 @@ jurisdictions:
 - level: federal
 tribes:
 - confederated-tribes-of-the-colville-reservation
+topics:
+- hunting-and-wildlife
+- fisheries
+subjects:
+- jurisdiction
+- criminal
+- tribal-courts
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 40 Fed. Reg. 13,531 (Mar. 27, 1975). Cut from the day''s issue on GovInfo (FR-1975-03-27, pages 65-68 of the scan), kept because it is about Indians or tribes (names Indians or tribes 60 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Hunting and Fishing Ordinance, Colville Reservation, Washington, 40 Fed. Reg. 13,531 (Mar. 27, 1975). Cut from the day''s issue on GovInfo (FR-1975-03-27, pages 65-68 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

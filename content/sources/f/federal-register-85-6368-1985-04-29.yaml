@@ -2,13 +2,13 @@ key: federal-register-85-6368-1985-04-29
 kind: federal-register-notice
 citation:
   type: legislation
-  title: 'SPECIAL RULES APPLICABLE TO PUBLIC LAND HEARINGS AND APPEALS Priority: Undetermined Legal Authority: 43 U SC 1201; 43 USC'
+  title: Office of Hearings and Appeals Regulatory Agenda Entries, Including Indian Affairs Rules
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '50'
   page: 17342-17344
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Office of Hearings and Appeals
   number: FR Doc. 85-6368
   URL: https://www.govinfo.gov/content/pkg/FR-1985-04-29/pdf/FR-1985-04-29.pdf
   issued:
@@ -41,13 +41,19 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- allotment
+- courts
+subjects:
+- land
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: SPECIAL RULES APPLICABLE TO PUBLIC LAND HEARINGS AND APPEALS Priority: Undetermined Legal Authority: 43 U SC 1201; 43 USC, 50 Fed. Reg. 17,342 (Apr. 29, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-29, pages 370-372 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Office of Hearings and Appeals Regulatory Agenda Entries, Including Indian Affairs Rules, 50 Fed. Reg. 17,342 (Apr. 29, 1985). Cut from the day''s issue on GovInfo (FR-1985-04-29, pages 370-372 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

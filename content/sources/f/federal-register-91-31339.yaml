@@ -2,13 +2,13 @@ key: federal-register-91-31339
 kind: federal-register-notice
 citation:
   type: legislation
-  title: National Oceanic and Atmospheric Administration Pacific Halibut Fisheries
+  title: Pacific Halibut Fisheries; Proposed 1992 Catch Sharing Plan in Area 2A, 50 CFR Part 301
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 390-393
   author:
-  - literal: U.S. Department of Commerce
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Marine Fisheries Service
   number: FR Doc. 91-31339
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1992-01-06/pdf/FR-1992-01-06.pdf
@@ -40,13 +40,17 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- fisheries
+subjects:
+- treaties
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: National Oceanic and Atmospheric Administration Pacific Halibut Fisheries, 57 Fed. Reg. 390 (Jan. 6, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-06, pages 72-75 of the scan), kept because it is about Indians or tribes (names Indians or tribes 62 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Pacific Halibut Fisheries; Proposed 1992 Catch Sharing Plan in Area 2A, 50 CFR Part 301, 57 Fed. Reg. 390 (Jan. 6, 1992). Cut from the day''s issue on GovInfo (FR-1992-01-06, pages 72-75 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

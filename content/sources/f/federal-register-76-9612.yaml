@@ -2,11 +2,13 @@ key: federal-register-76-9612
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: 'Proposed Regulations: Bilingual Education, 45 C.F.R. Part 123'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 14983-14996
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of Education
   number: FR Doc. 76-9612
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-04-08/pdf/FR-1976-04-08.pdf
@@ -34,13 +36,18 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- education
+- appropriations-and-grants
+subjects:
+- culture
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 41 Fed. Reg. 14,983 (Apr. 8, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-08, pages 135-148 of the scan), kept because it is about Indians or tribes (names Indians or tribes 10 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Proposed Regulations: Bilingual Education, 45 C.F.R. Part 123, 41 Fed. Reg. 14,983 (Apr. 8, 1976). Cut from the day''s issue on GovInfo (FR-1976-04-08, pages 135-148 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

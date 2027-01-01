@@ -2,13 +2,13 @@ key: federal-register-92-17336
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Onshore Oil and Gas Operations; Federal and Indian Oil and Gas Leases; Onshore Oil and Gas Order No. 1, Approval of Operations
+  title: Onshore Oil and Gas Order No. 1, Approval of Operations, 43 C.F.R. Part 3160
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '57'
   page: 32755-32768
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Bureau of Land Management
   number: FR Doc. 92-17336
   genre: Proposed Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1992-07-23/pdf/FR-1992-07-23.pdf
@@ -40,13 +40,20 @@ jurisdictions:
 - level: federal
 tribes:
 - the-osage-nation
+topics:
+- oil-and-gas
+- environmental-review
+subjects:
+- land
+- environment
+- trust
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Onshore Oil and Gas Operations; Federal and Indian Oil and Gas Leases; Onshore Oil and Gas Order No. 1, Approval of Operations, 57 Fed. Reg. 32,755 (July 23, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-23, pages 79-92 of the scan), kept because it is about Indians or tribes (heading: Federal and Indian Oil and Gas Leases;). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Onshore Oil and Gas Order No. 1, Approval of Operations, 43 C.F.R. Part 3160, 57 Fed. Reg. 32,755 (July 23, 1992). Cut from the day''s issue on GovInfo (FR-1992-07-23, pages 79-92 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

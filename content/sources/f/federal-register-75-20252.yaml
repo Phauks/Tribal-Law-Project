@@ -2,11 +2,13 @@ key: federal-register-75-20252
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PART 922— APRICOTS GROWN IN DESIG­ PART 947— IRISH POTATOES GROWN IN NATED COUNTIES IN WASHINGTON MODOC AND SISKIYOU COUNTIES IN CALIFORNIA AND IN ALL COUNTIES IN Expenses and Rate of Assessment for the OREGON EXCEPT MALHEUR COUNTY 1975-76 Fiscal Period
+  title: Designation of Modified Certified Brucellosis Areas, Specifically Approved Stockyards and Slaughtering Establishments, 9 C.F.R. Part 78
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '40'
   page: 32730-32734
+  author:
+  - literal: U.S. Department of Agriculture, Animal and Plant Health Inspection Service
   number: FR Doc. 75-20252
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1975-08-04/pdf/FR-1975-08-04.pdf
@@ -34,13 +36,26 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- pueblo-of-acoma
+- pueblo-of-laguna
+- pueblo-of-cochiti
+- pueblo-of-jemez
+- jicarilla-apache-nation
+- mescalero-apache-tribe-of-the-mescalero-reservation
+- navajo-nation
+- zuni-tribe-of-the-zuni-reservation
+- southern-ute-indian-tribe-of-the-southern-ute-reservation
+- ute-mountain-ute-tribe
+- pueblo-of-isleta
+- crow-creek-sioux-tribe-of-the-crow-creek-reservation
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PART 922— APRICOTS GROWN IN DESIG­ PART 947— IRISH POTATOES GROWN IN NATED COUNTIES IN WASHINGTON MODOC AND SISKIYOU COUNTIES IN CALIFORNIA AND IN ALL COUNTIES IN Expenses and Rate of Assessment for the OREGON EXCEPT MALHEUR COUNTY 1975-76 Fiscal Period, 40 Fed. Reg. 32,730 (Aug. 4, 1975). Cut from the day''s issue on GovInfo (FR-1975-08-04, pages 12-16 of the scan), kept because it is about Indians or tribes (names Indians or tribes 13 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Designation of Modified Certified Brucellosis Areas, Specifically Approved Stockyards and Slaughtering Establishments, 9 C.F.R. Part 78, 40 Fed. Reg. 32,730 (Aug. 4, 1975). Cut from the day''s issue on GovInfo (FR-1975-08-04, pages 12-16 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

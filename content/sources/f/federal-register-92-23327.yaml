@@ -7,6 +7,8 @@ citation:
   container-title-short: Fed. Reg.
   volume: '57'
   page: 44377-44379
+  author:
+  - literal: U.S. Environmental Protection Agency, Region 5
   number: FR Doc. 92-23327
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1992-09-25/pdf/FR-1992-09-25.pdf
@@ -40,7 +42,7 @@ access:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Wisconsin: Partial Program Adequacy Determination of State Municipal Solid Waste Permit Program, 57 Fed. Reg. 44,377 (Sept. 25, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-25, pages 83-85 of the scan), kept because it is about Indians or tribes (names Indians or tribes 34 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Wisconsin: Partial Program Adequacy Determination of State Municipal Solid Waste Permit Program, 57 Fed. Reg. 44,377 (Sept. 25, 1992). Cut from the day''s issue on GovInfo (FR-1992-09-25, pages 83-85 of the scan), kept because its pages name Indians or tribes. Title and author read from the whole document by Claude Haiku 5.5 on Dec. 24, 2026; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
