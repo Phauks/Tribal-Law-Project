@@ -326,7 +326,7 @@ describe('the names a nation page says it was formerly listed as', () => {
 	});
 
 	it('leaves out former names no federal list printed', () => {
-		const others = nations().filter((nation) => nation.names.former?.length && nation.names.former.every((fact) => !fact.source.startsWith('bia-recognized-entities-')));
+		const others = nations().filter((nation) => nation.names.former?.length && nation.names.former.every((fact) => !fact.source?.startsWith('bia-recognized-entities-')));
 		expect(others.length).toBeGreaterThan(0);
 		for (const nation of others) expect(shown(nation.id)).toEqual([]);
 	});
