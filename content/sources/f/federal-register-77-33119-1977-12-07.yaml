@@ -53,3 +53,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1977-12-07 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20260311224553/https://www.govinfo.gov/content/pkg/FR-1977-12-07/pdf/FR-1977-12-07.pdf
+  captured: '2026-03-11'
