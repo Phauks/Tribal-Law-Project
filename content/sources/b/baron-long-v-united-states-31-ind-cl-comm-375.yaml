@@ -34,9 +34,15 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- san-pasqual-band-of-diegueno-mission-indians-of-california
 nations_in_case:
-  checked: '2026-11-26'
-  named: []
+  checked: '2026-12-24'
+  named:
+  - nation: san-pasqual-band-of-diegueno-mission-indians-of-california
+    named_as: San Pasqual Band
+    role: subject
+    note: Matched by the script from the whole opinion, which names it 3 times; not yet checked.
 topics:
 - indian-claims
 access:
@@ -54,3 +60,7 @@ review:
   - check: listing
     result: missing
     detail: 'Only the library''s catalog entry was read: https://cdm17279.contentdm.oclc.org/digital/collection/p17279coll10/id/1069'
+archives:
+- service: project-r2
+  link: https://triballawproject.org/copies/indian-claims-commission/oksd_icc_d080a_v31_p375.pdf
+  captured: '2026-11-27'

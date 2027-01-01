@@ -742,6 +742,20 @@ nearby_state_courts:
   verification: title-only
   locator: District Courts by county or district
   note: Elko County holds 50% of the land of Duck Valley Reservation (Census GEOID 0965), from the Census Bureau's 2020 area-to-county relationship file (census-2020-tribal-area-to-county-relationship-file). The court is the state's trial court of general jurisdiction for the county; the state page lists those courts, and a district court may sit for several counties.
+treaties:
+- title: Treaty with the Western Shoshoni, 1863
+  signed: '1863-10-01'
+  statutes_at_large: 18 Stat. 689
+  kappler:
+    volume: 2
+    page: 851
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-western-shoshoni-1863-0851
+  signatory: Western Bands of the Shoshonee Nation of Indians
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: low
+  verification: inferred
+  locator: p. 851 (Treaty with the Western Shoshoni, 1863; Kappler header "Oct. 1, 1863. | 18 Stats., 689. | Ratified June 26, 1866. | Proclaimed Oct. 21, 1869.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. The land described in Art. 5 covers most of central and northeastern Nevada. The nations listed are today's Western Shoshone nations of that country; many Western Shoshone also settled at Duck Valley. This rests on general knowledge; the text names no bands. No person has checked the match.
 land_establishment:
 - land_area: Duck Valley Reserve, Idaho and Nevada
   method: executive-order

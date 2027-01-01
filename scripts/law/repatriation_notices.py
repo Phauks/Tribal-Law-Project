@@ -25,6 +25,11 @@ the columns come out of order and the cut does not hold the notice's title,
 only the title and abstract are matched. (federalregister.gov's own text
 pages turn scripts away, so the PDF is read instead.)
 
+A PDF's columns can still mix, splitting a nation's name or letting a
+neighboring notice's nations in, so since Jan. 1, 2027 the nations come from
+GovInfo's text edition of the issue (content/pkg/FR-<date>/html/<number>.htm),
+which holds the one notice in a single column ("text", then "nations").
+
 This reuses scripts/law/federal_register_documents.py for the record's
 shape, keys (federal-register-<document number>) and the check for notices
 that already have a record. The nations are matched by name
@@ -36,17 +41,24 @@ Steps:
   file     Store each new PDF in the bucket and add it to the capture index.
   records  Write content/sources/f/federal-register-<number>.yaml for each
            notice without a record.
+  text     Download each recorded notice's text from GovInfo's text edition.
+  nations  Match the nations again in that text and correct the records.
+           A record with no archived copy is left as it is and listed in
+           --work/waiting.txt (scripts/lint_records.py refuses the change).
 
 Usage:
   python3 scripts/law/repatriation_notices.py fetch --work DIR
   python3 scripts/law/repatriation_notices.py file --work DIR
   python3 scripts/law/repatriation_notices.py records --work DIR
+  python3 scripts/law/repatriation_notices.py text --work DIR
+  python3 scripts/law/repatriation_notices.py nations --work DIR
 """
 from __future__ import annotations
 
 import argparse
 import concurrent.futures
 import datetime as dt
+import html
 import json
 import re
 import subprocess
@@ -229,13 +241,87 @@ def records(args) -> None:
     print(f"wrote {written} records; {kept} notices already had a record")
 
 
+def recorded() -> list[tuple[Path, str]]:
+    """Every record this script wrote, with its text."""
+    found = ((path, path.read_text(encoding="utf-8")) for path in sorted((register.SOURCES / "f").glob("federal-register-*.yaml")))
+    return [(path, text) for path, text in found if f"- {SESSION}\n" in text]
+
+
+def text(args) -> None:
+    """GovInfo's text edition of each recorded notice, saved as --work/html/<record key>."""
+    folder = Path(args.work) / "html"
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def download(item: tuple[Path, str]) -> str | None:
+        path, record = item
+        target = folder / path.stem
+        if target.exists():
+            return None
+        number = re.search(r"^  number: '?FR Doc\. ([^'\n]+)", record, re.M)[1]
+        year, month, day = (int(part) for part in re.search(r"^  issued:\n    date-parts:\n    - - (\d+)\n      - (\d+)\n      - (\d+)", record, re.M).groups())
+        address = f"https://www.govinfo.gov/content/pkg/FR-{year}-{month:02d}-{day:02d}/html/{number}.htm"
+        done = subprocess.run(["curl", "-sSf", "-m", "60", "--retry", "3", "-o", str(target), address], capture_output=True, text=True, check=False)
+        return None if done.returncode == 0 else f"{path.stem}: {done.stderr.strip()}"
+
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        problems = [problem for problem in pool.map(download, recorded()) if problem]
+    print(f"{len(problems)} notices not downloaded", *problems, sep="\n")
+
+
+def one_column(page: str) -> str:
+    """The words of a text-edition page, without its tags, page marks and line breaks."""
+    words = html.unescape(re.sub(r"<[^>]+>", "", page))
+    words = re.sub(r"\s+", " ", re.sub(r"-\n\s*(?=[a-z])", "-", words))
+    words = re.sub(r"\s*\[\[Page \d+\]\]\s*", " ", words)
+    return re.sub(r"(?<=[a-z])- (?=[A-Z])", "-", words)  # "Alabama- Coushatta", broken at a line's end
+
+
+NAMES: dict = {}
+
+
+def nations_named(path: str) -> list[str]:
+    from nation_names import NationNames  # noqa: E402
+
+    if "names" not in NAMES:  # once in each process
+        NAMES["names"] = NationNames()
+    return NAMES["names"].find(one_column(Path(path).read_text(encoding="utf-8", errors="replace")))
+
+
+def nations(args) -> None:
+    """Match the nations again in the text edition and correct each record's list."""
+    work = Path(args.work)
+    items = [(path, record) for path, record in recorded() if (work / "html" / path.stem).exists()]
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        matches = list(pool.map(nations_named, [str(work / "html" / path.stem) for path, _ in items], chunksize=25))
+    changed = added = removed = 0
+    waiting = []
+    for (path, record), named in zip(items, matches):
+        block = re.search(r"^tribes:\n((?:- .*\n)+)", record, re.M)
+        before = [line[2:] for line in block[1].splitlines()] if block else []
+        if set(before) == set(named):
+            continue
+        if not re.search(r"^archives:\n- ", record, re.M):
+            waiting.append(path.stem)
+            continue
+        kept = [nation for nation in before if nation in named]
+        after = kept + [nation for nation in named if nation not in kept]
+        listed = "tribes:\n" + "".join(f"- {nation}\n" for nation in after) if after else ""
+        new = record[:block.start()] + listed + record[block.end():] if block else re.sub(r"^topics:\n", lambda match: listed + match[0], record, count=1, flags=re.M)
+        new = re.sub(r"nations matched by name in the (?:title and abstract|notice''s text \(its GovInfo PDF\))", "nations matched by name in the notice''s text (GovInfo''s text edition)", new)
+        new = re.sub(r"(\nreview:\n(?:  .*\n)*?  date: )'[^']*'", rf"\g<1>'{dt.date.today().isoformat()}'", new, count=1)
+        path.write_text(new, encoding="utf-8")
+        changed, added, removed = changed + 1, added + len(set(named) - set(before)), removed + len(set(before) - set(named))
+    (work / "waiting.txt").write_text("".join(f"{key}\n" for key in waiting), encoding="utf-8")
+    print(f"{len(items)} notices read; {changed} records corrected: {added} nations added, {removed} taken off; {len(waiting)} wait for an archived copy")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("fetch", "file", "records"):
+    for name in ("fetch", "file", "records", "text", "nations"):
         sub.add_parser(name).add_argument("--work", required=True)
     args = parser.parse_args()
-    {"fetch": fetch, "file": file, "records": records}[args.command](args)
+    {"fetch": fetch, "file": file, "records": records, "text": text, "nations": nations}[args.command](args)
 
 
 if __name__ == "__main__":

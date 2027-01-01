@@ -33,3 +33,25 @@ This review also made changes, which reviews here usually leave for a later pull
 - The missing pages of about 35 treaties and agreements, listed in the readings.
 - Nothing was sampled among executive orders, regulations, gaming compacts, hearings, Interior decisions, opinions of the Attorney General, the Solicitor's opinions, stories, or most biographies.
 - The other findings on Supreme Court records, such as Justices who took no part, are listed in the readings and not yet applied.
+
+## Update, Jan. 1, 2027
+
+Since the first part, readings reached every treaty and agreement (696) and the nations named in lower court cases (6,568 records changed), gaming compacts (1,167), Interior decisions and executive orders (pull requests #887, #890, #896 and #903). On Jan. 1, one reader, Claude Haiku, read small random samples of five collections that had none, each document whole. Every mistake it reported was checked against the source before anything changed.
+
+| Collection | Read | Records with a real mistake | What was wrong, and what was done |
+| --- | --- | --- | --- |
+| Repatriation notices (6,936) | 24 | 3 | Each left out a nation the notice names. The notices' PDFs print in three columns, and the text taken from them split names and mixed in neighboring notices. All 6,936 were matched again in GovInfo's text edition, which holds one notice in one column: 2,145 records were corrected, with 3,342 nations added and 723 that the notice does not name taken off. |
+| Biographies, mostly treaty signers (1,731) | 20 | 2 | A Lummi signer of the Treaty of Point Elliott was listed for the Suquamish. All 34 signers of that treaty with a page were, whatever tribe it prints beside the name (12 Stat. 930-932); each now has its own. A Cherokee chief's 1816 signature was dated Sept. 14; it stands on the council's ratification of Oct. 4 (7 Stat. 149). Five others were the same. |
+| Stories | 10 | 0 | |
+| State and federal regulations (6,452) | 13 | 1 | An Iowa rule's notes printed "{date}" where a date belonged. All 99 Iowa rules did; the phrase is gone. Two more state pages gave no readable text and were not counted. |
+| Hearings (1,042) | 5 | 5 | None listed the nations that testified, and only 68 of all 1,042 listed any. `scripts/law/hearing_witness_nations.py` now reads each hearing's table of contents, which names its witnesses and statements: 692 records gained 2,263 nations. Two of the five also list a bill that the hearing only mentions; not fixed. |
+
+The samples are small, so the rates are rough: 3 mistakes in 24 fits a true rate anywhere from about 3% to 32% (an exact 95% interval). Hearings longer than 260,000 characters were left out of the draw, so the longest hearings are untested. "Oneida Nation of New York" had been matched to the Oneida Nation in Wisconsin; `research/repatriation/names-in-notices.csv` now holds about 100 earlier and misprinted names, each with a notice that shows it.
+
+Still open:
+
+- A nation only talked about in a hearing, and not in its table of contents, is not listed.
+- The stored page for solicitor opinion M-33615 runs on into later opinions.
+- A Florida rule's title differs between the state's rule page and the chapter file it was read from (62-602.360).
+
+The 275 corrected records held back from pull request #903 (259 Indian Claims Commission opinions, 15 executive orders and proclamations and one letter), and 252 of the notices, had no archived copy, which the record check asks for first. For 50 opinions the Wayback Machine holds a 2006 capture of the library's earlier address that is the same file, byte for byte. For the rest the archive listed is this site's own public copy, after `scripts/captures/list_own_copies.py` downloaded it and found the SHA-256 the record gives. Ten records link to items in the Internet Archive, which the record check now counts as archived.

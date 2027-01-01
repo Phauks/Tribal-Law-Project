@@ -781,6 +781,20 @@ court_practice:
   verification: read-in-full
   locator: Court Forms section
   note: 'The source reads: “A fee schedule is available from the Court Clerks”.'
+treaties:
+- title: Treaty with the Comanche, etc., 1835
+  signed: '1835-08-24'
+  statutes_at_large: 7 Stat. 474
+  kappler:
+    volume: 2
+    page: 435
+    link: https://treaties.okstate.edu/treaties/treaty-with-the-comanche-etc-1835-0435
+  signatory: Cherokee nation
+  source: kappler-indian-affairs-laws-and-treaties-vol-2-1904
+  confidence: medium
+  verification: inferred
+  locator: p. 435 (Treaty with the Comanche, etc., 1835; Kappler header "Aug. 24, 1835. | 7 Stat., 474. | Proclamation, May 19, 1836.")
+  note: An AI reader who read the whole treaty on Dec. 23, 2026 matched this party to the nation, and the successor list of the Oklahoma State University Tribal Treaties Database names the nation. The database no longer displays the list while it reviews it. Signed by Dutch and David Melton, of the Cherokee west of the Mississippi. No person has checked the match.
 review:
   status: drafted-from-public-sources
   last_verified: '2026-11-21'

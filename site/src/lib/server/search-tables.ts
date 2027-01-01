@@ -167,9 +167,10 @@ export async function fillSearchTables(database: D1Database, key: string, entrie
 			return written;
 		};
 		for (const part of rowParts(listed, records)) {
+			// A batch goes out before the part that would take it past the limit, so none is larger than batchBytes.
+			if (batch.length > 0 && bytes + part.rows.length > batchBytes && !(await send())) return 'busy';
 			batch.push({ statement: insertRows(database, part.table, part.rows, token), count: part.count });
 			bytes += part.rows.length;
-			if (bytes >= batchBytes && !(await send())) return 'busy';
 		}
 		if (batch.length > 0 && !(await send())) return 'busy';
 		step = 'setting the key';
