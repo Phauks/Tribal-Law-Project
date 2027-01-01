@@ -26,6 +26,7 @@ queries:
 - Whether the 1938 printing of Benjamin Franklin's Indian treaties had its copyright renewed
 - What records of its consultations with Native nations the Interior Department publishes
 - Which federal rules nations commented on, as Regulations.gov lists them
+- Which congressional hearings, reports and prints on Indian affairs from before 1995 the Internet Archive holds and GovInfo and the Serial Set do not
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -53,3 +54,12 @@ Thread "Find more materials to collect". The download lists are under `research/
 ## Comments on federal rules
 
 `scripts/law/rule_comment_listing.py` lists 181 dockets and counts 4,788 comments on them; 859 comment titles name a nation or an organization of nations. The count misses a nation whose name has none of the words the script looks for (tribe, nation, band, pueblo, community and the like). The list of those comments is not in the repository: a nation's comment is its own writing, and whether to link to them one by one is open.
+
+## Congressional hearings and committee papers
+
+- **How they were found.** Searches of the Internet Archive for congressional titles on Indian affairs gave 958 items. Most are microfiche of documents from 1977 to 1994; others are library scans of hearings from before 1935, among them parts of the Senate's *Survey of Conditions of the Indians in the United States* and the Joint Commission of 1913 and 1914.
+- **What was taken.** 397 documents, 101,534 pages: 335 hearings, 27 committee prints, 21 House reports, 9 Senate reports and 5 others. Each title was compared with the records already held, and `selection.csv` gives the reason for every item left out.
+- **What was read.** The catalog entry and the opening pages, for the title, the committee, the dates and the numbers. Some hearings show no date held, and some early ones no Congress; those fields are blank.
+- **Joint Commission volumes.** Libraries bound the parts differently, so the three volumes taken overlap: Parts 1 to 9, 9 to 14, and 11 to 18. A fourth, another copy of Parts 11 to 18, is in the bucket and not indexed.
+- **Wanted.** The Internet Archive only lends its scan of the 1993 hearing on Ada Deer's nomination as Assistant Secretary for Indian Affairs, so it was not taken.
+- **Still missing.** Later parts of the *Survey of Conditions* did not turn up. *White Earth Reservation* is held to No. 29; the catalog entry speaks of 49.

@@ -109,13 +109,13 @@ def details_of(selected: dict) -> str:
 
 
 def pdf_of(item: str, work: Path) -> dict | None:
-    """The item's PDF in the Archive's own file list, with its size and MD5: the one with a text layer when there are two."""
+    """The item's PDF in the Archive's own file list, with its size and MD5: the one with a text layer when there are two. A book the Archive only lends has a locked PDF, which is passed over."""
     path = work / f"{item}.json"
     if curl(f"https://archive.org/metadata/{item}/files", path, 120) != "200":
         return None
     files = json.loads(path.read_text(encoding="utf-8")).get("result") or []
     path.unlink()
-    found = [entry for entry in files if entry["name"].lower().endswith(".pdf") and entry.get("private") != "true"]
+    found = [entry for entry in files if entry["name"].lower().endswith(".pdf") and not entry["name"].endswith("_encrypted.pdf") and entry.get("private") != "true"]
     found.sort(key=lambda entry: (entry.get("format") != "Text PDF", entry["name"].endswith("_bw.pdf"), -int(entry.get("size") or 0)))
     return found[0] if found else None
 
