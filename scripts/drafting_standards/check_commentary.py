@@ -21,10 +21,11 @@ QUOTATION = re.compile(r"\"([^\"]+)\"")
 ITALIC = re.compile(r"(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_[^_\s][^_]*_(?!\w)")
 # A citation written out in parentheses, as the essays have it, and the page or section inside one.
 WRITTEN = re.compile(r"\]\(|§|\((?:[^()]*\s)?(?:1[5-9]|20)\d\d\)|\bId\.|\b(?:Rule|art\.|ch\.|tit\.) ?[\dIVX]|\bat \d|^Project search\b")
-PINNED = re.compile(r"§|\bId\.|\b(?:Rules?(?: of(?: [A-Z]\w+)+)?|art\.|ch\.) ?[\dIVX]|\bat \d|\d, \d+(?:[-\u2013]\d+)?(?: n\.\d+)? \(")
+PINNED = re.compile(r"§|\bId\.|\b(?:Rules?(?: of(?: [A-Z]\w+)+)?|[Aa]rt(?:\.|icle)|ch\.|Canon) ?[\dIVX]|\bpp?\. ?\d|\bat \d|\d, \d+(?:[-\u2013]\d+)?(?: n\.\d+)? \(")
+LINK = re.compile(r"\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\((?:[^()\s]|\([^()\s]*\))+\)")
 OWN_SENTENCE = re.compile(r"\b(?:is|are|was|were|has|have|must|may|shall|should|will)\b")
 PART = r"\((?:[0-9A-Za-z]{1,4})\)"
-NOTE = re.compile(rf"^(?:Alternative ([A-Z]), )?(?:(This section)|(?:[Ss]ubsection|[Pp]aragraph|[Ss]ubparagraph) ((?:{PART})+))\. ({'|'.join(LABELS)})\. ")
+NOTE = re.compile(rf"^(?:Alternative ([A-Z])|(?:Alternative ([A-Z]), )?(?:[Tt]his section|(?:[Ss]ubsection|[Pp]aragraph|[Ss]ubparagraph) ((?:{PART})+)))\. ({'|'.join(LABELS)})\. ")
 
 # The rules that change, in the form part 11 gives them. Rules 2.2 and 8.2 need a reader.
 CHANGED = [
@@ -38,7 +39,7 @@ CHANGED = [
 ]
 PART_11 = [
     ("FAIL", "11.2", r"\bshall\b", "say what the section requires"),
-    ("FAIL", "11.9", r"\b(?:we (?:believe|think|feel)|in our (?:view|opinion)|in the project['\u2019]s view|project analysis|clearly|obviously|of course|undoubtedly|needless to say|it is clear that)\b", "begin our own view with \"In our judgment\", or cite a source"),
+    ("FAIL", "11.9", r"\b(?:we (?:believe|think|feel)|in our (?:view|opinion)|in the project['\u2019]s view|project analysis|(?:^|(?<=[.?] ))clearly|clearly(?=,)|obviously|of course|undoubtedly|needless to say|it is clear that)\b", "begin our own view with \"In our judgment\", or cite a source"),
     ("FAIL", "11.10", r"\b(?:nations?|tribes?|bands?|pueblos?|councils?|(?:tribal|nation['\u2019]s) courts?) should\b", "say what a nation may do, or what an alternative suits"),
     ("READ", "11.10", r"\b(?:best|better|worst|worse|leading|most advanced|superior|inferior|ahead of|behind|a model for)\b", "does this rank nations or their laws?"),
 ]
@@ -46,7 +47,7 @@ CHANGED, PART_11 = ([(kind, rule, re.compile(pattern, re.I), advice) for kind, r
 
 
 def mark_citations(text):
-    """The text with each citation written in parentheses turned into [@written], or [@written, pinned] if it gives a page or a section. Its periods and numbers are then not read as ours."""
+    """The text with each written citation turned into [@written], or [@written, pinned] if it gives a page or a section. Its periods and numbers are then not read as ours. A citation stands in parentheses, or it is a link whose words give the place cited."""
     out, start = [], 0
     while (start := text.find("(", start_of_rest := start)) >= 0:
         depth, end = 0, start
@@ -64,7 +65,8 @@ def mark_citations(text):
         else:
             out.append(text[start_of_rest:start + 1])
             start += 1
-    return "".join(out) + text[start_of_rest:]
+    text = "".join(out) + text[start_of_rest:]
+    return LINK.sub(lambda link: "[@written, pinned]" if PINNED.search(link[1]) and not OWN_SENTENCE.search(ITALIC.sub("", link[1])) else link[0], text)
 
 
 def plain(text):
@@ -93,7 +95,7 @@ def labels_of(body):
 
 def check_wording(text, place, found, as_written):
     """Every pattern check_draft.py has for a rule that applies as written, and the changed rules in their own form."""
-    unquoted = check_draft.QUOTED.sub("\"\"", plain(text))
+    unquoted = check_draft.QUOTED.sub(lambda quoted: "\"\"" + ("," if quoted[0][-2:-1] == "," else ""), plain(text))
     own = [("FAIL", *entry) for entry in check_draft.FAIL if entry[0] in as_written or entry[0] == "4.5"] + [("READ", *entry) for entry in check_draft.READ if entry[0] in as_written]
     for kind, rule, pattern, advice in own + CHANGED + PART_11:
         # The name of a case or a work keeps its own words. Only rule 4.6 looks at the italics.
@@ -107,7 +109,8 @@ def check_wording(text, place, found, as_written):
 def check_sentences(body, name, found):
     lengths = []
     for paragraph in paragraphs(body):
-        for sentence in sentences(re.sub(r"^\d+\. ", "", plain(paragraph))):
+        # A period inside a closing quotation mark ends a sentence too.
+        for sentence in (sentence for piece in re.split(r"(?<=\.\")\s+", re.sub(r"^\d+\. ", "", plain(paragraph))) for sentence in sentences(piece)):
             count = words(sentence)
             lengths.append(count)
             if count > LONGEST_SENTENCE:
@@ -119,13 +122,15 @@ def check_sentences(body, name, found):
 def check_sources(body, name, found):
     """Rules 11.9 and 11.11: a citation follows each fact and each quotation."""
     for paragraph in map(mark_citations, paragraphs(body)):
+        # One note is about one part, so its citation may stand in another sentence than the quotation. A reader checks that it is the right one.
+        whole_note = NOTE.match(re.sub(r"^\d+\. ", "", paragraph)) and (re.search(r"\[@(?!written\])", paragraph) or "§" in paragraph)
         # A citation after the period belongs to the sentence before it.
         for sentence in re.split(r"(?<=[.?])\s+(?=[A-Z\"*(])|(?<=\])\s+(?=[A-Z\"*(])", paragraph):
             cited = CITATION.search(sentence) or "§" in sentence
             for quotation in QUOTATION.findall(sentence):
                 if words(quotation) < SHORTEST_QUOTATION:
                     continue
-                if cited and "[@written]" not in sentence:
+                if whole_note or cited and "[@written]" not in sentence:
                     found.add("READ", "11.11", name, quotation, "does this match the page word for word, and is the page or section cited?")
                 else:
                     found.add("FAIL", "11.11", name, quotation, "cite the page or section of the quotation")
@@ -162,9 +167,9 @@ def check_notes(text, provision, name, found):
         if not match:
             found.add("FAIL", "11.5", place, note, "begin with the part and a label, such as \"Subsection (a). Source.\"")
             continue
-        alternative, whole, part, label = match.groups()
+        version, alternative, part, label = match.groups()
         labels = re.findall(PART, part or "")
-        explained.add((alternative, None if whole else labels[0].strip("()")))
+        explained.add((version or alternative, labels[0].strip("()") if part else None))
         if label == "Source":
             if not (CITATION.search(mark_citations(note)) or "§" in note):
                 found.add("FAIL", "11.6", place, note, "name the law and the section")
@@ -184,7 +189,7 @@ def check_comment(body, provision, name, found, as_written):
     if list(parts) != HEADINGS:
         found.add("FAIL", "10.2", name, ", ".join(parts), "use the headings Comment, Illustrations and Source Note, in that order")
     for number, illustration in enumerate(items(parts.get("Illustrations", "")), 1):
-        if not re.search(r"\b(?:subsection|paragraph|subparagraph|alternative|this section)\b", illustration, re.I):
+        if not re.search(r"\b(?:(?:subsection|paragraph|subparagraph|alternative)s?|this section)\b", illustration, re.I):
             found.add("FAIL", "11.11", f"{name} illustration {number}", illustration, "name the part of the section the illustration shows")
     check_notes(parts.get("Source Note", ""), provision, name, found)
     check_prose(body, name, found, as_written)

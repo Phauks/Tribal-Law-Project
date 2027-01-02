@@ -19,7 +19,7 @@ To change a rule:
 - **A review covers the exact text that was read.** One changed word in the section, or a new revision date on the standards, ends it.
 - **A commentary follows its section.** A change to the section also ends the review of its commentary.
 - **An essay about the code says so.** Its front matter has `code_choice`, the number of the choice it explains, such as `code_choice: P1`. Essays without it, such as the legal history, keep the [style guide](../../docs/style-guide.md) alone (Trevor accepted this on Jan. 2, 2027).
-- **A note has one form.** Under `## Source Note`, each numbered item begins with the part it explains and a label: `1. Subsection (a). Source. Adapted from [@key, § 12].` The labels are Source, In dispute and Drafting choice. With alternatives, begin with `Alternative A, subsection (b).`; for a section with no subsections, `This section.`
+- **A note has one form.** Under `## Source Note`, each numbered item begins with the part it explains and a label: `1. Subsection (a). Source. Adapted from [@key, § 12].` The labels are Source, In dispute and Drafting choice. With alternatives, begin with `Alternative A, subsection (b).`, or `Alternative A.` for one with no subsections; for a section with no subsections, `This section.` A citation is a key, such as `[@key, § 12]`, or a link whose words give the section, rule, article or page.
 - **"Stable" means finished.** A section with that status needs every rule answered, a reading aloud, and the lead author's approval.
 - **A missed error becomes a test.** When a reader finds something the script should have caught, add the sentence to `test_standards.py` and the pattern to `check_draft.py`.
 
