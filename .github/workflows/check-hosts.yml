@@ -7,7 +7,7 @@ permissions: {}
 jobs:
   congress:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: List title 25 and the newspaper titles, seven seconds apart
         run: |
@@ -34,27 +34,19 @@ jobs:
           P
           fails=0
           list() {
-            n=1
+            n=1; empty=0
             while true; do
-              sleep 7
-              code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$2&sp=$n&fo=json")
-              if [ "$code" != 200 ]; then echo "STATUS $code $1 page $n"; fails=$((fails+1)); [ "$fails" -gt 3 ] && exit 1; sleep 60; continue; fi
+              sleep 10
+              address="$2&fo=json"; [ "$n" -gt 1 ] && address="$2&sp=$n&fo=json"
+              code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$address")
+              if [ "$code" != 200 ]; then echo "STATUS $code $1 page $n"; fails=$((fails+1)); [ "$fails" -gt 5 ] && exit 1; sleep 90; continue; fi
+              if python3 -c "import json,sys; d=json.load(open('body')); sys.exit(0 if not d.get('results') else 1)"; then
+                echo "EMPTY $1 page $n"; python3 -c "import json; d=json.load(open('body')); print('WHY', json.dumps({k: d[k] for k in ('search','pagination','status','message','title') if k in d})[:1500])"
+                empty=$((empty+1)); [ "$empty" -gt 2 ] && return 0; sleep 60; continue
+              fi
               python3 rows.py "$1" || return 0
               n=$((n+1)); [ "$n" -gt "$3" ] && return 0
             done
           }
           base=https://www.loc.gov/collections
           list title25 "$base/code-of-federal-regulations/?q=Indians&c=100" 70
-          list papers "$base/chronicling-america/?fa=subject_ethnicity:indians+of+north+america&dl=title&dates=1700/1931&c=100" 1
-  others:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - name: Look for other public copies of the treaties and the Accountability Office reports
-        run: |
-          for wait in 5 90 180; do
-            sleep $wait
-            code=$(curl -sSL -m 90 -o body -w "%{http_code}" "https://web.archive.org/web/2026id_/https://www.gao.gov/tribal-and-native-american-issues"); echo "STATUS $code"; [ "$code" = 200 ] && break
-          done
-          grep -oiE '/products/gao-[0-9a-z-]+' body | sort -u | sed 's/^/PRODUCT /'
-          python3 -c "import re;t=open('body',errors='replace').read();print('TEXT',' '.join(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</.1>','',t)).split())[:3000])"
