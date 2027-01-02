@@ -36,7 +36,7 @@ Section numbers leave gaps, so a later edition can add a section without renumbe
 
 The **Choice** column gives the number of an entry in the [choices list](https://claude.ai/artifact/4ERYPuW8eS2S99q6mjJ4nL), which shows what nations' laws do on that point and lists the versions the draft will offer. A number in bold is one of the 15 main issues, and each of those gets an essay. A number in plain type is a smaller point that gets versions or one rule, as the list says. A blank means that the list has no entry and the sources are enough to draft from. "Versions" in the middle column means that the section offers lettered alternatives.
 
-One question on the list is still open: whether these five protections read the same in every version. The tables below follow the list's recommendation, which is yes.
+Five protections read the same in every version, as Trevor decided on January 2, 2027. A nation can still change them when it adopts the code.
 
 - No court orders anyone into peacemaking or mediation where there is a protection order or alleged violence.
 - Nobody has to join a ceremony.
@@ -228,15 +228,15 @@ Every subsection has at least one note. A paragraph inside it has its own note o
 >
 > **(b) In dispute.** The Chickasaw Nation treats a failure to respond as an objection (§ 5-1401.9, [p. 492](https://peacemaking.narf.org/wp-content/uploads/2025/07/The-Chickasaw-Nation-Title-5-5.16.2025.pdf)), and so does the Choctaw Nation (§ 10, [p. 4](https://www.choctawnation.com/wp-content/uploads/2022/04/peacemaking-act.pdf)). See essay P1.
 
-The facts in this example come from the quotations behind entry P1 of the [choices list](https://claude.ai/artifact/4ERYPuW8eS2S99q6mjJ4nL), and each page is checked again before a note is final. The form of the notes is project design, and the drafting standards will carry the final rule.
+The facts in this example come from the quotations behind entry P1 of the [choices list](https://claude.ai/artifact/4ERYPuW8eS2S99q6mjJ4nL), and each page is checked again before a note is final. The form of the notes is project design, and Part 11 of the drafting standards holds the rules for writing them.
 
 ## Essays on the issues
 
-Each of the 15 main issues gets a short essay under the same number, so that a note can point to it. An essay sets out the question, how nations answer it, the arguments on each side, and what stays unsettled. It ranks no nation and recommends no version. The essays follow the part of the drafting standards written for comments and essays, once Trevor approves that part. They are drafted beside the comparison of nations' laws, which holds the readings they rest on.
+Each of the 15 main issues gets a short essay under the same number, so that a note can point to it. An essay sets out the question, how nations answer it, the arguments on each side, and what stays unsettled. It ranks no nation and recommends no version. The essays follow Part 11 of the drafting standards, which Trevor approved on January 2, 2027. They are [tabs of one document](https://claude.ai/artifact/VcXYZWgJXXVSVbkzNg3x7z), drafted beside the comparison of nations' laws, which holds the readings they rest on.
 
 ## Words for people
 
-The code, its notes and the essays do not use the word "victim," at Trevor's direction.[^versions] Division 6 says "the person harmed." The sections on domestic violence say "the protected person." The word appears only inside a quotation from a law, or in the title of a source.
+The code, its notes and the essays do not use the word "victim," at Trevor's direction.[^versions] Division 6 says "the person harmed." The sections on domestic violence say "the protected person." They do not use "offender" or "perpetrator" either, so neither side of a matter gets a label (drafting standards, rule 3.9). These words appear only inside a quotation or the title of a source.
 
 ## Order of drafting
 
