@@ -1,0 +1,65 @@
+name: List Library of Congress items
+on:
+  push:
+    branches: [claude/project-thread-oq5e7w]
+    paths: [.github/workflows/check-hosts.yml]
+permissions: {}
+jobs:
+  congress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: List title 25 and the newspaper titles, seven seconds apart
+        run: |
+          cat > rows.py <<'P'
+          import json, sys
+          try:
+              d = json.load(open('body'))
+          except Exception as error:
+              print('NOT JSON', error); sys.exit(1)
+          kind = sys.argv[1]
+          page = d.get('pagination') or {}
+          print('PAGE', kind, page.get('current'), page.get('of'))
+          for r in d.get('results') or []:
+              if kind == 'title25':
+                  files = [[x.get('pdf'), x.get('files')] for x in r.get('resources') or []]
+                  note = ((r.get('item') or {}).get('notes') or [''])[0]
+                  print('ROW', json.dumps([kind, r.get('id'), r.get('title'), r.get('date'), note, [p for p in r.get('partof') or [] if 'regulations:' in p], files]))
+              elif kind == 'papers':
+                  print('ROW', json.dumps([kind, r.get('id'), r.get('title'), r.get('date'), (r.get('item') or {}).get('created_published'), r.get('number_lccn')]))
+          if kind == 'issues':
+              for f in d.get('facets') or []:
+                  if f.get('type') in ('partof_title', 'dates', 'object-type'): print('FACET', json.dumps([f.get('type'), [(x.get('title'), x.get('count')) for x in f.get('filters') or []]]))
+          sys.exit(0 if page.get('next') else 9)
+          P
+          fails=0
+          list() {
+            n=1
+            while true; do
+              sleep 7
+              code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$2&sp=$n&fo=json")
+              if [ "$code" != 200 ]; then echo "STATUS $code $1 page $n"; fails=$((fails+1)); [ "$fails" -gt 3 ] && exit 1; sleep 60; continue; fi
+              python3 rows.py "$1" || return 0
+              n=$((n+1)); [ "$n" -gt "$3" ] && return 0
+            done
+          }
+          base=https://www.loc.gov/collections
+          list issues "$base/chronicling-america/?fa=subject_ethnicity:indians+of+north+america&dates=1700/1931&c=25" 1
+          list papers "$base/directory-of-us-newspapers-in-american-libraries/?fa=subject_ethnicity:indians+of+north+america%7Cpartof_collection:chronicling+america&c=100" 4
+          list title25 "$base/code-of-federal-regulations/?fa=partof:code+of+federal+regulations:+title+25:+indians&c=100" 99
+          for year in 1938 1939 1940 1941 1942 1943 1944 1945 1946 1947 1948 1949; do
+            list title25 "$base/code-of-federal-regulations/?q=Indians&dates=$year&c=100" 9
+          done
+  others:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Look for other public copies of the treaties and the Accountability Office reports
+        run: |
+          for address in https://digitreaties.org/ https://digitreaties.org/treaties/about/; do
+            echo "STATUS $(curl -sSL -m 60 -o body -w '%{http_code} %{size_download} %{url_effective}' "$address")"; python3 -c "
+          import re;t=open('body').read();t=re.sub(r'(?s)<(script|style).*?</\1>','',t);print('TEXT',' '.join(re.sub(r'<[^>]+>',' ',t).split())[:5000])"; grep -oE '(href|src)="[^"]+"' body | sort -u | head -60 | sed 's/^/LINK /'
+            sleep 3
+          done
+          curl -sSL -m 90 -o body -w "STATUS %{http_code} %{size_download} %{url_effective}\n" "https://web.archive.org/web/2026id_/https://www.gao.gov/tribal-and-native-american-issues"
+          grep -oiE '/products/gao-[0-9a-z-]+' body | sort -u | sed 's/^/PRODUCT /'
