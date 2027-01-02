@@ -17,6 +17,7 @@ from pathlib import Path
 
 import yaml
 from docx import Document
+from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.opc.constants import RELATIONSHIP_TYPE
@@ -28,6 +29,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 FONT = "Atkinson Hyperlegible Next"
 TEAL, MUTED, ORANGE, LINE = "0F4C54", "5A524C", "9A3A12", "E4D8CC"
+# The five type sizes of rule 10.5. Nothing in the document uses another.
+COVER, DIVISION, HEADING, TEXT, NOTE = 36, 20, 14, 11, 9
 PAGE = "triballawproject.org/drafting-standards"
 FILE_NAME = "drafting-standards-{}"
 
@@ -66,15 +69,17 @@ def field(paragraph, instruction, shown, bold=False):
 
 
 def section_mark():
-    """The project's mark, the section sign of site/src/routes/icon.svg, white in a circle."""
-    size = 900
-    picture = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    """The cover's mark, which Trevor chose on Jan. 2, 2027: the section sign of site/src/routes/icon.svg inside two rings. The sign is placed by its own ink, so it sits in the exact center."""
+    size, middle = 1200, 600
+    picture = Image.new("RGBA", (size, size), (255, 255, 255, 0))
     draw = ImageDraw.Draw(picture)
-    draw.ellipse((4, 4, size - 4, size - 4), fill=f"#{TEAL}")
-    font = ImageFont.truetype(str(ROOT / "pdf/fonts/AtkinsonHyperlegibleNext-Bold.ttf"), 560)
-    draw.text((size / 2, size / 2), "\u00a7", font=font, fill="white", anchor="mm")
+    for radius, width in ((594, 42), (510, 12)):
+        draw.ellipse((middle - radius, middle - radius, middle + radius, middle + radius), outline=f"#{TEAL}", width=width)
+    font = ImageFont.truetype(str(ROOT / "pdf/fonts/AtkinsonHyperlegibleNext-Bold.ttf"), 790)
+    left, top, right, bottom = font.getbbox("\u00a7")
+    draw.text((middle - (left + right) / 2, middle - (top + bottom) / 2), "\u00a7", font=font, fill=f"#{TEAL}")
     data = io.BytesIO()
-    picture.resize((450, 450), Image.LANCZOS).save(data, "PNG")
+    picture.resize((600, 600), Image.LANCZOS).save(data, "PNG")
     data.seek(0)
     return data
 
@@ -130,53 +135,66 @@ class Writer:
         form.widow_control = True
         return style
 
+    def box(self, style, color, fill=None, size=4, **sides):
+        """Lines of one color on the named sides, each the given number of points from the words, and a fill behind them."""
+        shape = style.element.get_or_add_pPr()
+        for tag in ("w:pBdr", "w:shd"):
+            for old in shape.findall(qn(tag)):
+                shape.remove(old)
+        lines = element("w:pBdr")
+        for side in ("top", "left", "bottom", "right"):
+            if side in sides:
+                lines.append(element(f"w:{side}", val="single", sz=size, space=sides[side], color=color))
+        shape.append(lines)
+        if fill:
+            shape.append(element("w:shd", val="clear", color="auto", fill=fill))
+
     def styles(self):
-        self.style("Normal", 10.5, "22201E", after=7)
-        centered = [self.style("Title", 38, TEAL, True, before=72, after=18, spacing=1.05)]
+        self.style("Normal", TEXT, "22201E")
+        centered = [self.style("Title", COVER, TEAL, True, before=64, after=18, spacing=1.05)]
         border = self.document.styles["Title"].element.find(qn("w:pPr")).find(qn("w:pBdr"))
         if border is not None:
             border.getparent().remove(border)
-        name = self.style("Cover Name", 23, "22201E", after=0, before=34, spacing=1.0)
-        rules = element("w:pBdr")
-        for side in ("top", "bottom"):
-            rules.append(element(f"w:{side}", val="single", sz=8, space=12, color=TEAL))
-        name.element.get_or_add_pPr().append(rules)
-        centered += [name, self.style("Cover Date", 15, ORANGE, True, after=100, spacing=1.0), self.style("Cover Note", 10.5, MUTED, after=3)]
+        name = self.style("Cover Name", DIVISION, "22201E", after=0, before=34, spacing=1.0)
+        self.box(name, TEAL, top=12, bottom=12, size=8)
+        centered += [name, self.style("Cover Author", HEADING, "22201E", spacing=1.0), self.style("Cover Date", HEADING, ORANGE, True, after=90, spacing=1.0), self.style("Cover Note", TEXT, MUTED, after=3)]
         for style in centered:
             style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        self.style("Body", 10.5, after=7)
-        self.style("Lead", 12.5, after=12, spacing=1.2)
-        self.style("Heading 1", 16, TEAL, True, before=18, after=6, spacing=1.0, keep=True)
+        self.style("Body", TEXT)
+        self.style("Heading 1", HEADING, TEAL, True, before=18, spacing=1.0, keep=True)
         # A numbered part opens a page under a band of color; each rule in it has a smaller heading of its own.
-        part = self.style("Part Heading", 19, "FFFFFF", True, after=10, spacing=1.0, based="Heading 1", left=0.1, keep=True)
+        part = self.style("Part Heading", DIVISION, "FFFFFF", True, after=10, spacing=1.0, based="Heading 1", left=0.1, keep=True)
         part.paragraph_format.right_indent = Inches(0.1)
-        part.paragraph_format.page_break_before = True
-        shape = part.element.get_or_add_pPr()
-        band = element("w:pBdr")
-        for side, space in (("top", 9), ("left", 7), ("bottom", 9), ("right", 7)):
-            band.append(element(f"w:{side}", val="single", sz=4, space=space, color=TEAL))
-        after_keep = next(index for index, child in enumerate(shape) if child.tag in (qn("w:spacing"), qn("w:ind")))
-        shape.insert(after_keep, band)
-        shape.insert(after_keep + 1, element("w:shd", val="clear", color="auto", fill=TEAL))
-        self.style("Heading 2", 12.5, TEAL, True, before=15, after=3, spacing=1.0, left=0.5, hanging=0.5, keep=True).paragraph_format.tab_stops.add_tab_stop(Inches(0.5))
-        self.style("Step", 10.5, left=0.3, hanging=0.3, after=4).paragraph_format.tab_stops.add_tab_stop(Inches(0.3))
-        self.style("Rule", 10.5, left=0.5, after=4, keep=True).paragraph_format.keep_together = True
-        example = self.style("Example", 10, left=1.15, hanging=0.65, after=2, keep=True)
-        example.element.get_or_add_pPr().insert(1, element("w:shd", val="clear", color="auto", fill="FBF5EE"))
-        example.paragraph_format.tab_stops.add_tab_stop(Inches(1.15))
-        source = self.style("Rule Source", 8.5, MUTED, left=0.5, before=3, after=0)
-        edge = element("w:pBdr")
-        edge.append(element("w:bottom", val="single", sz=4, space=6, color=LINE))
-        source.element.get_or_add_pPr().insert(0, edge)
-        entry = self.style("Source Entry", 10.5, left=1.5, hanging=1.5, after=4)
-        entry.paragraph_format.tab_stops.add_tab_stop(Inches(1.5))
-        self.style("Table Text", 9, after=0, spacing=1.1)
-        for style in (self.style("Contents Part", 11, TEAL, True, before=9, after=2, keep=True), self.style("Contents", 10.5, left=0.3, after=1, spacing=1.05)):
-            style.paragraph_format.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-        self.style("Contents Title", 19, TEAL, True, after=6, spacing=1.0)
-        self.style("Running", 8.5, MUTED, after=0).paragraph_format.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
+        self.box(part, TEAL, TEAL, top=9, left=7, bottom=9, right=7)
+        again = self.style("Part Continued", HEADING, "FFFFFF", True, before=10, after=6, spacing=1.0, left=0.1)
+        again.paragraph_format.right_indent = Inches(0.1)
+        self.box(again, TEAL, TEAL, top=5, left=7, bottom=5, right=7)
+        self.style("Title Continued", HEADING, TEAL, True, before=10, after=6, spacing=1.0)
+        self.style("Heading 2", HEADING, TEAL, True, before=8, after=2, spacing=1.0, left=0.6, hanging=0.6, keep=True).paragraph_format.tab_stops.add_tab_stop(Inches(0.6))
+        self.style("Step", TEXT, left=0.3, hanging=0.3).paragraph_format.tab_stops.add_tab_stop(Inches(0.3))
+        self.style("Rule", TEXT, left=0.6, keep=True).paragraph_format.keep_together = True
+        # The two examples are striped: each has a shade of its own.
+        for kind, fill in (("Use", "E6F3F4"), ("Avoid", "F6EEE6")):
+            example = self.style(f"Example {kind}", TEXT, left=1.35, hanging=0.65, after=0, spacing=1.0, keep=True)
+            example.paragraph_format.right_indent = Inches(0.1)
+            example.paragraph_format.tab_stops.add_tab_stop(Inches(1.35))
+            self.box(example, fill, fill, top=3, left=6, bottom=3, right=6)
+        source = self.style("Rule Source", NOTE, MUTED, left=0.6, before=5, after=0, spacing=1.0)
+        self.box(source, LINE, bottom=4)
+        entry = self.style("Source Entry", TEXT, left=1.6, hanging=1.6)
+        entry.paragraph_format.tab_stops.add_tab_stop(Inches(1.6))
+        self.style("Table Text", NOTE, after=0, spacing=1.1)
+        for style in (self.style("Contents Part", TEXT, TEAL, True, before=5, after=0, spacing=1.0, left=0.3, hanging=0.3, keep=True), self.style("Contents", NOTE, left=0.7, hanging=0.45, after=0, spacing=1.0)):
+            style.paragraph_format.tab_stops.add_tab_stop(Inches(3.05), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+        self.style("Contents Title", DIVISION, TEAL, True, spacing=1.0)
+        self.style("Running", NOTE, MUTED, after=0).paragraph_format.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
+        # The look of a section of the code: rules 10.6 and 10.7, with the indents the Mille Lacs manual sets for a subsection, a paragraph, and the level below.
+        self.style("Code Heading", HEADING, TEAL, True, before=12, spacing=1.0, keep=True)
+        self.style("Code Label", TEXT, TEAL, True, before=8, spacing=1.0, keep=True)
+        for level in (1, 2, 3):
+            self.style(f"Code Level {level}", TEXT, left=0.25 + 0.5 * level, hanging=0.5).paragraph_format.tab_stops.add_tab_stop(Inches(0.25 + 0.5 * level))
         # Reading text is justified. Headings, tables, contents, and source lines are not, because short lines would open wide gaps.
-        for name in ("Body", "Lead", "Step", "Rule", "Example"):
+        for name in ("Body", "Step", "Rule", "Example Use", "Example Avoid", "Code Level 1", "Code Level 2", "Code Level 3"):
             self.document.styles[name].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
     def paragraph(self, text, style="Body", place=None):
@@ -186,7 +204,24 @@ class Writer:
                 made.add_run(part).italic = bool(index % 2) or None
         return made
 
+    def open_section(self, title, style):
+        """Start a new page. If the text runs onto another page, that page repeats the heading at its top, with the word "continued"."""
+        section = self.document.add_section(WD_SECTION.NEW_PAGE)
+        # Word keeps a section's settings in its last paragraph. An empty one made for them could spill onto a blank page, so they move to the last paragraph with words.
+        paragraphs = self.document.element.body.findall(qn("w:p"))
+        paragraphs[-2].get_or_add_pPr().append(paragraphs[-1].pPr.find(qn("w:sectPr")))
+        paragraphs[-1].getparent().remove(paragraphs[-1])
+        section.different_first_page_header_footer = True
+        for header in (section.first_page_header, section.header):
+            header.is_linked_to_previous = False
+            self.paragraph(f"{self.standards['title']}\t{self.revised}", "Running", header)
+            header._element.remove(header.paragraphs[0]._p)
+        self.paragraph(f"{title}, continued", style, section.header)
+        return section
+
     def heading(self, text, level, anchor, style=None):
+        if style == "Part Heading":
+            self.open_section(text, "Part Continued")
         made = self.document.add_heading(curly(text), level)
         if style:
             made.style = style
@@ -202,21 +237,23 @@ class Writer:
             yield f"part_{part['number']}", f"{part['number']}. {part['title']}", False
             for rule in part["rules"]:
                 yield rule_anchor(rule), f"{rule['number']} {rule['title']}", True
+        yield "sample", self.standards["sample"]["title"], False
         yield "sources", "References", False
 
     def cover(self):
         mark = self.document.add_paragraph(style="Cover Note")
-        mark.paragraph_format.space_before = Pt(20)
-        picture = mark.add_run().add_picture(section_mark(), width=Inches(1.35))
-        picture._inline.docPr.set("descr", "A section sign in a circle, the mark of the Tribal Law Project")
+        mark.paragraph_format.space_before = Pt(12)
+        picture = mark.add_run().add_picture(section_mark(), width=Inches(1.5))
+        picture._inline.docPr.set("descr", "A section sign inside two rings, the mark of the Tribal Law Project")
         self.document.add_paragraph("Tribal Law Project", style="Cover Name")
         title = self.document.add_paragraph(style="Title")
         first, last = self.standards["title"].split(" for the ")
         title.add_run(first).add_break()
         joint = title.add_run("for the")
-        joint.font.size, joint.bold = Pt(22), False
+        joint.font.size, joint.bold = Pt(DIVISION), False
         joint.add_break()
         title.add_run(last)
+        self.document.add_paragraph(self.standards["author"], style="Cover Author")
         self.document.add_paragraph(self.revised, style="Cover Date")
         self.document.add_paragraph("Read it online or download it as a Word file or a PDF", style="Cover Note")
         address = self.document.add_paragraph(style="Cover Note")
@@ -225,8 +262,10 @@ class Writer:
         license.paragraph_format.space_before = Pt(26)
 
     def contents(self):
-        title = self.document.add_paragraph("Contents", style="Contents Title")
-        title.paragraph_format.page_break_before = True
+        columns = self.open_section("Contents", "Title Continued")._sectPr.find(qn("w:cols"))
+        columns.set(qn("w:num"), "2")
+        columns.set(qn("w:space"), "576")
+        self.document.add_paragraph("Contents", style="Contents Title")
         for anchor, text, inside in self.outline():
             line = self.document.add_paragraph(style="Contents" if inside else "Contents Part")
             link = element("w:hyperlink", anchor=anchor, history=1)
@@ -245,7 +284,7 @@ class Writer:
             borders.append(element(f"w:{side}", val="single", sz=4, space=0, color="C9BBAD"))
         properties.append(borders)
         margins = element("w:tblCellMar")
-        for side, width in (("top", 70), ("left", 90), ("bottom", 70), ("right", 90)):
+        for side, width in (("top", 40), ("left", 80), ("bottom", 40), ("right", 80)):
             margins.append(element(f"w:{side}", w=width, type="dxa"))
         properties.append(margins)
         for index, cells in enumerate([columns, *rows]):
@@ -263,18 +302,28 @@ class Writer:
         for column, width in zip(made.columns, widths):
             column.width = Inches(width)
         spacer = self.document.add_paragraph(style="Table Text")
-        spacer.paragraph_format.space_after = Pt(4)
+        spacer.paragraph_format.line_spacing = Pt(1)
 
     def rule(self, rule):
         self.heading(f"{rule['number']}\t{rule['title']}", 2, rule_anchor(rule))
         self.paragraph(rule["rule"], "Rule")
         for key, label, color in (("use", "Use", TEAL), ("avoid", "Avoid", ORANGE)):
             if rule.get(key):
-                example = self.document.add_paragraph(style="Example")
+                example = self.document.add_paragraph(style=f"Example {label}")
                 name = example.add_run(f"{label}\t")
                 name.bold, name.font.color.rgb = True, RGBColor.from_string(color)
                 example.add_run(curly(rule[key]))
         self.paragraph(f"Test: {rule['test']}. Source: {rule['source']}.", "Rule Source")
+
+    def sample(self, sample):
+        """One section of the code, with its commentary, in the form part 10 sets out."""
+        self.heading(sample["title"], 1, "sample", "Part Heading")
+        self.paragraph(sample["introduction"])
+        for block in sample["blocks"]:
+            if "level" in block:
+                self.paragraph(f"({block['label']})\t{block['text']}", f"Code Level {block['level']}")
+            else:
+                self.paragraph(block["text"], {"heading": "Code Heading", "label": "Code Label", "text": "Body"}[block["kind"]])
 
     def link(self, paragraph, text, address, italic=True):
         identifier = self.document.part.relate_to(address, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
@@ -295,48 +344,57 @@ class Writer:
         section.page_width, section.page_height = Inches(8.5), Inches(11)
         section.left_margin = section.right_margin = section.top_margin = section.bottom_margin = Inches(1)
         section.different_first_page_header_footer = True
-        self.paragraph(f"{standards['title']}\t{self.revised}", "Running", section.header)
-        section.header._element.remove(section.header.paragraphs[0]._p)
-        line = self.paragraph("Tribal Law Project, triballawproject.org\tPage ", "Running", section.footer)
-        section.footer._element.remove(section.footer.paragraphs[0]._p)
-        field(line, "PAGE", "1")
-        line.add_run(" of ")
-        field(line, "NUMPAGES", str(self.pages.get("total", "")))
+        # Every page has its number, the cover included.
+        for footer in (section.first_page_footer, section.footer):
+            line = self.paragraph("Tribal Law Project, triballawproject.org\tPage ", "Running", footer)
+            footer._element.remove(footer.paragraphs[0]._p)
+            field(line, "PAGE", "1")
+            line.add_run(" of ")
+            field(line, "NUMPAGES", str(self.pages.get("total", "")))
         self.cover()
         self.contents()
-        first = True
-        for part in standards["sections"]:
+        for index, part in enumerate(standards["sections"]):
+            # The first sections share a page; the table of choices has pages of its own.
+            if index == 0:
+                self.open_section("About the Standards", "Title Continued")
+            elif "table" in part:
+                self.open_section(part["title"], "Title Continued")
+            self.document.sections[-1]._sectPr.find(qn("w:cols")).attrib.pop(qn("w:num"), None)
             self.heading(part["title"], 1, part["id"])
-            if first:
-                self.document.paragraphs[-1].paragraph_format.page_break_before = True
-                self.paragraph(standards["lead"], "Lead")
-                first = False
-            for text in part["paragraphs"]:
+            if index == 0:
+                self.paragraph(standards["lead"])
+            for text in part["paragraphs"] + (part.get("after", []) if "table" in part else []):
                 self.paragraph(text)
             for number, text in enumerate(part.get("steps", []), 1):
                 self.paragraph(f"{number}.\t{text}", "Step")
             if "table" in part:
                 self.document.paragraphs[-1].paragraph_format.keep_with_next = True
-                self.table(part["table"]["columns"], part["table"]["rows"], [1.15, 1.2, 2.55, 1.6])
-            for text in part.get("after", []):
+                self.table(part["table"]["columns"], part["table"]["rows"], [0.95, 1.4, 2.5, 1.65])
+            for text in [] if "table" in part else part.get("after", []):
                 self.paragraph(text)
         for part in standards["parts"]:
             self.heading(f"{part['number']}. {part['title']}", 1, f"part_{part['number']}", "Part Heading")
             for rule in part["rules"]:
                 self.rule(rule)
+        self.sample(standards["sample"])
         self.heading("References", 1, "sources", "Part Heading")
         self.paragraph("The rules name their sources in short. Each short name stands for the work beside it.")
         for source in standards["sources"]:
             line = self.document.add_paragraph(style="Source Entry")
             line.add_run(f"{source['name']}\t").bold = True
             self.link(line, source["citation"], source["link"])
-        self.paragraph("The Tribal Law Project licenses this document under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Anyone may copy, share, and adapt it with credit to the project.").paragraph_format.space_before = Pt(14)
+        self.paragraph("The Tribal Law Project licenses this document under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Anyone may copy, share, and adapt it with credit to the author and the project.").paragraph_format.space_before = Pt(14)
         about = document.core_properties
-        about.title, about.author, about.subject, about.comments = standards["title"], "Tribal Law Project", self.revised, ""
+        about.title, about.author, about.subject, about.comments = standards["title"], standards["author"], self.revised, ""
         about.language, about.keywords = "en-US", "Tribal law; legislative drafting; model code"
         moment = datetime.datetime.fromisoformat(str(standards["revised"]))
         about.created = about.modified = moment
-        for root in (document.element, document.styles.element, section.header._element, section.footer._element, section.first_page_footer._element):
+        roots = [document.element, document.styles.element]
+        for section in document.sections:
+            for part in (section.header, section.first_page_header, section.footer, section.first_page_footer):
+                if not part.is_linked_to_previous:
+                    roots.append(part._element)
+        for root in roots:
             put_in_order(root)
         document.save(path)
         embed_fonts(path)

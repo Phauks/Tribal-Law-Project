@@ -22,6 +22,7 @@ export interface DraftingRule {
 
 export interface DraftingStandards {
 	title: string;
+	author: string;
 	revised: string;
 	lead: string;
 	sections: {
@@ -33,6 +34,8 @@ export interface DraftingStandards {
 		after?: string[];
 	}[];
 	parts: { number: number; title: string; rules: DraftingRule[] }[];
+	/** One invented section, set out the way part 10 asks. */
+	sample: { title: string; introduction: string; blocks: ({ kind: 'heading' | 'label' | 'text'; text: string } | { level: 1 | 2 | 3; label: string; text: string })[] };
 	/** Each citation is HTML, its title in italics and linked. */
 	sources: { name: string; citation: string; link: string }[];
 }

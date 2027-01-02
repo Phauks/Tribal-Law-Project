@@ -8,6 +8,7 @@ import re
 import sys
 import unittest
 import zipfile
+from xml.etree import ElementTree
 from pathlib import Path
 
 import yaml
@@ -30,6 +31,10 @@ UNCAUGHT = {
     "3.1": "a reader",
     "5.2": "a reader",
     "6.3": "the structure check",
+    "6.6": "a reader",
+    "6.7": "a reader",
+    "6.8": "a reader",
+    "6.9": "a reader",
     "8.1": "the grammar checker",
 }
 
@@ -48,9 +53,9 @@ variables: [nation.council]
 
 (3) returns the canoe before sunset.
 
-(b) The boathouse keeper shall inspect a canoe not later than two days after a resident returns it.
+(b) The keeper shall inspect a canoe not later than two days after a resident returns it.
 
-(c) Except as provided in subsection (d), if a resident damages a canoe, the resident shall pay the cost of the repair to the {{nation.council}}.
+(c) Except as provided in subsection (d), if a resident damages a canoe, the resident shall pay the {{nation.council}} the cost of the repair.
 
 (d) Subsection (c) does not apply to damage that a storm causes.
 """
@@ -112,6 +117,31 @@ class Standards(unittest.TestCase):
         for rule in RULES:
             for source in re.split(r"; ", rule["source"]):
                 self.assertTrue(any(name in source for name in names) or source.endswith("ours"), f"{rule['number']}: {source}")
+
+    def test_sample_section(self):
+        found = Findings()
+        for block in STANDARDS["sample"]["blocks"]:
+            if "level" in block:
+                check_draft.check_words(block["text"], "sample", found)
+        self.assertEqual([entry for entry in found if entry[0] == "FAIL"], [])
+
+    def test_type_sizes(self):
+        """Rule 10.5: the document itself uses only the five sizes, here in half points."""
+        folder = ROOT / "site/static/drafting-standards"
+        namespace = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        used = set()
+        with zipfile.ZipFile(next(folder.glob("*.docx"))) as package:
+            sizes = {}
+            for style in ElementTree.fromstring(package.read("word/styles.xml")).iter(f"{namespace}style"):
+                size = style.find(f"{namespace}rPr/{namespace}sz")
+                sizes[style.get(f"{namespace}styleId")] = size is not None and size.get(f"{namespace}val")
+            for name in package.namelist():
+                if re.match(r"word/(document|header\d*|footer\d*)\.xml", name):
+                    for paragraph in ElementTree.fromstring(package.read(name)).iter(f"{namespace}p"):
+                        if any(text.text for text in paragraph.iter(f"{namespace}t")):
+                            used.add(sizes[paragraph.find(f"{namespace}pPr/{namespace}pStyle").get(f"{namespace}val")])
+                            used.update(size.get(f"{namespace}val") for size in paragraph.iter(f"{namespace}sz"))
+        self.assertEqual(used, {"18", "22", "28", "40", "72"})
 
     def test_documents_match(self):
         folder = ROOT / "site/static/drafting-standards"

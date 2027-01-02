@@ -26,7 +26,7 @@
 	<h1>{standards.title}</h1>
 	<p class="lead">{standards.lead}</p>
 	<p class="revision">
-		<span class="muted">Revised <time datetime={standards.revised}>{readableDate(standards.revised)}</time></span>
+		<span class="muted">By {standards.author}. Revised <time datetime={standards.revised}>{readableDate(standards.revised)}</time></span>
 		<FileDownload {files} label="Drafting Standards" />
 	</p>
 
@@ -65,8 +65,8 @@
 						<p>{rule.rule}</p>
 						{#if rule.avoid && rule.use}
 							<dl class="examples">
-								<div><dt class="use">Use</dt><dd>{rule.use}</dd></div>
-								<div><dt class="avoid">Avoid</dt><dd>{rule.avoid}</dd></div>
+								<div class="use"><dt>Use</dt><dd>{rule.use}</dd></div>
+								<div class="avoid"><dt>Avoid</dt><dd>{rule.avoid}</dd></div>
 							</dl>
 						{/if}
 						<p class="small muted">Test: {rule.test}. Source: {rule.source}.</p>
@@ -75,6 +75,24 @@
 			{/each}
 		</section>
 	{/each}
+
+	<section class="part" aria-labelledby="sample">
+		<h2 id="sample">{standards.sample.title}</h2>
+		<p>{standards.sample.introduction}</p>
+		<div class="sample">
+			{#each standards.sample.blocks as block (block.text)}
+				{#if 'level' in block}
+					<p class="unit" style:--level={block.level}><span>({block.label})</span> <span>{block.text}</span></p>
+				{:else if block.kind === 'text'}
+					<p>{block.text}</p>
+				{:else if block.kind === 'heading'}
+					<h3 id="sample-section">{block.text}</h3>
+				{:else}
+					<p class="label">{block.text}</p>
+				{/if}
+			{/each}
+		</div>
+	</section>
 
 	<section aria-labelledby="references">
 		<h2 id="references">References</h2>
@@ -147,9 +165,14 @@
 		margin: 0;
 	}
 
-	.examples {
-		padding: var(--space-2) var(--space-3);
+	/* The two examples are striped (Trevor, Jan. 2, 2027), in the shades the Word document uses. */
+	.examples > div {
+		padding: var(--space-1) var(--space-3);
 		background: var(--color-surface);
+	}
+
+	.examples > .use {
+		background: var(--color-notice-background);
 	}
 
 	.choice > div {
@@ -157,12 +180,34 @@
 		padding: var(--space-1) 0;
 	}
 
-	.avoid {
+	.avoid dt {
 		color: var(--color-action);
 	}
 
-	.use {
+	.use dt {
 		color: var(--color-link);
+	}
+
+	.sample {
+		padding: var(--space-3) var(--space-4);
+		border: 1px solid var(--color-line);
+	}
+
+	.sample > h3 {
+		margin-top: 0;
+	}
+
+	/* A subdivision starts a step further in for each level, and its later lines line up with its words (rule 10.7). */
+	.unit {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr;
+		margin: 0 0 var(--space-2) calc((var(--level) - 1) * 2.25rem + 1rem);
+	}
+
+	.label {
+		margin: var(--space-4) 0 var(--space-1);
+		color: var(--color-link);
+		font-weight: var(--font-weight-semibold);
 	}
 
 	.references > div {

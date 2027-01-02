@@ -1,4 +1,5 @@
 title: Drafting Standards for the Model Code
+author: Trevor Goldsmith
 revised: '2027-01-02'
 lead: 'Each section of the model code has to meet every rule in this document. If a draft breaks one rule, the drafter rewrites the draft.'
 license: CC BY 4.0
@@ -6,7 +7,7 @@ sections:
 - id: scope
   title: What the Standards Cover
   paragraphs:
-  - 'The standards cover the text of the law: each section, definition, and alternative that a Native nation could enact. Commentary and essays follow other rules, because readers of an essay want varied sentences. A reader of a law needs the reverse: the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); Uniform Law 705(a)).'
+  - 'The standards cover the text of the law: each section, definition, and alternative that a Native nation could enact. Part 10 covers the look of the law on the page. Commentary and essays follow other rules, because readers of an essay want varied sentences. A reader of a law needs the reverse: the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); Uniform Law 705(a)).'
   - 'A nation that adapts the model code owes nothing to these standards. The standards bind the people who draft the model. A nation with its own drafting manual can follow that manual instead.'
 - id: checking
   title: How a Draft Is Checked
@@ -63,6 +64,10 @@ sections:
       - 'At most 40 words in a sentence, 100 words in a numbered unit, 10 subsections, and three levels'
       - A reader can check a draft against a number. Advice leaves room to argue.
       - Most manuals give length as advice. The 40-word and 100-word limits are ours.
+    - - Alignment of the Text
+      - Justified
+      - Even edges give the code the look of a printed book. This is our choice.
+      - Uniform Law Appendix B and Plain Language 88 align the text on the left only.
   after:
   - A nation that prefers "must" can replace every "shall" with "must." Rule 1.1 gives "shall" one meaning, so the change alters nothing else.
 parts:
@@ -363,6 +368,39 @@ parts:
     rule: Use a defined term only with its defined meaning. The sentence still reads correctly if the definition replaces the term.
     test: Reader
     source: Uniform Law 302(c), (d) and (f)
+  - number: '6.6'
+    title: 'Form of a Definition'
+    rule: Open a set of definitions with "In this code" or "In this division," and number each definition. Put the term in quotation marks. Everywhere else, write the term in lowercase without quotation marks, unless the term is a proper name.
+    use: '"Keeper" means the person who runs the boathouse.'
+    avoid: 'Keeper: the person who runs the boathouse.'
+    test: Both
+    source: Uniform Law 103(a), 301(j)
+  - number: '6.7'
+    title: 'Fit Between Term and Definition'
+    rule: Define a noun with a noun, and a verb with a verb. Never use a term in its own definition, unless the definition only narrows the ordinary meaning.
+    use: '"Loan" means the use of a canoe for one day or less.'
+    avoid: '"Loan" means that a resident takes a canoe.'
+    test: Reader
+    source: Uniform Law 301(c), 302(f); Mille Lacs 22
+  - number: '6.8'
+    title: 'One Term for One Meaning'
+    rule: Define a term in one place. Never define two terms with the same meaning, or two forms of one word.
+    use: '"Keeper" means the person who runs the boathouse.'
+    avoid: '"Keeper" and "custodian" mean the person who runs the boathouse.'
+    test: Both
+    source: Uniform Law 302(a) and (b)
+  - number: '6.9'
+    title: 'Borrowed Definitions'
+    rule: If a definition comes from another law, write out the whole definition. A reference to the other law changes the code each time that law changes.
+    use: '"Canoe" means a narrow boat that a person moves with a paddle.'
+    avoid: '"Canoe" has the meaning given in the federal boating law.'
+    test: Both
+    source: Mille Lacs 21-22
+  - number: '6.10'
+    title: 'Words Each Nation Defines'
+    rule: Let each nation define the words for its own people and practices, such as "member," "elder," and "peacemaker." Put a placeholder where the definition goes.
+    test: Reader
+    source: Our rule
 - number: 7
   title: Room for Each Nation's Own Law
   rules:
@@ -465,6 +503,111 @@ parts:
     avoid: The keeper shall inspect not only the canoe but also the paddle.
     test: Script
     source: Uniform Law 706(c); our rule
+- number: 10
+  title: Format and Layout
+  rules:
+  - number: '10.1'
+    title: 'Order of the Code'
+    rule: Arrange the code in divisions, and each division in sections. Give a section its parts in one order, with the number and heading first, then the text, the alternatives, and the commentary.
+    test: Reader
+    source: Our rule
+  - number: '10.2'
+    title: 'Commentary'
+    rule: Put the commentary after the section it explains. Use three headings in the commentary, in the order Comment, Illustrations, and Source Note.
+    test: Reader
+    source: Our rule; compare Uniform Law Appendix B (one heading, "Comment")
+  - number: '10.3'
+    title: 'Word File, Website, and Book'
+    rule: Rules 10.4 to 10.12 set the look of the Word file and the PDF. The website and the printed book keep the same order, headings, and divisions, and set their own sizes.
+    test: Reader
+    source: Our rule
+  - number: '10.4'
+    title: 'Typeface'
+    rule: Set the whole code in Atkinson Hyperlegible Next. Use no second typeface.
+    test: Reader
+    source: Our rule; compare Uniform Law Appendix B (one typeface, Times New Roman)
+  - number: '10.5'
+    title: 'Type Sizes'
+    rule: Use five sizes of type and no others. The title on the cover is 36 points, a division heading is 20, a section heading is 14, the text is 11, and a note, table, header, or footer is 9.
+    test: Reader
+    source: Our rule
+  - number: '10.6'
+    title: 'Headings'
+    rule: Set a heading in bold on a line of its own. Put a period after the section number and no period after the heading. Keep a heading on the same page as the text that follows it.
+    test: Reader
+    source: Uniform Law 104(d), Appendix B; Mille Lacs 15
+  - number: '10.7'
+    title: 'Indents'
+    rule: Start the letter of a subsection 0.25 inch from the margin, the number of a paragraph at 0.75 inch, and the letter of a subparagraph at 1.25 inches. Start the words half an inch after the letter or number, and line up the later lines with the words.
+    test: Reader
+    source: Mille Lacs 14 (the same measures)
+  - number: '10.8'
+    title: 'Spacing'
+    rule: Set the lines of the text at 1.15, with six points after each paragraph. Put one space after a period or a colon. Never make room with an empty line or a row of spaces.
+    test: Reader
+    source: Uniform Law Appendix B (on the single space); the rest is ours
+  - number: '10.9'
+    title: 'Alignment'
+    rule: Justify the text. Align headings, tables, and notes on the left.
+    test: Reader
+    source: Our rule; compare Uniform Law Appendix B and Plain Language 88 (left only)
+  - number: '10.10'
+    title: 'Color'
+    rule: Use color for headings, lines, and backgrounds. Never let color alone carry a meaning.
+    test: Reader
+    source: Our rule
+  - number: '10.11'
+    title: 'Pages'
+    rule: Use letter paper with one-inch margins. Put a page number on every page, and the title and revision date at the top of every page after the cover. Start each division on a new page. If a division runs onto another page, repeat its heading in 14-point type at the top of that page, with the word "continued."
+    test: Reader
+    source: Our rule; Mille Lacs 8 and Uniform Law Appendix B (on page numbers)
+  - number: '10.12'
+    title: 'Amendments'
+    rule: In an amendment, underline each new word and strike through each deleted word. Put the new words after the words they replace.
+    test: Reader
+    source: Uniform Law 107(c)
+sample:
+  title: A Sample Section
+  introduction: This section about the invented boathouse shows the form that part 10 sets out. It is not a proposed law.
+  blocks:
+  - kind: heading
+    text: § 99-101. Borrowing a Canoe
+  - level: 1
+    label: a
+    text: 'A resident may borrow a canoe from the boathouse if the resident:'
+  - level: 2
+    label: 1
+    text: is at least 16 years of age;
+  - level: 2
+    label: 2
+    text: signs the boathouse register; and
+  - level: 2
+    label: 3
+    text: 'gives the keeper:'
+  - level: 3
+    label: A
+    text: a permit; or
+  - level: 3
+    label: B
+    text: a note signed by a parent, if the resident is under 18 years of age.
+  - level: 1
+    label: b
+    text: The keeper shall inspect a canoe not later than two days after a resident returns it.
+  - level: 1
+    label: c
+    text: If a resident damages a canoe, the resident shall pay the {{nation.council}} the cost of the repair.
+  - kind: label
+    text: Comment
+  - kind: text
+    text: Subsection (a) sets three conditions for a loan. A nation may choose another age in paragraph (1).
+  - kind: label
+    text: Illustrations
+  - kind: text
+    text: 1. A resident who is 15 years of age signs the register and gives the keeper a permit. The resident does not meet paragraph (1), so subsection (a) does not allow the loan.
+  - kind: label
+    text: Source Note
+  - kind: text
+    text: This section is invented. The source note of a real section names the laws the section draws on.
 sources:
 - name: Maloney
   citation: 'Edward G. Maloney, Jr., *Drafting Tribal Laws: A Manual for Tribal Governments* (Northwest Intertribal Court System 1986), reprinted in a National Indian Justice Center packet. Add 24 to a printed page for the page of the PDF.'
