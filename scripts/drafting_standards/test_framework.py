@@ -12,6 +12,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt
 
 import build_test_kit
+import check_commentary
 import check_draft
 import check_layout
 import test_sections
@@ -52,7 +53,7 @@ class Sections(unittest.TestCase):
 
     def test_every_script_rule_has_a_check(self):
         """A rule the standards give to a script would pass every time if no check named it."""
-        named = {number for module in (check_draft, check_layout) for number in re.findall(r'"(\d+\.\d+)"', Path(module.__file__).read_text(encoding="utf-8"))}
+        named = {number for module in (check_commentary, check_draft, check_layout, test_sections) for number in re.findall(r'"(\d+\.\d+)"', Path(module.__file__).read_text(encoding="utf-8"))}
         self.assertEqual({rule["number"] for part in STANDARDS["parts"] for rule in part["rules"] if rule["test"] != "Reader"} - named, set())
 
     def test_a_list_of_definitions_can_be_long(self):
@@ -104,6 +105,118 @@ class Sections(unittest.TestCase):
         section = self.sign()
         section.review["answers"]["1.4"] = {"meets": True}
         self.assertEqual(self.outcomes(section)["1.4"], FAIL)
+
+
+NOTES = """---
+provision: 99-101
+authors: [A. Drafter]
+status: draft
+---
+
+## Comment
+
+Subsection (b) gives the keeper two days because canoes often come back after dark. In our judgment, that is enough time.
+
+## Illustrations
+
+1. A resident returns a canoe on Monday. Under subsection (b), the keeper has until Wednesday to inspect it.
+
+## Source Note
+
+1. Subsection (a). Source. Adapted from [@lakeside-boat-code, § 10], which sets the age at 14.
+
+2. Subsection (b). In dispute. Lakeside inspects every canoe [@lakeside-boat-code, § 12]. Hillside waits for a report [@hillside-dock-rules, § 3].
+
+3. Subsection (c). Drafting choice. We found no source. The person who caused the damage can best prevent it.
+
+4. Subsection (d). Source. Compare [@lakeside-boat-code, § 14].
+"""
+ESSAY = "---\ntitle: Who Inspects a Canoe\ncode_choice: B1\n---\n\n" + "\n\n".join(["The keeper inspects each canoe after a loan. The next resident may be hurt if nobody looks. A careful keeper finds most damage in a few minutes."] * 25) + "\n"
+
+
+class Explanations(Sections):
+    """The commentary and the essays go through the same review as a section, under part 11."""
+
+    def setUp(self):
+        super().setUp()
+        folder = Path(self.folder.name)
+        self.provision = folder / test_sections.SECTIONS.name / "99-101.md"
+        self.provision.parent.mkdir()
+        self.provision.write_text(GOOD, encoding="utf-8")
+        self.path = folder / "commentary" / "99-101.md"
+        self.path.parent.mkdir()
+        self.write(NOTES)
+
+    def section(self):
+        return test_sections.open_file(self.path, Path(self.folder.name) / "reviews", None)
+
+    def fails(self, text):
+        self.write(text)
+        return {rule for rule, outcome in self.outcomes(self.section()).items() if outcome == FAIL}
+
+    def test_every_rule_has_a_result(self):
+        groups = STANDARDS["commentary_rules"]
+        expected = {number for number in groups["as_written"] + groups["changed"] if not number.startswith("10.")} | {"10.2"} | {f"11.{number}" for number in range(1, 12)}
+        self.assertEqual(set(self.outcomes(self.section())), expected)
+        self.write(ESSAY)
+        self.assertIn("11.12", self.outcomes(self.section()))
+
+    def test_a_bad_section_fails(self):
+        for old, new, rule in (
+            ("gives the keeper two days", "says the keeper shall inspect", "11.2"),
+            ("2. Subsection (b). In dispute.", "2. On inspections.", "11.5"),
+            ("4. Subsection (d). Source. Compare [@lakeside-boat-code, § 14].", "", "11.5"),
+            ("Adapted from [@lakeside-boat-code, § 10]", "Adapted from common practice", "11.6"),
+            ("Adapted from", "See", "11.6"),
+            ("Under subsection (b), the", "The", "11.11"),
+            ("## Illustrations", "## Examples", "10.2"),
+            ("In our judgment", "Clearly", "11.9"),
+            ("that is enough time.", '"two days is enough time for anyone."', "11.11"),
+            ("The person who caused the damage", "The offender", "3.9"),
+        ):
+            self.assertIn(old, NOTES)
+            fails = self.fails(NOTES.replace(old, new))
+            self.assertIn(rule, fails, new)
+            self.assertEqual("11.1" in fails, any(not number.startswith("11.") for number in fails), new)
+
+    def test_each_alternative_needs_its_notes(self):
+        self.provision.write_text('---\nnumber: "§ 99-101"\ntitle: Loans\n---\n\n(a) A resident may borrow a canoe.\n\n```alternative A\n(b) The keeper shall inspect it.\n```\n\n```alternative B\n(b) The resident shall inspect it.\n```\n', encoding="utf-8")
+        text = NOTES.split("3. Subsection (c)")[0].replace("2. Subsection (b).", "2. Alternative A, subsection (b).")
+        self.assertIn("11.5", self.fails(text))
+        self.assertNotIn("11.5", self.fails(text + "3. Alternative B, subsection (b). Drafting choice. We found no source. The resident saw the canoe last.\n"))
+
+    def test_a_changed_section_ends_the_review(self):
+        self.sign()
+        self.provision.write_text(GOOD.replace("two days", "three days"), encoding="utf-8")
+        self.assertIn(OPEN, self.outcomes(self.section()).values())
+
+    def test_one_changed_word_ends_the_review(self):
+        self.sign()
+        self.write(NOTES.replace("after dark", "at night"))
+        self.assertIn(OPEN, self.outcomes(self.section()).values())
+
+    def test_a_reader_can_fail_a_rule(self):
+        section = self.sign()
+        section.review["answers"]["11.3"] = {"meets": False, "words": "Subsection (b) gives the keeper two days"}
+        self.assertEqual(self.outcomes(section)["11.3"], FAIL)
+
+    def test_a_reader_cannot_overrule_the_script(self):
+        self.write(NOTES.replace("gives the keeper", "says the keeper shall have"))
+        section = self.sign()
+        section.review["answers"]["11.2"] = {"meets": True}
+        self.assertEqual(self.outcomes(section)["11.2"], FAIL)
+
+    def test_an_essay_has_a_length(self):
+        self.assertNotIn("11.12", self.fails(ESSAY))
+        self.assertIn("11.12", self.fails(ESSAY[:1200]))
+
+    def test_an_essay_can_pass(self):
+        self.write(ESSAY)
+        section = self.sign()
+        self.assertEqual({result.outcome for result in section.results()}, {PASS})
+
+    # These test the law alone.
+    test_a_list_of_definitions_can_be_long = test_the_kit_on_the_website_is_current = test_every_script_rule_has_a_check = None
 
 
 class Layout(unittest.TestCase):
