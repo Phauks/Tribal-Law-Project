@@ -227,8 +227,20 @@ class Explanations(Sections):
             self.assertIn("11.11", self.fails(ESSAY + f"\n{quoted}{citation}.\n"), citation)
         self.assertIn("11.2", self.fails(ESSAY + f"\n{plain} (a keeper shall wait, § 4).\n"))
 
+    def test_a_whole_alternative_can_have_one_note(self):
+        self.provision.write_text('---\nnumber: "§ 99-101"\ntitle: Loans\n---\n\n```alternative A\nA resident may borrow a canoe.\n```\n\n```alternative B\n(a) A citizen may borrow a canoe.\n```\n', encoding="utf-8")
+        text = NOTES.split("1. Subsection (a)")[0] + "1. Alternative A. Drafting choice. We found no source. A resident lives near the lake.\n"
+        self.assertIn("11.5", self.fails(text + "2. Alternative B. Drafting choice. We found no source. A citizen owns the canoes.\n"))
+        self.assertEqual(self.fails(text + "2. Alternative B, subsection (a). Drafting choice. We found no source. A citizen owns the canoes.\n"), set())
+
+    def test_a_note_cites_by_link(self):
+        note = '4. Subsection (d). Source. Adapted from Lakeside, where a borrower "may not keep a canoe past sunset." '
+        for citation in ("[Lakeside Nation, Court Rule 4.410(C), p. 89 (Apr. 1, 2009)](src:lakeside-rule-4/adapted).", "[Lakeside Const. art. 2, p. 1](src:lakeside-const/adapted).", "[Lakeside Judicial Conduct Canon 3, p. 7](src:lakeside-canon-3/adapted).", "Hillside agrees. [Lakeside Code tit. 1, ch. 4, § 10, p. 5](src:lakeside-10/adapted)."):
+            self.assertEqual(self.fails(NOTES.split("4. Subsection (d)")[0] + note + citation + "\n"), set(), citation)
+        self.assertEqual(self.fails(NOTES.split("4. Subsection (d)")[0] + note + "[Lakeside Code](src:lakeside/adapted).\n"), {"11.6", "11.11"})
+
     def test_plain_uses_of_said_and_above_pass(self):
-        for sentence in ("Nothing said in the meeting can be used later.", "Nothing said can be used if the case returns.", "Custom stands above its statutes."):
+        for sentence in ("Nothing said in the meeting can be used later.", "Nothing said can be used if the case returns.", "Custom stands above its statutes.", "The keeper makes no such promise.", "A keeper may refuse such a loan.", "On June 1 the lake opens."):
             self.assertEqual(self.fails(ESSAY + f"\n{sentence}\n"), set(), sentence)
         self.assertIn("3.2", self.fails(ESSAY + "\nThe borrower returned said canoe.\n"))
         self.assertIn("5.5", self.fails(ESSAY + "\nThe rules above apply to a paddle.\n"))
