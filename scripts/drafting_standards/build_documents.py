@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FONT = "Atkinson Hyperlegible Next"
 TEAL, MUTED, ORANGE, LINE = "0F4C54", "5A524C", "9A3A12", "E4D8CC"
 # The five type sizes of rule 10.5. Nothing in the document uses another.
-COVER, DIVISION, HEADING, TEXT, NOTE = 36, 20, 14, 11, 9
+COVER, DISPLAY, HEADING, TEXT, NOTE = 36, 20, 14, 11, 9
 PAGE = "triballawproject.org/drafting-standards"
 FILE_NAME = "drafting-standards-{}"
 
@@ -155,7 +155,7 @@ class Writer:
         border = self.document.styles["Title"].element.find(qn("w:pPr")).find(qn("w:pBdr"))
         if border is not None:
             border.getparent().remove(border)
-        name = self.style("Cover Name", DIVISION, "22201E", after=0, before=34, spacing=1.0)
+        name = self.style("Cover Name", DISPLAY, "22201E", after=0, before=34, spacing=1.0)
         self.box(name, TEAL, top=12, bottom=12, size=8)
         centered += [name, self.style("Cover Author", HEADING, "22201E", spacing=1.0), self.style("Cover Date", HEADING, ORANGE, True, after=90, spacing=1.0), self.style("Cover Note", TEXT, MUTED, after=3)]
         for style in centered:
@@ -163,14 +163,12 @@ class Writer:
         self.style("Body", TEXT)
         self.style("Heading 1", HEADING, TEAL, True, before=18, spacing=1.0, keep=True)
         # A numbered part opens a page under a band of color; each rule in it has a smaller heading of its own.
-        part = self.style("Part Heading", DIVISION, "FFFFFF", True, after=10, spacing=1.0, based="Heading 1", left=0.1, keep=True)
-        part.paragraph_format.right_indent = Inches(0.1)
-        self.box(part, TEAL, TEAL, top=9, left=7, bottom=9, right=7)
-        again = self.style("Part Continued", HEADING, "FFFFFF", True, before=10, after=6, spacing=1.0, left=0.1)
-        again.paragraph_format.right_indent = Inches(0.1)
-        self.box(again, TEAL, TEAL, top=5, left=7, bottom=5, right=7)
+        # The band looks the same, at the same height, where the part begins and where it continues. The second sits in the page header, so it needs more room above and below to match.
+        for band in (self.style("Part Heading", HEADING, "FFFFFF", True, before=0, after=6, spacing=1.0, based="Heading 1", left=0.1, keep=True), self.style("Part Continued", HEADING, "FFFFFF", True, before=22.5, after=8, spacing=1.0, left=0.1)):
+            band.paragraph_format.right_indent = Inches(0.1)
+            self.box(band, TEAL, TEAL, top=5, left=7, bottom=5, right=7)
         self.style("Title Continued", HEADING, TEAL, True, before=10, after=6, spacing=1.0)
-        self.style("Heading 2", HEADING, TEAL, True, before=8, after=2, spacing=1.0, left=0.6, hanging=0.6, keep=True).paragraph_format.tab_stops.add_tab_stop(Inches(0.6))
+        self.style("Heading 2", HEADING, TEAL, True, before=6, after=2, spacing=1.0, left=0.6, hanging=0.6, keep=True).paragraph_format.tab_stops.add_tab_stop(Inches(0.6))
         self.style("Step", TEXT, left=0.3, hanging=0.3).paragraph_format.tab_stops.add_tab_stop(Inches(0.3))
         self.style("Rule", TEXT, left=0.6, keep=True).paragraph_format.keep_together = True
         # The two examples are striped: each has a shade of its own.
@@ -186,7 +184,7 @@ class Writer:
         self.style("Table Text", NOTE, after=0, spacing=1.1)
         for style in (self.style("Contents Part", TEXT, TEAL, True, before=5, after=0, spacing=1.0, left=0.3, hanging=0.3, keep=True), self.style("Contents", NOTE, left=0.7, hanging=0.45, after=0, spacing=1.0)):
             style.paragraph_format.tab_stops.add_tab_stop(Inches(3.05), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-        self.style("Contents Title", DIVISION, TEAL, True, spacing=1.0)
+        self.style("Contents Title", HEADING, TEAL, True, before=10, after=6, spacing=1.0)
         self.style("Running", NOTE, MUTED, after=0).paragraph_format.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
         # The look of a section of the code: rules 10.6 and 10.7, with the indents the Mille Lacs manual sets for a subsection, a paragraph, and the level below.
         self.style("Code Heading", HEADING, TEAL, True, before=12, spacing=1.0, keep=True)
@@ -250,7 +248,7 @@ class Writer:
         first, last = self.standards["title"].split(" for the ")
         title.add_run(first).add_break()
         joint = title.add_run("for the")
-        joint.font.size, joint.bold = Pt(DIVISION), False
+        joint.font.size, joint.bold = Pt(DISPLAY), False
         joint.add_break()
         title.add_run(last)
         self.document.add_paragraph(self.standards["author"], style="Cover Author")
