@@ -27,7 +27,7 @@ const sets = [
 		tokens: ['chart-series-1', 'chart-series-2', 'chart-series-3', 'chart-series-4', 'chart-series-5', 'chart-series-6', 'chart-series-7']
 	},
 	{ name: 'Timeline kinds', tokens: ['timeline-treaty', 'timeline-document', 'timeline-case', 'timeline-opinion', 'timeline-federal'] },
-	{ name: 'Justice votes', tokens: ['vote-majority', 'vote-dissent'] }
+	{ name: 'Justice votes', tokens: ['vote-majority', 'vote-concurring', 'vote-dissent'] }
 ];
 
 /**
