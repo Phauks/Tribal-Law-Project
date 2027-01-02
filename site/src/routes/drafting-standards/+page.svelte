@@ -66,7 +66,7 @@
 						{#if rule.avoid && rule.use}
 							<dl class="examples">
 								<div class="use"><dt>Use</dt><dd>{rule.use}</dd></div>
-								<div class="avoid"><dt>Avoid</dt><dd>{rule.avoid}</dd></div>
+								<div class="avoid"><dt>Avoid</dt><dd>{#each rule.avoid.split('**') as words, index (index)}{#if index % 2}<strong>{words}</strong>{:else}{words}{/if}{/each}</dd></div>
 							</dl>
 						{/if}
 						<p class="small muted">Test: {rule.test}. Source: {rule.source}.</p>

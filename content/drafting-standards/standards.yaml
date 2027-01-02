@@ -64,6 +64,10 @@ sections:
       - 'At most 40 words in a sentence, 100 words in a numbered unit, 10 subsections, and three levels'
       - A reader can check a draft against a number. Advice leaves room to argue.
       - Most manuals give length as advice. The 40-word and 100-word limits are ours.
+    - - Showing an Amendment
+      - The whole section as amended, in plain type
+      - A reader sees the law as it will stand. The comment lists the changes.
+      - Uniform Law 107(c) and Mille Lacs 17 underline new words and strike through old ones.
     - - Alignment of the Text
       - Justified
       - Even edges give the code the look of a printed book. This is our choice.
@@ -272,7 +276,7 @@ parts:
     source: Uniform Law 707(b); Maloney 49; Lac Courte Oreilles; Turtle Mountain
   - number: '4.4'
     title: 'Other Punctuation'
-    rule: 'Use no dash, exclamation point, question mark, or ellipsis. Use no bold or italic type for emphasis. Use parentheses only for the letter or number of a subdivision.'
+    rule: 'Use no dash, exclamation point, question mark, or ellipsis. Use parentheses only for the letter or number of a subdivision.'
     use: The keeper shall close and lock the boathouse at sunset.
     avoid: The keeper shall close the boathouse—and lock it—at sunset.
     test: Script
@@ -284,6 +288,13 @@ parts:
     avoid: The CBA shall not lend a canoe that doesn't float.
     test: Script
     source: Uniform Law 801(a); Maloney 46; Mille Lacs 50
+  - number: '4.6'
+    title: 'Plain Type'
+    rule: Use no bold, italic, underlined, or struck-through type in the text of the law. Only a heading is bold.
+    use: The keeper shall lock the boathouse at sunset.
+    avoid: The keeper shall **lock the boathouse** at sunset.
+    test: Script
+    source: Uniform Law Appendix B (which allows underlining in an amendment)
 - number: 5
   title: Structure
   rules:
@@ -563,9 +574,9 @@ parts:
     source: Our rule; Mille Lacs 8 and Uniform Law Appendix B (on page numbers)
   - number: '10.12'
     title: 'Amendments'
-    rule: In an amendment, underline each new word and strike through each deleted word. Put the new words after the words they replace.
+    rule: In an amendment, name the section and write out its whole text as amended. List the words added and the words deleted in the comment.
     test: Reader
-    source: Uniform Law 107(c)
+    source: Mille Lacs 17 (on the whole text); the rest is ours
 sample:
   title: A Sample Section
   introduction: This section about the invented boathouse shows the form that part 10 sets out. It is not a proposed law.

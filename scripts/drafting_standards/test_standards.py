@@ -118,6 +118,13 @@ class Standards(unittest.TestCase):
             for source in re.split(r"; ", rule["source"]):
                 self.assertTrue(any(name in source for name in names) or source.endswith("ours"), f"{rule['number']}: {source}")
 
+    def test_plain_type(self):
+        """Rule 4.6 covers each way a draft can mark type, and leaves a placeholder and a section number alone."""
+        for text, expected in (("The keeper shall *lock* it.", True), ("The keeper shall _lock_ it.", True), ("The keeper shall ~~lock~~ it.", True), ("The keeper shall <u>lock</u> it.", True), ("The {{nation.peacemaking_body}} shall meet under § 2-104.", False)):
+            found = Findings()
+            check_draft.check_words(text, "example", found)
+            self.assertEqual("4.6" in {entry[1] for entry in found}, expected, text)
+
     def test_sample_section(self):
         found = Findings()
         for block in STANDARDS["sample"]["blocks"]:

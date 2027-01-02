@@ -310,7 +310,9 @@ class Writer:
                 example = self.document.add_paragraph(style=f"Example {label}")
                 name = example.add_run(f"{label}\t")
                 name.bold, name.font.color.rgb = True, RGBColor.from_string(color)
-                example.add_run(curly(rule[key]))
+                # Two asterisks on each side mark the bold type that rule 4.6 warns against.
+                for index, words in enumerate(curly(rule[key]).split("**")):
+                    example.add_run(words).bold = bool(index % 2) or None
         self.paragraph(f"Test: {rule['test']}. Source: {rule['source']}.", "Rule Source")
 
     def sample(self, sample):
@@ -367,7 +369,7 @@ class Writer:
                 self.paragraph(f"{number}.\t{text}", "Step")
             if "table" in part:
                 self.document.paragraphs[-1].paragraph_format.keep_with_next = True
-                self.table(part["table"]["columns"], part["table"]["rows"], [0.95, 1.4, 2.5, 1.65])
+                self.table(part["table"]["columns"], part["table"]["rows"], [0.9, 1.3, 2.5, 1.8])
             for text in [] if "table" in part else part.get("after", []):
                 self.paragraph(text)
         for part in standards["parts"]:

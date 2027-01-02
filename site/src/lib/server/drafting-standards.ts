@@ -13,6 +13,7 @@ export interface DraftingRule {
 	/** A few words that name the rule, such as "Deadlines". */
 	title: string;
 	rule: string;
+	/** Two asterisks on each side mark bold type, which one rule shows as wording to avoid. */
 	avoid?: string;
 	use?: string;
 	/** Who decides: a script, a reader, or both. */
