@@ -15,7 +15,7 @@
 	import SourceList from '#lib/components/SourceList.svelte';
 	import TileMap, { type TileMapFeature, type TileMapLayers } from '#lib/components/TileMap.svelte';
 	import type { SearchableChoice } from '#lib/components/SearchableDropdown.svelte';
-	import { cessionLines, type CessionDetail } from '#lib/historic-map.ts';
+	import { cessionLines, cessionNeighbors, type CessionDetail } from '#lib/historic-map.ts';
 	import type { MapDetails as MapDetailsType } from '#lib/map-details.ts';
 	import { borderPanel } from '#lib/map-history.ts';
 	import { sendProblem } from '#lib/problem-reports.ts';
@@ -71,7 +71,10 @@
 		chosenDetail ? { kind: 'Land cession', title: `Royce cession ${chosenDetail.royce}`, lines: cessionLines(chosenDetail, data.volume), table: true } : chosenBorder ? borderPanel(chosenBorder, year) : undefined
 	);
 
-	/** Opens a cession: its year on the timeline, without turning the borders on, and its details (mockup 1). */
+	/** Where the open cession stands among all of them, earliest first, for the arrows in its details (Trevor, Dec. 18, 2026). */
+	const neighbors = $derived(chosen ? cessionNeighbors(data.cessions, chosen) : undefined);
+
+	/** Opens a cession: its year on the timeline, without turning the borders on, and its details (mockup 1). The map draws it alone. */
 	async function choose(royce: string, options: { show?: boolean } = {}): Promise<void> {
 		const cession = byRoyce.get(royce);
 		if (!cession) return;
@@ -83,10 +86,7 @@
 		search.set('cession', royce);
 		history.replaceState(history.state, '', `${location.pathname}?${search}`);
 		await loadDetails();
-		if (options.show) {
-			const narrow = matchMedia('(max-width: 40rem)').matches;
-			tileMap?.showBounds(cession.bounds, narrow ? 24 : { top: 72, right: 360, bottom: 120, left: 24 });
-		}
+		if (options.show) showOnMap(cession.bounds);
 	}
 
 	function close(): void {
@@ -104,8 +104,22 @@
 
 	onMount(() => {
 		const named = new URLSearchParams(location.search).get('cession');
-		if (named) void choose(named);
+		if (named) void choose(named, { show: true });
 	});
+
+	/** An address that names a cession is read before the map is ready, so the map goes to it once it is. */
+	let shownOnReady = false;
+	$effect(() => {
+		if (!tileMapReady || shownOnReady || !chosen) return;
+		shownOnReady = true;
+		const cession = byRoyce.get(chosen);
+		if (cession) showOnMap(cession.bounds);
+	});
+
+	function showOnMap(bounds: [number, number, number, number]): void {
+		const narrow = matchMedia('(max-width: 40rem)').matches;
+		tileMap?.showBounds(bounds, narrow ? 24 : { top: 72, right: 360, bottom: 120, left: 24 });
+	}
 
 	/** What the search finds: each cession, by its number, its treaty, the names in Royce's schedule and the nations today. */
 	const searchChoices = $derived<SearchableChoice<string>[]>(
@@ -176,6 +190,7 @@
 			bind:shape={mapShape}
 			{year}
 			bind:cessions
+			cessionChosen={chosen}
 			remembersCessions={false}
 			oncession={(royce) => void choose(royce)}
 			onfeature={(feature: TileMapFeature) => {
@@ -216,14 +231,24 @@
 </MapHistoryFrame>
 
 {#snippet cessionKey()}
-	<MapHistoryKey cessions={{ year }} borders={layers.borders && year !== undefined}>
+	<MapHistoryKey cessions={{ year, chosen: chosenDetail?.royce }} borders={layers.borders && year !== undefined}>
 		<p class="history-note">Shapes are Royce’s 1899 drawings, traced by the U.S. Forest Service.</p>
 	</MapHistoryKey>
 {/snippet}
 
 {#snippet cessionDetails()}
 	{#if panel}
-		<MapDetails details={panel} back={{ label: 'Close', onclick: close }} />
+		<MapDetails
+			details={panel}
+			back={{ label: 'Close', onclick: close }}
+			steps={chosenDetail && neighbors
+				? {
+						position: `${neighbors.position.toLocaleString('en-US')} of ${neighbors.count.toLocaleString('en-US')}`,
+						previous: neighbors.previous ? { label: `Royce cession ${neighbors.previous.royce}`, onclick: () => void choose(neighbors.previous!.royce, { show: true }) } : undefined,
+						next: neighbors.next ? { label: `Royce cession ${neighbors.next.royce}`, onclick: () => void choose(neighbors.next!.royce, { show: true }) } : undefined
+					}
+				: undefined}
+		/>
 	{/if}
 {/snippet}
 
