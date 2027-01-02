@@ -69,7 +69,7 @@ The general division is the largest because it has to serve all the others. It s
 | **What is said** | | |
 | 1-401 Statements in Later Cases | What is said cannot be used as evidence | **P4** |
 | 1-402 Privacy Outside Court | What people may repeat elsewhere. Alternatives, because some peacemaking is open to the community[^readings] | **P4** |
-| 1-403 Exceptions to Confidentiality | Reports of child abuse or neglect, preventing serious harm, and disclosure that everyone agrees to in writing. The draft also has to say how a complaint under § 1-503 is heard without breaking confidentiality | **P4** |
+| 1-403 Exceptions to Confidentiality | Reports of child abuse or neglect, preventing serious harm, and disclosure that everyone agrees to in writing. A person may also complain in private under § 1-503, repeating only what the complaint needs | **P4** |
 | 1-404 Testimony by the Person Who Led | A peacemaker, mediator or arbitrator is not called as a witness in any court. The commentary warns that another government's court may not follow the rule[^beyond] | **P4** |
 | 1-405 Protected Knowledge | Nobody is made to disclose sacred or clan knowledge, and one person cannot release what belongs to a group | |
 | 1-406 Records | What is written down, who keeps it, and when it is destroyed | P15 |
@@ -201,7 +201,7 @@ The base covers divorce, custody, visits, care of elders and disputes among rela
 | 7-105 Voice of the Child | How a child's view is heard without making the child choose | |
 | 7-106 Agreements About Children | An agreement that changes custody or placement has no legal effect until a judge approves it for the child's good. Small family promises, such as chores, need no judge | **F2** |
 | 7-107 Child Support | What parents can agree to, and what they cannot give up for the child | **F2** |
-| 7-108 Child Protection Cases (optional) | A case comes in only by court referral, with the child welfare office told. Whether a family may come before a petition is filed, under a written agreement with that office, is offered as a further alternative.[^readings] Needed only with the second alternative in § 7-102 | **F1** |
+| 7-108 Child Protection Cases (optional) | A case comes in only by court referral, with the child welfare office told. Whether a family may come before a petition is filed, under a written agreement with that office that leaves out serious abuse, is offered as a further alternative.[^readings] Needed only with the second alternative in § 7-102 | **F1** |
 | 7-109 Customary Adoption and Guardianship | These stay under the nation's own law, and the code does not define them | |
 
 ## Order of drafting
