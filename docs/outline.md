@@ -115,7 +115,7 @@ There is one model code with a division for each way of resolving disputes (lead
 | 4. Arbitration | Agreements to arbitrate, awards, and separate, limited waivers of immunity | Decided |
 | 5. Negotiation | Who may negotiate for the nation and how a settlement binds it | Scope question 4 (the plan recommends a short division) |
 | 6. Restorative processes | Only the hand-off points between a court case and a consensual process | Decided (scope question 2) |
-| 7. Family matters | Family mediation with screening built in; how far it reaches is open | Scope question 6 (the plan recommends adults and parents, with child welfare as a lettered alternative) |
+| 7. Family matters | Family mediation with screening built in; how far it reaches is open | Scope question 6 (the plan recommends divorce, custody, care of elders and disputes among relatives, with child protection as a lettered alternative) |
 
 Every division uses the drafting rules already set: "shall" for a duty, "shall not" for a prohibition and "may" for permission; a named actor; placeholders for nation-specific words; and lettered alternatives that each work alone ([style guide, section 4](style-guide.md#4-model-provisions)). Employment disputes appear only in commentary under the recommendation for scope question 5.
 
