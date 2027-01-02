@@ -19,6 +19,10 @@ CITATION = re.compile(r"\[@[^\]]*\]|\[\^[^\]]*\]")
 SECTION_NUMBER = re.compile(r"§+\s*[\w.:()-]*\w\)*")
 QUOTATION = re.compile(r"\"([^\"]+)\"")
 ITALIC = re.compile(r"(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_[^_\s][^_]*_(?!\w)")
+# A citation written out in parentheses, as the essays have it, and the page or section inside one.
+WRITTEN = re.compile(r"\]\(|§|\((?:[^()]*\s)?(?:1[5-9]|20)\d\d\)|\bId\.|\b(?:Rule|art\.|ch\.|tit\.) ?[\dIVX]|\bat \d|^Project search\b")
+PINNED = re.compile(r"§|\bId\.|\b(?:Rules?(?: of(?: [A-Z]\w+)+)?|art\.|ch\.) ?[\dIVX]|\bat \d|\d, \d+(?:[-\u2013]\d+)?(?: n\.\d+)? \(")
+OWN_SENTENCE = re.compile(r"\b(?:is|are|was|were|has|have|must|may|shall|should|will)\b")
 PART = r"\((?:[0-9A-Za-z]{1,4})\)"
 NOTE = re.compile(rf"^(?:Alternative ([A-Z]), )?(?:(This section)|(?:[Ss]ubsection|[Pp]aragraph|[Ss]ubparagraph) ((?:{PART})+))\. ({'|'.join(LABELS)})\. ")
 
@@ -41,20 +45,50 @@ PART_11 = [
 CHANGED, PART_11 = ([(kind, rule, re.compile(pattern, re.I), advice) for kind, rule, pattern, advice in checks] for checks in (CHANGED, PART_11))
 
 
+def mark_citations(text):
+    """The text with each citation written in parentheses turned into [@written], or [@written, pinned] if it gives a page or a section. Its periods and numbers are then not read as ours."""
+    out, start = [], 0
+    while (start := text.find("(", start_of_rest := start)) >= 0:
+        depth, end = 0, start
+        for end in range(start, len(text)):
+            depth += {"(": 1, ")": -1}.get(text[end], 0)
+            if not depth:
+                break
+        inside = text[start + 1:end]
+        # A parenthesis with a sentence of our own in it is prose, even if it names a section.
+        prose = OWN_SENTENCE.search(ITALIC.sub("", check_draft.QUOTED.sub("", re.sub(r"\[[^\]]*\]\([^)]*\)", "", inside))))
+        if not depth and text[start - 1:start] != "]" and WRITTEN.search(inside) and not prose:
+            seen = re.sub(r"\]\([^)\s]*\)", "]", inside)
+            out.append(text[start_of_rest:start] + ("[@written, pinned]" if PINNED.search(seen) else "[@written]"))
+            start = end + 1
+        else:
+            out.append(text[start_of_rest:start + 1])
+            start += 1
+    return "".join(out) + text[start_of_rest:]
+
+
 def plain(text):
     """The words of our own that a reader sees: no citations, section numbers, links or quotations."""
-    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", CITATION.sub("", text))
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", CITATION.sub("", mark_citations(text)))
     text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", text)
     return SECTION_NUMBER.sub("§", text)
 
 
 def paragraphs(body):
-    """Each block of prose, without headings, tables, fences and block quotations."""
+    """Each block of prose, without headings, tables, fences and block quotations. An Analysis box is our own prose, so it stays, in either form: "::: analysis Title" or "> **Analysis.**"."""
     body = re.sub(r"(?ms)^```.*?^```$", "", body)
+    body = re.sub(r"(?m)^:{3,}.*$", "", body)
+    body = re.sub(r"(?m)^> ?(?:\S{0,3} ?\*\*Analysis\.?\*\*\.?)((?:.*\n?)(?:^>.*\n?)*)", lambda box: re.sub(r"(?m)^> ?", "", box.group(1)), body)
     for block in re.split(r"\n\s*\n|\n(?=\d+\. )", body):
         line = " ".join(block.split())
-        if line and not line.startswith(("#", "|", ">", ":::")):
+        if line and not line.startswith(("#", "|", ">")):
             yield line
+
+
+def labels_of(body):
+    """The headings and the cells of each table. They are our own words, but they are not sentences."""
+    for line in re.findall(r"(?m)^(?:#|\|).*$", re.sub(r"(?ms)^```.*?^```$", "", body)):
+        yield from (cell for cell in (cell.strip() for cell in line.lstrip("# ").split("|")) if re.search(r"\w", cell))
 
 
 def check_wording(text, place, found, as_written):
@@ -84,14 +118,14 @@ def check_sentences(body, name, found):
 
 def check_sources(body, name, found):
     """Rules 11.9 and 11.11: a citation follows each fact and each quotation."""
-    for paragraph in paragraphs(body):
+    for paragraph in map(mark_citations, paragraphs(body)):
         # A citation after the period belongs to the sentence before it.
         for sentence in re.split(r"(?<=[.?])\s+(?=[A-Z\"*(])|(?<=\])\s+(?=[A-Z\"*(])", paragraph):
             cited = CITATION.search(sentence) or "§" in sentence
             for quotation in QUOTATION.findall(sentence):
                 if words(quotation) < SHORTEST_QUOTATION:
                     continue
-                if cited:
+                if cited and "[@written]" not in sentence:
                     found.add("READ", "11.11", name, quotation, "does this match the page word for word, and is the page or section cited?")
                 else:
                     found.add("FAIL", "11.11", name, quotation, "cite the page or section of the quotation")
@@ -132,7 +166,7 @@ def check_notes(text, provision, name, found):
         labels = re.findall(PART, part or "")
         explained.add((alternative, None if whole else labels[0].strip("()")))
         if label == "Source":
-            if not (CITATION.search(note) or "§" in note):
+            if not (CITATION.search(mark_citations(note)) or "§" in note):
                 found.add("FAIL", "11.6", place, note, "name the law and the section")
             if not re.search(r"\b(?:cop(?:y|ies|ied)|adapt(?:s|ed)?|compare[sd]?)\b", note, re.I):
                 found.add("FAIL", "11.6", place, note, "say whether the draft copies, adapts or only compares the source")
@@ -166,5 +200,5 @@ def check_essay(body, name, found, as_written):
 def check_prose(body, name, found, as_written):
     check_sentences(body, name, found)
     check_sources(body, name, found)
-    for paragraph in paragraphs(body):
+    for paragraph in [*paragraphs(body), *labels_of(body)]:
         check_wording(re.sub(r"^\d+\. ", "", paragraph), name, found, as_written)

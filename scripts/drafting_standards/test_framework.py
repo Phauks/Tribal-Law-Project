@@ -210,6 +210,34 @@ class Explanations(Sections):
         self.assertNotIn("11.12", self.fails(ESSAY))
         self.assertIn("11.12", self.fails(ESSAY[:1200]))
 
+    def test_a_written_citation_is_not_our_prose(self):
+        plain = "Each keeper waits for daylight"
+        quoted = f'{plain}, because "a lamp at night hides the damage"'
+        for citation in (
+            "(Ann Lake, [*Boats at Night*](https://example.org/a_(b)), 11 Am. Indian L. Rev. 89, 103 (1983))",
+            "(*Lake v. Hill*, 554 U.S. 316, 337 (2008))",
+            "([Lakeside Rules of Procedure, Rule 58](https://example.org/rules.pdf))",
+            "([Lakeside Rule of Civil Procedure 301(A)](https://example.org/rules.pdf))",
+            "([Lakeside Const. art. XIII, § 7(a)](https://example.org/const.pdf); *see* Hillside Code tit. 1, ch. 4, § 10)",
+            "(Lakeside Const., at 12)",
+            "(*Id.* at 83)",
+        ):
+            self.assertEqual(self.fails(ESSAY + f"\n{quoted} {citation}.\n"), set(), citation)
+        for citation in ("", " (*Lake v. Hill*, 7 Am. Tribal Law 633 (2008))", " ([Lakeside laws](https://example.org/11))"):
+            self.assertIn("11.11", self.fails(ESSAY + f"\n{quoted}{citation}.\n"), citation)
+        self.assertIn("11.2", self.fails(ESSAY + f"\n{plain} (a keeper shall wait, § 4).\n"))
+
+    def test_plain_uses_of_said_and_above_pass(self):
+        for sentence in ("Nothing said in the meeting can be used later.", "Nothing said can be used if the case returns.", "Custom stands above its statutes."):
+            self.assertEqual(self.fails(ESSAY + f"\n{sentence}\n"), set(), sentence)
+        self.assertIn("3.2", self.fails(ESSAY + "\nThe borrower returned said canoe.\n"))
+        self.assertIn("5.5", self.fails(ESSAY + "\nThe rules above apply to a paddle.\n"))
+
+    def test_our_words_outside_a_paragraph_are_tested(self):
+        for words in ("## What a victim may ask", "| Version | What changes |\n| --- | --- |\n| A | The victim decides |", "> \u2139\ufe0f **Analysis.** In our judgment, the victim decides.", "::: analysis A Title\nIn our judgment, the victim decides.\n:::"):
+            self.assertIn("3.9", self.fails(ESSAY + f"\n{words}\n"), words)
+        self.assertNotIn("3.9", self.fails(ESSAY + "\n> The victim may speak first.\n"))
+
     def test_an_essay_can_pass(self):
         self.write(ESSAY)
         section = self.sign()
