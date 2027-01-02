@@ -188,14 +188,15 @@
 
 <button
 	bind:this={opener}
-	class="icon-button"
+	class="icon-button masthead-button request-change-button"
 	type="button"
 	aria-haspopup="dialog"
 	aria-label="Request a Change"
 	title="Request a Change"
 	onclick={open}
 >
-	<Flag size={24} />
+	<Flag size={20} strokeWidth={1.75} />
+	<span class="masthead-button-name" aria-hidden="true">Request a Change</span>
 </button>
 
 {#if scripted}

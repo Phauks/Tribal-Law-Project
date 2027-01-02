@@ -29,6 +29,8 @@ queries:
 - Which congressional hearings, reports and prints on Indian affairs from before 1995 the Internet Archive holds and GovInfo and the Serial Set do not
 - Which of the National Archives' photographs of the signed Indian treaties can be had without its catalog, which bars scripts
 - What the Board of Indian Commissioners, the reform associations, the Society of American Indians and the Indian Service published on federal Indian policy from 1869 to 1945
+- Which older books, memorials, court records and agency compilations on Indian law and policy are out of copyright and not yet held
+- Which Bureau of American Ethnology publications bear on the names, languages, towns and governments of nations
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -81,3 +83,21 @@ Thread "Find more materials to collect". The download lists are under `research/
 - **Rights.** The Board's and the Indian Service's works are works of the United States government. The others were published before 1932, so their copyright has ended.
 - **Kept but not served.** Six boxes of the Board's files for 1912 to 1922, from the Edward E. Ayer Papers, are unpublished letters by many people, and their rights were not worked out.
 - **Dates.** The year of a Board report is the one the report covers, not the one it was printed in.
+
+## Older books and records
+
+- **What was taken.** 123 works, 27,000 pages, printed between 1728 and 1937: 47 books, 32 publications of the Indian Office, the Interior Department and other agencies, 28 memorials, protests, letters and pamphlets, 13 court records and briefs, and 3 legislative documents.
+- **Nations' own words.** Among them are seven papers of the Cherokee Nation and its Principal Chief, John Ross, from 1836 to 1896, two memorials of the Delaware Tribe, and papers on the Choctaw Nation's claims.
+- **Rules of the time.** The set includes the 1883 *Rules Governing the Court of Indian Offenses*, the Indian Office's compilations of its laws and regulations, and the collections of treaties printed in 1826, 1837, 1848 and 1873.
+- **Rights.** Works of the United States government have no copyright. The others were published before 1932, so their copyright has ended, except J. P. Kinney's *A Continent Lost, a Civilization Won* (1937). No renewal of its copyright was found in the Copyright Office's records for 1964 and 1965, so its protection ended after 28 years.
+- **Kept but not served.** The Indian Office's 1922 compilation on peyote describes ceremonies.
+- **Left out.** 19 items, with the reason for each in `selection.csv`: some were already held, and three are unpublished theses. Rex M. Potterf's *Indian Treaties as the Basis for Land Titles* (1931) is only lent by the Internet Archive.
+- **Titles.** They are kept as printed, including words no longer used for Native people.
+
+## Bureau of American Ethnology
+
+- **What was taken.** 24 titles, 10,732 pages, printed between 1881 and 1962: the *Handbook of American Indians North of Mexico* and the *Handbook of American Indian Languages*, each in two parts; John R. Swanton's *The Indian Tribes of North America*; eight bibliographies of language families by James Constantine Pilling; and studies of intertribal organizations, towns and houses, and the nations of Virginia and the Carolinas.
+- **Why these.** They were picked for the names, languages, towns and governments of nations. The Bureau's volumes on ceremonies, sacred songs and burials were not collected.
+- **Kept but not served.** The First, Forty-second and Forty-sixth Annual Reports each mix accounts of government with ceremonies or burials, so they wait for a person to read them.
+- **Left out.** *The Omaha Tribe*, in the Twenty-seventh Annual Report, was left out because it prints sacred material.
+- **Rights.** Works of the United States government have no copyright. Bulletins 149 and 180 also print papers by people outside the government. A search of their text found no copyright notice, which the law then required.

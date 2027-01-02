@@ -6,6 +6,8 @@
 	import { tick } from 'svelte';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import Search from '@lucide/svelte/icons/search';
 	import CountBadge from './CountBadge.svelte';
@@ -17,7 +19,8 @@
 		details,
 		image,
 		contact = [],
-		back
+		back,
+		steps
 	}: {
 		details: MapDetails;
 		/** The nation's seal or logo, where it may be shown. */
@@ -25,6 +28,10 @@
 		contact?: MapDetailsContact[];
 		/** The back arrow, on the Map page, which brings back the table. */
 		back?: { label: string; onclick: () => void };
+		/**
+		 * Arrows to the place before and after this one, such as the land cession ceded before it, so a reader goes through them one at a time without leaving the map (Trevor, Dec. 18, 2026). `position` is where this one stands, such as "61 of 717".
+		 */
+		steps?: { position: string; previous?: { label: string; onclick: () => void }; next?: { label: string; onclick: () => void } };
 	} = $props();
 
 	const identifier = $props.id();
@@ -59,10 +66,21 @@
 </script>
 
 <section class="map-details" aria-labelledby="{identifier}-title">
-	{#if back}
-		<button type="button" class="back" onclick={back.onclick}>
-			<ArrowLeft aria-hidden="true" size={20} />{back.label}
-		</button>
+	{#if back || steps}
+		<div class="top-row">
+			{#if back}
+				<button type="button" class="back" onclick={back.onclick}>
+					<ArrowLeft aria-hidden="true" size={20} />{back.label}
+				</button>
+			{/if}
+			{#if steps}
+				<div class="steps" role="group" aria-label="Go through them one at a time">
+					<button type="button" class="icon-button step" aria-label={steps.previous ? `Earlier: ${steps.previous.label}` : 'Earlier'} title={steps.previous ? steps.previous.label : undefined} disabled={!steps.previous} onclick={() => steps.previous?.onclick()}><ChevronLeft size={20} aria-hidden="true" /></button>
+					<span class="position">{steps.position}</span>
+					<button type="button" class="icon-button step" aria-label={steps.next ? `Later: ${steps.next.label}` : 'Later'} title={steps.next ? steps.next.label : undefined} disabled={!steps.next} onclick={() => steps.next?.onclick()}><ChevronRight size={20} aria-hidden="true" /></button>
+				</div>
+			{/if}
+		</div>
 	{/if}
 	<p class="kind">{details.kind}</p>
 	<div class="head">
@@ -191,6 +209,44 @@
 		border: 1px solid var(--color-line);
 		border-radius: var(--radius-panel);
 		background: var(--color-paper);
+	}
+
+	/* The back arrow on the left and the arrows through the list on the right, on one line. */
+	.top-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-1) var(--space-3);
+		margin: calc(-1 * var(--space-2)) 0 var(--space-1);
+	}
+
+	.top-row .back {
+		margin: 0;
+	}
+
+	.steps {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		margin-left: auto;
+	}
+
+	.step {
+		color: var(--color-link);
+	}
+
+	.step:disabled {
+		color: var(--color-ink-muted);
+		opacity: 0.55;
+		cursor: default;
+	}
+
+	.position {
+		color: var(--color-ink-muted);
+		font-size: var(--font-size-small);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
 	}
 
 	/* The back arrow reads as a link, like the sidebar's back control. */

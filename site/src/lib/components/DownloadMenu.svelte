@@ -163,8 +163,9 @@
 
 
 {#if !scripted}
-<a class="icon-button download-button" href="/downloads" aria-label="Data sets" title="Data sets">
-	<Download size={24} />
+<a class="icon-button masthead-button download-button" href="/downloads" aria-label="Data sets" title="Data sets">
+	<Download size={20} strokeWidth={1.75} />
+	<span class="masthead-button-name" aria-hidden="true">Data sets</span>
 </a>
 {:else}
 <!-- Escape and leaving the menu close it from anywhere inside; the button and links are the controls. -->
@@ -172,7 +173,7 @@
 <div class="download" {@attach closeWhenLeft(() => open, () => (open = false))} {onkeydown}>
 	<button
 		bind:this={button}
-		class="icon-button download-button"
+		class="icon-button masthead-button download-button"
 		type="button"
 		aria-expanded={open}
 		aria-controls="download-choices"
@@ -180,7 +181,8 @@
 		title="Download"
 		onclick={toggle}
 	>
-		<Download size={24} />
+		<Download size={20} strokeWidth={1.75} />
+		<span class="masthead-button-name" aria-hidden="true">Download</span>
 	</button>
 	<div class="download-panel" id="download-choices" hidden={!open} bind:this={panel}>
 		<p class="group-heading" id="download-this-page">This page</p>
@@ -430,7 +432,7 @@
 	}
 
 	/*
-	 * Phones: the button is inside the More panel, so the list opens across
+	 * Phones: the button is inside the More menu, so the list opens across
 	 * the screen just under the masthead rather than under the button.
 	 */
 	@media (max-width: 40rem) {

@@ -180,14 +180,15 @@
 
 <button
 	bind:this={opener}
-	class="icon-button needs-scripts"
+	class="icon-button masthead-button print-button needs-scripts"
 	type="button"
 	aria-haspopup="dialog"
 	aria-label="Print this page"
 	title="Print this page"
 	onclick={open}
 >
-	<Printer size={24} />
+	<Printer size={20} strokeWidth={1.75} />
+	<span class="masthead-button-name" aria-hidden="true">Print</span>
 </button>
 
 <Modal bind:this={modal} bind:selected title="Print this page" {sections} onclose={returnFocus} actionsAtEnd>
