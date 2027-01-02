@@ -1,14 +1,14 @@
 # Working outline: model code, book and website
 
-**Version 0.6, Nov. 23, 2026.** This is the project's framework: the parts, divisions and website sections, and what each one is for. It is a working draft that will change. Nothing here is provision text, which waits for Gate 1 and Gate 2 under the [roadmap](roadmap.md). A readable copy for review and comments is kept as a Claude Doc ([working outline](https://claude.ai/artifact/CMngzviK5V9QX2htVpgpT7)); this file is the record.
+**Version 0.7, Jan. 2, 2027.** This is the project's framework: the parts, divisions and website sections, and what each one is for. It is a working draft that will change. Nothing here is provision text, which waits for Gate 2 under the [roadmap](roadmap.md). The model code's sections, their choices and the order of drafting are in the [plan for the whole model code](model-code-plan.md). A readable copy for review and comments is kept as a Claude Doc ([working outline](https://claude.ai/artifact/CMngzviK5V9QX2htVpgpT7)); this file is the record.
 
 The project is built for the website first; the book's order, title and print form are settled later, at export time (lead author, Nov. 22, 2026).
 
 ## How this outline works
 
 - **It is versioned.** Each change is a pull request and adds a row to the [version history](#version-history), so earlier shapes stay visible in git.
-- **Gate 2 approves a version, not a final shape.** When the lead author and the faculty advisors approve it, that version is saved as a decision record, as the [roadmap](roadmap.md#gate-2-scope-and-outline-approved) requires. Later editions can change it the same way.
-- **It stays top level.** Each item gets a name, a one-line purpose and a status. Section lists inside divisions come later, during drafting.
+- **Gate 2 approves a version, not a final shape.** When the lead author approves it, that version is saved as a decision record, as the [roadmap](roadmap.md#gate-2-scope-and-outline-approved) requires. The faculty advisors comment on the first draft instead ([decision record 0072](decisions/0072-advisors-comment-on-a-draft.md)). Later editions can change it the same way.
+- **It stays top level.** Each item gets a name, a one-line purpose and a status. The section list inside each division is in the [plan for the whole model code](model-code-plan.md).
 - **Markers.** "Exists" means a draft or records are already in the repository. "Decided" means the lead author has settled it. "Gate 1" means its contents depend on the lead author's data review. "Scope question *n*" means it waits for an answer in [Open scope questions](#open-scope-questions).
 
 ## How the pieces fit
@@ -109,15 +109,15 @@ There is one model code with a division for each way of resolving disputes (lead
 
 | Division | What it covers | Status |
 | --- | --- | --- |
-| General provisions | Purpose, definitions, relation to the Tribal court, referral and return to court, safety screening (including for domestic violence), confidentiality and privilege, who may serve, entry and effect of agreements | Decided; contents wait on Gate 1 |
-| Mediation | The process from start to close | Decided |
-| Arbitration | Agreements to arbitrate, awards, and separate, limited waivers of immunity | Decided |
-| Negotiation | Who may negotiate for the nation and how a settlement binds it | Tentative; scope question 4 |
-| Peacemaking | Creating or recognizing a nation's peacemaking forum, choosing peacemakers, coming to and leaving peacemaking, protecting what is sacred, effect of agreements; the process itself is left to the nation's tradition | Decided ([decision record 0026](decisions/0026-model-peacemaking-code.md)) |
-| Restorative processes | Only the hand-off points between a court case and a consensual process | Decided (scope question 2); contents wait on Gate 1 |
-| Family matters | Family mediation with screening built in; how far it reaches is open | Scope question 6 (kept open); Gate 1 |
+| 1. General provisions | Purpose, definitions, relation to the Tribal court, referral and return to court, safety screening (including for domestic violence), confidentiality and privilege, who may serve, entry and effect of agreements | Decided |
+| 2. Peacemaking | Creating or recognizing a nation's peacemaking forum, choosing peacemakers, coming to and leaving peacemaking, protecting what is sacred, effect of agreements; the process itself is left to the nation's tradition | Decided ([decision record 0026](decisions/0026-model-peacemaking-code.md)) |
+| 3. Mediation | The process from start to close | Decided |
+| 4. Arbitration | Agreements to arbitrate, awards, and separate, limited waivers of immunity | Decided |
+| 5. Negotiation | Who may negotiate for the nation and how a settlement binds it | Scope question 4 (the plan recommends a short division) |
+| 6. Restorative processes | Only the hand-off points between a court case and a consensual process | Decided (scope question 2) |
+| 7. Family matters | Family mediation with screening built in; how far it reaches is open | Scope question 6 (the plan recommends adults and parents, with child welfare as a lettered alternative) |
 
-Every division uses the drafting rules already set: must, must not and may; a named actor; placeholders for nation-specific words; and lettered alternatives that each work alone ([style guide, section 4](style-guide.md#4-model-provisions)). Employment disputes appear only in commentary under the recommendation for scope question 5.
+Every division uses the drafting rules already set: "shall" for a duty, "shall not" for a prohibition and "may" for permission; a named actor; placeholders for nation-specific words; and lettered alternatives that each work alone ([style guide, section 4](style-guide.md#4-model-provisions)). Employment disputes appear only in commentary under the recommendation for scope question 5.
 
 ## The website
 
@@ -147,7 +147,7 @@ The website is the primary edition. It carries every part, plus what print canno
 
 ## Open scope questions
 
-The lead author answered most questions on Nov. 22, 2026. Still open: 4 (deferred to Gate 2), 6 (kept open until Gate 1), and 11, 15 and 16 (waiting for the book). These replace and extend the roadmap's [scope questions for Gate 2](roadmap.md#scope-questions-for-gate-2).
+The lead author answered most questions on Nov. 22, 2026. Still open: 4 and 6 (the [plan](model-code-plan.md) recommends an answer to each), and 11, 15 and 16 (waiting for the book). These replace and extend the roadmap's [scope questions for Gate 2](roadmap.md#scope-questions-for-gate-2).
 
 | # | Question | Recommendation | Why |
 | --- | --- | --- | --- |
@@ -199,6 +199,7 @@ The 1st Edition covers Native nations in the United States, as the [charter's pu
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.7 | Jan. 2, 2027 | Proposed division order and numbers, with peacemaking second; sections, choices and drafting order moved to the plan for the whole model code; recommendations on scope questions 4 and 6; advisors comment on a draft, not the outline (decision record 0072); duty words follow the drafting standards |
 | 0.6 | Nov. 23, 2026 | Model court forms for people filing in Tribal courts drafted ahead of Gate 2 (decision record 0049); division forms still wait for the general division |
 | 0.5 | Nov. 22, 2026 | Methods catalog unblocked: all 33 method records adopted (Gate 1 item 6) |
 | 0.4 | Nov. 22, 2026 | Lead author's answers to scope questions 2, 3, 5, 7, 8, 9, 10, 12 and 14 recorded; definitions move into the general division; question 4 deferred to Gate 2 and question 6 kept open |

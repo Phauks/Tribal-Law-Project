@@ -31,7 +31,7 @@ The full council moves to its phase when the nonprofit exists and can fund it, a
 | Power | Matters |
 | --- | --- |
 | Consent | Sacred, ceremonial and religious material, including myths and teachings; pictures of Native people, living or dead; privacy rules for Native individuals in hosted records; reuse of data or knowledge that Native people or organizations created, such as Native Land Digital; the charter's commitments 1, 4, 5, 6 and 10 |
-| Consultation | Model code provisions that rest on custom or tradition, including the peacemaking track, at Gate 2; essays and book chapters about named nations; terminology, biographies and recognition labels; outreach to nations; the Native artist contest; uses of AI on Native material |
+| Consultation | Model code provisions that rest on custom or tradition, including the peacemaking track, on the first draft; essays and book chapters about named nations; terminology, biographies and recognition labels; outreach to nations; the Native artist contest; uses of AI on Native material |
 | Notice | New data collections about Native people; new kinds of nation pages; counts and kinds of nations' requests to correct, restrict or remove material |
 
 The first council advises on all of these.
@@ -58,7 +58,7 @@ These decisions stay in force, as interim, until the council has reviewed them. 
 | 14 | Biographies of Native people, including treaty leaders matched by script | [biographies.md](biographies.md) | Second |
 | 15 | Terminology: "Native nations"; Native Hawaiians are not called a tribe | [terminology.md](terminology.md), [data-roadmap.md](data-roadmap.md) | Second |
 | 16 | Collect and serve repatriation (NAGPRA) notices | [data-roadmap.md](data-roadmap.md) | Second |
-| 17 | Peacemaking as its own track | [0026](decisions/0026-model-peacemaking-code.md) | At Gate 2 |
+| 17 | Peacemaking as its own track | [0026](decisions/0026-model-peacemaking-code.md) | On the first draft ([0072](decisions/0072-advisors-comment-on-a-draft.md)) |
 | 18 | Supreme Court scope includes cases with no Native party | [Roadmap, Parked research](roadmap.md#parked-research) | Later |
 | 19 | Cover and interior art by Native artists through a contest | [Charter, commitment 7](charter.md#7-credit-authorship-and-art) | Later |
 | 20 | AI used on Native material: source watch triage, fact check, translation | [0059](decisions/0059-watch-for-new-legal-sources-with-plug-in-watchers.md), [0064](decisions/0064-check-facts-against-their-sources-and-answer-from-our-records.md) | Later |
