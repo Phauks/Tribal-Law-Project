@@ -36,8 +36,8 @@
 		startPage?: number;
 		/** Says how many pages the file has once it is read. */
 		onpages?: (count: number) => void;
-		/** Called when a page's words are laid over its picture, so matches in them can be marked. */
-		onwords?: () => void;
+		/** Called with the page's number when its words are laid over its picture, so matches in them can be marked and a text beside the scan can follow them. */
+		onwords?: (page: number) => void;
 	}
 
 	let { file, title, name, startPage, onpages, onwords }: Props = $props();
@@ -209,7 +209,7 @@
 			await textLayer.render();
 			holder.classList.add('drawn');
 			settle(number);
-			onwords?.();
+			onwords?.(number);
 		} catch (problem) {
 			// The picture stays; the words are tried again with it when the page next comes near the screen.
 			holder.querySelector('.textLayer')?.replaceChildren();
