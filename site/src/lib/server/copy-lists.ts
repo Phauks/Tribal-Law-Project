@@ -185,6 +185,7 @@ const folderLists: Record<string, string> = {
 	'recognition-lists': 'recognition-lists',
 	'indian-affairs-manual': 'indian-affairs-manual',
 	'interior-tribal-consultations': 'interior-tribal-consultations',
+	'repatriation-review-committee': 'repatriation-review-committee',
 	'indian-health-manual': 'indian-health-manual',
 	'attorney-general-opinions': 'attorney-general-opinions',
 	'commissioner-reports': 'commissioner-reports',
@@ -197,7 +198,8 @@ const folderLists: Record<string, string> = {
 	'historic-nation-laws': 'historic-nation-laws',
 	'historic-maps': 'historic-maps',
 	'reform-and-policy-records': 'reform-and-policy-records',
-	'older-books-and-records': 'older-books-and-records'
+	'older-books-and-records': 'older-books-and-records',
+	'bureau-of-american-ethnology': 'bureau-of-american-ethnology'
 };
 
 /** The lists that are not one nation's, in page order: federal documents, then state material. */
@@ -237,6 +239,7 @@ const fixedGroups: Record<string, string> = {
 	'recognition-lists': 'Lists of federally recognized nations',
 	'indian-affairs-manual': 'Indian Affairs Manual',
 	'interior-tribal-consultations': 'Interior Department consultations with Native nations',
+	'repatriation-review-committee': 'Repatriation Review Committee meetings',
 	'indian-health-manual': 'Indian Health Manual',
 	'attorney-general-opinions': 'Attorney General opinions',
 	'commissioner-reports': 'Commissioner of Indian Affairs annual reports',
@@ -250,6 +253,7 @@ const fixedGroups: Record<string, string> = {
 	'historic-maps': 'Historic maps',
 	'reform-and-policy-records': 'Reform and policy records, 1869 to 1945',
 	'older-books-and-records': 'Older books and papers on Indian affairs, 1728 to 1937',
+	'bureau-of-american-ethnology': 'Bureau of American Ethnology publications',
 	'other-federal': 'Other federal documents',
 	// Published state and territorial court opinions (decision record 0060).
 	'state-court-opinions': 'State court opinions',

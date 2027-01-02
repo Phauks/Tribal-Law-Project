@@ -13,6 +13,8 @@
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
+	import VoteKey from '#lib/components/VoteKey.svelte';
+	import VoteTag from '#lib/components/VoteTag.svelte';
 	import { readableDate } from '#lib/readable-date.ts';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import type { PageProps } from './$types';
@@ -137,6 +139,7 @@
 
 <Collapsible heading="Cases on this site" identifier="cases" count={data.cases.length}>
 	<DataTable identifier="cases-{data.key}" label="Table: cases decided by the {data.name}" columns={caseColumns} rows={caseRows} rowName={['case', 'cases']} download="{data.key}-cases" filters>
+		{#snippet legend()}<VoteKey />{/snippet}
 		{#snippet cell(row, column)}
 			{@const item = caseByKey.get(row.key)}
 			{#if item && column.key === 'name'}
@@ -144,7 +147,7 @@
 			{:else if item}
 				<ul class="opinions">
 					{#each item.opinions.filter((opinion) => opinion.column === column.key) as opinion (opinion.fullName)}
-						<li>{#if opinion.link}<a href={opinion.link}>{opinion.justice}</a>{:else}{opinion.justice}{/if}{#if opinion.qualifier}{' '}<span class="muted">({opinion.qualifier})</span>{/if}</li>
+						<li><VoteTag side={opinion.side}>{#if opinion.link}<a href={opinion.link}>{opinion.justice}</a>{:else}{opinion.justice}{/if}{#if opinion.qualifier}{' '}<span class="muted">({opinion.qualifier})</span>{/if}</VoteTag></li>
 					{/each}
 				</ul>
 			{/if}

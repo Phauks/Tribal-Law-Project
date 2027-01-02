@@ -55,3 +55,7 @@ Still open:
 - A Florida rule's title differs between the state's rule page and the chapter file it was read from (62-602.360).
 
 The 275 corrected records held back from pull request #903 (259 Indian Claims Commission opinions, 15 executive orders and proclamations and one letter), and 252 of the notices, had no archived copy, which the record check asks for first. For 50 opinions the Wayback Machine holds a 2006 capture of the library's earlier address that is the same file, byte for byte. For the rest the archive listed is this site's own public copy, after `scripts/captures/list_own_copies.py` downloaded it and found the SHA-256 the record gives. Ten records link to items in the Internet Archive, which the record check now counts as archived.
+
+## The January 2027 collections
+
+The Interior consultations, the reform and policy records, the congressional committee documents and the signed treaty photographs collected on Jan. 1 were checked the same day, and the first three were read in full and connected to nations, subjects, topics and laws: [Checking and connecting the documents collected in January 2027](../sessions/2027/2027-01-01-connecting-collected-documents.md).

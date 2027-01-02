@@ -151,7 +151,18 @@ export interface LanguageNationRow {
 	id: string;
 	nation: string;
 	name: string;
-	program?: { name: string; link: string; citations: CitationMark[] };
+	citations: CitationMark[];
+}
+
+/** A program where the language is taught, from the record of a nation that names the language (Trevor, Dec. 18, 2026: show where people can learn to speak it). */
+export interface LanguageProgramRow {
+	key: string;
+	name: string;
+	link: string;
+	/** The nation whose record names the program. */
+	id: string;
+	nation: string;
+	runBy: LanguageProgramFact['run_by'];
 	citations: CitationMark[];
 }
 
@@ -161,6 +172,7 @@ export interface LanguagePage {
 	names: InfoName[];
 	glance: FactGroup[];
 	rows: LanguageNationRow[];
+	programs: LanguageProgramRow[];
 	count: number;
 	map?: NationMapData;
 	/** "Dialects", or for an entry Glottolog files as a family (Ojibwa), "Languages in this group". */
@@ -236,18 +248,27 @@ export function languagePage(tag: string, drawMap?: (records: NationRecord[], so
 		glance.push({ field: 'endangered-languages-project', label: 'Endangered Languages Project', items: [{ text: language.name, link: project.link, citations: mark(project.source, 'Endangered Languages Project', language.name) }] });
 	}
 
+	uses.part('Where to learn it');
+	const programs: LanguageProgramRow[] = [];
+	for (const { record } of named) {
+		const nation = displayName(record.names.official);
+		for (const fact of (record.language_programs ?? []) as LanguageProgramFact[]) {
+			const program: LanguageProgramRow = { key: `${record.id}|${fact.link}`, name: fact.name, link: fact.link, id: record.id, nation, runBy: fact.run_by, citations: [] };
+			uses.citeFact(fact, 'Where to learn it', `${nation}: ${fact.name}`, program.citations);
+			programs.push(program);
+		}
+	}
+	programs.sort((first, second) => first.name.localeCompare(second.name, 'en'));
+
 	uses.part('Nations that name this language');
 	const rows: LanguageNationRow[] = [];
 	for (const { record, facts } of named) {
 		const nation = displayName(record.names.official);
-		const programFact: LanguageProgramFact | undefined = record.language_programs?.[0];
-		const program = programFact ? { name: programFact.name, link: programFact.link, citations: [] as CitationMark[] } : undefined;
-		if (program && programFact) uses.citeFact(programFact, 'Nations that name this language', `${nation}: ${programFact.name}`, program.citations);
 		// One row for each name a record gives; a record that gives the same name in two facts (two community rows of one source) has one row with both markers.
 		const byName = new Map<string, LanguageNationRow>();
 		for (const fact of facts) {
 			const name = String(fact.name);
-			const row = byName.get(name) ?? { key: `${record.id}|${name}`, id: record.id, nation, name, program, citations: [] };
+			const row = byName.get(name) ?? { key: `${record.id}|${name}`, id: record.id, nation, name, citations: [] };
 			uses.citeFact(fact, 'Nations that name this language', `${nation}: ${name}`, row.citations);
 			byName.set(name, row);
 		}
@@ -287,6 +308,7 @@ export function languagePage(tag: string, drawMap?: (records: NationRecord[], so
 		names,
 		glance,
 		rows,
+		programs,
 		count,
 		map,
 		dialectsHeading,

@@ -1,0 +1,70 @@
+---
+id: 2027-01-01-connecting-collected-documents
+date: '2027-01-01'
+researchers:
+- Trevor Goldsmith
+- Claude (AI assistant)
+tools:
+- kind: ai-assistant
+  name: Claude Haiku, a low-cost reader
+  detail: Read every document of three collections from first page to last, in parts of whole pages (about 90 KB each), and answered the questions in research/acquisition/reading-brief.md. It did not see the records.
+- kind: ai-assistant
+  name: Claude Sonnet
+  detail: Read 12 of the hearing parts again, drawn at random, to measure what the first reader gets wrong or misses.
+- kind: other
+  name: scripts/law/collected_connections.py
+  detail: Checked every quoted passage against the text, linked the nations' names, found the hearing days and wrote the records.
+- kind: other
+  name: Congress.gov API
+  detail: The bills the title pages print, since 1973, and the laws they became.
+purpose: 'Trevor asked on Jan. 1, 2027, that the newly collected records be checked against their sources and connected to the right nations, topics and cases.'
+queries:
+- Which nations testify in, write to, or are the subject of each collected hearing, consultation paper and reform publication
+- Whether the titles, dates and bill numbers taken from catalog entries agree with the scans
+- Which laws the bills heard in these hearings became
+sources_added: []
+limits: 'Every record stays Unverified: no person checked an answer. The reader misses nations. In 12 hearing parts read twice, the second reader confirmed 27 of its 28 nations and found 8 more, so about one nation in four was missed there. That is a small sample.'
+---
+
+# Checking and connecting the documents collected in January 2027
+
+The collections are the Interior consultations, the reform and policy records, the congressional committee documents and the photographs of signed treaties that [Volumes from the Internet Archive](2027-01-01-internet-archive-volumes.md) describes. Their records took titles, dates and numbers from catalog entries, and only the few titles that name a nation linked one.
+
+## What the sample showed
+
+One hundred and four documents were read whole first, in 434 parts. The reader's quotations stood in the text 97% to 99% of the time. The records' common mistakes were hearing days taken from letters printed in the hearing, missing bill numbers and no nations.
+
+## What was connected
+
+| Collection | Read in full | Name a nation | Links to nations | Have topics |
+| --- | --- | --- | --- | --- |
+| Interior consultations | 227 | 30 | 319 | 225 |
+| Reform and policy records | 231 | 213 | 2,188 | 231 |
+| Congressional hearings, reports and prints | 397 | 340 | 3,547 | 394 |
+
+Together they name 437 nations. 211 of the congressional documents give the bills they are on, and 64 link to the laws those bills became. Most consultation papers are letters to every nation, so they name none.
+
+A nation is linked when its own officers or members testify, write or sign, or when a whole article, chapter or section is about it. Names that fit no one nation, such as "Sioux" or "Chippewa", link none; `connections.csv` keeps them in its `names` column. `research/acquisition/names-in-documents.csv` gives the nations for 878 printed names that the nations' own records do not hold.
+
+The documents' citations to cases in the library already become links when a page shows the text, so no case was added to a record by hand.
+
+## What was corrected
+
+- **Hearing days.** 74 hearings had a day corrected or added from the scan's title page and its dated sittings. The day is now in `selection.csv`.
+- **Reports filed as hearings.** Two scans cataloged as hearings are the House report on the Native American Programs Amendments of 1986, H.R. Rep. No. 99-539. One also holds the report on H.R. 4421.
+- **Indian Truth.** Two issues cataloged as 1924 are Volume 26, Number 1 (January to May 1949) and Volume 25, Number 2 (March and April 1948). Neither prints a copyright notice, so both are in the public domain under the 1909 Act as codified in 1947 (17 U.S.C. §§ 10, 19 and 20).
+- **Board of Indian Commissioners.** The volume cataloged as the 1928 report holds five, the fifty-ninth to the sixty-third (1928 to 1932).
+- **Signed treaties.** Eight of the 47 records changed, most of them to name the nations the manuscript names. One, titled as the 1793 treaty with the Six Nations, holds New York's treaties of 1785 to 1790 with the Oneida, Tuscarora, Onondaga and Cayuga Nations, in a copy certified in 1793.
+- **Franklin's treaties.** The volume now lists the 16 nations whose treaties it prints.
+- **Scans without text.** Eighteen Google scans carried only Google's notice as text. Our OCR read them (4,016 pages), and 0.45% of the words it read are not in a dictionary ([pages](../../ocr/2027-01-01-scans-without-text-pages.csv)).
+- **Archived copies.** 230 of 231 consultation records now list the site's own copy, after a download matched its SHA-256. The 1914 Chinook annuity roll is stored and not served.
+
+## What was tried and not used
+
+A script that searched the texts for every nation's names and aliases does not find what the reader missed. The missed nations are named in full three times or fewer in their part. At three mentions or more, the search added one right nation and four wrong ones.
+
+## Left open
+
+- `senate-hearing-100-983` has badly garbled text and should be read again from the scan.
+- Seven laws that these hearings led to are not in the library: Pub. L. Nos. 99-130, 99-264, 100-580, 101-486, 101-501, 102-184 and 102-524.
+- The older books and papers, and the collections still arriving, are not connected.
