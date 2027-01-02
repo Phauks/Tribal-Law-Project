@@ -32,21 +32,26 @@ jobs:
                   if f.get('type') in ('partof_title', 'dates', 'object-type'): print('FACET', json.dumps([f.get('type'), [(x.get('title'), x.get('count')) for x in f.get('filters') or []]]))
           sys.exit(0 if page.get('next') else 9)
           P
-          fails=0
-          list() {
-            n=1; empty=0
-            while true; do
-              sleep 10
-              address="$2&fo=json"; [ "$n" -gt 1 ] && address="$2&sp=$n&fo=json"
-              code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$address") || code=000
-              if [ "$code" != 200 ]; then echo "STATUS $code $1 page $n"; fails=$((fails+1)); [ "$fails" -gt 12 ] && exit 1; sleep 60; continue; fi
-              if python3 -c "import json,sys; d=json.load(open('body')); sys.exit(0 if not d.get('results') else 1)"; then
-                echo "EMPTY $1 page $n"; python3 -c "import json; d=json.load(open('body')); print('WHY', json.dumps({k: d[k] for k in ('search','pagination','status','message','title') if k in d})[:1500])"
-                empty=$((empty+1)); [ "$empty" -gt 2 ] && return 0; sleep 60; continue
-              fi
-              python3 rows.py "$1" || return 0
-              n=$((n+1)); [ "$n" -gt "$3" ] && return 0
+          base="https://www.loc.gov/collections/code-of-federal-regulations/?q=Indians&c=100"
+          todo=$(seq 1938 1996)
+          for round in 1 2 3; do
+            again=""
+            for year in $todo; do
+              n=1
+              while true; do
+                sleep 10
+                address="$base&dates=$year&fo=json"; if [ "$n" -gt 1 ]; then address="$base&dates=$year&sp=$n&fo=json"; fi
+                code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$address") || code=000
+                if [ "$code" = 429 ]; then echo "STATUS 429, stopping"; exit 1; fi
+                if [ "$code" != 200 ]; then echo "STATUS $code $year page $n"; again="$again $year"; break; fi
+                result=0; python3 rows.py title25 || result=$?
+                if grep -q '"results":\[\]\|"results": \[\]' body; then echo "EMPTY $year"; again="$again $year"; break; fi
+                if [ "$result" != 0 ]; then echo "DONE $year"; break; fi
+                n=$((n+1))
+              done
             done
-          }
-          base=https://www.loc.gov/collections
-          list title25 "$base/code-of-federal-regulations/?q=Indians&c=50" 130
+            todo=$again
+            [ -n "$todo" ] || break
+            sleep 120
+          done
+          echo "LEFT $todo"
