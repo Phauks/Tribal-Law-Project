@@ -31,10 +31,8 @@ UNCAUGHT = {
     "3.1": "a reader",
     "5.2": "a reader",
     "6.3": "the structure check",
-    "6.6": "a reader",
+    "6.6": "the structure check",
     "6.7": "a reader",
-    "6.8": "a reader",
-    "6.9": "a reader",
     "8.1": "the grammar checker",
 }
 
@@ -106,6 +104,27 @@ class Standards(unittest.TestCase):
     def test_sections(self):
         self.assertEqual(structure(GOOD), set())
         self.assertLessEqual({"5.3", "5.4", "5.5", "5.7"}, structure(BAD))
+
+    def test_definitions(self):
+        good = """---
+number: "§ 99-103"
+title: Definitions
+alternatives: []
+variables: []
+---
+
+In this division:
+
+(a) "Canoe" means a narrow boat that a person moves with a paddle.
+
+(b) "Keeper" means the person who runs the boathouse.
+"""
+        self.assertEqual(structure(good), set(), structure(good))
+        self.assertIn("6.6", structure(good.replace("In this division:", "These words have these meanings:")))
+        self.assertIn("6.6", structure(good.replace('"Keeper" means', "Keeper means")))
+        self.assertIn("6.8", structure(good.replace('"Keeper" means', '"Canoe" means')))
+        self.assertIn("6.4", structure(good.replace('"Canoe" means', '"Paddle" means')))
+        self.assertIn("6.9", failures('"Canoe" has the meaning given in the federal boating law.'))
 
     def test_numbers_run_in_order(self):
         for index, part in enumerate(STANDARDS["parts"], 1):

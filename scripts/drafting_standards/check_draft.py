@@ -63,6 +63,8 @@ FAIL = [
     ("4.6", r"\*\*[^*]+\*\*|(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_+[^_]+_+(?!\w)|~~[^~]+~~|</?(?:b|strong|i|em|u|ins|s|del|strike)>", "no bold, italic, underlined or struck-through type"),
     ("5.5", r"\b(above|below|foregoing|preceding|following (?:section|subsection)|this act|elsewhere in this)\b(?! the age)", "cite the section or subsection by number"),
     ("6.2", r"\binclud(?:es?|ing),? (?:but|without)[^.;]{0,12}limit\w+(?: to)?", "\"includes\" already says the list is open"),
+    ("6.8", r"\"\",? (?:and|or) \"\" (?:each )?means?\b", "define one term for one meaning"),
+    ("6.9", r"\bha(?:s|ve) the (?:same )?meanings? (?:given|provided|stated|set|assigned|ascribed|used|as)\b|\bas (?:that term is )?defined (?:in|by|under|at) (?!§ ?\d{1,2}-\d{3}|subsection)", "write out the whole definition"),
     ("7.1", r"\b(?:the|The) (?:Tribe|Nation|Band|Pueblo|Community|Tribal Council|Tribal Court|Reservation|Rancheria)\b", "use the placeholder, such as {{nation.name}}"),
     ("7.1", r"\[[^\]]*\]", "use a placeholder or an alternative, not a bracket"),
     ("7.6", r"\b(?:all|any) (?:other )?(?:laws?|ordinances?|codes?|resolutions?)(?: and \w+)*(?: or parts? of \w+)?,? (?:in conflict|inconsistent|that conflict)", "name the law that is repealed"),
@@ -101,7 +103,7 @@ ROMAN = re.compile(r"^[ivx]+$")
 
 class Findings(list):
     def add(self, kind, rule, place, text, advice):
-        self.append((kind, rule, place, " ".join(text.split())[:90], advice))
+        self.append((kind, rule, place, " ".join(text.split())[:140], advice))
 
 
 def sentences(text):
@@ -119,7 +121,10 @@ def check_words(text, place, found):
     for kind, checks in (("FAIL", FAIL), ("READ", READ)):
         for rule, pattern, advice in checks:
             for match in pattern.finditer(unquoted):
-                found.add(kind, rule, place, unquoted[max(0, match.start() - 25):match.end() + 25], advice)
+                # A few words on each side, cut between words.
+                before = re.search(r"(?:\S+\s+){0,4}\S*$", unquoted[:match.start()]).group(0)
+                after = re.match(r"\S*(?:\s+\S+){0,4}", unquoted[match.end():]).group(0)
+                found.add(kind, rule, place, before + match.group(0) + after, advice)
 
 
 def check_length(units, found):
@@ -244,6 +249,16 @@ def check_version(title, text, name, found):
     defined = [match.group(1) for _, line, _ in units for match in re.finditer(r"\"([^\"]+)\" (?:means|includes)\b", line)]
     if definitions and [term.lower() for term in defined] != sorted(term.lower() for term in defined):
         found.add("FAIL", "6.4", name, ", ".join(defined), "put the terms in alphabetical order")
+    for term, count in collections.Counter(term.lower() for term in defined).items():
+        if count > 1:
+            found.add("FAIL", "6.8", name, term, "the term is defined more than once")
+    if definitions and units:
+        if not re.match(r"In this (?:code|division)\b", units[0][1]):
+            found.add("FAIL", "6.6", name, units[0][1], "open the definitions with \"In this code\" or \"In this division\"")
+        lists = [(path, line) for path, line, _ in units if path and not any(other != path and other[:len(path)] == path for other in paths)]
+        for path, line in lists:
+            if len(path) == min(len(other) for other, _ in lists) and not re.match(r"(?:In this (?:code|division), )?\"[^\"]+\"", line):
+                found.add("FAIL", "6.6", name, line, "start each definition with its term in quotation marks")
     if not definitions:
         whole = " ".join(line for _, line, _ in units)
         for term in defined:
