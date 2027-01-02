@@ -32,26 +32,11 @@ jobs:
                   if f.get('type') in ('partof_title', 'dates', 'object-type'): print('FACET', json.dumps([f.get('type'), [(x.get('title'), x.get('count')) for x in f.get('filters') or []]]))
           sys.exit(0 if page.get('next') else 9)
           P
-          base="https://www.loc.gov/collections/code-of-federal-regulations/?q=Indians&c=50"
-          todo=1987
-          for round in 1 2 3 4 5 6; do
-            again=""
-            for year in $todo; do
-              n=1
-              while true; do
-                sleep 10
-                address="$base&dates=$year&fo=json"; if [ "$n" -gt 1 ]; then address="$base&dates=$year&sp=$n&fo=json"; fi
-                code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$address") || code=000
-                if [ "$code" = 429 ]; then echo "STATUS 429, stopping"; exit 1; fi
-                if [ "$code" != 200 ]; then echo "STATUS $code $year page $n"; again="$again $year"; break; fi
-                result=0; python3 rows.py title25 || result=$?
-                if grep -q '"results":\[\]\|"results": \[\]' body; then echo "EMPTY $year"; again="$again $year"; break; fi
-                if [ "$result" != 0 ]; then echo "DONE $year"; break; fi
-                n=$((n+1))
-              done
-            done
-            todo=$again
-            [ -n "$todo" ] || break
-            sleep 60
+          base="https://www.loc.gov/collections/code-of-federal-regulations/?dates=1987&fo=json"
+          for rest in "&q=Indians&c=200" "&q=Indians&c=100&sb=title_s_desc" "&q=%22Title+25%22&c=100" "&q=Indian+Affairs+Interior&c=150"; do
+            sleep 10
+            code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$base$rest") || code=000
+            echo "STATUS $code $rest"
+            [ "$code" = 429 ] && exit 1
+            [ "$code" = 200 ] && { python3 rows.py title25 || true; }
           done
-          echo "LEFT $todo"
