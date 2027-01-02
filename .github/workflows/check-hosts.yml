@@ -44,22 +44,17 @@ jobs:
             done
           }
           base=https://www.loc.gov/collections
-          list issues "$base/chronicling-america/?fa=subject_ethnicity:indians+of+north+america&dates=1700/1931&c=25" 1
-          list papers "$base/directory-of-us-newspapers-in-american-libraries/?fa=subject_ethnicity:indians+of+north+america%7Cpartof_collection:chronicling+america&c=100" 4
-          list title25 "$base/code-of-federal-regulations/?fa=partof:code+of+federal+regulations:+title+25:+indians&c=100" 99
-          for year in 1938 1939 1940 1941 1942 1943 1944 1945 1946 1947 1948 1949; do
-            list title25 "$base/code-of-federal-regulations/?q=Indians&dates=$year&c=100" 9
-          done
+          list title25 "$base/code-of-federal-regulations/?q=Indians&c=100" 70
+          list papers "$base/chronicling-america/?fa=subject_ethnicity:indians+of+north+america&dl=title&dates=1700/1931&c=100" 1
   others:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Look for other public copies of the treaties and the Accountability Office reports
         run: |
-          for address in https://digitreaties.org/ https://digitreaties.org/treaties/about/; do
-            echo "STATUS $(curl -sSL -m 60 -o body -w '%{http_code} %{size_download} %{url_effective}' "$address")"; python3 -c "
-          import re;t=open('body').read();t=re.sub(r'(?s)<(script|style).*?</\1>','',t);print('TEXT',' '.join(re.sub(r'<[^>]+>',' ',t).split())[:5000])"; grep -oE '(href|src)="[^"]+"' body | sort -u | head -60 | sed 's/^/LINK /'
-            sleep 3
+          for wait in 5 90 180; do
+            sleep $wait
+            code=$(curl -sSL -m 90 -o body -w "%{http_code}" "https://web.archive.org/web/2026id_/https://www.gao.gov/tribal-and-native-american-issues"); echo "STATUS $code"; [ "$code" = 200 ] && break
           done
-          curl -sSL -m 90 -o body -w "STATUS %{http_code} %{size_download} %{url_effective}\n" "https://web.archive.org/web/2026id_/https://www.gao.gov/tribal-and-native-american-issues"
           grep -oiE '/products/gao-[0-9a-z-]+' body | sort -u | sed 's/^/PRODUCT /'
+          python3 -c "import re;t=open('body',errors='replace').read();print('TEXT',' '.join(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</.1>','',t)).split())[:3000])"
