@@ -7,7 +7,7 @@ permissions: {}
 jobs:
   congress:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: List title 25 and the newspaper titles, seven seconds apart
         run: |
@@ -38,8 +38,8 @@ jobs:
             while true; do
               sleep 10
               address="$2&fo=json"; [ "$n" -gt 1 ] && address="$2&sp=$n&fo=json"
-              code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$address")
-              if [ "$code" != 200 ]; then echo "STATUS $code $1 page $n"; fails=$((fails+1)); [ "$fails" -gt 5 ] && exit 1; sleep 90; continue; fi
+              code=$(curl -sSL -m 90 -o body -w "%{http_code}" "$address") || code=000
+              if [ "$code" != 200 ]; then echo "STATUS $code $1 page $n"; fails=$((fails+1)); [ "$fails" -gt 12 ] && exit 1; sleep 60; continue; fi
               if python3 -c "import json,sys; d=json.load(open('body')); sys.exit(0 if not d.get('results') else 1)"; then
                 echo "EMPTY $1 page $n"; python3 -c "import json; d=json.load(open('body')); print('WHY', json.dumps({k: d[k] for k in ('search','pagination','status','message','title') if k in d})[:1500])"
                 empty=$((empty+1)); [ "$empty" -gt 2 ] && return 0; sleep 60; continue
@@ -49,4 +49,4 @@ jobs:
             done
           }
           base=https://www.loc.gov/collections
-          list title25 "$base/code-of-federal-regulations/?q=Indians&c=100" 70
+          list title25 "$base/code-of-federal-regulations/?q=Indians&c=50" 130
