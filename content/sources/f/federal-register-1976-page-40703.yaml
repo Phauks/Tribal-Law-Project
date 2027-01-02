@@ -2,11 +2,13 @@ key: federal-register-1976-page-40703
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Federal Register document (heading not read from the scan)
+  title: Privacy Act of 1974; Systems of Records
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '41'
   page: 40703-41080
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of the Secretary
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1976-09-20/pdf/FR-1976-09-20.pdf
   issued:
@@ -35,13 +37,39 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- navajo-nation
+- crow-tribe-of-montana
+- confederated-tribes-of-the-colville-reservation
+- shoshone-bannock-tribes-of-the-fort-hall-reservation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- confederated-tribes-and-bands-of-the-yakama-nation
+- confederated-tribes-of-the-warm-springs-reservation-of-oregon
+- ute-indian-tribe-of-the-uintah-and-ouray-reservation
+- ho-chunk-nation-of-wisconsin
+- winnebago-tribe-of-nebraska
+- red-lake-band-of-chippewa-indians
+- white-earth-band
+- zuni-tribe-of-the-zuni-reservation
+- mescalero-apache-tribe-of-the-mescalero-reservation
+- sisseton-wahpeton-oyate-of-the-lake-traverse-reservation
+- spirit-lake-tribe
+- upper-sioux-community
+- pawnee-nation-of-oklahoma
+topics:
+- health
+- education
+- information-collection
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Federal Register document (heading not read from the scan), 41 Fed. Reg. 40,703 (Sept. 20, 1976). Cut from the day''s issue on GovInfo (FR-1976-09-20, pages 233-616 of the scan), kept because it is about Indians or tribes (names Indians or tribes 150 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Privacy Act of 1974; Systems of Records, 41 Fed. Reg. 40,703 (Sept. 20, 1976). Cut from the day''s issue on GovInfo (FR-1976-09-20, pages 233-616 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

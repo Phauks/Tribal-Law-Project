@@ -2,11 +2,13 @@ key: federal-register-77-2130
 kind: federal-register-notice
 citation:
   type: legislation
-  title: PAR7 VII OF STATE Office of Fisheries Affaire FISHERY CON SER VATION AND MANAGEMENT
+  title: National Register of Historic Places
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '42'
   page: 6116-6362
+  author:
+  - literal: U.S. Department of the Interior, National Park Service
   number: FR Doc. 77-2130
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1977-02-01/pdf/FR-1977-02-01.pdf
@@ -34,13 +36,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- historic-preservation
+- graves-and-remains
+- reservations
+- education
+subjects:
+- land
+- culture
+- religion
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: PAR7 VII OF STATE Office of Fisheries Affaire FISHERY CON SER VATION AND MANAGEMENT, 42 Fed. Reg. 6116 (Feb. 1, 1977). Cut from the day''s issue on GovInfo (FR-1977-02-01, pages 132-378 of the scan), kept because it is about Indians or tribes (names Indians or tribes 106 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Register of Historic Places, 42 Fed. Reg. 6116 (Feb. 1, 1977). Cut from the day''s issue on GovInfo (FR-1977-02-01, pages 132-378 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

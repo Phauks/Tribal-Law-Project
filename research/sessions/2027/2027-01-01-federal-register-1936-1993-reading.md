@@ -7,14 +7,14 @@ researchers:
 tools:
 - kind: ai-assistant
   name: Claude (AI assistant)
-  detail: Claude Haiku 5.5 read each document whole; Claude Sonnet read 88 of the longest again and joined the part readings of 208 very long ones; Claude Opus sorted the unclear answers and titled the notices cut out by hand; a script checked each answer against the document's own text. No person has checked an answer.
+  detail: Claude Haiku 5.5 read each document whole; Claude Sonnet read 88 of the longest again and joined the part readings of 338 very long ones; Claude Opus sorted the unclear answers and titled the notices cut out by hand; a script checked each answer against the document's own text. No person has checked an answer.
 - kind: page-fetch
   name: govinfo.gov
   detail: The 6,828 issue PDFs, read again by the corrected script.
 purpose: 'Give the 1936-1993 Federal Register records titles, authors, topics and nations read from the whole document, take down the records that describe a neighbor''s paper, and write records for the Native notices the first cut joined to a neighbor or left without one.'
 queries: []
 sources_added: []
-limits: 'Every record is Unverified. Titles, authors and kinds come from a model''s reading of the scan''s text, which has reading errors; no person has compared them with the printed pages. 128 records, nearly all over 400,000 bytes of text, have not been read. Nations are linked only where a name fits one profile.'
+limits: 'Every record is Unverified. Titles, authors and kinds come from a model''s reading of the scan''s text, which has reading errors; no person has compared them with the printed pages. 10 very long records have not been read. Nations are linked only where a name fits one profile.'
 ---
 
 # Reading the Federal Register documents of 1936-1993: session notes
@@ -58,4 +58,13 @@ An answer that a paper names Native people "only in passing" did not settle whet
 - 358 stored files without a record stay without one: 321 do not concern Native people or name them only in passing, and in 37 the Native notice beside the paper already has its own file.
 - About 270 records have new titles, topics or nations. In the record for FR Doc. 85-9000, the title now names the notice of Indian estates in the file instead of a Medicare notice.
 
-There are now 11,974 records: 7,355 about Native people or nations, 4,490 that affect them, 128 not read, and 1 unsure. 3,673 link at least one nation, and 11,376 have a topic.
+## The last of the very long documents
+
+The other 130 very long documents were read the same way, later on the same day. So was the 1970 guide to record retention (Feb. 21, 1970), which the list of very long documents had missed. Of the 130, 124 concern or affect Native people and 6 do not.
+
+- 24 records were added: 16 documents that the second cut found, and 8 papers cut out of a file where the cutter ran papers together. One of the 8 is the 1992 notice that approved the Cocopah Indian Tribe's gaming compact with Arizona, which stood behind 50 pages of a securities list.
+- 17 records were taken down: 5 whose own paper does not concern Native people or names them only in passing, 11 that a cleaner cut replaces, and 1 that held several papers.
+- About 100 records have a title, author, topics or nations for the first time.
+- The Federal Acquisition Regulation of 1983 (FR Doc. 83-25334) is one document again. The scan holds a page from a later issue, which had split it in two.
+
+There are now 11,970 records: 7,352 about Native people or nations, 4,607 that affect them, 10 not read, and 1 unsure. 3,707 link at least one nation, and 11,500 have a topic.

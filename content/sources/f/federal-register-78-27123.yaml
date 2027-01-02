@@ -2,11 +2,13 @@ key: federal-register-78-27123
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Public Papers of the Presidents of the United States Annual volumes containing the public messages and statements, news conferences, and other selected papers released by the White House
+  title: Privacy Act of 1974; Systems of Records; Annual Publication
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '43'
   page: 44099-44464
+  author:
+  - literal: U.S. Department of Health, Education, and Welfare, Office of the Secretary
   number: FR Doc. 78-27123
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1978-09-27/pdf/FR-1978-09-27.pdf
@@ -34,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- health
+- education
+- information-collection
+- agency-organization
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Public Papers of the Presidents of the United States Annual volumes containing the public messages and statements, news conferences, and other selected papers released by the White House, 43 Fed. Reg. 44,099 (Sept. 27, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-27, pages 257-628 of the scan), kept because it is about Indians or tribes (names Indians or tribes 167 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Privacy Act of 1974; Systems of Records; Annual Publication, 43 Fed. Reg. 44,099 (Sept. 27, 1978). Cut from the day''s issue on GovInfo (FR-1978-09-27, pages 257-628 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

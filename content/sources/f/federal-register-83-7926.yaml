@@ -2,11 +2,13 @@ key: federal-register-83-7926
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sunshine Act Meetings 552b(e)(3). CONTENTS Item s Federal Energy Regulatory Commis-
+  title: 'Environmental Permit Regulations: RCRA, SDWA Underground Injection Control, CWA Discharge and Section 404, CAA Deterioration Prevention'
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 14116-14295
+  author:
+  - literal: U.S. Environmental Protection Agency
   number: FR Doc. 83-7926
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1983-04-01/pdf/FR-1983-04-01.pdf
@@ -34,13 +36,23 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- environmental-review
+- water-and-irrigation
+- tribal-government
+- reservations
+subjects:
+- land
+- jurisdiction
+- government
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CONTENTS Item s Federal Energy Regulatory Commis-, 48 Fed. Reg. 14,116 (Apr. 1, 1983). Cut from the day''s issue on GovInfo (FR-1983-04-01, pages 204-357 of the scan), kept because it is about Indians or tribes (names Indians or tribes 42 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Environmental Permit Regulations: RCRA, SDWA Underground Injection Control, CWA Discharge and Section 404, CAA Deterioration Prevention, 48 Fed. Reg. 14,116 (Apr. 1, 1983). Cut from the day''s issue on GovInfo (FR-1983-04-01, pages 204-357 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

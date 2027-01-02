@@ -1,0 +1,63 @@
+key: federal-register-92-20068-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Indian Gaming; Notice of Approved Cocopah Indian Tribe and State of Arizona Gaming Compact
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '57'
+  page: '38401'
+  author:
+  - literal: U.S. Department of the Interior, Bureau of Indian Affairs
+  number: FR Doc. 92-20068
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1992-08-24/pdf/FR-1992-08-24.pdf
+  issued:
+    date-parts:
+    - - 1992
+      - 8
+      - 24
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1992-08-24/pdf/FR-1992-08-24.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-92-20137
+file:
+  storage_key: federal-register/1992/92-20068-again.pdf
+  checksum: c1c1de55b076c5bfcb4f30ad97b277787b9adf97a49577c402dfc29d4822444b
+  media_type: application/pdf
+  bytes: 675138
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+tribes:
+- cocopah-tribe-of-arizona
+topics:
+- gaming
+- tribal-government
+subjects:
+- gaming
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Indian Gaming; Notice of Approved Cocopah Indian Tribe and State of Arizona Gaming Compact, 57 Fed. Reg. 38,401 (Aug. 24, 1992). Cut from the day''s issue on GovInfo (FR-1992-08-24, pages 175-175 of the scan), kept because it is about Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1992-08-24 by script; not compared with the printed page

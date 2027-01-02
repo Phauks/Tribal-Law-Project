@@ -2,11 +2,13 @@ key: federal-register-81-13543
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Sunshine Act Meetings 552b(e)(3). CON TEN TS Items
+  title: List of Health Manpower Shortage Areas Designated Under Section 332 of the Public Health Service Act
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '46'
   page: 25747-25885
+  author:
+  - literal: U.S. Department of Health and Human Services, Public Health Service, Health Resources Administration
   number: FR Doc. 81-13543
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1981-05-08/pdf/FR-1981-05-08.pdf
@@ -37,13 +39,28 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+tribes:
+- white-mountain-apache-tribe-of-the-fort-apache-reservation
+- hopi-tribe-of-arizona
+- passamaquoddy-tribe
+- navajo-nation
+- onondaga-nation
+- tulalip-tribes-of-washington
+- eastern-shoshone-tribe-of-the-wind-river-reservation
+- northern-arapaho-tribe-of-the-wind-river-reservation
+topics:
+- health
+- reservations
+subjects:
+- land
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Sunshine Act Meetings 552b(e)(3). CON TEN TS Items, 46 Fed. Reg. 25,747 (May 8, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-08, pages 161-283 of the scan), kept because it is about Indians or tribes (names Indians or tribes 31 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: List of Health Manpower Shortage Areas Designated Under Section 332 of the Public Health Service Act, 46 Fed. Reg. 25,747 (May 8, 1981). Cut from the day''s issue on GovInfo (FR-1981-05-08, pages 161-283 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py

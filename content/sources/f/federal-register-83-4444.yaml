@@ -2,13 +2,13 @@ key: federal-register-83-4444
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Fish and Wildlife Service National Wildlife Refuges in Alaska; Description of Boundaries Fish and Wildlife Service National Wildlife Refuges in Alaska
+  title: National Wildlife Refuges in Alaska; Description of Boundaries
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '48'
   page: 7887-8029
   author:
-  - literal: U.S. Department of the Interior
+  - literal: U.S. Department of the Interior, Fish and Wildlife Service
   number: FR Doc. 83-4444
   genre: Rule
   URL: https://www.govinfo.gov/content/pkg/FR-1983-02-24/pdf/FR-1983-02-24.pdf
@@ -36,13 +36,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- land-withdrawals
+- alaska-native-corporations
+- hunting-and-wildlife
+subjects:
+- land
+- environment
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Fish and Wildlife Service National Wildlife Refuges in Alaska; Description of Boundaries Fish and Wildlife Service National Wildlife Refuges in Alaska, 48 Fed. Reg. 7887 (Feb. 24, 1983). Cut from the day''s issue on GovInfo (FR-1983-02-24, pages 159-301 of the scan), kept because it is about Indians or tribes (names Indians or tribes 12 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: National Wildlife Refuges in Alaska; Description of Boundaries, 48 Fed. Reg. 7887 (Feb. 24, 1983). Cut from the day''s issue on GovInfo (FR-1983-02-24, pages 159-301 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
