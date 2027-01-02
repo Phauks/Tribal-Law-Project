@@ -5,7 +5,7 @@ import { nationsCiting, orderNumber, orderPresident } from '#lib/server/law-fact
 import { lawPage, type LawPage } from '#lib/server/law-pages.ts';
 import { isLawRecord, recordName } from '#lib/server/law-records.ts';
 import { formatSource } from '#lib/server/markdown.ts';
-import { signedOriginalLines } from '#lib/server/record-document.ts';
+import { joinedCopyLines } from '#lib/server/record-document.ts';
 import { mediaLabel, servedMediaTypes } from '#lib/public-copies.ts';
 
 vi.mock('virtual:source-citations', () => ({ sourceCitations: {} }));
@@ -56,8 +56,15 @@ describe('An executive order’s page', () => {
 
 describe('A treaty’s page', () => {
 	it('links the photographs of its signed original, and not when they are its own copy', () => {
-		expect(signedOriginalLines(sources().get('treaty-with-the-creeks-1790')!)).toEqual([expect.stringMatching(/^<a href="\/[^"]+">Photographs of the signed original<\/a> \(PDF, \d+ pages\)$/)]);
-		expect(signedOriginalLines(sources().get('treaty-with-the-five-nations-1722')!)).toEqual([]);
+		expect(joinedCopyLines(sources().get('treaty-with-the-creeks-1790')!)).toEqual([expect.stringMatching(/^<a href="\/[^"]+">Photographs of the signed original<\/a> \(PDF, \d+ pages\)$/)]);
+		expect(joinedCopyLines(sources().get('treaty-with-the-five-nations-1722')!)).toEqual([]);
+	});
+});
+
+describe('A court case’s page', () => {
+	it('links the court’s other papers in the case, each by its own heading and date', () => {
+		const lines = joinedCopyLines(sources().get('native-village-of-nuiqsut-v-bureau-of-land-management-2020')!);
+		expect(lines).toEqual(expect.arrayContaining([expect.stringMatching(/^<a href="\/[^"]+">Order of Dismissal, Oct\. 20, 2021<\/a> \(PDF, 1 page\)$/)]));
 	});
 });
 

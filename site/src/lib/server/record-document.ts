@@ -100,24 +100,32 @@ export function originalLink(record: SourceRecord): string | undefined {
 	return link && /^https?:\/\//.test(link) ? link : undefined;
 }
 
-let originals: Map<string, PublicCopy[]> | undefined;
+/** Collections whose files join a record beside the copy its page shows: a treaty's signed original (scripts/law/internet_archive_volumes.py) and a court's orders in a case (scripts/law/court_docket_orders.py). */
+const joinedCollections = new Set(['ratified-treaty-originals', 'court-dockets']);
+let joinedCopies: Map<string, PublicCopy[]> | undefined;
 
 /**
- * The National Archives' photographs of a treaty's signed original (scripts/law/internet_archive_volumes.py), one line
- * each for "Where to read it", since the Text card shows the printed treaty. None for a treaty whose own copy they are.
+ * The other files the site keeps for a record, one line each for "Where to read it", since its page's Text card shows one
+ * copy only. None for the file that is the record's own copy.
  */
-export function signedOriginalLines(record: SourceRecord): string[] {
-	if (!originals) {
-		originals = new Map();
+export function joinedCopyLines(record: SourceRecord): string[] {
+	if (!joinedCopies) {
+		joinedCopies = new Map();
 		for (const copy of publicCopies()) {
-			if (copy.topic !== 'ratified-treaty-originals') continue;
-			for (const key of copy.records) originals.set(key, [...(originals.get(key) ?? []), copy]);
+			if (!joinedCollections.has(copy.topic)) continue;
+			for (const key of copy.records) joinedCopies.set(key, [...(joinedCopies.get(key) ?? []), copy]);
 		}
 	}
 	const stored = (record as SourceRecord & { file?: { checksum?: string } }).file?.checksum;
-	return (originals.get(record.key) ?? [])
+	return (joinedCopies.get(record.key) ?? [])
 		.filter((copy) => copy.sha256 !== stored)
-		.map((copy) => `<a href="${escapeHtml(copyPagePath(copy))}">Photographs of the signed original</a> (${mediaLabel(copy.mediaType)}${copy.pages ? `, ${copy.pages} pages` : ''})`);
+		.sort((one, other) => one.key.localeCompare(other.key, 'en', { numeric: true }))
+		.map((copy) => {
+			// A court paper's title is its case's caption, then its own heading and date.
+			const label = copy.topic === 'ratified-treaty-originals' ? 'Photographs of the signed original' : copy.title.slice(copy.title.lastIndexOf(': ') + 1).trim();
+			const pages = copy.pages ? `, ${copy.pages} ${copy.pages === 1 ? 'page' : 'pages'}` : '';
+			return `<a href="${escapeHtml(copyPagePath(copy))}">${escapeHtml(label)}</a> (${mediaLabel(copy.mediaType)}${pages})`;
+		});
 }
 
 /**
