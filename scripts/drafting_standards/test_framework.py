@@ -156,7 +156,7 @@ class Explanations(Sections):
 
     def test_every_rule_has_a_result(self):
         groups = STANDARDS["commentary_rules"]
-        expected = {number for number in groups["as_written"] + groups["changed"] if not number.startswith("10.")} | {"10.2"} | {f"11.{number}" for number in range(1, 12)}
+        expected = {number for number in groups["as_written"] + groups["changed"] if not number.startswith("10.")} | {"10.2"} | {f"11.{number}" for number in range(1, 14) if number != 12}
         self.assertEqual(set(self.outcomes(self.section())), expected)
         self.write(ESSAY)
         self.assertIn("11.12", self.outcomes(self.section()))

@@ -41,6 +41,7 @@ UNCAUGHT = {
     "11.7": "a reader",
     "11.8": "a reader",
     "11.11": "the check of a commentary's illustrations",
+    "11.13": "a reader",
 }
 
 GOOD = """---
