@@ -32,9 +32,9 @@ jobs:
                   if f.get('type') in ('partof_title', 'dates', 'object-type'): print('FACET', json.dumps([f.get('type'), [(x.get('title'), x.get('count')) for x in f.get('filters') or []]]))
           sys.exit(0 if page.get('next') else 9)
           P
-          base="https://www.loc.gov/collections/code-of-federal-regulations/?q=Indians&c=100"
-          todo=$(seq 1938 1996)
-          for round in 1 2 3; do
+          base="https://www.loc.gov/collections/code-of-federal-regulations/?q=Indians&c=50"
+          todo=1987
+          for round in 1 2 3 4 5 6; do
             again=""
             for year in $todo; do
               n=1
@@ -52,6 +52,6 @@ jobs:
             done
             todo=$again
             [ -n "$todo" ] || break
-            sleep 120
+            sleep 60
           done
           echo "LEFT $todo"
