@@ -83,3 +83,13 @@ The minutes of the committee's meetings print nations under their full names, in
 ## Community Relations Service reports, January 2, 2027
 
 The sources on mediation and peacemaking already named their nations, except the Community Relations Service's annual reports. 16 of those reports, and one briefing on consultation, now link the nations whose cases or speakers they describe, with 40 links in all, each from a passage read for that purpose.
+
+## Federal court orders, January 2, 2027
+
+The 549 new court cases took their nations from a match on each caption, which left 136 cases with none and gave four the wrong nation.
+
+- **Matched from the papers.** `research/acquisition/court-dockets/nations.csv` settles 117 cases from the caption and the papers themselves and links 106 of them to nations, and `scripts/law/court_docket_orders.py nations` puts this in the records. 515 of the 549 cases now link a nation.
+- **Corrected.** *Nanomantube* is about the Kickapoo Tribe in Kansas, not the Kickapoo Tribe of Oklahoma. *Maddy* is about a company of the Oneida Indian Nation in New York, not the Oneida Nation in Wisconsin. The Hunter Tsalagi Choctaw Tribe and Cherokee Nation West are groups of their own.
+- **Older records with the same mistake.** Four federal cases about the Oneida Indian Nation in New York were linked to the Oneida Nation in Wisconsin (*Johnson*, *Jones*, *Cuomo* and *Shenandoah*), and five Court of Claims opinions in Docket No. 301, which both nations brought, were linked only to the Oneida Nation in Wisconsin. All nine are corrected from the opinions.
+- **Not linked.** Eleven cases name a group that has no record here, such as the Blood Tribe in Canada, or a name that several groups use, such as the Gabrielino-Tongva Tribe. Most of the other 23 are suits against a federal agency that name no nation.
+- **Limits.** Passages were read, not whole papers. Where a company's name does not say which nation owns it, as with the Tribal Casino Gaming Enterprise and Oneida Nation Enterprises, the link rests on general knowledge and not on the papers.

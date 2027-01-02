@@ -28,9 +28,22 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
+tribes:
+- confederated-tribes-and-bands-of-the-yakama-nation
+- confederated-tribes-of-the-umatilla-indian-reservation
+- nez-perce-tribe
 nations_in_case:
-  checked: '2027-01-01'
-  named: []
+  checked: '2027-01-02'
+  named:
+  - nation: confederated-tribes-and-bands-of-the-yakama-nation
+    named_as: Confederated Tribes and Bands of the Yakama Nation
+    role: party
+  - nation: confederated-tribes-of-the-umatilla-indian-reservation
+    named_as: Confederated Tribes of the Umatilla Indian Reservation
+    role: party
+  - nation: nez-perce-tribe
+    named_as: Nez Perce Tribe
+    role: party
 jurisdictions:
 - level: federal
 topics:

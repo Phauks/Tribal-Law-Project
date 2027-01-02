@@ -28,9 +28,23 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
+tribes:
+- cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria
+- picayune-rancheria-of-chukchansi-indians-of-california
+- tuolumne-band-of-me-wuk-indians-of-the-tuolumne-rancheria-of-california
 nations_in_case:
-  checked: '2027-01-01'
-  named: []
+  checked: '2027-01-02'
+  named:
+  - nation: cachil-dehe-band-of-wintun-indians-of-the-colusa-indian-community-of-the-colusa-rancheria
+    named_as: Cachil Dehe Band of Wintun Indians of the Colusa Indian Community
+    role: party
+  - nation: picayune-rancheria-of-chukchansi-indians-of-california
+    named_as: Picayune Rancheria of the Chukchansi Indians
+    role: party
+  - nation: tuolumne-band-of-me-wuk-indians-of-the-tuolumne-rancheria-of-california
+    named_as: Tuolumne Band of Me-Wuk Indians
+    role: party
+    note: It asked to intervene.
 jurisdictions:
 - level: federal
 topics:

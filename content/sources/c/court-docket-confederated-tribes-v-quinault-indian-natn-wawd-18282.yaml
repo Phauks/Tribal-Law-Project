@@ -28,9 +28,22 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
+tribes:
+- confederated-tribes-of-the-chehalis-reservation
+- quinault-indian-nation
+- shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation
 nations_in_case:
-  checked: '2027-01-01'
-  named: []
+  checked: '2027-01-02'
+  named:
+  - nation: confederated-tribes-of-the-chehalis-reservation
+    named_as: Confederated Tribes and Bands of the Chehalis Indian Reservation
+    role: party
+  - nation: quinault-indian-nation
+    named_as: Quinault Indian Nation
+    role: party
+  - nation: shoalwater-bay-indian-tribe-of-the-shoalwater-bay-indian-reservation
+    named_as: Shoalwater Bay Tribe
+    role: party
 jurisdictions:
 - level: federal
 topics:

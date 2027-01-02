@@ -28,9 +28,26 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
+tribes:
+- lower-elwha-tribal-community
+- jamestown-sklallam-tribe
+- port-gamble-sklallam-tribe
+- lummi-tribe-of-the-lummi-reservation
 nations_in_case:
-  checked: '2027-01-01'
-  named: []
+  checked: '2027-01-02'
+  named:
+  - nation: lower-elwha-tribal-community
+    named_as: Lower Elwha Klallam Indian Tribe
+    role: party
+  - nation: jamestown-sklallam-tribe
+    named_as: Jamestown S'Klallam Tribe
+    role: party
+  - nation: port-gamble-sklallam-tribe
+    named_as: Port Gamble S'Klallam Tribe
+    role: party
+  - nation: lummi-tribe-of-the-lummi-reservation
+    named_as: Lummi Nation
+    role: party
 jurisdictions:
 - level: federal
 topics:

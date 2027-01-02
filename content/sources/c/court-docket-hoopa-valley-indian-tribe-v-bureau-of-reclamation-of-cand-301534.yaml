@@ -28,9 +28,19 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
+tribes:
+- hoopa-valley-tribe
+- yurok-tribe-of-the-yurok-reservation
 nations_in_case:
-  checked: '2027-01-01'
-  named: []
+  checked: '2027-01-02'
+  named:
+  - nation: hoopa-valley-tribe
+    named_as: Hoopa Valley Tribe
+    role: party
+  - nation: yurok-tribe-of-the-yurok-reservation
+    named_as: Yurok Tribe
+    role: subject
+    note: The order also decides the Yurok Tribe's related case.
 jurisdictions:
 - level: federal
 topics:
