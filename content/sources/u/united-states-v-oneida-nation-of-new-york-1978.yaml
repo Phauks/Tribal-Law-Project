@@ -33,14 +33,18 @@ rights:
   basis_note: The text of a judicial opinion has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)). The copy served on this site is the court's opinion only, without the publisher's headnotes, synopsis or other editorial matter (decision record 0060).
   redistribution: true
 tribes:
+- oneida-indian-nation
 - oneida-nation
 nations_in_case:
-  checked: '2026-11-26'
+  checked: '2027-01-02'
   named:
-  - nation: oneida-nation
+  - nation: oneida-indian-nation
     named_as: Oneida Nation of New York
     role: party
-    note: Matched by the script to a name the nation record gives; not yet checked.
+  - nation: oneida-nation
+    named_as: Oneida Tribe of Indians of Wisconsin
+    role: party
+    note: Also a claimant in Indian Claims Commission Docket No. 301.
 jurisdictions:
 - level: federal
 topics:

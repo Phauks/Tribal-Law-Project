@@ -23,14 +23,12 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
-tribes:
-- cherokee-nation
 nations_in_case:
-  checked: '2027-01-01'
-  named:
-  - nation: cherokee-nation
-    named_as: Cherokee Nation West
-    role: party
+  checked: '2027-01-02'
+  named: []
+  not_linked:
+  - named_as: Cherokee Nation West
+    reason: The court calls it an unincorporated association and sets it apart from the Cherokee Nation.
 jurisdictions:
 - level: federal
 topics:

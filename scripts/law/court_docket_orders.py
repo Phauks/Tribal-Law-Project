@@ -14,6 +14,8 @@ Files, in research/acquisition/court-dockets/:
   dockets.csv   One row per docket found, with the decision (take or skip) and why.
   manifest.csv  One row per court paper stored: address, size, SHA-256, docket number, entry number, date and heading.
   read.csv      How many papers were read on each docket, so a run that stops can go on.
+  nations.csv   The nations in cases whose captions the script cannot match or matches wrongly, from the papers themselves. A row
+                with no nation gives a name that fits no nation record, and why.
 
 Steps:
   list     Search the Internet Archive by party name and write dockets.csv.
@@ -21,11 +23,12 @@ Steps:
   dates    Fill in the docket number and date a court's stamp did not give, from the paper's own caption and signature block.
   index    Add the stored files to the capture index, and their page counts to research/copy-pages.csv.
   records  Write one Unverified source record for each case. A case that already has a record gets the papers and no second record.
+  nations  Put the rows of nations.csv in the records already written.
 
 Usage:
   python3 scripts/law/court_docket_orders.py list
   python3 scripts/law/court_docket_orders.py fetch --work DIR --private DIR [--workers 4]
-  python3 scripts/law/court_docket_orders.py dates | index | records
+  python3 scripts/law/court_docket_orders.py dates | index | records | nations
 """
 from __future__ import annotations
 
@@ -447,6 +450,51 @@ def index(args) -> None:
     print(f"{added} files added to the capture index")
 
 
+def nations_by_hand() -> dict[str, list[dict]]:
+    """The rows of nations.csv, by docket."""
+    found: dict[str, list[dict]] = {}
+    for row in volumes.read_csv(FOLDER / "nations.csv"):
+        found.setdefault(row["item"], []).append(row)
+    return found
+
+
+def nations_in_case(rows: list[dict], checked: str) -> dict:
+    """A record's nations_in_case, from a docket's rows in nations.csv."""
+    named = [{field: row[field] for field in ("nation", "named_as", "role", "note") if row[field]} for row in rows if row["nation"]]
+    not_linked = [{"named_as": row["named_as"], "reason": row["note"]} for row in rows if not row["nation"]]
+    return {"checked": checked, "named": named} | ({"not_linked": not_linked} if not_linked else {})
+
+
+def nations(args) -> None:
+    """Put the nations in nations.csv in the records already written. Running it again changes nothing."""
+    import yaml
+
+    by_hand, held, changed = nations_by_hand(), held_cases(), 0
+    for docket, papers in cases():
+        rows = by_hand.get(docket["item"])
+        if not rows:
+            continue
+        for key in keys_of(docket, papers, held)[0]:
+            path = volumes.SOURCES / key[0] / f"{key}.yaml"
+            record = yaml.safe_load(path.read_text(encoding="utf-8"))
+            if record["review"]["by"] != SCRIPT:
+                continue
+            tribes = list(dict.fromkeys(row["nation"] for row in rows if row["nation"]))
+            case = nations_in_case(rows, record["nations_in_case"]["checked"])
+            if record.get("tribes", []) == tribes and record["nations_in_case"] == case:
+                continue
+            case["checked"] = dt.date.today().isoformat()
+            updated = {}
+            for field, value in record.items():
+                if field == "nations_in_case":
+                    updated |= ({"tribes": tribes} if tribes else {}) | {"nations_in_case": case}
+                elif field != "tribes":
+                    updated[field] = value
+            path.write_text(unicodedata.normalize("NFC", yaml.safe_dump(updated, sort_keys=False, allow_unicode=True, width=float("inf"))), encoding="utf-8")
+            changed += 1
+    print(f"{changed} records changed")
+
+
 def nations_in_caption(names, docket: dict) -> list[dict]:
     """How the caption names each nation found in it, by the side of the case it is on."""
     import congressional_documents
@@ -462,7 +510,7 @@ def nations_in_caption(names, docket: dict) -> list[dict]:
 def records(args) -> None:
     import yaml
 
-    names = nation_names.NationNames()
+    names, by_hand = nation_names.NationNames(), nations_by_hand()
     held, today = held_cases(), dt.date.today()
     written = joined = 0
     for docket, papers in cases():
@@ -482,12 +530,12 @@ def records(args) -> None:
         days = sorted(filed_on(row) for row in papers if row["filed"])
         span = "" if not days else f", dated {readable(days[0])}" if days[0] == days[-1] else f", dated from {readable(days[0])} to {readable(days[-1])}"
         link = f"https://archive.org/details/{docket['item']}"
-        named = nations_in_caption(names, docket)
-        tribes = list(dict.fromkeys([entry["nation"] for entry in named] + volumes.several(docket["nations"])))
+        case = nations_in_case(by_hand[docket["item"]], today.isoformat()) if docket["item"] in by_hand else {"checked": today.isoformat(), "named": nations_in_caption(names, docket)}
+        tribes = list(dict.fromkeys([entry["nation"] for entry in case["named"]] + ([] if docket["item"] in by_hand else volumes.several(docket["nations"]))))
         record = {"key": keys[0], "kind": "federal-case", "citation": citation, "original_link": link, "retrieved": papers[0]["fetched"][:10],
                   "file": {"storage_key": main_paper["r2_key"], "checksum": main_paper["sha256"], "media_type": "application/pdf", "bytes": int(main_paper["bytes"])},
                   "rights": {"status": "no-permission-needed", "basis": "government-edict", "basis_note": BASIS_NOTE, "redistribution": True},
-                  "tribes": tribes, "nations_in_case": {"checked": today.isoformat(), "named": named}, "jurisdictions": [{"level": "federal"}], "topics": ["federal-court-indian-law"],
+                  "tribes": tribes, "nations_in_case": case, "jurisdictions": [{"level": "federal"}], "topics": ["federal-court-indian-law"],
                   "access": {"open": True, "pull_from": ["free-web"]}, "found_in": [SESSION],
                   "notes": f"Docket {number or 'number not read'}. The site keeps {len(papers)} of the court's own paper{'s' if len(papers) > 1 else ''} in this case{span}. This record opens on the longest, "
                            f"{name_of(main_paper)} (docket entry {main_paper['entry']}). They are the papers people shared through the Free Law Project's RECAP collection, not the whole docket. "
@@ -503,13 +551,13 @@ def records(args) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["list", "fetch", "dates", "index", "records"])
+    parser.add_argument("command", choices=["list", "fetch", "dates", "index", "records", "nations"])
     parser.add_argument("--work", default="/tmp/court-dockets", help="folder for the downloads, each deleted once read")
     parser.add_argument("--private", default="/tmp/court-dockets-private", help="folder for the list of papers held for privacy; never in git")
     parser.add_argument("--workers", type=int, default=4, help="dockets read at a time (the playbook's limit for one host is 4)")
     parser.add_argument("--limit", type=int, default=0, help="read only this many dockets, to try the rules")
     args = parser.parse_args()
-    {"list": find_dockets, "fetch": fetch, "dates": dates, "index": index, "records": records}[args.command](args)
+    {"list": find_dockets, "fetch": fetch, "dates": dates, "index": index, "records": records, "nations": nations}[args.command](args)
 
 
 if __name__ == "__main__":

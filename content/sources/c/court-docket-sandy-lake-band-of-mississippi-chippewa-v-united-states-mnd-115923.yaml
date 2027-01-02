@@ -28,9 +28,17 @@ rights:
   basis: government-edict
   basis_note: An order or opinion of a court has no copyright (Georgia v. Public.Resource.Org, Inc., 590 U.S. 255 (2020)).
   redistribution: true
+tribes:
+- mille-lacs-band
 nations_in_case:
-  checked: '2027-01-01'
-  named: []
+  checked: '2027-01-02'
+  named:
+  - nation: mille-lacs-band
+    named_as: Mille Lacs Band of Chippewa Indians
+    role: subject
+  not_linked:
+  - named_as: Sandy Lake Band of Mississippi Chippewa
+    reason: The site has no record for this band.
 jurisdictions:
 - level: federal
 topics:
