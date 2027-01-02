@@ -74,7 +74,7 @@ The 123 older books and papers and the 24 Bureau of American Ethnology volumes w
 
 - **Lumpkin's *The Removal of the Cherokee Indians from Georgia*.** The Internet Archive numbers its two volumes the wrong way round. Each record now holds the volume its title page prints.
 - **The Senate report on S. 2870.** The catalog dates it 1889. The bill belongs to the Fifty-second Congress, and [its Senate report](../../../content/sources/s/senate-report-52-1079-session-1.yaml) is dated July 26, 1892, so the record now says 1892.
-- **Scans without text.** Three Google scans carried only Google's notice (Morse's 1822 report, Langworthy's *Indian Land Titles* and the 1906 *Laws, Decisions, and Regulations*), and two had no text at all (volume 2 of the record in *New York ex rel. Kennedy v. Becker* and *Hastain's Township Plats of the Creek Nation*). Our OCR has read four of the five, and read `senate-hearing-100-983` again ([pages](../../ocr/2027-01-02-older-scans-without-text-pages.csv)). Langworthy's book is still to come. The nations and topics of these five books come from their titles.
+- **Scans without text.** Three Google scans carried only Google's notice (Morse's 1822 report, Langworthy's *Indian Land Titles* and the 1906 *Laws, Decisions, and Regulations*), and two had no text at all (volume 2 of the record in *New York ex rel. Kennedy v. Becker* and *Hastain's Township Plats of the Creek Nation*). Our OCR has now read all five, and read `senate-hearing-100-983` again ([pages](../../ocr/2027-01-02-older-scans-without-text-pages.csv)). The nations and topics of these five books come from their titles.
 
 ## The Repatriation Review Committee's minutes, January 2, 2027
 
