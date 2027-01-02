@@ -161,6 +161,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
       - run: python3 scripts/validate_records.py
+      - run: python3 scripts/drafting_standards/test_standards.py
       - run: python3 scripts/legal-help/match_nations.py --check
       # Every script writes the capture index through capture_index.write_rows: one shard per first key segment, each in key order, so filings in different pull requests rarely touch the same lines and no shard nears GitHub's 100 MiB limit.
       - name: Capture index shards in key order

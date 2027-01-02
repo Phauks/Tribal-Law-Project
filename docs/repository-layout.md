@@ -9,6 +9,7 @@ All content is kept as plain files in git, and the website and the print edition
 │   ├── commentary/          Comment, illustrations, source note         CC BY
 │   ├── essays/              Part I essays, Part III methods and manners CC BY
 │   ├── forms/               Fill-in forms with placeholders             CC0
+│   ├── drafting-standards/  Rules every model code section must meet   CC BY
 │   ├── tribes/              One profile per nation or community         CC BY
 │   ├── sources/             One record per cited source                 CC BY
 │   ├── documents/           One version history per changing document   CC BY

@@ -1,0 +1,183 @@
+<script lang="ts">
+	// The drafting standards for the model code, with the Word document and the PDF of the same text.
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import FileDownload from '#lib/components/FileDownload.svelte';
+	import { readableDate } from '#lib/readable-date.ts';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	const standards = $derived(data.standards);
+	const files = $derived(
+		['docx', 'pdf'].map((extension) => ({
+			address: `/drafting-standards/drafting-standards-${standards.revised}.${extension}`,
+			name: `drafting-standards-${standards.revised}.${extension}`
+		}))
+	);
+</script>
+
+<svelte:head>
+	<title>{standards.title} · Tribal Law Project</title>
+	<meta name="description" content="The rules each section of the model code has to meet, with an example, a test, and a source for each." />
+</svelte:head>
+
+<Breadcrumbs trail={[{ label: 'Writing', href: '/writing' }]} current="Drafting standards" />
+
+<div class="reading">
+	<h1>{standards.title}</h1>
+	<p class="lead">{standards.lead}</p>
+	<p class="revision">
+		<span class="muted">Revised <time datetime={standards.revised}>{readableDate(standards.revised)}</time></span>
+		<FileDownload {files} label="Drafting Standards" />
+	</p>
+
+	{#each standards.sections as section (section.id)}
+		<section aria-labelledby={section.id}>
+			<h2 id={section.id}>{section.title}</h2>
+			{#each section.paragraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+			{#if section.steps}
+				<ol>
+					{#each section.steps as step (step)}<li>{step}</li>{/each}
+				</ol>
+			{/if}
+			{#if section.table}
+				{@const [, ...labels] = section.table.columns}
+				{#each section.table.rows as [question, ...answers] (question)}
+					<h3>{question}</h3>
+					<dl class="choice">
+						{#each labels as label, index (label)}
+							<div><dt>{label}</dt><dd>{answers[index]}</dd></div>
+						{/each}
+					</dl>
+				{/each}
+			{/if}
+			{#each section.after ?? [] as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+		</section>
+	{/each}
+
+	{#each standards.parts as part (part.number)}
+		<section class="part" aria-labelledby="part-{part.number}">
+			<h2 id="part-{part.number}">{part.number}. {part.title}</h2>
+			{#each part.rules as rule (rule.number)}
+				<div class="rule">
+					<span class="number" aria-hidden="true">{rule.number}</span>
+					<div>
+						<h3 id="rule-{rule.number.replace('.', '-')}"><span class="visually-hidden">{rule.number} </span>{rule.title}</h3>
+						<p>{rule.rule}</p>
+						{#if rule.fails && rule.passes}
+							<dl class="examples">
+								<div><dt class="passes">Passes</dt><dd>{rule.passes}</dd></div>
+								<div><dt class="fails">Fails</dt><dd>{rule.fails}</dd></div>
+							</dl>
+						{/if}
+						<p class="small muted">Test: {rule.test}. Source: {rule.source}.</p>
+					</div>
+				</div>
+			{/each}
+		</section>
+	{/each}
+
+	<section aria-labelledby="references">
+		<h2 id="references">References</h2>
+		<dl class="references">
+			{#each standards.sources as source (source.name)}
+				<div>
+					<dt>{source.name}</dt>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped in src/lib/server/drafting-standards.ts -->
+					<dd>{@html source.citation}</dd>
+				</div>
+			{/each}
+		</dl>
+	</section>
+</div>
+
+<style>
+	.revision {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-4);
+	}
+
+	/* A numbered part opens under a band of color, and each rule in it has a heading of its own beside its number, as in the Word document and the PDF. */
+	.part > h2 {
+		margin-top: var(--space-7);
+		padding: var(--space-3) var(--space-4);
+		background: var(--color-band);
+		color: var(--color-band-text);
+	}
+
+	.rule {
+		display: grid;
+		grid-template-columns: 3rem 1fr;
+		padding: var(--space-4) 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.rule :is(h3, p) {
+		margin: 0;
+	}
+
+	.number,
+	.rule h3 {
+		color: var(--color-link);
+		font-size: var(--font-size-large);
+		font-weight: var(--font-weight-semibold);
+		line-height: 1.5;
+	}
+
+	.rule h3 {
+		margin-bottom: var(--space-1);
+	}
+
+	dl {
+		margin: var(--space-2) 0;
+	}
+
+	dl > div {
+		display: grid;
+		grid-template-columns: 4.5rem 1fr;
+		gap: var(--space-2);
+	}
+
+	dt {
+		font-weight: var(--font-weight-semibold);
+	}
+
+	dd {
+		margin: 0;
+	}
+
+	.examples {
+		padding: var(--space-2) var(--space-3);
+		background: var(--color-surface);
+	}
+
+	.choice > div {
+		grid-template-columns: 7rem 1fr;
+		padding: var(--space-1) 0;
+	}
+
+	.fails {
+		color: var(--color-action);
+	}
+
+	.passes {
+		color: var(--color-link);
+	}
+
+	.references > div {
+		grid-template-columns: 11rem 1fr;
+		padding: var(--space-2) 0;
+	}
+
+	@media (max-width: 40rem) {
+		.rule {
+			grid-template-columns: 2.5rem 1fr;
+		}
+
+		.references > div {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+	}
+</style>

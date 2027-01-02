@@ -438,7 +438,8 @@ export const navigationSections: NavigationSection[] = [
 				picture: { src: '/pictures/writing/being-written.jpg', alt: '', width: 720, height: 400, credit: 'The Manuscript Book, mural by John W. Alexander in the Evolution of the Book series, Library of Congress Thomas Jefferson Building, photograph by Carol M. Highsmith, 2007. Library of Congress. Public domain.', source: 'https://lccn.loc.gov/2007684314' },
 				links: [
 					{ label: 'Model Code', link: '/code', icon: 'file-code', soon: true },
-					{ label: 'Peacemaking', link: '/peacemaking', icon: 'handshake', soon: true }
+					{ label: 'Peacemaking', link: '/peacemaking', icon: 'handshake', soon: true },
+					{ label: 'Drafting Standards', link: '/drafting-standards', icon: 'list-checks' }
 				]
 			}
 		],

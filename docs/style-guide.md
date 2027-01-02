@@ -36,9 +36,9 @@ The project follows the federal plain language guidance as a model, though it do
 
 ## 4. Model provisions
 
-The rules below are the project's drafting conventions (project choice), chosen for clarity and consistency in text a nation may enact.
+Each section has to meet every rule of the [drafting standards](../content/drafting-standards/standards.yaml), which Trevor approved on Jan. 2, 2027. Breaking one rule fails the draft, and no section gets an exception. Check a draft with `python3 scripts/drafting_standards/check_draft.py SECTION.md` before a person reads it ([content/drafting-standards/README.md](../content/drafting-standards/README.md)). The points below say how the standards meet the rest of the repository.
 
-- **Duties and permissions.** Use "must" for a duty, "must not" for a prohibition, and "may" for a permission or discretion. Do not use "shall."
+- **Duties and permissions.** Use "shall" for a duty, "shall not" for a prohibition, "may" for a permission or discretion, and "must" only for a condition, such as an age limit (rules 1.1 to 1.7).
 - **Who acts.** Name the actor in every operative sentence: the court, the peacemaker, a party, or the council written as `{{nation.council}}`.
 - **Nation-specific words** are template variables such as `{{nation.name}}`, never a real nation's name ([data-model.md](data-model.md#built-for-templates)).
 - **Alternatives** are lettered (Alternative A, Alternative B) and each must work on its own when the others are deleted.
