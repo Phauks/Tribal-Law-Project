@@ -188,7 +188,7 @@ Research that is done enough to stop, kept here so it is not lost while other th
 
 ## Gate 2: scope and outline approved
 
-Passed when Trevor approves the [plan for the whole model code](model-code-plan.md) and answers the choices it depends on, and the approval is saved as a decision record. The faculty advisors have approved the project in general and asked to see a draft before they give more input, so they comment on the first draft rather than on the outline ([decision record 0072](decisions/0072-advisors-comment-on-a-draft.md)).
+Passed when Trevor approves the [plan for the whole model code](model-code-plan.md) and answers the choices it depends on, and the approval is saved as a decision record. The faculty advisors have approved the project in general and asked to see a draft before they give more input, so they comment on the first draft rather than on the outline ([decision record 0072](decisions/0072-advisors-comment-on-a-draft.md)). *Trevor approved the plan on Jan. 2, 2027, and asked for a version of a section for each answer where nations differ. One question is open: whether five protections read the same in every version.*
 
 ## Phase 2: drafting
 
@@ -196,8 +196,9 @@ Passed when Trevor approves the [plan for the whole model code](model-code-plan.
 - Provisions follow the drafting rules in the [style guide, section 4](style-guide.md#4-model-provisions): "shall" for a duty, "shall not" for a prohibition and "may" for permission; a named actor; template variables for nation-specific words; and lettered alternatives that each work alone.
 - Commentary follows the Restatement pattern, with Source Notes citing every law relied on ([style guide, section 5](style-guide.md#5-commentary-illustrations-and-essays)).
 - Illustrations use fictitious nations unless a nation approves its use ([charter, commitment 4](charter.md#4-consultation-before-publication)).
-- Divisions are drafted in the order the [plan](model-code-plan.md#order-of-drafting) sets: general provisions and peacemaking first.
-- Each division is drafted on its own branch and pull request, with status `draft`, then `in-review`. Trevor reviews it first, and then the faculty advisors.
+- The whole code is drafted in one run, in the order the [plan](model-code-plan.md#order-of-drafting) sets: general provisions and peacemaking first.
+- Each division is drafted on its own branch and pull request, with status `draft`, then `in-review`. Trevor reviews the draft first, and then the faculty advisors receive all seven divisions together.
+- The commentary carries a note for each line on its source or on what is disputed, and each main issue gets a short essay ([plan](model-code-plan.md#notes-for-each-line)).
 - Comparative sidebars on Canada and Mexico: start from the research notes ([Canada](../research/analyses/2026-11-21-canada-dispute-resolution.md), whose section 8 holds a draft sidebar; [Mexico](../research/analyses/2026-11-21-mexico-indigenous-dispute-resolution.md)). Before the text is final, clear the open pulls for both in the project's Westlaw list (sections 11 and 12) and re-check the 2026 Criminal Code restorative justice part and the Teslin Tlingit Peacemaker Court's status.
 
 ## Gate 3: consultation
