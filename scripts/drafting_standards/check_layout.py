@@ -5,7 +5,7 @@ The file has to use the styles that build_documents.py makes: "Code Heading" for
 
 Usage: python3 check_layout.py FILE.docx [FILE.docx ...]
 
-Rules 10.1 to 10.3, 10.10 and 10.12 need a reader.
+Rules 10.1 to 10.3, 10.10 and 10.12 need a reader, and so do the parts of 10.5, 10.6, 10.9 and 10.11 that depend on what the words are for.
 """
 import re
 import sys

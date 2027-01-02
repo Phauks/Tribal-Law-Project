@@ -7,7 +7,7 @@ To change a rule:
 1. Trevor approves the change. A rule is changed for every section, never set aside for one.
 2. Edit `standards.yaml` and set `revised` to the day of the change. The standards carry a revision date and no version number (Trevor, Jan. 2, 2027).
 3. If a script can test the rule, change `scripts/drafting_standards/check_draft.py` too, and run `python3 scripts/drafting_standards/test_standards.py`.
-4. Write the two documents again with `python3 scripts/drafting_standards/build_documents.py site/static/drafting-standards`, and delete the ones with the old date. This needs python-docx, LibreOffice and pdftotext.
+4. Write the two documents and the test kit again with `python3 scripts/drafting_standards/build_documents.py site/static/drafting-standards` and `python3 scripts/drafting_standards/build_test_kit.py site/static/drafting-standards`, and delete the ones with the old date. This needs python-docx, LibreOffice and pdftotext.
 
 ## Testing a section
 
@@ -19,7 +19,7 @@ To change a rule:
 - **"Stable" means finished.** A section with that status needs every rule answered, a reading aloud, and the lead author's approval.
 - **A missed error becomes a test.** When a reader finds something the script should have caught, add the sentence to `test_standards.py` and the pattern to `check_draft.py`.
 
-`check_layout.py FILE.docx` tests a Word file against part 10 and rule 4.6. `test_framework.py` tests the tests. `build_test_kit.py FOLDER` packs the scripts and the rules into one zip file for drafters outside the project.
+`check_layout.py FILE.docx` tests a Word file against part 10 and rule 4.6. `test_framework.py` tests the tests. `build_test_kit.py FOLDER` packs the scripts and the rules into one zip file, which the page at `/drafting-standards` offers to drafters outside the project.
 
 ## Sources
 

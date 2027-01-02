@@ -8,7 +8,7 @@ sections:
   title: What the Standards Cover
   paragraphs:
   - 'The standards cover the text of the law: each section, definition, and alternative that a Native nation could enact. Part 10 covers the look of the law on the page. Commentary and essays follow other rules, because readers of an essay want varied sentences. A reader of a law needs the reverse: the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); Uniform Law 705(a)).'
-  - 'A nation that adapts the model code owes nothing to these standards. The standards bind the people who draft the model. A nation with its own drafting manual can follow that manual instead.'
+  - 'A nation that adapts the model code owes nothing to these standards. The standards bind the people who draft the model. A nation with its own drafting manual can use that manual.'
 - id: checking
   title: How a Draft Is Checked
   paragraphs:
@@ -17,10 +17,11 @@ sections:
   - 'A script reads the section and reports each place that breaks a rule marked Script or Both. The report has to be empty.'
   - 'A grammar checker, LanguageTool, reads the section. The drafter fixes each flag, or records the flag as a false alarm with the reason.'
   - A reader who did not write the draft says whether the section meets each rule marked Reader or Both, and quotes the words that break one.
-  - 'A person reads the section aloud. The drafter rewrites a sentence if the person stumbles on it.'
+  - 'A person reads the section aloud. The drafter rewrites each sentence that makes the person stumble.'
   - The lead author approves the section after seeing the record of the first four steps.
   after:
   - 'If a rule makes a section worse, the lead author changes the rule for every section and gives this document a new revision date. This process is our own design.'
+  - 'Anyone can run the same tests on a draft law. The test kit at triballawproject.org/drafting-standards holds the scripts, the rules, and instructions.'
 - id: reading
   title: How to Read the Rules
   paragraphs:
@@ -329,7 +330,7 @@ parts:
     source: Uniform Law 201(a) and (d), 203, 204; Maloney 45; Plain Language 83
   - number: '5.6'
     title: 'Length of a Section'
-    rule: A section has at most 10 subsections. A numbered unit has at most 100 words.
+    rule: A section has at most 10 subsections, and a numbered unit has at most 100 words. A list of definitions may have more than 10 entries.
     test: Script
     source: Uniform Law 104(a) (short sections); United Kingdom 3.3.1 (10 subsections); the 100-word limit is ours
   - number: '5.7'
@@ -535,32 +536,32 @@ parts:
   - number: '10.4'
     title: 'Typeface'
     rule: Set the whole code in Atkinson Hyperlegible Next. Use no second typeface.
-    test: Reader
+    test: Script
     source: Our rule; compare Uniform Law Appendix B (one typeface, Times New Roman)
   - number: '10.5'
     title: 'Type Sizes'
     rule: Use five sizes of type and no others. The title on the cover is 36 points, and the smaller words of the title are 20. A heading is 14, the text is 11, and a note, table, header, or footer is 9.
-    test: Reader
+    test: Both
     source: Our rule
   - number: '10.6'
     title: 'Headings'
     rule: Set a heading in bold on a line of its own. Put a period after the section number and no period after the heading. Keep a heading on the same page as the text that follows it.
-    test: Reader
+    test: Both
     source: Uniform Law 104(d), Appendix B; Mille Lacs 15
   - number: '10.7'
     title: 'Indents'
     rule: Start the letter of a subsection 0.25 inch from the margin, the number of a paragraph at 0.75 inch, and the letter of a subparagraph at 1.25 inches. Start the words half an inch after the letter or number, and line up the later lines with the words.
-    test: Reader
+    test: Script
     source: Mille Lacs 14 (the same measures)
   - number: '10.8'
     title: 'Spacing'
     rule: Set the lines of the text at 1.15, with six points after each paragraph. Put one space after a period or a colon. Never make room with an empty line or a row of spaces.
-    test: Reader
+    test: Script
     source: Uniform Law Appendix B (on the single space); the rest is ours
   - number: '10.9'
     title: 'Alignment'
     rule: Justify the text. Align headings, tables, and notes on the left.
-    test: Reader
+    test: Both
     source: Our rule; compare Uniform Law Appendix B and Plain Language 88 (left only)
   - number: '10.10'
     title: 'Color'
@@ -570,7 +571,7 @@ parts:
   - number: '10.11'
     title: 'Pages'
     rule: Use letter paper with one-inch margins. Put a page number on every page, and the title and revision date at the top of every page after the cover. Start each division on a new page. If a division runs onto another page, repeat its heading at the top of that page, in the same type and band, with the word "continued."
-    test: Reader
+    test: Both
     source: Our rule; Mille Lacs 8 and Uniform Law Appendix B (on page numbers)
   - number: '10.12'
     title: 'Amendments'

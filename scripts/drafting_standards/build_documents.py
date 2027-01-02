@@ -161,7 +161,7 @@ class Writer:
         for style in centered:
             style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
         self.style("Body", TEXT)
-        self.style("Heading 1", HEADING, TEAL, True, before=18, spacing=1.0, keep=True)
+        self.style("Heading 1", HEADING, TEAL, True, before=14, spacing=1.0, keep=True)
         # A numbered part opens a page under a band of color; each rule in it has a smaller heading of its own.
         # The band looks the same, at the same height, where the part begins and where it continues. The second sits in the page header, so it needs more room above and below to match.
         for band in (self.style("Part Heading", HEADING, "FFFFFF", True, before=0, after=6, spacing=1.0, based="Heading 1", left=0.1, keep=True), self.style("Part Continued", HEADING, "FFFFFF", True, before=22.5, after=8, spacing=1.0, left=0.1)):

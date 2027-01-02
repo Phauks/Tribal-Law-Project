@@ -172,7 +172,7 @@ In this division:
     def test_documents_match(self):
         folder = ROOT / "site/static/drafting-standards"
         names = sorted(path.name for path in folder.iterdir())
-        self.assertEqual(names, [f"drafting-standards-{STANDARDS['revised']}.{kind}" for kind in ("docx", "pdf")])
+        self.assertEqual(names, [*(f"drafting-standards-{STANDARDS['revised']}.{kind}" for kind in ("docx", "pdf")), f"drafting-standards-tests-{STANDARDS['revised']}.zip"])
         with zipfile.ZipFile(folder / names[0]) as package:
             text = html.unescape(re.sub(r"<[^>]+>", "", package.read("word/document.xml").decode("utf-8")))
 

@@ -31,8 +31,7 @@ The standards are licensed under CC BY 4.0, and the scripts under the MIT Licens
 """
 
 
-def main():
-    folder = Path(sys.argv[1])
+def build(folder):
     revised = str(STANDARDS["revised"])
     sample = STANDARDS["sample"]["blocks"]
     number, title = sample[0]["text"].split(". ", 1)
@@ -52,7 +51,11 @@ def main():
             entry = zipfile.ZipInfo(f"drafting-standards-tests/{name}", (*map(int, revised.split("-")), 0, 0, 0))
             entry.compress_type, entry.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
             package.writestr(entry, content)
-    print(path)
+    return path
+
+
+def main():
+    print(build(Path(sys.argv[1])))
 
 
 if __name__ == "__main__":

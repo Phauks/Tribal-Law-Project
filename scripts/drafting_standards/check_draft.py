@@ -20,7 +20,7 @@ from pathlib import Path
 
 LONGEST_SENTENCE = 40   # words, rule 2.4
 AVERAGE_SENTENCE = 25   # words, rule 2.4
-MOST_SUBSECTIONS = 10   # rule 5.6
+MOST_SUBSECTIONS = 10   # rule 5.6, except in a list of definitions
 LONGEST_UNIT = 100      # words in one numbered unit, rule 5.6
 LONGEST_HEADING = 8     # words, rule 5.2
 
@@ -216,7 +216,7 @@ def check_version(title, text, name, found):
     paths = [path for path, _, numbered in units if numbered and path]
     present = set(paths) | {path[:length] for path in paths for length in range(1, len(path))}
     tops = [path for path in dict.fromkeys(path[:1] for path in paths)]
-    if len(tops) > MOST_SUBSECTIONS:
+    if len(tops) > MOST_SUBSECTIONS and not re.search(r"\bdefinitions?\b", title, re.I):
         found.add("FAIL", "5.6", name, f"{len(tops)} subsections", f"the limit is {MOST_SUBSECTIONS}; split the section")
     children = collections.defaultdict(list)
     for path in dict.fromkeys(path for path in present):

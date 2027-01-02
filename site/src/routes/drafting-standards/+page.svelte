@@ -13,6 +13,7 @@
 			name: `drafting-standards-${standards.revised}.${extension}`
 		}))
 	);
+	const kit = $derived(`drafting-standards-tests-${standards.revised}.zip`);
 </script>
 
 <svelte:head>
@@ -51,6 +52,9 @@
 				{/each}
 			{/if}
 			{#each section.after ?? [] as paragraph (paragraph)}<p>{paragraph}</p>{/each}
+			{#if section.id === 'checking'}
+				<p><FileDownload files={[{ address: `/drafting-standards/${kit}`, name: kit }]} label="Drafting Standards test kit" text="Test kit" /></p>
+			{/if}
 		</section>
 	{/each}
 

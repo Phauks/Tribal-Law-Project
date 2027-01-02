@@ -3,6 +3,7 @@
 import re
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 import yaml
@@ -10,6 +11,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt
 
+import build_test_kit
 import check_draft
 import check_layout
 import test_sections
@@ -50,9 +52,22 @@ class Sections(unittest.TestCase):
 
     def test_every_script_rule_has_a_check(self):
         """A rule the standards give to a script would pass every time if no check named it."""
-        source = Path(check_draft.__file__).read_text(encoding="utf-8")
-        named = set(re.findall(r'"(\d+\.\d+)"', source))
-        self.assertEqual({number for number, rule in RULES.items() if rule["test"] != "Reader"} - named, set())
+        named = {number for module in (check_draft, check_layout) for number in re.findall(r'"(\d+\.\d+)"', Path(module.__file__).read_text(encoding="utf-8"))}
+        self.assertEqual({rule["number"] for part in STANDARDS["parts"] for rule in part["rules"] if rule["test"] != "Reader"} - named, set())
+
+    def test_a_list_of_definitions_can_be_long(self):
+        entries = "\n\n".join(f'({letter}) "{letter.upper()} loan" means a loan of a canoe.' for letter in "abcdefghijkl")
+        self.write(f'---\nnumber: "§ 99-103"\ntitle: Definitions\nalternatives: []\nvariables: []\n---\n\nIn this division:\n\n{entries}\n')
+        self.assertEqual(self.outcomes(self.section())["5.6"], PASS)
+        self.write(self.path.read_text(encoding="utf-8").replace("Definitions", "Loans"))
+        self.assertEqual(self.outcomes(self.section())["5.6"], FAIL)
+
+    def test_the_kit_on_the_website_is_current(self):
+        folder = ROOT / "site/static/drafting-standards"
+        with tempfile.TemporaryDirectory() as fresh:
+            built = build_test_kit.build(Path(fresh))
+            with zipfile.ZipFile(built) as new, zipfile.ZipFile(folder / built.name) as old:
+                self.assertEqual({name: new.read(name) for name in new.namelist()}, {name: old.read(name) for name in old.namelist()}, "run build_test_kit.py site/static/drafting-standards")
 
     def test_no_section_passes_on_the_script_alone(self):
         outcomes = self.outcomes(self.section())
