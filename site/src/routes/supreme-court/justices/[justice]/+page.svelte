@@ -13,17 +13,20 @@
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import DataTable from '#lib/components/DataTable.svelte';
 	import InfoPage from '#lib/components/InfoPage.svelte';
+	import VoteKey from '#lib/components/VoteKey.svelte';
+	import VoteTag from '#lib/components/VoteTag.svelte';
 	import type { TableColumn, TableRow } from '#lib/tables/table-definition.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
+	// The Justice's own opinion or vote stands next to the case, where it stays on screen beside Key facts, as a tag colored by the side taken (Trevor chose this on Dec. 18, 2026, design/justice-vote-colors/).
 	const caseColumns: TableColumn[] = [
 		{ key: 'name', header: 'Case', isRowHeader: true, sortable: true, custom: true },
+		{ key: 'part', header: 'Opinion or vote', sortable: true, custom: true },
 		{ key: 'decided', header: 'Decided', type: 'date', sortable: true },
 		{ key: 'court', header: 'Court', sortable: true },
-		{ key: 'vote', header: 'Vote', sortable: true },
-		{ key: 'part', header: 'Opinion or vote', sortable: true }
+		{ key: 'vote', header: 'Vote', sortable: true }
 	];
 
 	const caseRows: TableRow[] = $derived(
@@ -34,7 +37,8 @@
 				decided: { text: item.decidedText ?? '', sortValue: item.decided ?? '' },
 				court: { text: item.court, href: item.courtLink },
 				vote: { text: item.vote ?? '' },
-				part: { text: item.parts.map((part) => part.part).join('; ') }
+				// Measured as tags, which do not break, so the column is wide enough for each on one line.
+				part: { text: item.parts.map((part) => part.part).join('; '), values: item.parts.map((part) => part.part) }
 			}
 		}))
 	);
@@ -71,9 +75,12 @@
 				rowName={['case', 'cases']}
 				download="{data.key}-cases"
 			>
-				{#snippet cell(row)}
+				{#snippet legend()}<VoteKey />{/snippet}
+				{#snippet cell(row, column)}
 					{@const item = caseByKey.get(row.key)}
-					{#if item}{#if item.link}<a href={item.link}><i>{item.name}</i></a>{:else}<i>{item.name}</i>{/if}, {item.citation}{/if}
+					{#if item && column.key === 'part'}
+						{#each item.parts as part (part.part)}<VoteTag side={part.side} wrote={part.wrote}>{part.part}</VoteTag>{/each}
+					{:else if item}{#if item.link}<a href={item.link}><i>{item.name}</i></a>{:else}<i>{item.name}</i>{/if}, {item.citation}{/if}
 				{/snippet}
 			</DataTable>
 		{/if}
