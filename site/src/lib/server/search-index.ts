@@ -78,6 +78,7 @@ export const sitePages: SearchEntry[] = [
 	{ kind: 'page', title: 'Title 25. Indians', also: ['U.S. Code, Title 25', 'United States Code', '25 U.S.C.', 'Federal Indian law statutes'], detail: 'Title 25 of the United States Code, by chapter, subchapter and section', link: '/laws/usc-25' },
 	{ kind: 'page', title: 'Library', also: ['Sources', 'Research'], link: '/library' },
 	{ kind: 'page', title: 'Writing', also: ['Essays', 'Foundations', 'Model code', 'Peacemaking code'], detail: 'Foundations, essays, methods and stories, and the codes being written', link: '/writing' },
+	{ kind: 'page', title: 'Drafting Standards', also: ['Drafting manual', 'Legislative drafting', 'How the model code is written', 'Shall, must and may'], detail: 'The rules each section of the model code has to meet', link: '/drafting-standards' },
 	{ kind: 'page', title: 'Source documents', also: ['Copies', 'Documents', 'Primary sources'], link: '/copies' },
 	{ kind: 'page', title: 'Supreme Court', also: ['U.S. Supreme Court', 'Supreme Court cases', 'Justices', 'Courts'], link: '/supreme-court' },
 	{ kind: 'page', title: 'Supreme Court timeline', also: ['Timeline of cases', 'All Supreme Court cases', 'How the Justices voted', 'Votes'], detail: 'Every Supreme Court case on this site, oldest first, with how each Justice voted', link: '/supreme-court/timeline' },

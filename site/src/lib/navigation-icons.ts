@@ -50,6 +50,7 @@ import Layers from '@lucide/svelte/icons/layers';
 import Library from '@lucide/svelte/icons/library';
 import LifeBuoy from '@lucide/svelte/icons/life-buoy';
 import List from '@lucide/svelte/icons/list';
+import ListChecks from '@lucide/svelte/icons/list-checks';
 import ListOrdered from '@lucide/svelte/icons/list-ordered';
 import Mail from '@lucide/svelte/icons/mail';
 import MapIcon from '@lucide/svelte/icons/map';
@@ -127,6 +128,7 @@ export const navigationIcons: Record<NavigationIconName, typeof BookA> = {
 	library: Library,
 	'life-buoy': LifeBuoy,
 	list: List,
+	'list-checks': ListChecks,
 	'list-ordered': ListOrdered,
 	mail: Mail,
 	map: MapIcon,
