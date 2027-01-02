@@ -1,0 +1,62 @@
+key: federal-register-74-14256-again
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Marine Mammal Protection Act; Report of the Secretary of Commerce
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '39'
+  page: 22895-22932
+  author:
+  - literal: U.S. Department of Commerce, National Oceanic and Atmospheric Administration
+  number: FR Doc. 74-14256
+  genre: Notice
+  URL: https://www.govinfo.gov/content/pkg/FR-1974-06-24/pdf/FR-1974-06-24.pdf
+  issued:
+    date-parts:
+    - - 1974
+      - 6
+      - 24
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1974-06-24/pdf/FR-1974-06-24.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-74-14336
+- federal-register-74-14354
+file:
+  storage_key: federal-register/1974/74-14256-again.pdf
+  checksum: f69dd33f67c5470f7a7f3b33fa825d7a819e114b2808fa1a2e7f5858b73ebd9a
+  media_type: application/pdf
+  bytes: 12005210
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- hunting-and-wildlife
+- arts-and-crafts
+subjects:
+- environment
+- culture
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Marine Mammal Protection Act; Report of the Secretary of Commerce, 39 Fed. Reg. 22,895 (June 24, 1974). Cut from the day''s issue on GovInfo (FR-1974-06-24, pages 181-218 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1974-06-24 by script; not compared with the printed page

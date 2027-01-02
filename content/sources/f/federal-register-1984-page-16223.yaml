@@ -1,0 +1,82 @@
+key: federal-register-1984-page-16223
+kind: federal-register-notice
+citation:
+  type: legislation
+  title: Improving Government Regulations; Semiannual Agenda of Regulations
+  container-title: Federal Register
+  container-title-short: Fed. Reg.
+  volume: '49'
+  page: 16223-16342
+  author:
+  - literal: U.S. Department of the Treasury, Internal Revenue Service
+  genre: Proposed Rule
+  URL: https://www.govinfo.gov/content/pkg/FR-1984-04-19/pdf/FR-1984-04-19.pdf
+  issued:
+    date-parts:
+    - - 1984
+      - 4
+      - 19
+  accessed:
+    date-parts:
+    - - 2027
+      - 1
+      - 1
+original_link: https://www.govinfo.gov/content/pkg/FR-1984-04-19/pdf/FR-1984-04-19.pdf
+retrieved: '2027-01-01'
+shares_link_with:
+- federal-register-84-10479
+- federal-register-84-10502
+- federal-register-84-10518
+- federal-register-84-50
+- federal-register-84-6391-1984-04-19
+- federal-register-84-6391-1984-04-19-2
+- federal-register-84-6391-1984-04-19-3
+- federal-register-84-6391-1984-04-19-4
+- federal-register-84-6391-1984-04-19-5
+- federal-register-84-6391-1984-04-19-6
+- federal-register-84-6391-1984-04-19-7
+- federal-register-84-6391-1984-04-19-8
+- federal-register-84-6749
+- federal-register-84-6749-1984-04-19
+- federal-register-84-6749-1984-04-19-2
+- federal-register-84-6749-again
+- federal-register-84-8050
+- federal-register-84-8050-again
+- federal-register-84-8050-again6
+- federal-register-84-8749
+- federal-register-84-9181
+- federal-register-84-9181-again
+file:
+  storage_key: federal-register/1984/page-16223.pdf
+  checksum: eb9c9bb2e733c9fbb178ab2ae8c3e48a90822e47c29034833e9545e14f887ad2
+  media_type: application/pdf
+  bytes: 31757952
+rights:
+  status: no-permission-needed
+  basis: us-government-work
+  basis_note: A work of the United States government, not subject to copyright (17 U.S.C. § 105).
+  redistribution: true
+jurisdictions:
+- level: federal
+topics:
+- taxation
+- tribal-government
+- oil-and-gas
+subjects:
+- taxation
+- government
+access:
+  open: true
+  pull_from:
+  - free-web
+found_in:
+- 2026-12-13-federal-register-1936-1993
+notes: 'Indigo Book citation: Improving Government Regulations; Semiannual Agenda of Regulations, 49 Fed. Reg. 16,223 (Apr. 19, 1984). Cut from the day''s issue on GovInfo (FR-1984-04-19, pages 661-780 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
+review:
+  status: unverified
+  by: scripts/law/federal_register_additions.py
+  date: '2027-01-01'
+  checks:
+  - check: citation
+    result: missing
+    detail: Read from the scanned issue FR-1984-04-19 by script; not compared with the printed page

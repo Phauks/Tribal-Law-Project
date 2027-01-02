@@ -979,7 +979,7 @@ for (const collection of collections) collection.list ??= browsePaths[collection
  * collection of their own. A kind in neither this list nor any collection's
  * sourceKinds fails tests/collections.test.ts, so a new data set is not missed.
  */
-export const kindsCountedOnlyAsSources = ['web-page', 'other', 'journal-article', 'report', 'book', 'book-chapter', 'journal', 'dataset', 'uniform-act', 'model-law', 'court-rule', 'federal-case', 'state-case', 'territorial-case', 'tribal-case'];
+export const kindsCountedOnlyAsSources = ['web-page', 'other', 'journal-article', 'report', 'book', 'book-chapter', 'journal', 'dataset', 'interview', 'uniform-act', 'model-law', 'court-rule', 'federal-case', 'state-case', 'territorial-case', 'tribal-case'];
 
 export interface CollectionCount {
 	identifier: string;
