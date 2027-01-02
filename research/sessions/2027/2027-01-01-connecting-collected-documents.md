@@ -67,4 +67,12 @@ A script that searched the texts for every nation's names and aliases does not f
 
 - `senate-hearing-100-983` has badly garbled text and should be read again from the scan.
 - Seven laws that these hearings led to are not in the library: Pub. L. Nos. 99-130, 99-264, 100-580, 101-486, 101-501, 102-184 and 102-524.
-- The older books and papers, and the collections still arriving, are not connected.
+- The older books and papers were connected by script only (below). The collections still arriving are not connected.
+
+## Older books and ethnology volumes, January 2, 2027
+
+The 123 older books and papers and the 24 Bureau of American Ethnology volumes were connected without reading them in full. A nation is linked when the title or the contents page names it, or when a script's count of names in the text shows that the work is largely about it. General works that name many nations in passing, such as the treaty compilations and the handbooks, link none. Topics come from the titles. 80 of the 147 records now name a nation, up from 45, and all 147 have topics.
+
+- **Lumpkin's *The Removal of the Cherokee Indians from Georgia*.** The Internet Archive numbers its two volumes the wrong way round. Each record now holds the volume its title page prints.
+- **The Senate report on S. 2870.** The catalog dates it 1889. The bill belongs to the Fifty-second Congress, and [its Senate report](../../../content/sources/s/senate-report-52-1079-session-1.yaml) is dated July 26, 1892, so the record now says 1892.
+- **Scans still without text.** Three Google scans carry only Google's notice (Morse's 1822 report, Langworthy's *Indian Land Titles* and the 1906 *Laws, Decisions, and Regulations*), and two have no text at all (volume 2 of the record in *New York ex rel. Kennedy v. Becker* and *Hastain's Township Plats of the Creek Nation*). Their nations and topics come from their titles.
