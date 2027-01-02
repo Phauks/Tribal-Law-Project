@@ -32,7 +32,7 @@ import { nationNamesAndKinds, publicCopyFor, sources, type SourceRecord } from '
 import { courtPath } from './supreme-courts.ts';
 import { decidedDay, justiceLinkFor } from './supreme-court-people.ts';
 import { savedCopyFor, savedCopyLink } from './markdown.ts';
-import { publicCopyByKey, recordDocument, whereToRead } from './record-document.ts';
+import { joinedCopyLines, publicCopyByKey, recordDocument, whereToRead } from './record-document.ts';
 import { documentFile, isOpinionCopy, wholeVolume, type DocumentFile } from '../document-text.ts';
 import { displayName } from '../nation-labels.ts';
 import { officialReportLinks, whereToReadHtml } from '../reading-links.ts';
@@ -433,6 +433,7 @@ export function casePage(key: string): CasePage {
 	const recordings = otherRecordings(record, argued);
 	const where = whereToRead(record, [
 		savedKey && savedKey !== text?.key && savedKey !== opinionCopy && savedKey !== reportScan?.key ? savedCopyLink(record) : '',
+		...joinedCopyLines(record),
 		...recordings.map((recording) => recordingLine(key, recording))
 	]);
 	const bench = record.supreme_court;

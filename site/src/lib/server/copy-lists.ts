@@ -216,6 +216,8 @@ const fixedGroups: Record<string, string> = {
 	),
 	// Lower federal courts' opinions from the Caselaw Access Project and CourtListener (decision record 0060).
 	'federal-court-opinions': 'Lower federal court opinions',
+	// The courts' own orders on dockets shared through the Free Law Project (scripts/law/court_docket_orders.py).
+	'court-dockets': 'Lower federal court orders',
 	'gaming-commission': 'National Indian Gaming Commission documents',
 	acknowledgment: 'Federal acknowledgment documents',
 	...Object.fromEntries(congressLists.map((list) => [list.slug, list.title])),
@@ -273,7 +275,7 @@ const fixedGroups: Record<string, string> = {
  * the others add "-2", "-3" and so on. One page of thousands of rows is too big for a Worker asset
  * and for the accessibility check, which gives up on a page after 90 seconds.
  */
-const pagedGroups = new Set(['federal-court-opinions', 'state-court-opinions', 'serial-set', 'floor-debate', 'federal-register']);
+const pagedGroups = new Set(['federal-court-opinions', 'court-dockets', 'state-court-opinions', 'serial-set', 'floor-debate', 'federal-register']);
 const pageSize = 2500;
 let pageCache: Map<string, { slug: string; parts: number }> | undefined;
 

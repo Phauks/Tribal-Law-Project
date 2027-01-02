@@ -31,6 +31,7 @@ queries:
 - What the Board of Indian Commissioners, the reform associations, the Society of American Indians and the Indian Service published on federal Indian policy from 1869 to 1945
 - Which older books, memorials, court records and agency compilations on Indian law and policy are out of copyright and not yet held
 - Which Bureau of American Ethnology publications bear on the names, languages, towns and governments of nations
+- Which orders and opinions of the federal courts in cases with a Native party have been shared from the courts' own dockets
 sources_added:
 - indian-treaties-printed-by-benjamin-franklin-1736-1762
 - statutes-at-large-of-the-provisional-government-of-the-confederate-states-1861-1862
@@ -101,3 +102,12 @@ Thread "Find more materials to collect". The download lists are under `research/
 - **Kept but not served.** The First, Forty-second and Forty-sixth Annual Reports each mix accounts of government with ceremonies or burials, so they wait for a person to read them.
 - **Left out.** *The Omaha Tribe*, in the Twenty-seventh Annual Report, was left out because it prints sacred material.
 - **Rights.** Works of the United States government have no copyright. Bulletins 149 and 180 also print papers by people outside the government. A search of their text found no copyright notice, which the law then required.
+
+## Federal court orders
+
+- **What they are.** Lawyers and readers share the papers they buy from the federal courts through the Free Law Project, and the Internet Archive keeps them, one item a docket. A search for captions with a nation, a tribe, a band, a pueblo or a federal Indian agency found 1,860 dockets, and 1,251 have a Native party. `dockets.csv` gives the reason for each one left out, except that a docket whose papers are all held back for privacy is not listed.
+- **What was taken.** The courts' own papers only: 1,985 orders, opinions, judgments and magistrate judges' recommendations in 755 cases, 16,222 pages. No one owns the copyright in those. Complaints, motions and briefs belong to the lawyers who wrote them. The script read each of the 4,942 papers on the dockets to tell which it was, and kept no lawyer's paper.
+- **How they are recorded.** One record for a case, which opens on its longest paper and lists the others. 206 of the cases already had a record, for a published or slip opinion, and their papers joined it. The other 549 are new.
+- **How good the sorting is.** The script goes by a paper's heading and a judge's name or signature line, so some orders whose headings are unusual were passed over, and a few headings are cut short. 57 papers have no date the script could read.
+- **Privacy.** Papers about a child, a protected person, a protection order or an abuse charge are held back and are not listed here. The first check, by script, counted words and missed some short orders. Every paper was then searched again for any word about a family, a guardian or abuse, and up to three passages from each paper it found were read, on Jan. 2, 2027. The script now holds a paper on one such word until someone reads it.
+- **Not the whole docket.** A case has only the papers someone shared.
