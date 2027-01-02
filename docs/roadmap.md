@@ -13,7 +13,7 @@ The collections the website gathers (cases, laws, treaties, reports, land, inter
 | 0. Preparation | Work that does not depend on reviewed data | Now | Nothing to approve |
 | **Gate 1** | **Trevor's review of the pull request #2 data** | | Review checklist below complete |
 | 1. Reviewed evidence | Re-run the analysis on reviewed data; settle scope questions | After Gate 1 | Updated analysis and a scope memo |
-| **Gate 2** | **Scope and outline approved** by Trevor, with the faculty advisors' input | | Approved outline |
+| **Gate 2** | **Scope and outline approved** by Trevor | | Approved plan and answered choices |
 | 2. Drafting | Provisions and commentary, chapter by chapter | After Gate 2 | Draft chapters in `in-review` status |
 | **Gate 3** | **Consultation** with any nation cited or named in commentary | | Review status recorded per nation |
 | 3. Edition | Essays, methods and manners, website, print and ebook | After Gate 3 for affected text | 1st Edition |
@@ -30,7 +30,7 @@ The project is to become a Nevada nonprofit corporation that applies for 501(c)(
 | First council reviews the decisions listed in the council plan, sacred material and privacy first | After members agree to serve | The council |
 | Add a charter commitment naming the council | After members agree to serve | Trevor |
 | Name the council in the bylaws at the organizing board meeting | When the nonprofit is formed | The board |
-| The council advises on scope and outline at Gate 2 and on consultation at Gate 3 | At those gates | The council |
+| The council advises on the first draft, the peacemaking division above all, and on consultation at Gate 3 | When the first draft is ready, and at Gate 3 | The council |
 | Move to the full council (5 to 7 members, consent over a written list, nominations through nations' offices); decide whether members are paid | When the project has the resources and connections | Trevor and the board |
 
 ## Phase 0: preparation (now)
@@ -188,15 +188,17 @@ Research that is done enough to stop, kept here so it is not lost while other th
 
 ## Gate 2: scope and outline approved
 
-Passed when Trevor approves the scope memo and outline, after input from the project's faculty advisors ([charter](charter.md)), and the outline is saved as a decision record.
+Passed when Trevor approves the [plan for the whole model code](model-code-plan.md) and answers the choices it depends on, and the approval is saved as a decision record. The faculty advisors have approved the project in general and asked to see a draft before they give more input, so they comment on the first draft rather than on the outline ([decision record 0072](decisions/0072-advisors-comment-on-a-draft.md)). *Trevor approved the plan on Jan. 2, 2027, and asked for a version of a section for each answer where nations differ. One question is open: whether five protections read the same in every version.*
 
 ## Phase 2: drafting
 
 - One file per provision and one per commentary, numbered as in [repository-layout.md](repository-layout.md#identifiers).
-- Provisions follow the drafting rules in the [style guide, section 4](style-guide.md#4-model-provisions): must, must not and may; a named actor; template variables for nation-specific words; and lettered alternatives that each work alone.
+- Provisions follow the drafting rules in the [style guide, section 4](style-guide.md#4-model-provisions): "shall" for a duty, "shall not" for a prohibition and "may" for permission; a named actor; template variables for nation-specific words; and lettered alternatives that each work alone.
 - Commentary follows the Restatement pattern, with Source Notes citing every law relied on ([style guide, section 5](style-guide.md#5-commentary-illustrations-and-essays)).
 - Illustrations use fictitious nations unless a nation approves its use ([charter, commitment 4](charter.md#4-consultation-before-publication)).
-- Each chapter is drafted on its own branch and pull request, with status `draft`, then `in-review`.
+- The whole code is drafted in one run, in the order the [plan](model-code-plan.md#order-of-drafting) sets: general provisions and peacemaking first.
+- Each division is drafted on its own branch and pull request, with status `draft`, then `in-review`. Trevor reviews the draft first, and then the faculty advisors receive all seven divisions together.
+- The commentary carries a note for each line on its source or on what is disputed, and each main issue gets a short essay ([plan](model-code-plan.md#notes-for-each-line)).
 - Comparative sidebars on Canada and Mexico: start from the research notes ([Canada](../research/analyses/2026-11-21-canada-dispute-resolution.md), whose section 8 holds a draft sidebar; [Mexico](../research/analyses/2026-11-21-mexico-indigenous-dispute-resolution.md)). Before the text is final, clear the open pulls for both in the project's Westlaw list (sections 11 and 12) and re-check the 2026 Criminal Code restorative justice part and the Teslin Tlingit Peacemaker Court's status.
 
 ## Gate 3: consultation

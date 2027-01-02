@@ -79,3 +79,4 @@ A record is never rewritten after it is accepted. A later record supersedes it a
 
 Template: Status, Date, Context, Decision, Consequences, Sources.
 | [0071](0071-serve-books-whose-copyright-has-ended.md) | Serve books and periodicals whose copyright has ended | Accepted |
+| [0072](0072-advisors-comment-on-a-draft.md) | Take the advisors' input on a draft, not on the outline | Accepted |

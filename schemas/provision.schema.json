@@ -14,7 +14,7 @@
     "chapter": { "type": "integer", "minimum": 1 },
     "track": {
       "type": "string",
-      "enum": ["general", "peacemaking", "mediation", "arbitration", "restorative", "family", "administration"],
+      "enum": ["general", "peacemaking", "mediation", "arbitration", "negotiation", "restorative", "family", "administration"],
       "description": "The part of the code the provision belongs to. Peacemaking is its own track, distinct from Western ADR forms. Tracks organize the book; the processes a provision governs are listed in 'methods', which is open."
     },
     "methods": {
