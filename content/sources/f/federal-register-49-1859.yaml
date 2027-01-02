@@ -56,3 +56,7 @@ review:
   - check: citation
     result: missing
     detail: Read from the scanned issue FR-1949-03-12 by script; not compared with the printed page
+archives:
+- service: wayback
+  link: https://web.archive.org/web/20250214074642/https://www.govinfo.gov/content/pkg/FR-1949-03-12/pdf/FR-1949-03-12.pdf
+  captured: '2025-02-14'
