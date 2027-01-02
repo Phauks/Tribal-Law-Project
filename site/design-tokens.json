@@ -323,6 +323,10 @@
         "$value": "#0072B2",
         "$description": "Justice timelines: a vote with the majority, drawn as a filled dot (Okabe-Ito blue). Always a dot, never only a color; the card names the Justices. The vote colors must pass bun run check:color-vision."
       },
+      "vote-concurring": {
+        "$value": "#009E73",
+        "$description": "Supreme Court vote tags: a concurrence, drawn as a dot (Okabe-Ito bluish green), always beside its words. The vote colors must pass bun run check:color-vision."
+      },
       "vote-dissent": {
         "$value": "#D55E00",
         "$description": "Justice timelines: a dissent, drawn as a cross (Okabe-Ito vermillion). Always a cross, never only a color; the card names the Justices."
@@ -656,6 +660,10 @@
       "vote-majority": {
         "$value": "#56B4E9",
         "$description": "Justice timelines: a vote with the majority, drawn as a filled dot (Okabe-Ito sky blue). Always a dot, never only a color; the card names the Justices. The vote colors must pass bun run check:color-vision."
+      },
+      "vote-concurring": {
+        "$value": "#009E73",
+        "$description": "Supreme Court vote tags: a concurrence, drawn as a dot (Okabe-Ito bluish green), always beside its words. The vote colors must pass bun run check:color-vision."
       },
       "vote-dissent": {
         "$value": "#E69F00",

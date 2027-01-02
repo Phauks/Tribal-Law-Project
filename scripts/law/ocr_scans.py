@@ -9,8 +9,8 @@ pages upright, and the scan's own text layer, voted word by word.
 
 Two kinds of work, both listed in one request file:
 
-  new-text       a served PDF with no text at all (text_coverage.py counts its records "scan only"): every page is
-                 read, and the pages become the PDF's text, `<the PDF's key without .pdf>.txt`, as scan_texts.py
+  new-text       a served PDF with no text at all (text_coverage.py counts its records "scan only"), or whose text layer
+                 holds only a notice page, as Google's scans do: every page is read, and the pages become the PDF's text, `<the PDF's key without .pdf>.txt`, as scan_texts.py
                  writes a text layer.
   replace-pages  a served PDF whose text (taken from its text layer by scan_texts.py) has rough pages, such as the
                  Serial Set pages in research/serial-set/pages-for-ocr.csv: only the listed pages are read, and a
@@ -373,7 +373,10 @@ def write(args: argparse.Namespace) -> None:
                 counts["new text too thin or rough"] += 1
                 log_rows.append([scan["key"], "all", "too thin or rough to show", words, bad, "", ""])
                 continue
-            target = scan_texts.text_key(scan["key"], keys)
+            # A text layer that held no reading (a Google scan's notice page) is replaced, under a new key as below.
+            empty = scan_texts.text_key(scan["key"])
+            empty = empty if by_key.get(empty, {}).get("derived_from") == scan["key"] else ""
+            target = re.sub(r"\.txt$", f".ocr-{today}.txt", empty) if empty else scan_texts.text_key(scan["key"], keys)
             data = text.encode("utf-8")
             digest = hashlib.sha256(data).hexdigest()
             if not args.dry_run and not mirror_captures.store(s3, bucket, target, digest=digest, content_type="text/plain; charset=utf-8",
@@ -389,6 +392,9 @@ def write(args: argparse.Namespace) -> None:
                 "derived_from": pdf["key"], "rights": pdf["rights"], "redistribution": pdf["redistribution"], "keep_local": "no",
                 "orphan": pdf["orphan"],
             })
+            if empty:
+                by_key[target] = by_key.pop(empty)
+                moved[empty] = target
             if target in by_key:
                 by_key[target].update(row)
             else:
