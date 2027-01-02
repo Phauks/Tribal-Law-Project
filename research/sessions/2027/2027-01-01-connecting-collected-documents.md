@@ -67,7 +67,7 @@ A script that searched the texts for every nation's names and aliases does not f
 
 - `senate-hearing-100-983` has badly garbled text and should be read again from the scan.
 - Seven laws that these hearings led to are not in the library: Pub. L. Nos. 99-130, 99-264, 100-580, 101-486, 101-501, 102-184 and 102-524.
-- The older books and papers were connected by script only (below). The collections still arriving are not connected.
+- The older books and papers and the repatriation committee's minutes were connected by script only (below). The collections still arriving are not connected.
 
 ## Older books and ethnology volumes, January 2, 2027
 
@@ -76,3 +76,7 @@ The 123 older books and papers and the 24 Bureau of American Ethnology volumes w
 - **Lumpkin's *The Removal of the Cherokee Indians from Georgia*.** The Internet Archive numbers its two volumes the wrong way round. Each record now holds the volume its title page prints.
 - **The Senate report on S. 2870.** The catalog dates it 1889. The bill belongs to the Fifty-second Congress, and [its Senate report](../../../content/sources/s/senate-report-52-1079-session-1.yaml) is dated July 26, 1892, so the record now says 1892.
 - **Scans still without text.** Three Google scans carry only Google's notice (Morse's 1822 report, Langworthy's *Indian Land Titles* and the 1906 *Laws, Decisions, and Regulations*), and two have no text at all (volume 2 of the record in *New York ex rel. Kennedy v. Becker* and *Hastain's Township Plats of the Creek Nation*). Their nations and topics come from their titles.
+
+## The Repatriation Review Committee's minutes, January 2, 2027
+
+The minutes of the committee's meetings print nations under their full names, in the lists of people present, the headings and the discussion. `scripts/law/nations_in_minutes.py` links a meeting to each nation whose full name its minutes print at least twice. 64 sets of minutes name 187 nations, with 678 links. In 45 links drawn at random from those with only two or three mentions, every name stood in the text and fit its nation, apart from two short names ("Kootenai Tribe" and "Mohawk Nation") that could mean more than one. The script now leaves such short names out. Transcripts and meeting materials, which are not served, were not searched.
