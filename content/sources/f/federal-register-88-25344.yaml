@@ -2,11 +2,13 @@ key: federal-register-88-25344
 kind: federal-register-notice
 citation:
   type: legislation
-  title: Uniform Administrative Requirements for Grants and Cooperative Agreements; Notice of Proposed Rulemaking Sm all B u sin e ss Adm inistration National Aeronau tics and Space Adm inistration
+  title: Uniform Administrative Requirements for Grants and Cooperative Agreements; Notice of Proposed Rulemaking
   container-title: Federal Register
   container-title-short: Fed. Reg.
   volume: '53'
   page: 44714-44812
+  author:
+  - literal: 'Multiple agencies: U.S. Departments of Agriculture, Commerce, Defense, Education, Energy, Health and Human Services, Housing and Urban Development, the Interior, Justice, Labor, State, Transportation and the Treasury, and other federal agencies'
   number: FR Doc. 88-25344
   genre: Notice
   URL: https://www.govinfo.gov/content/pkg/FR-1988-11-04/pdf/FR-1988-11-04.pdf
@@ -36,13 +38,20 @@ rights:
   redistribution: true
 jurisdictions:
 - level: federal
+topics:
+- appropriations-and-grants
+- tribal-government
+- recognition
+- employment
+subjects:
+- government
 access:
   open: true
   pull_from:
   - free-web
 found_in:
 - 2026-12-13-federal-register-1936-1993
-notes: 'Indigo Book citation: Uniform Administrative Requirements for Grants and Cooperative Agreements; Notice of Proposed Rulemaking Sm all B u sin e ss Adm inistration National Aeronau tics and Space Adm inistration, 53 Fed. Reg. 44,714 (Nov. 4, 1988). Cut from the day''s issue on GovInfo (FR-1988-11-04, pages 128-226 of the scan), kept because it is about Indians or tribes (names Indians or tribes 83 times). Title, author, kind and page read from the scan''s text by scripts/law/federal_register_issues.py; the scan''s text has reading errors, and the title, page and kind have not been checked by a person (Unverified).'
+notes: 'Indigo Book citation: Uniform Administrative Requirements for Grants and Cooperative Agreements; Notice of Proposed Rulemaking, 53 Fed. Reg. 44,714 (Nov. 4, 1988). Cut from the day''s issue on GovInfo (FR-1988-11-04, pages 128-226 of the scan), kept because part of it reaches Native people or nations. Title and author read from the whole document by Claude Haiku 5.5, corrected by Claude Sonnet on Jan. 1, 2027; page read from the scan''s text by scripts/law/federal_register_issues.py. The scan''s text has reading errors, and the title, author, page and kind have not been checked by a person (Unverified).'
 review:
   status: unverified
   by: scripts/law/federal_register_issues.py
