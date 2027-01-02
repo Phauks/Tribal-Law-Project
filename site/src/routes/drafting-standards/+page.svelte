@@ -63,10 +63,10 @@
 					<div>
 						<h3 id="rule-{rule.number.replace('.', '-')}"><span class="visually-hidden">{rule.number} </span>{rule.title}</h3>
 						<p>{rule.rule}</p>
-						{#if rule.fails && rule.passes}
+						{#if rule.avoid && rule.use}
 							<dl class="examples">
-								<div><dt class="passes">Passes</dt><dd>{rule.passes}</dd></div>
-								<div><dt class="fails">Fails</dt><dd>{rule.fails}</dd></div>
+								<div><dt class="use">Use</dt><dd>{rule.use}</dd></div>
+								<div><dt class="avoid">Avoid</dt><dd>{rule.avoid}</dd></div>
 							</dl>
 						{/if}
 						<p class="small muted">Test: {rule.test}. Source: {rule.source}.</p>
@@ -157,11 +157,11 @@
 		padding: var(--space-1) 0;
 	}
 
-	.fails {
+	.avoid {
 		color: var(--color-action);
 	}
 
-	.passes {
+	.use {
 		color: var(--color-link);
 	}
 

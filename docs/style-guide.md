@@ -36,7 +36,7 @@ The project follows the federal plain language guidance as a model, though it do
 
 ## 4. Model provisions
 
-Each section has to meet every rule of the [drafting standards](../content/drafting-standards/standards.yaml), which Trevor approved on Jan. 2, 2027. Breaking one rule fails the draft, and no section gets an exception. Check a draft with `python3 scripts/drafting_standards/check_draft.py SECTION.md` before a person reads it ([content/drafting-standards/README.md](../content/drafting-standards/README.md)). The points below say how the standards meet the rest of the repository.
+Each section has to meet every rule of the [drafting standards](../content/drafting-standards/standards.yaml), which Trevor approved on Jan. 2, 2027. No section gets an exception, and a draft that breaks one rule goes back to be rewritten. Check a draft with `python3 scripts/drafting_standards/check_draft.py SECTION.md` before a person reads it ([content/drafting-standards/README.md](../content/drafting-standards/README.md)). The points below say how the standards meet the rest of the repository.
 
 - **Duties and permissions.** Use "shall" for a duty, "shall not" for a prohibition, "may" for a permission or discretion, and "must" only for a condition, such as an age limit (rules 1.1 to 1.7).
 - **Who acts.** Name the actor in every operative sentence: the court, the peacemaker, a party, or the council written as `{{nation.council}}`.

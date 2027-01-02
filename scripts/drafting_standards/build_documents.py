@@ -202,7 +202,7 @@ class Writer:
             yield f"part_{part['number']}", f"{part['number']}. {part['title']}", False
             for rule in part["rules"]:
                 yield rule_anchor(rule), f"{rule['number']} {rule['title']}", True
-        yield "sources", "Sources", False
+        yield "sources", "References", False
 
     def cover(self):
         mark = self.document.add_paragraph(style="Cover Note")
@@ -268,7 +268,7 @@ class Writer:
     def rule(self, rule):
         self.heading(f"{rule['number']}\t{rule['title']}", 2, rule_anchor(rule))
         self.paragraph(rule["rule"], "Rule")
-        for key, label, color in (("passes", "Passes", TEAL), ("fails", "Fails", ORANGE)):
+        for key, label, color in (("use", "Use", TEAL), ("avoid", "Avoid", ORANGE)):
             if rule.get(key):
                 example = self.document.add_paragraph(style="Example")
                 name = example.add_run(f"{label}\t")
@@ -324,7 +324,7 @@ class Writer:
             self.heading(f"{part['number']}. {part['title']}", 1, f"part_{part['number']}", "Part Heading")
             for rule in part["rules"]:
                 self.rule(rule)
-        self.heading("Sources", 1, "sources", "Part Heading")
+        self.heading("References", 1, "sources", "Part Heading")
         self.paragraph("The rules name their sources in short. Each short name stands for the work beside it.")
         for source in standards["sources"]:
             line = self.document.add_paragraph(style="Source Entry")

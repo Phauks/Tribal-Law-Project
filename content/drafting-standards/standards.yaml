@@ -1,67 +1,67 @@
 title: Drafting Standards for the Model Code
 revised: '2027-01-02'
-lead: A section of the model code passes only if it meets every rule here. Breaking one rule fails the draft, and no section gets an exception.
+lead: 'Each section of the model code has to meet every rule in this document. If a draft breaks one rule, the drafter rewrites the draft.'
 license: CC BY 4.0
 sections:
 - id: scope
   title: What the Standards Cover
   paragraphs:
-  - 'The standards cover the text of the law: each section, definition, and alternative that a Native nation could enact. Commentary and essays follow other rules, because readers of an essay want varied sentences. A reader of a law needs the reverse: the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); ULC 705(a)).'
-  - A nation that adapts the model code owes nothing to these standards. They bind the people who draft the model. A nation with its own drafting manual should follow its own.
-- id: passing
-  title: How a Draft Passes
+  - 'The standards cover the text of the law: each section, definition, and alternative that a Native nation could enact. Commentary and essays follow other rules, because readers of an essay want varied sentences. A reader of a law needs the reverse: the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); Uniform Law 705(a)).'
+  - 'A nation that adapts the model code owes nothing to these standards. The standards bind the people who draft the model. A nation with its own drafting manual can follow that manual instead.'
+- id: checking
+  title: How a Draft Is Checked
   paragraphs:
-  - Each section goes through five steps in this order. A failure at any step sends the section back to the first, because a repair can break another rule.
+  - Each section goes through five steps in this order. A problem found at any step sends the section back to the first, because a repair can break another rule.
   steps:
-  - A script reads the section and reports each breach of a rule marked Script or Both. It must report no failures.
-  - A grammar checker, LanguageTool, reads the section. Each flag is fixed, or recorded as a false alarm with the reason.
-  - A reader who did not write the draft answers pass or fail for each rule marked Reader or Both, and quotes the words that fail.
-  - A person reads the section aloud. Any sentence the reader stumbles on is rewritten.
+  - 'A script reads the section and reports each place that breaks a rule marked Script or Both. The report has to be empty.'
+  - 'A grammar checker, LanguageTool, reads the section. The drafter fixes each flag, or records the flag as a false alarm with the reason.'
+  - A reader who did not write the draft says whether the section meets each rule marked Reader or Both, and quotes the words that break one.
+  - 'A person reads the section aloud. The drafter rewrites a sentence if the person stumbles on it.'
   - The lead author approves the section after seeing the record of the first four steps.
   after:
-  - If a rule would make a section worse, the rule is changed for every section, and this document gets a new revision date. This process is our own design.
+  - 'If a rule makes a section worse, the lead author changes the rule for every section and gives this document a new revision date. This process is our own design.'
 - id: reading
   title: How to Read the Rules
   paragraphs:
-  - The examples describe an invented boathouse, so that none of them reads as a proposed law. "Script" means that a script decides, "Reader" means that a person decides, and "Both" means that the script finds candidates and a person settles them. The numbers after a source are its printed pages, sections, or rules.
+  - 'The examples describe an invented boathouse, so that none of them reads as a proposed law. The wording beside "Use" meets the rule, and the wording beside "Avoid" breaks it. "Script" means that a script decides, "Reader" means that a person decides, and "Both" means that the script finds candidates and a person settles them. Each source is cited by the short name that the References list explains. The numbers after the name are printed pages, sections, or rules.'
 - id: choices
   title: Where the Manuals Disagree
   paragraphs:
-  - Good drafting manuals differ on these points. Each entry gives the answer used here and the strongest source on the other side.
+  - 'Drafting manuals differ on these points. Each entry gives our answer and the strongest source on the other side.'
   table:
     columns:
-    - Question
+    - 'Point'
     - Our answer
     - Why
     - Who differs
     rows:
-    - - Which word states a duty?
+    - - 'Word for a Duty'
       - '"Shall"'
-      - It is the usual word in Tribal law. Across 4,690 Tribal law documents in our library, "shall" appears 582,230 times and "must" 72,583 times (our count, from text that is partly machine-read). ULC 803(a), Senate § 315, and Maloney 48 use it for a duty. Lac Courte Oreilles treats only "shall" as enforceable.
-      - Federal Register, Plain Language 25, and Canada prefer "must." Mille Lacs 44 allows both. Lac Courte Oreilles uses "may" for what the Tribe and its officers have to do.
-    - - Which words state a prohibition?
+      - '"Shall" is the usual word in Tribal law. Across 4,690 Tribal law documents in our library, "shall" appears 582,230 times and "must" 72,583 times. Our count includes text read from scans. Uniform Law 803(a), Senate § 315, and Maloney 48 use "shall" for a duty. Lac Courte Oreilles treats only "shall" as enforceable.'
+      - 'Federal Register, Plain Language 25, and Canada prefer "must." Mille Lacs 44 allows both. Lac Courte Oreilles uses "may" for a duty of the government or its officers.'
+    - - 'Words for a Prohibition'
       - '"Shall not"'
-      - '"May not" can be read as "might not" as well as "is not permitted to." Mille Lacs 45 advises against "may not" for that reason, and Senate § 315(b) uses "shall not" to bar an act.'
-      - ULC 803(d) requires "may not."
-    - - How is a deadline written?
+      - '"May not" has two meanings: "might not" and "is not permitted to." Mille Lacs 45 advises against "may not" for that reason, and Senate § 315(b) uses "shall not" to bar an act.'
+      - Uniform Law 803(d) requires "may not."
+    - - 'Deadlines'
       - '"Not later than 10 days after"'
-      - ULC 806(a) says "within" leaves doubt about whether the last day counts. Senate § 325(a) prefers the same words.
-      - U.K. 8.1.10 uses a period "within" which the act must be done.
-    - - How is a number written?
-      - 'Once: "five days," "10 days"'
-      - Two versions of one number can conflict (ULC 807).
+      - Uniform Law 806(a) says "within" leaves doubt about whether the last day counts. Senate § 325(a) prefers the same words.
+      - 'United Kingdom 8.1.10 writes "within" and then the period.'
+    - - 'Numbers'
+      - 'Once, as in "five days" or "10 days"'
+      - 'If a number appears in words and again in numerals, the two can conflict (Uniform Law 807).'
       - Mille Lacs 55 and Lac Courte Oreilles write "three (3)."
-    - - May a code have a purpose section?
-      - Only if a court or an agency needs it
-      - Maloney 56 and Mille Lacs 19 allow one with a use.
-      - ULC 601 puts the purpose in the commentary, never in the law.
-    - - How is a new section numbered?
+    - - 'Purpose Sections'
+      - 'Only if a court or an agency needs one to apply the code'
+      - 'Maloney 56 and Mille Lacs 19 allow a purpose section that has a use.'
+      - Uniform Law 601 puts the purpose in the commentary, never in the law.
+    - - 'Numbers for New Sections'
       - § 2-104A, between § 2-104 and § 2-105
       - Published numbers never change, so a citation stays good.
-      - Pascua Yaqui numbers sections 10, 20, and 30, which leaves room between them.
-    - - Are there firm limits on length?
-      - 'Yes: 40 words a sentence, 100 words a unit, 10 subsections, three levels'
-      - A draft can fail a number. It cannot fail advice.
+      - 'Pascua Yaqui numbers sections 10, 20, and 30, with room between the numbers.'
+    - - 'Limits on Length'
+      - 'At most 40 words in a sentence, 100 words in a numbered unit, 10 subsections, and three levels'
+      - A reader can check a draft against a number. Advice leaves room to argue.
       - Most manuals give length as advice. The 40-word and 100-word limits are ours.
   after:
   - A nation that prefers "must" can replace every "shall" with "must." Rule 1.1 gives "shall" one meaning, so the change alters nothing else.
@@ -72,213 +72,213 @@ parts:
   - number: '1.1'
     title: 'Duties'
     rule: Use "shall" for every duty, with the person who has the duty as the subject.
-    passes: The keeper shall lock the boathouse at sunset.
-    fails: The keeper must lock the boathouse at sunset.
+    use: The keeper shall lock the boathouse at sunset.
+    avoid: The keeper must lock the boathouse at sunset.
     test: Script
-    source: ULC 803(a); Senate § 315; Maloney 48; Lac Courte Oreilles; Mille Lacs 44 (allows both words)
+    source: Uniform Law 803(a); Senate § 315; Maloney 48; Lac Courte Oreilles; Mille Lacs 44 (allows both words)
   - number: '1.2'
     title: 'Prohibitions'
     rule: Use "shall not" for every prohibition. Never use "may not," "must not," or "No person may."
-    passes: A person shall not keep a canoe overnight.
-    fails: No person may keep a canoe overnight.
+    use: A person shall not keep a canoe overnight.
+    avoid: No person may keep a canoe overnight.
     test: Script
-    source: Mille Lacs 44-45; Senate § 315(b); ULC 802(f) (on "no person")
+    source: Mille Lacs 44-45; Senate § 315(b); Uniform Law 802(f) (on "no person")
   - number: '1.3'
     title: 'Powers and Permissions'
     rule: Use "may" only to give a power or a permission.
-    passes: The keeper may lend a paddle.
-    fails: The keeper is authorized to lend a paddle.
+    use: The keeper may lend a paddle.
+    avoid: The keeper is authorized to lend a paddle.
     test: Script
-    source: ULC 803(c); Mille Lacs 45; Senate § 315(a); Maloney 52
+    source: Uniform Law 803(c); Mille Lacs 45; Senate § 315(a); Maloney 52
   - number: '1.4'
     title: 'Substitutes for "Shall"'
     rule: 'Use no other word for a duty or a future effect: no "must," "will," "should," "is to," "is required to," or "is responsible for."'
-    passes: The keeper shall check the register.
-    fails: The keeper is responsible for checking the register.
+    use: The keeper shall check the register.
+    avoid: The keeper is responsible for checking the register.
     test: Script
-    source: ULC 803(f); Lac Courte Oreilles; Mille Lacs 46; Maloney 52
+    source: Uniform Law 803(f); Lac Courte Oreilles; Mille Lacs 46; Maloney 52
   - number: '1.5'
     title: 'Statements of Law'
     rule: State what the law is in the present tense. Never write "shall be."
-    passes: A loan made after sunset is void.
-    fails: A loan made after sunset shall be void.
+    use: A loan made after sunset is void.
+    avoid: A loan made after sunset shall be void.
     test: Both
-    source: ULC 803(b); Mille Lacs 45-46; Maloney 48
+    source: Uniform Law 803(b); Mille Lacs 45-46; Maloney 48
   - number: '1.6'
     title: 'A Complete Duty'
-    rule: 'For each duty, the code answers four questions: who acts, what they do, by when, and what follows if they do not.'
-    passes: The keeper shall report damage to the council not later than two days after the keeper finds it.
-    fails: The keeper shall report damage.
+    rule: 'For each duty, the code answers four questions: who acts, what that person does, by when, and what follows if the person does not act.'
+    use: The keeper shall report damage to the council not later than two days after the keeper finds it.
+    avoid: The keeper shall report damage.
     test: Reader
     source: Our rule
   - number: '1.7'
     title: 'Conditions'
     rule: Use "must" only to state a condition, never a duty. An age limit is a condition, and so is what a form has to contain.
-    passes: A borrower must be at least 16 years of age.
-    fails: A borrower shall be at least 16 years of age.
+    use: A borrower must be at least 16 years of age.
+    avoid: A borrower shall be at least 16 years of age.
     test: Both
-    source: ULC 803(a); Mille Lacs 46
+    source: Uniform Law 803(a); Mille Lacs 46
 - number: 2
   title: Sentences
   rules:
   - number: '2.1'
     title: 'Active Voice'
-    rule: Write in the active voice and name the actor. The passive passes only if the actor is unknown, does not matter, or is named in the same subsection.
-    passes: The keeper shall inspect a canoe.
-    fails: A canoe shall be inspected by the keeper.
+    rule: Write in the active voice and name the actor. Use the passive only if the actor is unknown, does not matter, or is named in the same subsection.
+    use: The keeper shall inspect a canoe.
+    avoid: A canoe shall be inspected by the keeper.
     test: Both
-    source: ULC 702, 703(d); Mille Lacs 43-44; Maloney 50; Senate § 103(b)
+    source: Uniform Law 702, 703(d); Mille Lacs 43-44; Maloney 50; Senate § 103(b)
   - number: '2.2'
     title: 'Present Tense'
     rule: Use the present tense. Use the past only for something that must happen first.
-    passes: If a resident damages a canoe, the resident shall pay for it.
-    fails: If a resident will damage a canoe, the resident shall pay for it.
+    use: If a resident damages a canoe, the resident shall pay for it.
+    avoid: If a resident will damage a canoe, the resident shall pay for it.
     test: Both
-    source: ULC 703(a); Maloney 50; Senate § 103(a)
+    source: Uniform Law 703(a); Maloney 50; Senate § 103(a)
   - number: '2.3'
     title: 'Singular'
     rule: Write in the singular.
-    passes: A resident who has a permit may borrow a canoe.
-    fails: Residents who have permits may borrow canoes.
+    use: A resident who has a permit may borrow a canoe.
+    avoid: Residents who have permits may borrow canoes.
     test: Reader
-    source: ULC 703(c); Mille Lacs 43; Maloney 48
+    source: Uniform Law 703(c); Mille Lacs 43; Maloney 48
   - number: '2.4'
     title: 'Sentence Length'
     rule: No sentence, and no item in a list, is longer than 40 words. The sentences of a section average 25 words or fewer.
     test: Script
-    source: ULC 701 and 706(c) (short sentences); Tax Commission 15 (25-word average); the 40-word limit is ours
+    source: Uniform Law 701 and 706(c) (short sentences); Tax Commission 15 (25-word average); the 40-word limit is ours
   - number: '2.5'
     title: 'Positive Statements'
-    rule: State a rule in the positive when it can be. Never use a double negative.
-    passes: A borrower must be at least 16 years of age.
-    fails: A borrower must be not less than 16 years of age.
+    rule: 'State a rule in the positive if the meaning allows. Never use a double negative.'
+    use: A borrower must be at least 16 years of age.
+    avoid: A borrower must be not less than 16 years of age.
     test: Both
-    source: U.K. 1.2.2 to 1.2.5; Plain Language 54; ULC 806(d) (on age)
+    source: United Kingdom 1.2.2 to 1.2.5; Plain Language 54; Uniform Law 806(d) (on age)
   - number: '2.6'
     title: 'Limits and Exceptions'
     rule: Put a limit where the reader meets it first. Begin with "Except as provided in" and the number of the subsection that overrides the rule. Use "if" for a condition and "unless" for an exception. Never use "provided that," "except that," or "notwithstanding."
-    passes: A resident may borrow a canoe if the resident signs the register.
-    fails: A resident may borrow a canoe, provided that the resident signs the register.
+    use: A resident may borrow a canoe if the resident signs the register.
+    avoid: A resident may borrow a canoe, provided that the resident signs the register.
     test: Both
-    source: ULC 202(a), (b), (d) and (h); Senate § 308(b); Mille Lacs 48
+    source: Uniform Law 202(a), (b), (d) and (h); Senate § 308(b); Mille Lacs 48
   - number: '2.7'
     title: 'Pronouns'
-    rule: Repeat the noun when a pronoun could point to two things. Never use "he," "she," or "he or she."
-    passes: A resident shall bring a permit.
-    fails: A resident shall bring his or her permit.
+    rule: 'Repeat the noun if a pronoun could point to two things. Never use "he," "she," or "he or she."'
+    use: A resident shall bring a permit.
+    avoid: A resident shall bring his or her permit.
     test: Both
-    source: ULC 704, 805(a); U.K. 2.1.5; Maloney 48
+    source: Uniform Law 704, 805(a); United Kingdom 2.1.5; Maloney 48
   - number: '2.8'
     title: 'Placement of Modifiers'
-    rule: Put "only," "not," and each descriptive phrase next to the words it limits. A phrase at the end of a list must not leave doubt about which items it covers.
-    passes: A resident may borrow a marked vest, a canoe, and a paddle.
-    fails: A resident may borrow a canoe, a paddle, and a vest that is marked.
+    rule: 'Put "only," "not," and each descriptive phrase next to the words it limits. Make clear which items a phrase at the end of a list covers.'
+    use: A resident may borrow a marked vest, a canoe, and a paddle.
+    avoid: A resident may borrow a canoe, a paddle, and a vest that is marked.
     test: Reader
-    source: ULC 106(g), 804(c); Maloney 41; Senate § 319
+    source: Uniform Law 106(g), 804(c); Maloney 41; Senate § 319
   - number: '2.9'
     title: 'Words Between "Shall" and Its Verb'
     rule: Put no words between "shall," "must," or "may" and its verb, except "not."
-    passes: The keeper may close the boathouse after a storm.
-    fails: The keeper may, after a storm, close the boathouse.
+    use: The keeper may close the boathouse after a storm.
+    avoid: The keeper may, after a storm, close the boathouse.
     test: Script
-    source: ULC 801(e)
+    source: Uniform Law 801(e)
 - number: 3
   title: Word Choice
   rules:
   - number: '3.1'
     title: 'One Word for One Thing'
     rule: Use one word for one thing throughout the code. Two different words mean two different things.
-    passes: The keeper shall log each loan and sign the log.
-    fails: The keeper shall log each loan. The custodian shall sign the log.
+    use: The keeper shall log each loan and sign the log.
+    avoid: The keeper shall log each loan. The custodian shall sign the log.
     test: Reader
-    source: ULC 705(a), 801(c); Senate § 105(a); Plain Language 45
+    source: Uniform Law 705(a), 801(c); Senate § 105(a); Plain Language 45
   - number: '3.2'
     title: 'Legalese and Latin'
-    rule: No legalese, and no Latin where English will do.
-    passes: The borrower shall return the canoe before sunset.
-    fails: The borrower shall return said canoe forthwith.
+    rule: 'Use no legalese. Use no Latin if an English word has the same meaning.'
+    use: The borrower shall return the canoe before sunset.
+    avoid: The borrower shall return said canoe forthwith.
     test: Script
-    source: ULC 801(b), 802(j), Appendix A; Maloney 52-53; Senate §§ 105(c), 312, 324
+    source: Uniform Law 801(b), 802(j), Appendix A; Maloney 52-53; Senate §§ 105(c), 312, 324
   - number: '3.3'
     title: 'Paired Synonyms'
-    rule: No pairs of words that mean the same thing.
-    passes: A loan made after sunset is void.
-    fails: A loan made after sunset is null and void.
+    rule: 'Never pair words that mean the same thing.'
+    use: A loan made after sunset is void.
+    avoid: A loan made after sunset is null and void.
     test: Script
-    source: ULC 801(b), Appendix A; Maloney 53
+    source: Uniform Law 801(b), Appendix A; Maloney 53
   - number: '3.4'
     title: '"And" and "Or"'
-    rule: No "and/or" and no slashes. "Or" means either or both. If only one is allowed, say so.
-    passes: The keeper may refuse a loan or cancel a permit.
-    fails: The keeper may refuse a loan and/or cancel a permit.
+    rule: 'Never write "and/or," and never join two words with a slash. "Or" means either or both. If the code allows only one, say so.'
+    use: The keeper may refuse a loan or cancel a permit.
+    avoid: The keeper may refuse a loan and/or cancel a permit.
     test: Script
-    source: ULC 802(b); Maloney 42; Plain Language 48
+    source: Uniform Law 802(b); Maloney 42; Plain Language 48
   - number: '3.5'
     title: 'Everyday Words'
-    rule: Use the short, everyday word, and a verb in place of a noun made from it. Use "any," "each," "every," and "all" only if "a" or "the" would change the result.
-    passes: The keeper shall decide before sunset.
-    fails: The keeper shall make a determination prior to sunset.
+    rule: 'Use the short, everyday word, and a verb in place of a noun made from the verb. Use "any," "each," "every," or "all" only if "a" or "the" gives a different result.'
+    use: The keeper shall decide before sunset.
+    avoid: The keeper shall make a determination prior to sunset.
     test: Both
-    source: ULC 801(b), 802(a), Appendix A; Mille Lacs 49; Plain Language 23, 36
+    source: Uniform Law 801(b), 802(a), Appendix A; Mille Lacs 49; Plain Language 23, 36
   - number: '3.6'
     title: 'Open Words'
     rule: Use an open word such as "reasonable," "prompt," or "good cause" only if the section says who decides and by what measure.
-    passes: The keeper shall act not later than two days after the keeper gets the report.
-    fails: The keeper shall act in a timely manner.
+    use: The keeper shall act not later than two days after the keeper gets the report.
+    avoid: The keeper shall act in a timely manner.
     test: Both
     source: Mille Lacs 47
   - number: '3.7'
     title: '"That" and "Which"'
-    rule: Use "that" for a clause the meaning depends on. Use "which," after a comma, for one it does not.
-    passes: The keeper shall repair a canoe that leaks.
-    fails: The keeper shall repair a canoe which leaks.
+    rule: 'Use "that" to begin a clause the meaning depends on. Use a comma and "which" to begin a clause that only adds a fact.'
+    use: The keeper shall repair a canoe that leaks.
+    avoid: The keeper shall repair a canoe which leaks.
     test: Both
-    source: ULC 804(a) and (b); Mille Lacs 47-48
+    source: Uniform Law 804(a) and (b); Mille Lacs 47-48
   - number: '3.8'
     title: '"If," "When," and "Where"'
     rule: Use "if" for a condition, "when" for a time, and "where" only for a place.
-    passes: If a canoe is damaged, the keeper shall take a photograph.
-    fails: Where a canoe is damaged, the keeper shall take a photograph.
+    use: If a canoe is damaged, the keeper shall take a photograph.
+    avoid: Where a canoe is damaged, the keeper shall take a photograph.
     test: Both
-    source: ULC 202(e) to (g); Senate § 308(a); Maloney 52
+    source: Uniform Law 202(e) to (g); Senate § 308(a); Maloney 52
 - number: 4
   title: Numbers, Dates, and Punctuation
   rules:
   - number: '4.1'
     title: 'Numbers'
-    rule: Write one to nine in words and 10 and above in numerals. Use numerals for a section, date, time, age, percentage, or amount of money. Write a number once, and never begin a sentence with a numeral.
-    passes: The keeper shall act not later than 10 days after the keeper gets the report.
-    fails: The keeper shall act not later than ten (10) days after the keeper gets the report.
+    rule: 'Write one to nine in words and larger numbers in numerals. Use numerals for a section, date, time, age, percentage, or amount of money. Write a number once, and never begin a sentence with a numeral.'
+    use: The keeper shall act not later than 10 days after the keeper gets the report.
+    avoid: The keeper shall act not later than ten (10) days after the keeper gets the report.
     test: Script
-    source: ULC 807(a) and (c)
+    source: Uniform Law 807(a) and (c)
   - number: '4.2'
     title: 'Deadlines'
     rule: 'Count a period in days from a named event: "not later than 10 days after." Use "before" with a date, never "by" or "on or before."'
-    passes: The borrower shall pay not later than 10 days after the borrower gets the notice.
-    fails: The borrower shall pay within 10 days of the notice.
+    use: The borrower shall pay not later than 10 days after the borrower gets the notice.
+    avoid: The borrower shall pay within 10 days of the notice.
     test: Both
-    source: ULC 806(a) and (b), Appendix A; Senate § 325(a); U.K. 8.1.14
+    source: Uniform Law 806(a) and (b), Appendix A; Senate § 325(a); United Kingdom 8.1.14
   - number: '4.3'
     title: 'The Serial Comma'
     rule: Put a comma before the last item in a list of three or more.
-    passes: The keeper shall clean, dry, and store the canoe.
-    fails: The keeper shall clean, dry and store the canoe.
+    use: The keeper shall clean, dry, and store the canoe.
+    avoid: The keeper shall clean, dry and store the canoe.
     test: Both
-    source: ULC 707(b); Maloney 49; Lac Courte Oreilles; Turtle Mountain
+    source: Uniform Law 707(b); Maloney 49; Lac Courte Oreilles; Turtle Mountain
   - number: '4.4'
     title: 'Other Punctuation'
-    rule: No dashes, exclamation points, question marks, or ellipses, and no bold or italic type for emphasis. Use parentheses only for the letter or number of a subdivision.
-    passes: The keeper shall close and lock the boathouse at sunset.
-    fails: The keeper shall close the boathouse—and lock it—at sunset.
+    rule: 'Use no dash, exclamation point, question mark, or ellipsis. Use no bold or italic type for emphasis. Use parentheses only for the letter or number of a subdivision.'
+    use: The keeper shall close and lock the boathouse at sunset.
+    avoid: The keeper shall close the boathouse—and lock it—at sunset.
     test: Script
-    source: ULC 707(d), Appendix B; the rest is ours
+    source: Uniform Law 707(d), Appendix B; the rest is ours
   - number: '4.5'
     title: 'Short Forms'
-    rule: No contractions, abbreviations, or acronyms. Define a short form if a name is long.
-    passes: The boathouse association shall not lend a canoe that does not float.
-    fails: The CBA shall not lend a canoe that doesn't float.
+    rule: 'Use no contraction, abbreviation, or acronym. Define a short form if a name is long.'
+    use: The boathouse association shall not lend a canoe that does not float.
+    avoid: The CBA shall not lend a canoe that doesn't float.
     test: Script
-    source: ULC 801(a); Maloney 46; Mille Lacs 50
+    source: Uniform Law 801(a); Maloney 46; Mille Lacs 50
 - number: 5
   title: Structure
   rules:
@@ -286,51 +286,51 @@ parts:
     title: 'Order Within a Section'
     rule: 'Order a section the same way each time: general rule, exceptions, procedure, then what follows from a breach. Put steps in the order they happen.'
     test: Reader
-    source: ULC 705(b); Maloney 45-46; Senate § 112(a)
+    source: Uniform Law 705(b); Maloney 45-46; Senate § 112(a)
   - number: '5.2'
     title: 'Subject and Heading'
     rule: One section covers one subject. Its heading names that subject in eight words or fewer, and the heading is not part of the law. Only a section has a heading.
-    passes: Borrowing a Canoe
-    fails: Miscellaneous Matters
+    use: Borrowing a Canoe
+    avoid: Miscellaneous Matters
     test: Both
-    source: ULC 104(a), (b), (f) and (i); Mille Lacs 43; U.K. 3.1; the eight-word limit is ours
+    source: Uniform Law 104(a), (b), (f) and (i); Mille Lacs 43; United Kingdom 3.1; the eight-word limit is ours
   - number: '5.3'
     title: 'Divisions of a Section'
     rule: Divide a section as (a), (1), and (A), and go no deeper. A divided unit has at least two parts, and words follow each letter or number.
     test: Script
-    source: ULC 105, 106(b) and (k); Senate § 112(b); U.K. 3.6.5
+    source: Uniform Law 105, 106(b) and (k); Senate § 112(b); United Kingdom 3.6.5
   - number: '5.4'
     title: 'Lists'
     rule: Each item in a list has the same grammatical form and completes the opening words by itself. "And" or "or" follows the next-to-last item, unless the items are whole sentences. No text follows the list.
     test: Both
-    source: ULC 106(d), (f), (h) and (j); Mille Lacs 49; Senate §§ 112(d), 302
+    source: Uniform Law 106(d), (f), (h) and (j); Mille Lacs 49; Senate §§ 112(d), 302
   - number: '5.5'
     title: 'Cross-References'
     rule: State a rule once. Refer to another section by its number, as "Section 2-104," never by "above," "below," or "the foregoing." Each section cited exists and says what the reference assumes.
-    passes: Subsections (a) and (b) apply to a paddle.
-    fails: The rules above apply to a paddle.
+    use: Subsections (a) and (b) apply to a paddle.
+    avoid: The rules above apply to a paddle.
     test: Both
-    source: ULC 201(a) and (d), 203, 204; Maloney 45; Plain Language 83
+    source: Uniform Law 201(a) and (d), 203, 204; Maloney 45; Plain Language 83
   - number: '5.6'
     title: 'Length of a Section'
     rule: A section has at most 10 subsections. A numbered unit has at most 100 words.
     test: Script
-    source: ULC 104(a) (short sections); U.K. 3.3.1 (10 subsections); the 100-word limit is ours
+    source: Uniform Law 104(a) (short sections); United Kingdom 3.3.1 (10 subsections); the 100-word limit is ours
   - number: '5.7'
     title: 'Purpose Sections'
-    rule: Write a purpose section only if a court or an agency needs it to apply the code. It creates no duty or power.
+    rule: 'Write a purpose section only if a court or an agency needs one to apply the code. A purpose section creates no duty or power.'
     test: Both
-    source: Maloney 56; Mille Lacs 19; ULC 601 (allows none)
+    source: Maloney 56; Mille Lacs 19; Uniform Law 601 (allows none)
   - number: '5.8'
     title: 'Section Numbers'
     rule: Number a section by its division and section, as § 2-104. Never renumber a published section. Put a new section between two others as § 2-104A, and mark the number of a repealed section "Reserved."
     test: Both
-    source: Our rule; ULC 107(e) (on "Reserved")
+    source: Our rule; Uniform Law 107(e) (on "Reserved")
   - number: '5.9'
     title: 'Explanations'
     rule: Put explanations, sources, advice, and examples in the commentary, never in the section.
     test: Reader
-    source: ULC 121(c) and (d), 802(k); Mille Lacs 19
+    source: Uniform Law 121(c) and (d), 802(k); Mille Lacs 19
 - number: 6
   title: Definitions
   rules:
@@ -338,72 +338,72 @@ parts:
     title: 'When to Define a Term'
     rule: Define a term only if the code uses it at least twice and its meaning is not the ordinary one, or if it replaces a long phrase. Never define a word against its ordinary meaning.
     test: Both
-    source: ULC 301(a) and (b); Senate §§ 106(a), 125(a); Maloney 53
+    source: Uniform Law 301(a) and (b); Senate §§ 106(a), 125(a); Maloney 53
   - number: '6.2'
     title: '"Means" and "Includes"'
     rule: Use "means" for a complete definition and "includes" for a partial one. Never use both in one sentence, and never add "but is not limited to."
-    passes: '"Gear" includes a paddle.'
-    fails: '"Gear" includes, but is not limited to, a paddle.'
+    use: '"Gear" includes a paddle.'
+    avoid: '"Gear" includes, but is not limited to, a paddle.'
     test: Script
-    source: ULC 301(c) to (g); Maloney 53; Mille Lacs 22; Senate § 316
+    source: Uniform Law 301(c) to (g); Maloney 53; Mille Lacs 22; Senate § 316
   - number: '6.3'
     title: 'No Rules in Definitions'
     rule: Put no duty, power, or exception in a definition.
-    passes: '"Keeper" means the person who runs the boathouse.'
-    fails: '"Keeper" means the person who runs the boathouse and shall live nearby.'
+    use: '"Keeper" means the person who runs the boathouse.'
+    avoid: '"Keeper" means the person who runs the boathouse and shall live nearby.'
     test: Script
-    source: ULC 302(e)
+    source: Uniform Law 302(e)
   - number: '6.4'
     title: 'Order and Place'
-    rule: List definitions in alphabetical order, at the start of the largest part of the code that uses them.
+    rule: 'List definitions in alphabetical order. Define a term used throughout the code at the start of the code, and a term used in only one part at the start of that part.'
     test: Both
-    source: ULC 103; Senate § 125(b)
+    source: Uniform Law 103; Senate § 125(b)
   - number: '6.5'
     title: 'Use of a Defined Term'
     rule: Use a defined term only with its defined meaning. The sentence still reads correctly if the definition replaces the term.
     test: Reader
-    source: ULC 302(c), (d) and (f)
+    source: Uniform Law 302(c), (d) and (f)
 - number: 7
   title: Room for Each Nation's Own Law
   rules:
   - number: '7.1'
     title: 'Placeholders'
     rule: Use a placeholder for each name that differs by nation. Never write "the Tribe," a real nation's name, or an empty bracket.
-    passes: The {{nation.council}} may close the boathouse.
-    fails: The Tribal Council may close the boathouse.
+    use: The {{nation.council}} may close the boathouse.
+    avoid: The Tribal Council may close the boathouse.
     test: Script
-    source: Our rule; compare ULC 501(d) and BIA (bracketed terms)
+    source: Our rule; compare Uniform Law 501(d) and Juvenile Code (bracketed terms)
   - number: '7.2'
     title: 'Alternatives'
-    rule: Where nations may choose differently, offer alternatives lettered from A. Each one is complete, and the section reads correctly with any one of them. Put an optional subsection last, so that leaving it out changes no other letter.
+    rule: 'If nations may choose differently, offer alternatives lettered from A. Each alternative is complete, and the section reads correctly with any of them. Put an optional subsection last, so that no other letter changes if a nation leaves the subsection out.'
     test: Both
-    source: ULC 501(g), 503; compare BIA vi
+    source: Uniform Law 501(g), 503; compare Juvenile Code vi
   - number: '7.3'
     title: 'Commentary on a Choice'
     rule: For each alternative and placeholder, the commentary says what the choice changes and who might prefer it, without ranking nations.
     test: Reader
-    source: ULC 502; the bar on ranking is ours
+    source: Uniform Law 502; the bar on ranking is ours
   - number: '7.4'
     title: 'Custom'
-    rule: Never say what a nation's custom is. Where custom applies, let the nation say who determines it and how it ranks with written law.
-    passes: The {{nation.council}} decides which customs govern the use of the lake.
-    fails: The keeper shall follow the tradition of respect for the water.
+    rule: 'Never say what a nation''s custom is. If custom applies, let the nation say who determines the custom and how custom ranks with written law.'
+    use: The {{nation.council}} decides which customs govern the use of the lake.
+    avoid: The keeper shall follow the tradition of respect for the water.
     test: Both
-    source: Maloney 64-65; BIA vi
+    source: Maloney 64-65; Juvenile Code vi
   - number: '7.5'
     title: "Another Government's Law"
     rule: Never adopt another government's law as it may later change. Adopt the text as of a stated date.
-    passes: The federal safety rules in effect on January 1, 2027, apply to a canoe.
-    fails: The federal safety rules, as amended, apply to a canoe.
+    use: The federal safety rules in effect on January 1, 2027, apply to a canoe.
+    avoid: The federal safety rules, as amended, apply to a canoe.
     test: Both
-    source: ULC 207(f) (requires a choice); Maloney 54; the choice of a stated date is ours
+    source: Uniform Law 207(f) (requires a choice); Maloney 54; the choice of a stated date is ours
   - number: '7.6'
     title: 'Repeals'
     rule: Repeal a law by its name and number. Never repeal "all laws in conflict." Severability, savings, and effective date clauses appear once, in the general division.
-    passes: Chapter 3 is repealed.
-    fails: All laws in conflict with this chapter are repealed.
+    use: Chapter 3 is repealed.
+    avoid: All laws in conflict with this chapter are repealed.
     test: Both
-    source: ULC 404 to 406; Maloney 55-56; Mille Lacs 24, 27
+    source: Uniform Law 404 to 406; Maloney 55-56; Mille Lacs 24, 27
   - number: '7.7'
     title: 'Immunity'
     rule: Put a waiver of immunity in its own section. State who may sue, for what, where, and for which remedy. Nothing else in the code waives immunity.
@@ -414,57 +414,57 @@ parts:
   rules:
   - number: '8.1'
     title: 'Correct Grammar'
-    rule: No error of grammar, spelling, or punctuation. Each grammar checker flag is fixed, or recorded as a false alarm with the reason.
-    passes: A keeper shall lock the boathouse.
-    fails: A keeper shall locks the boathouse.
+    rule: 'Write with no error of grammar, spelling, or punctuation. Fix each flag of the grammar checker, or record the flag as a false alarm with the reason.'
+    use: A keeper shall lock the boathouse.
+    avoid: A keeper shall locks the boathouse.
     test: Both
-    source: ULC 710; our rule
+    source: Uniform Law 710; our rule
   - number: '8.2'
     title: 'Needed Words'
     rule: Each word does work. If deleting a word, an item, or a sentence changes no one's rights or duties, delete it.
     test: Reader
-    source: ULC 706(a); Senate § 105(b); Maloney 39
+    source: Uniform Law 706(a); Senate § 105(b); Maloney 39
   - number: '8.3'
-    title: 'Sets of Three'
-    rule: No sets of three by habit. Each item in a list covers something the others do not.
+    title: 'Padded Lists'
+    rule: Each item in a list covers something the others do not. Never add an item to fill out a set of three. A court looks for a separate meaning in each word, so a repeated item misleads.
     test: Reader
-    source: Signs of AI writing; ULC 706(a)
+    source: Uniform Law 706(a); Senate § 105(b)
   - number: '8.4'
     title: 'Reading Aloud'
-    rule: The text sounds like a person giving a clear instruction. A reader says it aloud without stumbling or restarting.
+    rule: 'A listener understands each sentence the first time. A reader says the sentence aloud without stumbling or restarting.'
     test: Reader
     source: Our rule; Mille Lacs 49 (familiar words)
 - number: 9
-  title: Marks of Machine-Written Text
+  title: Vague, Padded, and Inflated Wording
   rules:
   - number: '9.1'
-    title: 'The Watch List'
-    rule: No word from our watch list, such as "foster," "pivotal," "robust," "holistic," "comprehensive," or "meaningful."
-    passes: The keeper shall check each canoe for leaks.
-    fails: The keeper shall run a robust safety program.
+    title: 'Vague Words'
+    rule: A vague word leaves a reader unsure what the law requires. Use no word from our list of vague and inflated words, such as "foster," "pivotal," "robust," "holistic," "comprehensive," or "meaningful."
+    use: The keeper shall check each canoe for leaks.
+    avoid: The keeper shall run a robust safety program.
     test: Script
-    source: Signs of AI writing; our watch list
+    source: United Kingdom 1.3.2; our word list
   - number: '9.2'
     title: 'Praise and Importance'
-    rule: No praise, values, or importance in the text of a law. Write "is," not "serves as."
-    passes: The keeper shall close the boathouse during a storm.
-    fails: The council recognizes the importance of safe water.
+    rule: 'Put no praise, values, or claim of importance in the text of a law. Those words set no rule and leave a reader unsure what effect they have. Write "is," not "serves as."'
+    use: The keeper shall close the boathouse during a storm.
+    avoid: The council recognizes the importance of safe water.
     test: Both
-    source: Signs of AI writing; our rule
+    source: Uniform Law 706(a); our rule
   - number: '9.3'
-    title: 'Trailing Phrases'
-    rule: No trailing "-ing" phrase that claims an effect.
-    passes: The keeper shall inspect a canoe.
-    fails: The keeper shall inspect a canoe, ensuring safety.
+    title: 'Claims of Effect'
+    rule: 'Never end a sentence with an "-ing" phrase that claims an effect. The phrase leaves a reader unsure whether it states a duty, a condition, or a hope.'
+    use: The keeper shall inspect a canoe.
+    avoid: The keeper shall inspect a canoe, ensuring safety.
     test: Both
-    source: Signs of AI writing
+    source: Uniform Law 706(a); our rule
   - number: '9.4'
     title: '"Not Only"'
-    rule: No "not only ... but also" or "not just."
-    passes: The keeper shall inspect the canoe and the paddle.
-    fails: The keeper shall inspect not only the canoe but also the paddle.
+    rule: 'Never write "not only ... but also" or "not just." The extra words make the sentence longer and change nothing.'
+    use: The keeper shall inspect the canoe and the paddle.
+    avoid: The keeper shall inspect not only the canoe but also the paddle.
     test: Script
-    source: Signs of AI writing; our rule
+    source: Uniform Law 706(c); our rule
 sources:
 - name: Maloney
   citation: 'Edward G. Maloney, Jr., *Drafting Tribal Laws: A Manual for Tribal Governments* (Northwest Intertribal Court System 1986), reprinted in a National Indian Justice Center packet. Add 24 to a printed page for the page of the PDF.'
@@ -481,10 +481,10 @@ sources:
 - name: Pascua Yaqui
   citation: Pascua Yaqui Tribe, *Codification Ordinance* (2010).
   link: https://www.pascuayaqui-nsn.gov/wp-content/legacy-tribalcodes/docs/1_PYTC/1_Codification_Ordinance_FINAL.pdf
-- name: BIA
+- name: Juvenile Code
   citation: Bureau of Indian Affairs, *Model Indian Juvenile Code* (2016 revision).
   link: https://www.bia.gov/sites/bia.gov/files/assets/bia/ojs/ojs/pdf/idc2-047015.pdf
-- name: ULC
+- name: Uniform Law
   citation: Uniform Law Commission, *Drafting Rules and Style Manual* (2025).
   link: https://www.uniformlaws.org/viewdocument/drafting-rules-and-style-manual-2025
 - name: Senate
@@ -496,7 +496,7 @@ sources:
 - name: Plain Language
   citation: '*Federal Plain Language Guidelines* (2011).'
   link: https://www.fai.gov/sites/fai/files/2016-12-22-Federal-Rulemaking-VAAR-FederalPLGuidelines.pdf
-- name: U.K.
+- name: United Kingdom
   citation: Office of the Parliamentary Counsel, *Drafting Guidance* (2026).
   link: https://assets.publishing.service.gov.uk/media/6b22840879d576f302ed279c/Drafting_Guidance_16_December_2026.pdf
 - name: Canada
@@ -505,6 +505,3 @@ sources:
 - name: Tax Commission
   citation: Multistate Tax Commission, *Drafting Rules for Uniform Statutes and Regulations* (training slides).
   link: https://www.mtc.gov/wp-content/uploads/2023/02/Drafting-Rules-for-Uniform-Statutes-Regulations.pdf
-- name: Signs of AI writing
-  citation: Wikipedia, *Signs of AI writing*.
-  link: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing

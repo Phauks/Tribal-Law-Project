@@ -87,14 +87,14 @@ def structure(draft):
 class Standards(unittest.TestCase):
     def test_passing_examples_pass(self):
         for rule in RULES:
-            if "passes" in rule:
-                self.assertEqual(failures(rule["passes"]), set(), rule["number"])
+            if "use" in rule:
+                self.assertEqual(failures(rule["use"]), set(), rule["number"])
 
     def test_failing_examples_are_caught(self):
         for rule in RULES:
-            if "fails" in rule:
+            if "avoid" in rule:
                 found = Findings()
-                check_draft.check_words(rule["fails"], "example", found)
+                check_draft.check_words(rule["avoid"], "example", found)
                 caught = rule["number"] in {entry[1] for entry in found}
                 self.assertEqual(caught, rule["number"] not in UNCAUGHT, rule["number"])
 
@@ -108,7 +108,7 @@ class Standards(unittest.TestCase):
             self.assertEqual([rule["number"] for rule in part["rules"]], [f"{index}.{count}" for count in range(1, len(part["rules"]) + 1)])
 
     def test_every_source_is_listed(self):
-        names = [source["name"] for source in STANDARDS["sources"]] + ["Our rule", "our rule", "our watch list"]
+        names = [source["name"] for source in STANDARDS["sources"]] + ["Our rule", "our rule", "our word list"]
         for rule in RULES:
             for source in re.split(r"; ", rule["source"]):
                 self.assertTrue(any(name in source for name in names) or source.endswith("ours"), f"{rule['number']}: {source}")

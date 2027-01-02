@@ -13,8 +13,8 @@ export interface DraftingRule {
 	/** A few words that name the rule, such as "Deadlines". */
 	title: string;
 	rule: string;
-	fails?: string;
-	passes?: string;
+	avoid?: string;
+	use?: string;
 	/** Who decides: a script, a reader, or both. */
 	test: 'Script' | 'Reader' | 'Both';
 	source: string;
