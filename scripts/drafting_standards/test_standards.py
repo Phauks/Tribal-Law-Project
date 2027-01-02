@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
+import check_commentary
 import check_draft
 from check_draft import Findings
 
@@ -34,6 +35,12 @@ UNCAUGHT = {
     "6.6": "the structure check",
     "6.7": "a reader",
     "8.1": "the grammar checker",
+    "11.3": "a reader",
+    "11.5": "the check of a commentary's notes",
+    "11.6": "the check of a commentary's notes",
+    "11.7": "a reader",
+    "11.8": "a reader",
+    "11.11": "the check of a commentary's illustrations",
 }
 
 GOOD = """---
@@ -80,6 +87,13 @@ def failures(text):
     return {entry[1] for entry in found if entry[0] == "FAIL"}
 
 
+def explanation(text, kind=None):
+    """The rules that the checks for comments and essays find in a text."""
+    found = Findings()
+    check_commentary.check_wording(text, "example", found, STANDARDS["commentary_rules"]["as_written"])
+    return {entry[1] for entry in found if kind in (None, entry[0])}
+
+
 def structure(draft):
     found = Findings()
     head, body = check_draft.front_matter(draft)
@@ -91,14 +105,18 @@ class Standards(unittest.TestCase):
     def test_passing_examples_pass(self):
         for rule in RULES:
             if "use" in rule:
-                self.assertEqual(failures(rule["use"]), set(), rule["number"])
+                test = (lambda text: explanation(text, "FAIL")) if rule["number"].startswith("11.") else failures
+                self.assertEqual(test(rule["use"]), set(), rule["number"])
 
     def test_failing_examples_are_caught(self):
         for rule in RULES:
             if "avoid" in rule:
-                found = Findings()
-                check_draft.check_words(rule["avoid"], "example", found)
-                caught = rule["number"] in {entry[1] for entry in found}
+                if rule["number"].startswith("11."):
+                    caught = rule["number"] in explanation(rule["avoid"])
+                else:
+                    found = Findings()
+                    check_draft.check_words(rule["avoid"], "example", found)
+                    caught = rule["number"] in {entry[1] for entry in found}
                 self.assertEqual(caught, rule["number"] not in UNCAUGHT, rule["number"])
 
     def test_sections(self):
@@ -136,6 +154,43 @@ In this division:
         for rule in RULES:
             for source in re.split(r"; ", rule["source"]):
                 self.assertTrue(any(name in source for name in names) or source.endswith("ours"), f"{rule['number']}: {source}")
+
+    def test_the_sorting_for_comments(self):
+        """Each rule of parts 1 to 10 is in one of the three groups, and the section for readers names the same rules."""
+        groups = STANDARDS["commentary_rules"]
+        numbers = [rule["number"] for part in STANDARDS["parts"] if part["number"] < 11 for rule in part["rules"]]
+        self.assertEqual(sorted(number for group in groups.values() for number in group), sorted(numbers))
+
+        def named(text):
+            found = []
+            for first, last in re.findall(r"(\d+\.\d+)(?: to (\d+\.\d+))?", text):
+                start = numbers.index(first)
+                found += numbers[start:numbers.index(last) + 1 if last else start + 1]
+            return found
+
+        section = next(section for section in STANDARDS["sections"] if section["id"] == "commentary")
+        for group, words in (("as_written", "as written: "), ("law_only", "only the law: ")):
+            paragraph = next(text for text in section["paragraphs"] if words in text)
+            self.assertEqual(named(paragraph.split(words)[1]), groups[group], group)
+        self.assertEqual([row[0].split(" ")[0] for row in section["table"]["rows"]], groups["changed"])
+        titles = {rule["number"]: rule["title"] for rule in RULES}
+        for row in section["table"]["rows"]:
+            number, title = row[0].split(" ", 1)
+            self.assertEqual(title, titles[number])
+
+    def test_words_for_people(self):
+        """Rule 3.9 lets the words stand in a quotation, and asks about a title."""
+        self.assertIn("3.9", failures("The court shall tell the offender."))
+        self.assertNotIn("3.9", explanation('The law says "the victim" (§ 9.06.107).'))
+        self.assertEqual(explanation("The Crime Victims Fund pays the cost.", "READ") & {"3.9"}, {"3.9"})
+        self.assertNotIn("3.9", explanation("The Crime Victims Fund pays the cost.", "FAIL"))
+
+    def test_changed_rules(self):
+        """What the law may not do and a comment may: ask a question, use parentheses, name a case in italics, and cite."""
+        for text in ("Who decides?", "A court (or a panel) may decide.", "The court refused in *Green Tree Servicing, LLC v. Duncan* [@green-tree].", "The council acts under § DMR.1.3.120(b).", "The person may say what they saw.", "The report must be signed by the keeper within 10 days."):
+            self.assertEqual(explanation(text, "FAIL") - {"2.1"}, set(), text)
+        for text, rule in (("The keeper waits \u2014 then acts.", "4.4"), ("The **keeper** acts.", "4.6"), ("It doesn't matter.", "4.5"), ("The BIA wrote it.", "4.5"), ("A nation should copy it.", "11.10")):
+            self.assertIn(rule, explanation(text, "FAIL"), text)
 
     def test_plain_type(self):
         """Rule 4.6 covers each way a draft can mark type, and leaves a placeholder and a section number alone."""

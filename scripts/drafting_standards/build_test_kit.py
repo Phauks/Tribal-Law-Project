@@ -16,7 +16,7 @@ These files test a draft law against the drafting standards at https://triballaw
 
 What you need: Python 3.10 or later. Install two libraries with "pip install PyYAML python-docx". For grammar, unpack LanguageTool (https://languagetool.org/download/) and install Java.
 
-1. Save each section as a file in the sections folder. sections/99-101.md shows the form.
+1. Save each section as a file in the sections folder, and its comment under the same name in the commentary folder. 99-101.md in each folder shows the form. Save an essay in the essays folder, with "code_choice: A1" at its top between two lines of three hyphens.
 2. Run "python3 test_sections.py --form --report report.html". Add "--grammar FOLDER" with the folder LanguageTool is in.
 3. Open report.html. It gives each rule one of three results: pass, fail, or needs a reader.
 4. Rewrite the section until no rule fails.
@@ -31,6 +31,12 @@ The standards are licensed under CC BY 4.0, and the scripts under the MIT Licens
 """
 
 
+def commentary(blocks):
+    """The comment, illustrations and notes of the sample section, in the form test_sections.py reads."""
+    lines = [f"## {block['text']}" if block["kind"] == "label" else block["text"] for block in blocks if block.get("kind") in ("label", "text")]
+    return "---\nprovision: 99-101\nauthors: [A. Drafter]\nstatus: draft\n---\n\n" + "\n\n".join(lines) + "\n"
+
+
 def build(folder):
     revised = str(STANDARDS["revised"])
     sample = STANDARDS["sample"]["blocks"]
@@ -42,7 +48,8 @@ def build(folder):
         "LICENSE-MIT.txt": (ROOT / "LICENSES/MIT.txt").read_text(encoding="utf-8"),
         "standards.yaml": (ROOT / "content/drafting-standards/standards.yaml").read_text(encoding="utf-8"),
         "sections/99-101.md": section,
-        **{name: (HERE / name).read_text(encoding="utf-8") for name in ("check_draft.py", "check_layout.py", "test_sections.py")},
+        "commentary/99-101.md": commentary(sample),
+        **{name: (HERE / name).read_text(encoding="utf-8") for name in ("check_commentary.py", "check_draft.py", "check_layout.py", "test_sections.py")},
     }
     path = folder / f"drafting-standards-tests-{revised}.zip"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as package:

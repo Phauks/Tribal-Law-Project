@@ -18,7 +18,7 @@
 
 <svelte:head>
 	<title>{standards.title} · Tribal Law Project</title>
-	<meta name="description" content="The rules each section of the model code has to meet, with an example, a test, and a source for each." />
+	<meta name="description" content="The rules the model code, its comments, and its essays have to meet, with a test and a source for each." />
 </svelte:head>
 
 <Breadcrumbs trail={[{ label: 'Writing', href: '/writing' }]} current="Drafting standards" />

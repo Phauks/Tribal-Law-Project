@@ -44,12 +44,13 @@ FAIL = [
     ("2.9", r"\b(?:shall|must|may)(?: not)?(?:,|(?: \w+ly| also| then| always| never| still| only| first) )", "put nothing between \"shall\", \"must\" or \"may\" and the verb"),
     ("3.2", r"\b(aforesaid|aforementioned|abovementioned|hereby|herein\w*|hereof|hereto\w*|hereunder|hereinafter|thereof|therein|thereto|thereunder|therefor|thereafter|thereupon|whereas|wherein|whereby|whereupon|whatsoever|whomsoever|witnesseth|forthwith|heretofore|henceforth|hitherto|duly|deem(?:s|ed)?|pursuant|viz)\b", "use a plain word"),
     ("3.2", r"\b(inter alia|prima facie|pro se|sua sponte|ex parte|in camera|de novo|bona fide|mutatis mutandis|per se|ab initio|pro rata|per annum|per diem|et seq|ipso facto|e\.g\.|i\.e\.|etc\.?)(?!\w)", "use English"),
-    ("3.2", r"\bsaid (?!that)(?=[a-z]+\b)|\bsame\b(?= (?:is|are|shall|must|may)\b)|\bsuch (?!as\b)(?=\w)", "use \"the\", \"a\" or \"that\""),
+    ("3.2", r"\bsaid (?!(?:that|the|an?|it|they|so|in|at|by|on|to|or|and|only|about|during|before|after|when|if|is|was|can|cannot|may|shall|must)\b)(?=[a-z]+\b)|\bsame\b(?= (?:is|are|shall|must|may)\b)|\bsuch (?!as\b)(?=\w)", "use \"the\", \"a\" or \"that\""),
     ("3.3", r"\b(null and void|force and effect|each and every|any and all|sole and exclusive|full and complete|cease and desist|terms and conditions|rules and regulations|due and payable|made and entered into|over and above|if and when|unless and until|fail,? refuse|means and includes|by and between|authori[sz]e and empower|aid and abet|true and correct|final and binding|have and hold|save and except|assist and facilitate|heal and restore)\b", "keep one of the words"),
     ("3.4", r"\band/or\b|\b(?!w/)[a-z]{2,}/[a-z]{2,}\b", "say \"A, B, or both\""),
     ("3.5", r"\b(in order to|in the event(?: that| of)|for the purpose of|for purposes of|with respect to|with regard to|in regard to|in relation to|in connection with|in accordance with|on the part of|at such time as|during such time as|until such time as|prior to|subsequent to|by means of|by virtue of|by reason of|in lieu of|a number of|the provisions of|the fact that|adequate number of|in the manner in which|at the time of|for the duration of|due to the fact|as well as|utili[sz]\w+|commenc\w+|terminat(?:e|es|ed|ing)\b|effectuat\w+|endeavou?r\w*|furnish\w*|ascertain\w*|necessitat\w+|facilitat\w+)\b", "use the short word"),
     ("3.5", r"\b(?:make|makes|made|give|gives|conduct|conducts|perform|performs|provide|provides|reach|reaches) (?:a |an |the )?(determination|decision|recommendation|payment|appointment|investigation|review|notification|assessment|consideration|referral|conclusion|assistance)\b", "use the verb: \"decide\", \"pay\", \"appoint\""),
     ("3.7", r"(?<![,\s])(?<!decide)(?<!decides)(?<!choose)(?<!chooses)(?<!say)(?<!says)(?<!state)(?<!states)(?<!know)(?<!knows)(?<!determines)(?<!determine) which\b(?<!in which)(?<!on which)(?<!of which)(?<!to which)(?<!for which)(?<!by which)(?<!under which)(?<!with which)(?<!from which)(?<!at which)(?<!after which)(?<!during which)(?<!about which)(?<!over which)(?<!without which)(?<!through which)(?<!within which)(?<!into which)", "use \"that\", or set the clause off with a comma"),
+    ("3.9", r"\b(?:victim\w*|offenders?|perpetrators?)\b", "name the person's part, such as \"the person harmed\" or \"the person accused\""),
     ("4.1", r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\w+teen|\w+ty|hundred)\s*\(\$?\d[\d,]*\)", "write the number once"),
     ("4.1", r"(?<![\d$§.,\-/(])(?<!hapter )(?<!ection )(?<!ections )(?<!art )(?<!itle )(?<!ivision )(?<!rticle )\b[1-9]\b(?![\d,.\-/)%])(?! (?:and \d|or \d|to \d|percent|U\.S\.C\.|C\.F\.R\.|a\.m\.|p\.m\.|[AP]\.?M))(?=\s[a-z])", "write one to nine in words"),
     ("4.1", r"\b(?:eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|(?<!one )hundred)\b", "use numerals for 10 and above"),
@@ -61,7 +62,7 @@ FAIL = [
     ("4.5", r"\b\w+n['\u2019]t\b|\b(?:it|that|there|what|who)['\u2019]s\b|\b\w+['\u2019](?:re|ll|ve)\b", "write the words out"),
     ("4.5", r"(?<![{.\w§-])\b(?!II\b|III\b|IV\b|VI\b)[A-Z]{2,}s?\b(?![.}\w])", "write the name out or define it"),
     ("4.6", r"\*\*[^*]+\*\*|(?<!\*)\*[^*\s][^*]*\*(?!\*)|(?<!\w)_+[^_]+_+(?!\w)|~~[^~]+~~|</?(?:b|strong|i|em|u|ins|s|del|strike)>", "no bold, italic, underlined or struck-through type"),
-    ("5.5", r"\b(above|below|foregoing|preceding|following (?:section|subsection)|this act|elsewhere in this)\b(?! the age)", "cite the section or subsection by number"),
+    ("5.5", r"\b((?:above|below)(?! (?:the|an?|its|their|any|all|every|other|\d+)\b)|foregoing|preceding|following (?:section|subsection)|this act|elsewhere in this)\b", "cite the section or subsection by number"),
     ("6.2", r"\binclud(?:es?|ing),? (?:but|without)[^.;]{0,12}limit\w+(?: to)?", "\"includes\" already says the list is open"),
     ("6.8", r"\"\",? (?:and|or) \"\" (?:each )?means?\b", "define one term for one meaning"),
     ("6.9", r"\bha(?:s|ve) the (?:same )?meanings? (?:given|provided|stated|set|assigned|ascribed|used|as)\b|\bas (?:that term is )?defined (?:in|by|under|at) (?!§ ?\d{1,2}-\d{3}|subsection)", "write out the whole definition"),
@@ -88,14 +89,15 @@ READ = [
     ("3.6", r"\b(reasonabl[ey]|appropriate(?:ly)?|timely|promptly|immediately|as soon as (?:possible|practicable)|good cause|substantial(?:ly)?|significant(?:ly)?|adequate(?:ly)?|sufficient(?:ly)?|suitable|proper(?:ly)?|necessary|satisfactory|good faith|undue|qualified)\b", "does the section say who decides and by what measure?"),
     ("3.5", r"\b(any|each|every|all)\b", "would \"a\" or \"the\" give the same result?"),
     ("3.8", r"\bwhere\b", "is it a place? If not, use \"if\" or \"when\""),
+    ("3.9", r"\b(?:Victim\w*|Offenders?|Perpetrators?)\b", "is this the title of a law? If not, name the person's part"),
     ("4.3", r"\b\w+, [^,.;:]{2,40} (?:and|or) \w+", "a list of three or more needs a comma before the last item"),
     ("7.4", r"\b(custom\w*|tradition\w*|elders?|clans?|ceremon\w+|sacred|spiritual\w*)\b", "does the text leave the content of custom to the nation?"),
     ("7.5", r"\b\d+ (?:U\.S\.C\.|C\.F\.R\.)|\bas amended\b|\b(?:federal|state) law\b", "does the text say which version applies, and is the citation checked?"),
     ("7.7", r"\b(immunit\w+|waiv\w+|consents? to (?:suit|jurisdiction))\b", "is a waiver express, limited and in its own section?"),
 ]
 
-FAIL = [(rule, re.compile(pattern, 0 if rule in ("4.5", "7.1") else re.I), advice) for rule, pattern, advice in FAIL]
-READ = [(rule, re.compile(pattern, re.I), advice) for rule, pattern, advice in READ]
+FAIL = [(rule, re.compile(pattern, 0 if rule in ("3.9", "4.5", "7.1") else re.I), advice) for rule, pattern, advice in FAIL]
+READ = [(rule, re.compile(pattern, 0 if rule == "3.9" else re.I), advice) for rule, pattern, advice in READ]
 QUOTED = re.compile(r"\"[^\"]*\"|\u201c[^\u201d]*\u201d")
 UNIT = re.compile(r"^\s*((?:\([0-9A-Za-z]{1,4}\)\s*)+)(.*)$")
 ROMAN = re.compile(r"^[ivx]+$")

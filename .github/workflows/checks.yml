@@ -163,9 +163,9 @@ jobs:
       - run: python3 scripts/validate_records.py
       - run: python3 scripts/drafting_standards/test_standards.py
       - run: python3 scripts/drafting_standards/test_framework.py
-      # Every section of the model code against every drafting standard. The grammar checker is a 252 MB download, so it comes only once there are sections.
+      # Every section of the model code, its commentary and the essays about it against the drafting standards. The grammar checker is a 252 MB download, so it comes only once there are sections.
       - name: Fetch the grammar checker
-        if: hashFiles('content/provisions/*.md') != ''
+        if: hashFiles('content/provisions/*.md', 'content/commentary/*.md') != ''
         run: |
           curl --fail --silent --show-error --location --output "$RUNNER_TEMP/languagetool.zip" https://languagetool.org/download/LanguageTool-6.6.zip
           echo "53600506b399bb5ffe1e4c8dec794fd378212f14aaf38ccef9b6f89314d11631  $RUNNER_TEMP/languagetool.zip" | sha256sum --check

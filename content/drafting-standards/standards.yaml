@@ -1,13 +1,14 @@
 title: Drafting Standards for the Model Code
 author: Trevor Goldsmith
 revised: '2027-01-02'
-lead: 'Each section of the model code has to meet every rule in this document. If a draft breaks one rule, the drafter rewrites the draft.'
+lead: 'Each section of the model code has to meet every rule in parts 1 to 10. Each comment, note, and essay about the code has to meet part 11. If a draft breaks one rule, the drafter rewrites the draft.'
 license: CC BY 4.0
 sections:
 - id: scope
   title: What the Standards Cover
   paragraphs:
-  - 'The standards cover the text of the law: each section, definition, and alternative that a Native nation could enact. Part 10 covers the look of the law on the page. Commentary and essays follow other rules, because readers of an essay want varied sentences. A reader of a law needs the reverse: the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); Uniform Law 705(a)).'
+  - 'Parts 1 to 10 cover the text of the law: each section, definition, and alternative that a Native nation could enact, and the look of the law on the page. A reader of a law needs the same word for the same thing, and the same sentence pattern for the same kind of rule (Senate § 105(a) and (b); Uniform Law 705(a)).'
+  - Part 11 covers the comments, notes, and essays that explain the law. They follow most of the same rules.
   - 'A nation that adapts the model code owes nothing to these standards. The standards bind the people who draft the model. A nation with its own drafting manual can use that manual.'
 - id: checking
   title: How a Draft Is Checked
@@ -21,11 +22,49 @@ sections:
   - The lead author approves the section after seeing the record of the first four steps.
   after:
   - 'If a rule makes a section worse, the lead author changes the rule for every section and gives this document a new revision date. This process is our own design.'
+  - A comment, a note, or an essay goes through the same five steps.
   - 'Anyone can run the same tests on a draft law. The test kit at triballawproject.org/drafting-standards holds the scripts, the rules, and instructions.'
 - id: reading
   title: How to Read the Rules
   paragraphs:
   - 'The examples describe an invented boathouse, so that none of them reads as a proposed law. The wording beside "Use" meets the rule, and the wording beside "Avoid" breaks it. "Script" means that a script decides, "Reader" means that a person decides, and "Both" means that the script finds candidates and a person settles them. Each source is cited by the short name that the References list explains. The numbers after the name are printed pages, sections, or rules.'
+- id: commentary
+  title: Which Rules Apply to Comments
+  paragraphs:
+  - 'A law gives orders, and a comment explains them. A court may rely on a comment, and a state may enact one (Uniform Law 121(d)). A comment therefore gets the same care as the law, but it never sounds like an order.'
+  - 'These rules apply to comments, notes, and essays as written: 2.1, 2.5, 2.8, 3.1 to 3.5, 3.7 to 3.9, 4.1, 4.3, 5.4, 5.5, 6.5, 7.3, 8.1, 8.3, 8.4, 9.1 to 9.4, 10.1 to 10.6, and 10.8 to 10.11.'
+  - 'These rules govern only the law: 1.1 to 1.7, 2.3, 2.6, 2.9, 3.6, 4.2, 5.1 to 5.3, 5.6 to 5.9, 6.1 to 6.4, 6.6 to 6.10, 7.1, 7.2, 7.5 to 7.7, 10.7, and 10.12.'
+  - 'Eight rules apply with a change. Uniform Law 122(c) also finds most of its rules on grammar and punctuation useful for comments. The sorting is ours.'
+  table:
+    columns:
+    - Rule
+    - In the Law
+    - In Comments
+    rows:
+    - - 2.2 Present Tense
+      - Present tense
+      - 'Past tense for a past event, with its date'
+    - - 2.4 Sentence Length
+      - 'At most 40 words in a sentence, and 25 on average'
+      - 'The same limits, without counting citations'
+    - - 2.7 Pronouns
+      - Repeat the noun
+      - '"They" is allowed for one person whose pronouns are unknown'
+    - - 4.4 Other Punctuation
+      - 'No question marks or ellipses, and no words in parentheses'
+      - 'All three are allowed, but no dash and no exclamation point'
+    - - 4.5 Short Forms
+      - No abbreviations
+      - Abbreviations only inside a citation
+    - - 4.6 Plain Type
+      - No italics
+      - Italics only for the names of cases and the titles of works
+    - - 7.4 Custom
+      - Never say what a custom is
+      - 'Report only what a nation has published, and cite it'
+    - - 8.2 Needed Words
+      - Cut a word that changes no right or duty
+      - Cut a word that tells the reader nothing new
 - id: choices
   title: Where the Manuals Disagree
   paragraphs:
@@ -69,12 +108,21 @@ sections:
       - The whole section as amended, in plain type
       - A reader sees the law as it will stand. The comment lists the changes.
       - Uniform Law 107(c) and Mille Lacs 17 underline new words and strike through old ones.
+    - - Notes on Sources
+      - 'A note for each subsection, with numbers only in the annotated copy'
+      - 'A reader can trace each subsection to its source, and the copy a nation enacts holds only law.'
+      - Uniform Law 122(d) prefers references in the text to footnotes.
     - - Alignment of the Text
       - Justified
       - Even edges give the code the look of a printed book. This is our choice.
       - Uniform Law Appendix B and Plain Language 88 align the text on the left only.
   after:
   - A nation that prefers "must" can replace every "shall" with "must." Rule 1.1 gives "shall" one meaning, so the change alters nothing else.
+# Which rules of parts 1 to 10 a comment, a note, or an essay has to meet (part 11). The section "commentary" above says the same in words, and test_standards.py compares the two.
+commentary_rules:
+  as_written: ['2.1', '2.5', '2.8', '3.1', '3.2', '3.3', '3.4', '3.5', '3.7', '3.8', '3.9', '4.1', '4.3', '5.4', '5.5', '6.5', '7.3', '8.1', '8.3', '8.4', '9.1', '9.2', '9.3', '9.4', '10.1', '10.2', '10.3', '10.4', '10.5', '10.6', '10.8', '10.9', '10.10', '10.11']
+  changed: ['2.2', '2.4', '2.7', '4.4', '4.5', '4.6', '7.4', '8.2']
+  law_only: ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '2.3', '2.6', '2.9', '3.6', '4.2', '5.1', '5.2', '5.3', '5.6', '5.7', '5.8', '5.9', '6.1', '6.2', '6.3', '6.4', '6.6', '6.7', '6.8', '6.9', '6.10', '7.1', '7.2', '7.5', '7.6', '7.7', '10.7', '10.12']
 parts:
 - number: 1
   title: Words That Carry Legal Force
@@ -251,6 +299,13 @@ parts:
     avoid: Where a canoe is damaged, the keeper shall take a photograph.
     test: Both
     source: Uniform Law 202(e) to (g); Senate § 308(a); Maloney 52
+  - number: '3.9'
+    title: 'Words for People'
+    rule: 'Name a person by the part the person has in the matter, such as "the person harmed," "the person accused," or "the protected person." Never call a person a victim, an offender, or a perpetrator, except inside a quotation or the title of a law.'
+    use: The keeper shall send the person harmed a copy of the report.
+    avoid: The keeper shall send the victim a copy of the report.
+    test: Both
+    source: Our rule
 - number: 4
   title: Numbers, Dates, and Punctuation
   rules:
@@ -578,9 +633,90 @@ parts:
     rule: In an amendment, name the section and write out its whole text as amended. List the words added and the words deleted in the comment.
     test: Reader
     source: Mille Lacs 17 (on the whole text); the rest is ours
+- number: 11
+  title: Comments, Notes, and Essays
+  rules:
+  - number: '11.1'
+    title: 'Rules That Apply'
+    rule: 'A comment, a note, or an essay meets each rule of parts 1 to 10 that applies to it. The section "Which Rules Apply to Comments" at the front of this document lists them.'
+    test: Both
+    source: Uniform Law 122(c); the sorting is ours
+  - number: '11.2'
+    title: 'No Duties'
+    rule: 'A comment, a note, or an essay creates no right or duty. Say what the section requires, and write "shall" only inside a quotation.'
+    use: Subsection (b) requires the keeper to inspect a canoe.
+    avoid: The keeper shall inspect a canoe.
+    test: Script
+    source: Uniform Law 121(d)
+  - number: '11.3'
+    title: 'What a Comment Covers'
+    rule: 'Say what the section does, where it came from, what each alternative changes, and how it works with other sections. Never only repeat the section.'
+    use: Subsection (b) gives the keeper two days because canoes often come back after the boathouse closes.
+    avoid: Subsection (b) says that the keeper has two days to inspect a canoe.
+    test: Reader
+    source: Uniform Law 121(c)
+  - number: '11.4'
+    title: 'Unclear Law'
+    rule: 'If a comment has to explain what the words of a section mean, rewrite the section.'
+    test: Reader
+    source: Uniform Law 121(d)
+  - number: '11.5'
+    title: 'A Note for Each Subsection'
+    rule: 'Give every subsection at least one note under the heading Source Note. Give a smaller part its own note only if its source differs. Begin a note with the part it explains and one label: "Source," "In dispute," or "Drafting choice."'
+    use: Subsection (b). Source. Adapted from Lakeside Boat Code § 12 (2019).
+    avoid: The inspection rule comes from other laws.
+    test: Script
+    source: Our rule; compare Uniform Law 122(d)
+  - number: '11.6'
+    title: 'Source'
+    rule: 'In a note labeled "Source," name the nation or other author, the law, the section, and the date. Say whether the draft copies, adapts, or only compares the source.'
+    use: 'Source. Adapted from Lakeside Boat Code § 12 (2019), which allows five days.'
+    avoid: Source. Based on common practice.
+    test: Both
+    source: Uniform Law 121(c)(1); the detail is ours
+  - number: '11.7'
+    title: 'In Dispute'
+    rule: 'In a note labeled "In dispute," state the question, the strongest reason for each side, and who takes each side, with a source for each. Point to the essay on the question.'
+    use: 'In dispute. Lakeside inspects every canoe, to protect the next resident (§ 12). Hillside inspects a canoe only after a report of damage, to save a keeper time (§ 3).'
+    avoid: In dispute. Boathouses disagree about inspections.
+    test: Reader
+    source: Our rule
+  - number: '11.8'
+    title: 'Drafting Choice'
+    rule: 'In a note labeled "Drafting choice," say that we found no source, and give the reason for the wording.'
+    use: 'Drafting choice. We found no source for two days. The time lets a keeper wait for daylight.'
+    avoid: Drafting choice. Two days seemed right.
+    test: Reader
+    source: Our rule
+  - number: '11.9'
+    title: 'Fact and Judgment'
+    rule: 'Put a citation at the end of each sentence that states a fact or a law. Begin our own view with "In our judgment." In an essay, put that view in a box labeled "Analysis."'
+    use: 'In our judgment, two days is enough time.'
+    avoid: 'Clearly, two days is enough time.'
+    test: Both
+    source: Our rule
+  - number: '11.10'
+    title: 'Nations'
+    rule: 'Name the nation, and describe its law as of a date. Never rank nations, and never tell a nation what it "should" do.'
+    use: 'As of 2019, the Lakeside law gives a keeper five days.'
+    avoid: 'The Lakeside law is the best one, and other nations should copy it.'
+    test: Both
+    source: Our rule
+  - number: '11.11'
+    title: 'Quotations and Illustrations'
+    rule: 'Check each quotation word for word against the page, and cite the page or section. In an illustration, use invented people and an invented nation, name the part of the section it shows, and give the result.'
+    use: 'A resident returns a canoe on Monday. Under subsection (b), the keeper has until Wednesday to inspect it.'
+    avoid: 'A resident returns a canoe late, and the keeper is unsure what to do.'
+    test: Both
+    source: Our rule
+  - number: '11.12'
+    title: 'Essays'
+    rule: 'An essay about the code answers one question in 600 to 1,200 words. It gives the question and whom it affects, what nations'' laws do, the strongest reason for each side, what each version in the code changes, and what remains unsettled.'
+    test: Both
+    source: Our rule
 sample:
   title: A Sample Section
-  introduction: This section about the invented boathouse shows the form that part 10 sets out. It is not a proposed law.
+  introduction: This section about the invented boathouse shows the form that parts 10 and 11 set out. It is not a proposed law.
   blocks:
   - kind: heading
     text: § 99-101. Borrowing a Canoe
@@ -619,7 +755,11 @@ sample:
   - kind: label
     text: Source Note
   - kind: text
-    text: This section is invented. The source note of a real section names the laws the section draws on.
+    text: 1. Subsection (a). Source. Adapted from Lakeside Boat Code § 10 (2019), which sets the age at 14.
+  - kind: text
+    text: 2. Subsection (b). In dispute. Lakeside inspects every canoe, to protect the next resident. Hillside inspects a canoe only after a report of damage, to save a keeper time. Lakeside Boat Code § 12 (2019); Hillside Dock Rules § 3 (2021).
+  - kind: text
+    text: 3. Subsection (c). Drafting choice. We found no source for this subsection. The person who caused the damage can best prevent it.
 sources:
 - name: Maloney
   citation: 'Edward G. Maloney, Jr., *Drafting Tribal Laws: A Manual for Tribal Governments* (Northwest Intertribal Court System 1986), reprinted in a National Indian Justice Center packet. Add 24 to a printed page for the page of the PDF.'

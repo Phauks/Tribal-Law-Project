@@ -19,7 +19,7 @@ The project follows the federal plain language guidance as a model, though it do
 - "The first rule of plain language is: write for your audience."[^plain] The audience is Tribal lawmakers, judges, peacemakers, court staff, advocates and students, not only lawyers.
 - "Express only one idea in each sentence."[^plain-short]
 - Keep paragraphs short. The federal guide reports that "writing experts recommend paragraphs of no more than 150 words in three to eight sentences."[^plain-short]
-- Use the active voice: it "makes it clear who should do what."[^plain-writing] Write "The peacemaker must give notice," not "Notice must be given."
+- Use the active voice: it "makes it clear who should do what."[^plain-writing] Write "The peacemaker gives notice," not "Notice is given."
 - Avoid jargon. "When you have no way to express an idea except to use technical language, make sure to define your terms,"[^plain-jargon] which in this project means linking the term to its glossary entry.
 
 ## 3. Writing about Native nations and people
@@ -48,6 +48,8 @@ Each section has to meet every rule of the [drafting standards](../content/draft
 
 ## 5. Commentary, illustrations and essays
 
+- **Commentary and essays about the model code** follow part 11 of the [drafting standards](../content/drafting-standards/standards.yaml), which says which rules for the law also apply to them (Trevor, Jan. 2, 2027). Where part 11 and this guide differ, part 11 governs. Other essays follow this guide.
+- **Words for people.** Never call a person a victim, an offender or a perpetrator in the code, its commentary, its forms or the essays about it. Write "the person harmed," "the person accused" or "the protected person" (rule 3.9; Trevor, Jan. 2, 2027). The words stay in an exact quotation and in the title of a law.
 - **Commentary** follows the Restatement pattern: Comment, Illustrations, Source Note.
 - **Illustrations** use fictitious parties and a fictitious nation unless a nation has approved its use as an example ([charter, commitment 4](charter.md#4-consultation-before-publication)). Label them "Illustration 1," and so on.
 - **Source Notes** cite every Tribal law, case, statute and secondary source the comment relies on, by `[@key]`.
@@ -129,7 +131,7 @@ Before opening a pull request with written content, check that:
 - [ ] each defined term's first use is linked with `[[id]]`, and no "avoid" term appears outside a quotation;
 - [ ] each factual claim cites a source, and project analysis is labeled (in reader-facing essays, in an Analysis box, with cases in case boxes as section 5.1 sets out);
 - [ ] nations are named as they name themselves, in the present tense for living practice;
-- [ ] provisions use must, must not and may, name the actor, and use template variables for nation-specific words;
+- [ ] provisions, commentary and essays about the code pass the [drafting standards](../content/drafting-standards/README.md);
 - [ ] nothing unpublished that is restricted or community-held is included without written approval;
 - [ ] sentence lengths vary, and sentences end on their point;
 - [ ] no watch-list word, unsourced claim of significance, vague attribution or reflexive "not X but Y" remains without a reason;

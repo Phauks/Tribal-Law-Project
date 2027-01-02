@@ -181,8 +181,8 @@ class Writer:
         self.box(source, LINE, bottom=4)
         entry = self.style("Source Entry", TEXT, left=1.6, hanging=1.6)
         entry.paragraph_format.tab_stops.add_tab_stop(Inches(1.6))
-        self.style("Table Text", NOTE, after=0, spacing=1.1)
-        for style in (self.style("Contents Part", TEXT, TEAL, True, before=5, after=0, spacing=1.0, left=0.3, hanging=0.3, keep=True), self.style("Contents", NOTE, left=0.7, hanging=0.45, after=0, spacing=1.0)):
+        self.style("Table Text", NOTE, after=0, spacing=1.0)
+        for style in (self.style("Contents Part", TEXT, TEAL, True, before=3, after=0, spacing=Pt(13), left=0.3, hanging=0.3, keep=True), self.style("Contents", NOTE, left=0.7, hanging=0.45, after=0, spacing=Pt(10.4))):
             style.paragraph_format.tab_stops.add_tab_stop(Inches(3.05), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
         self.style("Contents Title", HEADING, TEAL, True, before=10, after=6, spacing=1.0)
         self.style("Running", NOTE, MUTED, after=0).paragraph_format.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT)
@@ -282,7 +282,7 @@ class Writer:
             borders.append(element(f"w:{side}", val="single", sz=4, space=0, color="C9BBAD"))
         properties.append(borders)
         margins = element("w:tblCellMar")
-        for side, width in (("top", 40), ("left", 80), ("bottom", 40), ("right", 80)):
+        for side, width in (("top", 30), ("left", 80), ("bottom", 30), ("right", 80)):
             margins.append(element(f"w:{side}", w=width, type="dxa"))
         properties.append(margins)
         for index, cells in enumerate([columns, *rows]):
@@ -354,10 +354,10 @@ class Writer:
         self.cover()
         self.contents()
         for index, part in enumerate(standards["sections"]):
-            # The first sections share a page; the table of choices has pages of its own.
+            # The first sections run on; the table of choices has a page of its own.
             if index == 0:
                 self.open_section("About the Standards", "Title Continued")
-            elif "table" in part:
+            elif part["id"] == "choices":
                 self.open_section(part["title"], "Title Continued")
             self.document.sections[-1]._sectPr.find(qn("w:cols")).attrib.pop(qn("w:num"), None)
             self.heading(part["title"], 1, part["id"])
@@ -369,7 +369,7 @@ class Writer:
                 self.paragraph(f"{number}.\t{text}", "Step")
             if "table" in part:
                 self.document.paragraphs[-1].paragraph_format.keep_with_next = True
-                self.table(part["table"]["columns"], part["table"]["rows"], [0.9, 1.3, 2.5, 1.8])
+                self.table(part["table"]["columns"], part["table"]["rows"], [0.9, 1.3, 2.5, 1.8] if len(part["table"]["columns"]) == 4 else [1.7, 2.1, 2.7])
             for text in [] if "table" in part else part.get("after", []):
                 self.paragraph(text)
         for part in standards["parts"]:
