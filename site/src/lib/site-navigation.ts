@@ -61,6 +61,7 @@ export const navigationIconNames = [
 	'land-plot',
 	'life-buoy',
 	'list',
+	'list-checks',
 	'list-ordered',
 	'mail',
 	'map',
