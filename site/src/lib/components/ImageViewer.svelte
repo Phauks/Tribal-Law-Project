@@ -391,12 +391,18 @@
 	 * Nov. 23, 2026). The box is the picture's own size, so the checkerboard
 	 * never shows beyond its edges.
 	 */
+	/*
+	 * Until the whole file has come, the picture is held to the stage by the
+	 * stage's own size: a percentage of the stage's height did not hold it, so
+	 * a large scan still on its way, such as one of Royce's map sheets, drew at
+	 * the window's full width and the viewer scrolled (Trevor, Dec. 18, 2026).
+	 */
 	.viewer-image {
 		display: block;
 		width: auto;
 		height: auto;
-		max-width: 100%;
-		max-height: 100%;
+		max-width: 100cqw;
+		max-height: 100cqh;
 		background: repeating-conic-gradient(var(--color-viewer-checker-dark) 0 25%, var(--color-viewer-checker-light) 0 50%) 0 0 / 1rem 1rem;
 	}
 
